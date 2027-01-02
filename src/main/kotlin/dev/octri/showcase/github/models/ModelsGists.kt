@@ -25,15 +25,11 @@ data class BaseGistFilesValue(
     val language: String? = null,
     @JsonProperty("raw_url") val rawUrl: String? = null,
     val size: Long? = null,
-    /**
-     * The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported.
-     */
-    val encoding: String? = null
+    /** The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported. */
+    val encoding: String? = null,
 ) : SdkResource()
 
-/**
- * Base Gist
- */
+/** Base Gist */
 data class BaseGist(
     val url: String,
     @JsonProperty("forks_url") val forksUrl: String,
@@ -49,64 +45,50 @@ data class BaseGist(
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude val description: String?,
     val comments: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("comments_enabled") val commentsEnabled: Boolean? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser? = null,
     val truncated: Boolean? = null,
     val forks: List<Any>? = null,
-    val history: List<Any>? = null
+    val history: List<Any>? = null,
 ) : SdkResource()
 
 data class ForbiddenGistBlock(
     val reason: String? = null,
     @JsonProperty("created_at") val createdAt: String? = null,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
 data class ForbiddenGist(
     val block: ForbiddenGistBlock? = null,
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-/**
- * A comment made to a gist.
- */
+/** A comment made to a gist. */
 data class GistComment(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * The comment text.
-     */
+    /** The comment text. */
     val body: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: AuthorAssociation
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class AuthorAssociation private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class AuthorAssociation private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AuthorAssociation && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,48 +103,41 @@ class AuthorAssociation private constructor(
         @JvmField val OWNER = AuthorAssociation("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthorAssociation(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthorAssociation(value)
     }
 }
 
 data class GistCommitChangeStatus(
     val total: Long? = null,
     val additions: Long? = null,
-    val deletions: Long? = null
+    val deletions: Long? = null,
 ) : SdkResource()
 
-/**
- * Gist Commit
- */
+/** Gist Commit */
 data class GistCommit(
     val url: String,
     val version: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("change_status") val changeStatus: GistCommitChangeStatus,
-    @JsonProperty("committed_at") val committedAt: OffsetDateTime
+    @JsonProperty("committed_at") val committedAt: OffsetDateTime,
 ) : SdkResource()
 
 data class GistHistoryChangeStatus(
     val total: Long? = null,
     val additions: Long? = null,
-    val deletions: Long? = null
+    val deletions: Long? = null,
 ) : SdkResource()
 
-/**
- * Gist History
- */
+/** Gist History */
 data class GistHistory(
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: NullableSimpleUser? = null,
     val version: String? = null,
     @JsonProperty("committed_at") val committedAt: OffsetDateTime? = null,
     @JsonProperty("change_status") val changeStatus: GistHistoryChangeStatus? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = GistsCreateBodyPublic.Deserializer::class)
@@ -176,22 +151,31 @@ sealed interface GistsCreateBodyPublic {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, GistsCreateBodyPublic::class.java, "no GistsCreateBodyPublic branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        GistsCreateBodyPublic::class.java,
+                        "no GistsCreateBodyPublic branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : GistsCreateBodyPublic
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : GistsCreateBodyPublic
 
     companion object {
         fun of(value: Boolean): GistsCreateBodyPublic = BooleanValue(value)
+
         fun of(value: String): GistsCreateBodyPublic = StringValue(value)
     }
 }
@@ -199,12 +183,10 @@ sealed interface GistsCreateBodyPublic {
 data class GistSimpleForksItem(
     val id: String? = null,
     val url: String? = null,
-    /**
-     * Public User
-     */
+    /** Public User */
     val user: PublicUser? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class GistSimpleForkOfFilesValue(
@@ -212,12 +194,10 @@ data class GistSimpleForkOfFilesValue(
     val type: String? = null,
     val language: String? = null,
     @JsonProperty("raw_url") val rawUrl: String? = null,
-    val size: Long? = null
+    val size: Long? = null,
 ) : SdkResource()
 
-/**
- * Gist
- */
+/** Gist */
 data class GistSimpleForkOf(
     val url: String,
     @JsonProperty("forks_url") val forksUrl: String,
@@ -233,19 +213,15 @@ data class GistSimpleForkOf(
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude val description: String?,
     val comments: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("comments_enabled") val commentsEnabled: Boolean? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: NullableSimpleUser? = null,
     val truncated: Boolean? = null,
     val forks: List<Any>? = null,
-    val history: List<Any>? = null
+    val history: List<Any>? = null,
 ) : SdkResource()
 
 data class GistSimpleFilesValue(
@@ -256,21 +232,15 @@ data class GistSimpleFilesValue(
     val size: Long? = null,
     val truncated: Boolean? = null,
     val content: String? = null,
-    /**
-     * The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported.
-     */
-    val encoding: String? = null
+    /** The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported. */
+    val encoding: String? = null,
 ) : SdkResource()
 
-/**
- * Gist Simple
- */
+/** Gist Simple */
 data class GistSimple(
     val forks: List<GistSimpleForksItem>? = null,
     val history: List<GistHistory>? = null,
-    /**
-     * Gist
-     */
+    /** Gist */
     @JsonProperty("fork_of") val forkOf: GistSimpleForkOf? = null,
     val url: String? = null,
     @JsonProperty("forks_url") val forksUrl: String? = null,
@@ -289,9 +259,7 @@ data class GistSimple(
     @JsonProperty("comments_enabled") val commentsEnabled: Boolean? = null,
     val user: String? = null,
     @JsonProperty("comments_url") val commentsUrl: String? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser? = null,
-    val truncated: Boolean? = null
+    val truncated: Boolean? = null,
 ) : SdkResource()

@@ -7,24 +7,16 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
 data class ApiInsightsRouteStatsItem(
-    /**
-     * The HTTP method
-     */
+    /** The HTTP method */
     @JsonProperty("http_method") val httpMethod: String? = null,
-    /**
-     * The API path's route template
-     */
+    /** The API path's route template */
     @JsonProperty("api_route") val apiRoute: String? = null,
-    /**
-     * The total number of requests within the queried time period
-     */
+    /** The total number of requests within the queried time period */
     @JsonProperty("total_request_count") val totalRequestCount: Long? = null,
-    /**
-     * The total number of requests that were rate limited within the queried time period
-     */
+    /** The total number of requests that were rate limited within the queried time period */
     @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null,
     @JsonProperty("last_rate_limited_timestamp") val lastRateLimitedTimestamp: String? = null,
-    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null
+    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null,
 ) : SdkResource()
 
 typealias ApiInsightsRouteStats = List<ApiInsightsRouteStatsItem>
@@ -36,29 +28,23 @@ data class ApiInsightsSubjectStatsItem(
     @JsonProperty("total_request_count") val totalRequestCount: Long? = null,
     @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null,
     @JsonProperty("last_rate_limited_timestamp") val lastRateLimitedTimestamp: String? = null,
-    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null
+    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null,
 ) : SdkResource()
 
 typealias ApiInsightsSubjectStats = List<ApiInsightsSubjectStatsItem>
 
-/**
- * API Insights usage summary stats for an organization
- */
+/** API Insights usage summary stats for an organization */
 data class ApiInsightsSummaryStats(
-    /**
-     * The total number of requests within the queried time period
-     */
+    /** The total number of requests within the queried time period */
     @JsonProperty("total_request_count") val totalRequestCount: Long? = null,
-    /**
-     * The total number of requests that were rate limited within the queried time period
-     */
-    @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null
+    /** The total number of requests that were rate limited within the queried time period */
+    @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null,
 ) : SdkResource()
 
 data class ApiInsightsTimeStatsItem(
     val timestamp: String? = null,
     @JsonProperty("total_request_count") val totalRequestCount: Long? = null,
-    @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null
+    @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null,
 ) : SdkResource()
 
 typealias ApiInsightsTimeStats = List<ApiInsightsTimeStatsItem>
@@ -72,7 +58,7 @@ data class ApiInsightsUserStatsItem(
     @JsonProperty("total_request_count") val totalRequestCount: Long? = null,
     @JsonProperty("rate_limited_request_count") val rateLimitedRequestCount: Long? = null,
     @JsonProperty("last_rate_limited_timestamp") val lastRateLimitedTimestamp: String? = null,
-    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null
+    @JsonProperty("last_request_timestamp") val lastRequestTimestamp: String? = null,
 ) : SdkResource()
 
 typealias ApiInsightsUserStats = List<ApiInsightsUserStatsItem>

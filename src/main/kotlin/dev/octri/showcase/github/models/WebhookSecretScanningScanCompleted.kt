@@ -11,68 +11,64 @@ import java.time.OffsetDateTime
 
 data class WebhookSecretScanningScanCompleted(
     val action: WebhookSecretScanningScanCompletedActionEnum,
-    /**
-     * What type of scan was completed
-     */
+    /** What type of scan was completed */
     val type: WebhookSecretScanningScanCompletedTypeEnum,
-    /**
-     * What type of content was scanned
-     */
+    /** What type of content was scanned */
     val source: WebhookSecretScanningScanCompletedSourceEnum,
-    /**
-     * The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime,
-    /**
-     * The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime,
     /**
-     * List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates
+     * List of patterns that were updated. This will be empty for normal backfill scans or custom
+     * pattern updates
      */
     @JsonProperty("secret_types") val secretTypes: List<String>? = null,
     /**
-     * If the scan was triggered by a custom pattern update, this will be the name of the pattern that was updated
+     * If the scan was triggered by a custom pattern update, this will be the name of the pattern
+     * that was updated
      */
     @JsonProperty("custom_pattern_name") val customPatternName: String? = null,
     /**
-     * If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated
+     * If the scan was triggered by a custom pattern update, this will be the scope of the pattern
+     * that was updated
      */
     @JsonProperty("custom_pattern_scope")
     val customPatternScope: WebhookSecretScanningScanCompletedCustomPatternScopeEnum? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookSecretScanningScanCompletedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookSecretScanningScanCompletedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSecretScanningScanCompletedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,41 +76,45 @@ class WebhookSecretScanningScanCompletedActionEnum private constructor(
         @JvmField val COMPLETED = WebhookSecretScanningScanCompletedActionEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSecretScanningScanCompletedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSecretScanningScanCompletedActionEnum(value)
     }
 }
 
-/**
- * What type of scan was completed
- */
-class WebhookSecretScanningScanCompletedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** What type of scan was completed */
+class WebhookSecretScanningScanCompletedTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSecretScanningScanCompletedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BACKFILL = WebhookSecretScanningScanCompletedTypeEnum("backfill")
-        @JvmField val CUSTOM_PATTERN_BACKFILL = WebhookSecretScanningScanCompletedTypeEnum("custom-pattern-backfill")
-        @JvmField val PATTERN_VERSION_BACKFILL = WebhookSecretScanningScanCompletedTypeEnum("pattern-version-backfill")
+        @JvmField
+        val CUSTOM_PATTERN_BACKFILL =
+            WebhookSecretScanningScanCompletedTypeEnum("custom-pattern-backfill")
+        @JvmField
+        val PATTERN_VERSION_BACKFILL =
+            WebhookSecretScanningScanCompletedTypeEnum("pattern-version-backfill")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSecretScanningScanCompletedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSecretScanningScanCompletedTypeEnum(value)
     }
 }
 
-/**
- * What type of content was scanned
- */
-class WebhookSecretScanningScanCompletedSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** What type of content was scanned */
+class WebhookSecretScanningScanCompletedSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSecretScanningScanCompletedSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,28 +126,36 @@ class WebhookSecretScanningScanCompletedSourceEnum private constructor(
         @JvmField val WIKI = WebhookSecretScanningScanCompletedSourceEnum("wiki")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSecretScanningScanCompletedSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSecretScanningScanCompletedSourceEnum(value)
     }
 }
 
 /**
- * If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated
+ * If the scan was triggered by a custom pattern update, this will be the scope of the pattern that
+ * was updated
  */
-class WebhookSecretScanningScanCompletedCustomPatternScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookSecretScanningScanCompletedCustomPatternScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSecretScanningScanCompletedCustomPatternScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORY = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("repository")
-        @JvmField val ORGANIZATION = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("organization")
-        @JvmField val ENTERPRISE = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("enterprise")
+        @JvmField
+        val REPOSITORY = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("repository")
+        @JvmField
+        val ORGANIZATION = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("organization")
+        @JvmField
+        val ENTERPRISE = WebhookSecretScanningScanCompletedCustomPatternScopeEnum("enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSecretScanningScanCompletedCustomPatternScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookSecretScanningScanCompletedCustomPatternScopeEnum(value)
     }
 }

@@ -13,10 +13,11 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CodespacesPublishForAuthenticatedUserOperation {
     /**
-     * Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
-     * token is granted write permissions to the repository, allowing the user to push their changes. This will fail for
-     * a codespace that is already published, meaning it has an associated repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Publishes an unpublished codespace, creating a new repository and assigning it to the
+     * codespace. The codespace's token is granted write permissions to the repository, allowing the
+     * user to push their changes. This will fail for a codespace that is already published, meaning
+     * it has an associated repository. OAuth app tokens and personal access tokens (classic) need
+     * the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      * @param name A name for the new repository.
@@ -27,27 +28,28 @@ internal object CodespacesPublishForAuthenticatedUserOperation {
         codespaceName: String,
         name: String? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceWithFullRepository {
         return codespacesPublishForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            codespaceName,
-            name,
-            private,
-            options
-        ).data
+                clientConfig,
+                codespaceName,
+                name,
+                private,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesPublishForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesPublishForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesPublishForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
         name: String? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespaceWithFullRepository> {
         return SdkClient.request<CodespaceWithFullRepository>(
             SdkClient.RequestSpec(
@@ -55,18 +57,20 @@ internal object CodespacesPublishForAuthenticatedUserOperation {
                 "/user/codespaces" +
                     "/${SdkClient.encodePathSegment(codespaceName, name = "codespace_name")}/publish",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "private" to SdkClient.omitIfNull(private)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "private" to SdkClient.omitIfNull(private),
+                    ),
                 operationId = "codespacesPublishForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

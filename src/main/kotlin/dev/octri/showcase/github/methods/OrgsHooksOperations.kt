@@ -26,68 +26,74 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListWebhooksOperation {
     /**
-     * List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
-     * OAuth apps.
+     * List webhooks for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListWebhooks(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgHook> {
         return orgsListWebhooksWithRawResponse(clientConfig, org, perPage, page, options).data
     }
 
-    /** [orgsListWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsListWebhooksWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgHook>> {
         return SdkClient.request<List<OrgHook>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/hooks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListWebhooks",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
-     * OAuth apps.
+     * List webhooks for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListWebhooksPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<OrgHook> =
-        sdkItems(orgsListWebhooksPages(clientConfig, org, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<OrgHook> = sdkItems(orgsListWebhooksPages(clientConfig, org, perPage, page, options))
 
     /** The pages of [orgsListWebhooksPaginated], each with the answer it came in. */
     fun orgsListWebhooksPages(
@@ -95,30 +101,31 @@ internal object OrgsListWebhooksOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrgHook>, OrgHook>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListWebhooks(clientConfig, org, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrgHook>, OrgHook>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListWebhooks(clientConfig, org, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCreateWebhookOperation {
     /**
-     * Create a hook that posts payloads in JSON format. You must be an organization owner to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or
-     * edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth
-     * apps.
+     * Create a hook that posts payloads in JSON format. You must be an organization owner to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook`
+     * scope. OAuth apps cannot list, view, or edit webhooks that they did not create and users
+     * cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name Must be passed as "web".
      * @param config Key/value pairs to provide settings for this webhook.
-     * @param events Determines what events the hook is triggered for. Set to `["*"]`
-     *   to receive all possible events.
-     * @param active Determines if notifications are sent when the webhook is
-     *   triggered. Set to `true` to send notifications.
+     * @param events Determines what events the hook is triggered for. Set to `["*"]` to receive all
+     *   possible events.
+     * @param active Determines if notifications are sent when the webhook is triggered. Set to
+     *   `true` to send notifications.
      */
     suspend fun orgsCreateWebhook(
         clientConfig: ClientConfig,
@@ -127,12 +134,24 @@ internal object OrgsCreateWebhookOperation {
         config: Orgs.OrgsCreateWebhookConfig,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook {
-        return orgsCreateWebhookWithRawResponse(clientConfig, org, name, config, events, active, options).data
+        return orgsCreateWebhookWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                config,
+                events,
+                active,
+                options,
+            )
+            .data
     }
 
-    /** [orgsCreateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCreateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsCreateWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -140,22 +159,24 @@ internal object OrgsCreateWebhookOperation {
         config: Orgs.OrgsCreateWebhookConfig,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> {
         return SdkClient.request<OrgHook>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/hooks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "config" to config,
-                    "events" to SdkClient.omitIfNull(events),
-                    "active" to SdkClient.omitIfNull(active)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "config" to config,
+                        "events" to SdkClient.omitIfNull(events),
+                        "active" to SdkClient.omitIfNull(active),
+                    ),
                 operationId = "orgsCreateWebhook",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -163,30 +184,34 @@ internal object OrgsCreateWebhookOperation {
 
 internal object OrgsGetWebhookOperation {
     /**
-     * Returns a webhook configured in an organization. To get only the webhook `config` properties, see "Get a webhook
-     * configuration for an organization. You must be an organization owner to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that
-     * they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns a webhook configured in an organization. To get only the webhook `config` properties,
+     * see "Get a webhook configuration for an organization. You must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsGetWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook {
         return orgsGetWebhookWithRawResponse(clientConfig, org, hookId, options).data
     }
 
-    /** [orgsGetWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsGetWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsGetWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> {
         return SdkClient.request<OrgHook>(
             SdkClient.RequestSpec(
@@ -196,7 +221,7 @@ internal object OrgsGetWebhookOperation {
                 config = clientConfig,
                 operationId = "orgsGetWebhook",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -204,24 +229,25 @@ internal object OrgsGetWebhookOperation {
 
 internal object OrgsUpdateWebhookOperation {
     /**
-     * Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration.
-     * If you previously set a `secret`, provide the same secret or a new one; otherwise, the secret is removed. You
-     * must be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org_hook` scope.
+     * Updates an organization webhook, including its delivery URL, subscribed events, active state,
+     * and configuration. If you previously set a `secret`, provide the same secret or a new one;
+     * otherwise, the secret is removed. You must be an organization owner, and OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org_hook` scope.
      *
-     * Updates a webhook configured in an organization. When you update a webhook, the `secret` will be overwritten. If
-     * you previously had a `secret` set, you must provide the same `secret` or set a new `secret` or the secret will be
-     * removed. If you are only updating individual webhook `config` properties, use "Update a webhook configuration for
-     * an organization". You must be an organization owner to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need…
+     * Updates a webhook configured in an organization. When you update a webhook, the `secret` will
+     * be overwritten. If you previously had a `secret` set, you must provide the same `secret` or
+     * set a new `secret` or the secret will be removed. If you are only updating individual webhook
+     * `config` properties, use "Update a webhook configuration for an organization". You must be an
+     * organization owner to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      * @param config Key/value pairs to provide settings for this webhook.
      * @param events Determines what events the hook is triggered for.
-     * @param active Determines if notifications are sent when the webhook is
-     *   triggered. Set to `true` to send notifications.
+     * @param active Determines if notifications are sent when the webhook is triggered. Set to
+     *   `true` to send notifications.
      */
     suspend fun orgsUpdateWebhook(
         clientConfig: ClientConfig,
@@ -231,12 +257,25 @@ internal object OrgsUpdateWebhookOperation {
         events: List<String>? = null,
         active: Boolean? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook {
-        return orgsUpdateWebhookWithRawResponse(clientConfig, org, hookId, config, events, active, name, options).data
+        return orgsUpdateWebhookWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                config,
+                events,
+                active,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [orgsUpdateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUpdateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsUpdateWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -245,7 +284,7 @@ internal object OrgsUpdateWebhookOperation {
         events: List<String>? = null,
         active: Boolean? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> {
         return SdkClient.request<OrgHook>(
             SdkClient.RequestSpec(
@@ -253,15 +292,17 @@ internal object OrgsUpdateWebhookOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "config" to SdkClient.omitIfNull(config),
-                    "events" to SdkClient.omitIfNull(events),
-                    "active" to SdkClient.omitIfNull(active),
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "events" to SdkClient.omitIfNull(events),
+                        "active" to SdkClient.omitIfNull(active),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "orgsUpdateWebhook",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -269,30 +310,33 @@ internal object OrgsUpdateWebhookOperation {
 
 internal object OrgsDeleteWebhookOperation {
     /**
-     * Delete a webhook for an organization. The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
-     * OAuth apps.
+     * Delete a webhook for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsDeleteWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsDeleteWebhookWithRawResponse(clientConfig, org, hookId, options).data
     }
 
-    /** [orgsDeleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsDeleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsDeleteWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -303,7 +347,7 @@ internal object OrgsDeleteWebhookOperation {
                 operationId = "orgsDeleteWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -311,33 +355,35 @@ internal object OrgsDeleteWebhookOperation {
 
 internal object OrgsGetWebhookConfigForOrgOperation {
     /**
-     * Returns the webhook configuration for an organization. To get more information about the webhook, including the
-     * `active` state and `events`, use "Get an organization webhook ." You must be an organization owner to use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
-     * list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
-     * created by OAuth apps.
+     * Returns the webhook configuration for an organization. To get more information about the
+     * webhook, including the `active` state and `events`, use "Get an organization webhook ." You
+     * must be an organization owner to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+     * that they did not create and users cannot list, view, or edit webhooks that were created by
+     * OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsGetWebhookConfigForOrg(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return orgsGetWebhookConfigForOrgWithRawResponse(clientConfig, org, hookId, options).data
     }
 
     /**
-     * [orgsGetWebhookConfigForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsGetWebhookConfigForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsGetWebhookConfigForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         return SdkClient.request<WebhookConfig>(
             SdkClient.RequestSpec(
@@ -346,7 +392,7 @@ internal object OrgsGetWebhookConfigForOrgOperation {
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/config",
                 config = clientConfig,
                 operationId = "orgsGetWebhookConfigForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -354,24 +400,26 @@ internal object OrgsGetWebhookConfigForOrgOperation {
 
 internal object OrgsUpdateWebhookConfigForOrgOperation {
     /**
-     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`,
-     * `secret`, or `insecure_ssl` without changing the webhook's active state or subscribed events. You must be an
-     * organization owner, and OAuth app tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`,
+     * `content_type`, `secret`, or `insecure_ssl` without changing the webhook's active state or
+     * subscribed events. You must be an organization owner, and OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org_hook` scope.
      *
-     * Updates the webhook configuration for an organization. To update more information about the webhook, including
-     * the `active` state and `events`, use "Update an organization webhook ." You must be an organization owner to use
-     * this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps
-     * cannot list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that
-     * were created by OAuth apps.
+     * Updates the webhook configuration for an organization. To update more information about the
+     * webhook, including the `active` state and `events`, use "Update an organization webhook ."
+     * You must be an organization owner to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+     * that they did not create and users cannot list, view, or edit webhooks that were created by
+     * OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      * @param url The URL to which the payloads will be delivered.
-     * @param contentType The media type used to serialize the payloads. Supported
-     *   values include `json` and `form`. The default is `form`.
-     * @param secret If provided, the `secret` will be used as the `key` to generate
-     *   the HMAC hex digest value for delivery signature headers.
+     * @param contentType The media type used to serialize the payloads. Supported values include
+     *   `json` and `form`. The default is `form`.
+     * @param secret If provided, the `secret` will be used as the `key` to generate the HMAC hex
+     *   digest value for delivery signature headers.
      */
     suspend fun orgsUpdateWebhookConfigForOrg(
         clientConfig: ClientConfig,
@@ -381,23 +429,24 @@ internal object OrgsUpdateWebhookConfigForOrgOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return orgsUpdateWebhookConfigForOrgWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options
-        ).data
+                clientConfig,
+                org,
+                hookId,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsUpdateWebhookConfigForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsUpdateWebhookConfigForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsUpdateWebhookConfigForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -407,7 +456,7 @@ internal object OrgsUpdateWebhookConfigForOrgOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         if (url != null) {
             Validation.validateUri("url", url)
@@ -419,14 +468,15 @@ internal object OrgsUpdateWebhookConfigForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/config",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "url" to SdkClient.omitIfNull(url),
-                    "content_type" to SdkClient.omitIfNull(contentType),
-                    "secret" to SdkClient.omitIfNull(secret),
-                    "insecure_ssl" to SdkClient.omitIfNull(insecureSsl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "url" to SdkClient.omitIfNull(url),
+                        "content_type" to SdkClient.omitIfNull(contentType),
+                        "secret" to SdkClient.omitIfNull(secret),
+                        "insecure_ssl" to SdkClient.omitIfNull(insecureSsl),
+                    ),
                 operationId = "orgsUpdateWebhookConfigForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -434,24 +484,23 @@ internal object OrgsUpdateWebhookConfigForOrgOperation {
 
 internal object OrgsListWebhookDeliveriesOperation {
     /**
-     * Returns a list of webhook deliveries for a webhook configured in an organization. You must be an organization
-     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope.
-     * OAuth apps cannot list, view, or edit webhooks that they did not create and users cannot list, view, or edit
-     * webhooks that were created by OAuth apps.
+     * Returns a list of webhook deliveries for a webhook configured in an organization. You must be
+     * an organization owner to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that
+     * they did not create and users cannot list, view, or edit webhooks that were created by OAuth
+     * apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param cursor Used for pagination: the starting delivery from which the page
-     *   of deliveries is fetched. Refer to the `link` header for the next and previous
-     *   page cursors.
-     * @param status Returns webhook deliveries filtered by delivery outcome
-     *   classification based on `status_code` range. A `status` of `success` returns
-     *   deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
-     *   of `failure` returns deliveries with a `status_code` in the 400-599 range
-     *   (inclusive).
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param cursor Used for pagination: the starting delivery from which the page of deliveries is
+     *   fetched. Refer to the `link` header for the next and previous page cursors.
+     * @param status Returns webhook deliveries filtered by delivery outcome classification based on
+     *   `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the
+     *   200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code`
+     *   in the 400-599 range (inclusive).
      */
     suspend fun orgsListWebhookDeliveries(
         clientConfig: ClientConfig,
@@ -460,21 +509,23 @@ internal object OrgsListWebhookDeliveriesOperation {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> {
         return orgsListWebhookDeliveriesWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            perPage,
-            cursor,
-            status,
-            options
-        ).data
+                clientConfig,
+                org,
+                hookId,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListWebhookDeliveriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -483,7 +534,7 @@ internal object OrgsListWebhookDeliveriesOperation {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<HookDeliveryItem>> {
         return SdkClient.request<List<HookDeliveryItem>>(
             SdkClient.RequestSpec(
@@ -491,14 +542,16 @@ internal object OrgsListWebhookDeliveriesOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/deliveries",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "orgsListWebhookDeliveries",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -506,36 +559,41 @@ internal object OrgsListWebhookDeliveriesOperation {
 
 internal object OrgsGetWebhookDeliveryOperation {
     /**
-     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and `delivery_id` to identify the
-     * webhook and delivery whose details you need. You must be an organization owner, and OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org_hook` scope.
+     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and
+     * `delivery_id` to identify the webhook and delivery whose details you need. You must be an
+     * organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      *
-     * Returns a delivery for a webhook configured in an organization. You must be an organization owner to use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
-     * list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
-     * created by OAuth apps.
+     * Returns a delivery for a webhook configured in an organization. You must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsGetWebhookDelivery(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery {
-        return orgsGetWebhookDeliveryWithRawResponse(clientConfig, org, hookId, deliveryId, options).data
+        return orgsGetWebhookDeliveryWithRawResponse(clientConfig, org, hookId, deliveryId, options)
+            .data
     }
 
-    /** [orgsGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsGetWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HookDelivery> {
         return SdkClient.request<HookDelivery>(
             SdkClient.RequestSpec(
@@ -546,7 +604,8 @@ internal object OrgsGetWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "orgsGetWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -554,39 +613,47 @@ internal object OrgsGetWebhookDeliveryOperation {
 
 internal object OrgsRedeliverWebhookDeliveryOperation {
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization. Use `hook_id` and
-     * `delivery_id` to identify the webhook and delivery to redeliver. You must be an organization owner, and OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization.
+     * Use `hook_id` and `delivery_id` to identify the webhook and delivery to redeliver. You must
+     * be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      *
-     * Redeliver a delivery for a webhook configured in an organization. You must be an organization owner to use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
-     * list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
-     * created by OAuth apps.
+     * Redeliver a delivery for a webhook configured in an organization. You must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsRedeliverWebhookDelivery(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return orgsRedeliverWebhookDeliveryWithRawResponse(clientConfig, org, hookId, deliveryId, options).data
+        return orgsRedeliverWebhookDeliveryWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                deliveryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsRedeliverWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -597,7 +664,8 @@ internal object OrgsRedeliverWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "orgsRedeliverWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -605,30 +673,33 @@ internal object OrgsRedeliverWebhookDeliveryOperation {
 
 internal object OrgsPingWebhookOperation {
     /**
-     * This will trigger a ping event to be sent to the hook. You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
-     * OAuth apps.
+     * This will trigger a ping event to be sent to the hook. You must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun orgsPingWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsPingWebhookWithRawResponse(clientConfig, org, hookId, options).data
     }
 
-    /** [orgsPingWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsPingWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsPingWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -639,7 +710,7 @@ internal object OrgsPingWebhookOperation {
                 operationId = "orgsPingWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

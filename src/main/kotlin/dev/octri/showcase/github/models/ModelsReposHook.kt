@@ -8,30 +8,18 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Webhooks for repositories.
- */
+/** Webhooks for repositories. */
 data class Hook(
     val type: String,
-    /**
-     * Unique identifier of the webhook.
-     */
+    /** Unique identifier of the webhook. */
     val id: Long,
-    /**
-     * The name of a valid service, use 'web' for a webhook.
-     */
+    /** The name of a valid service, use 'web' for a webhook. */
     val name: String,
-    /**
-     * Determines whether the hook is actually triggered on pushes.
-     */
+    /** Determines whether the hook is actually triggered on pushes. */
     val active: Boolean,
-    /**
-     * Determines what events the hook is triggered for. Default: \['push'\].
-     */
+    /** Determines what events the hook is triggered for. Default: \['push'\]. */
     val events: List<String>,
-    /**
-     * Configuration object of the webhook
-     */
+    /** Configuration object of the webhook */
     val config: WebhookConfig,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
@@ -39,11 +27,11 @@ data class Hook(
     @JsonProperty("test_url") val testUrl: String,
     @JsonProperty("ping_url") val pingUrl: String,
     @JsonProperty("last_response") val lastResponse: HookResponse,
-    @JsonProperty("deliveries_url") val deliveriesUrl: String? = null
+    @JsonProperty("deliveries_url") val deliveriesUrl: String? = null,
 ) : SdkResource()
 
 data class HookResponse(
     @get:JsonInclude val code: Long?,
     @get:JsonInclude val status: String?,
-    @get:JsonInclude val message: String?
+    @get:JsonInclude val message: String?,
 ) : SdkResource()

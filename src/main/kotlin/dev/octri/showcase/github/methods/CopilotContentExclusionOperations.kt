@@ -14,34 +14,41 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object CopilotCopilotContentExclusionForOrganizationOperation {
     /**
-     * Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
-     * organization's path rules; organization owners can view these details. The response does not include comments,
-     * and duplicate keys are represented by their last occurrence.
+     * Retrieves the Copilot content exclusion rules configured for an organization. Use this
+     * endpoint to view the organization's path rules; organization owners can view these details.
+     * The response does not include comments, and duplicate keys are represented by their last
+     * occurrence.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets information about an organization's
-     * Copilot content exclusion path rules. To configure these settings, go to the organization's settings on GitHub.
-     * For more information, see "\[Excluding content from GitHub Copilot." Organization owners can view details about
-     * Copilot content exclusion rules for the organization. OAuth app tokens and personal access tokens (classic) need
-     * either the `copilot` or…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets information
+     * > about an organization's Copilot content exclusion path rules. To configure these settings,
+     * > go to the organization's settings on GitHub. For more information, see "\[Excluding content
+     * > from GitHub Copilot." Organization owners can view details about Copilot content exclusion
+     * > rules for the organization. OAuth app tokens and personal access tokens (classic) need
+     * > either the `copilot` or…
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun copilotCopilotContentExclusionForOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotOrganizationContentExclusionDetails {
-        return copilotCopilotContentExclusionForOrganizationWithRawResponse(clientConfig, org, options).data
+        return copilotCopilotContentExclusionForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotContentExclusionForOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotContentExclusionForOrganization], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotContentExclusionForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotOrganizationContentExclusionDetails> {
         return SdkClient.request<CopilotOrganizationContentExclusionDetails>(
             SdkClient.RequestSpec(
@@ -51,12 +58,13 @@ internal object CopilotCopilotContentExclusionForOrganizationOperation {
                 config = clientConfig,
                 operationId = "copilotCopilotContentExclusionForOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -64,15 +72,16 @@ internal object CopilotCopilotContentExclusionForOrganizationOperation {
 
 internal object CopilotSetCopilotContentExclusionForOrganizationOperation {
     /**
-     * Sets Copilot content exclusion rules for an organization. Submit rule keys mapped to arrays of excluded paths or
-     * conditional matching rules; duplicate keys overwrite earlier entries. Existing comments are deleted because the
-     * API does not support comments.
+     * Sets Copilot content exclusion rules for an organization. Submit rule keys mapped to arrays
+     * of excluded paths or conditional matching rules; duplicate keys overwrite earlier entries.
+     * Existing comments are deleted because the API does not support comments.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets Copilot content exclusion path rules
-     * for an organization. To configure these settings, go to the organization's settings on GitHub. For more
-     * information, see "\[Excluding content from GitHub Copilot." Organization owners can set Copilot content exclusion
-     * rules for the organization. OAuth app tokens and personal access tokens (classic) need the `copilot` scope to use
-     * this endpoint. > \[!CAUTION\] > * At…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets Copilot content
+     * > exclusion path rules for an organization. To configure these settings, go to the
+     * > organization's settings on GitHub. For more information, see "\[Excluding content from
+     * > GitHub Copilot." Organization owners can set Copilot content exclusion rules for the
+     * > organization. OAuth app tokens and personal access tokens (classic) need the `copilot`
+     * > scope to use this endpoint. > \[!CAUTION\] > * At…
      *
      * @param org The organization name. The name is not case sensitive.
      */
@@ -80,20 +89,26 @@ internal object CopilotSetCopilotContentExclusionForOrganizationOperation {
         clientConfig: ClientConfig,
         org: String,
         body: Map<String, List<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotSetCopilotContentExclusionForOrganizationResponse {
-        return copilotSetCopilotContentExclusionForOrganizationWithRawResponse(clientConfig, org, body, options).data
+        return copilotSetCopilotContentExclusionForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSetCopilotContentExclusionForOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotSetCopilotContentExclusionForOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun copilotSetCopilotContentExclusionForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         body: Map<String, List<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotSetCopilotContentExclusionForOrganizationResponse> {
         return SdkClient.request<Copilot.CopilotSetCopilotContentExclusionForOrganizationResponse>(
             SdkClient.RequestSpec(
@@ -104,14 +119,15 @@ internal object CopilotSetCopilotContentExclusionForOrganizationOperation {
                 body = body,
                 operationId = "copilotSetCopilotContentExclusionForOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "413" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "413" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

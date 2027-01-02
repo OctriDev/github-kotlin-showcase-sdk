@@ -6,11 +6,12 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ActionsGetActionsCacheListSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsGetActionsCacheListSort && value == other.value
+class ActionsGetActionsCacheListSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsGetActionsCacheListSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,15 +21,17 @@ class ActionsGetActionsCacheListSort private constructor(
         @JvmField val SIZE_IN_BYTES = ActionsGetActionsCacheListSort("size_in_bytes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsGetActionsCacheListSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsGetActionsCacheListSort(value)
     }
 }
 
-class ActionsListJobsForWorkflowRunFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsListJobsForWorkflowRunFilter && value == other.value
+class ActionsListJobsForWorkflowRunFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsListJobsForWorkflowRunFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,15 +40,17 @@ class ActionsListJobsForWorkflowRunFilter private constructor(
         @JvmField val ALL = ActionsListJobsForWorkflowRunFilter("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsListJobsForWorkflowRunFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsListJobsForWorkflowRunFilter(value)
     }
 }
 
-class ActionsListWorkflowRunsForRepoStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsListWorkflowRunsForRepoStatus && value == other.value
+class ActionsListWorkflowRunsForRepoStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsListWorkflowRunsForRepoStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,16 +71,18 @@ class ActionsListWorkflowRunsForRepoStatus private constructor(
         @JvmField val PENDING = ActionsListWorkflowRunsForRepoStatus("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsListWorkflowRunsForRepoStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsListWorkflowRunsForRepoStatus(value)
     }
 }
 
-class ActivityListReposStarredByAuthenticatedUserSort private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActivityListReposStarredByAuthenticatedUserSort
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActivityListReposStarredByAuthenticatedUserSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -84,16 +91,18 @@ class ActivityListReposStarredByAuthenticatedUserSort private constructor(
         @JvmField val UPDATED = ActivityListReposStarredByAuthenticatedUserSort("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActivityListReposStarredByAuthenticatedUserSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActivityListReposStarredByAuthenticatedUserSort(value)
     }
 }
 
-class AgentAutomationsListAutomationsOwnerType private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsListAutomationsOwnerType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsListAutomationsOwnerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,16 +111,18 @@ class AgentAutomationsListAutomationsOwnerType private constructor(
         @JvmField val REPOSITORY = AgentAutomationsListAutomationsOwnerType("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsListAutomationsOwnerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsListAutomationsOwnerType(value)
     }
 }
 
-class AgentAutomationsListAutomationTasksDirection private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsListAutomationTasksDirection
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsListAutomationTasksDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,15 +131,18 @@ class AgentAutomationsListAutomationTasksDirection private constructor(
         @JvmField val DESC = AgentAutomationsListAutomationTasksDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsListAutomationTasksDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsListAutomationTasksDirection(value)
     }
 }
 
-class AgentAutomationsListAutomationTasksSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentAutomationsListAutomationTasksSort && value == other.value
+class AgentAutomationsListAutomationTasksSort
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsListAutomationTasksSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -137,16 +151,18 @@ class AgentAutomationsListAutomationTasksSort private constructor(
         @JvmField val CREATED_AT = AgentAutomationsListAutomationTasksSort("created_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsListAutomationTasksSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsListAutomationTasksSort(value)
     }
 }
 
-class AgentAutomationsListRepoAutomationsOwnerType private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsListRepoAutomationsOwnerType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsListRepoAutomationsOwnerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,15 +171,17 @@ class AgentAutomationsListRepoAutomationsOwnerType private constructor(
         @JvmField val REPOSITORY = AgentAutomationsListRepoAutomationsOwnerType("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsListRepoAutomationsOwnerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsListRepoAutomationsOwnerType(value)
     }
 }
 
-class AgentTasksListTasksDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentTasksListTasksDirection && value == other.value
+class AgentTasksListTasksDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentTasksListTasksDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,15 +190,17 @@ class AgentTasksListTasksDirection private constructor(
         @JvmField val DESC = AgentTasksListTasksDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentTasksListTasksDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentTasksListTasksDirection(value)
     }
 }
 
-class AgentTasksListTasksForRepoDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentTasksListTasksForRepoDirection && value == other.value
+class AgentTasksListTasksForRepoDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentTasksListTasksForRepoDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -189,15 +209,17 @@ class AgentTasksListTasksForRepoDirection private constructor(
         @JvmField val DESC = AgentTasksListTasksForRepoDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentTasksListTasksForRepoDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentTasksListTasksForRepoDirection(value)
     }
 }
 
-class AgentTasksListTasksForRepoSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentTasksListTasksForRepoSort && value == other.value
+class AgentTasksListTasksForRepoSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentTasksListTasksForRepoSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -206,15 +228,17 @@ class AgentTasksListTasksForRepoSort private constructor(
         @JvmField val CREATED_AT = AgentTasksListTasksForRepoSort("created_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentTasksListTasksForRepoSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentTasksListTasksForRepoSort(value)
     }
 }
 
-class AgentTasksListTasksSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentTasksListTasksSort && value == other.value
+class AgentTasksListTasksSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentTasksListTasksSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -223,77 +247,99 @@ class AgentTasksListTasksSort private constructor(
         @JvmField val CREATED_AT = AgentTasksListTasksSort("created_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentTasksListTasksSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentTasksListTasksSort(value)
     }
 }
 
-class ApiInsightsGetRouteStatsByActorActorType private constructor(
-    @get:JsonValue val value: String,
-) {
+class ApiInsightsGetRouteStatsByActorActorType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ApiInsightsGetRouteStatsByActorActorType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val INSTALLATION = ApiInsightsGetRouteStatsByActorActorType("installation")
         @JvmField val CLASSIC_PAT = ApiInsightsGetRouteStatsByActorActorType("classic_pat")
-        @JvmField val FINE_GRAINED_PAT = ApiInsightsGetRouteStatsByActorActorType("fine_grained_pat")
+        @JvmField
+        val FINE_GRAINED_PAT = ApiInsightsGetRouteStatsByActorActorType("fine_grained_pat")
         @JvmField val OAUTH_APP = ApiInsightsGetRouteStatsByActorActorType("oauth_app")
-        @JvmField val GITHUB_APP_USER_TO_SERVER = ApiInsightsGetRouteStatsByActorActorType("github_app_user_to_server")
+        @JvmField
+        val GITHUB_APP_USER_TO_SERVER =
+            ApiInsightsGetRouteStatsByActorActorType("github_app_user_to_server")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiInsightsGetRouteStatsByActorActorType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiInsightsGetRouteStatsByActorActorType(value)
     }
 }
 
-class ApiInsightsGetRouteStatsByActorSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiInsightsGetRouteStatsByActorSort && value == other.value
+class ApiInsightsGetRouteStatsByActorSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiInsightsGetRouteStatsByActorSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LAST_RATE_LIMITED_TIMESTAMP = ApiInsightsGetRouteStatsByActorSort("last_rate_limited_timestamp")
-        @JvmField val LAST_REQUEST_TIMESTAMP = ApiInsightsGetRouteStatsByActorSort("last_request_timestamp")
-        @JvmField val RATE_LIMITED_REQUEST_COUNT = ApiInsightsGetRouteStatsByActorSort("rate_limited_request_count")
+        @JvmField
+        val LAST_RATE_LIMITED_TIMESTAMP =
+            ApiInsightsGetRouteStatsByActorSort("last_rate_limited_timestamp")
+        @JvmField
+        val LAST_REQUEST_TIMESTAMP = ApiInsightsGetRouteStatsByActorSort("last_request_timestamp")
+        @JvmField
+        val RATE_LIMITED_REQUEST_COUNT =
+            ApiInsightsGetRouteStatsByActorSort("rate_limited_request_count")
         @JvmField val HTTP_METHOD = ApiInsightsGetRouteStatsByActorSort("http_method")
         @JvmField val API_ROUTE = ApiInsightsGetRouteStatsByActorSort("api_route")
-        @JvmField val TOTAL_REQUEST_COUNT = ApiInsightsGetRouteStatsByActorSort("total_request_count")
+        @JvmField
+        val TOTAL_REQUEST_COUNT = ApiInsightsGetRouteStatsByActorSort("total_request_count")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiInsightsGetRouteStatsByActorSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiInsightsGetRouteStatsByActorSort(value)
     }
 }
 
-class ApiInsightsGetSubjectStatsSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ApiInsightsGetSubjectStatsSort && value == other.value
+class ApiInsightsGetSubjectStatsSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ApiInsightsGetSubjectStatsSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LAST_RATE_LIMITED_TIMESTAMP = ApiInsightsGetSubjectStatsSort("last_rate_limited_timestamp")
-        @JvmField val LAST_REQUEST_TIMESTAMP = ApiInsightsGetSubjectStatsSort("last_request_timestamp")
-        @JvmField val RATE_LIMITED_REQUEST_COUNT = ApiInsightsGetSubjectStatsSort("rate_limited_request_count")
+        @JvmField
+        val LAST_RATE_LIMITED_TIMESTAMP =
+            ApiInsightsGetSubjectStatsSort("last_rate_limited_timestamp")
+        @JvmField
+        val LAST_REQUEST_TIMESTAMP = ApiInsightsGetSubjectStatsSort("last_request_timestamp")
+        @JvmField
+        val RATE_LIMITED_REQUEST_COUNT =
+            ApiInsightsGetSubjectStatsSort("rate_limited_request_count")
         @JvmField val SUBJECT_NAME = ApiInsightsGetSubjectStatsSort("subject_name")
         @JvmField val TOTAL_REQUEST_COUNT = ApiInsightsGetSubjectStatsSort("total_request_count")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApiInsightsGetSubjectStatsSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApiInsightsGetSubjectStatsSort(value)
     }
 }
 
-class AppsListAccountsForPlanDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsListAccountsForPlanDirection && value == other.value
+class AppsListAccountsForPlanDirection private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsListAccountsForPlanDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -302,15 +348,17 @@ class AppsListAccountsForPlanDirection private constructor(
         @JvmField val DESC = AppsListAccountsForPlanDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsListAccountsForPlanDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsListAccountsForPlanDirection(value)
     }
 }
 
-class AppsListAccountsForPlanSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsListAccountsForPlanSort && value == other.value
+class AppsListAccountsForPlanSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsListAccountsForPlanSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,15 +367,18 @@ class AppsListAccountsForPlanSort private constructor(
         @JvmField val UPDATED = AppsListAccountsForPlanSort("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsListAccountsForPlanSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsListAccountsForPlanSort(value)
     }
 }
 
-class AppsListAccountsForPlanStubbedDirection private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsListAccountsForPlanStubbedDirection && value == other.value
+class AppsListAccountsForPlanStubbedDirection
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsListAccountsForPlanStubbedDirection && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -336,15 +387,17 @@ class AppsListAccountsForPlanStubbedDirection private constructor(
         @JvmField val DESC = AppsListAccountsForPlanStubbedDirection("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsListAccountsForPlanStubbedDirection(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsListAccountsForPlanStubbedDirection(value)
     }
 }
 
-class AppsListWebhookDeliveriesStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppsListWebhookDeliveriesStatus && value == other.value
+class AppsListWebhookDeliveriesStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppsListWebhookDeliveriesStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,15 +406,17 @@ class AppsListWebhookDeliveriesStatus private constructor(
         @JvmField val FAILURE = AppsListWebhookDeliveriesStatus("failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppsListWebhookDeliveriesStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppsListWebhookDeliveriesStatus(value)
     }
 }
 
-class BillingGetAllBudgetsOrgScope private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BillingGetAllBudgetsOrgScope && value == other.value
+class BillingGetAllBudgetsOrgScope private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BillingGetAllBudgetsOrgScope && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -374,18 +429,17 @@ class BillingGetAllBudgetsOrgScope private constructor(
         @JvmField val USER = BillingGetAllBudgetsOrgScope("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BillingGetAllBudgetsOrgScope(value)
+        @JvmStatic
+        fun fromValue(value: String) = BillingGetAllBudgetsOrgScope(value)
     }
 }
 
-/**
- * Indicates the alert type of a campaign
- */
-class CampaignAlertType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Indicates the alert type of a campaign */
+class CampaignAlertType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CampaignAlertType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -394,15 +448,17 @@ class CampaignAlertType private constructor(
         @JvmField val SECRET_SCANNING = CampaignAlertType("secret_scanning")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CampaignAlertType(value)
+        @JvmStatic
+        fun fromValue(value: String) = CampaignAlertType(value)
     }
 }
 
-class CampaignsListOrgCampaignsSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CampaignsListOrgCampaignsSort && value == other.value
+class CampaignsListOrgCampaignsSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CampaignsListOrgCampaignsSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -413,15 +469,17 @@ class CampaignsListOrgCampaignsSort private constructor(
         @JvmField val PUBLISHED = CampaignsListOrgCampaignsSort("published")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CampaignsListOrgCampaignsSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = CampaignsListOrgCampaignsSort(value)
     }
 }
 
-class ChecksListForRefFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksListForRefFilter && value == other.value
+class ChecksListForRefFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksListForRefFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -430,15 +488,17 @@ class ChecksListForRefFilter private constructor(
         @JvmField val ALL = ChecksListForRefFilter("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksListForRefFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksListForRefFilter(value)
     }
 }
 
-class ChecksListForSuiteFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksListForSuiteFilter && value == other.value
+class ChecksListForSuiteFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksListForSuiteFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -447,15 +507,17 @@ class ChecksListForSuiteFilter private constructor(
         @JvmField val ALL = ChecksListForSuiteFilter("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksListForSuiteFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksListForSuiteFilter(value)
     }
 }
 
-class ChecksListForSuiteStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksListForSuiteStatus && value == other.value
+class ChecksListForSuiteStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksListForSuiteStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -465,15 +527,17 @@ class ChecksListForSuiteStatus private constructor(
         @JvmField val COMPLETED = ChecksListForSuiteStatus("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksListForSuiteStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksListForSuiteStatus(value)
     }
 }
 
-class CodeQualityListFindingsForRepoState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualityListFindingsForRepoState && value == other.value
+class CodeQualityListFindingsForRepoState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualityListFindingsForRepoState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -482,18 +546,21 @@ class CodeQualityListFindingsForRepoState private constructor(
         @JvmField val DISMISSED = CodeQualityListFindingsForRepoState("dismissed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualityListFindingsForRepoState(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualityListFindingsForRepoState(value)
     }
 }
 
 /**
- * Sets the state of the code scanning alert. You must provide `dismissed_reason` when you set the state to `dismissed`.
+ * Sets the state of the code scanning alert. You must provide `dismissed_reason` when you set the
+ * state to `dismissed`.
  */
-class CodeScanningAlertSetState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAlertSetState && value == other.value
+class CodeScanningAlertSetState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAlertSetState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -502,18 +569,18 @@ class CodeScanningAlertSetState private constructor(
         @JvmField val DISMISSED = CodeScanningAlertSetState("dismissed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAlertSetState(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAlertSetState(value)
     }
 }
 
-/**
- * Severity of a code scanning alert.
- */
-class CodeScanningAlertSeverity private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAlertSeverity && value == other.value
+/** Severity of a code scanning alert. */
+class CodeScanningAlertSeverity private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAlertSeverity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -527,18 +594,18 @@ class CodeScanningAlertSeverity private constructor(
         @JvmField val ERROR = CodeScanningAlertSeverity("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAlertSeverity(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAlertSeverity(value)
     }
 }
 
-/**
- * State of a code scanning alert.
- */
-class CodeScanningAlertStateQuery private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAlertStateQuery && value == other.value
+/** State of a code scanning alert. */
+class CodeScanningAlertStateQuery private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAlertStateQuery && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -549,15 +616,17 @@ class CodeScanningAlertStateQuery private constructor(
         @JvmField val FIXED = CodeScanningAlertStateQuery("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAlertStateQuery(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAlertStateQuery(value)
     }
 }
 
-class CodeScanningListAlertsForOrgSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningListAlertsForOrgSort && value == other.value
+class CodeScanningListAlertsForOrgSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningListAlertsForOrgSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -566,15 +635,17 @@ class CodeScanningListAlertsForOrgSort private constructor(
         @JvmField val UPDATED = CodeScanningListAlertsForOrgSort("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningListAlertsForOrgSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningListAlertsForOrgSort(value)
     }
 }
 
-class CodeScanningListAlertsForRepoSort private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningListAlertsForRepoSort && value == other.value
+class CodeScanningListAlertsForRepoSort private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningListAlertsForRepoSort && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -583,6 +654,7 @@ class CodeScanningListAlertsForRepoSort private constructor(
         @JvmField val UPDATED = CodeScanningListAlertsForRepoSort("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningListAlertsForRepoSort(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningListAlertsForRepoSort(value)
     }
 }

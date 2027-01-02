@@ -16,35 +16,30 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForOrgBodyWithIssueFieldId(
-    /**
-     * The ID of the IssueField to create the field for.
-     */
+    /** The ID of the IssueField to create the field for. */
     @JsonProperty("issue_field_id") val issueFieldId: Long
 ) : SdkResource(), ProjectsAddFieldForOrgBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForOrgBodyWithDataTypeText(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
-    @JsonProperty("data_type") val dataType: ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum
+    /** The field's data type. */
+    @JsonProperty("data_type") val dataType: ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum,
 ) : SdkResource(), ProjectsAddFieldForOrgBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,72 +49,67 @@ class ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum private constructor
         @JvmField val DATE = ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum("date")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddFieldForOrgBodyWithDataTypeTextDataTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForOrgBodySingleSelect(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
+    /** The field's data type. */
     @JsonProperty("data_type") val dataType: ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum,
     /**
-     * The options available for single select fields. At least one option must be provided when creating a single
-     * select field.
+     * The options available for single select fields. At least one option must be provided when
+     * creating a single select field.
      */
-    @JsonProperty("single_select_options") val singleSelectOptions: List<ProjectsV2FieldSingleSelectOption>
+    @JsonProperty("single_select_options")
+    val singleSelectOptions: List<ProjectsV2FieldSingleSelectOption>,
 ) : SdkResource(), ProjectsAddFieldForOrgBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SINGLE_SELECT = ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum("single_select")
+        @JvmField
+        val SINGLE_SELECT = ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum("single_select")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddFieldForOrgBodySingleSelectDataTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForOrgBodyIteration(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
+    /** The field's data type. */
     @JsonProperty("data_type") val dataType: ProjectsAddFieldForOrgBodyIterationDataTypeEnum,
-    /**
-     * The configuration for iteration fields.
-     */
-    @JsonProperty("iteration_configuration") val iterationConfiguration: ProjectsV2FieldIterationConfiguration
+    /** The configuration for iteration fields. */
+    @JsonProperty("iteration_configuration")
+    val iterationConfiguration: ProjectsV2FieldIterationConfiguration,
 ) : SdkResource(), ProjectsAddFieldForOrgBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForOrgBodyIterationDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForOrgBodyIterationDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForOrgBodyIterationDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,7 +117,8 @@ class ProjectsAddFieldForOrgBodyIterationDataTypeEnum private constructor(
         @JvmField val ITERATION = ProjectsAddFieldForOrgBodyIterationDataTypeEnum("iteration")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForOrgBodyIterationDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddFieldForOrgBodyIterationDataTypeEnum(value)
     }
 }
 
@@ -141,33 +132,43 @@ sealed interface ProjectsAddFieldForOrgBody {
         ): ProjectsAddFieldForOrgBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ProjectsAddFieldForOrgBodyOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ProjectsAddFieldForOrgBody>> = listOf(
-                ProjectsAddFieldForOrgBodyWithIssueFieldId::class.java,
-                ProjectsAddFieldForOrgBodyWithDataTypeText::class.java,
-                ProjectsAddFieldForOrgBodySingleSelect::class.java,
-                ProjectsAddFieldForOrgBodyIteration::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ProjectsAddFieldForOrgBodyOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ProjectsAddFieldForOrgBody>> =
+                listOf(
+                    ProjectsAddFieldForOrgBodyWithIssueFieldId::class.java,
+                    ProjectsAddFieldForOrgBodyWithDataTypeText::class.java,
+                    ProjectsAddFieldForOrgBodySingleSelect::class.java,
+                    ProjectsAddFieldForOrgBodyIteration::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsAddFieldForOrgBody::class.java,
-                    "no ProjectsAddFieldForOrgBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsAddFieldForOrgBody::class.java,
+                        "no ProjectsAddFieldForOrgBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ProjectsAddFieldForOrgBodyOwnedTypes: List<Pair<List<String>, Class<out ProjectsAddFieldForOrgBody>>> =
+internal val ProjectsAddFieldForOrgBodyOwnedTypes:
+    List<Pair<List<String>, Class<out ProjectsAddFieldForOrgBody>>> =
     listOf(
-    listOf("issue_field_id") to ProjectsAddFieldForOrgBodyWithIssueFieldId::class.java,
-    listOf("single_select_options") to ProjectsAddFieldForOrgBodySingleSelect::class.java,
-    listOf("iteration_configuration") to ProjectsAddFieldForOrgBodyIteration::class.java,
-)
+        listOf("issue_field_id") to ProjectsAddFieldForOrgBodyWithIssueFieldId::class.java,
+        listOf("single_select_options") to ProjectsAddFieldForOrgBodySingleSelect::class.java,
+        listOf("iteration_configuration") to ProjectsAddFieldForOrgBodyIteration::class.java,
+    )

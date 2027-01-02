@@ -25,24 +25,36 @@ sealed interface WebhookDeploymentStatusCreatedDeploymentPayload {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookDeploymentStatusCreatedDeploymentPayload::class.java,
-                    "no WebhookDeploymentStatusCreatedDeploymentPayload branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookDeploymentStatusCreatedDeploymentPayload::class.java,
+                        "no WebhookDeploymentStatusCreatedDeploymentPayload branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookDeploymentStatusCreatedDeploymentPayload
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookDeploymentStatusCreatedDeploymentPayload
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : WebhookDeploymentStatusCreatedDeploymentPayload
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookDeploymentStatusCreatedDeploymentPayload
 
     companion object {
         fun of(value: String): WebhookDeploymentStatusCreatedDeploymentPayload = StringValue(value)
-        fun of(value: Map<String, Any>): WebhookDeploymentStatusCreatedDeploymentPayload = MapValue(value)
+
+        fun of(value: Map<String, Any>): WebhookDeploymentStatusCreatedDeploymentPayload =
+            MapValue(value)
     }
 }

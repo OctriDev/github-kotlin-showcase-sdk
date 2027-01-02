@@ -18,24 +18,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsGetActionsCacheListOperation {
     /**
-     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param ref The full Git reference for narrowing down the cache. The `ref` for
-     *   a branch should be formatted as `refs/heads/<branch name>`. To reference a
-     *   pull request use `refs/pull/<number>/merge`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The full Git reference for narrowing down the cache. The `ref` for a branch should
+     *   be formatted as `refs/heads/<branch name>`. To reference a pull request use
+     *   `refs/pull/<number>/merge`.
      * @param key An explicit key or prefix for identifying the cache
-     * @param sort The property to sort the results by. `created_at` means when the
-     *   cache was created. `last_accessed_at` means when the cache was last accessed.
-     *   `size_in_bytes` is the size of the cache in bytes.
+     * @param sort The property to sort the results by. `created_at` means when the cache was
+     *   created. `last_accessed_at` means when the cache was last accessed. `size_in_bytes` is the
+     *   size of the cache in bytes.
      * @param direction The direction to sort the results by.
      */
     suspend fun actionsGetActionsCacheList(
@@ -48,24 +47,26 @@ internal object ActionsGetActionsCacheListOperation {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheList {
         return actionsGetActionsCacheListWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            ref,
-            key,
-            sort,
-            direction,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                ref,
+                key,
+                sort,
+                direction,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheList], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsGetActionsCacheList], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetActionsCacheListWithRawResponse(
         clientConfig: ClientConfig,
@@ -77,7 +78,7 @@ internal object ActionsGetActionsCacheListOperation {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheList> {
         return SdkClient.request<ActionsCacheList>(
             SdkClient.RequestSpec(
@@ -85,39 +86,39 @@ internal object ActionsGetActionsCacheListOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/caches",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "ref" to SdkClient.queryValue(ref),
-                    "key" to SdkClient.queryValue(key),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "ref" to SdkClient.queryValue(ref),
+                        "key" to SdkClient.queryValue(key),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                    ),
                 operationId = "actionsGetActionsCacheList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param ref The full Git reference for narrowing down the cache. The `ref` for
-     *   a branch should be formatted as `refs/heads/<branch name>`. To reference a
-     *   pull request use `refs/pull/<number>/merge`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The full Git reference for narrowing down the cache. The `ref` for a branch should
+     *   be formatted as `refs/heads/<branch name>`. To reference a pull request use
+     *   `refs/pull/<number>/merge`.
      * @param key An explicit key or prefix for identifying the cache
-     * @param sort The property to sort the results by. `created_at` means when the
-     *   cache was created. `last_accessed_at` means when the cache was last accessed.
-     *   `size_in_bytes` is the size of the cache in bytes.
+     * @param sort The property to sort the results by. `created_at` means when the cache was
+     *   created. `last_accessed_at` means when the cache was last accessed. `size_in_bytes` is the
+     *   size of the cache in bytes.
      * @param direction The direction to sort the results by.
      */
     fun actionsGetActionsCacheListPaginated(
@@ -130,7 +131,7 @@ internal object ActionsGetActionsCacheListOperation {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsCacheListActionsCachesItem> =
         sdkItems(
             actionsGetActionsCacheListPages(
@@ -143,7 +144,7 @@ internal object ActionsGetActionsCacheListOperation {
                 key,
                 sort,
                 direction,
-                options
+                options,
             )
         )
 
@@ -158,43 +159,44 @@ internal object ActionsGetActionsCacheListOperation {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ActionsCacheList, ActionsCacheListActionsCachesItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsGetActionsCacheList(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            count,
-            ref,
-            key,
-            sort,
-            direction,
-            options
-        )
-        val found = answer.actionsCaches.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ActionsCacheList, ActionsCacheListActionsCachesItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsGetActionsCacheList(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    ref,
+                    key,
+                    sort,
+                    direction,
+                    options,
+                )
+            val found = answer.actionsCaches.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsDeleteActionsCacheByKeyOperation {
     /**
-     * Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches
-     * that match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to caches
-     * that match both the provided key and the Git ref. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By
+     * default, all caches that match the provided key are deleted, but you can optionally provide a
+     * Git ref to restrict deletions to caches that match both the provided key and the Git ref.
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param key A key for identifying the cache.
-     * @param ref The full Git reference for narrowing down the cache. The `ref` for
-     *   a branch should be formatted as `refs/heads/<branch name>`. To reference a
-     *   pull request use `refs/pull/<number>/merge`.
+     * @param ref The full Git reference for narrowing down the cache. The `ref` for a branch should
+     *   be formatted as `refs/heads/<branch name>`. To reference a pull request use
+     *   `refs/pull/<number>/merge`.
      */
     suspend fun actionsDeleteActionsCacheByKey(
         clientConfig: ClientConfig,
@@ -202,14 +204,22 @@ internal object ActionsDeleteActionsCacheByKeyOperation {
         repo: String,
         key: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheList {
-        return actionsDeleteActionsCacheByKeyWithRawResponse(clientConfig, owner, repo, key, ref, options).data
+        return actionsDeleteActionsCacheByKeyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                key,
+                ref,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteActionsCacheByKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteActionsCacheByKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteActionsCacheByKeyWithRawResponse(
         clientConfig: ClientConfig,
@@ -217,7 +227,7 @@ internal object ActionsDeleteActionsCacheByKeyOperation {
         repo: String,
         key: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheList> {
         return SdkClient.request<ActionsCacheList>(
             SdkClient.RequestSpec(
@@ -225,9 +235,10 @@ internal object ActionsDeleteActionsCacheByKeyOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/caches",
                 config = clientConfig,
-                query = mapOf("key" to SdkClient.queryValue(key), "ref" to SdkClient.queryValue(ref)),
+                query =
+                    mapOf("key" to SdkClient.queryValue(key), "ref" to SdkClient.queryValue(ref)),
                 operationId = "actionsDeleteActionsCacheByKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -235,13 +246,12 @@ internal object ActionsDeleteActionsCacheByKeyOperation {
 
 internal object ActionsDeleteActionsCacheByIdOperation {
     /**
-     * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param cacheId The unique identifier of the GitHub Actions cache.
      */
     suspend fun actionsDeleteActionsCacheById(
@@ -249,21 +259,28 @@ internal object ActionsDeleteActionsCacheByIdOperation {
         owner: String,
         repo: String,
         cacheId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteActionsCacheByIdWithRawResponse(clientConfig, owner, repo, cacheId, options).data
+        return actionsDeleteActionsCacheByIdWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                cacheId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteActionsCacheById], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteActionsCacheById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteActionsCacheByIdWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         cacheId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -274,7 +291,7 @@ internal object ActionsDeleteActionsCacheByIdOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteActionsCacheById",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

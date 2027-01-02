@@ -19,27 +19,31 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListOrgRolesOperation {
     /**
-     * Lists the organization roles available in this organization. For more information on organization roles, see
-     * "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for
-     * the organization. - An organization member (or a member of a team) assigned a custom organization role that
-     * includes the **View organization roles** (`read_organization_custom_org_role`) permission. For more information,
-     * see "Permissions for organization…
+     * Lists the organization roles available in this organization. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, the authenticated
+     * user must be one of: - An administrator for the organization. - An organization member (or a
+     * member of a team) assigned a custom organization role that includes the **View organization
+     * roles** (`read_organization_custom_org_role`) permission. For more information, see
+     * "Permissions for organization…
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsListOrgRoles(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListOrgRolesResponse {
         return orgsListOrgRolesWithRawResponse(clientConfig, org, options).data
     }
 
-    /** [orgsListOrgRoles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListOrgRoles], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsListOrgRolesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListOrgRolesResponse> {
         return SdkClient.request<Orgs.OrgsListOrgRolesResponse>(
             SdkClient.RequestSpec(
@@ -48,7 +52,8 @@ internal object OrgsListOrgRolesOperation {
                 config = clientConfig,
                 operationId = "orgsListOrgRoles",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -56,9 +61,10 @@ internal object OrgsListOrgRolesOperation {
 
 internal object OrgsRevokeAllOrgRolesTeamOperation {
     /**
-     * Removes all assigned organization roles from a team. For more information on organization roles, see "Using
-     * organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes all assigned organization roles from a team. For more information on organization
+     * roles, see "Using organization roles." The authenticated user must be an administrator for
+     * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -67,19 +73,20 @@ internal object OrgsRevokeAllOrgRolesTeamOperation {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsRevokeAllOrgRolesTeamWithRawResponse(clientConfig, org, teamSlug, options).data
     }
 
     /**
-     * [orgsRevokeAllOrgRolesTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsRevokeAllOrgRolesTeam], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsRevokeAllOrgRolesTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -89,7 +96,7 @@ internal object OrgsRevokeAllOrgRolesTeamOperation {
                 config = clientConfig,
                 operationId = "orgsRevokeAllOrgRolesTeam",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -97,9 +104,10 @@ internal object OrgsRevokeAllOrgRolesTeamOperation {
 
 internal object OrgsAssignTeamToOrgRoleOperation {
     /**
-     * Assigns an organization role to a team in an organization. For more information on organization roles, see "Using
-     * organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Assigns an organization role to a team in an organization. For more information on
+     * organization roles, see "Using organization roles." The authenticated user must be an
+     * administrator for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -110,20 +118,22 @@ internal object OrgsAssignTeamToOrgRoleOperation {
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsAssignTeamToOrgRoleWithRawResponse(clientConfig, org, teamSlug, roleId, options).data
+        return orgsAssignTeamToOrgRoleWithRawResponse(clientConfig, org, teamSlug, roleId, options)
+            .data
     }
 
     /**
-     * [orgsAssignTeamToOrgRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsAssignTeamToOrgRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsAssignTeamToOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -134,7 +144,7 @@ internal object OrgsAssignTeamToOrgRoleOperation {
                 config = clientConfig,
                 operationId = "orgsAssignTeamToOrgRole",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -142,9 +152,10 @@ internal object OrgsAssignTeamToOrgRoleOperation {
 
 internal object OrgsRevokeOrgRoleTeamOperation {
     /**
-     * Removes an organization role from a team. For more information on organization roles, see "Using organization
-     * roles." The authenticated user must be an administrator for the organization to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes an organization role from a team. For more information on organization roles, see
+     * "Using organization roles." The authenticated user must be an administrator for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -155,18 +166,22 @@ internal object OrgsRevokeOrgRoleTeamOperation {
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsRevokeOrgRoleTeamWithRawResponse(clientConfig, org, teamSlug, roleId, options).data
+        return orgsRevokeOrgRoleTeamWithRawResponse(clientConfig, org, teamSlug, roleId, options)
+            .data
     }
 
-    /** [orgsRevokeOrgRoleTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsRevokeOrgRoleTeam], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsRevokeOrgRoleTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -177,7 +192,7 @@ internal object OrgsRevokeOrgRoleTeamOperation {
                 config = clientConfig,
                 operationId = "orgsRevokeOrgRoleTeam",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -185,9 +200,10 @@ internal object OrgsRevokeOrgRoleTeamOperation {
 
 internal object OrgsRevokeAllOrgRolesUserOperation {
     /**
-     * Revokes all assigned organization roles from a user. For more information on organization roles, see "Using
-     * organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Revokes all assigned organization roles from a user. For more information on organization
+     * roles, see "Using organization roles." The authenticated user must be an administrator for
+     * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -196,19 +212,20 @@ internal object OrgsRevokeAllOrgRolesUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsRevokeAllOrgRolesUserWithRawResponse(clientConfig, org, username, options).data
     }
 
     /**
-     * [orgsRevokeAllOrgRolesUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsRevokeAllOrgRolesUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsRevokeAllOrgRolesUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -218,7 +235,7 @@ internal object OrgsRevokeAllOrgRolesUserOperation {
                 config = clientConfig,
                 operationId = "orgsRevokeAllOrgRolesUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -226,9 +243,10 @@ internal object OrgsRevokeAllOrgRolesUserOperation {
 
 internal object OrgsAssignUserToOrgRoleOperation {
     /**
-     * Assigns an organization role to a member of an organization. For more information on organization roles, see
-     * "Using organization roles." The authenticated user must be an administrator for the organization to use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Assigns an organization role to a member of an organization. For more information on
+     * organization roles, see "Using organization roles." The authenticated user must be an
+     * administrator for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -239,20 +257,22 @@ internal object OrgsAssignUserToOrgRoleOperation {
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsAssignUserToOrgRoleWithRawResponse(clientConfig, org, username, roleId, options).data
+        return orgsAssignUserToOrgRoleWithRawResponse(clientConfig, org, username, roleId, options)
+            .data
     }
 
     /**
-     * [orgsAssignUserToOrgRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsAssignUserToOrgRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsAssignUserToOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -263,7 +283,7 @@ internal object OrgsAssignUserToOrgRoleOperation {
                 config = clientConfig,
                 operationId = "orgsAssignUserToOrgRole",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -271,9 +291,10 @@ internal object OrgsAssignUserToOrgRoleOperation {
 
 internal object OrgsRevokeOrgRoleUserOperation {
     /**
-     * Remove an organization role from a user. For more information on organization roles, see "Using organization
-     * roles." The authenticated user must be an administrator for the organization to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Remove an organization role from a user. For more information on organization roles, see
+     * "Using organization roles." The authenticated user must be an administrator for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -284,18 +305,22 @@ internal object OrgsRevokeOrgRoleUserOperation {
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsRevokeOrgRoleUserWithRawResponse(clientConfig, org, username, roleId, options).data
+        return orgsRevokeOrgRoleUserWithRawResponse(clientConfig, org, username, roleId, options)
+            .data
     }
 
-    /** [orgsRevokeOrgRoleUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsRevokeOrgRoleUser], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsRevokeOrgRoleUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -306,7 +331,7 @@ internal object OrgsRevokeOrgRoleUserOperation {
                 config = clientConfig,
                 operationId = "orgsRevokeOrgRoleUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -314,11 +339,12 @@ internal object OrgsRevokeOrgRoleUserOperation {
 
 internal object OrgsGetOrgRoleOperation {
     /**
-     * Gets an organization role that is available to this organization. For more information on organization roles, see
-     * "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for
-     * the organization. - An organization member (or a member of a team) assigned a custom organization role that
-     * includes the **View organization roles** (`read_organization_custom_org_role`) permission. For more information,
-     * see "Permissions for…
+     * Gets an organization role that is available to this organization. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, the authenticated
+     * user must be one of: - An administrator for the organization. - An organization member (or a
+     * member of a team) assigned a custom organization role that includes the **View organization
+     * roles** (`read_organization_custom_org_role`) permission. For more information, see
+     * "Permissions for…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param roleId The unique identifier of the role.
@@ -327,17 +353,20 @@ internal object OrgsGetOrgRoleOperation {
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationRole {
         return orgsGetOrgRoleWithRawResponse(clientConfig, org, roleId, options).data
     }
 
-    /** [orgsGetOrgRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsGetOrgRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsGetOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationRole> {
         return SdkClient.request<OrganizationRole>(
             SdkClient.RequestSpec(
@@ -347,7 +376,8 @@ internal object OrgsGetOrgRoleOperation {
                 config = clientConfig,
                 operationId = "orgsGetOrgRole",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -355,16 +385,17 @@ internal object OrgsGetOrgRoleOperation {
 
 internal object OrgsListOrgRoleTeamsOperation {
     /**
-     * Lists the teams that are assigned to an organization role. For more information on organization roles, see "Using
-     * organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the teams that are assigned to an organization role. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, you must be an
+     * administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param roleId The unique identifier of the role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListOrgRoleTeams(
         clientConfig: ClientConfig,
@@ -372,19 +403,30 @@ internal object OrgsListOrgRoleTeamsOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamRoleAssignment> {
-        return orgsListOrgRoleTeamsWithRawResponse(clientConfig, org, roleId, perPage, page, options).data
+        return orgsListOrgRoleTeamsWithRawResponse(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [orgsListOrgRoleTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListOrgRoleTeams], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsListOrgRoleTeamsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamRoleAssignment>> {
         return SdkClient.request<List<TeamRoleAssignment>>(
             SdkClient.RequestSpec(
@@ -392,24 +434,29 @@ internal object OrgsListOrgRoleTeamsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/organization-roles" +
                     "/${SdkClient.encodePathSegment(roleId, name = "role_id")}/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListOrgRoleTeams",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the teams that are assigned to an organization role. For more information on organization roles, see "Using
-     * organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the teams that are assigned to an organization role. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, you must be an
+     * administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param roleId The unique identifier of the role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListOrgRoleTeamsPaginated(
         clientConfig: ClientConfig,
@@ -417,7 +464,7 @@ internal object OrgsListOrgRoleTeamsOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamRoleAssignment> =
         sdkItems(orgsListOrgRoleTeamsPages(clientConfig, org, roleId, perPage, page, options))
 
@@ -428,28 +475,30 @@ internal object OrgsListOrgRoleTeamsOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<TeamRoleAssignment>, TeamRoleAssignment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListOrgRoleTeams(clientConfig, org, roleId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<TeamRoleAssignment>, TeamRoleAssignment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListOrgRoleTeams(clientConfig, org, roleId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsListOrgRoleUsersOperation {
     /**
-     * Lists organization members that are assigned to an organization role. For more information on organization roles,
-     * see "Using organization roles." To use this endpoint, you must be an administrator for the organization. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists organization members that are assigned to an organization role. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, you must be an
+     * administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param roleId The unique identifier of the role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListOrgRoleUsers(
         clientConfig: ClientConfig,
@@ -457,19 +506,30 @@ internal object OrgsListOrgRoleUsersOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserRoleAssignment> {
-        return orgsListOrgRoleUsersWithRawResponse(clientConfig, org, roleId, perPage, page, options).data
+        return orgsListOrgRoleUsersWithRawResponse(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [orgsListOrgRoleUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListOrgRoleUsers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsListOrgRoleUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserRoleAssignment>> {
         return SdkClient.request<List<UserRoleAssignment>>(
             SdkClient.RequestSpec(
@@ -477,24 +537,29 @@ internal object OrgsListOrgRoleUsersOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/organization-roles" +
                     "/${SdkClient.encodePathSegment(roleId, name = "role_id")}/users",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListOrgRoleUsers",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists organization members that are assigned to an organization role. For more information on organization roles,
-     * see "Using organization roles." To use this endpoint, you must be an administrator for the organization. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists organization members that are assigned to an organization role. For more information on
+     * organization roles, see "Using organization roles." To use this endpoint, you must be an
+     * administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param roleId The unique identifier of the role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListOrgRoleUsersPaginated(
         clientConfig: ClientConfig,
@@ -502,7 +567,7 @@ internal object OrgsListOrgRoleUsersOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserRoleAssignment> =
         sdkItems(orgsListOrgRoleUsersPages(clientConfig, org, roleId, perPage, page, options))
 
@@ -513,12 +578,13 @@ internal object OrgsListOrgRoleUsersOperation {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<UserRoleAssignment>, UserRoleAssignment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListOrgRoleUsers(clientConfig, org, roleId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<UserRoleAssignment>, UserRoleAssignment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListOrgRoleUsers(clientConfig, org, roleId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

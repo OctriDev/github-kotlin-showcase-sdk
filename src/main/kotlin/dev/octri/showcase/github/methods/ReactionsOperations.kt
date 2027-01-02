@@ -29,17 +29,16 @@ internal object ReactionsListForCommitCommentOperation {
     /**
      * List the reactions to a commit comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a commit comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   commit comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reactionsListForCommitComment(
         clientConfig: ClientConfig,
@@ -49,23 +48,24 @@ internal object ReactionsListForCommitCommentOperation {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return reactionsListForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsListForCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsListForCommitComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsListForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -75,7 +75,7 @@ internal object ReactionsListForCommitCommentOperation {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> {
         return SdkClient.request<List<Reaction>>(
             SdkClient.RequestSpec(
@@ -84,14 +84,15 @@ internal object ReactionsListForCommitCommentOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/comments" +
                     "/${SdkClient.encodePathSegment(commentId, name = "comment_id")}/reactions",
                 config = clientConfig,
-                query = mapOf(
-                    "content" to SdkClient.queryValue(content),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "content" to SdkClient.queryValue(content),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reactionsListForCommitComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -99,17 +100,16 @@ internal object ReactionsListForCommitCommentOperation {
     /**
      * List the reactions to a commit comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a commit comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   commit comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reactionsListForCommitCommentPaginated(
         clientConfig: ClientConfig,
@@ -119,10 +119,19 @@ internal object ReactionsListForCommitCommentOperation {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
         sdkItems(
-            reactionsListForCommitCommentPages(clientConfig, owner, repo, commentId, content, perPage, page, options)
+            reactionsListForCommitCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [reactionsListForCommitCommentPaginated], each with the answer it came in. */
@@ -134,34 +143,35 @@ internal object ReactionsListForCommitCommentOperation {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Reaction>, Reaction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reactionsListForCommitComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Reaction>, Reaction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reactionsListForCommitComment(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReactionsCreateForCommitCommentOperation {
     /**
-     * Create a reaction to a commit comment. A response with an HTTP `200` status means that you already added the
-     * reaction type to this commit comment.
+     * Create a reaction to a commit comment. A response with an HTTP `200` status means that you
+     * already added the reaction type to this commit comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param content The reaction type to add to the commit comment.
      */
@@ -171,21 +181,22 @@ internal object ReactionsCreateForCommitCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForCommitCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return reactionsCreateForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsCreateForCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsCreateForCommitComment], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reactionsCreateForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -193,7 +204,7 @@ internal object ReactionsCreateForCommitCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForCommitCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> {
         return SdkClient.request<Reaction>(
             SdkClient.RequestSpec(
@@ -205,7 +216,7 @@ internal object ReactionsCreateForCommitCommentOperation {
                 body = SdkClient.bodyMap("content" to content),
                 operationId = "reactionsCreateForCommitComment",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -214,13 +225,12 @@ internal object ReactionsCreateForCommitCommentOperation {
 internal object ReactionsDeleteForCommitCommentOperation {
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a \[commit
-     * comment.
+     * > /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to a \[commit comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param reactionId The unique identifier of the reaction.
      */
@@ -230,21 +240,22 @@ internal object ReactionsDeleteForCommitCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reactionsDeleteForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsDeleteForCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsDeleteForCommitComment], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reactionsDeleteForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -252,7 +263,7 @@ internal object ReactionsDeleteForCommitCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -264,7 +275,7 @@ internal object ReactionsDeleteForCommitCommentOperation {
                 config = clientConfig,
                 operationId = "reactionsDeleteForCommitComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -274,17 +285,16 @@ internal object ReactionsListForIssueCommentOperation {
     /**
      * List the reactions to an issue comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to an issue comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to
+     *   an issue comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reactionsListForIssueComment(
         clientConfig: ClientConfig,
@@ -294,23 +304,24 @@ internal object ReactionsListForIssueCommentOperation {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return reactionsListForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsListForIssueComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsListForIssueComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsListForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -320,7 +331,7 @@ internal object ReactionsListForIssueCommentOperation {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> {
         return SdkClient.request<List<Reaction>>(
             SdkClient.RequestSpec(
@@ -329,14 +340,15 @@ internal object ReactionsListForIssueCommentOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues/comments" +
                     "/${SdkClient.encodePathSegment(commentId, name = "comment_id")}/reactions",
                 config = clientConfig,
-                query = mapOf(
-                    "content" to SdkClient.queryValue(content),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "content" to SdkClient.queryValue(content),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reactionsListForIssueComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -344,17 +356,16 @@ internal object ReactionsListForIssueCommentOperation {
     /**
      * List the reactions to an issue comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to an issue comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to
+     *   an issue comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reactionsListForIssueCommentPaginated(
         clientConfig: ClientConfig,
@@ -364,10 +375,19 @@ internal object ReactionsListForIssueCommentOperation {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
         sdkItems(
-            reactionsListForIssueCommentPages(clientConfig, owner, repo, commentId, content, perPage, page, options)
+            reactionsListForIssueCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [reactionsListForIssueCommentPaginated], each with the answer it came in. */
@@ -379,25 +399,35 @@ internal object ReactionsListForIssueCommentOperation {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Reaction>, Reaction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reactionsListForIssueComment(clientConfig, owner, repo, commentId, content, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Reaction>, Reaction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reactionsListForIssueComment(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReactionsCreateForIssueCommentOperation {
     /**
-     * Create a reaction to an issue comment. A response with an HTTP `200` status means that you already added the
-     * reaction type to this issue comment.
+     * Create a reaction to an issue comment. A response with an HTTP `200` status means that you
+     * already added the reaction type to this issue comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param content The reaction type to add to the issue comment.
      */
@@ -407,21 +437,22 @@ internal object ReactionsCreateForIssueCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForIssueCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return reactionsCreateForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsCreateForIssueComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsCreateForIssueComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsCreateForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -429,7 +460,7 @@ internal object ReactionsCreateForIssueCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForIssueCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> {
         return SdkClient.request<Reaction>(
             SdkClient.RequestSpec(
@@ -441,7 +472,7 @@ internal object ReactionsCreateForIssueCommentOperation {
                 body = SdkClient.bodyMap("content" to content),
                 operationId = "reactionsCreateForIssueComment",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -449,14 +480,13 @@ internal object ReactionsCreateForIssueCommentOperation {
 
 internal object ReactionsDeleteForIssueCommentOperation {
     /**
-     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an \[issue
-     * comment.
+     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+     * > delete /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`.
+     * > Delete a reaction to an \[issue comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param reactionId The unique identifier of the reaction.
      */
@@ -466,21 +496,22 @@ internal object ReactionsDeleteForIssueCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reactionsDeleteForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsDeleteForIssueComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reactionsDeleteForIssueComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsDeleteForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -488,7 +519,7 @@ internal object ReactionsDeleteForIssueCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -500,7 +531,7 @@ internal object ReactionsDeleteForIssueCommentOperation {
                 config = clientConfig,
                 operationId = "reactionsDeleteForIssueComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -508,22 +539,22 @@ internal object ReactionsDeleteForIssueCommentOperation {
 
 internal object ReactionsListForIssueOperation {
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      *
      * List the reactions to an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to an issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to
+     *   an issue.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reactionsListForIssue(
         clientConfig: ClientConfig,
@@ -533,21 +564,25 @@ internal object ReactionsListForIssueOperation {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return reactionsListForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            content,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reactionsListForIssue], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reactionsListForIssue], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reactionsListForIssueWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -556,7 +591,7 @@ internal object ReactionsListForIssueOperation {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> {
         return SdkClient.request<List<Reaction>>(
             SdkClient.RequestSpec(
@@ -565,35 +600,36 @@ internal object ReactionsListForIssueOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/reactions",
                 config = clientConfig,
-                query = mapOf(
-                    "content" to SdkClient.queryValue(content),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "content" to SdkClient.queryValue(content),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reactionsListForIssue",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "410" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      *
      * List the reactions to an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to an issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to
+     *   an issue.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reactionsListForIssuePaginated(
         clientConfig: ClientConfig,
@@ -603,9 +639,20 @@ internal object ReactionsListForIssueOperation {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        sdkItems(reactionsListForIssuePages(clientConfig, owner, repo, issueNumber, content, perPage, page, options))
+        sdkItems(
+            reactionsListForIssuePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [reactionsListForIssuePaginated], each with the answer it came in. */
     fun reactionsListForIssuePages(
@@ -616,25 +663,35 @@ internal object ReactionsListForIssueOperation {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Reaction>, Reaction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reactionsListForIssue(clientConfig, owner, repo, issueNumber, content, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Reaction>, Reaction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reactionsListForIssue(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    content,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReactionsCreateForIssueOperation {
     /**
-     * Create a reaction to an issue. A response with an HTTP `200` status means that you already added the reaction
-     * type to this issue.
+     * Create a reaction to an issue. A response with an HTTP `200` status means that you already
+     * added the reaction type to this issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param content The reaction type to add to the issue.
      */
@@ -644,13 +701,22 @@ internal object ReactionsCreateForIssueOperation {
         repo: String,
         issueNumber: Long,
         content: ReactionsCreateForIssueContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
-        return reactionsCreateForIssueWithRawResponse(clientConfig, owner, repo, issueNumber, content, options).data
+        return reactionsCreateForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsCreateForIssue], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reactionsCreateForIssue], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsCreateForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -658,7 +724,7 @@ internal object ReactionsCreateForIssueOperation {
         repo: String,
         issueNumber: Long,
         content: ReactionsCreateForIssueContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> {
         return SdkClient.request<Reaction>(
             SdkClient.RequestSpec(
@@ -670,7 +736,7 @@ internal object ReactionsCreateForIssueOperation {
                 body = SdkClient.bodyMap("content" to content),
                 operationId = "reactionsCreateForIssue",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -679,12 +745,12 @@ internal object ReactionsCreateForIssueOperation {
 internal object ReactionsDeleteForIssueOperation {
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an \[issue.
+     * > /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a
+     * > reaction to an \[issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param reactionId The unique identifier of the reaction.
      */
@@ -694,13 +760,22 @@ internal object ReactionsDeleteForIssueOperation {
         repo: String,
         issueNumber: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reactionsDeleteForIssueWithRawResponse(clientConfig, owner, repo, issueNumber, reactionId, options).data
+        return reactionsDeleteForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                reactionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsDeleteForIssue], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reactionsDeleteForIssue], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsDeleteForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -708,7 +783,7 @@ internal object ReactionsDeleteForIssueOperation {
         repo: String,
         issueNumber: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -720,7 +795,7 @@ internal object ReactionsDeleteForIssueOperation {
                 config = clientConfig,
                 operationId = "reactionsDeleteForIssue",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -730,17 +805,16 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
     /**
      * List the reactions to a pull request review comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a pull request review comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   pull request review comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reactionsListForPullRequestReviewComment(
         clientConfig: ClientConfig,
@@ -750,23 +824,24 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return reactionsListForPullRequestReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsListForPullRequestReviewComment], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reactionsListForPullRequestReviewComment], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reactionsListForPullRequestReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -776,7 +851,7 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> {
         return SdkClient.request<List<Reaction>>(
             SdkClient.RequestSpec(
@@ -785,14 +860,15 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls/comments" +
                     "/${SdkClient.encodePathSegment(commentId, name = "comment_id")}/reactions",
                 config = clientConfig,
-                query = mapOf(
-                    "content" to SdkClient.queryValue(content),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "content" to SdkClient.queryValue(content),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reactionsListForPullRequestReviewComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -800,17 +876,16 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
     /**
      * List the reactions to a pull request review comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a pull request review comment.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   pull request review comment.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reactionsListForPullRequestReviewCommentPaginated(
         clientConfig: ClientConfig,
@@ -820,7 +895,7 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
         sdkItems(
             reactionsListForPullRequestReviewCommentPages(
@@ -831,11 +906,14 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
                 content,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
-    /** The pages of [reactionsListForPullRequestReviewCommentPaginated], each with the answer it came in. */
+    /**
+     * The pages of [reactionsListForPullRequestReviewCommentPaginated], each with the answer it
+     * came in.
+     */
     fun reactionsListForPullRequestReviewCommentPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -844,34 +922,35 @@ internal object ReactionsListForPullRequestReviewCommentOperation {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Reaction>, Reaction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reactionsListForPullRequestReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Reaction>, Reaction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reactionsListForPullRequestReviewComment(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReactionsCreateForPullRequestReviewCommentOperation {
     /**
-     * Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
-     * added the reaction type to this pull request review comment.
+     * Create a reaction to a pull request review comment. A response with an HTTP `200` status
+     * means that you already added the reaction type to this pull request review comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param content The reaction type to add to the pull request review comment.
      */
@@ -881,21 +960,22 @@ internal object ReactionsCreateForPullRequestReviewCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return reactionsCreateForPullRequestReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsCreateForPullRequestReviewComment], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reactionsCreateForPullRequestReviewComment], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reactionsCreateForPullRequestReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -903,7 +983,7 @@ internal object ReactionsCreateForPullRequestReviewCommentOperation {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> {
         return SdkClient.request<Reaction>(
             SdkClient.RequestSpec(
@@ -915,7 +995,7 @@ internal object ReactionsCreateForPullRequestReviewCommentOperation {
                 body = SdkClient.bodyMap("content" to content),
                 operationId = "reactionsCreateForPullRequestReviewComment",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -924,13 +1004,12 @@ internal object ReactionsCreateForPullRequestReviewCommentOperation {
 internal object ReactionsDeleteForPullRequestCommentOperation {
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a \[pull
-     * request review comment.
+     * > /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a
+     * > reaction to a \[pull request review comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param reactionId The unique identifier of the reaction.
      */
@@ -940,21 +1019,22 @@ internal object ReactionsDeleteForPullRequestCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reactionsDeleteForPullRequestCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsDeleteForPullRequestComment], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reactionsDeleteForPullRequestComment], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reactionsDeleteForPullRequestCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -962,7 +1042,7 @@ internal object ReactionsDeleteForPullRequestCommentOperation {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -974,7 +1054,7 @@ internal object ReactionsDeleteForPullRequestCommentOperation {
                 config = clientConfig,
                 operationId = "reactionsDeleteForPullRequestComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -984,17 +1064,16 @@ internal object ReactionsListForReleaseOperation {
     /**
      * List the reactions to a release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a release.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reactionsListForRelease(
         clientConfig: ClientConfig,
@@ -1004,22 +1083,24 @@ internal object ReactionsListForReleaseOperation {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return reactionsListForReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsListForRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reactionsListForRelease], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsListForReleaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1029,7 +1110,7 @@ internal object ReactionsListForReleaseOperation {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> {
         return SdkClient.request<List<Reaction>>(
             SdkClient.RequestSpec(
@@ -1038,14 +1119,15 @@ internal object ReactionsListForReleaseOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases" +
                     "/${SdkClient.encodePathSegment(releaseId, name = "release_id")}/reactions",
                 config = clientConfig,
-                query = mapOf(
-                    "content" to SdkClient.queryValue(content),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "content" to SdkClient.queryValue(content),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reactionsListForRelease",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -1053,17 +1135,16 @@ internal object ReactionsListForReleaseOperation {
     /**
      * List the reactions to a release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
-     * @param content Returns a single reaction type. Omit this parameter to list all
-     *   reactions to a release.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param content Returns a single reaction type. Omit this parameter to list all reactions to a
+     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reactionsListForReleasePaginated(
         clientConfig: ClientConfig,
@@ -1073,9 +1154,20 @@ internal object ReactionsListForReleaseOperation {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        sdkItems(reactionsListForReleasePages(clientConfig, owner, repo, releaseId, content, perPage, page, options))
+        sdkItems(
+            reactionsListForReleasePages(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [reactionsListForReleasePaginated], each with the answer it came in. */
     fun reactionsListForReleasePages(
@@ -1086,25 +1178,35 @@ internal object ReactionsListForReleaseOperation {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Reaction>, Reaction>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reactionsListForRelease(clientConfig, owner, repo, releaseId, content, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Reaction>, Reaction>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reactionsListForRelease(
+                    clientConfig,
+                    owner,
+                    repo,
+                    releaseId,
+                    content,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReactionsCreateForReleaseOperation {
     /**
-     * Create a reaction to a release. A response with a `Status: 200 OK` means that you already added the reaction type
-     * to this release.
+     * Create a reaction to a release. A response with a `Status: 200 OK` means that you already
+     * added the reaction type to this release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      * @param content The reaction type to add to the release.
      */
@@ -1114,13 +1216,22 @@ internal object ReactionsCreateForReleaseOperation {
         repo: String,
         releaseId: Long,
         content: ReactionsCreateForReleaseContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
-        return reactionsCreateForReleaseWithRawResponse(clientConfig, owner, repo, releaseId, content, options).data
+        return reactionsCreateForReleaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsCreateForRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reactionsCreateForRelease], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsCreateForReleaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1128,7 +1239,7 @@ internal object ReactionsCreateForReleaseOperation {
         repo: String,
         releaseId: Long,
         content: ReactionsCreateForReleaseContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> {
         return SdkClient.request<Reaction>(
             SdkClient.RequestSpec(
@@ -1140,7 +1251,7 @@ internal object ReactionsCreateForReleaseOperation {
                 body = SdkClient.bodyMap("content" to content),
                 operationId = "reactionsCreateForRelease",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -1148,13 +1259,13 @@ internal object ReactionsCreateForReleaseOperation {
 
 internal object ReactionsDeleteForReleaseOperation {
     /**
-     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a \[release.
+     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+     * > delete /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a
+     * > reaction to a \[release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      * @param reactionId The unique identifier of the reaction.
      */
@@ -1164,13 +1275,22 @@ internal object ReactionsDeleteForReleaseOperation {
         repo: String,
         releaseId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reactionsDeleteForReleaseWithRawResponse(clientConfig, owner, repo, releaseId, reactionId, options).data
+        return reactionsDeleteForReleaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                reactionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reactionsDeleteForRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reactionsDeleteForRelease], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reactionsDeleteForReleaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1178,7 +1298,7 @@ internal object ReactionsDeleteForReleaseOperation {
         repo: String,
         releaseId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1190,7 +1310,7 @@ internal object ReactionsDeleteForReleaseOperation {
                 config = clientConfig,
                 operationId = "reactionsDeleteForRelease",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

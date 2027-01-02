@@ -15,28 +15,36 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(
     val url: String? = null,
     val branch: String? = null,
     val commit: String? = null,
-    val type: String? = null
+    val type: String? = null,
 ) : SdkResource(), WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
 
-@JsonDeserialize(using = WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue.Deserializer::class)
+@JsonDeserialize(
+    using = WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue.Deserializer::class
+)
 sealed interface WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue>() {
+    class Deserializer :
+        JsonDeserializer<WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue>> =
+            val objectTypes:
+                List<
+                    Class<out WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue>
+                > =
                 listOf(
-                WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject::class.java
-            )
+                    WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -45,29 +53,46 @@ sealed interface WebhookPackagePublishedPackagePackageVersionNugetMetadataItemVa
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue::class.java,
-                    "no WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue::class
+                            .java,
+                        "no WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
 
     companion object {
-        fun of(value: Boolean): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue = BooleanValue(value)
-        fun of(value: String): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue = StringValue(value)
-        fun of(value: Long): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue = LongValue(value)
+        fun of(value: Boolean): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue =
+            BooleanValue(value)
+
+        fun of(value: String): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue =
+            StringValue(value)
+
+        fun of(value: Long): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue =
+            LongValue(value)
     }
 }

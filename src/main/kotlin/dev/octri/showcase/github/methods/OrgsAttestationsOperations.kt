@@ -13,25 +13,25 @@ import dev.octri.showcase.github.models.OrgsDeleteAttestationsBulkBody
 
 internal object OrgsListAttestationsBulkOperation {
     /**
-     * List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
-     * organization. The collection of attestations returned by this endpoint is filtered according to the authenticated
-     * user's permissions; if the authenticated user cannot read a repository, the attestations associated with that
-     * repository will not be included in the response. In addition, when using a fine-grained access token the
-     * `attestations:read` permission is…
+     * List a collection of artifact attestations associated with any entry in a list of subject
+     * digests owned by an organization. The collection of attestations returned by this endpoint is
+     * filtered according to the authenticated user's permissions; if the authenticated user cannot
+     * read a repository, the attestations associated with that repository will not be included in
+     * the response. In addition, when using a fine-grained access token the `attestations:read`
+     * permission is…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param subjectDigests List of subject digests to fetch attestations for.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun orgsListAttestationsBulk(
         clientConfig: ClientConfig,
@@ -41,22 +41,24 @@ internal object OrgsListAttestationsBulkOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListAttestationsBulkResponse {
         return orgsListAttestationsBulkWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigests,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                org,
+                subjectDigests,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListAttestationsBulk], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListAttestationsBulk], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
@@ -66,26 +68,32 @@ internal object OrgsListAttestationsBulkOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListAttestationsBulkResponse> {
-        Validation.validateItems("subject_digests", subjectDigests, Validation.LengthOpts(min = 1, max = 1024))
+        Validation.validateItems(
+            "subject_digests",
+            subjectDigests,
+            Validation.LengthOpts(min = 1, max = 1024),
+        )
 
         return SdkClient.request<Orgs.OrgsListAttestationsBulkResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/attestations/bulk-list",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
-                body = SdkClient.bodyMap(
-                    "subject_digests" to subjectDigests,
-                    "predicate_type" to SdkClient.omitIfNull(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "subject_digests" to subjectDigests,
+                        "predicate_type" to SdkClient.omitIfNull(predicateType),
+                    ),
                 operationId = "orgsListAttestationsBulk",
-                options = options
+                options = options,
             )
         )
     }
@@ -93,9 +101,9 @@ internal object OrgsListAttestationsBulkOperation {
 
 internal object OrgsDeleteAttestationsBulkOperation {
     /**
-     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of
-     * `subject_digests` or `attestation_ids` to identify the attestations to remove, but not both. A 200 response
-     * confirms the bulk deletion request was processed.
+     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one
+     * of `subject_digests` or `attestation_ids` to identify the attestations to remove, but not
+     * both. A 200 response confirms the bulk deletion request was processed.
      *
      * Delete artifact attestations in bulk by either subject digests or unique ID.
      *
@@ -105,19 +113,20 @@ internal object OrgsDeleteAttestationsBulkOperation {
         clientConfig: ClientConfig,
         org: String,
         body: OrgsDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsDeleteAttestationsBulkWithRawResponse(clientConfig, org, body, options).data
     }
 
     /**
-     * [orgsDeleteAttestationsBulk], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsDeleteAttestationsBulk], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsDeleteAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         body: OrgsDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -129,7 +138,7 @@ internal object OrgsDeleteAttestationsBulkOperation {
                 operationId = "orgsDeleteAttestationsBulk",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -137,8 +146,9 @@ internal object OrgsDeleteAttestationsBulkOperation {
 
 internal object OrgsDeleteAttestationsBySubjectDigestOperation {
     /**
-     * Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
-     * organization and the artifact whose attestations you want to remove.
+     * Deletes artifact attestations associated with a subject digest. Use `org` and
+     * `subject_digest` to identify the organization and the artifact whose attestations you want to
+     * remove.
      *
      * Delete an artifact attestation by subject digest.
      *
@@ -149,20 +159,26 @@ internal object OrgsDeleteAttestationsBySubjectDigestOperation {
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsDeleteAttestationsBySubjectDigestWithRawResponse(clientConfig, org, subjectDigest, options).data
+        return orgsDeleteAttestationsBySubjectDigestWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsDeleteAttestationsBySubjectDigest], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [orgsDeleteAttestationsBySubjectDigest], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsDeleteAttestationsBySubjectDigestWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -173,7 +189,7 @@ internal object OrgsDeleteAttestationsBySubjectDigestOperation {
                 operationId = "orgsDeleteAttestationsBySubjectDigest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -181,21 +197,20 @@ internal object OrgsDeleteAttestationsBySubjectDigestOperation {
 
 internal object OrgsListAttestationRepositoriesOperation {
     /**
-     * List repositories owned by the provided organization that have created at least one attested artifact Results
-     * will be sorted in ascending order by repository ID
+     * List repositories owned by the provided organization that have created at least one attested
+     * artifact Results will be sorted in ascending order by repository ID
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun orgsListAttestationRepositories(
         clientConfig: ClientConfig,
@@ -204,22 +219,23 @@ internal object OrgsListAttestationRepositoriesOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Orgs.OrgsListAttestationRepositoriesResponseItem> {
         return orgsListAttestationRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListAttestationRepositories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListAttestationRepositories], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsListAttestationRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -228,7 +244,7 @@ internal object OrgsListAttestationRepositoriesOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Orgs.OrgsListAttestationRepositoriesResponseItem>> {
         return SdkClient.request<List<Orgs.OrgsListAttestationRepositoriesResponseItem>>(
             SdkClient.RequestSpec(
@@ -236,14 +252,15 @@ internal object OrgsListAttestationRepositoriesOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/attestations" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "predicate_type" to SdkClient.queryValue(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "predicate_type" to SdkClient.queryValue(predicateType),
+                    ),
                 operationId = "orgsListAttestationRepositories",
-                options = options
+                options = options,
             )
         )
     }
@@ -251,7 +268,8 @@ internal object OrgsListAttestationRepositoriesOperation {
 
 internal object OrgsDeleteAttestationsByIdOperation {
     /**
-     * Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
+     * Delete an artifact attestation by unique ID that is associated with a repository owned by an
+     * org.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param attestationId Attestation ID
@@ -260,19 +278,21 @@ internal object OrgsDeleteAttestationsByIdOperation {
         clientConfig: ClientConfig,
         org: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsDeleteAttestationsByIdWithRawResponse(clientConfig, org, attestationId, options).data
+        return orgsDeleteAttestationsByIdWithRawResponse(clientConfig, org, attestationId, options)
+            .data
     }
 
     /**
-     * [orgsDeleteAttestationsById], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsDeleteAttestationsById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsDeleteAttestationsByIdWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -283,7 +303,7 @@ internal object OrgsDeleteAttestationsByIdOperation {
                 operationId = "orgsDeleteAttestationsById",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -291,26 +311,26 @@ internal object OrgsDeleteAttestationsByIdOperation {
 
 internal object OrgsListAttestationsOperation {
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with repositories
-     * owned by an organization. The collection of attestations returned by this endpoint is filtered according to the
-     * authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated
-     * with that repository will not be included in the response. In addition, when using a fine-grained access token
-     * the `attestations:read`…
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with repositories owned by an organization. The collection of attestations returned by this
+     * endpoint is filtered according to the authenticated user's permissions; if the authenticated
+     * user cannot read a repository, the attestations associated with that repository will not be
+     * included in the response. In addition, when using a fine-grained access token the
+     * `attestations:read`…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param subjectDigest The parameter should be set to the attestation's
-     *   subject's SHA256 digest, in the form `sha256:HEX_DIGEST`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param subjectDigest The parameter should be set to the attestation's subject's SHA256
+     *   digest, in the form `sha256:HEX_DIGEST`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun orgsListAttestations(
         clientConfig: ClientConfig,
@@ -320,21 +340,25 @@ internal object OrgsListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListAttestationsResponse {
         return orgsListAttestationsWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigest,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                org,
+                subjectDigest,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
-    /** [orgsListAttestations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListAttestations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsListAttestationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -343,7 +367,7 @@ internal object OrgsListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListAttestationsResponse> {
         return SdkClient.request<Orgs.OrgsListAttestationsResponse>(
             SdkClient.RequestSpec(
@@ -351,14 +375,15 @@ internal object OrgsListAttestationsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/attestations" +
                     "/${SdkClient.encodePathSegment(subjectDigest, name = "subject_digest")}",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "predicate_type" to SdkClient.queryValue(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "predicate_type" to SdkClient.queryValue(predicateType),
+                    ),
                 operationId = "orgsListAttestations",
-                options = options
+                options = options,
             )
         )
     }

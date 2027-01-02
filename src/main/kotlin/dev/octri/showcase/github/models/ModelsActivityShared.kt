@@ -21,16 +21,14 @@ import dev.octri.showcase.github.SdkOpenBranch
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Actor
- */
+/** Actor */
 data class Actor(
     val id: Long,
     val login: String,
     @get:JsonInclude @JsonProperty("gravatar_id") val gravatarId: String?,
     val url: String,
     @JsonProperty("avatar_url") val avatarUrl: String,
-    @JsonProperty("display_login") val displayLogin: String? = null
+    @JsonProperty("display_login") val displayLogin: String? = null,
 ) : SdkResource()
 
 data class CommitCommentEventComment(
@@ -43,37 +41,38 @@ data class CommitCommentEventComment(
     val position: Long? = null,
     val line: Long? = null,
     @JsonProperty("commit_id") val commitId: String? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: NullableSimpleUser? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    val reactions: ReactionRollup? = null
+    val reactions: ReactionRollup? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CommitCommentEvent(
     val action: String,
-    val comment: CommitCommentEventComment
+    val comment: CommitCommentEventComment,
 ) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateEvent(
     val ref: String,
     @JsonProperty("ref_type") val refType: String,
     @JsonProperty("full_ref") val fullRef: String,
     @JsonProperty("master_branch") val masterBranch: String,
     @JsonProperty("pusher_type") val pusherType: String,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DeleteEvent(
     val ref: String,
     @JsonProperty("ref_type") val refType: String,
     @JsonProperty("full_ref") val fullRef: String,
-    @JsonProperty("pusher_type") val pusherType: String
+    @JsonProperty("pusher_type") val pusherType: String,
 ) : SdkResource(), EventPayload
 
 data class DiscussionAnswerChosenBy(
@@ -98,14 +97,15 @@ data class DiscussionAnswerChosenBy(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: DiscussionAnswerChosenByTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class DiscussionAnswerChosenByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DiscussionAnswerChosenByTypeEnum && value == other.value
+class DiscussionAnswerChosenByTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DiscussionAnswerChosenByTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -115,7 +115,8 @@ class DiscussionAnswerChosenByTypeEnum private constructor(
         @JvmField val ORGANIZATION = DiscussionAnswerChosenByTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiscussionAnswerChosenByTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiscussionAnswerChosenByTypeEnum(value)
     }
 }
 
@@ -129,7 +130,7 @@ data class DiscussionCategory(
     @JsonProperty("repository_id") val repositoryId: Long,
     val slug: String,
     @JsonProperty("updated_at") val updatedAt: String,
-    @JsonProperty("node_id") val nodeId: String? = null
+    @JsonProperty("node_id") val nodeId: String? = null,
 ) : SdkResource()
 
 data class DiscussionUser(
@@ -154,14 +155,15 @@ data class DiscussionUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: DiscussionUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class DiscussionUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DiscussionUserTypeEnum && value == other.value
+class DiscussionUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DiscussionUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,7 +173,8 @@ class DiscussionUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = DiscussionUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiscussionUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiscussionUserTypeEnum(value)
     }
 }
 
@@ -185,16 +188,16 @@ data class DiscussionReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * A Discussion in a repository.
- */
+/** A Discussion in a repository. */
 data class Discussion(
     @get:JsonInclude @JsonProperty("active_lock_reason") val activeLockReason: String?,
     @get:JsonInclude @JsonProperty("answer_chosen_at") val answerChosenAt: String?,
-    @get:JsonInclude @JsonProperty("answer_chosen_by") val answerChosenBy: DiscussionAnswerChosenBy?,
+    @get:JsonInclude
+    @JsonProperty("answer_chosen_by")
+    val answerChosenBy: DiscussionAnswerChosenBy?,
     @get:JsonInclude @JsonProperty("answer_html_url") val answerHtmlUrl: String?,
     val body: String,
     val category: DiscussionCategory,
@@ -207,35 +210,34 @@ data class Discussion(
     val number: Long,
     @JsonProperty("repository_url") val repositoryUrl: String,
     /**
-     * The current state of the discussion. `converting` means that the discussion is being converted from an issue.
-     * `transferring` means that the discussion is being transferred from another repository.
+     * The current state of the discussion. `converting` means that the discussion is being
+     * converted from an issue. `transferring` means that the discussion is being transferred from
+     * another repository.
      */
     val state: DiscussionStateEnum,
-    /**
-     * The reason for the current state
-     */
+    /** The reason for the current state */
     @get:JsonInclude @JsonProperty("state_reason") val stateReason: DiscussionStateReasonEnum?,
     val title: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude val user: DiscussionUser?,
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: DiscussionAuthorAssociationEnum? = null,
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association")
+    val authorAssociation: DiscussionAuthorAssociationEnum? = null,
     val reactions: DiscussionReactions? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
-    val labels: List<Label>? = null
+    val labels: List<Label>? = null,
 ) : SdkResource()
 
 /**
- * The current state of the discussion. `converting` means that the discussion is being converted from an issue.
- * `transferring` means that the discussion is being transferred from another repository.
+ * The current state of the discussion. `converting` means that the discussion is being converted
+ * from an issue. `transferring` means that the discussion is being transferred from another
+ * repository.
  */
-class DiscussionStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DiscussionStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DiscussionStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -247,18 +249,18 @@ class DiscussionStateEnum private constructor(
         @JvmField val TRANSFERRING = DiscussionStateEnum("transferring")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiscussionStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiscussionStateEnum(value)
     }
 }
 
-/**
- * The reason for the current state
- */
-class DiscussionStateReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DiscussionStateReasonEnum && value == other.value
+/** The reason for the current state */
+class DiscussionStateReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DiscussionStateReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -269,18 +271,18 @@ class DiscussionStateReasonEnum private constructor(
         @JvmField val REOPENED = DiscussionStateReasonEnum("reopened")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiscussionStateReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiscussionStateReasonEnum(value)
     }
 }
 
-/**
- * How the author is associated with the repository.
- */
-class DiscussionAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DiscussionAuthorAssociationEnum && value == other.value
+/** How the author is associated with the repository. */
+class DiscussionAuthorAssociationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DiscussionAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -288,50 +290,45 @@ class DiscussionAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = DiscussionAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = DiscussionAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = DiscussionAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = DiscussionAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR = DiscussionAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = DiscussionAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = DiscussionAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = DiscussionAuthorAssociationEnum("NONE")
         @JvmField val OWNER = DiscussionAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiscussionAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiscussionAuthorAssociationEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DiscussionEvent(
     val action: String,
-    /**
-     * A Discussion in a repository.
-     */
-    val discussion: Discussion
+    /** A Discussion in a repository. */
+    val discussion: Discussion,
 ) : SdkResource(), EventPayload
 
 data class EventRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Event
- */
+/** Event */
 data class Event(
     val id: String,
     @get:JsonInclude val type: String?,
-    /**
-     * Actor
-     */
+    /** Actor */
     val actor: Actor,
     val repo: EventRepo,
     val payload: EventPayload,
     val public: Boolean,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
-    /**
-     * Actor
-     */
-    val org: Actor? = null
+    /** Actor */
+    val org: Actor? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = EventPayload.Deserializer::class)
@@ -344,49 +341,60 @@ sealed interface EventPayload {
         ): EventPayload {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = EventPayloadOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out EventPayload>> = listOf(
-                CreateEvent::class.java,
-                DeleteEvent::class.java,
-                DiscussionEvent::class.java,
-                IssuesEvent::class.java,
-                IssueCommentEvent::class.java,
-                ForkEvent::class.java,
-                GollumEvent::class.java,
-                MemberEvent::class.java,
-                PublicEvent::class.java,
-                PushEvent::class.java,
-                PullRequestEvent::class.java,
-                PullRequestReviewCommentEvent::class.java,
-                PullRequestReviewEvent::class.java,
-                CommitCommentEvent::class.java,
-                ReleaseEvent::class.java,
-                WatchEvent::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                EventPayloadOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out EventPayload>> =
+                listOf(
+                    CreateEvent::class.java,
+                    DeleteEvent::class.java,
+                    DiscussionEvent::class.java,
+                    IssuesEvent::class.java,
+                    IssueCommentEvent::class.java,
+                    ForkEvent::class.java,
+                    GollumEvent::class.java,
+                    MemberEvent::class.java,
+                    PublicEvent::class.java,
+                    PushEvent::class.java,
+                    PullRequestEvent::class.java,
+                    PullRequestReviewCommentEvent::class.java,
+                    PullRequestReviewEvent::class.java,
+                    CommitCommentEvent::class.java,
+                    ReleaseEvent::class.java,
+                    WatchEvent::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, EventPayload::class.java, "no EventPayload branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EventPayload::class.java,
+                        "no EventPayload branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val EventPayloadOwnedTypes: List<Pair<List<String>, Class<out EventPayload>>> = listOf(
-    listOf("master_branch", "description") to CreateEvent::class.java,
-    listOf("discussion") to DiscussionEvent::class.java,
-    listOf("forkee") to ForkEvent::class.java,
-    listOf("pages") to GollumEvent::class.java,
-    listOf("member") to MemberEvent::class.java,
-    listOf("repository_id", "push_id", "head", "before") to PushEvent::class.java,
-    listOf("number") to PullRequestEvent::class.java,
-    listOf("review") to PullRequestReviewEvent::class.java,
-    listOf("release") to ReleaseEvent::class.java,
-)
+internal val EventPayloadOwnedTypes: List<Pair<List<String>, Class<out EventPayload>>> =
+    listOf(
+        listOf("master_branch", "description") to CreateEvent::class.java,
+        listOf("discussion") to DiscussionEvent::class.java,
+        listOf("forkee") to ForkEvent::class.java,
+        listOf("pages") to GollumEvent::class.java,
+        listOf("member") to MemberEvent::class.java,
+        listOf("repository_id", "push_id", "head", "before") to PushEvent::class.java,
+        listOf("number") to PullRequestEvent::class.java,
+        listOf("review") to PullRequestReviewEvent::class.java,
+        listOf("release") to ReleaseEvent::class.java,
+    )
 
 class ForkEventForkee(
     val id: Long? = null,
@@ -394,9 +402,7 @@ class ForkEventForkee(
     val name: String? = null,
     @JsonProperty("full_name") val fullName: String? = null,
     val private: Boolean? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     val description: String? = null,
@@ -457,9 +463,7 @@ class ForkEventForkee(
     @JsonProperty("has_pages") val hasPages: Boolean? = null,
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: ForkEventForkeePullRequestCreationPolicyEnum? = null,
     @JsonProperty("forks_count") val forksCount: Long? = null,
@@ -467,9 +471,7 @@ class ForkEventForkee(
     val archived: Boolean? = null,
     val disabled: Boolean? = null,
     @JsonProperty("open_issues_count") val openIssuesCount: Long? = null,
-    /**
-     * License Simple
-     */
+    /** License Simple */
     val license: NullableLicenseSimple? = null,
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
@@ -480,34 +482,36 @@ class ForkEventForkee(
     @JsonProperty("open_issues") val openIssues: Long? = null,
     val watchers: Long? = null,
     @JsonProperty("default_branch") val defaultBranch: String? = null,
-    val public: Boolean? = null
+    val public: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class ForkEventForkeePullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class ForkEventForkeePullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ForkEventForkeePullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = ForkEventForkeePullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = ForkEventForkeePullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY = ForkEventForkeePullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ForkEventForkeePullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ForkEventForkeePullRequestCreationPolicyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ForkEvent(
     val action: String,
-    val forkee: ForkEventForkee
+    val forkee: ForkEventForkee,
 ) : SdkResource(), EventPayload
 
 data class GollumEventPagesItem(
@@ -516,77 +520,69 @@ data class GollumEventPagesItem(
     val summary: String? = null,
     val action: String? = null,
     val sha: String? = null,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class GollumEvent(
-    val pages: List<GollumEventPagesItem>
-) : SdkResource(), EventPayload
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class GollumEvent(val pages: List<GollumEventPagesItem>) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssueCommentEvent(
     val action: String,
-    /**
-     * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
-     */
+    /** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
     val issue: Issue,
-    /**
-     * Comments provide a way for people to collaborate on an issue.
-     */
-    val comment: IssueComment
+    /** Comments provide a way for people to collaborate on an issue. */
+    val comment: IssueComment,
 ) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssuesEvent(
     val action: String,
-    /**
-     * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
-     */
+    /** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
     val issue: Issue,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val assignee: SimpleUser? = null,
     val assignees: List<SimpleUser>? = null,
     /**
      * Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
      */
     val label: Label? = null,
-    val labels: List<Label>? = null
+    val labels: List<Label>? = null,
 ) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MemberEvent(
     val action: String,
-    /**
-     * A GitHub user.
-     */
-    val member: SimpleUser
+    /** A GitHub user. */
+    val member: SimpleUser,
 ) : SdkResource(), EventPayload
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class PublicEvent : SdkResource(), SdkOpenBranch, EventPayload {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PullRequestEvent(
     val action: String,
     val number: Long,
     @JsonProperty("pull_request") val pullRequest: PullRequestMinimal,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val assignee: SimpleUser? = null,
     val assignees: List<SimpleUser>? = null,
     /**
      * Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
      */
     val label: Label? = null,
-    val labels: List<Label>? = null
+    val labels: List<Label>? = null,
 ) : SdkResource(), EventPayload
 
 data class PullRequestReviewCommentEventCommentUser(
@@ -611,42 +607,40 @@ data class PullRequestReviewCommentEventCommentUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: PullRequestReviewCommentEventCommentUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class PullRequestReviewCommentEventCommentUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestReviewCommentEventCommentUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestReviewCommentEventCommentUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = PullRequestReviewCommentEventCommentUserTypeEnum("Bot")
         @JvmField val USER = PullRequestReviewCommentEventCommentUserTypeEnum("User")
-        @JvmField val ORGANIZATION = PullRequestReviewCommentEventCommentUserTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = PullRequestReviewCommentEventCommentUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestReviewCommentEventCommentUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestReviewCommentEventCommentUserTypeEnum(value)
     }
 }
 
-data class PullRequestReviewCommentEventCommentLinksHtml(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentEventCommentLinksHtml(val href: String) : SdkResource()
 
-data class PullRequestReviewCommentEventCommentLinksPullRequest(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentEventCommentLinksPullRequest(val href: String) : SdkResource()
 
-data class PullRequestReviewCommentEventCommentLinksSelf(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentEventCommentLinksSelf(val href: String) : SdkResource()
 
 data class PullRequestReviewCommentEventCommentLinks(
     val html: PullRequestReviewCommentEventCommentLinksHtml,
-    @JsonProperty("pull_request") val pullRequest: PullRequestReviewCommentEventCommentLinksPullRequest,
-    val self: PullRequestReviewCommentEventCommentLinksSelf
+    @JsonProperty("pull_request")
+    val pullRequest: PullRequestReviewCommentEventCommentLinksPullRequest,
+    val self: PullRequestReviewCommentEventCommentLinksSelf,
 ) : SdkResource()

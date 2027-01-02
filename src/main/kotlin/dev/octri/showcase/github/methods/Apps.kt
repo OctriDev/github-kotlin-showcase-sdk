@@ -50,15 +50,13 @@ import java.time.OffsetDateTime
 import kotlinx.coroutines.flow.Flow
 
 object Apps {
-    /**
-     * The set of permissions for the GitHub app
-     */
+    /** The set of permissions for the GitHub app */
     data class IntegrationPermissions(
         val issues: String? = null,
         val checks: String? = null,
         val metadata: String? = null,
         val contents: String? = null,
-        val deployments: String? = null
+        val deployments: String? = null,
     ) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
@@ -66,43 +64,36 @@ object Apps {
     }
 
     data class AppsCreateFromManifestResponse(
-        /**
-         * Unique identifier of the GitHub app
-         */
+        /** Unique identifier of the GitHub app */
         val id: Long,
         @JsonProperty("node_id") val nodeId: String,
         @JsonProperty("client_id") val clientId: String,
         val owner: IntegrationOwner,
-        /**
-         * The name of the GitHub app
-         */
+        /** The name of the GitHub app */
         val name: String,
         @get:JsonInclude val description: String?,
         @JsonProperty("external_url") val externalUrl: String,
         @JsonProperty("html_url") val htmlUrl: String,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * The set of permissions for the GitHub app
-         */
+        /** The set of permissions for the GitHub app */
         val permissions: IntegrationPermissions,
         /**
-         * The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta`
-         * events are not included because they are global events and not specific to an installation.
+         * The list of events for the GitHub app. Note that the `installation_target`,
+         * `security_advisory`, and `meta` events are not included because they are global events
+         * and not specific to an installation.
          */
         val events: List<String>,
         @JsonProperty("client_secret") val clientSecret: String,
         @get:JsonInclude @JsonProperty("webhook_secret") val webhookSecret: String?,
         val pem: String,
-        /**
-         * The slug name of the GitHub app
-         */
+        /** The slug name of the GitHub app */
         val slug: String? = null,
         /**
-         * The number of installations associated with the GitHub app. Only returned when the integration is requesting
-         * details about itself.
+         * The number of installations associated with the GitHub app. Only returned when the
+         * integration is requesting details about itself.
          */
-        @JsonProperty("installations_count") val installationsCount: Long? = null
+        @JsonProperty("installations_count") val installationsCount: Long? = null,
     ) : SdkResource() {
         @field:JsonAnySetter
         @get:JsonAnyGetter
@@ -114,40 +105,28 @@ object Apps {
         val pull: Boolean,
         val push: Boolean,
         val triage: Boolean? = null,
-        val maintain: Boolean? = null
+        val maintain: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * The status of the code search index for this repository
-     */
+    /** The status of the code search index for this repository */
     data class AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus(
         @JsonProperty("lexical_search_ok") val lexicalSearchOk: Boolean? = null,
-        @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null
+        @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null,
     ) : SdkResource()
 
     class AppsListReposAccessibleToInstallationResponseRepositoriesItem(
-        /**
-         * Unique identifier of the repository
-         */
+        /** Unique identifier of the repository */
         val id: Long,
         @JsonProperty("node_id") val nodeId: String,
-        /**
-         * The name of the repository.
-         */
+        /** The name of the repository. */
         val name: String,
         @JsonProperty("full_name") val fullName: String,
-        /**
-         * License Simple
-         */
+        /** License Simple */
         @get:JsonInclude val license: NullableLicenseSimple?,
         val forks: Long,
-        /**
-         * A GitHub user.
-         */
+        /** A GitHub user. */
         val owner: SimpleUser,
-        /**
-         * Whether the repository is private or public.
-         */
+        /** Whether the repository is private or public. */
         val private: Boolean,
         @JsonProperty("html_url") val htmlUrl: String,
         @get:JsonInclude val description: String?,
@@ -200,165 +179,137 @@ object Apps {
         @JsonProperty("stargazers_count") val stargazersCount: Long,
         @JsonProperty("watchers_count") val watchersCount: Long,
         /**
-         * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created,
-         * the size is 0.
+         * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+         * initially created, the size is 0.
          */
         val size: Long,
-        /**
-         * The default branch of the repository.
-         */
+        /** The default branch of the repository. */
         @JsonProperty("default_branch") val defaultBranch: String,
         @JsonProperty("open_issues_count") val openIssuesCount: Long,
-        /**
-         * Whether issues are enabled.
-         */
+        /** Whether issues are enabled. */
         @JsonProperty("has_issues") val hasIssues: Boolean,
-        /**
-         * Whether projects are enabled.
-         */
+        /** Whether projects are enabled. */
         @JsonProperty("has_projects") val hasProjects: Boolean,
-        /**
-         * Whether the wiki is enabled.
-         */
+        /** Whether the wiki is enabled. */
         @JsonProperty("has_wiki") val hasWiki: Boolean,
         @JsonProperty("has_pages") val hasPages: Boolean,
-        /**
-         * Whether downloads are enabled.
-         */
+        /** Whether downloads are enabled. */
         @JsonProperty("has_downloads") val hasDownloads: Boolean,
-        /**
-         * Whether the repository is archived.
-         */
+        /** Whether the repository is archived. */
         val archived: Boolean,
-        /**
-         * Returns whether or not this repository disabled.
-         */
+        /** Returns whether or not this repository disabled. */
         val disabled: Boolean,
         @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: OffsetDateTime?,
         @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
         @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
         @JsonProperty("open_issues") val openIssues: Long,
         val watchers: Long,
-        val permissions: AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions? = null,
+        val permissions: AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions? =
+            null,
         /**
          * Whether this repository acts as a template that can be used to generate new repositories.
          */
         @JsonProperty("is_template") val isTemplate: Boolean? = null,
         val topics: List<String>? = null,
-        /**
-         * Whether discussions are enabled.
-         */
+        /** Whether discussions are enabled. */
         @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
-        /**
-         * Whether pull requests are enabled.
-         */
+        /** Whether pull requests are enabled. */
         @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-        /**
-         * The policy controlling who can create pull requests: all or collaborators_only.
-         */
+        /** The policy controlling who can create pull requests: all or collaborators_only. */
         @JsonProperty("pull_request_creation_policy")
-        val pullRequestCreationPolicy: AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicyEnum? =
+        val pullRequestCreationPolicy:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemPullRequestCreationPolicyEnum? =
             null,
-        /**
-         * The repository visibility: public, private, or internal.
-         */
+        /** The repository visibility: public, private, or internal. */
         val visibility: String? = null,
-        /**
-         * Whether to allow rebase merges for pull requests.
-         */
+        /** Whether to allow rebase merges for pull requests. */
         @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
         @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
-        /**
-         * Whether to allow squash merges for pull requests.
-         */
+        /** Whether to allow squash merges for pull requests. */
         @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
-        /**
-         * Whether to allow Auto-merge to be used on pull requests.
-         */
+        /** Whether to allow Auto-merge to be used on pull requests. */
         @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-        /**
-         * Whether to delete head branches when pull requests are merged
-         */
+        /** Whether to delete head branches when pull requests are merged */
         @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
         /**
-         * Whether or not a pull request head branch that is behind its base branch can always be updated even if it is
-         * not required to be up to date before merging.
+         * Whether or not a pull request head branch that is behind its base branch can always be
+         * updated even if it is not required to be up to date before merging.
          */
         @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
         /**
-         * Whether a squash merge commit can use the pull request title as default. **This property is closing down.
-         * Please use `squash_merge_commit_title` instead.
+         * Whether a squash merge commit can use the pull request title as default. **This property
+         * is closing down. Please use `squash_merge_commit_title` instead.
          */
-        @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
+        @JsonProperty("use_squash_pr_title_as_default")
+        val useSquashPrTitleAsDefault: Boolean? = null,
         /**
-         * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-         * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
-         * more than one commit).
+         * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+         * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one
+         * commit) or the pull request's title (when more than one commit).
          */
         @JsonProperty("squash_merge_commit_title")
-        val squashMergeCommitTitle: AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitleEnum? =
+        val squashMergeCommitTitle:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitleEnum? =
             null,
         /**
-         * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-         * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+         * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+         * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. -
+         * `BLANK` - default to a blank commit message.
          */
         @JsonProperty("squash_merge_commit_message")
-        val squashMergeCommitMessage: AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessageEnum? =
+        val squashMergeCommitMessage:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitMessageEnum? =
             null,
         /**
-         * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
-         * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
-         * branch-name).
+         * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+         * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge
+         * pull request #123 from branch-name).
          */
         @JsonProperty("merge_commit_title")
-        val mergeCommitTitle: AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitleEnum? = null,
-        /**
-         * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-         * default to the pull request's body. - `BLANK` - default to a blank commit message.
-         */
-        @JsonProperty("merge_commit_message")
-        val mergeCommitMessage: AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessageEnum? =
+        val mergeCommitTitle:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitTitleEnum? =
             null,
         /**
-         * Whether to allow merge commits for pull requests.
+         * The default value for a merge commit message. - `PR_TITLE` - default to the pull
+         * request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to
+         * a blank commit message.
          */
+        @JsonProperty("merge_commit_message")
+        val mergeCommitMessage:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemMergeCommitMessageEnum? =
+            null,
+        /** Whether to allow merge commits for pull requests. */
         @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-        /**
-         * Whether to allow forking this repo
-         */
+        /** Whether to allow forking this repo */
         @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-        /**
-         * Whether to require contributors to sign off on web-based commits
-         */
+        /** Whether to require contributors to sign off on web-based commits */
         @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
         @JsonProperty("master_branch") val masterBranch: String? = null,
         @JsonProperty("starred_at") val starredAt: String? = null,
-        /**
-         * Whether anonymous git access is enabled for this repository
-         */
+        /** Whether anonymous git access is enabled for this repository */
         @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
-        /**
-         * The status of the code search index for this repository
-         */
+        /** The status of the code search index for this repository */
         @JsonProperty("code_search_index_status")
-        val codeSearchIndexStatus: AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus? =
+        val codeSearchIndexStatus:
+            AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus? =
             null,
         /**
-         * The custom properties that were defined for the repository. The keys are the custom property names, and the
-         * values are the corresponding custom property values. Present for org repos only.
+         * The custom properties that were defined for the repository. The keys are the custom
+         * property names, and the values are the corresponding custom property values. Present for
+         * org repos only.
          */
-        @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null
+        @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
     ) : SdkResource()
 
     data class AppsListReposAccessibleToInstallationResponse(
         @JsonProperty("total_count") val totalCount: Long,
         val repositories: List<AppsListReposAccessibleToInstallationResponseRepositoriesItem>,
-        @JsonProperty("repository_selection") val repositorySelection: String? = null
+        @JsonProperty("repository_selection") val repositorySelection: String? = null,
     ) : SdkResource()
 
     data class AppsListInstallationsForAuthenticatedUserResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        val installations: List<Installation>
+        val installations: List<Installation>,
     ) : SdkResource()
 
     data class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions(
@@ -366,40 +317,28 @@ object Apps {
         val pull: Boolean,
         val push: Boolean,
         val triage: Boolean? = null,
-        val maintain: Boolean? = null
+        val maintain: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * The status of the code search index for this repository
-     */
+    /** The status of the code search index for this repository */
     data class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus(
         @JsonProperty("lexical_search_ok") val lexicalSearchOk: Boolean? = null,
-        @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null
+        @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null,
     ) : SdkResource()
 
     class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem(
-        /**
-         * Unique identifier of the repository
-         */
+        /** Unique identifier of the repository */
         val id: Long,
         @JsonProperty("node_id") val nodeId: String,
-        /**
-         * The name of the repository.
-         */
+        /** The name of the repository. */
         val name: String,
         @JsonProperty("full_name") val fullName: String,
-        /**
-         * License Simple
-         */
+        /** License Simple */
         @get:JsonInclude val license: NullableLicenseSimple?,
         val forks: Long,
-        /**
-         * A GitHub user.
-         */
+        /** A GitHub user. */
         val owner: SimpleUser,
-        /**
-         * Whether the repository is private or public.
-         */
+        /** Whether the repository is private or public. */
         val private: Boolean,
         @JsonProperty("html_url") val htmlUrl: String,
         @get:JsonInclude val description: String?,
@@ -452,204 +391,184 @@ object Apps {
         @JsonProperty("stargazers_count") val stargazersCount: Long,
         @JsonProperty("watchers_count") val watchersCount: Long,
         /**
-         * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created,
-         * the size is 0.
+         * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+         * initially created, the size is 0.
          */
         val size: Long,
-        /**
-         * The default branch of the repository.
-         */
+        /** The default branch of the repository. */
         @JsonProperty("default_branch") val defaultBranch: String,
         @JsonProperty("open_issues_count") val openIssuesCount: Long,
-        /**
-         * Whether issues are enabled.
-         */
+        /** Whether issues are enabled. */
         @JsonProperty("has_issues") val hasIssues: Boolean,
-        /**
-         * Whether projects are enabled.
-         */
+        /** Whether projects are enabled. */
         @JsonProperty("has_projects") val hasProjects: Boolean,
-        /**
-         * Whether the wiki is enabled.
-         */
+        /** Whether the wiki is enabled. */
         @JsonProperty("has_wiki") val hasWiki: Boolean,
         @JsonProperty("has_pages") val hasPages: Boolean,
-        /**
-         * Whether downloads are enabled.
-         */
+        /** Whether downloads are enabled. */
         @JsonProperty("has_downloads") val hasDownloads: Boolean,
-        /**
-         * Whether the repository is archived.
-         */
+        /** Whether the repository is archived. */
         val archived: Boolean,
-        /**
-         * Returns whether or not this repository disabled.
-         */
+        /** Returns whether or not this repository disabled. */
         val disabled: Boolean,
         @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: OffsetDateTime?,
         @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
         @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
         @JsonProperty("open_issues") val openIssues: Long,
         val watchers: Long,
-        val permissions: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions? = null,
+        val permissions:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions? =
+            null,
         /**
          * Whether this repository acts as a template that can be used to generate new repositories.
          */
         @JsonProperty("is_template") val isTemplate: Boolean? = null,
         val topics: List<String>? = null,
-        /**
-         * Whether discussions are enabled.
-         */
+        /** Whether discussions are enabled. */
         @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
-        /**
-         * Whether pull requests are enabled.
-         */
+        /** Whether pull requests are enabled. */
         @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-        /**
-         * The policy controlling who can create pull requests: all or collaborators_only.
-         */
+        /** The policy controlling who can create pull requests: all or collaborators_only. */
         @JsonProperty("pull_request_creation_policy")
-        val pullRequestCreationPolicy: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicyEnum? =
+        val pullRequestCreationPolicy:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicyEnum? =
             null,
-        /**
-         * The repository visibility: public, private, or internal.
-         */
+        /** The repository visibility: public, private, or internal. */
         val visibility: String? = null,
-        /**
-         * Whether to allow rebase merges for pull requests.
-         */
+        /** Whether to allow rebase merges for pull requests. */
         @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
         @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
-        /**
-         * Whether to allow squash merges for pull requests.
-         */
+        /** Whether to allow squash merges for pull requests. */
         @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
-        /**
-         * Whether to allow Auto-merge to be used on pull requests.
-         */
+        /** Whether to allow Auto-merge to be used on pull requests. */
         @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-        /**
-         * Whether to delete head branches when pull requests are merged
-         */
+        /** Whether to delete head branches when pull requests are merged */
         @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
         /**
-         * Whether or not a pull request head branch that is behind its base branch can always be updated even if it is
-         * not required to be up to date before merging.
+         * Whether or not a pull request head branch that is behind its base branch can always be
+         * updated even if it is not required to be up to date before merging.
          */
         @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
         /**
-         * Whether a squash merge commit can use the pull request title as default. **This property is closing down.
-         * Please use `squash_merge_commit_title` instead.
+         * Whether a squash merge commit can use the pull request title as default. **This property
+         * is closing down. Please use `squash_merge_commit_title` instead.
          */
-        @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
+        @JsonProperty("use_squash_pr_title_as_default")
+        val useSquashPrTitleAsDefault: Boolean? = null,
         /**
-         * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-         * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
-         * more than one commit).
+         * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+         * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one
+         * commit) or the pull request's title (when more than one commit).
          */
         @JsonProperty("squash_merge_commit_title")
-        val squashMergeCommitTitle: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitleEnum? =
+        val squashMergeCommitTitle:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitleEnum? =
             null,
         /**
-         * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-         * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+         * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+         * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. -
+         * `BLANK` - default to a blank commit message.
          */
         @JsonProperty("squash_merge_commit_message")
-        val squashMergeCommitMessage: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessageEnum? =
+        val squashMergeCommitMessage:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessageEnum? =
             null,
         /**
-         * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
-         * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
-         * branch-name).
+         * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+         * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge
+         * pull request #123 from branch-name).
          */
         @JsonProperty("merge_commit_title")
-        val mergeCommitTitle: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitleEnum? =
+        val mergeCommitTitle:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitleEnum? =
             null,
         /**
-         * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-         * default to the pull request's body. - `BLANK` - default to a blank commit message.
+         * The default value for a merge commit message. - `PR_TITLE` - default to the pull
+         * request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to
+         * a blank commit message.
          */
         @JsonProperty("merge_commit_message")
-        val mergeCommitMessage: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessageEnum? =
+        val mergeCommitMessage:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessageEnum? =
             null,
-        /**
-         * Whether to allow merge commits for pull requests.
-         */
+        /** Whether to allow merge commits for pull requests. */
         @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-        /**
-         * Whether to allow forking this repo
-         */
+        /** Whether to allow forking this repo */
         @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-        /**
-         * Whether to require contributors to sign off on web-based commits
-         */
+        /** Whether to require contributors to sign off on web-based commits */
         @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
         @JsonProperty("master_branch") val masterBranch: String? = null,
         @JsonProperty("starred_at") val starredAt: String? = null,
-        /**
-         * Whether anonymous git access is enabled for this repository
-         */
+        /** Whether anonymous git access is enabled for this repository */
         @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
-        /**
-         * The status of the code search index for this repository
-         */
+        /** The status of the code search index for this repository */
         @JsonProperty("code_search_index_status")
-        val codeSearchIndexStatus: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus? =
+        val codeSearchIndexStatus:
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus? =
             null,
         /**
-         * The custom properties that were defined for the repository. The keys are the custom property names, and the
-         * values are the corresponding custom property values. Present for org repos only.
+         * The custom properties that were defined for the repository. The keys are the custom
+         * property names, and the values are the corresponding custom property values. Present for
+         * org repos only.
          */
-        @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null
+        @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
     ) : SdkResource()
 
     data class AppsListInstallationReposForAuthenticatedUserResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        val repositories: List<AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem>,
-        @JsonProperty("repository_selection") val repositorySelection: String? = null
+        val repositories:
+            List<AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem>,
+        @JsonProperty("repository_selection") val repositorySelection: String? = null,
     ) : SdkResource()
 
     /**
-     * Returns the GitHub App associated with the authentication credentials used. To see how many app installations are
-     * associated with this GitHub App, see the `installations_count` in the response. For more details about your app's
-     * installations, see the "[List installations for the authenticated
-     * app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint.
-     * You must use a
+     * Returns the GitHub App associated with the authentication credentials used. To see how many
+     * app installations are associated with this GitHub App, see the `installations_count` in the
+     * response. For more details about your app's installations, see the "[List installations for
+     * the authenticated
+     * app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)"
+     * endpoint. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
-    suspend fun appsGetAuthenticated(clientConfig: ClientConfig, options: RequestOptions? = null): Integration =
+    suspend fun appsGetAuthenticated(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Integration =
         dev.octri.showcase.github.methods.AppsGetAuthenticatedOperation.appsGetAuthenticated(
             clientConfig,
             options,
         )
 
     /**
-     * Returns the GitHub App associated with the authentication credentials used. To see how many app installations are
-     * associated with this GitHub App, see the `installations_count` in the response. For more details about your app's
-     * installations, see the "[List installations for the authenticated
-     * app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint.
-     * You must use a
+     * Returns the GitHub App associated with the authentication credentials used. To see how many
+     * app installations are associated with this GitHub App, see the `installations_count` in the
+     * response. For more details about your app's installations, see the "[List installations for
+     * the authenticated
+     * app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)"
+     * endpoint. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetAuthenticatedWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integration> =
-        dev.octri.showcase.github.methods.AppsGetAuthenticatedOperation.appsGetAuthenticatedWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetAuthenticatedOperation
+            .appsGetAuthenticatedWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to
-     * retrieve the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
+     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the
+     * temporary `code` to retrieve the app details and credentials, including its `id`, `pem`, and
+     * `webhook_secret`.
      */
     suspend fun appsCreateFromManifest(
         clientConfig: ClientConfig,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsCreateFromManifestResponse =
         dev.octri.showcase.github.methods.AppsCreateFromManifestOperation.appsCreateFromManifest(
             clientConfig,
@@ -658,53 +577,58 @@ object Apps {
         )
 
     /**
-     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to
-     * retrieve the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
+     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the
+     * temporary `code` to retrieve the app details and credentials, including its `id`, `pem`, and
+     * `webhook_secret`.
      */
     suspend fun appsCreateFromManifestWithRawResponse(
         clientConfig: ClientConfig,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsCreateFromManifestResponse> =
-        dev.octri.showcase.github.methods.AppsCreateFromManifestOperation.appsCreateFromManifestWithRawResponse(
-            clientConfig,
-            code,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsCreateFromManifestOperation
+            .appsCreateFromManifestWithRawResponse(
+                clientConfig,
+                code,
+                options,
+            )
 
     /**
-     * Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
-     * app, see "Creating a GitHub App."
-     * You must use a
+     * Returns the webhook configuration for a GitHub App. For more information about configuring a
+     * webhook for your app, see "Creating a GitHub App." You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
-    suspend fun appsGetWebhookConfigForApp(clientConfig: ClientConfig, options: RequestOptions? = null): WebhookConfig =
-        dev.octri.showcase.github.methods.AppsGetWebhookConfigForAppOperation.appsGetWebhookConfigForApp(
-            clientConfig,
-            options,
-        )
+    suspend fun appsGetWebhookConfigForApp(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): WebhookConfig =
+        dev.octri.showcase.github.methods.AppsGetWebhookConfigForAppOperation
+            .appsGetWebhookConfigForApp(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
-     * app, see "Creating a GitHub App."
-     * You must use a
+     * Returns the webhook configuration for a GitHub App. For more information about configuring a
+     * webhook for your app, see "Creating a GitHub App." You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetWebhookConfigForAppWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> =
-        dev.octri.showcase.github.methods.AppsGetWebhookConfigForAppOperation.appsGetWebhookConfigForAppWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetWebhookConfigForAppOperation
+            .appsGetWebhookConfigForAppWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url`
-     * as a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App
-     * JWT to access this endpoint.
+     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery
+     * settings. Supply `url` as a URI; `content_type` defaults to `form`, and `insecure_ssl`
+     * defaults to `0`. Authenticate with a GitHub App JWT to access this endpoint.
      */
     suspend fun appsUpdateWebhookConfigForApp(
         clientConfig: ClientConfig,
@@ -712,21 +636,22 @@ object Apps {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig =
-        dev.octri.showcase.github.methods.AppsUpdateWebhookConfigForAppOperation.appsUpdateWebhookConfigForApp(
-            clientConfig,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsUpdateWebhookConfigForAppOperation
+            .appsUpdateWebhookConfigForApp(
+                clientConfig,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
 
     /**
-     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url`
-     * as a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App
-     * JWT to access this endpoint.
+     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery
+     * settings. Supply `url` as a URI; `content_type` defaults to `form`, and `insecure_ssl`
+     * defaults to `0`. Authenticate with a GitHub App JWT to access this endpoint.
      */
     suspend fun appsUpdateWebhookConfigForAppWithRawResponse(
         clientConfig: ClientConfig,
@@ -734,20 +659,21 @@ object Apps {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> =
-        dev.octri.showcase.github.methods.AppsUpdateWebhookConfigForAppOperation.appsUpdateWebhookConfigForAppWithRawResponse(
-            clientConfig,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsUpdateWebhookConfigForAppOperation
+            .appsUpdateWebhookConfigForAppWithRawResponse(
+                clientConfig,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
 
     /**
-     * Returns a list of webhook deliveries for the webhook configured for a GitHub App.
-     * You must use a
+     * Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must
+     * use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
@@ -756,19 +682,20 @@ object Apps {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> =
-        dev.octri.showcase.github.methods.AppsListWebhookDeliveriesOperation.appsListWebhookDeliveries(
-            clientConfig,
-            perPage,
-            cursor,
-            status,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListWebhookDeliveriesOperation
+            .appsListWebhookDeliveries(
+                clientConfig,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
 
     /**
-     * Returns a list of webhook deliveries for the webhook configured for a GitHub App.
-     * You must use a
+     * Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must
+     * use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
@@ -777,25 +704,26 @@ object Apps {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<HookDeliveryItem>> =
-        dev.octri.showcase.github.methods.AppsListWebhookDeliveriesOperation.appsListWebhookDeliveriesWithRawResponse(
-            clientConfig,
-            perPage,
-            cursor,
-            status,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListWebhookDeliveriesOperation
+            .appsListWebhookDeliveriesWithRawResponse(
+                clientConfig,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
 
     /**
-     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
-     * request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
-     * endpoint.
+     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify
+     * the delivery whose request, response, and delivery status you need to inspect. Authenticate
+     * with a GitHub App JWT to access this endpoint.
      */
     suspend fun appsGetWebhookDelivery(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery =
         dev.octri.showcase.github.methods.AppsGetWebhookDeliveryOperation.appsGetWebhookDelivery(
             clientConfig,
@@ -804,119 +732,124 @@ object Apps {
         )
 
     /**
-     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
-     * request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
-     * endpoint.
+     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify
+     * the delivery whose request, response, and delivery status you need to inspect. Authenticate
+     * with a GitHub App JWT to access this endpoint.
      */
     suspend fun appsGetWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HookDelivery> =
-        dev.octri.showcase.github.methods.AppsGetWebhookDeliveryOperation.appsGetWebhookDeliveryWithRawResponse(
-            clientConfig,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetWebhookDeliveryOperation
+            .appsGetWebhookDeliveryWithRawResponse(
+                clientConfig,
+                deliveryId,
+                options,
+            )
 
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
-     * to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App.
+     * Supply `delivery_id` to identify the delivery to attempt again. Authenticate with a GitHub
+     * App JWT to access this endpoint.
      */
     suspend fun appsRedeliverWebhookDelivery(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.github.methods.AppsRedeliverWebhookDeliveryOperation.appsRedeliverWebhookDelivery(
-            clientConfig,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsRedeliverWebhookDeliveryOperation
+            .appsRedeliverWebhookDelivery(
+                clientConfig,
+                deliveryId,
+                options,
+            )
 
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
-     * to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App.
+     * Supply `delivery_id` to identify the delivery to attempt again. Authenticate with a GitHub
+     * App JWT to access this endpoint.
      */
     suspend fun appsRedeliverWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.github.methods.AppsRedeliverWebhookDeliveryOperation.appsRedeliverWebhookDeliveryWithRawResponse(
-            clientConfig,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsRedeliverWebhookDeliveryOperation
+            .appsRedeliverWebhookDeliveryWithRawResponse(
+                clientConfig,
+                deliveryId,
+                options,
+            )
 
-    /**
-     * Lists all the pending installation requests for the authenticated GitHub App.
-     */
+    /** Lists all the pending installation requests for the authenticated GitHub App. */
     suspend fun appsListInstallationRequestsForAuthenticatedApp(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IntegrationInstallationRequest> =
-        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation.appsListInstallationRequestsForAuthenticatedApp(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation
+            .appsListInstallationRequestsForAuthenticatedApp(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all the pending installation requests for the authenticated GitHub App.
-     */
+    /** Lists all the pending installation requests for the authenticated GitHub App. */
     suspend fun appsListInstallationRequestsForAuthenticatedAppWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IntegrationInstallationRequest>> =
-        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation.appsListInstallationRequestsForAuthenticatedAppWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation
+            .appsListInstallationRequestsForAuthenticatedAppWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists all the pending installation requests for the authenticated GitHub App.
+     * Iterates through all pages: Lists all the pending installation requests for the authenticated
+     * GitHub App.
      */
     fun appsListInstallationRequestsForAuthenticatedAppPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IntegrationInstallationRequest> =
-        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation.appsListInstallationRequestsForAuthenticatedAppPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation
+            .appsListInstallationRequestsForAuthenticatedAppPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all the pending installation requests for the authenticated GitHub App.
-     */
+    /** Lists all the pending installation requests for the authenticated GitHub App. */
     fun appsListInstallationRequestsForAuthenticatedAppPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IntegrationInstallationRequest>, IntegrationInstallationRequest>> =
-        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation.appsListInstallationRequestsForAuthenticatedAppPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationRequestsForAuthenticatedAppOperation
+            .appsListInstallationRequestsForAuthenticatedAppPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-     * timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-     * permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations
+     * updated after a timestamp, and use `page` and `per_page` to paginate the results. Each
+     * installation includes its granted permissions; authenticate with a GitHub App JWT to access
+     * this endpoint.
      */
     suspend fun appsListInstallations(
         clientConfig: ClientConfig,
@@ -924,7 +857,7 @@ object Apps {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Installation> =
         dev.octri.showcase.github.methods.AppsListInstallationsOperation.appsListInstallations(
             clientConfig,
@@ -936,9 +869,10 @@ object Apps {
         )
 
     /**
-     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-     * timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-     * permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations
+     * updated after a timestamp, and use `page` and `per_page` to paginate the results. Each
+     * installation includes its granted permissions; authenticate with a GitHub App JWT to access
+     * this endpoint.
      */
     suspend fun appsListInstallationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -946,21 +880,23 @@ object Apps {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Installation>> =
-        dev.octri.showcase.github.methods.AppsListInstallationsOperation.appsListInstallationsWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            since,
-            outdated,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsOperation
+            .appsListInstallationsWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                since,
+                outdated,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists installations for the authenticated GitHub App. Use `since` to filter for
-     * installations updated after a timestamp, and use `page` and `per_page` to paginate the results. Each installation
-     * includes its granted permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Iterates through all pages: Lists installations for the authenticated GitHub App. Use `since`
+     * to filter for installations updated after a timestamp, and use `page` and `per_page` to
+     * paginate the results. Each installation includes its granted permissions; authenticate with a
+     * GitHub App JWT to access this endpoint.
      */
     fun appsListInstallationsPaginated(
         clientConfig: ClientConfig,
@@ -968,21 +904,23 @@ object Apps {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
-        dev.octri.showcase.github.methods.AppsListInstallationsOperation.appsListInstallationsPaginated(
-            clientConfig,
-            perPage,
-            page,
-            since,
-            outdated,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsOperation
+            .appsListInstallationsPaginated(
+                clientConfig,
+                perPage,
+                page,
+                since,
+                outdated,
+                options,
+            )
 
     /**
-     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-     * timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-     * permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations
+     * updated after a timestamp, and use `page` and `per_page` to paginate the results. Each
+     * installation includes its granted permissions; authenticate with a GitHub App JWT to access
+     * this endpoint.
      */
     fun appsListInstallationsPages(
         clientConfig: ClientConfig,
@@ -990,7 +928,7 @@ object Apps {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Installation>, Installation>> =
         dev.octri.showcase.github.methods.AppsListInstallationsOperation.appsListInstallationsPages(
             clientConfig,
@@ -1002,15 +940,15 @@ object Apps {
         )
 
     /**
-     * Enables an authenticated GitHub App to find an installation's information using the installation id.
-     * You must use a
+     * Enables an authenticated GitHub App to find an installation's information using the
+     * installation id. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation =
         dev.octri.showcase.github.methods.AppsGetInstallationOperation.appsGetInstallation(
             clientConfig,
@@ -1019,25 +957,27 @@ object Apps {
         )
 
     /**
-     * Enables an authenticated GitHub App to find an installation's information using the installation id.
-     * You must use a
+     * Enables an authenticated GitHub App to find an installation's information using the
+     * installation id. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> =
-        dev.octri.showcase.github.methods.AppsGetInstallationOperation.appsGetInstallationWithRawResponse(
-            clientConfig,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetInstallationOperation
+            .appsGetInstallationWithRawResponse(
+                clientConfig,
+                installationId,
+                options,
+            )
 
     /**
-     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
-     * app's access to your account's resources, then we recommend the "[Suspend an app
+     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to
+     * temporarily suspend an app's access to your account's resources, then we recommend the
+     * "[Suspend an app
      * installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint.
      * You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -1046,7 +986,7 @@ object Apps {
     suspend fun appsDeleteInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.AppsDeleteInstallationOperation.appsDeleteInstallation(
             clientConfig,
@@ -1055,8 +995,9 @@ object Apps {
         )
 
     /**
-     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
-     * app's access to your account's resources, then we recommend the "[Suspend an app
+     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to
+     * temporarily suspend an app's access to your account's resources, then we recommend the
+     * "[Suspend an app
      * installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint.
      * You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
@@ -1065,40 +1006,43 @@ object Apps {
     suspend fun appsDeleteInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsDeleteInstallationOperation.appsDeleteInstallationWithRawResponse(
-            clientConfig,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsDeleteInstallationOperation
+            .appsDeleteInstallationWithRawResponse(
+                clientConfig,
+                installationId,
+                options,
+            )
 
     /**
-     * Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
-     * installation on an organization or individual account. Installation tokens expire one hour from the time you
-     * create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
-     * installation token. By default the installation token has access to all repositories that the installation can
+     * Creates an installation access token that enables a GitHub App to make authenticated API
+     * requests for the app's installation on an organization or individual account. Installation
+     * tokens expire one hour from the time you create them. Using an expired token produces a
+     * status code of `401 - Unauthorized`, and requires creating a new installation token. By
+     * default the installation token has access to all repositories that the installation can
      * access.
-     * > [!NOTE]
-     * > Starting April 27, 2026, GitHub began a staged rollout of a stateless format (`ghs_APPID_JWT`) to all newly
-     * minted GitHub App installation tokens, making them more performant and improving the reliability of our API
-     * surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may
-     * not handle this new token format correctly. You can now validate your apps and workflows using a temporary
-     * request header that lets you enable the token format on demand. For more information about the temporary header,
-     * see [the GitHub
-     * blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).
-     * Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual repositories
-     * that the installation access token can access. If you don't use `repositories` or `repository_ids` to grant
-     * access to specific repositories, the installation access token will have access to all repositories that the
-     * installation was granted access to. The installation access token cannot be granted access to repositories that
-     * the installation was not granted access to. Up to 500 repositories can be listed in this manner.
-     * Optionally, use the `permissions` body parameter to specify the permissions that the installation access token
-     * should have. If `permissions` is not specified, the installation access token will have all of the permissions
-     * that were granted to the app. The installation access token cannot be granted permissions that the app was not
-     * granted.
-     * You must use a
-     * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint.
+     * > [!NOTE] Starting April 27, 2026, GitHub began a staged rollout of a stateless format
+     * > (`ghs_APPID_JWT`) to all newly minted GitHub App installation tokens, making them more
+     * > performant and improving the reliability of our API surface. If your application expects or
+     * > relies on installation tokens being exactly 40 characters long, it may not handle this new
+     * > token format correctly. You can now validate your apps and workflows using a temporary
+     * > request header that lets you enable the token format on demand. For more information about
+     * > the temporary header, see
+     * > [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).
+     * > Optionally, you can use the `repositories` or `repository_ids` body parameters to specify
+     * > individual repositories that the installation access token can access. If you don't use
+     * > `repositories` or `repository_ids` to grant access to specific repositories, the
+     * > installation access token will have access to all repositories that the installation was
+     * > granted access to. The installation access token cannot be granted access to repositories
+     * > that the installation was not granted access to. Up to 500 repositories can be listed in
+     * > this manner. Optionally, use the `permissions` body parameter to specify the permissions
+     * > that the installation access token should have. If `permissions` is not specified, the
+     * > installation access token will have all of the permissions that were granted to the app.
+     * > The installation access token cannot be granted permissions that the app was not granted.
+     * > You must use a
+     * > [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
+     * > to access this endpoint.
      */
     suspend fun appsCreateInstallationAccessToken(
         clientConfig: ClientConfig,
@@ -1106,43 +1050,46 @@ object Apps {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstallationToken =
-        dev.octri.showcase.github.methods.AppsCreateInstallationAccessTokenOperation.appsCreateInstallationAccessToken(
-            clientConfig,
-            installationId,
-            repositories,
-            repositoryIds,
-            permissions,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsCreateInstallationAccessTokenOperation
+            .appsCreateInstallationAccessToken(
+                clientConfig,
+                installationId,
+                repositories,
+                repositoryIds,
+                permissions,
+                options,
+            )
 
     /**
-     * Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
-     * installation on an organization or individual account. Installation tokens expire one hour from the time you
-     * create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
-     * installation token. By default the installation token has access to all repositories that the installation can
+     * Creates an installation access token that enables a GitHub App to make authenticated API
+     * requests for the app's installation on an organization or individual account. Installation
+     * tokens expire one hour from the time you create them. Using an expired token produces a
+     * status code of `401 - Unauthorized`, and requires creating a new installation token. By
+     * default the installation token has access to all repositories that the installation can
      * access.
-     * > [!NOTE]
-     * > Starting April 27, 2026, GitHub began a staged rollout of a stateless format (`ghs_APPID_JWT`) to all newly
-     * minted GitHub App installation tokens, making them more performant and improving the reliability of our API
-     * surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may
-     * not handle this new token format correctly. You can now validate your apps and workflows using a temporary
-     * request header that lets you enable the token format on demand. For more information about the temporary header,
-     * see [the GitHub
-     * blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).
-     * Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual repositories
-     * that the installation access token can access. If you don't use `repositories` or `repository_ids` to grant
-     * access to specific repositories, the installation access token will have access to all repositories that the
-     * installation was granted access to. The installation access token cannot be granted access to repositories that
-     * the installation was not granted access to. Up to 500 repositories can be listed in this manner.
-     * Optionally, use the `permissions` body parameter to specify the permissions that the installation access token
-     * should have. If `permissions` is not specified, the installation access token will have all of the permissions
-     * that were granted to the app. The installation access token cannot be granted permissions that the app was not
-     * granted.
-     * You must use a
-     * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint.
+     * > [!NOTE] Starting April 27, 2026, GitHub began a staged rollout of a stateless format
+     * > (`ghs_APPID_JWT`) to all newly minted GitHub App installation tokens, making them more
+     * > performant and improving the reliability of our API surface. If your application expects or
+     * > relies on installation tokens being exactly 40 characters long, it may not handle this new
+     * > token format correctly. You can now validate your apps and workflows using a temporary
+     * > request header that lets you enable the token format on demand. For more information about
+     * > the temporary header, see
+     * > [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header).
+     * > Optionally, you can use the `repositories` or `repository_ids` body parameters to specify
+     * > individual repositories that the installation access token can access. If you don't use
+     * > `repositories` or `repository_ids` to grant access to specific repositories, the
+     * > installation access token will have access to all repositories that the installation was
+     * > granted access to. The installation access token cannot be granted access to repositories
+     * > that the installation was not granted access to. Up to 500 repositories can be listed in
+     * > this manner. Optionally, use the `permissions` body parameter to specify the permissions
+     * > that the installation access token should have. If `permissions` is not specified, the
+     * > installation access token will have all of the permissions that were granted to the app.
+     * > The installation access token cannot be granted permissions that the app was not granted.
+     * > You must use a
+     * > [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
+     * > to access this endpoint.
      */
     suspend fun appsCreateInstallationAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -1150,29 +1097,29 @@ object Apps {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstallationToken> =
-        dev.octri.showcase.github.methods.AppsCreateInstallationAccessTokenOperation.appsCreateInstallationAccessTokenWithRawResponse(
-            clientConfig,
-            installationId,
-            repositories,
-            repositoryIds,
-            permissions,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsCreateInstallationAccessTokenOperation
+            .appsCreateInstallationAccessTokenWithRawResponse(
+                clientConfig,
+                installationId,
+                repositories,
+                repositoryIds,
+                permissions,
+                options,
+            )
 
     /**
-     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
-     * account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
-     * blocked for that account.
-     * You must use a
+     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app
+     * from accessing the account's resources. When a GitHub App is suspended, the app's access to
+     * the GitHub API or webhook events is blocked for that account. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsSuspendInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.AppsSuspendInstallationOperation.appsSuspendInstallation(
             clientConfig,
@@ -1181,70 +1128,71 @@ object Apps {
         )
 
     /**
-     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
-     * account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
-     * blocked for that account.
-     * You must use a
+     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app
+     * from accessing the account's resources. When a GitHub App is suspended, the app's access to
+     * the GitHub API or webhook events is blocked for that account. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsSuspendInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsSuspendInstallationOperation.appsSuspendInstallationWithRawResponse(
-            clientConfig,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsSuspendInstallationOperation
+            .appsSuspendInstallationWithRawResponse(
+                clientConfig,
+                installationId,
+                options,
+            )
 
     /**
-     * Removes a GitHub App installation suspension.
-     * You must use a
+     * Removes a GitHub App installation suspension. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsUnsuspendInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.AppsUnsuspendInstallationOperation.appsUnsuspendInstallation(
-            clientConfig,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsUnsuspendInstallationOperation
+            .appsUnsuspendInstallation(
+                clientConfig,
+                installationId,
+                options,
+            )
 
     /**
-     * Removes a GitHub App installation suspension.
-     * You must use a
+     * Removes a GitHub App installation suspension. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsUnsuspendInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsUnsuspendInstallationOperation.appsUnsuspendInstallationWithRawResponse(
-            clientConfig,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsUnsuspendInstallationOperation
+            .appsUnsuspendInstallationWithRawResponse(
+                clientConfig,
+                installationId,
+                options,
+            )
 
     /**
-     * OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
-     * provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
-     * Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
-     * Once deleted, the application will have no access to the user's account and will no longer be listed on [the
-     * application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
+     * OAuth and GitHub application owners can revoke a grant for their application and a specific
+     * user. You must provide a valid OAuth `access_token` as an input parameter and the grant for
+     * the token's owner will be deleted. Deleting an application's grant will also delete all OAuth
+     * tokens associated with the application for the user. Once deleted, the application will have
+     * no access to the user's account and will no longer be listed on
+     * [the application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
      */
     suspend fun appsDeleteAuthorization(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.AppsDeleteAuthorizationOperation.appsDeleteAuthorization(
             clientConfig,
@@ -1254,35 +1202,38 @@ object Apps {
         )
 
     /**
-     * OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
-     * provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
-     * Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
-     * Once deleted, the application will have no access to the user's account and will no longer be listed on [the
-     * application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
+     * OAuth and GitHub application owners can revoke a grant for their application and a specific
+     * user. You must provide a valid OAuth `access_token` as an input parameter and the grant for
+     * the token's owner will be deleted. Deleting an application's grant will also delete all OAuth
+     * tokens associated with the application for the user. Once deleted, the application will have
+     * no access to the user's account and will no longer be listed on
+     * [the application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
      */
     suspend fun appsDeleteAuthorizationWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsDeleteAuthorizationOperation.appsDeleteAuthorizationWithRawResponse(
-            clientConfig,
-            clientId,
-            accessToken,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsDeleteAuthorizationOperation
+            .appsDeleteAuthorizationWithRawResponse(
+                clientConfig,
+                clientId,
+                accessToken,
+                options,
+            )
 
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
-     * token validity without exceeding the normal rate limits for failed login attempts. Authentication works
-     * differently with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * for checking OAuth token validity without exceeding the normal rate limits for failed login
+     * attempts. Authentication works differently with this particular endpoint. Invalid tokens will
+     * return `404 NOT FOUND`.
      */
     suspend fun appsCheckToken(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization =
         dev.octri.showcase.github.methods.AppsCheckTokenOperation.appsCheckToken(
             clientConfig,
@@ -1292,15 +1243,16 @@ object Apps {
         )
 
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
-     * token validity without exceeding the normal rate limits for failed login attempts. Authentication works
-     * differently with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * for checking OAuth token validity without exceeding the normal rate limits for failed login
+     * attempts. Authentication works differently with this particular endpoint. Invalid tokens will
+     * return `404 NOT FOUND`.
      */
     suspend fun appsCheckTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> =
         dev.octri.showcase.github.methods.AppsCheckTokenOperation.appsCheckTokenWithRawResponse(
             clientConfig,
@@ -1310,15 +1262,16 @@ object Apps {
         )
 
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid
-     * OAuth token without end-user involvement. Applications must save the "token" property in the response because
-     * changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * to reset a valid OAuth token without end-user involvement. Applications must save the "token"
+     * property in the response because changes take effect immediately. Invalid tokens will return
+     * `404 NOT FOUND`.
      */
     suspend fun appsResetToken(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization =
         dev.octri.showcase.github.methods.AppsResetTokenOperation.appsResetToken(
             clientConfig,
@@ -1328,15 +1281,16 @@ object Apps {
         )
 
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid
-     * OAuth token without end-user involvement. Applications must save the "token" property in the response because
-     * changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * to reset a valid OAuth token without end-user involvement. Applications must save the "token"
+     * property in the response because changes take effect immediately. Invalid tokens will return
+     * `404 NOT FOUND`.
      */
     suspend fun appsResetTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> =
         dev.octri.showcase.github.methods.AppsResetTokenOperation.appsResetTokenWithRawResponse(
             clientConfig,
@@ -1346,14 +1300,14 @@ object Apps {
         )
 
     /**
-     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
-     * with an OAuth authorization.
+     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a
+     * GitHub application with an OAuth authorization.
      */
     suspend fun appsDeleteToken(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.AppsDeleteTokenOperation.appsDeleteToken(
             clientConfig,
@@ -1363,14 +1317,14 @@ object Apps {
         )
 
     /**
-     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
-     * with an OAuth authorization.
+     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a
+     * GitHub application with an OAuth authorization.
      */
     suspend fun appsDeleteTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.AppsDeleteTokenOperation.appsDeleteTokenWithRawResponse(
             clientConfig,
@@ -1380,11 +1334,9 @@ object Apps {
         )
 
     /**
-     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
-     * can specify
-     * which repositories the token can access and which permissions are granted to the
-     * token.
-     * Invalid tokens will return `404 NOT FOUND`.
+     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped
+     * user access token. You can specify which repositories the token can access and which
+     * permissions are granted to the token. Invalid tokens will return `404 NOT FOUND`.
      */
     suspend fun appsScopeToken(
         clientConfig: ClientConfig,
@@ -1395,7 +1347,7 @@ object Apps {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization =
         dev.octri.showcase.github.methods.AppsScopeTokenOperation.appsScopeToken(
             clientConfig,
@@ -1410,11 +1362,9 @@ object Apps {
         )
 
     /**
-     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
-     * can specify
-     * which repositories the token can access and which permissions are granted to the
-     * token.
-     * Invalid tokens will return `404 NOT FOUND`.
+     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped
+     * user access token. You can specify which repositories the token can access and which
+     * permissions are granted to the token. Invalid tokens will return `404 NOT FOUND`.
      */
     suspend fun appsScopeTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -1425,7 +1375,7 @@ object Apps {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> =
         dev.octri.showcase.github.methods.AppsScopeTokenOperation.appsScopeTokenWithRawResponse(
             clientConfig,
@@ -1440,13 +1390,13 @@ object Apps {
         )
 
     /**
-     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings
-     * URL to identify the app.
+     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in
+     * the app's settings URL to identify the app.
      */
     suspend fun appsGetBySlug(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Integration =
         dev.octri.showcase.github.methods.AppsGetBySlugOperation.appsGetBySlug(
             clientConfig,
@@ -1455,13 +1405,13 @@ object Apps {
         )
 
     /**
-     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings
-     * URL to identify the app.
+     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in
+     * the app's settings URL to identify the app.
      */
     suspend fun appsGetBySlugWithRawResponse(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integration> =
         dev.octri.showcase.github.methods.AppsGetBySlugOperation.appsGetBySlugWithRawResponse(
             clientConfig,
@@ -1469,154 +1419,165 @@ object Apps {
             options,
         )
 
-    /**
-     * List repositories that an app installation can access.
-     */
+    /** List repositories that an app installation can access. */
     suspend fun appsListReposAccessibleToInstallation(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsListReposAccessibleToInstallationResponse =
-        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation.appsListReposAccessibleToInstallation(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation
+            .appsListReposAccessibleToInstallation(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List repositories that an app installation can access.
-     */
+    /** List repositories that an app installation can access. */
     suspend fun appsListReposAccessibleToInstallationWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListReposAccessibleToInstallationResponse> =
-        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation.appsListReposAccessibleToInstallationWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation
+            .appsListReposAccessibleToInstallationWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: List repositories that an app installation can access.
-     */
+    /** Iterates through all pages: List repositories that an app installation can access. */
     fun appsListReposAccessibleToInstallationPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppsListReposAccessibleToInstallationResponseRepositoriesItem> =
-        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation.appsListReposAccessibleToInstallationPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation
+            .appsListReposAccessibleToInstallationPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List repositories that an app installation can access.
-     */
+    /** List repositories that an app installation can access. */
     fun appsListReposAccessibleToInstallationPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AppsListReposAccessibleToInstallationResponse, AppsListReposAccessibleToInstallationResponseRepositoriesItem>> =
-        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation.appsListReposAccessibleToInstallationPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            AppsListReposAccessibleToInstallationResponse,
+            AppsListReposAccessibleToInstallationResponseRepositoriesItem,
+        >
+    > =
+        dev.octri.showcase.github.methods.AppsListReposAccessibleToInstallationOperation
+            .appsListReposAccessibleToInstallationPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Revokes the installation token you're using to authenticate as an installation and access this endpoint.
-     * Once an installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require
-     * the revoked installation token must have a new installation token to work. You can create a new token using the
-     * "[Create an installation access token for an
-     * app](https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app)" endpoint.
+     * Revokes the installation token you're using to authenticate as an installation and access
+     * this endpoint. Once an installation token is revoked, the token is invalidated and cannot be
+     * used. Other endpoints that require the revoked installation token must have a new
+     * installation token to work. You can create a new token using the "[Create an installation
+     * access token for an
+     * app](https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app)"
+     * endpoint.
      */
-    suspend fun appsRevokeInstallationAccessToken(clientConfig: ClientConfig, options: RequestOptions? = null): Unit =
-        dev.octri.showcase.github.methods.AppsRevokeInstallationAccessTokenOperation.appsRevokeInstallationAccessToken(
-            clientConfig,
-            options,
-        )
+    suspend fun appsRevokeInstallationAccessToken(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Unit =
+        dev.octri.showcase.github.methods.AppsRevokeInstallationAccessTokenOperation
+            .appsRevokeInstallationAccessToken(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Revokes the installation token you're using to authenticate as an installation and access this endpoint.
-     * Once an installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require
-     * the revoked installation token must have a new installation token to work. You can create a new token using the
-     * "[Create an installation access token for an
-     * app](https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app)" endpoint.
+     * Revokes the installation token you're using to authenticate as an installation and access
+     * this endpoint. Once an installation token is revoked, the token is invalidated and cannot be
+     * used. Other endpoints that require the revoked installation token must have a new
+     * installation token to work. You can create a new token using the "[Create an installation
+     * access token for an
+     * app](https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app)"
+     * endpoint.
      */
     suspend fun appsRevokeInstallationAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsRevokeInstallationAccessTokenOperation.appsRevokeInstallationAccessTokenWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsRevokeInstallationAccessTokenOperation
+            .appsRevokeInstallationAccessTokenWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsGetSubscriptionPlanForAccount(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MarketplacePurchase =
-        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountOperation.appsGetSubscriptionPlanForAccount(
-            clientConfig,
-            accountId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountOperation
+            .appsGetSubscriptionPlanForAccount(
+                clientConfig,
+                accountId,
+                options,
+            )
 
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsGetSubscriptionPlanForAccountWithRawResponse(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountOperation.appsGetSubscriptionPlanForAccountWithRawResponse(
-            clientConfig,
-            accountId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountOperation
+            .appsGetSubscriptionPlanForAccountWithRawResponse(
+                clientConfig,
+                accountId,
+                options,
+            )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListPlans(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplaceListingPlan> =
         dev.octri.showcase.github.methods.AppsListPlansOperation.appsListPlans(
             clientConfig,
@@ -1626,18 +1587,17 @@ object Apps {
         )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListPlansWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplaceListingPlan>> =
         dev.octri.showcase.github.methods.AppsListPlansOperation.appsListPlansWithRawResponse(
             clientConfig,
@@ -1650,15 +1610,15 @@ object Apps {
      * Iterates through all pages: Lists all plans that are part of your GitHub Marketplace listing.
      * GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListPlansPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplaceListingPlan> =
         dev.octri.showcase.github.methods.AppsListPlansOperation.appsListPlansPaginated(
             clientConfig,
@@ -1668,18 +1628,17 @@ object Apps {
         )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListPlansPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> =
         dev.octri.showcase.github.methods.AppsListPlansOperation.appsListPlansPages(
             clientConfig,
@@ -1689,14 +1648,14 @@ object Apps {
         )
 
     /**
-     * Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-     * pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-     * someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-     * upcoming pending change.
-     * GitHub Apps must use a
+     * Returns user and organization accounts associated with the specified plan, including free
+     * plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListAccountsForPlan(
@@ -1706,7 +1665,7 @@ object Apps {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplacePurchase> =
         dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation.appsListAccountsForPlan(
             clientConfig,
@@ -1719,14 +1678,14 @@ object Apps {
         )
 
     /**
-     * Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-     * pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-     * someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-     * upcoming pending change.
-     * GitHub Apps must use a
+     * Returns user and organization accounts associated with the specified plan, including free
+     * plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListAccountsForPlanWithRawResponse(
@@ -1736,27 +1695,28 @@ object Apps {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation.appsListAccountsForPlanWithRawResponse(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation
+            .appsListAccountsForPlanWithRawResponse(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Returns user and organization accounts associated with the specified plan, including
-     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan, including the number
-     * of seats purchased. When someone submits a plan change that won't be processed until the end of their billing
-     * cycle, you will also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Iterates through all pages: Returns user and organization accounts associated with the
+     * specified plan, including free plans. For per-seat pricing, you see the list of accounts that
+     * have purchased the plan, including the number of seats purchased. When someone submits a plan
+     * change that won't be processed until the end of their billing cycle, you will also see the
+     * upcoming pending change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListAccountsForPlanPaginated(
@@ -1766,27 +1726,28 @@ object Apps {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation.appsListAccountsForPlanPaginated(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation
+            .appsListAccountsForPlanPaginated(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-     * pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-     * someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-     * upcoming pending change.
-     * GitHub Apps must use a
+     * Returns user and organization accounts associated with the specified plan, including free
+     * plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListAccountsForPlanPages(
@@ -1796,73 +1757,75 @@ object Apps {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation.appsListAccountsForPlanPages(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanOperation
+            .appsListAccountsForPlanPages(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsGetSubscriptionPlanForAccountStubbed(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MarketplacePurchase =
-        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountStubbedOperation.appsGetSubscriptionPlanForAccountStubbed(
-            clientConfig,
-            accountId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountStubbedOperation
+            .appsGetSubscriptionPlanForAccountStubbed(
+                clientConfig,
+                accountId,
+                options,
+            )
 
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsGetSubscriptionPlanForAccountStubbedWithRawResponse(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountStubbedOperation.appsGetSubscriptionPlanForAccountStubbedWithRawResponse(
-            clientConfig,
-            accountId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetSubscriptionPlanForAccountStubbedOperation
+            .appsGetSubscriptionPlanForAccountStubbedWithRawResponse(
+                clientConfig,
+                accountId,
+                options,
+            )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListPlansStubbed(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplaceListingPlan> =
         dev.octri.showcase.github.methods.AppsListPlansStubbedOperation.appsListPlansStubbed(
             clientConfig,
@@ -1872,60 +1835,60 @@ object Apps {
         )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListPlansStubbedWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplaceListingPlan>> =
-        dev.octri.showcase.github.methods.AppsListPlansStubbedOperation.appsListPlansStubbedWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListPlansStubbedOperation
+            .appsListPlansStubbedWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists all plans that are part of your GitHub Marketplace listing.
      * GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListPlansStubbedPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplaceListingPlan> =
-        dev.octri.showcase.github.methods.AppsListPlansStubbedOperation.appsListPlansStubbedPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListPlansStubbedOperation
+            .appsListPlansStubbedPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing.
-     * GitHub Apps must use a
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListPlansStubbedPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> =
         dev.octri.showcase.github.methods.AppsListPlansStubbedOperation.appsListPlansStubbedPages(
             clientConfig,
@@ -1935,14 +1898,14 @@ object Apps {
         )
 
     /**
-     * Returns repository and organization accounts associated with the specified plan, including free plans. For
-     * per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-     * purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-     * will also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Returns repository and organization accounts associated with the specified plan, including
+     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListAccountsForPlanStubbed(
@@ -1952,27 +1915,28 @@ object Apps {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation.appsListAccountsForPlanStubbed(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation
+            .appsListAccountsForPlanStubbed(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Returns repository and organization accounts associated with the specified plan, including free plans. For
-     * per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-     * purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-     * will also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Returns repository and organization accounts associated with the specified plan, including
+     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     suspend fun appsListAccountsForPlanStubbedWithRawResponse(
@@ -1982,27 +1946,28 @@ object Apps {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation.appsListAccountsForPlanStubbedWithRawResponse(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation
+            .appsListAccountsForPlanStubbedWithRawResponse(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Returns repository and organization accounts associated with the specified plan,
-     * including free plans. For per-seat pricing, you see the list of accounts that have purchased the plan, including
-     * the number of seats purchased. When someone submits a plan change that won't be processed until the end of their
-     * billing cycle, you will also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Iterates through all pages: Returns repository and organization accounts associated with the
+     * specified plan, including free plans. For per-seat pricing, you see the list of accounts that
+     * have purchased the plan, including the number of seats purchased. When someone submits a plan
+     * change that won't be processed until the end of their billing cycle, you will also see the
+     * upcoming pending change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListAccountsForPlanStubbedPaginated(
@@ -2012,27 +1977,28 @@ object Apps {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation.appsListAccountsForPlanStubbedPaginated(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation
+            .appsListAccountsForPlanStubbedPaginated(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Returns repository and organization accounts associated with the specified plan, including free plans. For
-     * per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-     * purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-     * will also see the upcoming pending change.
-     * GitHub Apps must use a
+     * Returns repository and organization accounts associated with the specified plan, including
+     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
-     * to access this endpoint. OAuth apps must use [basic
-     * authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
+     * to access this endpoint. OAuth apps must use
+     * [basic authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication)
      * with their client ID and client secret to access this endpoint.
      */
     fun appsListAccountsForPlanStubbedPages(
@@ -2042,28 +2008,29 @@ object Apps {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation.appsListAccountsForPlanStubbedPages(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListAccountsForPlanStubbedOperation
+            .appsListAccountsForPlanStubbedPages(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Enables an authenticated GitHub App to find the organization's installation information.
-     * You must use a
+     * Enables an authenticated GitHub App to find the organization's installation information. You
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetOrgInstallation(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation =
         dev.octri.showcase.github.methods.AppsGetOrgInstallationOperation.appsGetOrgInstallation(
             clientConfig,
@@ -2072,26 +2039,27 @@ object Apps {
         )
 
     /**
-     * Enables an authenticated GitHub App to find the organization's installation information.
-     * You must use a
+     * Enables an authenticated GitHub App to find the organization's installation information. You
+     * must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetOrgInstallationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> =
-        dev.octri.showcase.github.methods.AppsGetOrgInstallationOperation.appsGetOrgInstallationWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetOrgInstallationOperation
+            .appsGetOrgInstallationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Enables an authenticated GitHub App to find the repository's installation information. The installation's account
-     * type will be either an organization or a user account, depending which account the repository belongs to.
-     * You must use a
+     * Enables an authenticated GitHub App to find the repository's installation information. The
+     * installation's account type will be either an organization or a user account, depending which
+     * account the repository belongs to. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
@@ -2099,7 +2067,7 @@ object Apps {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation =
         dev.octri.showcase.github.methods.AppsGetRepoInstallationOperation.appsGetRepoInstallation(
             clientConfig,
@@ -2109,9 +2077,9 @@ object Apps {
         )
 
     /**
-     * Enables an authenticated GitHub App to find the repository's installation information. The installation's account
-     * type will be either an organization or a user account, depending which account the repository belongs to.
-     * You must use a
+     * Enables an authenticated GitHub App to find the repository's installation information. The
+     * installation's account type will be either an organization or a user account, depending which
+     * account the repository belongs to. You must use a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
@@ -2119,389 +2087,403 @@ object Apps {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> =
-        dev.octri.showcase.github.methods.AppsGetRepoInstallationOperation.appsGetRepoInstallationWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetRepoInstallationOperation
+            .appsGetRepoInstallationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-     * `:admin`) to access.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * You can find the permissions for the installation under the `permissions` key.
+     * Lists installations of your GitHub App that the authenticated user has explicit permission
+     * (`:read`, `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. You can find the permissions for the
+     * installation under the `permissions` key.
      */
     suspend fun appsListInstallationsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsListInstallationsForAuthenticatedUserResponse =
-        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation.appsListInstallationsForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation
+            .appsListInstallationsForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-     * `:admin`) to access.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * You can find the permissions for the installation under the `permissions` key.
+     * Lists installations of your GitHub App that the authenticated user has explicit permission
+     * (`:read`, `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. You can find the permissions for the
+     * installation under the `permissions` key.
      */
     suspend fun appsListInstallationsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListInstallationsForAuthenticatedUserResponse> =
-        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation.appsListInstallationsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation
+            .appsListInstallationsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists installations of your GitHub App that the authenticated user has explicit
-     * permission (`:read`, `:write`, or `:admin`) to access.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * You can find the permissions for the installation under the `permissions` key.
+     * Iterates through all pages: Lists installations of your GitHub App that the authenticated
+     * user has explicit permission (`:read`, `:write`, or `:admin`) to access. The authenticated
+     * user has explicit permission to access repositories they own, repositories where they are a
+     * collaborator, and repositories that they can access through an organization membership. You
+     * can find the permissions for the installation under the `permissions` key.
      */
     fun appsListInstallationsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
-        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation.appsListInstallationsForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation
+            .appsListInstallationsForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-     * `:admin`) to access.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * You can find the permissions for the installation under the `permissions` key.
+     * Lists installations of your GitHub App that the authenticated user has explicit permission
+     * (`:read`, `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. You can find the permissions for the
+     * installation under the `permissions` key.
      */
     fun appsListInstallationsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AppsListInstallationsForAuthenticatedUserResponse, Installation>> =
-        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation.appsListInstallationsForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationsForAuthenticatedUserOperation
+            .appsListInstallationsForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-     * for an installation.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * The access the user has to each repository is included in the hash under the `permissions` key.
+     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access for an installation. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. The access the user has to each
+     * repository is included in the hash under the `permissions` key.
      */
     suspend fun appsListInstallationReposForAuthenticatedUser(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AppsListInstallationReposForAuthenticatedUserResponse =
-        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation.appsListInstallationReposForAuthenticatedUser(
-            clientConfig,
-            installationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation
+            .appsListInstallationReposForAuthenticatedUser(
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-     * for an installation.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * The access the user has to each repository is included in the hash under the `permissions` key.
+     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access for an installation. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. The access the user has to each
+     * repository is included in the hash under the `permissions` key.
      */
     suspend fun appsListInstallationReposForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AppsListInstallationReposForAuthenticatedUserResponse> =
-        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation.appsListInstallationReposForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation
+            .appsListInstallationReposForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List repositories that the authenticated user has explicit permission (`:read`,
-     * `:write`, or `:admin`) to access for an installation.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * The access the user has to each repository is included in the hash under the `permissions` key.
+     * Iterates through all pages: List repositories that the authenticated user has explicit
+     * permission (`:read`, `:write`, or `:admin`) to access for an installation. The authenticated
+     * user has explicit permission to access repositories they own, repositories where they are a
+     * collaborator, and repositories that they can access through an organization membership. The
+     * access the user has to each repository is included in the hash under the `permissions` key.
      */
     fun appsListInstallationReposForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem> =
-        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation.appsListInstallationReposForAuthenticatedUserPaginated(
-            clientConfig,
-            installationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation
+            .appsListInstallationReposForAuthenticatedUserPaginated(
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-     * for an installation.
-     * The authenticated user has explicit permission to access repositories they own, repositories where they are a
-     * collaborator, and repositories that they can access through an organization membership.
-     * The access the user has to each repository is included in the hash under the `permissions` key.
+     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access for an installation. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. The access the user has to each
+     * repository is included in the hash under the `permissions` key.
      */
     fun appsListInstallationReposForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AppsListInstallationReposForAuthenticatedUserResponse, AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem>> =
-        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation.appsListInstallationReposForAuthenticatedUserPages(
-            clientConfig,
-            installationId,
-            perPage,
-            page,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            AppsListInstallationReposForAuthenticatedUserResponse,
+            AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem,
+        >
+    > =
+        dev.octri.showcase.github.methods.AppsListInstallationReposForAuthenticatedUserOperation
+            .appsListInstallationReposForAuthenticatedUserPages(
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Add a single repository to an installation. The authenticated user must have admin access to the repository.
+     * Add a single repository to an installation. The authenticated user must have admin access to
+     * the repository.
      */
     suspend fun appsAddRepoToInstallationForAuthenticatedUser(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.AppsAddRepoToInstallationForAuthenticatedUserOperation.appsAddRepoToInstallationForAuthenticatedUser(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsAddRepoToInstallationForAuthenticatedUserOperation
+            .appsAddRepoToInstallationForAuthenticatedUser(
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Add a single repository to an installation. The authenticated user must have admin access to the repository.
+     * Add a single repository to an installation. The authenticated user must have admin access to
+     * the repository.
      */
     suspend fun appsAddRepoToInstallationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsAddRepoToInstallationForAuthenticatedUserOperation.appsAddRepoToInstallationForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsAddRepoToInstallationForAuthenticatedUserOperation
+            .appsAddRepoToInstallationForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Remove a single repository from an installation. The authenticated user must have admin access to the repository.
-     * The installation must have the `repository_selection` of `selected`.
-     * To use a PAT (classic) with this endpoint, the `repo` scope is required
+     * Remove a single repository from an installation. The authenticated user must have admin
+     * access to the repository. The installation must have the `repository_selection` of
+     * `selected`. To use a PAT (classic) with this endpoint, the `repo` scope is required
      */
     suspend fun appsRemoveRepoFromInstallationForAuthenticatedUser(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.AppsRemoveRepoFromInstallationForAuthenticatedUserOperation.appsRemoveRepoFromInstallationForAuthenticatedUser(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .AppsRemoveRepoFromInstallationForAuthenticatedUserOperation
+            .appsRemoveRepoFromInstallationForAuthenticatedUser(
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Remove a single repository from an installation. The authenticated user must have admin access to the repository.
-     * The installation must have the `repository_selection` of `selected`.
-     * To use a PAT (classic) with this endpoint, the `repo` scope is required
+     * Remove a single repository from an installation. The authenticated user must have admin
+     * access to the repository. The installation must have the `repository_selection` of
+     * `selected`. To use a PAT (classic) with this endpoint, the `repo` scope is required
      */
     suspend fun appsRemoveRepoFromInstallationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AppsRemoveRepoFromInstallationForAuthenticatedUserOperation.appsRemoveRepoFromInstallationForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .AppsRemoveRepoFromInstallationForAuthenticatedUserOperation
+            .appsRemoveRepoFromInstallationForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     suspend fun appsListSubscriptionsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserMarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation.appsListSubscriptionsForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation
+            .appsListSubscriptionsForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     suspend fun appsListSubscriptionsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserMarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation.appsListSubscriptionsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation
+            .appsListSubscriptionsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Lists the active subscriptions for the authenticated user.
-     */
+    /** Iterates through all pages: Lists the active subscriptions for the authenticated user. */
     fun appsListSubscriptionsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserMarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation.appsListSubscriptionsForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation
+            .appsListSubscriptionsForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     fun appsListSubscriptionsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation.appsListSubscriptionsForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserOperation
+            .appsListSubscriptionsForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     suspend fun appsListSubscriptionsForAuthenticatedUserStubbed(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserMarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation.appsListSubscriptionsForAuthenticatedUserStubbed(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation
+            .appsListSubscriptionsForAuthenticatedUserStubbed(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     suspend fun appsListSubscriptionsForAuthenticatedUserStubbedWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserMarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation.appsListSubscriptionsForAuthenticatedUserStubbedWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation
+            .appsListSubscriptionsForAuthenticatedUserStubbedWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Lists the active subscriptions for the authenticated user.
-     */
+    /** Iterates through all pages: Lists the active subscriptions for the authenticated user. */
     fun appsListSubscriptionsForAuthenticatedUserStubbedPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserMarketplacePurchase> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation.appsListSubscriptionsForAuthenticatedUserStubbedPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation
+            .appsListSubscriptionsForAuthenticatedUserStubbedPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists the active subscriptions for the authenticated user.
-     */
+    /** Lists the active subscriptions for the authenticated user. */
     fun appsListSubscriptionsForAuthenticatedUserStubbedPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> =
-        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation.appsListSubscriptionsForAuthenticatedUserStubbedPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsListSubscriptionsForAuthenticatedUserStubbedOperation
+            .appsListSubscriptionsForAuthenticatedUserStubbedPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Enables an authenticated GitHub App to find the user’s installation information.
-     * You must use a
+     * Enables an authenticated GitHub App to find the user’s installation information. You must use
+     * a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetUserInstallation(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation =
         dev.octri.showcase.github.methods.AppsGetUserInstallationOperation.appsGetUserInstallation(
             clientConfig,
@@ -2510,19 +2492,20 @@ object Apps {
         )
 
     /**
-     * Enables an authenticated GitHub App to find the user’s installation information.
-     * You must use a
+     * Enables an authenticated GitHub App to find the user’s installation information. You must use
+     * a
      * [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app)
      * to access this endpoint.
      */
     suspend fun appsGetUserInstallationWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> =
-        dev.octri.showcase.github.methods.AppsGetUserInstallationOperation.appsGetUserInstallationWithRawResponse(
-            clientConfig,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.AppsGetUserInstallationOperation
+            .appsGetUserInstallationWithRawResponse(
+                clientConfig,
+                username,
+                options,
+            )
 }

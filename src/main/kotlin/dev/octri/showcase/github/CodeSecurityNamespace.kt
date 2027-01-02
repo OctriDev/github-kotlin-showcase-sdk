@@ -93,31 +93,32 @@ import dev.octri.showcase.github.models.CodeSecurityUpdateEnterpriseConfiguratio
 
 class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists all code security configurations available in an enterprise. The authenticated user must be an
-     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `read:enterprise` scope to use this endpoint.
+     * Lists all code security configurations available in an enterprise. The authenticated user
+     * must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      */
     suspend fun getConfigurationsForEnterprise(
         enterprise: String,
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfiguration> {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationsForEnterprise(
-            clientConfig,
-            enterprise,
-            perPage,
-            before,
-            after,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetConfigurationsForEnterprise(
+                clientConfig,
+                enterprise,
+                perPage,
+                before,
+                after,
+                options,
+            )
     }
 
     /**
-     * Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-     * enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint.
+     * Creates a code security configuration in an enterprise. The authenticated user must be an
+     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
      */
     suspend fun createConfigurationForEnterprise(
         enterprise: String,
@@ -126,104 +127,121 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationForEnterpriseCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationForEnterpriseSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationForEnterpriseSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
             null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
             null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityCreateConfigurationForEnterpriseEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityCreateConfigurationForEnterprise(
-            clientConfig,
-            enterprise,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            codeScanningOptions,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityCreateConfigurationForEnterprise(
+                clientConfig,
+                enterprise,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                codeScanningOptions,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
     }
 
     /**
-     * Lists the default code security configurations for an enterprise. The authenticated user must be an administrator
-     * of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `read:enterprise` scope to use this endpoint.
+     * Lists the default code security configurations for an enterprise. The authenticated user must
+     * be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      */
     suspend fun getDefaultConfigurationsForEnterprise(
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityDefaultConfigurations {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetDefaultConfigurationsForEnterprise(
-            clientConfig,
-            enterprise,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetDefaultConfigurationsForEnterprise(
+                clientConfig,
+                enterprise,
+                options,
+            )
     }
 
     /**
-     * Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
-     * the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `read:enterprise` scope to use this endpoint.
+     * Gets a code security configuration available in an enterprise. The authenticated user must be
+     * an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      */
     suspend fun getSingleConfigurationForEnterprise(
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetSingleConfigurationForEnterprise(
-            clientConfig,
-            enterprise,
-            configurationId,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetSingleConfigurationForEnterprise(
+                clientConfig,
+                enterprise,
+                configurationId,
+                options,
+            )
     }
 
     /**
-     * Updates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-     * enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint.
+     * Updates a code security configuration in an enterprise. The authenticated user must be an
+     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
      */
     suspend fun updateEnterpriseConfiguration(
         enterprise: String,
@@ -233,131 +251,158 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         advancedSecurity: CodeSecurityUpdateEnterpriseConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateEnterpriseConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateEnterpriseConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        codeScanningDefaultSetup:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateEnterpriseConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateEnterpriseConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningValidityChecks: CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityUpdateEnterpriseConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityUpdateEnterpriseConfiguration(
-            clientConfig,
-            enterprise,
-            configurationId,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityUpdateEnterpriseConfiguration(
+                clientConfig,
+                enterprise,
+                configurationId,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
     }
 
     /**
-     * Deletes a code security configuration from an enterprise. Repositories attached to the configuration will retain
-     * their settings but will no longer be associated with the configuration. The authenticated user must be an
-     * administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `admin:enterprise` scope to use this endpoint.
+     * Deletes a code security configuration from an enterprise. Repositories attached to the
+     * configuration will retain their settings but will no longer be associated with the
+     * configuration. The authenticated user must be an administrator for the enterprise to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise`
+     * scope to use this endpoint.
      */
     suspend fun deleteConfigurationForEnterprise(
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDeleteConfigurationForEnterprise(
-            clientConfig,
-            enterprise,
-            configurationId,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityDeleteConfigurationForEnterprise(
+                clientConfig,
+                enterprise,
+                configurationId,
+                options,
+            )
     }
 
     /**
-     * Attaches an enterprise code security configuration to repositories. If the repositories specified are already
-     * attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
-     * licenses are available to attach the configuration to a repository, only free features will be enabled. The
-     * authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the…
+     * Attaches an enterprise code security configuration to repositories. If the repositories
+     * specified are already attached to a configuration, they will be re-attached to the provided
+     * configuration. If insufficient GHAS licenses are available to attach the configuration to a
+     * repository, only free features will be enabled. The authenticated user must be an
+     * administrator for the enterprise to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the…
      */
     suspend fun attachEnterpriseConfiguration(
         enterprise: String,
         configurationId: Long,
         scope: CodeSecurityAttachEnterpriseConfigurationScopeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityAttachEnterpriseConfiguration(
-            clientConfig,
-            enterprise,
-            configurationId,
-            scope,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityAttachEnterpriseConfiguration(
+                clientConfig,
+                enterprise,
+                configurationId,
+                scope,
+                options,
+            )
     }
 
     /**
-     * Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
-     * configuration will be applied by default to the matching repository type when created, but only for organizations
-     * within the enterprise that do not already have a default code security configuration set. The authenticated user
-     * must be an administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the…
+     * Sets a code security configuration as a default to be applied to new repositories in your
+     * enterprise. This configuration will be applied by default to the matching repository type
+     * when created, but only for organizations within the enterprise that do not already have a
+     * default code security configuration set. The authenticated user must be an administrator for
+     * the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic)
+     * need the…
      */
     suspend fun setConfigurationAsDefaultForEnterprise(
         enterprise: String,
         configurationId: Long,
-        defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        defaultForNewRepos:
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? =
+            null,
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecuritySetConfigurationAsDefaultForEnterprise(
-            clientConfig,
-            enterprise,
-            configurationId,
-            defaultForNewRepos,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecuritySetConfigurationAsDefaultForEnterprise(
+                clientConfig,
+                enterprise,
+                configurationId,
+                defaultForNewRepos,
+                options,
+            )
     }
 
     /**
-     * Lists the repositories associated with an enterprise code security configuration in an organization. The
-     * authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+     * Lists the repositories associated with an enterprise code security configuration in an
+     * organization. The authenticated user must be an administrator of the enterprise in order to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `read:enterprise` scope to use this endpoint.
      */
     suspend fun getRepositoriesForEnterpriseConfiguration(
         enterprise: String,
@@ -366,24 +411,26 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfigurationRepositories> {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetRepositoriesForEnterpriseConfiguration(
-            clientConfig,
-            enterprise,
-            configurationId,
-            perPage,
-            before,
-            after,
-            status,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetRepositoriesForEnterpriseConfiguration(
+                clientConfig,
+                enterprise,
+                configurationId,
+                perPage,
+                before,
+                after,
+                status,
+                options,
+            )
     }
 
     /**
-     * Lists all code security configurations available in an organization. The authenticated user must be an
-     * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists all code security configurations available in an organization. The authenticated user
+     * must be an administrator or security manager for the organization to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `read:org` scope to use this
+     * endpoint.
      */
     suspend fun getConfigurationsForOrg(
         org: String,
@@ -391,7 +438,7 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfiguration> {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationsForOrg(
             clientConfig,
@@ -400,14 +447,14 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             perPage,
             before,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a code security configuration in an organization. The authenticated user must be an administrator or
-     * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `write:org` scope to use this endpoint.
+     * Creates a code security configuration in an organization. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun createConfiguration(
         org: String,
@@ -416,32 +463,56 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         advancedSecurity: CodeSecurityCreateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityCreateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityCreateConfiguration(
             clientConfig,
@@ -472,68 +543,70 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             secretScanningExtendedMetadata,
             privateVulnerabilityReporting,
             enforcement,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the default code security configurations for an organization. The authenticated user must be an
-     * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists the default code security configurations for an organization. The authenticated user
+     * must be an administrator or security manager for the organization to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `read:org` scope to use this
+     * endpoint.
      */
     suspend fun getDefaultConfigurations(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityDefaultConfigurations {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetDefaultConfigurations(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but
-     * will no longer be associated with the configuration. The authenticated user must be an administrator or security
-     * manager for the organization to use this endpoint. Repositories with active enterprise-enforced attachments are
-     * skipped unless the authenticated user can manage the enterprise's code security settings; the rest are detached.
-     * Inactive enterprise-enforced…
+     * Detach code security configuration(s) from a set of repositories. Repositories will retain
+     * their settings but will no longer be associated with the configuration. The authenticated
+     * user must be an administrator or security manager for the organization to use this endpoint.
+     * Repositories with active enterprise-enforced attachments are skipped unless the authenticated
+     * user can manage the enterprise's code security settings; the rest are detached. Inactive
+     * enterprise-enforced…
      */
     suspend fun detachConfiguration(
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDetachConfiguration(
             clientConfig,
             org,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a code security configuration available in an organization. The authenticated user must be an administrator
-     * or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `write:org` scope to use this endpoint.
+     * Gets a code security configuration available in an organization. The authenticated user must
+     * be an administrator or security manager for the organization to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun getConfiguration(
         org: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfiguration(
             clientConfig,
             org,
             configurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a code security configuration in an organization. The authenticated user must be an administrator or
-     * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `write:org` scope to use this endpoint.
+     * Updates a code security configuration in an organization. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun updateConfiguration(
         org: String,
@@ -543,32 +616,56 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         advancedSecurity: CodeSecurityUpdateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
+        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityUpdateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityUpdateConfiguration(
             clientConfig,
@@ -600,38 +697,44 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             secretScanningExtendedMetadata,
             privateVulnerabilityReporting,
             enforcement,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the desired code security configuration from an organization. Repositories attached to the configuration
-     * will retain their settings but will no longer be associated with the configuration. The authenticated user must
-     * be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Deletes the desired code security configuration from an organization. Repositories attached
+     * to the configuration will retain their settings but will no longer be associated with the
+     * configuration. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `write:org` scope to use this endpoint.
      */
-    suspend fun deleteConfiguration(org: String, configurationId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteConfiguration(
+        org: String,
+        configurationId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDeleteConfiguration(
             clientConfig,
             org,
             configurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Attach a code security configuration to a set of repositories. If the repositories specified are already attached
-     * to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses are
-     * available to attach the configuration to a repository, only free features will be enabled. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. Directly applying an
-     * enterprise-enforced…
+     * Attach a code security configuration to a set of repositories. If the repositories specified
+     * are already attached to a configuration, they will be re-attached to the provided
+     * configuration. If insufficient GHAS licenses are available to attach the configuration to a
+     * repository, only free features will be enabled. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. Directly
+     * applying an enterprise-enforced…
      */
     suspend fun attachConfiguration(
         org: String,
         configurationId: Long,
         scope: CodeSecurityAttachConfigurationScopeEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityAttachConfiguration(
             clientConfig,
@@ -639,36 +742,38 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             configurationId,
             scope,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Sets a code security configuration as a default to be applied to new repositories in your organization. This
-     * configuration will be applied to the matching repository type (all, none, public, private and internal) by
-     * default when they are created. The authenticated user must be an administrator or security manager for the
-     * organization to use this endpoint. Setting an enterprise-enforced configuration as the default also requires
-     * permission to manage the enterprise's code…
+     * Sets a code security configuration as a default to be applied to new repositories in your
+     * organization. This configuration will be applied to the matching repository type (all, none,
+     * public, private and internal) by default when they are created. The authenticated user must
+     * be an administrator or security manager for the organization to use this endpoint. Setting an
+     * enterprise-enforced configuration as the default also requires permission to manage the
+     * enterprise's code…
      */
     suspend fun setConfigurationAsDefault(
         org: String,
         configurationId: Long,
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse {
         return dev.octri.showcase.github.methods.CodeSecurity.codeSecuritySetConfigurationAsDefault(
             clientConfig,
             org,
             configurationId,
             defaultForNewRepos,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the repositories associated with a code security configuration in an organization. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists the repositories associated with a code security configuration in an organization. The
+     * authenticated user must be an administrator or security manager for the organization to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `read:org`
+     * scope to use this endpoint.
      */
     suspend fun getRepositoriesForConfiguration(
         org: String,
@@ -677,176 +782,209 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfigurationRepositories> {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetRepositoriesForConfiguration(
-            clientConfig,
-            org,
-            configurationId,
-            perPage,
-            before,
-            after,
-            status,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetRepositoriesForConfiguration(
+                clientConfig,
+                org,
+                configurationId,
+                perPage,
+                before,
+                after,
+                status,
+                options,
+            )
     }
 
     /**
-     * Get the code security configuration that manages a repository's code security settings. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Get the code security configuration that manages a repository's code security settings. The
+     * authenticated user must be an administrator or security manager for the organization to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      */
     suspend fun getConfigurationForRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfigurationForRepository {
-        return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationForRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeSecurity
+            .codeSecurityGetConfigurationForRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CodeSecurityNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CodeSecurityNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists all code security configurations available in an enterprise. The authenticated user must be an
-         * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `read:enterprise` scope to use this endpoint.
+         * Lists all code security configurations available in an enterprise. The authenticated user
+         * must be an administrator of the enterprise in order to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `read:enterprise` scope to use this
+         * endpoint.
          */
         suspend fun getConfigurationsForEnterprise(
             enterprise: String,
             perPage: Long? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeSecurityConfiguration>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationsForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                perPage,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetConfigurationsForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    perPage,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates a code security configuration in an enterprise. The authenticated user must be an administrator of
-         * the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `admin:enterprise` scope to use this endpoint.
+         * Creates a code security configuration in an enterprise. The authenticated user must be an
+         * administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
          */
         suspend fun createConfigurationForEnterprise(
             enterprise: String,
             name: String,
             description: String? = null,
-            advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseAdvancedSecurityEnum? = null,
+            advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseAdvancedSecurityEnum? =
+                null,
             codeSecurity: CodeSecurityCreateConfigurationForEnterpriseCodeSecurityEnum? = null,
-            dependencyGraph: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphEnum? = null,
-            dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
+            dependencyGraph: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphEnum? =
                 null,
-            dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
+            dependencyGraphAutosubmitAction:
+                CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
                 null,
-            dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseDependabotAlertsEnum? = null,
-            dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? =
+            dependencyGraphAutosubmitActionOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
+                null,
+            dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseDependabotAlertsEnum? =
+                null,
+            dependabotSecurityUpdates:
+                CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? =
                 null,
             codeScanningOptions: CodeScanningOptions? = null,
-            codeScanningDefaultSetup: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? = null,
+            codeScanningDefaultSetup:
+                CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? =
+                null,
             codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-            codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
+            codeScanningDelegatedAlertDismissal:
+                CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
                 null,
-            secretProtection: CodeSecurityCreateConfigurationForEnterpriseSecretProtectionEnum? = null,
+            secretProtection: CodeSecurityCreateConfigurationForEnterpriseSecretProtectionEnum? =
+                null,
             secretScanning: CodeSecurityCreateConfigurationForEnterpriseSecretScanningEnum? = null,
-            secretScanningPushProtection: CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
+            secretScanningPushProtection:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
                 null,
-            secretScanningValidityChecks: CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
+            secretScanningValidityChecks:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
                 null,
-            secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
+            secretScanningNonProviderPatterns:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
                 null,
-            secretScanningGenericSecrets: CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
+            secretScanningGenericSecrets:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
                 null,
-            secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
+            secretScanningDelegatedAlertDismissal:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
                 null,
-            secretScanningExtendedMetadata: CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
+            secretScanningExtendedMetadata:
+                CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
                 null,
-            privateVulnerabilityReporting: CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
+            privateVulnerabilityReporting:
+                CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
                 null,
             enforcement: CodeSecurityCreateConfigurationForEnterpriseEnforcementEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityCreateConfigurationForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                name,
-                description,
-                advancedSecurity,
-                codeSecurity,
-                dependencyGraph,
-                dependencyGraphAutosubmitAction,
-                dependencyGraphAutosubmitActionOptions,
-                dependabotAlerts,
-                dependabotSecurityUpdates,
-                codeScanningOptions,
-                codeScanningDefaultSetup,
-                codeScanningDefaultSetupOptions,
-                codeScanningDelegatedAlertDismissal,
-                secretProtection,
-                secretScanning,
-                secretScanningPushProtection,
-                secretScanningValidityChecks,
-                secretScanningNonProviderPatterns,
-                secretScanningGenericSecrets,
-                secretScanningDelegatedAlertDismissal,
-                secretScanningExtendedMetadata,
-                privateVulnerabilityReporting,
-                enforcement,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityCreateConfigurationForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    name,
+                    description,
+                    advancedSecurity,
+                    codeSecurity,
+                    dependencyGraph,
+                    dependencyGraphAutosubmitAction,
+                    dependencyGraphAutosubmitActionOptions,
+                    dependabotAlerts,
+                    dependabotSecurityUpdates,
+                    codeScanningOptions,
+                    codeScanningDefaultSetup,
+                    codeScanningDefaultSetupOptions,
+                    codeScanningDelegatedAlertDismissal,
+                    secretProtection,
+                    secretScanning,
+                    secretScanningPushProtection,
+                    secretScanningValidityChecks,
+                    secretScanningNonProviderPatterns,
+                    secretScanningGenericSecrets,
+                    secretScanningDelegatedAlertDismissal,
+                    secretScanningExtendedMetadata,
+                    privateVulnerabilityReporting,
+                    enforcement,
+                    options,
+                )
         }
 
         /**
-         * Lists the default code security configurations for an enterprise. The authenticated user must be an
-         * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `read:enterprise` scope to use this endpoint.
+         * Lists the default code security configurations for an enterprise. The authenticated user
+         * must be an administrator of the enterprise in order to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `read:enterprise` scope to use this
+         * endpoint.
          */
         suspend fun getDefaultConfigurationsForEnterprise(
             enterprise: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityDefaultConfigurations> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetDefaultConfigurationsForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetDefaultConfigurationsForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    options,
+                )
         }
 
         /**
-         * Gets a code security configuration available in an enterprise. The authenticated user must be an
-         * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `read:enterprise` scope to use this endpoint.
+         * Gets a code security configuration available in an enterprise. The authenticated user
+         * must be an administrator of the enterprise in order to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `read:enterprise` scope to use this
+         * endpoint.
          */
         suspend fun getSingleConfigurationForEnterprise(
             enterprise: String,
             configurationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetSingleConfigurationForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetSingleConfigurationForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    options,
+                )
         }
 
         /**
-         * Updates a code security configuration in an enterprise. The authenticated user must be an administrator of
-         * the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `admin:enterprise` scope to use this endpoint.
+         * Updates a code security configuration in an enterprise. The authenticated user must be an
+         * administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
          */
         suspend fun updateEnterpriseConfiguration(
             enterprise: String,
@@ -856,134 +994,160 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             advancedSecurity: CodeSecurityUpdateEnterpriseConfigurationAdvancedSecurityEnum? = null,
             codeSecurity: CodeSecurityUpdateEnterpriseConfigurationCodeSecurityEnum? = null,
             dependencyGraph: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphEnum? = null,
-            dependencyGraphAutosubmitAction: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
+            dependencyGraphAutosubmitAction:
+                CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
                 null,
-            dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
+            dependencyGraphAutosubmitActionOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
                 null,
             dependabotAlerts: CodeSecurityUpdateEnterpriseConfigurationDependabotAlertsEnum? = null,
-            dependabotSecurityUpdates: CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? = null,
-            codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? = null,
+            dependabotSecurityUpdates:
+                CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? =
+                null,
+            codeScanningDefaultSetup:
+                CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? =
+                null,
             codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
             codeScanningOptions: CodeScanningOptions? = null,
-            codeScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+            codeScanningDelegatedAlertDismissal:
+                CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
                 null,
             secretProtection: CodeSecurityUpdateEnterpriseConfigurationSecretProtectionEnum? = null,
             secretScanning: CodeSecurityUpdateEnterpriseConfigurationSecretScanningEnum? = null,
-            secretScanningPushProtection: CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? =
+            secretScanningPushProtection:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? =
                 null,
-            secretScanningValidityChecks: CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? =
+            secretScanningValidityChecks:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? =
                 null,
-            secretScanningNonProviderPatterns: CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
+            secretScanningNonProviderPatterns:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
                 null,
-            secretScanningGenericSecrets: CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? =
+            secretScanningGenericSecrets:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? =
                 null,
-            secretScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            secretScanningDelegatedAlertDismissal:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
                 null,
-            secretScanningExtendedMetadata: CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+            secretScanningExtendedMetadata:
+                CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
                 null,
-            privateVulnerabilityReporting: CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
+            privateVulnerabilityReporting:
+                CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
                 null,
             enforcement: CodeSecurityUpdateEnterpriseConfigurationEnforcementEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityUpdateEnterpriseConfigurationWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                name,
-                description,
-                advancedSecurity,
-                codeSecurity,
-                dependencyGraph,
-                dependencyGraphAutosubmitAction,
-                dependencyGraphAutosubmitActionOptions,
-                dependabotAlerts,
-                dependabotSecurityUpdates,
-                codeScanningDefaultSetup,
-                codeScanningDefaultSetupOptions,
-                codeScanningOptions,
-                codeScanningDelegatedAlertDismissal,
-                secretProtection,
-                secretScanning,
-                secretScanningPushProtection,
-                secretScanningValidityChecks,
-                secretScanningNonProviderPatterns,
-                secretScanningGenericSecrets,
-                secretScanningDelegatedAlertDismissal,
-                secretScanningExtendedMetadata,
-                privateVulnerabilityReporting,
-                enforcement,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityUpdateEnterpriseConfigurationWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    name,
+                    description,
+                    advancedSecurity,
+                    codeSecurity,
+                    dependencyGraph,
+                    dependencyGraphAutosubmitAction,
+                    dependencyGraphAutosubmitActionOptions,
+                    dependabotAlerts,
+                    dependabotSecurityUpdates,
+                    codeScanningDefaultSetup,
+                    codeScanningDefaultSetupOptions,
+                    codeScanningOptions,
+                    codeScanningDelegatedAlertDismissal,
+                    secretProtection,
+                    secretScanning,
+                    secretScanningPushProtection,
+                    secretScanningValidityChecks,
+                    secretScanningNonProviderPatterns,
+                    secretScanningGenericSecrets,
+                    secretScanningDelegatedAlertDismissal,
+                    secretScanningExtendedMetadata,
+                    privateVulnerabilityReporting,
+                    enforcement,
+                    options,
+                )
         }
 
         /**
-         * Deletes a code security configuration from an enterprise. Repositories attached to the configuration will
-         * retain their settings but will no longer be associated with the configuration. The authenticated user must be
-         * an administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:enterprise` scope to use this endpoint.
+         * Deletes a code security configuration from an enterprise. Repositories attached to the
+         * configuration will retain their settings but will no longer be associated with the
+         * configuration. The authenticated user must be an administrator for the enterprise to use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:enterprise` scope to use this endpoint.
          */
         suspend fun deleteConfigurationForEnterprise(
             enterprise: String,
             configurationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDeleteConfigurationForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityDeleteConfigurationForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    options,
+                )
         }
 
         /**
-         * Attaches an enterprise code security configuration to repositories. If the repositories specified are already
-         * attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
-         * licenses are available to attach the configuration to a repository, only free features will be enabled. The
-         * authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
+         * Attaches an enterprise code security configuration to repositories. If the repositories
+         * specified are already attached to a configuration, they will be re-attached to the
+         * provided configuration. If insufficient GHAS licenses are available to attach the
+         * configuration to a repository, only free features will be enabled. The authenticated user
+         * must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
          * personal access tokens (classic) need the…
          */
         suspend fun attachEnterpriseConfiguration(
             enterprise: String,
             configurationId: Long,
             scope: CodeSecurityAttachEnterpriseConfigurationScopeEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityAttachEnterpriseConfigurationWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                scope,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityAttachEnterpriseConfigurationWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    scope,
+                    options,
+                )
         }
 
         /**
-         * Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
-         * configuration will be applied by default to the matching repository type when created, but only for
-         * organizations within the enterprise that do not already have a default code security configuration set. The
-         * authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the…
+         * Sets a code security configuration as a default to be applied to new repositories in your
+         * enterprise. This configuration will be applied by default to the matching repository type
+         * when created, but only for organizations within the enterprise that do not already have a
+         * default code security configuration set. The authenticated user must be an administrator
+         * for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
+         * (classic) need the…
          */
         suspend fun setConfigurationAsDefaultForEnterprise(
             enterprise: String,
             configurationId: Long,
-            defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecuritySetConfigurationAsDefaultForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                defaultForNewRepos,
-                options
-            )
+            defaultForNewRepos:
+                CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? =
+                null,
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse
+        > {
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecuritySetConfigurationAsDefaultForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    defaultForNewRepos,
+                    options,
+                )
         }
 
         /**
-         * Lists the repositories associated with an enterprise code security configuration in an organization. The
-         * authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens
-         * and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+         * Lists the repositories associated with an enterprise code security configuration in an
+         * organization. The authenticated user must be an administrator of the enterprise in order
+         * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `read:enterprise` scope to use this endpoint.
          */
         suspend fun getRepositoriesForEnterpriseConfiguration(
             enterprise: String,
@@ -992,24 +1156,26 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             status: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeSecurityConfigurationRepositories>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetRepositoriesForEnterpriseConfigurationWithRawResponse(
-                clientConfig,
-                enterprise,
-                configurationId,
-                perPage,
-                before,
-                after,
-                status,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetRepositoriesForEnterpriseConfigurationWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    configurationId,
+                    perPage,
+                    before,
+                    after,
+                    status,
+                    options,
+                )
         }
 
         /**
-         * Lists all code security configurations available in an organization. The authenticated user must be an
-         * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-         * access tokens (classic) need the `read:org` scope to use this endpoint.
+         * Lists all code security configurations available in an organization. The authenticated
+         * user must be an administrator or security manager for the organization to use this
+         * endpoint. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
+         * to use this endpoint.
          */
         suspend fun getConfigurationsForOrg(
             org: String,
@@ -1017,23 +1183,25 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeSecurityConfiguration>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                targetType,
-                perPage,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetConfigurationsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    targetType,
+                    perPage,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates a code security configuration in an organization. The authenticated user must be an administrator or
-         * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `write:org` scope to use this endpoint.
+         * Creates a code security configuration in an organization. The authenticated user must be
+         * an administrator or security manager for the organization to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `write:org` scope to use this
+         * endpoint.
          */
         suspend fun createConfiguration(
             org: String,
@@ -1042,126 +1210,157 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             advancedSecurity: CodeSecurityCreateConfigurationAdvancedSecurityEnum? = null,
             codeSecurity: CodeSecurityCreateConfigurationCodeSecurityEnum? = null,
             dependencyGraph: CodeSecurityCreateConfigurationDependencyGraphEnum? = null,
-            dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-            dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
+            dependencyGraphAutosubmitAction:
+                CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? =
+                null,
+            dependencyGraphAutosubmitActionOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
                 null,
             dependabotAlerts: CodeSecurityCreateConfigurationDependabotAlertsEnum? = null,
-            dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? = null,
-            dependabotDelegatedAlertDismissal: CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            dependabotSecurityUpdates:
+                CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? =
+                null,
+            dependabotDelegatedAlertDismissal:
+                CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? =
                 null,
             codeScanningOptions: CodeScanningOptions? = null,
-            codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? = null,
+            codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? =
+                null,
             codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-            codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+            codeScanningDelegatedAlertDismissal:
+                CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
                 null,
             secretProtection: CodeSecurityCreateConfigurationSecretProtectionEnum? = null,
             secretScanning: CodeSecurityCreateConfigurationSecretScanningEnum? = null,
-            secretScanningPushProtection: CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? = null,
-            secretScanningDelegatedBypass: CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? = null,
-            secretScanningDelegatedBypassOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+            secretScanningPushProtection:
+                CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? =
                 null,
-            secretScanningValidityChecks: CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? = null,
-            secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? =
+            secretScanningDelegatedBypass:
+                CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? =
                 null,
-            secretScanningGenericSecrets: CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? = null,
-            secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            secretScanningDelegatedBypassOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
                 null,
-            secretScanningExtendedMetadata: CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? = null,
-            privateVulnerabilityReporting: CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? = null,
+            secretScanningValidityChecks:
+                CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? =
+                null,
+            secretScanningNonProviderPatterns:
+                CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? =
+                null,
+            secretScanningGenericSecrets:
+                CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? =
+                null,
+            secretScanningDelegatedAlertDismissal:
+                CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+                null,
+            secretScanningExtendedMetadata:
+                CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? =
+                null,
+            privateVulnerabilityReporting:
+                CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? =
+                null,
             enforcement: CodeSecurityCreateConfigurationEnforcementEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityCreateConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                description,
-                advancedSecurity,
-                codeSecurity,
-                dependencyGraph,
-                dependencyGraphAutosubmitAction,
-                dependencyGraphAutosubmitActionOptions,
-                dependabotAlerts,
-                dependabotSecurityUpdates,
-                dependabotDelegatedAlertDismissal,
-                codeScanningOptions,
-                codeScanningDefaultSetup,
-                codeScanningDefaultSetupOptions,
-                codeScanningDelegatedAlertDismissal,
-                secretProtection,
-                secretScanning,
-                secretScanningPushProtection,
-                secretScanningDelegatedBypass,
-                secretScanningDelegatedBypassOptions,
-                secretScanningValidityChecks,
-                secretScanningNonProviderPatterns,
-                secretScanningGenericSecrets,
-                secretScanningDelegatedAlertDismissal,
-                secretScanningExtendedMetadata,
-                privateVulnerabilityReporting,
-                enforcement,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityCreateConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    description,
+                    advancedSecurity,
+                    codeSecurity,
+                    dependencyGraph,
+                    dependencyGraphAutosubmitAction,
+                    dependencyGraphAutosubmitActionOptions,
+                    dependabotAlerts,
+                    dependabotSecurityUpdates,
+                    dependabotDelegatedAlertDismissal,
+                    codeScanningOptions,
+                    codeScanningDefaultSetup,
+                    codeScanningDefaultSetupOptions,
+                    codeScanningDelegatedAlertDismissal,
+                    secretProtection,
+                    secretScanning,
+                    secretScanningPushProtection,
+                    secretScanningDelegatedBypass,
+                    secretScanningDelegatedBypassOptions,
+                    secretScanningValidityChecks,
+                    secretScanningNonProviderPatterns,
+                    secretScanningGenericSecrets,
+                    secretScanningDelegatedAlertDismissal,
+                    secretScanningExtendedMetadata,
+                    privateVulnerabilityReporting,
+                    enforcement,
+                    options,
+                )
         }
 
         /**
-         * Lists the default code security configurations for an organization. The authenticated user must be an
-         * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-         * access tokens (classic) need the `read:org` scope to use this endpoint.
+         * Lists the default code security configurations for an organization. The authenticated
+         * user must be an administrator or security manager for the organization to use this
+         * endpoint. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
+         * to use this endpoint.
          */
         suspend fun getDefaultConfigurations(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityDefaultConfigurations> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetDefaultConfigurationsWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetDefaultConfigurationsWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but
-         * will no longer be associated with the configuration. The authenticated user must be an administrator or
-         * security manager for the organization to use this endpoint. Repositories with active enterprise-enforced
-         * attachments are skipped unless the authenticated user can manage the enterprise's code security settings; the
+         * Detach code security configuration(s) from a set of repositories. Repositories will
+         * retain their settings but will no longer be associated with the configuration. The
+         * authenticated user must be an administrator or security manager for the organization to
+         * use this endpoint. Repositories with active enterprise-enforced attachments are skipped
+         * unless the authenticated user can manage the enterprise's code security settings; the
          * rest are detached. Inactive enterprise-enforced…
          */
         suspend fun detachConfiguration(
             org: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDetachConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityDetachConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Gets a code security configuration available in an organization. The authenticated user must be an
-         * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-         * access tokens (classic) need the `write:org` scope to use this endpoint.
+         * Gets a code security configuration available in an organization. The authenticated user
+         * must be an administrator or security manager for the organization to use this endpoint.
+         * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use
+         * this endpoint.
          */
         suspend fun getConfiguration(
             org: String,
             configurationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    options,
+                )
         }
 
         /**
-         * Updates a code security configuration in an organization. The authenticated user must be an administrator or
-         * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `write:org` scope to use this endpoint.
+         * Updates a code security configuration in an organization. The authenticated user must be
+         * an administrator or security manager for the organization to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `write:org` scope to use this
+         * endpoint.
          */
         suspend fun updateConfiguration(
             org: String,
@@ -1171,93 +1370,120 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             advancedSecurity: CodeSecurityUpdateConfigurationAdvancedSecurityEnum? = null,
             codeSecurity: CodeSecurityUpdateConfigurationCodeSecurityEnum? = null,
             dependencyGraph: CodeSecurityUpdateConfigurationDependencyGraphEnum? = null,
-            dependencyGraphAutosubmitAction: CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-            dependencyGraphAutosubmitActionOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
+            dependencyGraphAutosubmitAction:
+                CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? =
+                null,
+            dependencyGraphAutosubmitActionOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
                 null,
             dependabotAlerts: CodeSecurityUpdateConfigurationDependabotAlertsEnum? = null,
-            dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? = null,
-            dependabotDelegatedAlertDismissal: CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            dependabotSecurityUpdates:
+                CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? =
                 null,
-            codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? = null,
+            dependabotDelegatedAlertDismissal:
+                CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? =
+                null,
+            codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? =
+                null,
             codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
             codeScanningOptions: CodeScanningOptions? = null,
-            codeScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+            codeScanningDelegatedAlertDismissal:
+                CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
                 null,
             secretProtection: CodeSecurityUpdateConfigurationSecretProtectionEnum? = null,
             secretScanning: CodeSecurityUpdateConfigurationSecretScanningEnum? = null,
-            secretScanningPushProtection: CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? = null,
-            secretScanningDelegatedBypass: CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? = null,
-            secretScanningDelegatedBypassOptions: dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+            secretScanningPushProtection:
+                CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? =
                 null,
-            secretScanningValidityChecks: CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? = null,
-            secretScanningNonProviderPatterns: CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? =
+            secretScanningDelegatedBypass:
+                CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? =
                 null,
-            secretScanningGenericSecrets: CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? = null,
-            secretScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            secretScanningDelegatedBypassOptions:
+                dev.octri.showcase.github.methods.CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
                 null,
-            secretScanningExtendedMetadata: CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? = null,
-            privateVulnerabilityReporting: CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? = null,
+            secretScanningValidityChecks:
+                CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? =
+                null,
+            secretScanningNonProviderPatterns:
+                CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? =
+                null,
+            secretScanningGenericSecrets:
+                CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? =
+                null,
+            secretScanningDelegatedAlertDismissal:
+                CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+                null,
+            secretScanningExtendedMetadata:
+                CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? =
+                null,
+            privateVulnerabilityReporting:
+                CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? =
+                null,
             enforcement: CodeSecurityUpdateConfigurationEnforcementEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfiguration> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityUpdateConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                name,
-                description,
-                advancedSecurity,
-                codeSecurity,
-                dependencyGraph,
-                dependencyGraphAutosubmitAction,
-                dependencyGraphAutosubmitActionOptions,
-                dependabotAlerts,
-                dependabotSecurityUpdates,
-                dependabotDelegatedAlertDismissal,
-                codeScanningDefaultSetup,
-                codeScanningDefaultSetupOptions,
-                codeScanningOptions,
-                codeScanningDelegatedAlertDismissal,
-                secretProtection,
-                secretScanning,
-                secretScanningPushProtection,
-                secretScanningDelegatedBypass,
-                secretScanningDelegatedBypassOptions,
-                secretScanningValidityChecks,
-                secretScanningNonProviderPatterns,
-                secretScanningGenericSecrets,
-                secretScanningDelegatedAlertDismissal,
-                secretScanningExtendedMetadata,
-                privateVulnerabilityReporting,
-                enforcement,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityUpdateConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    name,
+                    description,
+                    advancedSecurity,
+                    codeSecurity,
+                    dependencyGraph,
+                    dependencyGraphAutosubmitAction,
+                    dependencyGraphAutosubmitActionOptions,
+                    dependabotAlerts,
+                    dependabotSecurityUpdates,
+                    dependabotDelegatedAlertDismissal,
+                    codeScanningDefaultSetup,
+                    codeScanningDefaultSetupOptions,
+                    codeScanningOptions,
+                    codeScanningDelegatedAlertDismissal,
+                    secretProtection,
+                    secretScanning,
+                    secretScanningPushProtection,
+                    secretScanningDelegatedBypass,
+                    secretScanningDelegatedBypassOptions,
+                    secretScanningValidityChecks,
+                    secretScanningNonProviderPatterns,
+                    secretScanningGenericSecrets,
+                    secretScanningDelegatedAlertDismissal,
+                    secretScanningExtendedMetadata,
+                    privateVulnerabilityReporting,
+                    enforcement,
+                    options,
+                )
         }
 
         /**
-         * Deletes the desired code security configuration from an organization. Repositories attached to the
-         * configuration will retain their settings but will no longer be associated with the configuration. The
-         * authenticated user must be an administrator or security manager for the organization to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+         * Deletes the desired code security configuration from an organization. Repositories
+         * attached to the configuration will retain their settings but will no longer be associated
+         * with the configuration. The authenticated user must be an administrator or security
+         * manager for the organization to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `write:org` scope to use this endpoint.
          */
         suspend fun deleteConfiguration(
             org: String,
             configurationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityDeleteConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityDeleteConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    options,
+                )
         }
 
         /**
-         * Attach a code security configuration to a set of repositories. If the repositories specified are already
-         * attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
-         * licenses are available to attach the configuration to a repository, only free features will be enabled. The
-         * authenticated user must be an administrator or security manager for the organization to use this endpoint.
+         * Attach a code security configuration to a set of repositories. If the repositories
+         * specified are already attached to a configuration, they will be re-attached to the
+         * provided configuration. If insufficient GHAS licenses are available to attach the
+         * configuration to a repository, only free features will be enabled. The authenticated user
+         * must be an administrator or security manager for the organization to use this endpoint.
          * Directly applying an enterprise-enforced…
          */
         suspend fun attachConfiguration(
@@ -1265,44 +1491,50 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             configurationId: Long,
             scope: CodeSecurityAttachConfigurationScopeEnum,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityAttachConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                scope,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityAttachConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    scope,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Sets a code security configuration as a default to be applied to new repositories in your organization. This
-         * configuration will be applied to the matching repository type (all, none, public, private and internal) by
-         * default when they are created. The authenticated user must be an administrator or security manager for the
-         * organization to use this endpoint. Setting an enterprise-enforced configuration as the default also requires
+         * Sets a code security configuration as a default to be applied to new repositories in your
+         * organization. This configuration will be applied to the matching repository type (all,
+         * none, public, private and internal) by default when they are created. The authenticated
+         * user must be an administrator or security manager for the organization to use this
+         * endpoint. Setting an enterprise-enforced configuration as the default also requires
          * permission to manage the enterprise's code…
          */
         suspend fun setConfigurationAsDefault(
             org: String,
             configurationId: Long,
             defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultDefaultForNewReposEnum? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecuritySetConfigurationAsDefaultWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                defaultForNewRepos,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse
+        > {
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecuritySetConfigurationAsDefaultWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    defaultForNewRepos,
+                    options,
+                )
         }
 
         /**
-         * Lists the repositories associated with a code security configuration in an organization. The authenticated
-         * user must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens
-         * and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+         * Lists the repositories associated with a code security configuration in an organization.
+         * The authenticated user must be an administrator or security manager for the organization
+         * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `read:org` scope to use this endpoint.
          */
         suspend fun getRepositoriesForConfiguration(
             org: String,
@@ -1311,37 +1543,39 @@ class CodeSecurityNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             status: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeSecurityConfigurationRepositories>> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetRepositoriesForConfigurationWithRawResponse(
-                clientConfig,
-                org,
-                configurationId,
-                perPage,
-                before,
-                after,
-                status,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetRepositoriesForConfigurationWithRawResponse(
+                    clientConfig,
+                    org,
+                    configurationId,
+                    perPage,
+                    before,
+                    after,
+                    status,
+                    options,
+                )
         }
 
         /**
-         * Get the code security configuration that manages a repository's code security settings. The authenticated
-         * user must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens
-         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Get the code security configuration that manages a repository's code security settings.
+         * The authenticated user must be an administrator or security manager for the organization
+         * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun getConfigurationForRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeSecurityConfigurationForRepository> {
-            return dev.octri.showcase.github.methods.CodeSecurity.codeSecurityGetConfigurationForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeSecurity
+                .codeSecurityGetConfigurationForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
-
     }
 }

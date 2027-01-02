@@ -7,15 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string
- * to clear the override. Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+ * The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged.
+ * Send an empty string to clear the override. Currently supported values: `none`, `low`, `medium`,
+ * `high`, `xhigh`, `max`
  */
-class AgentAutomationsEditRepoAutomationReasoningEffortEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationReasoningEffortEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsEditRepoAutomationReasoningEffortEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,631 +30,848 @@ class AgentAutomationsEditRepoAutomationReasoningEffortEnum private constructor(
         @JvmField val MAX = AgentAutomationsEditRepoAutomationReasoningEffortEnum("max")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsEditRepoAutomationReasoningEffortEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationReasoningEffortEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum && value == other.value
+        other is AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum("trigger")
-        @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum(value)
-    }
-}
-
-class AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COMMENT = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum("comment")
-        @JvmField val REPLY = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum("reply")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum(value)
     }
 }
 
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum && value == other.value
+        other is AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum("trigger")
+        val COMMENT =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum(
+                "comment"
+            )
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum("repository")
+        val REPLY =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum("reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum(value)
-    }
-}
-
-class AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val HOURLY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("hourly")
-        @JvmField val DAILY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("daily")
-        @JvmField val WEEKLY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("weekly")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum && value == other.value
+        other is AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum("repository")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum(value)
     }
 }
 
-class AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum(value)
+    }
+}
+
+class AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val HOURLY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("hourly")
+        @JvmField
+        val DAILY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("daily")
+        @JvmField
+        val WEEKLY = AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum("weekly")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum(
+                "repository"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum(value)
+    }
+}
+
+class AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TIMELINE_COMMENT = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum("timeline_comment")
+        val TIMELINE_COMMENT =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum(
+                "timeline_comment"
+            )
         @JvmField
-        val REVIEW_COMMENT = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum("review_comment")
+        val REVIEW_COMMENT =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum(
+                "review_comment"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum && value == other.value
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum("repository")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum && value == other.value
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum("repository")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum(
+                "trigger"
+            )
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum("trigger")
-        @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum("trigger")
-        @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum &&
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum &&
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum("trigger")
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum(value)
     }
 }
 
-class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum &&
+        other is
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val APPROVED = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum("approved")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum(
+                "trigger"
+            )
         @JvmField
-        val CHANGES_REQUESTED = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum("changes_requested")
-        @JvmField
-        val COMMENTED = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum("commented")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum &&
+        other is
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum(
+                "trigger"
+            )
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum(
+                value
+            )
     }
 }
 
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum && value == other.value
+        other is
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum("trigger")
+        val APPROVED =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum(
+                "approved"
+            )
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum("repository")
+        val CHANGES_REQUESTED =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum(
+                "changes_requested"
+            )
+        @JvmField
+        val COMMENTED =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum(
+                "commented"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum(
+                value
+            )
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum && value == other.value
+        other is
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum("repository")
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum(
+                "trigger"
+            )
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum(value)
-    }
-}
-
-class AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val FAILURE = AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum("failure")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum(value)
-    }
-}
-
-/**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
- */
-class AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val TRIGGER = AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum("trigger")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum("repository")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum(
+                value
+            )
     }
 }
 
 /**
- * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started the run,
- * when one exists, and resources created during the run; `repository` allows writes to any resource in the repository.
- * Supported values: `trigger`, `repository`. Omit to leave unchanged.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum(
+                "trigger"
+            )
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum(
+                "repository"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum(value)
+    }
+}
+
+class AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val FAILURE =
+            AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum("failure")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum(value)
+    }
+}
+
+/**
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
+ */
+class AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val TRIGGER = AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum("trigger")
+        @JvmField
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum("repository")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum(value)
+    }
+}
+
+/**
+ * Controls which repository resources a run may modify. `trigger` limits writes to the resource
+ * that started the run, when one exists, and resources created during the run; `repository` allows
+ * writes to any resource in the repository. Supported values: `trigger`, `repository`. Omit to
+ * leave unchanged.
+ */
+class AgentAutomationsEditRepoAutomationWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsEditRepoAutomationWriteScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -661,55 +880,72 @@ class AgentAutomationsEditRepoAutomationWriteScopeEnum private constructor(
         @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationWriteScopeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsEditRepoAutomationWriteScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationWriteScopeEnum(value)
     }
 }
 
 /**
- * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository` makes it
- * belong to the repository, visible to anyone with read access to the repository, and its runs act as the Copilot app
- * rather than as a person.
+ * Who owns the automation. `user` keeps it private to its creator and its runs act as that user.
+ * `repository` makes it belong to the repository, visible to anyone with read access to the
+ * repository, and its runs act as the Copilot app rather than as a person.
  */
-class AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val USER = AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum("user")
-        @JvmField val REPOSITORY = AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum("repository")
+        @JvmField
+        val REPOSITORY = AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum(value)
     }
 }
 
 /**
- * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope` is
- * used. Organization or repository policy may restrict the effective scope to `trigger`.
+ * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+ * automation's `write_scope` is used. Organization or repository policy may restrict the effective
+ * scope to `trigger`.
  */
-class AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum &&
+        other is
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TRIGGER = AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum("trigger")
+        val TRIGGER =
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum(
+                "trigger"
+            )
         @JvmField
-        val REPOSITORY = AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum("repository")
+        val REPOSITORY =
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum(
+                "repository"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum(
+                value
+            )
     }
 }

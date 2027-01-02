@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 @JsonDeserialize(
-    using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs.Deserializer::class
+    using =
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
+            .Deserializer::class
 )
 sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs>() {
+    class Deserializer :
+        JsonDeserializer<
+            WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,28 +32,42 @@ sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpm
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs::class.java,
-                    "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs::class
+                            .java,
+                        "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Any>
-    ) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs
 
     companion object {
-        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs =
+        fun of(
+            value: String
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs =
             StringValue(value)
-        fun of(value: Map<String, Any>): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs =
+
+        fun of(
+            value: Map<String, Any>
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBugs =
             MapValue(value)
     }
 }

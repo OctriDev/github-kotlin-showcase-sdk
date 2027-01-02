@@ -25,24 +25,31 @@ sealed interface ProjectsGetUserItemFields {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsGetUserItemFields::class.java,
-                    "no ProjectsGetUserItemFields branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsGetUserItemFields::class.java,
+                        "no ProjectsGetUserItemFields branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ProjectsGetUserItemFields
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : ProjectsGetUserItemFields
 
     companion object {
         fun of(value: String): ProjectsGetUserItemFields = StringValue(value)
+
         fun of(value: List<String>): ProjectsGetUserItemFields = ListValue(value)
     }
 }

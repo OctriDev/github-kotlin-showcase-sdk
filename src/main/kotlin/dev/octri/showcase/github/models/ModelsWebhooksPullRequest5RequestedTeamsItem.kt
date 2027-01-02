@@ -19,46 +19,35 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class WebhooksPullRequest5RequestedTeamsItem(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val deleted: Boolean? = null,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     val description: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     val parent: WebhooksPullRequest5RequestedTeamsItemParent? = null,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String? = null,
     val privacy: WebhooksPullRequest5RequestedTeamsItemPrivacyEnum? = null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     val slug: String? = null,
-    /**
-     * URL for the team
-     */
-    val url: String? = null
+    /** URL for the team */
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhooksPullRequest5RequestedTeamsItemPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhooksPullRequest5RequestedTeamsItemPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksPullRequest5RequestedTeamsItemPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,7 +57,8 @@ class WebhooksPullRequest5RequestedTeamsItemPrivacyEnum private constructor(
         @JvmField val SECRET = WebhooksPullRequest5RequestedTeamsItemPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5RequestedTeamsItemPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5RequestedTeamsItemPrivacyEnum(value)
     }
 }
 
@@ -94,14 +84,15 @@ data class WebhooksPullRequest5User(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksPullRequest5UserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksPullRequest5UserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksPullRequest5UserTypeEnum && value == other.value
+class WebhooksPullRequest5UserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksPullRequest5UserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,7 +103,8 @@ class WebhooksPullRequest5UserTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhooksPullRequest5UserTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5UserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5UserTypeEnum(value)
     }
 }
 
@@ -138,14 +130,15 @@ data class WebhooksPullRequest5MergedBy(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksPullRequest5MergedByTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksPullRequest5MergedByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksPullRequest5MergedByTypeEnum && value == other.value
+class WebhooksPullRequest5MergedByTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksPullRequest5MergedByTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -156,23 +149,22 @@ class WebhooksPullRequest5MergedByTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhooksPullRequest5MergedByTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5MergedByTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5MergedByTypeEnum(value)
     }
 }
 
 class WebhooksPullRequest5(
     @JsonProperty("_links") val links: WebhooksPullRequest5Links,
     @get:JsonInclude
-    @JsonProperty("active_lock_reason") val activeLockReason: WebhooksPullRequest5ActiveLockReasonEnum?,
+    @JsonProperty("active_lock_reason")
+    val activeLockReason: WebhooksPullRequest5ActiveLockReasonEnum?,
     @get:JsonInclude val assignee: WebhooksPullRequest5Assignee?,
     val assignees: List<WebhooksPullRequest5AssigneesItem?>,
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: WebhooksPullRequest5AuthorAssociationEnum,
-    /**
-     * The status of auto merging a pull request.
-     */
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association")
+    val authorAssociation: WebhooksPullRequest5AuthorAssociationEnum,
+    /** The status of auto merging a pull request. */
     @get:JsonInclude @JsonProperty("auto_merge") val autoMerge: WebhooksPullRequest5AutoMerge?,
     val base: WebhooksPullRequest5Base,
     @get:JsonInclude val body: String?,
@@ -181,9 +173,7 @@ class WebhooksPullRequest5(
     @JsonProperty("commits_url") val commitsUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("diff_url") val diffUrl: String,
-    /**
-     * Indicates whether or not the pull request is a draft.
-     */
+    /** Indicates whether or not the pull request is a draft. */
     val draft: Boolean,
     val head: WebhooksPullRequest5Head,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -193,28 +183,22 @@ class WebhooksPullRequest5(
     val locked: Boolean,
     @get:JsonInclude @JsonProperty("merge_commit_sha") val mergeCommitSha: String?,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: WebhooksPullRequest5Milestone?,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Number uniquely identifying the pull request within its repository.
-     */
+    /** Number uniquely identifying the pull request within its repository. */
     val number: Long,
     @JsonProperty("patch_url") val patchUrl: String,
-    @JsonProperty("requested_reviewers") val requestedReviewers: List<WebhooksPullRequest5RequestedReviewersItem?>,
-    @JsonProperty("requested_teams") val requestedTeams: List<WebhooksPullRequest5RequestedTeamsItem>,
+    @JsonProperty("requested_reviewers")
+    val requestedReviewers: List<WebhooksPullRequest5RequestedReviewersItem?>,
+    @JsonProperty("requested_teams")
+    val requestedTeams: List<WebhooksPullRequest5RequestedTeamsItem>,
     @JsonProperty("review_comment_url") val reviewCommentUrl: String,
     @JsonProperty("review_comments_url") val reviewCommentsUrl: String,
-    /**
-     * State of this Pull Request. Either `open` or `closed`.
-     */
+    /** State of this Pull Request. Either `open` or `closed`. */
     val state: WebhooksPullRequest5StateEnum,
     @JsonProperty("statuses_url") val statusesUrl: String,
-    /**
-     * The title of the pull request.
-     */
+    /** The title of the pull request. */
     val title: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
@@ -224,9 +208,7 @@ class WebhooksPullRequest5(
     val comments: Long? = null,
     val commits: Long? = null,
     val deletions: Long? = null,
-    /**
-     * Indicates whether maintainers can modify the pull request.
-     */
+    /** Indicates whether maintainers can modify the pull request. */
     @JsonProperty("maintainer_can_modify") val maintainerCanModify: Boolean? = null,
     val mergeable: Boolean? = null,
     @JsonProperty("mergeable_state") val mergeableState: String? = null,
@@ -234,18 +216,17 @@ class WebhooksPullRequest5(
     @JsonProperty("merged_by") val mergedBy: WebhooksPullRequest5MergedBy? = null,
     val rebaseable: Boolean? = null,
     @JsonProperty("review_comments") val reviewComments: Long? = null,
-    /**
-     * The stack information associated with a pull request.
-     */
-    val stack: PullRequestStack? = null
+    /** The stack information associated with a pull request. */
+    val stack: PullRequestStack? = null,
 ) : SdkResource()
 
-class WebhooksPullRequest5ActiveLockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhooksPullRequest5ActiveLockReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksPullRequest5ActiveLockReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -256,19 +237,19 @@ class WebhooksPullRequest5ActiveLockReasonEnum private constructor(
         @JvmField val SPAM = WebhooksPullRequest5ActiveLockReasonEnum("spam")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5ActiveLockReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5ActiveLockReasonEnum(value)
     }
 }
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksPullRequest5AuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhooksPullRequest5AuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksPullRequest5AuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -276,25 +257,27 @@ class WebhooksPullRequest5AuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksPullRequest5AuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksPullRequest5AuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksPullRequest5AuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksPullRequest5AuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhooksPullRequest5AuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksPullRequest5AuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksPullRequest5AuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksPullRequest5AuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksPullRequest5AuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5AuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5AuthorAssociationEnum(value)
     }
 }
 
-/**
- * State of this Pull Request. Either `open` or `closed`.
- */
-class WebhooksPullRequest5StateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksPullRequest5StateEnum && value == other.value
+/** State of this Pull Request. Either `open` or `closed`. */
+class WebhooksPullRequest5StateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksPullRequest5StateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -303,7 +286,8 @@ class WebhooksPullRequest5StateEnum private constructor(
         @JvmField val CLOSED = WebhooksPullRequest5StateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5StateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5StateEnum(value)
     }
 }
 
@@ -318,20 +302,28 @@ sealed interface WebhooksPullRequest5BaseRepoCreatedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : WebhooksPullRequest5BaseRepoCreatedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) : WebhooksPullRequest5BaseRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhooksPullRequest5BaseRepoCreatedAt
 
     companion object {
         fun of(value: Long): WebhooksPullRequest5BaseRepoCreatedAt = LongValue(value)
+
         fun of(value: OffsetDateTime): WebhooksPullRequest5BaseRepoCreatedAt = DateTimeValue(value)
     }
 }
@@ -347,20 +339,28 @@ sealed interface WebhooksPullRequest5BaseRepoPushedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : WebhooksPullRequest5BaseRepoPushedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) : WebhooksPullRequest5BaseRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhooksPullRequest5BaseRepoPushedAt
 
     companion object {
         fun of(value: Long): WebhooksPullRequest5BaseRepoPushedAt = LongValue(value)
+
         fun of(value: OffsetDateTime): WebhooksPullRequest5BaseRepoPushedAt = DateTimeValue(value)
     }
 }
@@ -376,20 +376,28 @@ sealed interface WebhooksPullRequest5HeadRepoCreatedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : WebhooksPullRequest5HeadRepoCreatedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) : WebhooksPullRequest5HeadRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhooksPullRequest5HeadRepoCreatedAt
 
     companion object {
         fun of(value: Long): WebhooksPullRequest5HeadRepoCreatedAt = LongValue(value)
+
         fun of(value: OffsetDateTime): WebhooksPullRequest5HeadRepoCreatedAt = DateTimeValue(value)
     }
 }
@@ -405,25 +413,34 @@ sealed interface WebhooksPullRequest5HeadRepoPushedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : WebhooksPullRequest5HeadRepoPushedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) : WebhooksPullRequest5HeadRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhooksPullRequest5HeadRepoPushedAt
 
     companion object {
         fun of(value: Long): WebhooksPullRequest5HeadRepoPushedAt = LongValue(value)
+
         fun of(value: OffsetDateTime): WebhooksPullRequest5HeadRepoPushedAt = DateTimeValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhooksPullRequest5RequestedReviewersItemUser(
     val id: Long,
     val login: String,
@@ -445,114 +462,105 @@ data class WebhooksPullRequest5RequestedReviewersItemUser(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksPullRequest5RequestedReviewersItemUserTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource(), WebhooksPullRequest5RequestedReviewersItem
 
-class WebhooksPullRequest5RequestedReviewersItemUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhooksPullRequest5RequestedReviewersItemUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksPullRequest5RequestedReviewersItemUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum("Bot")
         @JvmField val USER = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksPullRequest5RequestedReviewersItemUserTypeEnum(value)
     }
 }
 
 data class WebhooksPullRequest5RequestedReviewersItemTeamParent(
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     @get:JsonInclude val description: String?,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
     @JsonProperty("members_url") val membersUrl: String,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String,
     val privacy: WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
     val slug: String,
-    /**
-     * URL for the team
-     */
-    val url: String
+    /** URL for the team */
+    val url: String,
 ) : SdkResource()
 
-class WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum && value == other.value
+        other is WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val OPEN = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum("open")
-        @JvmField val CLOSED = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum("closed")
-        @JvmField val SECRET = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum("secret")
+        @JvmField
+        val CLOSED = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum("closed")
+        @JvmField
+        val SECRET = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhooksPullRequest5RequestedReviewersItemTeamParentPrivacyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhooksPullRequest5RequestedReviewersItemTeam(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val deleted: Boolean? = null,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     val description: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     val parent: WebhooksPullRequest5RequestedReviewersItemTeamParent? = null,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String? = null,
     val privacy: WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum? = null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     val slug: String? = null,
-    /**
-     * URL for the team
-     */
-    val url: String? = null
+    /** URL for the team */
+    val url: String? = null,
 ) : SdkResource(), WebhooksPullRequest5RequestedReviewersItem
 
-class WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -562,13 +570,15 @@ class WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum private construc
         @JvmField val SECRET = WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhooksPullRequest5RequestedReviewersItemTeamPrivacyEnum(value)
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = WebhooksPullRequest5RequestedReviewersItemUser::class),
-    JsonSubTypes.Type(value = WebhooksPullRequest5RequestedReviewersItemTeam::class)
+    JsonSubTypes.Type(value = WebhooksPullRequest5RequestedReviewersItemTeam::class),
 )
 sealed interface WebhooksPullRequest5RequestedReviewersItem

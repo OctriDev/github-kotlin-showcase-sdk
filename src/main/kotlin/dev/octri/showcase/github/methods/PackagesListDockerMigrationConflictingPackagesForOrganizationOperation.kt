@@ -12,32 +12,33 @@ import dev.octri.showcase.github.models.Package
 
 internal object PackagesListDockerMigrationConflictingPackagesForOrganizationOperation {
     /**
-     * Lists all packages that are in a specific organization, are readable by the requesting user, and that encountered
-     * a conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
-     * `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific organization, are readable by the requesting user,
+     * and that encountered a conflict during a Docker migration. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListDockerMigrationConflictingPackagesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            options
-        ).data
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListDockerMigrationConflictingPackagesForOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [packagesListDockerMigrationConflictingPackagesForOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
@@ -46,7 +47,7 @@ internal object PackagesListDockerMigrationConflictingPackagesForOrganizationOpe
                 config = clientConfig,
                 operationId = "packagesListDockerMigrationConflictingPackagesForOrganization",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }

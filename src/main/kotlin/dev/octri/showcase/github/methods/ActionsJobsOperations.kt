@@ -14,14 +14,13 @@ import dev.octri.showcase.github.models.Job
 
 internal object ActionsGetJobForWorkflowRunOperation {
     /**
-     * Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific job in a workflow run. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param jobId The unique identifier of the job.
      */
     suspend fun actionsGetJobForWorkflowRun(
@@ -29,21 +28,22 @@ internal object ActionsGetJobForWorkflowRunOperation {
         owner: String,
         repo: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Job {
-        return actionsGetJobForWorkflowRunWithRawResponse(clientConfig, owner, repo, jobId, options).data
+        return actionsGetJobForWorkflowRunWithRawResponse(clientConfig, owner, repo, jobId, options)
+            .data
     }
 
     /**
-     * [actionsGetJobForWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetJobForWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetJobForWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Job> {
         return SdkClient.request<Job>(
             SdkClient.RequestSpec(
@@ -53,7 +53,7 @@ internal object ActionsGetJobForWorkflowRunOperation {
                     "/${SdkClient.encodePathSegment(jobId, name = "job_id")}",
                 config = clientConfig,
                 operationId = "actionsGetJobForWorkflowRun",
-                options = options
+                options = options,
             )
         )
     }
@@ -61,15 +61,15 @@ internal object ActionsGetJobForWorkflowRunOperation {
 
 internal object ActionsDownloadJobLogsForWorkflowRunOperation {
     /**
-     * Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1 minute.
-     * Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
-     * repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download a plain text file of logs for a workflow job. This link
+     * expires after 1 minute. Look for `Location:` in the response header to find the URL for the
+     * download. Anyone with read access to the repository can use this endpoint. If the repository
+     * is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param jobId The unique identifier of the job.
      */
     suspend fun actionsDownloadJobLogsForWorkflowRun(
@@ -77,21 +77,28 @@ internal object ActionsDownloadJobLogsForWorkflowRunOperation {
         owner: String,
         repo: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return actionsDownloadJobLogsForWorkflowRunWithRawResponse(clientConfig, owner, repo, jobId, options).data
+        return actionsDownloadJobLogsForWorkflowRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                jobId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDownloadJobLogsForWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsDownloadJobLogsForWorkflowRun], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDownloadJobLogsForWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -102,7 +109,7 @@ internal object ActionsDownloadJobLogsForWorkflowRunOperation {
                 config = clientConfig,
                 operationId = "actionsDownloadJobLogsForWorkflowRun",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -110,17 +117,15 @@ internal object ActionsDownloadJobLogsForWorkflowRunOperation {
 
 internal object ActionsReRunJobForWorkflowRunOperation {
     /**
-     * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param jobId The unique identifier of the job.
      * @param enableDebugLogging Whether to enable debug logging for the re-run.
-     * @param enableDebugger Whether to enable the debugger for the re-run of this
-     *   job.
+     * @param enableDebugger Whether to enable the debugger for the re-run of this job.
      */
     suspend fun actionsReRunJobForWorkflowRun(
         clientConfig: ClientConfig,
@@ -129,22 +134,23 @@ internal object ActionsReRunJobForWorkflowRunOperation {
         jobId: Long,
         enableDebugLogging: Boolean? = null,
         enableDebugger: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsReRunJobForWorkflowRunWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            jobId,
-            enableDebugLogging,
-            enableDebugger,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                jobId,
+                enableDebugLogging,
+                enableDebugger,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsReRunJobForWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsReRunJobForWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsReRunJobForWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -153,7 +159,7 @@ internal object ActionsReRunJobForWorkflowRunOperation {
         jobId: Long,
         enableDebugLogging: Boolean? = null,
         enableDebugger: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -162,12 +168,14 @@ internal object ActionsReRunJobForWorkflowRunOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/jobs" +
                     "/${SdkClient.encodePathSegment(jobId, name = "job_id")}/rerun",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enable_debug_logging" to
-                        SdkClient.omitIfNull(enableDebugLogging),
-                        "enable_debugger" to SdkClient.omitIfNull(enableDebugger)),
+                body =
+                    SdkClient.bodyMap(
+                        "enable_debug_logging" to SdkClient.omitIfNull(enableDebugLogging),
+                        "enable_debugger" to SdkClient.omitIfNull(enableDebugger),
+                    ),
                 operationId = "actionsReRunJobForWorkflowRun",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -175,16 +183,16 @@ internal object ActionsReRunJobForWorkflowRunOperation {
 
 internal object ActionsDownloadStepLogsForWorkflowRunJobOperation {
     /**
-     * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link
-     * expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. This
-     * endpoint is intended for selective retrieval of one step. To download complete job logs, use the job logs
-     * endpoint. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens (classic) need…
+     * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow
+     * job. This link expires after 1 minute. Look for `Location:` in the response header to find
+     * the URL for the download. This endpoint is intended for selective retrieval of one step. To
+     * download complete job logs, use the job logs endpoint. Anyone with read access to the
+     * repository can use this endpoint. If the repository is private, OAuth tokens and personal
+     * access tokens (classic) need…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param jobId The unique identifier of the job.
      * @param stepNumber The zero-based position number of the step in the job.
      */
@@ -194,21 +202,22 @@ internal object ActionsDownloadStepLogsForWorkflowRunJobOperation {
         repo: String,
         jobId: Long,
         stepNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return actionsDownloadStepLogsForWorkflowRunJobWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            jobId,
-            stepNumber,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                jobId,
+                stepNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDownloadStepLogsForWorkflowRunJob], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsDownloadStepLogsForWorkflowRunJob], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsDownloadStepLogsForWorkflowRunJobWithRawResponse(
         clientConfig: ClientConfig,
@@ -216,7 +225,7 @@ internal object ActionsDownloadStepLogsForWorkflowRunJobOperation {
         repo: String,
         jobId: Long,
         stepNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         Validation.validateRange("step_number", stepNumber, Validation.RangeOpts(min = 0.0))
 
@@ -230,7 +239,7 @@ internal object ActionsDownloadStepLogsForWorkflowRunJobOperation {
                 config = clientConfig,
                 operationId = "actionsDownloadStepLogsForWorkflowRunJob",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

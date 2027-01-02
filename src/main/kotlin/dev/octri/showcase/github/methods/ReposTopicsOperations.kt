@@ -17,16 +17,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposGetAllTopicsOperation {
     /**
-     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate
+     * the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetAllTopics(
         clientConfig: ClientConfig,
@@ -34,19 +34,23 @@ internal object ReposGetAllTopicsOperation {
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Topic {
-        return reposGetAllTopicsWithRawResponse(clientConfig, owner, repo, page, perPage, options).data
+        return reposGetAllTopicsWithRawResponse(clientConfig, owner, repo, page, perPage, options)
+            .data
     }
 
-    /** [reposGetAllTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetAllTopics], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetAllTopicsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Topic> {
         return SdkClient.request<Topic>(
             SdkClient.RequestSpec(
@@ -54,25 +58,29 @@ internal object ReposGetAllTopicsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/topics",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "reposGetAllTopics",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate
+     * the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetAllTopicsPaginated(
         clientConfig: ClientConfig,
@@ -80,7 +88,7 @@ internal object ReposGetAllTopicsOperation {
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<String> =
         sdkItems(reposGetAllTopicsPages(clientConfig, owner, repo, page, perPage, options))
 
@@ -91,48 +99,51 @@ internal object ReposGetAllTopicsOperation {
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Topic, String>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reposGetAllTopics(clientConfig, owner, repo, count, perPage, options)
-        val found = answer.names.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Topic, String>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = reposGetAllTopics(clientConfig, owner, repo, count, perPage, options)
+            val found = answer.names.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ReposReplaceAllTopicsOperation {
     /**
-     * Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
-     * array to clear all topics, and note that topic names are saved as lowercase.
+     * Replaces all topics associated with a repository. Supply `names` with the complete topic
+     * list; send an empty array to clear all topics, and note that topic names are saved as
+     * lowercase.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param names An array of topics to add to the repository. Pass one or more
-     *   topics to _replace_ the set of existing topics. Send an empty array (`[]`) to
-     *   clear all topics from the repository. **Note:** Topic `names` will be saved as
-     *   lowercase.
+     * @param names An array of topics to add to the repository. Pass one or more topics to
+     *   _replace_ the set of existing topics. Send an empty array (`[]`) to clear all topics from
+     *   the repository. **Note:** Topic `names` will be saved as lowercase.
      */
     suspend fun reposReplaceAllTopics(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         names: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Topic {
         return reposReplaceAllTopicsWithRawResponse(clientConfig, owner, repo, names, options).data
     }
 
-    /** [reposReplaceAllTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposReplaceAllTopics], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposReplaceAllTopicsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         names: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Topic> {
         return SdkClient.request<Topic>(
             SdkClient.RequestSpec(
@@ -143,7 +154,11 @@ internal object ReposReplaceAllTopicsOperation {
                 body = SdkClient.bodyMap("names" to names),
                 operationId = "reposReplaceAllTopics",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

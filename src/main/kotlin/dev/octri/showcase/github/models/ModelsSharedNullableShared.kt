@@ -14,24 +14,20 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class NullableGitUser(
     val name: String? = null,
     val email: String? = null,
-    val date: OffsetDateTime? = null
+    val date: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The set of permissions for the GitHub app
- */
+/** The set of permissions for the GitHub app */
 data class NullableIntegrationPermissions(
     val issues: String? = null,
     val checks: String? = null,
     val metadata: String? = null,
     val contents: String? = null,
-    val deployments: String? = null
+    val deployments: String? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -39,166 +35,127 @@ data class NullableIntegrationPermissions(
 }
 
 /**
- * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
- * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
- * first class actors within GitHub.
+ * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+ * user accounts and granted access to specific repositories. They come with granular permissions
+ * and built-in webhooks. GitHub apps are first class actors within GitHub.
  */
 data class NullableIntegration(
-    /**
-     * Unique identifier of the GitHub app
-     */
+    /** Unique identifier of the GitHub app */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val owner: NullableIntegrationOwner,
-    /**
-     * The name of the GitHub app
-     */
+    /** The name of the GitHub app */
     val name: String,
     @get:JsonInclude val description: String?,
     @JsonProperty("external_url") val externalUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The set of permissions for the GitHub app
-     */
+    /** The set of permissions for the GitHub app */
     val permissions: NullableIntegrationPermissions,
     /**
-     * The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta`
-     * events are not included because they are global events and not specific to an installation.
+     * The list of events for the GitHub app. Note that the `installation_target`,
+     * `security_advisory`, and `meta` events are not included because they are global events and
+     * not specific to an installation.
      */
     val events: List<String>,
-    /**
-     * The slug name of the GitHub app
-     */
+    /** The slug name of the GitHub app */
     val slug: String? = null,
     @JsonProperty("client_id") val clientId: String? = null,
     /**
-     * The number of installations associated with the GitHub app. Only returned when the integration is requesting
-     * details about itself.
+     * The number of installations associated with the GitHub app. Only returned when the
+     * integration is requesting details about itself.
      */
-    @JsonProperty("installations_count") val installationsCount: Long? = null
+    @JsonProperty("installations_count") val installationsCount: Long? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = SimpleUser::class),
-    JsonSubTypes.Type(value = Enterprise::class)
+    JsonSubTypes.Type(value = Enterprise::class),
 )
 sealed interface NullableIntegrationOwner
 
-/**
- * Comments provide a way for people to collaborate on an issue.
- */
+/** Comments provide a way for people to collaborate on an issue. */
 data class NullableIssueComment(
-    /**
-     * Unique identifier of the issue comment
-     */
+    /** Unique identifier of the issue comment */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the issue comment
-     */
+    /** URL for the issue comment */
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @JsonProperty("issue_url") val issueUrl: String,
-    /**
-     * Contents of the issue comment
-     */
+    /** Contents of the issue comment */
     val body: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
     val reactions: ReactionRollup? = null,
-    /**
-     * Context around who pinned an issue comment and when it was pinned.
-     */
+    /** Context around who pinned an issue comment and when it was pinned. */
     val pin: NullablePinnedIssueComment? = null,
-    /**
-     * Details about why an issue comment was minimized.
-     */
-    val minimized: NullableIssueCommentMinimized? = null
+    /** Details about why an issue comment was minimized. */
+    val minimized: NullableIssueCommentMinimized? = null,
 ) : SdkResource()
 
-/**
- * Details about why an issue comment was minimized.
- */
+/** Details about why an issue comment was minimized. */
 data class NullableIssueCommentMinimized(
-    /**
-     * The reason the comment was minimized.
-     */
+    /** The reason the comment was minimized. */
     @get:JsonInclude val reason: String?
 ) : SdkResource()
 
-/**
- * License Simple
- */
+/** License Simple */
 data class NullableLicenseSimple(
     val key: String,
     val name: String,
     @get:JsonInclude val url: String?,
     @get:JsonInclude @JsonProperty("spdx_id") val spdxId: String?,
     @JsonProperty("node_id") val nodeId: String,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
-/**
- * A collection of related issues and pull requests.
- */
+/** A collection of related issues and pull requests. */
 data class NullableMilestone(
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("labels_url") val labelsUrl: String,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The number of the milestone.
-     */
+    /** The number of the milestone. */
     val number: Long,
-    /**
-     * The state of the milestone.
-     */
+    /** The state of the milestone. */
     val state: NullableMilestoneStateEnum,
-    /**
-     * The title of the milestone.
-     */
+    /** The title of the milestone. */
     val title: String,
     @get:JsonInclude val description: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val creator: NullableSimpleUser?,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("closed_issues") val closedIssues: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
-    @get:JsonInclude @JsonProperty("due_on") val dueOn: OffsetDateTime?
+    @get:JsonInclude @JsonProperty("due_on") val dueOn: OffsetDateTime?,
 ) : SdkResource()
 
-/**
- * The state of the milestone.
- */
-class NullableMilestoneStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NullableMilestoneStateEnum && value == other.value
+/** The state of the milestone. */
+class NullableMilestoneStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NullableMilestoneStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -207,19 +164,16 @@ class NullableMilestoneStateEnum private constructor(
         @JvmField val CLOSED = NullableMilestoneStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableMilestoneStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableMilestoneStateEnum(value)
     }
 }
 
-/**
- * Context around who pinned an issue comment and when it was pinned.
- */
+/** Context around who pinned an issue comment and when it was pinned. */
 data class NullablePinnedIssueComment(
     @JsonProperty("pinned_at") val pinnedAt: OffsetDateTime,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude @JsonProperty("pinned_by") val pinnedBy: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude @JsonProperty("pinned_by") val pinnedBy: NullableSimpleUser?,
 ) : SdkResource()
 
 data class NullableRepositoryPermissions(
@@ -227,43 +181,29 @@ data class NullableRepositoryPermissions(
     val pull: Boolean,
     val push: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The status of the code search index for this repository
- */
+/** The status of the code search index for this repository */
 data class NullableRepositoryCodeSearchIndexStatus(
     @JsonProperty("lexical_search_ok") val lexicalSearchOk: Boolean? = null,
-    @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null
+    @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null,
 ) : SdkResource()
 
-/**
- * A repository on GitHub.
- */
+/** A repository on GitHub. */
 class NullableRepository(
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * License Simple
-     */
+    /** License Simple */
     @get:JsonInclude val license: NullableLicenseSimple?,
     val forks: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
     @get:JsonInclude val description: String?,
@@ -316,39 +256,25 @@ class NullableRepository(
     @JsonProperty("stargazers_count") val stargazersCount: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
     /**
-     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the
-     * size is 0.
+     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+     * initially created, the size is 0.
      */
     val size: Long,
-    /**
-     * The default branch of the repository.
-     */
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
-    /**
-     * Returns whether or not this repository disabled.
-     */
+    /** Returns whether or not this repository disabled. */
     val disabled: Boolean,
     @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
@@ -356,178 +282,167 @@ class NullableRepository(
     @JsonProperty("open_issues") val openIssues: Long,
     val watchers: Long,
     val permissions: NullableRepositoryPermissions? = null,
-    /**
-     * Whether this repository acts as a template that can be used to generate new repositories.
-     */
+    /** Whether this repository acts as a template that can be used to generate new repositories. */
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     val topics: List<String>? = null,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: NullableRepositoryPullRequestCreationPolicyEnum? = null,
-    /**
-     * The repository visibility: public, private, or internal.
-     */
+    /** The repository visibility: public, private, or internal. */
     val visibility: String? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
     @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
-    /**
-     * Whether to allow Auto-merge to be used on pull requests.
-     */
+    /** Whether to allow Auto-merge to be used on pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     /**
-     * Whether or not a pull request head branch that is behind its base branch can always be updated even if it is not
-     * required to be up to date before merging.
+     * Whether or not a pull request head branch that is behind its base branch can always be
+     * updated even if it is not required to be up to date before merging.
      */
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
     /**
-     * Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please
-     * use `squash_merge_commit_title` instead.
+     * Whether a squash merge commit can use the pull request title as default. **This property is
+     * closing down. Please use `squash_merge_commit_title` instead.
      */
     @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
     /**
-     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-     * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
-     * than one commit).
+     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+     * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit)
+     * or the pull request's title (when more than one commit).
      */
     @JsonProperty("squash_merge_commit_title")
     val squashMergeCommitTitle: NullableRepositorySquashMergeCommitTitleEnum? = null,
     /**
-     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-     * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+     * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` -
+     * default to a blank commit message.
      */
     @JsonProperty("squash_merge_commit_message")
     val squashMergeCommitMessage: NullableRepositorySquashMergeCommitMessageEnum? = null,
     /**
-     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
-     * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+     * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull
+     * request #123 from branch-name).
      */
-    @JsonProperty("merge_commit_title") val mergeCommitTitle: NullableRepositoryMergeCommitTitleEnum? = null,
+    @JsonProperty("merge_commit_title")
+    val mergeCommitTitle: NullableRepositoryMergeCommitTitleEnum? = null,
     /**
-     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-     * default to the pull request's body. - `BLANK` - default to a blank commit message.
+     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+     * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank
+     * commit message.
      */
-    @JsonProperty("merge_commit_message") val mergeCommitMessage: NullableRepositoryMergeCommitMessageEnum? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    @JsonProperty("merge_commit_message")
+    val mergeCommitMessage: NullableRepositoryMergeCommitMessageEnum? = null,
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow forking this repo
-     */
+    /** Whether to allow forking this repo */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
+    /** Whether to require contributors to sign off on web-based commits */
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    /**
-     * Whether anonymous git access is enabled for this repository
-     */
+    /** Whether anonymous git access is enabled for this repository */
     @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
-    /**
-     * The status of the code search index for this repository
-     */
-    @JsonProperty("code_search_index_status") val codeSearchIndexStatus: NullableRepositoryCodeSearchIndexStatus? = null
+    /** The status of the code search index for this repository */
+    @JsonProperty("code_search_index_status")
+    val codeSearchIndexStatus: NullableRepositoryCodeSearchIndexStatus? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class NullableRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class NullableRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableRepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = NullableRepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = NullableRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            NullableRepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableRepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class NullableRepositorySquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NullableRepositorySquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableRepositorySquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = NullableRepositorySquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = NullableRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = NullableRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableRepositorySquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableRepositorySquashMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class NullableRepositorySquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NullableRepositorySquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableRepositorySquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_BODY = NullableRepositorySquashMergeCommitMessageEnum("PR_BODY")
-        @JvmField val COMMIT_MESSAGES = NullableRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val COMMIT_MESSAGES = NullableRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
         @JvmField val BLANK = NullableRepositorySquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableRepositorySquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableRepositorySquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
  */
-class NullableRepositoryMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NullableRepositoryMergeCommitTitleEnum && value == other.value
+class NullableRepositoryMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NullableRepositoryMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -536,20 +451,23 @@ class NullableRepositoryMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = NullableRepositoryMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableRepositoryMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableRepositoryMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class NullableRepositoryMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NullableRepositoryMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableRepositoryMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -559,13 +477,12 @@ class NullableRepositoryMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = NullableRepositoryMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableRepositoryMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableRepositoryMergeCommitMessageEnum(value)
     }
 }
 
-/**
- * A GitHub user.
- */
+/** A GitHub user. */
 data class NullableSimpleUser(
     val login: String,
     val id: Long,
@@ -588,60 +505,36 @@ data class NullableSimpleUser(
     val name: String? = null,
     val email: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class NullableTeamSimple(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the team
-     */
+    /** URL for the team */
     val url: String,
     @JsonProperty("members_url") val membersUrl: String,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     @get:JsonInclude val description: String?,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
     val slug: String,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: NullableTeamSimpleTypeEnum,
-    /**
-     * The level of privacy this team should have
-     */
+    /** The level of privacy this team should have */
     val privacy: String? = null,
-    /**
-     * The notification setting the team has set
-     */
+    /** The notification setting the team has set */
     @JsonProperty("notification_setting") val notificationSetting: String? = null,
-    /**
-     * Distinguished Name (DN) that team maps to within LDAP environment
-     */
+    /** Distinguished Name (DN) that team maps to within LDAP environment */
     @JsonProperty("ldap_dn") val ldapDn: String? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
 ) : SdkResource()

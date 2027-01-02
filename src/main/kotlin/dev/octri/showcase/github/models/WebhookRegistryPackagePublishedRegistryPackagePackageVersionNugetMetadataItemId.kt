@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 @JsonDeserialize(
-    using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId.Deserializer::class
+    using =
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+            .Deserializer::class
 )
 sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId>() {
+    class Deserializer :
+        JsonDeserializer<
+            WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,34 +32,54 @@ sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNug
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId::class.java,
-                    "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId::class
+                            .java,
+                        "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Any>
-    ) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
 
     companion object {
-        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
+        fun of(
+            value: String
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
             StringValue(value)
-        fun of(value: Map<String, Any>): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
+
+        fun of(
+            value: Map<String, Any>
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
             MapValue(value)
-        fun of(value: Long): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
+
+        fun of(
+            value: Long
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId =
             LongValue(value)
     }
 }

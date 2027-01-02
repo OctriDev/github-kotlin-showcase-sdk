@@ -32,31 +32,33 @@ data class WebhookOrganizationMemberInvitedInvitationInviter(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookOrganizationMemberInvitedInvitationInviterTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookOrganizationMemberInvitedInvitationInviterTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookOrganizationMemberInvitedInvitationInviterTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookOrganizationMemberInvitedInvitationInviterTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookOrganizationMemberInvitedInvitationInviterTypeEnum("Bot")
         @JvmField val USER = WebhookOrganizationMemberInvitedInvitationInviterTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookOrganizationMemberInvitedInvitationInviterTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookOrganizationMemberInvitedInvitationInviterTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookOrganizationMemberInvitedInvitationInviterTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookOrganizationMemberInvitedInvitationInviterTypeEnum(value)
     }
 }
 
-/**
- * The invitation for the user or email if the action is `member_invited`.
- */
+/** The invitation for the user or email if the action is `member_invited`. */
 data class WebhookOrganizationMemberInvitedInvitation(
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude val email: String?,
@@ -69,49 +71,48 @@ data class WebhookOrganizationMemberInvitedInvitation(
     @JsonProperty("node_id") val nodeId: String,
     val role: String,
     @JsonProperty("team_count") val teamCount: Double,
-    @JsonProperty("invitation_source") val invitationSource: String? = null
+    @JsonProperty("invitation_source") val invitationSource: String? = null,
 ) : SdkResource()
 
 data class WebhookOrganizationMemberInvited(
     val action: WebhookOrganizationMemberInvitedActionEnum,
-    /**
-     * The invitation for the user or email if the action is `member_invited`.
-     */
+    /** The invitation for the user or email if the action is `member_invited`. */
     val invitation: WebhookOrganizationMemberInvitedInvitation,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
-    val user: WebhooksUser? = null
+    val user: WebhooksUser? = null,
 ) : SdkResource()
 
-class WebhookOrganizationMemberInvitedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookOrganizationMemberInvitedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookOrganizationMemberInvitedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,6 +120,7 @@ class WebhookOrganizationMemberInvitedActionEnum private constructor(
         @JvmField val MEMBER_INVITED = WebhookOrganizationMemberInvitedActionEnum("member_invited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookOrganizationMemberInvitedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookOrganizationMemberInvitedActionEnum(value)
     }
 }

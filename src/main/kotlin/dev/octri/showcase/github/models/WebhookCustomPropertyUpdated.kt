@@ -9,37 +9,36 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookCustomPropertyUpdated(
     val action: WebhookCustomPropertyUpdatedActionEnum,
-    /**
-     * Custom property defined on an organization
-     */
+    /** Custom property defined on an organization */
     val definition: CustomProperty,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookCustomPropertyUpdatedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookCustomPropertyUpdatedActionEnum && value == other.value
+class WebhookCustomPropertyUpdatedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCustomPropertyUpdatedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,6 +46,7 @@ class WebhookCustomPropertyUpdatedActionEnum private constructor(
         @JvmField val UPDATED = WebhookCustomPropertyUpdatedActionEnum("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCustomPropertyUpdatedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCustomPropertyUpdatedActionEnum(value)
     }
 }

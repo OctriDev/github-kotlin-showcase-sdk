@@ -32,67 +32,58 @@ data class WebhookWorkflowRunCompletedWorkflowRunActor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum("Bot")
         @JvmField val USER = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunActorTypeEnum(value)
     }
 }
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookWorkflowRunCompletedWorkflowRunHeadCommitAuthor(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookWorkflowRunCompletedWorkflowRunHeadCommitCommitter(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunHeadCommit(
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val author: WebhookWorkflowRunCompletedWorkflowRunHeadCommitAuthor,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val committer: WebhookWorkflowRunCompletedWorkflowRunHeadCommitCommitter,
     val id: String,
     val message: String,
     val timestamp: String,
-    @JsonProperty("tree_id") val treeId: String
+    @JsonProperty("tree_id") val treeId: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwner(
@@ -117,26 +108,32 @@ data class WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum && value == other.value
+        other is WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum("Bot")
-        @JvmField val USER = WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum("Organization")
+        @JvmField
+        val USER = WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerTypeEnum(value)
     }
 }
 
@@ -163,9 +160,7 @@ class WebhookWorkflowRunCompletedWorkflowRunHeadRepository(
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -175,16 +170,12 @@ class WebhookWorkflowRunCompletedWorkflowRunHeadRepository(
     @JsonProperty("languages_url") val languagesUrl: String,
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @get:JsonInclude val owner: WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
     @JsonProperty("releases_url") val releasesUrl: String,
@@ -195,31 +186,31 @@ class WebhookWorkflowRunCompletedWorkflowRunHeadRepository(
     @JsonProperty("tags_url") val tagsUrl: String,
     @JsonProperty("teams_url") val teamsUrl: String,
     @JsonProperty("trees_url") val treesUrl: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBaseRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBase(
     val ref: String,
     val repo: WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBaseRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemHeadRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemHead(
     val ref: String,
     val repo: WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemHeadRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItem(
@@ -227,7 +218,7 @@ data class WebhookWorkflowRunCompletedWorkflowRunPullRequestsItem(
     val head: WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemHead,
     val id: Double,
     val number: Double,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunRepositoryOwner(
@@ -252,25 +243,31 @@ data class WebhookWorkflowRunCompletedWorkflowRunRepositoryOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum && value == other.value
+        other is WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum("Bot")
         @JvmField val USER = WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION =
+            WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerTypeEnum(value)
     }
 }
 
@@ -297,9 +294,7 @@ class WebhookWorkflowRunCompletedWorkflowRunRepository(
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -309,16 +304,12 @@ class WebhookWorkflowRunCompletedWorkflowRunRepository(
     @JsonProperty("languages_url") val languagesUrl: String,
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @get:JsonInclude val owner: WebhookWorkflowRunCompletedWorkflowRunRepositoryOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
     @JsonProperty("releases_url") val releasesUrl: String,
@@ -329,7 +320,7 @@ class WebhookWorkflowRunCompletedWorkflowRunRepository(
     @JsonProperty("tags_url") val tagsUrl: String,
     @JsonProperty("teams_url") val teamsUrl: String,
     @JsonProperty("trees_url") val treesUrl: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookWorkflowRunCompletedWorkflowRunTriggeringActor(
@@ -354,32 +345,38 @@ data class WebhookWorkflowRunCompletedWorkflowRunTriggeringActor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum && value == other.value
+        other is WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum("Bot")
         @JvmField val USER = WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION =
+            WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookWorkflowRunCompletedWorkflowRunTriggeringActorTypeEnum(value)
     }
 }
 
 data class WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem(
     val path: String,
     val sha: String,
-    val ref: String? = null
+    val ref: String? = null,
 ) : SdkResource()
 
 class WebhookWorkflowRunCompletedWorkflowRun(
@@ -394,7 +391,8 @@ class WebhookWorkflowRunCompletedWorkflowRun(
     val event: String,
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
     @JsonProperty("head_commit") val headCommit: WebhookWorkflowRunCompletedWorkflowRunHeadCommit,
-    @JsonProperty("head_repository") val headRepository: WebhookWorkflowRunCompletedWorkflowRunHeadRepository,
+    @JsonProperty("head_repository")
+    val headRepository: WebhookWorkflowRunCompletedWorkflowRunHeadRepository,
     @JsonProperty("head_sha") val headSha: String,
     @JsonProperty("html_url") val htmlUrl: String,
     val id: Long,
@@ -404,7 +402,8 @@ class WebhookWorkflowRunCompletedWorkflowRun(
     @JsonProperty("node_id") val nodeId: String,
     val path: String,
     @get:JsonInclude @JsonProperty("previous_attempt_url") val previousAttemptUrl: String?,
-    @JsonProperty("pull_requests") val pullRequests: List<WebhookWorkflowRunCompletedWorkflowRunPullRequestsItem?>,
+    @JsonProperty("pull_requests")
+    val pullRequests: List<WebhookWorkflowRunCompletedWorkflowRunPullRequestsItem?>,
     val repository: WebhookWorkflowRunCompletedWorkflowRunRepository,
     @JsonProperty("rerun_url") val rerunUrl: String,
     @JsonProperty("run_attempt") val runAttempt: Long,
@@ -412,31 +411,36 @@ class WebhookWorkflowRunCompletedWorkflowRun(
     @JsonProperty("run_started_at") val runStartedAt: OffsetDateTime,
     val status: WebhookWorkflowRunCompletedWorkflowRunStatusEnum,
     @get:JsonInclude
-    @JsonProperty("triggering_actor") val triggeringActor: WebhookWorkflowRunCompletedWorkflowRunTriggeringActor?,
+    @JsonProperty("triggering_actor")
+    val triggeringActor: WebhookWorkflowRunCompletedWorkflowRunTriggeringActor?,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
     @JsonProperty("workflow_id") val workflowId: Long,
     @JsonProperty("workflow_url") val workflowUrl: String,
     @JsonProperty("referenced_workflows")
-    val referencedWorkflows: List<WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem>? = null,
+    val referencedWorkflows: List<WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem>? =
+        null,
     /**
-     * The event-specific title associated with the run or the run-name if set, or the value of `run-name` if it is set
-     * in the workflow.
+     * The event-specific title associated with the run or the run-name if set, or the value of
+     * `run-name` if it is set in the workflow.
      */
-    @JsonProperty("display_title") val displayTitle: String? = null
+    @JsonProperty("display_title") val displayTitle: String? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedWorkflowRunConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookWorkflowRunCompletedWorkflowRunConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTION_REQUIRED = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("action_required")
+        @JvmField
+        val ACTION_REQUIRED =
+            WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("action_required")
         @JvmField val CANCELLED = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("cancelled")
         @JvmField val FAILURE = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("failure")
         @JvmField val NEUTRAL = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("neutral")
@@ -444,19 +448,23 @@ class WebhookWorkflowRunCompletedWorkflowRunConclusionEnum private constructor(
         @JvmField val STALE = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("stale")
         @JvmField val SUCCESS = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("success")
         @JvmField val TIMED_OUT = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("timed_out")
-        @JvmField val STARTUP_FAILURE = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("startup_failure")
+        @JvmField
+        val STARTUP_FAILURE =
+            WebhookWorkflowRunCompletedWorkflowRunConclusionEnum("startup_failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunConclusionEnum(value)
     }
 }
 
-class WebhookWorkflowRunCompletedWorkflowRunStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowRunCompletedWorkflowRunStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookWorkflowRunCompletedWorkflowRunStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -469,46 +477,48 @@ class WebhookWorkflowRunCompletedWorkflowRunStatusEnum private constructor(
         @JvmField val WAITING = WebhookWorkflowRunCompletedWorkflowRunStatusEnum("waiting")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowRunCompletedWorkflowRunStatusEnum(value)
     }
 }
 
 data class WebhookWorkflowRunCompleted(
     val action: WebhookWorkflowRunCompletedActionEnum,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     @get:JsonInclude val workflow: WebhooksWorkflow?,
     @JsonProperty("workflow_run") val workflowRun: WebhookWorkflowRunCompletedWorkflowRun,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookWorkflowRunCompletedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookWorkflowRunCompletedActionEnum && value == other.value
+class WebhookWorkflowRunCompletedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookWorkflowRunCompletedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -516,6 +526,7 @@ class WebhookWorkflowRunCompletedActionEnum private constructor(
         @JvmField val COMPLETED = WebhookWorkflowRunCompletedActionEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowRunCompletedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowRunCompletedActionEnum(value)
     }
 }

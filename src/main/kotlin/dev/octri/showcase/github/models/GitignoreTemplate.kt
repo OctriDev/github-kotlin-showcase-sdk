@@ -5,10 +5,8 @@ package dev.octri.showcase.github.models
 
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Gitignore Template
- */
+/** Gitignore Template */
 data class GitignoreTemplate(
     val name: String,
-    val source: String
+    val source: String,
 ) : SdkResource()

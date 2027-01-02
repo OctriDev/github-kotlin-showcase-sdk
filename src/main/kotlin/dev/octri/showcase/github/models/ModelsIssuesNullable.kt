@@ -24,118 +24,90 @@ data class NullableIssuePullRequest(
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("patch_url") val patchUrl: String?,
     @get:JsonInclude val url: String?,
-    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null
+    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
- */
+/** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
 class NullableIssue(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the issue
-     */
+    /** URL for the issue */
     val url: String,
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("labels_url") val labelsUrl: String,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("events_url") val eventsUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Number uniquely identifying the issue within its repository
-     */
+    /** Number uniquely identifying the issue within its repository */
     val number: Long,
-    /**
-     * State of the issue; either 'open' or 'closed'
-     */
+    /** State of the issue; either 'open' or 'closed' */
     val state: String,
-    /**
-     * Title of the issue
-     */
+    /** Title of the issue */
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     /**
-     * Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue;
-     * send an empty array to clear all labels from the issue; note that the labels are silently dropped for users
-     * without push access to the repository
+     * Labels to associate with this issue; pass one or more label names to replace the set of
+     * labels on this issue; send an empty array to clear all labels from the issue; note that the
+     * labels are silently dropped for users without push access to the repository
      */
     val labels: List<NullableIssueLabelsItem>,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     val locked: Boolean,
     val comments: Long,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The reason for the current state
-     */
+    /** The reason for the current state */
     @JsonProperty("state_reason") val stateReason: NullableIssueStateReasonEnum? = null,
-    /**
-     * Contents of the issue
-     */
+    /** Contents of the issue */
     val body: String? = null,
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("active_lock_reason") val activeLockReason: String? = null,
     @JsonProperty("pull_request") val pullRequest: NullableIssuePullRequest? = null,
     val draft: Boolean? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("closed_by") val closedBy: NullableSimpleUser? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
     val type: IssueType? = null,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repository: Repository? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
-    /**
-     * How the author is associated with the repository.
-     */
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation? = null,
     val reactions: ReactionRollup? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    /**
-     * URL to get the parent issue of this issue, if it is a sub-issue
-     */
+    /** URL to get the parent issue of this issue, if it is a sub-issue */
     @JsonProperty("parent_issue_url") val parentIssueUrl: String? = null,
-    /**
-     * Comments provide a way for people to collaborate on an issue.
-     */
+    /** Comments provide a way for people to collaborate on an issue. */
     @JsonProperty("pinned_comment") val pinnedComment: NullableIssueComment? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
-    @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null,
 ) : SdkResource()
 
-/**
- * The reason for the current state
- */
-class NullableIssueStateReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NullableIssueStateReasonEnum && value == other.value
+/** The reason for the current state */
+class NullableIssueStateReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NullableIssueStateReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -146,34 +118,31 @@ class NullableIssueStateReasonEnum private constructor(
         @JvmField val DUPLICATE = NullableIssueStateReasonEnum("duplicate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableIssueStateReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableIssueStateReasonEnum(value)
     }
 }
 
 /**
- * The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when the
- * event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the
- * repository; the property is omitted entirely when the feature is disabled or the event type does not support intent.
+ * The intent behind an agent's action on an issue, including the rationale and confidence. Present
+ * (and `null` when the event carried no agent intent) on supported event types while the issue
+ * suggestions feature is enabled for the repository; the property is omitted entirely when the
+ * feature is disabled or the event type does not support intent.
  */
 data class NullableIssueEventIntent(
-    /**
-     * The reasoning the agent provided for the change.
-     */
+    /** The reasoning the agent provided for the change. */
     val rationale: String? = null,
-    /**
-     * The confidence level the agent had when performing this action.
-     */
-    val confidence: NullableIssueEventIntentConfidenceEnum? = null
+    /** The confidence level the agent had when performing this action. */
+    val confidence: NullableIssueEventIntentConfidenceEnum? = null,
 ) : SdkResource()
 
-/**
- * The confidence level the agent had when performing this action.
- */
-class NullableIssueEventIntentConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NullableIssueEventIntentConfidenceEnum && value == other.value
+/** The confidence level the agent had when performing this action. */
+class NullableIssueEventIntentConfidenceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NullableIssueEventIntentConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -183,11 +152,13 @@ class NullableIssueEventIntentConfidenceEnum private constructor(
         @JvmField val HIGH = NullableIssueEventIntentConfidenceEnum("HIGH")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableIssueEventIntentConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableIssueEventIntentConfidenceEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NullableIssueLabelsItemObject(
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
@@ -196,10 +167,8 @@ data class NullableIssueLabelsItemObject(
     val description: String? = null,
     val color: String? = null,
     val default: Boolean? = null,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null,
 ) : SdkResource(), NullableIssueLabelsItem
 
 @JsonDeserialize(using = NullableIssueLabelsItem.Deserializer::class)
@@ -212,9 +181,8 @@ sealed interface NullableIssueLabelsItem {
         ): NullableIssueLabelsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out NullableIssueLabelsItem>> = listOf(
-                NullableIssueLabelsItemObject::class.java
-            )
+            val objectTypes: List<Class<out NullableIssueLabelsItem>> =
+                listOf(NullableIssueLabelsItemObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -223,16 +191,20 @@ sealed interface NullableIssueLabelsItem {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    NullableIssueLabelsItem::class.java,
-                    "no NullableIssueLabelsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        NullableIssueLabelsItem::class.java,
+                        "no NullableIssueLabelsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : NullableIssueLabelsItem
 
     companion object {
@@ -240,54 +212,33 @@ sealed interface NullableIssueLabelsItem {
     }
 }
 
-/**
- * The type of the referenced issue.
- */
+/** The type of the referenced issue. */
 data class NullableIssueReferenceIssueType(
-    /**
-     * The unique identifier of the issue type.
-     */
+    /** The unique identifier of the issue type. */
     val id: Long,
-    /**
-     * The node identifier of the issue type.
-     */
+    /** The node identifier of the issue type. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the issue type.
-     */
+    /** The name of the issue type. */
     val name: String,
-    /**
-     * The color of the issue type.
-     */
-    val color: String? = null
+    /** The color of the issue type. */
+    val color: String? = null,
 ) : SdkResource()
 
 /**
- * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
+ * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or
+ * dependency events).
  */
 data class NullableIssueReference(
-    /**
-     * The number of the referenced issue.
-     */
+    /** The number of the referenced issue. */
     val number: Long,
-    /**
-     * The title of the referenced issue.
-     */
+    /** The title of the referenced issue. */
     val title: String,
-    /**
-     * The state of the referenced issue.
-     */
+    /** The state of the referenced issue. */
     val state: String,
-    /**
-     * A GitHub repository.
-     */
+    /** A GitHub repository. */
     val repository: SimpleRepository,
-    /**
-     * The type of the referenced issue.
-     */
+    /** The type of the referenced issue. */
     @get:JsonInclude @JsonProperty("issue_type") val issueType: NullableIssueReferenceIssueType?,
-    /**
-     * The reason for the referenced issue's state.
-     */
-    @JsonProperty("state_reason") val stateReason: String? = null
+    /** The reason for the referenced issue's state. */
+    @JsonProperty("state_reason") val stateReason: String? = null,
 ) : SdkResource()

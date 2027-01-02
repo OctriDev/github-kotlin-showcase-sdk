@@ -13,29 +13,34 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CodespacesExportForAuthenticatedUserOperation {
     /**
-     * Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
-     * monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
-     * previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace`
-     * scope to use this endpoint.
+     * Triggers an export of the specified codespace and returns a URL and ID where the status of
+     * the export can be monitored. If changes cannot be pushed to the codespace's repository, they
+     * will be pushed to a new or previously-existing fork instead. OAuth app tokens and personal
+     * access tokens (classic) need the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesExportForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceExportDetails {
-        return codespacesExportForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesExportForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesExportForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesExportForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesExportForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespaceExportDetails> {
         return SdkClient.request<CodespaceExportDetails>(
             SdkClient.RequestSpec(
@@ -45,13 +50,14 @@ internal object CodespacesExportForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesExportForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -59,36 +65,37 @@ internal object CodespacesExportForAuthenticatedUserOperation {
 
 internal object CodespacesGetExportDetailsForAuthenticatedUserOperation {
     /**
-     * Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Gets information about an export of a codespace. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
-     * @param exportId The ID of the export operation, or `latest`. Currently only
-     *   `latest` is currently supported.
+     * @param exportId The ID of the export operation, or `latest`. Currently only `latest` is
+     *   currently supported.
      */
     suspend fun codespacesGetExportDetailsForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceExportDetails {
         return codespacesGetExportDetailsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            codespaceName,
-            exportId,
-            options
-        ).data
+                clientConfig,
+                codespaceName,
+                exportId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesGetExportDetailsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesGetExportDetailsForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesGetExportDetailsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespaceExportDetails> {
         return SdkClient.request<CodespaceExportDetails>(
             SdkClient.RequestSpec(
@@ -99,7 +106,7 @@ internal object CodespacesGetExportDetailsForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesGetExportDetailsForAuthenticatedUser",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

@@ -9,82 +9,55 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class WebhooksLabel(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
-    /**
-     * Timestamp indicating when the label was archived, or `null` if it has not been archived.
-     */
+    /** Timestamp indicating when the label was archived, or `null` if it has not been archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
+    /** The user who archived the label, or `null` if it has not been archived. */
     @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksLabelArchived(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
-    /**
-     * Timestamp indicating when the label was archived.
-     */
+    /** Timestamp indicating when the label was archived. */
     @JsonProperty("archived_at") val archivedAt: OffsetDateTime,
-    /**
-     * The user who archived the label.
-     */
+    /** The user who archived the label. */
     @JsonProperty("archived_by") val archivedBy: SimpleUser,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksLabelUnarchived(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
     /**
-     * Timestamp indicating when the label was archived. This is `null` after the label is unarchived.
+     * Timestamp indicating when the label was archived. This is `null` after the label is
+     * unarchived.
      */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The user who archived the label. This is `null` after the label is unarchived.
-     */
+    /** The user who archived the label. This is `null` after the label is unarchived. */
     @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()

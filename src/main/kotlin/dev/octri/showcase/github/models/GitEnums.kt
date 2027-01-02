@@ -7,13 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The type of the object we're tagging. Normally this is a `commit` but it can also be a `tree` or a `blob`.
+ * The type of the object we're tagging. Normally this is a `commit` but it can also be a `tree` or
+ * a `blob`.
  */
-class GitCreateTagTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GitCreateTagTypeEnum && value == other.value
+class GitCreateTagTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GitCreateTagTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,19 +25,22 @@ class GitCreateTagTypeEnum private constructor(
         @JvmField val BLOB = GitCreateTagTypeEnum("blob")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GitCreateTagTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GitCreateTagTypeEnum(value)
     }
 }
 
 /**
- * The file mode; one of `100644` for file (blob), `100755` for executable (blob), `040000` for subdirectory (tree),
- * `160000` for submodule (commit), or `120000` for a blob that specifies the path of a symlink.
+ * The file mode; one of `100644` for file (blob), `100755` for executable (blob), `040000` for
+ * subdirectory (tree), `160000` for submodule (commit), or `120000` for a blob that specifies the
+ * path of a symlink.
  */
-class GitCreateTreeTreeItemModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GitCreateTreeTreeItemModeEnum && value == other.value
+class GitCreateTreeTreeItemModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GitCreateTreeTreeItemModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,18 +52,18 @@ class GitCreateTreeTreeItemModeEnum private constructor(
         @JvmField val V120000 = GitCreateTreeTreeItemModeEnum("120000")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GitCreateTreeTreeItemModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GitCreateTreeTreeItemModeEnum(value)
     }
 }
 
-/**
- * Either `blob`, `tree`, or `commit`.
- */
-class GitCreateTreeTreeItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GitCreateTreeTreeItemTypeEnum && value == other.value
+/** Either `blob`, `tree`, or `commit`. */
+class GitCreateTreeTreeItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GitCreateTreeTreeItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,6 +73,7 @@ class GitCreateTreeTreeItemTypeEnum private constructor(
         @JvmField val COMMIT = GitCreateTreeTreeItemTypeEnum("commit")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GitCreateTreeTreeItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GitCreateTreeTreeItemTypeEnum(value)
     }
 }

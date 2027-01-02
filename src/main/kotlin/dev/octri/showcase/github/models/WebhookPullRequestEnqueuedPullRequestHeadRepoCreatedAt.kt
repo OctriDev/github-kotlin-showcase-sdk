@@ -17,7 +17,8 @@ import java.time.OffsetDateTime
 @JsonDeserialize(using = WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt.Deserializer::class)
 sealed interface WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt>() {
+    class Deserializer :
+        JsonDeserializer<WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,22 +26,31 @@ sealed interface WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(
-        @get:JsonValue val value: OffsetDateTime
-    ) : WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt
 
     companion object {
-        fun of(value: Long): WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt = LongValue(value)
-        fun of(value: OffsetDateTime): WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt = DateTimeValue(value)
+        fun of(value: Long): WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt =
+            LongValue(value)
+
+        fun of(value: OffsetDateTime): WebhookPullRequestEnqueuedPullRequestHeadRepoCreatedAt =
+            DateTimeValue(value)
     }
 }

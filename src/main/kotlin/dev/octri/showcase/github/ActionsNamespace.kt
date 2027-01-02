@@ -87,281 +87,312 @@ import kotlinx.coroutines.flow.Flow
 
 class ActionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
+     * Gets GitHub Actions cache retention limit for an enterprise. All organizations and
+     * repositories under this enterprise may not set a higher cache retention limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+     * available to callers. To use this API, you must use an OAuth app token or a personal access
      * token (classic).
      */
     suspend fun getActionsCacheRetentionLimitForEnterprise(
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForEnterprise {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForEnterprise(
-            clientConfig,
-            enterprise,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheRetentionLimitForEnterprise(
+                clientConfig,
+                enterprise,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
+     * Sets GitHub Actions cache retention limit for an enterprise. All organizations and
+     * repositories under this enterprise may not set a higher cache retention limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+     * available to callers. To use this API, you must use an OAuth app token or a personal access
      * token (classic).
      */
     suspend fun setActionsCacheRetentionLimitForEnterprise(
         enterprise: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForEnterprise(
-            clientConfig,
-            enterprise,
-            maxCacheRetentionDays,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheRetentionLimitForEnterprise(
+                clientConfig,
+                enterprise,
+                maxCacheRetentionDays,
+                options,
+            )
     }
 
     /**
-     * Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-     * token (classic).
+     * Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories
+     * under this enterprise may not set a higher cache storage limit. OAuth tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] >
+     * The "Enterprise administration" fine-grained permission is not available to callers. To use
+     * this API, you must use an OAuth app token or a personal access token (classic).
      */
     suspend fun getActionsCacheStorageLimitForEnterprise(
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForEnterprise {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForEnterprise(
-            clientConfig,
-            enterprise,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheStorageLimitForEnterprise(
+                clientConfig,
+                enterprise,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-     * token (classic).
+     * Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories
+     * under this enterprise may not set a higher cache storage limit. OAuth tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] >
+     * The "Enterprise administration" fine-grained permission is not available to callers. To use
+     * this API, you must use an OAuth app token or a personal access token (classic).
      */
     suspend fun setActionsCacheStorageLimitForEnterprise(
         enterprise: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForEnterprise(
-            clientConfig,
-            enterprise,
-            maxCacheSizeGb,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheStorageLimitForEnterprise(
+                clientConfig,
+                enterprise,
+                maxCacheSizeGb,
+                options,
+            )
     }
 
     /**
-     * Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
-     * set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Gets GitHub Actions cache retention limit for an organization. All repositories under this
+     * organization may not set a higher cache retention limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      */
     suspend fun getActionsCacheRetentionLimitForOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForOrganization {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheRetentionLimitForOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
-     * set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Sets GitHub Actions cache retention limit for an organization. All repositories under this
+     * organization may not set a higher cache retention limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      */
     suspend fun setActionsCacheRetentionLimitForOrganization(
         org: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForOrganization(
-            clientConfig,
-            org,
-            maxCacheRetentionDays,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheRetentionLimitForOrganization(
+                clientConfig,
+                org,
+                maxCacheRetentionDays,
+                options,
+            )
     }
 
     /**
-     * Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not set
-     * a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
-     * scope to use this endpoint.
+     * Gets GitHub Actions cache storage limit for an organization. All repositories under this
+     * organization may not set a higher cache storage limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      */
     suspend fun getActionsCacheStorageLimitForOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForOrganization {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheStorageLimitForOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
-     * organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Sets GitHub Actions cache storage limit for an organization. All organizations and
+     * repositories under this organization may not set a higher cache storage limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:organization` scope to use this
+     * endpoint.
      */
     suspend fun setActionsCacheStorageLimitForOrganization(
         org: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForOrganization(
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheStorageLimitForOrganization(
+                clientConfig,
+                org,
+                maxCacheSizeGb,
+                options,
+            )
+    }
+
+    /**
+     * Gets the total GitHub Actions cache usage for an organization. The data fetched using this
+     * API is refreshed approximately every 5 minutes, so values returned from this endpoint may
+     * take at least 5 minutes to get updated. OAuth tokens and personal access tokens (classic)
+     * need the `read:org` scope to use this endpoint.
+     */
+    suspend fun getActionsCacheUsageForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): ActionsCacheUsageOrgEnterprise {
+        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageForOrg(
             clientConfig,
             org,
-            maxCacheSizeGb,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
-     * approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated.
-     * OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     */
-    suspend fun getActionsCacheUsageForOrg(
-        org: String,
-        options: RequestOptions? = null
-    ): ActionsCacheUsageOrgEnterprise {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageForOrg(clientConfig, org, options)
-    }
-
-    /**
-     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-     * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched
+     * using this API is refreshed approximately every 5 minutes, so values returned from this
+     * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      */
     suspend fun getActionsCacheUsageByRepoForOrg(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageByRepoForOrg(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-     * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched
+     * using this API is refreshed approximately every 5 minutes, so values returned from this
+     * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      */
     fun getActionsCacheUsageByRepoForOrgPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsCacheUsageByRepository> {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageByRepoForOrgPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheUsageByRepoForOrgPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-     * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched
+     * using this API is refreshed approximately every 5 minutes, so values returned from this
+     * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      */
     fun getActionsCacheUsageByRepoForOrgPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse, ActionsCacheUsageByRepository>> {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageByRepoForOrgPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse,
+            ActionsCacheUsageByRepository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheUsageByRepoForOrgPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `manage_runner:org` scope to use this endpoint.
+     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
      */
     suspend fun listHostedRunnersForOrg(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListHostedRunnersForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListHostedRunnersForOrg(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `manage_runner:org` scope to use this endpoint.
+     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
      */
     fun listHostedRunnersForOrgPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsHostedRunner> {
         return dev.octri.showcase.github.methods.Actions.actionsListHostedRunnersForOrgPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `manage_runner:org` scope to use this endpoint.
+     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
      */
     fun listHostedRunnersForOrgPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListHostedRunnersForOrgResponse, ActionsHostedRunner>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListHostedRunnersForOrgResponse,
+            ActionsHostedRunner,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListHostedRunnersForOrgPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens
+     * (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun createHostedRunnerForOrg(
         org: String,
@@ -372,7 +403,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         maximumRunners: Long? = null,
         enableStaticIp: Boolean? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return dev.octri.showcase.github.methods.Actions.actionsCreateHostedRunnerForOrg(
             clientConfig,
@@ -384,103 +415,111 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             maximumRunners,
             enableStaticIp,
             imageGen,
-            options
+            options,
         )
     }
 
     /**
-     * List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * List custom images for an organization. OAuth tokens and personal access tokens (classic)
+     * need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun listCustomImagesForOrg(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListCustomImagesForOrgResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsListCustomImagesForOrg(clientConfig, org, options)
+        return dev.octri.showcase.github.methods.Actions.actionsListCustomImagesForOrg(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-     * (classic) need the `manage_runners:org` scope to use this endpoint.
+     * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun getCustomImageForOrg(
         org: String,
         imageDefinitionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunnerCustomImage {
         return dev.octri.showcase.github.methods.Actions.actionsGetCustomImageForOrg(
             clientConfig,
             org,
             imageDefinitionId,
-            options
+            options,
         )
     }
 
     /**
-     * Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * Delete a custom image from the organization. OAuth tokens and personal access tokens
+     * (classic) need the `manage_runners:org` scope to use this endpoint.
      */
-    suspend fun deleteCustomImageFromOrg(org: String, imageDefinitionId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteCustomImageFromOrg(
+        org: String,
+        imageDefinitionId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteCustomImageFromOrg(
             clientConfig,
             org,
             imageDefinitionId,
-            options
+            options,
         )
     }
 
     /**
-     * List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic) need
-     * the `manage_runners:org` scope to use this endpoint.
+     * List image versions of a custom image for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun listCustomImageVersionsForOrg(
         imageDefinitionId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListCustomImageVersionsForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListCustomImageVersionsForOrg(
             clientConfig,
             imageDefinitionId,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-     * (classic) need the `manage_runners:org` scope to use this endpoint.
+     * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and
+     * personal access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun getCustomImageVersionForOrg(
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunnerCustomImageVersion {
         return dev.octri.showcase.github.methods.Actions.actionsGetCustomImageVersionForOrg(
             clientConfig,
             org,
             imageDefinitionId,
             version,
-            options
+            options,
         )
     }
 
     /**
-     * Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
-     * need the `manage_runners:org` scope to use this endpoint.
+     * Delete an image version of custom image from the organization. OAuth tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun deleteCustomImageVersionFromOrg(
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteCustomImageVersionFromOrg(
             clientConfig,
             org,
             imageDefinitionId,
             version,
-            options
+            options,
         )
     }
 
@@ -489,84 +528,84 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
      */
     suspend fun getHostedRunnersGithubOwnedImagesForOrg(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersGithubOwnedImagesForOrg(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetHostedRunnersGithubOwnedImagesForOrg(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
-    /**
-     * Get the list of partner images available for GitHub-hosted runners for an organization.
-     */
+    /** Get the list of partner images available for GitHub-hosted runners for an organization. */
     suspend fun getHostedRunnersPartnerImagesForOrg(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersPartnerImagesForOrg(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
-    /**
-     * Get the GitHub-hosted runners limits for an organization.
-     */
-    suspend fun getHostedRunnersLimitsForOrg(org: String, options: RequestOptions? = null): ActionsHostedRunnerLimits {
-        return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersLimitsForOrg(clientConfig, org, options)
+    /** Get the GitHub-hosted runners limits for an organization. */
+    suspend fun getHostedRunnersLimitsForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): ActionsHostedRunnerLimits {
+        return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersLimitsForOrg(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
-    /**
-     * Get the list of machine specs available for GitHub-hosted runners for an organization.
-     */
+    /** Get the list of machine specs available for GitHub-hosted runners for an organization. */
     suspend fun getHostedRunnersMachineSpecsForOrg(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersMachineSpecsForOrg(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
-    /**
-     * Get the list of platforms available for GitHub-hosted runners for an organization.
-     */
+    /** Get the list of platforms available for GitHub-hosted runners for an organization. */
     suspend fun getHostedRunnersPlatformsForOrg(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPlatformsForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersPlatformsForOrg(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
-     * need the `manage_runners:org` scope to use this endpoint.
+     * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun getHostedRunnerForOrg(
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnerForOrg(
             clientConfig,
             org,
             hostedRunnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic) need
-     * the `manage_runners:org` scope to use this endpoint.
+     * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access
+     * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      */
     suspend fun updateHostedRunnerForOrg(
         org: String,
@@ -580,7 +619,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         imageId: String? = null,
         imageVersion: String? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateHostedRunnerForOrg(
             clientConfig,
@@ -595,151 +634,160 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             imageId,
             imageVersion,
             imageGen,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes a GitHub-hosted runner for an organization.
-     */
+    /** Deletes a GitHub-hosted runner for an organization. */
     suspend fun deleteHostedRunnerForOrg(
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteHostedRunnerForOrg(
             clientConfig,
             org,
             hostedRunnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-     * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable
+     * workflows in an organization. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun getGithubActionsPermissionsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsOrganizationPermissions {
-        return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsPermissionsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetGithubActionsPermissionsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable
+     * workflows in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun setGithubActionsPermissionsOrganization(
         org: String,
         enabledRepositories: EnabledRepositories,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsPermissionsOrganization(
-            clientConfig,
-            org,
-            enabledRepositories,
-            allowedActions,
-            shaPinningRequired,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetGithubActionsPermissionsOrganization(
+                clientConfig,
+                org,
+                enabledRepositories,
+                allowedActions,
+                shaPinningRequired,
+                options,
+            )
     }
 
     /**
-     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-     * Checks include check suites, check runs, and check annotations. These settings also apply to checks and commit
-     * statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
-     * permission to use this endpoint.
+     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for
+     * an organization. Checks include check suites, check runs, and check annotations. These
+     * settings also apply to checks and commit statuses created by third-party integrations, and
+     * are not limited to data created by GitHub Actions. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
+     * to use this endpoint.
      */
     suspend fun getArtifactAndLogRetentionSettingsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsArtifactAndLogRetentionResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsGetArtifactAndLogRetentionSettingsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetArtifactAndLogRetentionSettingsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-     * Checks include check suites, check runs, and check annotations. These settings also apply to checks and commit
-     * statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
-     * permission to use this endpoint.
+     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for
+     * an organization. Checks include check suites, check runs, and check annotations. These
+     * settings also apply to checks and commit statuses created by third-party integrations, and
+     * are not limited to data created by GitHub Actions. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
+     * to use this endpoint.
      */
     suspend fun setArtifactAndLogRetentionSettingsOrganization(
         org: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetArtifactAndLogRetentionSettingsOrganization(
-            clientConfig,
-            org,
-            days,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetArtifactAndLogRetentionSettingsOrganization(
+                clientConfig,
+                org,
+                days,
+                options,
+            )
     }
 
     /**
-     * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+     * fine-grained permission to use this endpoint.
      */
     suspend fun getForkPrContributorApprovalPermissionsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrContributorApproval {
-        return dev.octri.showcase.github.methods.Actions.actionsGetForkPrContributorApprovalPermissionsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetForkPrContributorApprovalPermissionsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun setForkPrContributorApprovalPermissionsOrganization(
         org: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetForkPrContributorApprovalPermissionsOrganization(
-            clientConfig,
-            org,
-            approvalPolicy,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetForkPrContributorApprovalPermissionsOrganization(
+                clientConfig,
+                org,
+                approvalPolicy,
+                options,
+            )
     }
 
     /**
-     * Gets the settings for whether workflows from fork pull requests can run on private repositories in an
-     * organization.
+     * Gets the settings for whether workflows from fork pull requests can run on private
+     * repositories in an organization.
      */
     suspend fun getPrivateRepoForkPrWorkflowsSettingsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrWorkflowsPrivateRepos {
-        return dev.octri.showcase.github.methods.Actions.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets the settings for whether workflows from fork pull requests can run on private repositories in an
-     * organization.
+     * Sets the settings for whether workflows from fork pull requests can run on private
+     * repositories in an organization.
      */
     suspend fun setPrivateRepoForkPrWorkflowsSettingsOrganization(
         org: String,
@@ -747,165 +795,188 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
-            clientConfig,
-            org,
-            runWorkflowsFromForkPullRequests,
-            sendWriteTokensToWorkflows,
-            sendSecretsAndVariables,
-            requireApprovalForForkPrWorkflows,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+                clientConfig,
+                org,
+                runWorkflowsFromForkPullRequests,
+                sendWriteTokensToWorkflows,
+                sendSecretsAndVariables,
+                requireApprovalForForkPrWorkflows,
+                options,
+            )
     }
 
     /**
-     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
-     * organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
-     * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To
+     * use this endpoint, the organization permission policy for `enabled_repositories` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an
+     * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     suspend fun listSelectedRepositoriesEnabledGithubActionsOrganization(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
-     * organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
-     * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To
+     * use this endpoint, the organization permission policy for `enabled_repositories` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an
+     * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun listSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
-     * organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
-     * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To
+     * use this endpoint, the organization permission policy for `enabled_repositories` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an
+     * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun listSelectedRepositoriesEnabledGithubActionsOrganizationPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse, Repository>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse,
+            Repository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use this
-     * endpoint, the organization permission policy for `enabled_repositories` must be configured to `selected`. For
-     * more information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of selected repositories that are enabled for GitHub Actions in an
+     * organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+     * GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun setSelectedRepositoriesEnabledGithubActionsOrganization(
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
     }
 
     /**
-     * Adds a repository to the list of selected repositories that are enabled for GitHub Actions in an organization. To
-     * use this endpoint, the organization permission policy for `enabled_repositories` must be must be configured to
-     * `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of selected repositories that are enabled for GitHub Actions in
+     * an organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be must be configured to `selected`. For more information, see
+     * "Set GitHub Actions permissions for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun enableSelectedRepositoryGithubActionsOrganization(
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsEnableSelectedRepositoryGithubActionsOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsEnableSelectedRepositoryGithubActionsOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Removes a repository from the list of selected repositories that are enabled for GitHub Actions in an
-     * organization. To use this endpoint, the organization permission policy for `enabled_repositories` must be
-     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from the list of selected repositories that are enabled for GitHub
+     * Actions in an organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+     * GitHub Actions permissions for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun disableSelectedRepositoryGithubActionsOrganization(
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsDisableSelectedRepositoryGithubActionsOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsDisableSelectedRepositoryGithubActionsOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Gets the selected actions and reusable workflows that are allowed in an organization. To use this endpoint, the
-     * organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for an organization." OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint.
+     * Gets the selected actions and reusable workflows that are allowed in an organization. To use
+     * this endpoint, the organization permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for an organization."
+     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
-    suspend fun getAllowedActionsOrganization(org: String, options: RequestOptions? = null): SelectedActions {
+    suspend fun getAllowedActionsOrganization(
+        org: String,
+        options: RequestOptions? = null,
+    ): SelectedActions {
         return dev.octri.showcase.github.methods.Actions.actionsGetAllowedActionsOrganization(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the
-     * organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Sets the actions and reusable workflows that are allowed in an organization. To use this
+     * endpoint, the organization permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for an organization."
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun setAllowedActionsOrganization(
         org: String,
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetAllowedActionsOrganization(
             clientConfig,
@@ -913,197 +984,218 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             githubOwnedAllowed,
             verifiedAllowed,
             patternsAllowed,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
+     * permission to use this endpoint.
      */
     suspend fun getSelfHostedRunnersPermissionsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SelfHostedRunnersSettings {
-        return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnersPermissionsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetSelfHostedRunnersPermissionsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
+     * permission to use this endpoint.
      */
     suspend fun setSelfHostedRunnersPermissionsOrganization(
         org: String,
-        enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
-        options: RequestOptions? = null
+        enabledRepositories:
+            ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetSelfHostedRunnersPermissionsOrganization(
-            clientConfig,
-            org,
-            enabledRepositories,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetSelfHostedRunnersPermissionsOrganization(
+                clientConfig,
+                org,
+                enabledRepositories,
+                options,
+            )
     }
 
     /**
-     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      */
     suspend fun listSelectedRepositoriesSelfHostedRunnersOrganization(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      */
     fun listSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      */
     fun listSelectedRepositoriesSelfHostedRunnersOrganizationPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse, Repository>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse,
+            Repository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      */
     suspend fun setSelectedRepositoriesSelfHostedRunnersOrganization(
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
     }
 
     /**
-     * Adds a repository to the list of repositories that are allowed to use self-hosted runners in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
-     * fine-grained permission to use this endpoint.
+     * Adds a repository to the list of repositories that are allowed to use self-hosted runners in
+     * an organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope or the "Actions policies" fine-grained permission to use this endpoint.
      */
     suspend fun enableSelectedRepositorySelfHostedRunnersOrganization(
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Removes a repository from the list of repositories that are allowed to use self-hosted runners in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
-     * policies" fine-grained permission to use this endpoint.
+     * Removes a repository from the list of repositories that are allowed to use self-hosted
+     * runners in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
      */
     suspend fun disableSelectedRepositorySelfHostedRunnersOrganization(
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization, as
-     * well as whether GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your organization." OAuth tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * an organization, as well as whether GitHub Actions can submit approving pull request reviews.
+     * For more information, see "Setting the permissions of the GITHUB_TOKEN for your
+     * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      */
     suspend fun getGithubActionsDefaultWorkflowPermissionsOrganization(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsGetDefaultWorkflowPermissions {
-        return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
-            clientConfig,
-            org,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+                clientConfig,
+                org,
+                options,
+            )
     }
 
     /**
-     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization,
-     * and sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * an organization, and sets if GitHub Actions can submit approving pull request reviews. For
+     * more information, see "Setting the permissions of the GITHUB_TOKEN for your organization."
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun setGithubActionsDefaultWorkflowPermissionsOrganization(
         org: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
-            clientConfig,
-            org,
-            defaultWorkflowPermissions,
-            canApprovePullRequestReviews,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+                clientConfig,
+                org,
+                defaultWorkflowPermissions,
+                canApprovePullRequestReviews,
+                options,
+            )
     }
 
     /**
-     * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-     * levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+     * Lists Actions policies configured for an organization. Set `has_parents` to include policies
+     * configured at higher levels that apply to the organization, and use `page` and `per_page` to
+     * paginate the results.
      *
      * List all Actions policies for an organization.
      */
@@ -1112,7 +1204,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetOrgActionsPoliciesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPolicies(
             clientConfig,
@@ -1120,13 +1212,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-     * levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+     * Lists Actions policies configured for an organization. Set `has_parents` to include policies
+     * configured at higher levels that apply to the organization, and use `page` and `per_page` to
+     * paginate the results.
      *
      * List all Actions policies for an organization.
      */
@@ -1135,7 +1228,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsPolicy> {
         return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPoliciesPaginated(
             clientConfig,
@@ -1143,13 +1236,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-     * levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+     * Lists Actions policies configured for an organization. Set `has_parents` to include policies
+     * configured at higher levels that apply to the organization, and use `page` and `per_page` to
+     * paginate the results.
      *
      * List all Actions policies for an organization.
      */
@@ -1158,21 +1252,26 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsGetOrgActionsPoliciesResponse, ActionsPolicy>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsGetOrgActionsPoliciesResponse,
+            ActionsPolicy,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPoliciesPages(
             clientConfig,
             org,
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
-     * explicit condition.
+     * Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows
+     * without storing an explicit condition.
      */
     suspend fun createOrgActionsPolicy(
         org: String,
@@ -1180,7 +1279,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsCreateOrgActionsPolicy(
             clientConfig,
@@ -1189,25 +1288,27 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
-    /**
-     * Get a specific Actions policy for an organization.
-     */
-    suspend fun getOrgActionsPolicy(org: String, policyId: Long, options: RequestOptions? = null): ActionsPolicy {
+    /** Get a specific Actions policy for an organization. */
+    suspend fun getOrgActionsPolicy(
+        org: String,
+        policyId: Long,
+        options: RequestOptions? = null,
+    ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPolicy(
             clientConfig,
             org,
             policyId,
-            options
+            options,
         )
     }
 
     /**
-     * Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing workflow
-     * targeting.
+     * Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's
+     * existing workflow targeting.
      */
     suspend fun updateOrgActionsPolicy(
         org: String,
@@ -1216,7 +1317,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateOrgActionsPolicy(
             clientConfig,
@@ -1226,35 +1327,40 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy
-     * to remove; the policy must belong to that organization.
+     * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the
+     * organization and policy to remove; the policy must belong to that organization.
      *
      * Delete an Actions policy for an organization.
      */
-    suspend fun deleteOrgActionsPolicy(org: String, policyId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteOrgActionsPolicy(
+        org: String,
+        policyId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgActionsPolicy(
             clientConfig,
             org,
             policyId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all self-hosted runner groups configured in an organization and inherited from an
+     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      */
     suspend fun listSelfHostedRunnerGroupsForOrg(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnerGroupsForOrg(
             clientConfig,
@@ -1262,55 +1368,64 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             visibleToRepository,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all self-hosted runner groups configured in an organization and inherited from an
+     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      */
     fun listSelfHostedRunnerGroupsForOrgPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RunnerGroupsOrg> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnerGroupsForOrgPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            visibleToRepository,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnerGroupsForOrgPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                visibleToRepository,
+                options,
+            )
     }
 
     /**
-     * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all self-hosted runner groups configured in an organization and inherited from an
+     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      */
     fun listSelfHostedRunnerGroupsForOrgPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse, RunnerGroupsOrg>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnerGroupsForOrgPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            visibleToRepository,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse,
+            RunnerGroupsOrg,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnerGroupsForOrgPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                visibleToRepository,
+                options,
+            )
     }
 
     /**
-     * Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Creates a new self-hosted runner group for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun createSelfHostedRunnerGroupForOrg(
         org: String,
@@ -1322,7 +1437,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
         return dev.octri.showcase.github.methods.Actions.actionsCreateSelfHostedRunnerGroupForOrg(
             clientConfig,
@@ -1335,30 +1450,31 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             restrictedToWorkflows,
             selectedWorkflows,
             networkConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun getSelfHostedRunnerGroupForOrg(
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
         return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerGroupForOrg(
             clientConfig,
             org,
             runnerGroupId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun updateSelfHostedRunnerGroupForOrg(
         org: String,
@@ -1369,7 +1485,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateSelfHostedRunnerGroupForOrg(
             clientConfig,
@@ -1381,223 +1497,247 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             restrictedToWorkflows,
             selectedWorkflows,
             networkConfigurationId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun deleteSelfHostedRunnerGroupFromOrg(
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerGroupFromOrg(
             clientConfig,
             org,
             runnerGroupId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun listGithubHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsListGithubHostedRunnersInGroupForOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListGithubHostedRunnersInGroupForOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listGithubHostedRunnersInGroupForOrgPaginated(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsHostedRunner> {
-        return dev.octri.showcase.github.methods.Actions.actionsListGithubHostedRunnersInGroupForOrgPaginated(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListGithubHostedRunnersInGroupForOrgPaginated(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listGithubHostedRunnersInGroupForOrgPages(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse, ActionsHostedRunner>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListGithubHostedRunnersInGroupForOrgPages(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse,
+            ActionsHostedRunner,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListGithubHostedRunnersInGroupForOrgPages(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the repositories with access to a self-hosted runner group configured in an
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     suspend fun listRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the repositories with access to a self-hosted runner group configured in an
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun listRepoAccessToSelfHostedRunnerGroupInOrgPaginated(
         org: String,
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Actions.actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated(
-            clientConfig,
-            org,
-            runnerGroupId,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated(
+                clientConfig,
+                org,
+                runnerGroupId,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the repositories with access to a self-hosted runner group configured in an
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun listRepoAccessToSelfHostedRunnerGroupInOrgPages(
         org: String,
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse, MinimalRepository>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
-            clientConfig,
-            org,
-            runnerGroupId,
-            page,
-            perPage,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse,
+            MinimalRepository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
+                clientConfig,
+                org,
+                runnerGroupId,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of repositories that have access to a self-hosted runner group configured
+     * in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun setRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Long,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            selectedRepositoryIds,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                selectedRepositoryIds,
+                options,
+            )
     }
 
     /**
-     * Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must
-     * have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
-     * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of repositories that can access a self-hosted runner group. The
+     * runner group must have `visibility` set to `selected`. For more information, see "Create a
+     * self-hosted runner group for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun addRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Removes a repository from the list of selected repositories that can access a self-hosted runner group. The
-     * runner group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner
-     * group for an organization." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint.
+     * Removes a repository from the list of selected repositories that can access a self-hosted
+     * runner group. The runner group must have `visibility` set to `selected`. For more
+     * information, see "Create a self-hosted runner group for an organization." OAuth app tokens
+     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun removeRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun listSelfHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersInGroupForOrg(
             clientConfig,
@@ -1605,121 +1745,131 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runnerGroupId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listSelfHostedRunnersInGroupForOrgPaginated(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersInGroupForOrgPaginated(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnersInGroupForOrgPaginated(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listSelfHostedRunnersInGroupForOrgPages(
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse, Runner>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersInGroupForOrgPages(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse,
+            Runner,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnersInGroupForOrgPages(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of self-hosted runners that are part of an organization runner group. OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun setSelfHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Long,
         runners: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetSelfHostedRunnersInGroupForOrg(
             clientConfig,
             org,
             runnerGroupId,
             runners,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun addSelfHostedRunnerToGroupForOrg(
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsAddSelfHostedRunnerToGroupForOrg(
             clientConfig,
             org,
             runnerGroupId,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the
-     * default group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Removes a self-hosted runner from a group configured in an organization. The runner is then
+     * returned to the default group. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun removeSelfHostedRunnerFromGroupForOrg(
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveSelfHostedRunnerFromGroupForOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            runnerId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveSelfHostedRunnerFromGroupForOrg(
+                clientConfig,
+                org,
+                runnerGroupId,
+                runnerId,
+                options,
+            )
     }
 
     /**
-     * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all self-hosted runners configured in an organization. Authenticated users must have
+     * admin access to the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      */
     suspend fun listSelfHostedRunnersForOrg(
         org: String,
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForOrg(
             clientConfig,
@@ -1727,87 +1877,104 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all self-hosted runners configured in an organization. Authenticated users must have
+     * admin access to the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      */
     fun listSelfHostedRunnersForOrgPaginated(
         org: String,
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForOrgPaginated(
-            clientConfig,
-            org,
-            name,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnersForOrgPaginated(
+                clientConfig,
+                org,
+                name,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all self-hosted runners configured in an organization. Authenticated users must have
+     * admin access to the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      */
     fun listSelfHostedRunnersForOrgPages(
         org: String,
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForOrgResponse, Runner>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForOrgResponse,
+            Runner,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForOrgPages(
             clientConfig,
             org,
             name,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and
-     * the dates when registration and runtime support will end. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint.
+     * Gets the end-of-life schedule for a specific runner version in an organization. Returns the
+     * runner version and the dates when registration and runtime support will end. Authenticated
+     * users must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun getRunnerVersionDeprecationForOrg(
         org: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForOrgResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetRunnerVersionDeprecationForOrg(
             clientConfig,
             org,
             version,
-            options
+            options,
         )
     }
 
     /**
-     * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists binaries for the runner application that you can download and run. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, the `repo` scope is also required.
      */
-    suspend fun listRunnerApplicationsForOrg(org: String, options: RequestOptions? = null): List<RunnerApplication> {
-        return dev.octri.showcase.github.methods.Actions.actionsListRunnerApplicationsForOrg(clientConfig, org, options)
+    suspend fun listRunnerApplicationsForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): List<RunnerApplication> {
+        return dev.octri.showcase.github.methods.Actions.actionsListRunnerApplicationsForOrg(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Generates a configuration that can be passed to the runner application at startup. The authenticated user must
-     * have admin access to the organization. OAuth tokens and personal access tokens (classic) need the`admin:org`
-     * scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Generates a configuration that can be passed to the runner application at startup. The
+     * authenticated user must have admin access to the organization. OAuth tokens and personal
+     * access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun generateRunnerJitconfigForOrg(
         org: String,
@@ -1815,7 +1982,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerJitconfig {
         return dev.octri.showcase.github.methods.Actions.actionsGenerateRunnerJitconfigForOrg(
             clientConfig,
@@ -1824,260 +1991,306 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runnerGroupId,
             labels,
             workFolder,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-     * replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-     * self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users must have admin access
-     * to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org`
+     * Returns a token that you can pass to the `config` script. The token expires after one hour.
+     * For example, you can replace `TOKEN` in the following example with the registration token
+     * provided by this endpoint to configure your self-hosted runner: ``` ./config.sh --url
+     * github.com --token TOKEN ``` Authenticated users must have admin access to the organization
+     * to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org`
      * scope to use this endpoint.…
      */
-    suspend fun createRegistrationTokenForOrg(org: String, options: RequestOptions? = null): AuthenticationToken {
+    suspend fun createRegistrationTokenForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): AuthenticationToken {
         return dev.octri.showcase.github.methods.Actions.actionsCreateRegistrationTokenForOrg(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization. The
-     * token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-     * token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-     * --token TOKEN ``` Authenticated users must have admin access to the organization to use this endpoint. OAuth
+     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from
+     * an organization. The token expires after one hour. For example, you can replace `TOKEN` in
+     * the following example with the registration token provided by this endpoint to remove your
+     * self-hosted runner from an organization: ``` ./config.sh remove --token TOKEN ```
+     * Authenticated users must have admin access to the organization to use this endpoint. OAuth
      * tokens and personal access…
      */
-    suspend fun createRemoveTokenForOrg(org: String, options: RequestOptions? = null): AuthenticationToken {
-        return dev.octri.showcase.github.methods.Actions.actionsCreateRemoveTokenForOrg(clientConfig, org, options)
+    suspend fun createRemoveTokenForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): AuthenticationToken {
+        return dev.octri.showcase.github.methods.Actions.actionsCreateRemoveTokenForOrg(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to
-     * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Gets a specific self-hosted runner configured in an organization. Authenticated users must
+     * have admin access to the organization to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      */
-    suspend fun getSelfHostedRunnerForOrg(org: String, runnerId: Long, options: RequestOptions? = null): Runner {
+    suspend fun getSelfHostedRunnerForOrg(
+        org: String,
+        runnerId: Long,
+        options: RequestOptions? = null,
+    ): Runner {
         return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerForOrg(
             clientConfig,
             org,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove
-     * the runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to
-     * use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Forces the removal of a self-hosted runner from an organization. You can use this endpoint to
+     * completely remove the runner when the machine you were using no longer exists. Authenticated
+     * users must have admin access to the organization to use this endpoint. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deleteSelfHostedRunnerFromOrg(org: String, runnerId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteSelfHostedRunnerFromOrg(
+        org: String,
+        runnerId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerFromOrg(
             clientConfig,
             org,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all labels for a self-hosted runner configured in an organization. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, the `repo` scope is also required.
      */
     suspend fun listLabelsForSelfHostedRunnerForOrg(
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return dev.octri.showcase.github.methods.Actions.actionsListLabelsForSelfHostedRunnerForOrg(
             clientConfig,
             org,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint.
+     * Adds custom labels to a self-hosted runner configured in an organization. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun addCustomLabelsToSelfHostedRunnerForOrg(
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsAddCustomLabelsToSelfHostedRunnerForOrg(
-            clientConfig,
-            org,
-            runnerId,
-            labels,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsAddCustomLabelsToSelfHostedRunnerForOrg(
+                clientConfig,
+                org,
+                runnerId,
+                labels,
+                options,
+            )
     }
 
     /**
-     * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in
-     * an organization. Authenticated users must have admin access to the organization to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Remove all previous custom labels and set the new custom labels for a specific self-hosted
+     * runner configured in an organization. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     suspend fun setCustomLabelsForSelfHostedRunnerForOrg(
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsSetCustomLabelsForSelfHostedRunnerForOrg(
-            clientConfig,
-            org,
-            runnerId,
-            labels,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetCustomLabelsForSelfHostedRunnerForOrg(
+                clientConfig,
+                org,
+                runnerId,
+                labels,
+                options,
+            )
     }
 
     /**
-     * Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining read-only
-     * labels from the runner. Authenticated users must have admin access to the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Remove all custom labels from a self-hosted runner configured in an organization. Returns the
+     * remaining read-only labels from the runner. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     suspend fun removeAllCustomLabelsFromSelfHostedRunnerForOrg(
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabelsReadonly {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
-            clientConfig,
-            org,
-            runnerId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
+                clientConfig,
+                org,
+                runnerId,
+                options,
+            )
     }
 
     /**
-     * Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from
-     * the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-     * Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-     * the `repo` scope is also required.
+     * Remove a custom label from a self-hosted runner configured in an organization. Returns the
+     * remaining labels from the runner. This endpoint returns a `404 Not Found` status if the
+     * custom label is not present on the runner. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     suspend fun removeCustomLabelFromSelfHostedRunnerForOrg(
         org: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
-            clientConfig,
-            org,
-            runnerId,
-            name,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+                clientConfig,
+                org,
+                runnerId,
+                name,
+                options,
+            )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun listOrgSecrets(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListOrgSecretsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgSecrets(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgSecretsPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsSecret> {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgSecretsPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgSecretsPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListOrgSecretsResponse, OrganizationActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListOrgSecretsResponse,
+            OrganizationActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgSecretsPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. The authenticated user must have collaborator access to a repository to create, update, or read
-     * secrets. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. The authenticated user must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth tokens and personal access tokens
+     * (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): ActionsPublicKey {
-        return dev.octri.showcase.github.methods.Actions.actionsGetOrgPublicKey(clientConfig, org, options)
+        return dev.octri.showcase.github.methods.Actions.actionsGetOrgPublicKey(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to a repository to create, update, or read secrets OAuth tokens and personal access tokens
-     * (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single organization secret without revealing its encrypted value. The authenticated
+     * user must have collaborator access to a repository to create, update, or read secrets OAuth
+     * tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      */
     suspend fun getOrgSecret(
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsSecret {
-        return dev.octri.showcase.github.methods.Actions.actionsGetOrgSecret(clientConfig, org, secretName, options)
+        return dev.octri.showcase.github.methods.Actions.actionsGetOrgSecret(
+            clientConfig,
+            org,
+            secretName,
+            options,
+        )
     }
 
     /**
-     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use…
+     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use…
      */
     suspend fun createOrUpdateOrgSecret(
         org: String,
@@ -2086,7 +2299,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         keyId: String,
         visibility: ActionsCreateOrUpdateOrgSecretVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateOrgSecret(
             clientConfig,
@@ -2096,32 +2309,43 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             keyId,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a secret in an organization using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deleteOrgSecret(org: String, secretName: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgSecret(clientConfig, org, secretName, options)
+    suspend fun deleteOrgSecret(
+        org: String,
+        secretName: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgSecret(
+            clientConfig,
+            org,
+            secretName,
+            options,
+        )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     suspend fun listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgSecretResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgSecret(
             clientConfig,
@@ -2129,197 +2353,215 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgSecretPaginated(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedReposForOrgSecretPaginated(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listSelectedReposForOrgSecretPages(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgSecretResponse, MinimalRepository>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgSecretResponse,
+            MinimalRepository,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgSecretPages(
             clientConfig,
             org,
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Replaces all repositories for an organization secret when the `visibility` for repository
+     * access is set to `selected`. The visibility is set when you Create or update an organization
+     * secret. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetSelectedReposForOrgSecret(
             clientConfig,
             org,
             secretName,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo` scope for private
-     * repositories.
+     * Adds a repository to an organization secret's selected repository list. Use this operation
+     * when the secret's `visibility` is set to `selected`; the authenticated user must have
+     * collaborator access to the repository. OAuth tokens and personal access tokens (classic) need
+     * the `admin:org` scope, plus the `repo` scope for private repositories.
      *
-     * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`. For
-     * more information about setting the visibility, see Create or update an organization secret. Authenticated users
-     * must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens…
+     * Adds a repository to an organization secret when the `visibility` for repository access is
+     * set to `selected`. For more information about setting the visibility, see Create or update an
+     * organization secret. Authenticated users must have collaborator access to a repository to
+     * create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+     * personal access tokens…
      */
     suspend fun addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsAddSelectedRepoToOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo` scope for private
-     * repositories.
+     * Removes a repository from an organization secret's selected repository list. Use this
+     * operation when the secret's `visibility` is set to `selected`; the authenticated user must
+     * have collaborator access to the repository. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope, plus the `repo` scope for private repositories.
      *
-     * Removes a repository from an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Removes a repository from an organization secret when the `visibility` for repository access
+     * is set to `selected`. The visibility is set when you Create or update an organization secret.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsRemoveSelectedRepoFromOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all organization variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     suspend fun listOrgVariables(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListOrgVariablesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgVariables(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all organization variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listOrgVariablesPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsVariable> {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgVariablesPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all organization variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listOrgVariablesPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListOrgVariablesResponse, OrganizationActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListOrgVariablesResponse,
+            OrganizationActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListOrgVariablesPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
-     * tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Creates an organization variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use
+     * this endpoint. If the repository is private, OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrgVariable(
         org: String,
@@ -2327,7 +2569,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         value: String,
         visibility: ActionsCreateOrgVariableVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateOrgVariable(
             clientConfig,
@@ -2336,29 +2578,35 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             value,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific variable in an organization. The authenticated user must have collaborator access to a repository
-     * to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the`admin:org` scope
-     * to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets a specific variable in an organization. The authenticated user must have collaborator
+     * access to a repository to create, update, or read variables. OAuth tokens and personal access
+     * tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun getOrgVariable(
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsVariable {
-        return dev.octri.showcase.github.methods.Actions.actionsGetOrgVariable(clientConfig, org, name, options)
+        return dev.octri.showcase.github.methods.Actions.actionsGetOrgVariable(
+            clientConfig,
+            org,
+            name,
+            options,
+        )
     }
 
     /**
-     * Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
-     * scope is also required.
+     * Updates an organization variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun updateOrgVariable(
         org: String,
@@ -2367,7 +2615,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         value: String? = null,
         visibility: ActionsUpdateOrgVariableVisibilityEnum? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateOrgVariable(
             clientConfig,
@@ -2377,32 +2625,43 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             value,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an organization variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes an organization variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deleteOrgVariable(org: String, name: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgVariable(clientConfig, org, name, options)
+    suspend fun deleteOrgVariable(
+        org: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgVariable(
+            clientConfig,
+            org,
+            name,
+            options,
+        )
     }
 
     /**
-     * Lists all repositories that can access an organization variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization variable that is available to selected
+     * repositories. Authenticated users must have collaborator access to a repository to create,
+     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     suspend fun listSelectedReposForOrgVariable(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgVariableResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgVariable(
             clientConfig,
@@ -2410,135 +2669,148 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that can access an organization variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization variable that is available to selected
+     * repositories. Authenticated users must have collaborator access to a repository to create,
+     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     fun listSelectedReposForOrgVariablePaginated(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgVariablePaginated(
-            clientConfig,
-            org,
-            name,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedReposForOrgVariablePaginated(
+                clientConfig,
+                org,
+                name,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that can access an organization variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization variable that is available to selected
+     * repositories. Authenticated users must have collaborator access to a repository to create,
+     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     fun listSelectedReposForOrgVariablePages(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgVariableResponse, MinimalRepository>> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgVariablePages(
-            clientConfig,
-            org,
-            name,
-            page,
-            perPage,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgVariableResponse,
+            MinimalRepository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelectedReposForOrgVariablePages(
+                clientConfig,
+                org,
+                name,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Replaces all repositories for an organization variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also…
+     * Replaces all repositories for an organization variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also…
      */
     suspend fun setSelectedReposForOrgVariable(
         org: String,
         name: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetSelectedReposForOrgVariable(
             clientConfig,
             org,
             name,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization variable configured for selected repositories. Use `name` and
-     * `repository_id` to identify the variable and repository to include; the variable must have `visibility` set to
-     * `selected`. The authenticated user must have collaborator access to the repository, and the token must have the
-     * required organization scope.
+     * Adds a repository to an organization variable configured for selected repositories. Use
+     * `name` and `repository_id` to identify the variable and repository to include; the variable
+     * must have `visibility` set to `selected`. The authenticated user must have collaborator
+     * access to the repository, and the token must have the required organization scope.
      *
-     * Adds a repository to an organization variable that is available to selected repositories. Organization variables
-     * that are available to selected repositories have their `visibility` field set to `selected`. Authenticated users
-     * must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens…
+     * Adds a repository to an organization variable that is available to selected repositories.
+     * Organization variables that are available to selected repositories have their `visibility`
+     * field set to `selected`. Authenticated users must have collaborator access to a repository to
+     * create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+     * personal access tokens…
      */
     suspend fun addSelectedRepoToOrgVariable(
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsAddSelectedRepoToOrgVariable(
             clientConfig,
             org,
             name,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization variable configured for selected repositories. Use `name` and
-     * `repository_id` to identify the variable and repository to remove; the variable must have `visibility` set to
-     * `selected`. The authenticated user must have collaborator access to the repository, and the token must have the
-     * required organization scope.
+     * Removes a repository from an organization variable configured for selected repositories. Use
+     * `name` and `repository_id` to identify the variable and repository to remove; the variable
+     * must have `visibility` set to `selected`. The authenticated user must have collaborator
+     * access to the repository, and the token must have the required organization scope.
      *
-     * Removes a repository from an organization variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also…
+     * Removes a repository from an organization variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also…
      */
     suspend fun removeSelectedRepoFromOrgVariable(
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsRemoveSelectedRepoFromOrgVariable(
             clientConfig,
             org,
             name,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists all artifacts for a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun listArtifactsForRepo(
         owner: String,
@@ -2546,7 +2818,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListArtifactsForRepoResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListArtifactsForRepo(
             clientConfig,
@@ -2555,13 +2827,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists all artifacts for a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listArtifactsForRepoPaginated(
         owner: String,
@@ -2569,7 +2842,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Artifact> {
         return dev.octri.showcase.github.methods.Actions.actionsListArtifactsForRepoPaginated(
             clientConfig,
@@ -2578,13 +2851,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists all artifacts for a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listArtifactsForRepoPages(
         owner: String,
@@ -2592,8 +2866,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListArtifactsForRepoResponse, Artifact>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListArtifactsForRepoResponse,
+            Artifact,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListArtifactsForRepoPages(
             clientConfig,
             owner,
@@ -2601,54 +2880,66 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If
-     * the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific artifact for a workflow run. Anyone with read access to the repository can
+     * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun getArtifact(owner: String, repo: String, artifactId: Long, options: RequestOptions? = null): Artifact {
+    suspend fun getArtifact(
+        owner: String,
+        repo: String,
+        artifactId: Long,
+        options: RequestOptions? = null,
+    ): Artifact {
         return dev.octri.showcase.github.methods.Actions.actionsGetArtifact(
             clientConfig,
             owner,
             repo,
             artifactId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
-    suspend fun deleteArtifact(owner: String, repo: String, artifactId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteArtifact(
+        owner: String,
+        repo: String,
+        artifactId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteArtifact(
             clientConfig,
             owner,
             repo,
             artifactId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`,
-     * and `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
-     * `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo` scope.
+     * Retrieves a short-lived redirect URL for downloading an artifact archive from a repository.
+     * Use `owner`, `repo`, and `artifact_id` to identify the repository and artifact; the download
+     * URL expires after one minute. Send `archive_format` as `zip`, and use an OAuth token or
+     * personal access token (classic) with the `repo` scope.
      *
-     * Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute. Look for
-     * `Location:` in the response header to find the URL for the download. The `:archive_format` must be `zip`. OAuth
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute.
+     * Look for `Location:` in the response header to find the URL for the download. The
+     * `:archive_format` must be `zip`. OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      */
     suspend fun downloadArtifact(
         owner: String,
         repo: String,
         artifactId: Long,
         archiveFormat: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.github.methods.Actions.actionsDownloadArtifact(
             clientConfig,
@@ -2656,103 +2947,115 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             artifactId,
             archiveFormat,
-            options
+            options,
         )
     }
 
     /**
-     * Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for,
-     * if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic)
-     * need the `admin:repository` scope to use this endpoint.
+     * Gets GitHub Actions cache retention limit for a repository. This determines how long caches
+     * will be retained for, if not manually removed or evicted due to size constraints. OAuth
+     * tokens and personal access tokens (classic) need the `admin:repository` scope to use this
+     * endpoint.
      */
     suspend fun getActionsCacheRetentionLimitForRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForRepository {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheRetentionLimitForRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for,
-     * if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic)
-     * need the `admin:repository` scope to use this endpoint.
+     * Sets GitHub Actions cache retention limit for a repository. This determines how long caches
+     * will be retained for, if not manually removed or evicted due to size constraints. OAuth
+     * tokens and personal access tokens (classic) need the `admin:repository` scope to use this
+     * endpoint.
      */
     suspend fun setActionsCacheRetentionLimitForRepository(
         owner: String,
         repo: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForRepository(
-            clientConfig,
-            owner,
-            repo,
-            maxCacheRetentionDays,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheRetentionLimitForRepository(
+                clientConfig,
+                owner,
+                repo,
+                maxCacheRetentionDays,
+                options,
+            )
     }
 
     /**
-     * Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-     * stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
-     * scope to use this endpoint.
+     * Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of
+     * caches that can be stored before eviction occurs. OAuth tokens and personal access tokens
+     * (classic) need the `admin:repository` scope to use this endpoint.
      */
     suspend fun getActionsCacheStorageLimitForRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForRepository {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetActionsCacheStorageLimitForRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-     * stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
-     * scope to use this endpoint.
+     * Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of
+     * caches that can be stored before eviction occurs. OAuth tokens and personal access tokens
+     * (classic) need the `admin:repository` scope to use this endpoint.
      */
     suspend fun setActionsCacheStorageLimitForRepository(
         owner: String,
         repo: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForRepository(
-            clientConfig,
-            owner,
-            repo,
-            maxCacheSizeGb,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetActionsCacheStorageLimitForRepository(
+                clientConfig,
+                owner,
+                repo,
+                maxCacheSizeGb,
+                options,
+            )
     }
 
     /**
-     * Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately
-     * every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with
-     * read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets GitHub Actions cache usage for a repository. The data fetched using this API is
+     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at
+     * least 5 minutes to get updated. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
     suspend fun getActionsCacheUsage(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheUsageByRepository {
-        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsage(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsage(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getActionsCacheList(
         owner: String,
@@ -2763,7 +3066,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheList {
         return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheList(
             clientConfig,
@@ -2775,13 +3078,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             key,
             sort,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun getActionsCacheListPaginated(
         owner: String,
@@ -2792,7 +3095,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsCacheListActionsCachesItem> {
         return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheListPaginated(
             clientConfig,
@@ -2804,13 +3107,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             key,
             sort,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun getActionsCacheListPages(
         owner: String,
@@ -2821,7 +3124,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         key: String? = null,
         sort: ActionsGetActionsCacheListSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ActionsCacheList, ActionsCacheListActionsCachesItem>> {
         return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheListPages(
             clientConfig,
@@ -2833,22 +3136,22 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             key,
             sort,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches
-     * that match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to caches
-     * that match both the provided key and the Git ref. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By
+     * default, all caches that match the provided key are deleted, but you can optionally provide a
+     * Git ref to restrict deletions to caches that match both the provided key and the Git ref.
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteActionsCacheByKey(
         owner: String,
         repo: String,
         key: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheList {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteActionsCacheByKey(
             clientConfig,
@@ -2856,39 +3159,39 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             key,
             ref,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteActionsCacheById(
         owner: String,
         repo: String,
         cacheId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteActionsCacheById(
             clientConfig,
             owner,
             repo,
             cacheId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with a private repository.
+     * Lists the active concurrency groups for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun listConcurrencyGroupsForRepository(
         owner: String,
         repo: String,
         perPage: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroupList {
         return dev.octri.showcase.github.methods.Actions.actionsListConcurrencyGroupsForRepository(
             clientConfig,
@@ -2896,16 +3199,17 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific concurrency group for a repository, including all instances in the group's queue. Returns 404 if
-     * the group is inactive or does not exist. Optionally, pass `ahead_of_run` or `ahead_of_job` to filter the results
-     * to only the items ahead of the specified workflow run or job in the queue, plus the specified item itself
-     * (returned as the last element). This is useful for determining what is blocking a particular run or job. Returns
-     * 422 if the specified run or job is…
+     * Gets a specific concurrency group for a repository, including all instances in the group's
+     * queue. Returns 404 if the group is inactive or does not exist. Optionally, pass
+     * `ahead_of_run` or `ahead_of_job` to filter the results to only the items ahead of the
+     * specified workflow run or job in the queue, plus the specified item itself (returned as the
+     * last element). This is useful for determining what is blocking a particular run or job.
+     * Returns 422 if the specified run or job is…
      */
     suspend fun getConcurrencyGroupForRepository(
         owner: String,
@@ -2913,7 +3217,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         concurrencyGroupName: String,
         aheadOfRun: Long? = null,
         aheadOfJob: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroup {
         return dev.octri.showcase.github.methods.Actions.actionsGetConcurrencyGroupForRepository(
             clientConfig,
@@ -2922,49 +3226,55 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             concurrencyGroupName,
             aheadOfRun,
             aheadOfJob,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific job in a workflow run. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
-    suspend fun getJobForWorkflowRun(owner: String, repo: String, jobId: Long, options: RequestOptions? = null): Job {
+    suspend fun getJobForWorkflowRun(
+        owner: String,
+        repo: String,
+        jobId: Long,
+        options: RequestOptions? = null,
+    ): Job {
         return dev.octri.showcase.github.methods.Actions.actionsGetJobForWorkflowRun(
             clientConfig,
             owner,
             repo,
             jobId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1 minute.
-     * Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
-     * repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download a plain text file of logs for a workflow job. This link
+     * expires after 1 minute. Look for `Location:` in the response header to find the URL for the
+     * download. Anyone with read access to the repository can use this endpoint. If the repository
+     * is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun downloadJobLogsForWorkflowRun(
         owner: String,
         repo: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.github.methods.Actions.actionsDownloadJobLogsForWorkflowRun(
             clientConfig,
             owner,
             repo,
             jobId,
-            options
+            options,
         )
     }
 
     /**
-     * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun reRunJobForWorkflowRun(
         owner: String,
@@ -2972,7 +3282,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         jobId: Long,
         enableDebugLogging: Boolean? = null,
         enableDebugger: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsReRunJobForWorkflowRun(
             clientConfig,
@@ -2981,23 +3291,24 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             jobId,
             enableDebugLogging,
             enableDebugger,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link
-     * expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. This
-     * endpoint is intended for selective retrieval of one step. To download complete job logs, use the job logs
-     * endpoint. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens (classic) need…
+     * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow
+     * job. This link expires after 1 minute. Look for `Location:` in the response header to find
+     * the URL for the download. This endpoint is intended for selective retrieval of one step. To
+     * download complete job logs, use the job logs endpoint. Anyone with read access to the
+     * repository can use this endpoint. If the repository is private, OAuth tokens and personal
+     * access tokens (classic) need…
      */
     suspend fun downloadStepLogsForWorkflowRunJob(
         owner: String,
         repo: String,
         jobId: Long,
         stepNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.github.methods.Actions.actionsDownloadStepLogsForWorkflowRunJob(
             clientConfig,
@@ -3005,30 +3316,31 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             jobId,
             stepNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getCustomOidcSubClaimForRepo(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OidcCustomSubRepo {
         return dev.octri.showcase.github.methods.Actions.actionsGetCustomOidcSubClaimForRepo(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
-     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC)
+     * subject claim for a repository. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun setCustomOidcSubClaimForRepo(
         owner: String,
@@ -3036,7 +3348,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         useDefault: Boolean,
         includeClaimKeys: List<String>? = null,
         useImmutableSubject: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsSetCustomOidcSubClaimForRepo(
             clientConfig,
@@ -3045,21 +3357,22 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             useDefault,
             includeClaimKeys,
             useImmutableSubject,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     suspend fun listRepoOrganizationSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationSecretsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationSecrets(
             clientConfig,
@@ -3067,65 +3380,73 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoOrganizationSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> {
-        return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationSecretsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListRepoOrganizationSecretsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoOrganizationSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationSecretsResponse, ActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationSecretsResponse,
+            ActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRepoOrganizationVariables(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationVariablesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationVariables(
             clientConfig,
@@ -3133,76 +3454,83 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoOrganizationVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> {
-        return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationVariablesPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListRepoOrganizationVariablesPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoOrganizationVariablesPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationVariablesResponse, ActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationVariablesResponse,
+            ActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationVariablesPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and the
-     * actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions
+     * is enabled and the actions and reusable workflows allowed to run in the repository. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getGithubActionsPermissionsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRepositoryPermissions {
-        return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetGithubActionsPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions and reusable workflows
-     * in the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions
+     * and reusable workflows in the repository. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun setGithubActionsPermissionsRepository(
         owner: String,
@@ -3210,155 +3538,165 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         enabled: ActionsEnabled,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            enabled,
-            allowedActions,
-            shaPinningRequired,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetGithubActionsPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                enabled,
+                allowedActions,
+                shaPinningRequired,
+                options,
+            )
     }
 
     /**
-     * Gets the level of access that workflows outside of the repository have to actions and reusable workflows in the
-     * repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
-     * components in a private repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Gets the level of access that workflows outside of the repository have to actions and
+     * reusable workflows in the repository. This endpoint only applies to private repositories. For
+     * more information, see "Allowing access to components in a private repository." OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getWorkflowAccessToRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsWorkflowAccessToRepository {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowAccessToRepository(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Sets the level of access that workflows outside of the repository have to actions and reusable workflows in the
-     * repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
-     * components in a private repository". OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Sets the level of access that workflows outside of the repository have to actions and
+     * reusable workflows in the repository. This endpoint only applies to private repositories. For
+     * more information, see "Allowing access to components in a private repository". OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun setWorkflowAccessToRepository(
         owner: String,
         repo: String,
         accessLevel: ActionsWorkflowAccessToRepositoryAccessLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetWorkflowAccessToRepository(
             clientConfig,
             owner,
             repo,
             accessLevel,
-            options
+            options,
         )
     }
 
     /**
-     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
-     * include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
-     * created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a
+     * repository. Checks include check suites, check runs, and check annotations. These settings
+     * also apply to checks and commit statuses created by third-party integrations, and are not
+     * limited to data created by GitHub Actions. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getArtifactAndLogRetentionSettingsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsArtifactAndLogRetentionResponse {
-        return dev.octri.showcase.github.methods.Actions.actionsGetArtifactAndLogRetentionSettingsRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetArtifactAndLogRetentionSettingsRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
-     * include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
-     * created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a
+     * repository. Checks include check suites, check runs, and check annotations. These settings
+     * also apply to checks and commit statuses created by third-party integrations, and are not
+     * limited to data created by GitHub Actions. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun setArtifactAndLogRetentionSettingsRepository(
         owner: String,
         repo: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetArtifactAndLogRetentionSettingsRepository(
-            clientConfig,
-            owner,
-            repo,
-            days,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetArtifactAndLogRetentionSettingsRepository(
+                clientConfig,
+                owner,
+                repo,
+                days,
+                options,
+            )
     }
 
     /**
-     * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getForkPrContributorApprovalPermissionsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrContributorApproval {
-        return dev.octri.showcase.github.methods.Actions.actionsGetForkPrContributorApprovalPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetForkPrContributorApprovalPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun setForkPrContributorApprovalPermissionsRepository(
         owner: String,
         repo: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetForkPrContributorApprovalPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            approvalPolicy,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetForkPrContributorApprovalPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                approvalPolicy,
+                options,
+            )
     }
 
     /**
-     * Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets the settings for whether workflows from fork pull requests can run on a private
+     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      */
     suspend fun getPrivateRepoForkPrWorkflowsSettingsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrWorkflowsPrivateRepos {
-        return dev.octri.showcase.github.methods.Actions.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Sets the settings for whether workflows from fork pull requests can run on a private
+     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      */
     suspend fun setPrivateRepoForkPrWorkflowsSettingsRepository(
         owner: String,
@@ -3367,44 +3705,47 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
-            clientConfig,
-            owner,
-            repo,
-            runWorkflowsFromForkPullRequests,
-            sendWriteTokensToWorkflows,
-            sendSecretsAndVariables,
-            requireApprovalForForkPrWorkflows,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+                clientConfig,
+                owner,
+                repo,
+                runWorkflowsFromForkPullRequests,
+                sendWriteTokensToWorkflows,
+                sendSecretsAndVariables,
+                requireApprovalForForkPrWorkflows,
+                options,
+            )
     }
 
     /**
-     * Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
-     * endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets the settings for selected actions and reusable workflows that are allowed in a
+     * repository. To use this endpoint, the repository policy for `allowed_actions` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for a
+     * repository." OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun getAllowedActionsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SelectedActions {
         return dev.octri.showcase.github.methods.Actions.actionsGetAllowedActionsRepository(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the repository
-     * permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
-     * Actions permissions for a repository." OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Sets the actions and reusable workflows that are allowed in a repository. To use this
+     * endpoint, the repository permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for a repository."
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun setAllowedActionsRepository(
         owner: String,
@@ -3412,7 +3753,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsSetAllowedActionsRepository(
             clientConfig,
@@ -3421,55 +3762,57 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             githubOwnedAllowed,
             verifiedAllowed,
             patternsAllowed,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, as
-     * well as if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your repository." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * a repository, as well as if GitHub Actions can submit approving pull request reviews. For
+     * more information, see "Setting the permissions of the GITHUB_TOKEN for your repository."
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getGithubActionsDefaultWorkflowPermissionsRepository(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsGetDefaultWorkflowPermissions {
-        return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, and
-     * sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your repository." OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * a repository, and sets if GitHub Actions can submit approving pull request reviews. For more
+     * information, see "Setting the permissions of the GITHUB_TOKEN for your repository." OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun setGithubActionsDefaultWorkflowPermissionsRepository(
         owner: String,
         repo: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
-            clientConfig,
-            owner,
-            repo,
-            defaultWorkflowPermissions,
-            canApprovePullRequestReviews,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
+                clientConfig,
+                owner,
+                repo,
+                defaultWorkflowPermissions,
+                canApprovePullRequestReviews,
+                options,
+            )
     }
 
     /**
-     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-     * levels, and `page` and `per_page` to paginate the results.
+     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+     * configured at higher levels, and `page` and `per_page` to paginate the results.
      *
      * List all Actions policies for a repository.
      */
@@ -3479,7 +3822,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetRepoActionsPoliciesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPolicies(
             clientConfig,
@@ -3488,13 +3831,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-     * levels, and `page` and `per_page` to paginate the results.
+     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+     * configured at higher levels, and `page` and `per_page` to paginate the results.
      *
      * List all Actions policies for a repository.
      */
@@ -3504,7 +3847,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsPolicy> {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPoliciesPaginated(
             clientConfig,
@@ -3513,13 +3856,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-     * levels, and `page` and `per_page` to paginate the results.
+     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+     * configured at higher levels, and `page` and `per_page` to paginate the results.
      *
      * List all Actions policies for a repository.
      */
@@ -3529,8 +3872,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsGetRepoActionsPoliciesResponse, ActionsPolicy>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsGetRepoActionsPoliciesResponse,
+            ActionsPolicy,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPoliciesPages(
             clientConfig,
             owner,
@@ -3538,13 +3886,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             hasParents,
-            options
+            options,
         )
     }
 
     /**
-     * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
-     * explicit condition.
+     * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows
+     * without storing an explicit condition.
      */
     suspend fun createRepoActionsPolicy(
         owner: String,
@@ -3553,7 +3901,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsCreateRepoActionsPolicy(
             clientConfig,
@@ -3563,13 +3911,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its
-     * target, source, enforcement level, and rules.
+     * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy
+     * and inspect its target, source, enforcement level, and rules.
      *
      * Get a specific Actions policy for a repository.
      */
@@ -3577,20 +3925,20 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPolicy(
             clientConfig,
             owner,
             repo,
             policyId,
-            options
+            options,
         )
     }
 
     /**
-     * Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
-     * targeting.
+     * Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's
+     * existing workflow targeting.
      */
     suspend fun updateRepoActionsPolicy(
         owner: String,
@@ -3600,7 +3948,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateRepoActionsPolicy(
             clientConfig,
@@ -3611,13 +3959,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
-     * operation does not return a response body when successful.
+     * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want
+     * to remove; this operation does not return a response body when successful.
      *
      * Delete an Actions policy for a repository.
      */
@@ -3625,21 +3973,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoActionsPolicy(
             clientConfig,
             owner,
             repo,
             policyId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listSelfHostedRunnersForRepo(
         owner: String,
@@ -3647,7 +3995,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForRepoResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForRepo(
             clientConfig,
@@ -3656,14 +4004,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listSelfHostedRunnersForRepoPaginated(
         owner: String,
@@ -3671,23 +4019,24 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> {
-        return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListSelfHostedRunnersForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listSelfHostedRunnersForRepoPages(
         owner: String,
@@ -3695,8 +4044,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForRepoResponse, Runner>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForRepoResponse,
+            Runner,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForRepoPages(
             clientConfig,
             owner,
@@ -3704,53 +4058,53 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
-     * dates when registration and runtime support will end. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Gets the end-of-life schedule for a specific runner version in a repository. Returns the
+     * runner version and the dates when registration and runtime support will end. Authenticated
+     * users must have admin access to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRunnerVersionDeprecationForRepo(
         owner: String,
         repo: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForRepoResponse {
         return dev.octri.showcase.github.methods.Actions.actionsGetRunnerVersionDeprecationForRepo(
             clientConfig,
             owner,
             repo,
             version,
-            options
+            options,
         )
     }
 
     /**
-     * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists binaries for the runner application that you can download and run. Authenticated users
+     * must have admin access to the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRunnerApplicationsForRepo(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RunnerApplication> {
         return dev.octri.showcase.github.methods.Actions.actionsListRunnerApplicationsForRepo(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Generates a configuration that can be passed to the runner application at startup. The authenticated user must
-     * have admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo` scope to
-     * use this endpoint.
+     * Generates a configuration that can be passed to the runner application at startup. The
+     * authenticated user must have admin access to the repository. OAuth tokens and personal access
+     * tokens (classic) need the`repo` scope to use this endpoint.
      */
     suspend fun generateRunnerJitconfigForRepo(
         owner: String,
@@ -3759,7 +4113,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerJitconfig {
         return dev.octri.showcase.github.methods.Actions.actionsGenerateRunnerJitconfigForRepo(
             clientConfig,
@@ -3769,204 +4123,215 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runnerGroupId,
             labels,
             workFolder,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-     * replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-     * self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users must have admin access
-     * to the repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Returns a token that you can pass to the `config` script. The token expires after one hour.
+     * For example, you can replace `TOKEN` in the following example with the registration token
+     * provided by this endpoint to configure your self-hosted runner: ``` ./config.sh --url
+     * github.com --token TOKEN ``` Authenticated users must have admin access to the repository to
+     * use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      */
     suspend fun createRegistrationTokenForRepo(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
         return dev.octri.showcase.github.methods.Actions.actionsCreateRegistrationTokenForRepo(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository. The
-     * token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-     * token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-     * --token TOKEN ``` Authenticated users must have admin access to the repository to use this endpoint. OAuth tokens
-     * and personal access tokens…
+     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from
+     * an repository. The token expires after one hour. For example, you can replace `TOKEN` in the
+     * following example with the registration token provided by this endpoint to remove your
+     * self-hosted runner from an organization: ``` ./config.sh remove --token TOKEN ```
+     * Authenticated users must have admin access to the repository to use this endpoint. OAuth
+     * tokens and personal access tokens…
      */
     suspend fun createRemoveTokenForRepo(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
         return dev.octri.showcase.github.methods.Actions.actionsCreateRemoveTokenForRepo(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Gets a specific self-hosted runner configured in a repository. Authenticated users must have
+     * admin access to the repository to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Runner {
         return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerForRepo(
             clientConfig,
             owner,
             repo,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove the
-     * runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Forces the removal of a self-hosted runner from a repository. You can use this endpoint to
+     * completely remove the runner when the machine you were using no longer exists. Authenticated
+     * users must have admin access to the repository to use this endpoint. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteSelfHostedRunnerFromRepo(
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerFromRepo(
             clientConfig,
             owner,
             repo,
             runnerId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access
-     * to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Lists all labels for a self-hosted runner configured in a repository. Authenticated users
+     * must have admin access to the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listLabelsForSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsListLabelsForSelfHostedRunnerForRepo(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListLabelsForSelfHostedRunnerForRepo(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
     }
 
     /**
-     * Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin access
-     * to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Adds custom labels to a self-hosted runner configured in a repository. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun addCustomLabelsToSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsAddCustomLabelsToSelfHostedRunnerForRepo(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            labels,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsAddCustomLabelsToSelfHostedRunnerForRepo(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                labels,
+                options,
+            )
     }
 
     /**
-     * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in a
-     * repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove all previous custom labels and set the new custom labels for a specific self-hosted
+     * runner configured in a repository. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun setCustomLabelsForSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsSetCustomLabelsForSelfHostedRunnerForRepo(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            labels,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsSetCustomLabelsForSelfHostedRunnerForRepo(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                labels,
+                options,
+            )
     }
 
     /**
-     * Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining read-only
-     * labels from the runner. Authenticated users must have admin access to the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove all custom labels from a self-hosted runner configured in a repository. Returns the
+     * remaining read-only labels from the runner. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun removeAllCustomLabelsFromSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabelsReadonly {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
     }
 
     /**
-     * Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from the
-     * runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-     * Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove a custom label from a self-hosted runner configured in a repository. Returns the
+     * remaining labels from the runner. This endpoint returns a `404 Not Found` status if the
+     * custom label is not present on the runner. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun removeCustomLabelFromSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return dev.octri.showcase.github.methods.Actions.actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            name,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                name,
+                options,
+            )
     }
 
     /**
-     * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository. This endpoint will return up to 1,000 results for each search when using the following
-     * parameters: `actor`, `branch`,…
+     * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
+     * will return up to 1,000 results for each search when using the following parameters: `actor`,
+     * `branch`,…
      */
     suspend fun listWorkflowRunsForRepo(
         owner: String,
@@ -3981,7 +4346,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsForRepoResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsForRepo(
             clientConfig,
@@ -3997,16 +4362,17 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository. This endpoint will return up to 1,000 results for each search when using the following
-     * parameters: `actor`, `branch`,…
+     * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
+     * will return up to 1,000 results for each search when using the following parameters: `actor`,
+     * `branch`,…
      */
     fun listWorkflowRunsForRepoPaginated(
         owner: String,
@@ -4021,7 +4387,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WorkflowRun> {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsForRepoPaginated(
             clientConfig,
@@ -4037,16 +4403,17 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository. This endpoint will return up to 1,000 results for each search when using the following
-     * parameters: `actor`, `branch`,…
+     * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
+     * will return up to 1,000 results for each search when using the following parameters: `actor`,
+     * `branch`,…
      */
     fun listWorkflowRunsForRepoPages(
         owner: String,
@@ -4061,8 +4428,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsForRepoResponse, WorkflowRun>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsForRepoResponse,
+            WorkflowRun,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsForRepoPages(
             clientConfig,
             owner,
@@ -4077,20 +4449,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun getWorkflowRun(
         owner: String,
         repo: String,
         runId: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowRun {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRun(
             clientConfig,
@@ -4098,67 +4471,74 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             runId,
             excludePullRequests,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific workflow run. Anyone with write access to the repository can use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Deletes a specific workflow run. Anyone with write access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
-    suspend fun deleteWorkflowRun(owner: String, repo: String, runId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteWorkflowRun(
+        owner: String,
+        repo: String,
+        runId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteWorkflowRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Anyone with read access to the repository can use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+     * repository.
      */
     suspend fun getReviewsForRun(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<EnvironmentApprovals> {
         return dev.octri.showcase.github.methods.Actions.actionsGetReviewsForRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Approves a workflow run for a pull request from a public fork of a first time contributor. For more information,
-     * see "Approving workflow runs from public forks." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Approves a workflow run for a pull request from a public fork of a first time contributor.
+     * For more information, see "Approving workflow runs from public forks." OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun approveWorkflowRun(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsApproveWorkflowRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun listWorkflowRunArtifacts(
         owner: String,
@@ -4168,7 +4548,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunArtifactsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunArtifacts(
             clientConfig,
@@ -4179,13 +4559,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             page,
             name,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listWorkflowRunArtifactsPaginated(
         owner: String,
@@ -4195,7 +4576,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Artifact> {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunArtifactsPaginated(
             clientConfig,
@@ -4206,13 +4587,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             page,
             name,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listWorkflowRunArtifactsPages(
         owner: String,
@@ -4222,8 +4604,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunArtifactsResponse, Artifact>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunArtifactsResponse,
+            Artifact,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunArtifactsPages(
             clientConfig,
             owner,
@@ -4233,13 +4620,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             page,
             name,
             direction,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow run attempt. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun getWorkflowRunAttempt(
         owner: String,
@@ -4247,7 +4635,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         runId: Long,
         attemptNumber: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowRun {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRunAttempt(
             clientConfig,
@@ -4256,15 +4644,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runId,
             attemptNumber,
             excludePullRequests,
-            options
+            options,
         )
     }
 
     /**
-     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun listJobsForWorkflowRunAttempt(
         owner: String,
@@ -4273,7 +4661,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunAttemptResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunAttempt(
             clientConfig,
@@ -4283,15 +4671,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             attemptNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     fun listJobsForWorkflowRunAttemptPaginated(
         owner: String,
@@ -4300,25 +4688,26 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Job> {
-        return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunAttemptPaginated(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            attemptNumber,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Actions
+            .actionsListJobsForWorkflowRunAttemptPaginated(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                attemptNumber,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     fun listJobsForWorkflowRunAttemptPages(
         owner: String,
@@ -4327,8 +4716,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunAttemptResponse, Job>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunAttemptResponse,
+            Job,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunAttemptPages(
             clientConfig,
             owner,
@@ -4337,22 +4731,23 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             attemptNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a redirect URL to download an archive of log files for a specific workflow run attempt. This link expires
-     * after 1 minute. Look for `Location:` in the response header to find the URL for the download. Anyone with read
-     * access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive of log files for a specific workflow run attempt.
+     * This link expires after 1 minute. Look for `Location:` in the response header to find the URL
+     * for the download. Anyone with read access to the repository can use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
     suspend fun downloadWorkflowRunAttemptLogs(
         owner: String,
         repo: String,
         runId: Long,
         attemptNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.github.methods.Actions.actionsDownloadWorkflowRunAttemptLogs(
             clientConfig,
@@ -4360,34 +4755,35 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             runId,
             attemptNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun cancelWorkflowRun(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCancelWorkflowRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is derived from the
-     * run's configuration, so a group is included even when the run no longer has any items currently holding or
-     * waiting in it. In that case the `group_members` array will be empty. `total_count` reflects the number of groups
-     * the run participates in by configuration, not the number with active items. This differs from `GET…
+     * Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is
+     * derived from the run's configuration, so a group is included even when the run no longer has
+     * any items currently holding or waiting in it. In that case the `group_members` array will be
+     * empty. `total_count` reflects the number of groups the run participates in by configuration,
+     * not the number with active items. This differs from `GET…
      */
     suspend fun listConcurrencyGroupsForWorkflowRun(
         owner: String,
@@ -4396,7 +4792,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroupRunList {
         return dev.octri.showcase.github.methods.Actions.actionsListConcurrencyGroupsForWorkflowRun(
             clientConfig,
@@ -4406,20 +4802,22 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             before,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Submits an approval or rejection for a custom deployment protection rule on a workflow run. Use this endpoint
-     * when your GitHub App owns the rule; to review a deployment waiting on a person or team, use POST
-     * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments instead. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope for private repositories.
+     * Submits an approval or rejection for a custom deployment protection rule on a workflow run.
+     * Use this endpoint when your GitHub App owns the rule; to review a deployment waiting on a
+     * person or team, use POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments
+     * instead. OAuth app tokens and personal access tokens (classic) need the `repo` scope for
+     * private repositories.
      *
-     * Approve or reject custom deployment protection rules provided by a GitHub App for a workflow run. For more
-     * information, see "Using environments for deployment." > \[!NOTE\] > GitHub Apps can only review their own custom
-     * deployment protection rules. To approve or reject pending deployments that are waiting for review from a specific
-     * person or team, see `POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`. OAuth app tokens and
+     * Approve or reject custom deployment protection rules provided by a GitHub App for a workflow
+     * run. For more information, see "Using environments for deployment." > \[!NOTE\] > GitHub Apps
+     * can only review their own custom deployment protection rules. To approve or reject pending
+     * deployments that are waiting for review from a specific person or team, see `POST
+     * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`. OAuth app tokens and
      * personal access tokens (classic)…
      */
     suspend fun reviewCustomGatesForRun(
@@ -4427,7 +4825,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         repo: String,
         runId: Long,
         body: ActionsReviewCustomGatesForRunBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsReviewCustomGatesForRun(
             clientConfig,
@@ -4435,35 +4833,37 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             runId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to continue, such
-     * as an `always()` condition on a job. You should only use this endpoint to cancel a workflow run when the workflow
-     * run is not responding to `POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow
+     * execution to continue, such as an `always()` condition on a job. You should only use this
+     * endpoint to cancel a workflow run when the workflow run is not responding to `POST
+     * /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun forceCancelWorkflowRun(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsForceCancelWorkflowRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
-     * using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more
+     * information about using parameters, see Parameters. Anyone with read access to the repository
+     * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint with a private repository.
      */
     suspend fun listJobsForWorkflowRun(
         owner: String,
@@ -4472,7 +4872,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRun(
             clientConfig,
@@ -4482,14 +4882,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             filter,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
-     * using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more
+     * information about using parameters, see Parameters. Anyone with read access to the repository
+     * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint with a private repository.
      */
     fun listJobsForWorkflowRunPaginated(
         owner: String,
@@ -4498,7 +4899,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Job> {
         return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunPaginated(
             clientConfig,
@@ -4508,14 +4909,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             filter,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
-     * using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more
+     * information about using parameters, see Parameters. Anyone with read access to the repository
+     * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint with a private repository.
      */
     fun listJobsForWorkflowRunPages(
         owner: String,
@@ -4524,8 +4926,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunResponse, Job>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunResponse,
+            Job,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunPages(
             clientConfig,
             owner,
@@ -4534,69 +4941,77 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             filter,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a redirect URL to download an archive of log files for a workflow run. This link expires after 1 minute.
-     * Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
-     * repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive of log files for a workflow run. This link expires
+     * after 1 minute. Look for `Location:` in the response header to find the URL for the download.
+     * Anyone with read access to the repository can use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun downloadWorkflowRunLogs(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return dev.octri.showcase.github.methods.Actions.actionsDownloadWorkflowRunLogs(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
-    suspend fun deleteWorkflowRunLogs(owner: String, repo: String, runId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteWorkflowRunLogs(
+        owner: String,
+        repo: String,
+        runId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteWorkflowRunLogs(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Get all deployment environments for a workflow run that are waiting for protection rules to pass. Anyone with
-     * read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Get all deployment environments for a workflow run that are waiting for protection rules to
+     * pass. Anyone with read access to the repository can use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun getPendingDeploymentsForRun(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PendingDeployment> {
         return dev.octri.showcase.github.methods.Actions.actionsGetPendingDeploymentsForRun(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Approve or reject pending deployments that are waiting on approval by a required reviewer. Required reviewers
-     * with read access to the repository contents and deployments can use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Approve or reject pending deployments that are waiting on approval by a required reviewer.
+     * Required reviewers with read access to the repository contents and deployments can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun reviewPendingDeploymentsForRun(
         owner: String,
@@ -4605,7 +5020,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentIds: List<Long>,
         state: ActionsReviewPendingDeploymentsForRunStateEnum,
         comment: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Deployment> {
         return dev.octri.showcase.github.methods.Actions.actionsReviewPendingDeploymentsForRun(
             clientConfig,
@@ -4615,20 +5030,20 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentIds,
             state,
             comment,
-            options
+            options,
         )
     }
 
     /**
-     * Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun reRunWorkflow(
         owner: String,
         repo: String,
         runId: Long,
         enableDebugLogging: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsReRunWorkflow(
             clientConfig,
@@ -4636,20 +5051,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             runId,
             enableDebugLogging,
-            options
+            options,
         )
     }
 
     /**
-     * Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of
+     * the workflow run. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     suspend fun reRunWorkflowFailedJobs(
         owner: String,
         repo: String,
         runId: Long,
         enableDebugLogging: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsReRunWorkflowFailedJobs(
             clientConfig,
@@ -4657,43 +5073,45 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             runId,
             enableDebugLogging,
-            options
+            options,
         )
     }
 
     /**
-     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get workflow usage and Get
-     * workflow run usage endpoints closing down" for more information. Gets the number of billable minutes and total
-     * run time for a specific workflow run. Billable minutes only apply to workflows in private repositories that use
-     * GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in milliseconds. Any job
-     * re-runs are also included in the…
+     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get
+     * > workflow usage and Get workflow run usage endpoints closing down" for more information.
+     * > Gets the number of billable minutes and total run time for a specific workflow run.
+     * > Billable minutes only apply to workflows in private repositories that use GitHub-hosted
+     * > runners. Usage is listed for each GitHub-hosted runner operating system in milliseconds.
+     * > Any job re-runs are also included in the…
      */
     suspend fun getWorkflowRunUsage(
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowRunUsage {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRunUsage(
             clientConfig,
             owner,
             repo,
             runId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoSecretsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoSecrets(
             clientConfig,
@@ -4701,21 +5119,22 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoSecretsPaginated(
             clientConfig,
@@ -4723,66 +5142,82 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listRepoSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoSecretsResponse, ActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoSecretsResponse,
+            ActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private,
-     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
-    suspend fun getRepoPublicKey(owner: String, repo: String, options: RequestOptions? = null): ActionsPublicKey {
-        return dev.octri.showcase.github.methods.Actions.actionsGetRepoPublicKey(clientConfig, owner, repo, options)
+    suspend fun getRepoPublicKey(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): ActionsPublicKey {
+        return dev.octri.showcase.github.methods.Actions.actionsGetRepoPublicKey(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Gets a single repository secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a single repository secret without revealing its encrypted value. The authenticated user
+     * must have collaborator access to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsSecret {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrUpdateRepoSecret(
         owner: String,
@@ -4790,7 +5225,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateRepoSecret(
             clientConfig,
@@ -4799,41 +5234,41 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             secretName,
             encryptedValue,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Deletes a secret in a repository using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRepoVariables(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoVariablesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoVariables(
             clientConfig,
@@ -4841,21 +5276,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoVariablesPaginated(
             clientConfig,
@@ -4863,43 +5298,49 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoVariablesPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoVariablesResponse, ActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoVariablesResponse,
+            ActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoVariablesPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Creates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun createRepoVariable(
         owner: String,
         repo: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateRepoVariable(
             clientConfig,
@@ -4907,34 +5348,35 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             name,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository
-     * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific variable in a repository. The authenticated user must have collaborator
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRepoVariable(
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsVariable {
         return dev.octri.showcase.github.methods.Actions.actionsGetRepoVariable(
             clientConfig,
             owner,
             repo,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun updateRepoVariable(
         owner: String,
@@ -4942,7 +5384,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         name: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateRepoVariable(
             clientConfig,
@@ -4951,35 +5393,41 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name,
             name2,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes a repository variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun deleteRepoVariable(owner: String, repo: String, name: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteRepoVariable(
+        owner: String,
+        repo: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoVariable(
             clientConfig,
             owner,
             repo,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists the workflows in a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun listRepoWorkflows(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListRepoWorkflowsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoWorkflows(
             clientConfig,
@@ -4987,20 +5435,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists the workflows in a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listRepoWorkflowsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Workflow> {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoWorkflowsPaginated(
             clientConfig,
@@ -5008,77 +5457,85 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists the workflows in a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     fun listRepoWorkflowsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListRepoWorkflowsResponse, Workflow>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoWorkflowsResponse,
+            Workflow,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListRepoWorkflowsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
-     * `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For
+     * example, you could use `main.yaml`. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      */
     suspend fun getWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Workflow {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflow(
             clientConfig,
             owner,
             repo,
             workflowId,
-            options
+            options,
         )
     }
 
     /**
-     * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace `workflow_id`
-     * with the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can
+     * replace `workflow_id` with the workflow file name. For example, you could use `main.yaml`.
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun disableWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDisableWorkflow(
             clientConfig,
             owner,
             repo,
             workflowId,
-            options
+            options,
         )
     }
 
     /**
-     * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with
-     * the workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow
-     * to run when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow file. For
-     * more information about how to configure the `workflow_dispatch` event in the workflow file, see "Events that
-     * trigger workflows." OAuth tokens…
+     * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace
+     * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. You must
+     * configure your GitHub Actions workflow to run when the `workflow_dispatch` webhook event
+     * occurs. The `inputs` are configured in the workflow file. For more information about how to
+     * configure the `workflow_dispatch` event in the workflow file, see "Events that trigger
+     * workflows." OAuth tokens…
      */
     suspend fun createWorkflowDispatch(
         owner: String,
@@ -5087,7 +5544,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         inputs: Map<String, Any>? = null,
         returnRunDetails: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowDispatchResponse {
         return dev.octri.showcase.github.methods.Actions.actionsCreateWorkflowDispatch(
             clientConfig,
@@ -5097,36 +5554,37 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             ref,
             inputs,
             returnRunDetails,
-            options
+            options,
         )
     }
 
     /**
-     * Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the
-     * workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Enables a workflow and sets the `state` of the workflow to `active`. You can replace
+     * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun enableWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsEnableWorkflow(
             clientConfig,
             owner,
             repo,
             workflowId,
-            options
+            options,
         )
     }
 
     /**
-     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
-     * you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-     * parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This
-     * endpoint will return up to 1,000…
+     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file
+     * name. For example, you could use `main.yaml`. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with a private repository. This endpoint will
+     * return up to 1,000…
      */
     suspend fun listWorkflowRuns(
         owner: String,
@@ -5142,7 +5600,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRuns(
             clientConfig,
@@ -5159,16 +5617,17 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
-     * you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-     * parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This
-     * endpoint will return up to 1,000…
+     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file
+     * name. For example, you could use `main.yaml`. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with a private repository. This endpoint will
+     * return up to 1,000…
      */
     fun listWorkflowRunsPaginated(
         owner: String,
@@ -5184,7 +5643,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WorkflowRun> {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsPaginated(
             clientConfig,
@@ -5201,16 +5660,17 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
-     * you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-     * parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This
-     * endpoint will return up to 1,000…
+     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file
+     * name. For example, you could use `main.yaml`. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with a private repository. This endpoint will
+     * return up to 1,000…
      */
     fun listWorkflowRunsPages(
         owner: String,
@@ -5226,8 +5686,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsResponse, WorkflowRun>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsResponse,
+            WorkflowRun,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsPages(
             clientConfig,
             owner,
@@ -5243,36 +5708,38 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests,
             checkSuiteId,
             headSha,
-            options
+            options,
         )
     }
 
     /**
-     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get workflow usage and Get
-     * workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
-     * specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
-     * repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
-     * milliseconds. Any job re-runs are also…
+     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get
+     * > workflow usage and Get workflow run usage endpoints closing down" for more information.
+     * > Gets the number of billable minutes used by a specific workflow during the current billing
+     * > cycle. Billable minutes only apply to workflows in private repositories that use
+     * > GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
+     * > milliseconds. Any job re-runs are also…
      */
     suspend fun getWorkflowUsage(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowUsage {
         return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowUsage(
             clientConfig,
             owner,
             repo,
             workflowId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in an environment without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun listEnvironmentSecrets(
         owner: String,
@@ -5280,7 +5747,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentSecretsResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentSecrets(
             clientConfig,
@@ -5289,14 +5756,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in an environment without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listEnvironmentSecretsPaginated(
         owner: String,
@@ -5304,7 +5772,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentSecretsPaginated(
             clientConfig,
@@ -5313,14 +5781,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in an environment without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listEnvironmentSecretsPages(
         owner: String,
@@ -5328,8 +5797,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentSecretsResponse, ActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentSecretsResponse,
+            ActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentSecretsPages(
             clientConfig,
             owner,
@@ -5337,42 +5811,42 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Get the public key for an environment, which you need to encrypt environment secrets. You need to encrypt a
-     * secret before you can create or update secrets. Anyone with read access to the repository can use this endpoint.
-     * If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Get the public key for an environment, which you need to encrypt environment secrets. You
+     * need to encrypt a secret before you can create or update secrets. Anyone with read access to
+     * the repository can use this endpoint. If the repository is private, OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getEnvironmentPublicKey(
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPublicKey {
         return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentPublicKey(
             clientConfig,
             owner,
             repo,
             environmentName,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a single environment secret without revealing its encrypted value. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets a single environment secret without revealing its encrypted value. Authenticated users
+     * must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getEnvironmentSecret(
         owner: String,
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsSecret {
         return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentSecret(
             clientConfig,
@@ -5380,15 +5854,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates an environment secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Creates or updates an environment secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrUpdateEnvironmentSecret(
         owner: String,
@@ -5397,7 +5871,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateEnvironmentSecret(
             clientConfig,
@@ -5407,21 +5881,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             secretName,
             encryptedValue,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in an environment using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Deletes a secret in an environment using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteEnvironmentSecret(
         owner: String,
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteEnvironmentSecret(
             clientConfig,
@@ -5429,14 +5903,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all environment variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listEnvironmentVariables(
         owner: String,
@@ -5444,7 +5918,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentVariablesResponse {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentVariables(
             clientConfig,
@@ -5453,14 +5927,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all environment variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listEnvironmentVariablesPaginated(
         owner: String,
@@ -5468,7 +5942,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentVariablesPaginated(
             clientConfig,
@@ -5477,14 +5951,14 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all environment variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listEnvironmentVariablesPages(
         owner: String,
@@ -5492,8 +5966,13 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentVariablesResponse, ActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentVariablesResponse,
+            ActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentVariablesPages(
             clientConfig,
             owner,
@@ -5501,14 +5980,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Create an environment variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun createEnvironmentVariable(
         owner: String,
@@ -5516,7 +5996,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Actions.actionsCreateEnvironmentVariable(
             clientConfig,
@@ -5525,21 +6005,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             name,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository to
-     * create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Gets a specific variable in an environment. Authenticated users must have collaborator access
+     * to a repository to create, update, or read variables. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getEnvironmentVariable(
         owner: String,
         repo: String,
         environmentName: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsVariable {
         return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentVariable(
             clientConfig,
@@ -5547,14 +6027,15 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates an environment variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun updateEnvironmentVariable(
         owner: String,
@@ -5563,7 +6044,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsUpdateEnvironmentVariable(
             clientConfig,
@@ -5573,21 +6054,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             name2,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an environment variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes an environment variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteEnvironmentVariable(
         owner: String,
         repo: String,
         name: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Actions.actionsDeleteEnvironmentVariable(
             clientConfig,
@@ -5595,218 +6076,245 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             name,
             environmentName,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ActionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ActionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-         * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need
-         * the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-         * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-         * token (classic).
+         * Gets GitHub Actions cache retention limit for an enterprise. All organizations and
+         * repositories under this enterprise may not set a higher cache retention limit. OAuth
+         * tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
+         * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+         * available to callers. To use this API, you must use an OAuth app token or a personal
+         * access token (classic).
          */
         suspend fun getActionsCacheRetentionLimitForEnterprise(
             enterprise: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheRetentionLimitForEnterprise> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-         * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need
-         * the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-         * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-         * token (classic).
+         * Sets GitHub Actions cache retention limit for an enterprise. All organizations and
+         * repositories under this enterprise may not set a higher cache retention limit. OAuth
+         * tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
+         * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+         * available to callers. To use this API, you must use an OAuth app token or a personal
+         * access token (classic).
          */
         suspend fun setActionsCacheRetentionLimitForEnterprise(
             enterprise: String,
             maxCacheRetentionDays: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                maxCacheRetentionDays,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    maxCacheRetentionDays,
+                    options,
+                )
         }
 
         /**
-         * Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-         * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need
-         * the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-         * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-         * token (classic).
+         * Gets GitHub Actions cache storage limit for an enterprise. All organizations and
+         * repositories under this enterprise may not set a higher cache storage limit. OAuth tokens
+         * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+         * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+         * available to callers. To use this API, you must use an OAuth app token or a personal
+         * access token (classic).
          */
         suspend fun getActionsCacheStorageLimitForEnterprise(
             enterprise: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheStorageLimitForEnterprise> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheStorageLimitForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-         * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need
-         * the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-         * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-         * token (classic).
+         * Sets GitHub Actions cache storage limit for an enterprise. All organizations and
+         * repositories under this enterprise may not set a higher cache storage limit. OAuth tokens
+         * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+         * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+         * available to callers. To use this API, you must use an OAuth app token or a personal
+         * access token (classic).
          */
         suspend fun setActionsCacheStorageLimitForEnterprise(
             enterprise: String,
             maxCacheSizeGb: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                maxCacheSizeGb,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheStorageLimitForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    maxCacheSizeGb,
+                    options,
+                )
         }
 
         /**
-         * Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may
-         * not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-         * `admin:organization` scope to use this endpoint.
+         * Gets GitHub Actions cache retention limit for an organization. All repositories under
+         * this organization may not set a higher cache retention limit. OAuth tokens and personal
+         * access tokens (classic) need the `admin:organization` scope to use this endpoint.
          */
         suspend fun getActionsCacheRetentionLimitForOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheRetentionLimitForOrganization> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheRetentionLimitForOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may
-         * not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-         * `admin:organization` scope to use this endpoint.
+         * Sets GitHub Actions cache retention limit for an organization. All repositories under
+         * this organization may not set a higher cache retention limit. OAuth tokens and personal
+         * access tokens (classic) need the `admin:organization` scope to use this endpoint.
          */
         suspend fun setActionsCacheRetentionLimitForOrganization(
             org: String,
             maxCacheRetentionDays: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                maxCacheRetentionDays,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheRetentionLimitForOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    maxCacheRetentionDays,
+                    options,
+                )
         }
 
         /**
-         * Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not
-         * set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-         * `admin:organization` scope to use this endpoint.
+         * Gets GitHub Actions cache storage limit for an organization. All repositories under this
+         * organization may not set a higher cache storage limit. OAuth tokens and personal access
+         * tokens (classic) need the `admin:organization` scope to use this endpoint.
          */
         suspend fun getActionsCacheStorageLimitForOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheStorageLimitForOrganization> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheStorageLimitForOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
-         * organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need
-         * the `admin:organization` scope to use this endpoint.
+         * Sets GitHub Actions cache storage limit for an organization. All organizations and
+         * repositories under this organization may not set a higher cache storage limit. OAuth
+         * tokens and personal access tokens (classic) need the `admin:organization` scope to use
+         * this endpoint.
          */
         suspend fun setActionsCacheStorageLimitForOrganization(
             org: String,
             maxCacheSizeGb: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                maxCacheSizeGb,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheStorageLimitForOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    maxCacheSizeGb,
+                    options,
+                )
         }
 
         /**
-         * Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
-         * approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-         * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+         * Gets the total GitHub Actions cache usage for an organization. The data fetched using
+         * this API is refreshed approximately every 5 minutes, so values returned from this
+         * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access
+         * tokens (classic) need the `read:org` scope to use this endpoint.
          */
         suspend fun getActionsCacheUsageForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheUsageOrgEnterprise> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheUsageForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API
-         * is refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes
-         * to get updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this
-         * endpoint.
+         * Lists repositories and their GitHub Actions cache usage for an organization. The data
+         * fetched using this API is refreshed approximately every 5 minutes, so values returned
+         * from this endpoint may take at least 5 minutes to get updated. OAuth tokens and personal
+         * access tokens (classic) need the `read:org` scope to use this endpoint.
          */
         suspend fun getActionsCacheUsageByRepoForOrg(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageByRepoForOrgWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheUsageByRepoForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `manage_runner:org` scope to use this endpoint.
+         * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
          */
         suspend fun listHostedRunnersForOrg(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListHostedRunnersForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListHostedRunnersForOrgWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListHostedRunnersForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListHostedRunnersForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need
-         * the `manage_runners:org` scope to use this endpoint.
+         * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access
+         * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun createHostedRunnerForOrg(
             org: String,
@@ -5817,138 +6325,155 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             maximumRunners: Long? = null,
             enableStaticIp: Boolean? = null,
             imageGen: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunner> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                image,
-                size,
-                runnerGroupId,
-                maximumRunners,
-                enableStaticIp,
-                imageGen,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    image,
+                    size,
+                    runnerGroupId,
+                    maximumRunners,
+                    enableStaticIp,
+                    imageGen,
+                    options,
+                )
         }
 
         /**
-         * List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
-         * `manage_runners:org` scope to use this endpoint.
+         * List custom images for an organization. OAuth tokens and personal access tokens (classic)
+         * need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun listCustomImagesForOrg(
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListCustomImagesForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListCustomImagesForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListCustomImagesForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListCustomImagesForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-         * (classic) need the `manage_runners:org` scope to use this endpoint.
+         * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and
+         * personal access tokens (classic) need the `manage_runners:org` scope to use this
+         * endpoint.
          */
         suspend fun getCustomImageForOrg(
             org: String,
             imageDefinitionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunnerCustomImage> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetCustomImageForOrgWithRawResponse(
-                clientConfig,
-                org,
-                imageDefinitionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetCustomImageForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    imageDefinitionId,
+                    options,
+                )
         }
 
         /**
-         * Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
-         * `manage_runners:org` scope to use this endpoint.
+         * Delete a custom image from the organization. OAuth tokens and personal access tokens
+         * (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun deleteCustomImageFromOrg(
             org: String,
             imageDefinitionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteCustomImageFromOrgWithRawResponse(
-                clientConfig,
-                org,
-                imageDefinitionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteCustomImageFromOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    imageDefinitionId,
+                    options,
+                )
         }
 
         /**
-         * List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic)
-         * need the `manage_runners:org` scope to use this endpoint.
+         * List image versions of a custom image for an organization. OAuth tokens and personal
+         * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun listCustomImageVersionsForOrg(
             imageDefinitionId: Long,
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListCustomImageVersionsForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListCustomImageVersionsForOrgWithRawResponse(
-                clientConfig,
-                imageDefinitionId,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListCustomImageVersionsForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListCustomImageVersionsForOrgWithRawResponse(
+                    clientConfig,
+                    imageDefinitionId,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access
-         * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
+         * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens
+         * and personal access tokens (classic) need the `manage_runners:org` scope to use this
+         * endpoint.
          */
         suspend fun getCustomImageVersionForOrg(
             org: String,
             imageDefinitionId: Long,
             version: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunnerCustomImageVersion> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetCustomImageVersionForOrgWithRawResponse(
-                clientConfig,
-                org,
-                imageDefinitionId,
-                version,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetCustomImageVersionForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    imageDefinitionId,
+                    version,
+                    options,
+                )
         }
 
         /**
-         * Delete an image version of custom image from the organization. OAuth tokens and personal access tokens
-         * (classic) need the `manage_runners:org` scope to use this endpoint.
+         * Delete an image version of custom image from the organization. OAuth tokens and personal
+         * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun deleteCustomImageVersionFromOrg(
             org: String,
             imageDefinitionId: Long,
             version: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteCustomImageVersionFromOrgWithRawResponse(
-                clientConfig,
-                org,
-                imageDefinitionId,
-                version,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteCustomImageVersionFromOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    imageDefinitionId,
+                    version,
+                    options,
+                )
         }
 
         /**
-         * Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
+         * Get the list of GitHub-owned images available for GitHub-hosted runners for an
+         * organization.
          */
         suspend fun getHostedRunnersGithubOwnedImagesForOrg(
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersGithubOwnedImagesForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnersGithubOwnedImagesForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
@@ -5956,27 +6481,29 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun getHostedRunnersPartnerImagesForOrg(
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersPartnerImagesForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnersPartnerImagesForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
-        /**
-         * Get the GitHub-hosted runners limits for an organization.
-         */
+        /** Get the GitHub-hosted runners limits for an organization. */
         suspend fun getHostedRunnersLimitsForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunnerLimits> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersLimitsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnersLimitsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
@@ -5984,49 +6511,54 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
          */
         suspend fun getHostedRunnersMachineSpecsForOrg(
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersMachineSpecsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnersMachineSpecsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
-        /**
-         * Get the list of platforms available for GitHub-hosted runners for an organization.
-         */
+        /** Get the list of platforms available for GitHub-hosted runners for an organization. */
         suspend fun getHostedRunnersPlatformsForOrg(
             org: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPlatformsForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnersPlatformsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetHostedRunnersPlatformsForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnersPlatformsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `manage_runners:org` scope to use this endpoint.
+         * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal
+         * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun getHostedRunnerForOrg(
             org: String,
             hostedRunnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunner> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                hostedRunnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    hostedRunnerId,
+                    options,
+                )
         }
 
         /**
-         * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic)
-         * need the `manage_runners:org` scope to use this endpoint.
+         * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access
+         * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
          */
         suspend fun updateHostedRunnerForOrg(
             org: String,
@@ -6040,167 +6572,177 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             imageId: String? = null,
             imageVersion: String? = null,
             imageGen: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunner> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                hostedRunnerId,
-                name,
-                runnerGroupId,
-                maximumRunners,
-                enableStaticIp,
-                size,
-                imageSource,
-                imageId,
-                imageVersion,
-                imageGen,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    hostedRunnerId,
+                    name,
+                    runnerGroupId,
+                    maximumRunners,
+                    enableStaticIp,
+                    size,
+                    imageSource,
+                    imageId,
+                    imageVersion,
+                    imageGen,
+                    options,
+                )
         }
 
-        /**
-         * Deletes a GitHub-hosted runner for an organization.
-         */
+        /** Deletes a GitHub-hosted runner for an organization. */
         suspend fun deleteHostedRunnerForOrg(
             org: String,
             hostedRunnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsHostedRunner> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                hostedRunnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    hostedRunnerId,
+                    options,
+                )
         }
 
         /**
-         * Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-         * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Gets the GitHub Actions permissions policy for repositories and allowed actions and
+         * reusable workflows in an organization. OAuth tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint.
          */
         suspend fun getGithubActionsPermissionsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsOrganizationPermissions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetGithubActionsPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-         * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Sets the GitHub Actions permissions policy for repositories and allowed actions and
+         * reusable workflows in an organization. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun setGithubActionsPermissionsOrganization(
             org: String,
             enabledRepositories: EnabledRepositories,
             allowedActions: AllowedActions? = null,
             shaPinningRequired: ShaPinningRequired? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                enabledRepositories,
-                allowedActions,
-                shaPinningRequired,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetGithubActionsPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    enabledRepositories,
+                    allowedActions,
+                    shaPinningRequired,
+                    options,
+                )
         }
 
         /**
-         * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-         * Checks include check suites, check runs, and check annotations. These settings also apply to checks and
-         * commit statuses created by third-party integrations, and are not limited to data created by GitHub Actions.
-         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+         * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs
+         * for an organization. Checks include check suites, check runs, and check annotations.
+         * These settings also apply to checks and commit statuses created by third-party
+         * integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
          * fine-grained permission to use this endpoint.
          */
         suspend fun getArtifactAndLogRetentionSettingsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsArtifactAndLogRetentionResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-         * Checks include check suites, check runs, and check annotations. These settings also apply to checks and
-         * commit statuses created by third-party integrations, and are not limited to data created by GitHub Actions.
-         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+         * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs
+         * for an organization. Checks include check suites, check runs, and check annotations.
+         * These settings also apply to checks and commit statuses created by third-party
+         * integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
          * fine-grained permission to use this endpoint.
          */
         suspend fun setArtifactAndLogRetentionSettingsOrganization(
             org: String,
             days: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                days,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    days,
+                    options,
+                )
         }
 
         /**
-         * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+         * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+         * fine-grained permission to use this endpoint.
          */
         suspend fun getForkPrContributorApprovalPermissionsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsForkPrContributorApproval> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun setForkPrContributorApprovalPermissionsOrganization(
             org: String,
             approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                approvalPolicy,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    approvalPolicy,
+                    options,
+                )
         }
 
         /**
-         * Gets the settings for whether workflows from fork pull requests can run on private repositories in an
-         * organization.
+         * Gets the settings for whether workflows from fork pull requests can run on private
+         * repositories in an organization.
          */
         suspend fun getPrivateRepoForkPrWorkflowsSettingsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsForkPrWorkflowsPrivateRepos> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the settings for whether workflows from fork pull requests can run on private repositories in an
-         * organization.
+         * Sets the settings for whether workflows from fork pull requests can run on private
+         * repositories in an organization.
          */
         suspend fun setPrivateRepoForkPrWorkflowsSettingsOrganization(
             org: String,
@@ -6208,285 +6750,316 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             sendWriteTokensToWorkflows: Boolean? = null,
             sendSecretsAndVariables: Boolean? = null,
             requireApprovalForForkPrWorkflows: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                runWorkflowsFromForkPullRequests,
-                sendWriteTokensToWorkflows,
-                sendSecretsAndVariables,
-                requireApprovalForForkPrWorkflows,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    runWorkflowsFromForkPullRequests,
+                    sendWriteTokensToWorkflows,
+                    sendSecretsAndVariables,
+                    requireApprovalForForkPrWorkflows,
+                    options,
+                )
         }
 
         /**
-         * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint,
-         * the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
-         * information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists the selected repositories that are enabled for GitHub Actions in an organization.
+         * To use this endpoint, the organization permission policy for `enabled_repositories` must
+         * be configured to `selected`. For more information, see "Set GitHub Actions permissions
+         * for an organization." OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun listSelectedRepositoriesEnabledGithubActionsOrganization(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use
-         * this endpoint, the organization permission policy for `enabled_repositories` must be configured to
-         * `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth app tokens
-         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Replaces the list of selected repositories that are enabled for GitHub Actions in an
+         * organization. To use this endpoint, the organization permission policy for
+         * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+         * GitHub Actions permissions for an organization." OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun setSelectedRepositoriesEnabledGithubActionsOrganization(
             org: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to the list of selected repositories that are enabled for GitHub Actions in an
-         * organization. To use this endpoint, the organization permission policy for `enabled_repositories` must be
-         * must be configured to `selected`. For more information, see "Set GitHub Actions permissions for an
-         * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Adds a repository to the list of selected repositories that are enabled for GitHub
+         * Actions in an organization. To use this endpoint, the organization permission policy for
+         * `enabled_repositories` must be must be configured to `selected`. For more information,
+         * see "Set GitHub Actions permissions for an organization." OAuth tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun enableSelectedRepositoryGithubActionsOrganization(
             org: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsEnableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsEnableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from the list of selected repositories that are enabled for GitHub Actions in an
-         * organization. To use this endpoint, the organization permission policy for `enabled_repositories` must be
-         * configured to `selected`. For more information, see "Set GitHub Actions permissions for an organization."
-         * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Removes a repository from the list of selected repositories that are enabled for GitHub
+         * Actions in an organization. To use this endpoint, the organization permission policy for
+         * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+         * GitHub Actions permissions for an organization." OAuth tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun disableSelectedRepositoryGithubActionsOrganization(
             org: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDisableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDisableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Gets the selected actions and reusable workflows that are allowed in an organization. To use this endpoint,
-         * the organization permission policy for `allowed_actions` must be configured to `selected`. For more
-         * information, see "Set GitHub Actions permissions for an organization." OAuth tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Gets the selected actions and reusable workflows that are allowed in an organization. To
+         * use this endpoint, the organization permission policy for `allowed_actions` must be
+         * configured to `selected`. For more information, see "Set GitHub Actions permissions for
+         * an organization." OAuth tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          */
         suspend fun getAllowedActionsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SelectedActions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetAllowedActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetAllowedActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the
-         * organization permission policy for `allowed_actions` must be configured to `selected`. For more information,
-         * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Sets the actions and reusable workflows that are allowed in an organization. To use this
+         * endpoint, the organization permission policy for `allowed_actions` must be configured to
+         * `selected`. For more information, see "Set GitHub Actions permissions for an
+         * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          */
         suspend fun setAllowedActionsOrganization(
             org: String,
             githubOwnedAllowed: Boolean? = null,
             verifiedAllowed: Boolean? = null,
             patternsAllowed: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetAllowedActionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                githubOwnedAllowed,
-                verifiedAllowed,
-                patternsAllowed,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetAllowedActionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    githubOwnedAllowed,
+                    verifiedAllowed,
+                    patternsAllowed,
+                    options,
+                )
         }
 
         /**
-         * Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+         * Gets the settings for self-hosted runners for an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+         * fine-grained permission to use this endpoint.
          */
         suspend fun getSelfHostedRunnersPermissionsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SelfHostedRunnersSettings> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+         * Sets the settings for self-hosted runners for an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+         * fine-grained permission to use this endpoint.
          */
         suspend fun setSelfHostedRunnersPermissionsOrganization(
             org: String,
-            enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
-            options: RequestOptions? = null
+            enabledRepositories:
+                ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                enabledRepositories,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    enabledRepositories,
+                    options,
+                )
         }
 
         /**
-         * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
-         * to use this endpoint.
+         * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth
+         * app tokens and personal access tokens (classic) need the `admin:org` scope or the
+         * "Actions policies" fine-grained permission to use this endpoint.
          */
         suspend fun listSelectedRepositoriesSelfHostedRunnersOrganization(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
-         * to use this endpoint.
+         * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth
+         * app tokens and personal access tokens (classic) need the `admin:org` scope or the
+         * "Actions policies" fine-grained permission to use this endpoint.
          */
         suspend fun setSelectedRepositoriesSelfHostedRunnersOrganization(
             org: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to the list of repositories that are allowed to use self-hosted runners in an organization.
-         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
-         * fine-grained permission to use this endpoint.
+         * Adds a repository to the list of repositories that are allowed to use self-hosted runners
+         * in an organization. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
          */
         suspend fun enableSelectedRepositorySelfHostedRunnersOrganization(
             org: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsEnableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsEnableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from the list of repositories that are allowed to use self-hosted runners in an
-         * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the
-         * "Actions policies" fine-grained permission to use this endpoint.
+         * Removes a repository from the list of repositories that are allowed to use self-hosted
+         * runners in an organization. OAuth app tokens and personal access tokens (classic) need
+         * the `admin:org` scope or the "Actions policies" fine-grained permission to use this
+         * endpoint.
          */
         suspend fun disableSelectedRepositorySelfHostedRunnersOrganization(
             org: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDisableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDisableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an
-         * organization, as well as whether GitHub Actions can submit approving pull request reviews. For more
-         * information, see "Setting the permissions of the GITHUB_TOKEN for your organization." OAuth tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running
+         * workflows in an organization, as well as whether GitHub Actions can submit approving pull
+         * request reviews. For more information, see "Setting the permissions of the GITHUB_TOKEN
+         * for your organization." OAuth tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun getGithubActionsDefaultWorkflowPermissionsOrganization(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsGetDefaultWorkflowPermissions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an
-         * organization, and sets if GitHub Actions can submit approving pull request reviews. For more information, see
-         * "Setting the permissions of the GITHUB_TOKEN for your organization." OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running
+         * workflows in an organization, and sets if GitHub Actions can submit approving pull
+         * request reviews. For more information, see "Setting the permissions of the GITHUB_TOKEN
+         * for your organization." OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun setGithubActionsDefaultWorkflowPermissionsOrganization(
             org: String,
             defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
             canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                defaultWorkflowPermissions,
-                canApprovePullRequestReviews,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    defaultWorkflowPermissions,
+                    canApprovePullRequestReviews,
+                    options,
+                )
         }
 
         /**
-         * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at
-         * higher levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+         * Lists Actions policies configured for an organization. Set `has_parents` to include
+         * policies configured at higher levels that apply to the organization, and use `page` and
+         * `per_page` to paginate the results.
          *
          * List all Actions policies for an organization.
          */
@@ -6495,21 +7068,24 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             page: Long? = null,
             hasParents: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetOrgActionsPoliciesResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPoliciesWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                hasParents,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetOrgActionsPoliciesResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetOrgActionsPoliciesWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    hasParents,
+                    options,
+                )
         }
 
         /**
-         * Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing
-         * an explicit condition.
+         * Create an Actions policy for an organization. Omitting `workflow_path` targets all
+         * workflows without storing an explicit condition.
          */
         suspend fun createOrgActionsPolicy(
             org: String,
@@ -6517,38 +7093,38 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement: RepositoryRuleEnforcement,
             conditions: ActionsPolicyOrgConditions? = null,
             rules: List<ActionsRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateOrgActionsPolicyWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                enforcement,
-                conditions,
-                rules,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateOrgActionsPolicyWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    enforcement,
+                    conditions,
+                    rules,
+                    options,
+                )
         }
 
-        /**
-         * Get a specific Actions policy for an organization.
-         */
+        /** Get a specific Actions policy for an organization. */
         suspend fun getOrgActionsPolicy(
             org: String,
             policyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetOrgActionsPolicyWithRawResponse(
-                clientConfig,
-                org,
-                policyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetOrgActionsPolicyWithRawResponse(
+                    clientConfig,
+                    org,
+                    policyId,
+                    options,
+                )
         }
 
         /**
-         * Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing
-         * workflow targeting.
+         * Update an Actions policy for an organization. Omitting `workflow_path` preserves the
+         * policy's existing workflow targeting.
          */
         suspend fun updateOrgActionsPolicy(
             org: String,
@@ -6557,63 +7133,69 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement: RepositoryRuleEnforcement? = null,
             conditions: ActionsPolicyOrgConditions? = null,
             rules: List<ActionsRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateOrgActionsPolicyWithRawResponse(
-                clientConfig,
-                org,
-                policyId,
-                name,
-                enforcement,
-                conditions,
-                rules,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateOrgActionsPolicyWithRawResponse(
+                    clientConfig,
+                    org,
+                    policyId,
+                    name,
+                    enforcement,
+                    conditions,
+                    rules,
+                    options,
+                )
         }
 
         /**
-         * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and
-         * policy to remove; the policy must belong to that organization.
+         * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the
+         * organization and policy to remove; the policy must belong to that organization.
          *
          * Delete an Actions policy for an organization.
          */
         suspend fun deleteOrgActionsPolicy(
             org: String,
             policyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgActionsPolicyWithRawResponse(
-                clientConfig,
-                org,
-                policyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteOrgActionsPolicyWithRawResponse(
+                    clientConfig,
+                    org,
+                    policyId,
+                    options,
+                )
         }
 
         /**
-         * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-         * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists all self-hosted runner groups configured in an organization and inherited from an
+         * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          */
         suspend fun listSelfHostedRunnerGroupsForOrg(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
             visibleToRepository: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnerGroupsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                visibleToRepository,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelfHostedRunnerGroupsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    visibleToRepository,
+                    options,
+                )
         }
 
         /**
-         * Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic)
-         * need the `admin:org` scope to use this endpoint.
+         * Creates a new self-hosted runner group for an organization. OAuth tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun createSelfHostedRunnerGroupForOrg(
             org: String,
@@ -6625,43 +7207,46 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             restrictedToWorkflows: Boolean? = null,
             selectedWorkflows: List<String>? = null,
             networkConfigurationId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RunnerGroupsOrg> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateSelfHostedRunnerGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                visibility,
-                selectedRepositoryIds,
-                runners,
-                allowsPublicRepositories,
-                restrictedToWorkflows,
-                selectedWorkflows,
-                networkConfigurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateSelfHostedRunnerGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    visibility,
+                    selectedRepositoryIds,
+                    runners,
+                    allowsPublicRepositories,
+                    restrictedToWorkflows,
+                    selectedWorkflows,
+                    networkConfigurationId,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Gets a specific self-hosted runner group for an organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun getSelfHostedRunnerGroupForOrg(
             org: String,
             runnerGroupId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RunnerGroupsOrg> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetSelfHostedRunnerGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    options,
+                )
         }
 
         /**
-         * Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Updates the `name` and `visibility` of a self-hosted runner group in an organization.
+         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+         * this endpoint.
          */
         suspend fun updateSelfHostedRunnerGroupForOrg(
             org: String,
@@ -6672,284 +7257,315 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             restrictedToWorkflows: Boolean? = null,
             selectedWorkflows: List<String>? = null,
             networkConfigurationId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RunnerGroupsOrg> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateSelfHostedRunnerGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                name,
-                visibility,
-                allowsPublicRepositories,
-                restrictedToWorkflows,
-                selectedWorkflows,
-                networkConfigurationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateSelfHostedRunnerGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    name,
+                    visibility,
+                    allowsPublicRepositories,
+                    restrictedToWorkflows,
+                    selectedWorkflows,
+                    networkConfigurationId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic)
-         * need the `admin:org` scope to use this endpoint.
+         * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun deleteSelfHostedRunnerGroupFromOrg(
             org: String,
             runnerGroupId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerGroupFromOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteSelfHostedRunnerGroupFromOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    options,
+                )
         }
 
         /**
-         * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listGithubHostedRunnersInGroupForOrg(
             org: String,
             runnerGroupId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListGithubHostedRunnersInGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListGithubHostedRunnersInGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app
-         * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists the repositories with access to a self-hosted runner group configured in an
+         * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          */
         suspend fun listRepoAccessToSelfHostedRunnerGroupInOrg(
             org: String,
             runnerGroupId: Long,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces the list of repositories that have access to a self-hosted runner group configured in an
-         * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Replaces the list of repositories that have access to a self-hosted runner group
+         * configured in an organization. OAuth app tokens and personal access tokens (classic) need
+         * the `admin:org` scope to use this endpoint.
          */
         suspend fun setRepoAccessToSelfHostedRunnerGroupInOrg(
             org: String,
             runnerGroupId: Long,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group
-         * must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
-         * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Adds a repository to the list of repositories that can access a self-hosted runner group.
+         * The runner group must have `visibility` set to `selected`. For more information, see
+         * "Create a self-hosted runner group for an organization." OAuth tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun addRepoAccessToSelfHostedRunnerGroupInOrg(
             org: String,
             runnerGroupId: Long,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from the list of selected repositories that can access a self-hosted runner group. The
-         * runner group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner
-         * group for an organization." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
-         * to use this endpoint.
+         * Removes a repository from the list of selected repositories that can access a self-hosted
+         * runner group. The runner group must have `visibility` set to `selected`. For more
+         * information, see "Create a self-hosted runner group for an organization." OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * endpoint.
          */
         suspend fun removeRepoAccessToSelfHostedRunnerGroupInOrg(
             org: String,
             runnerGroupId: Long,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listSelfHostedRunnersInGroupForOrg(
             org: String,
             runnerGroupId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersInGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelfHostedRunnersInGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Replaces the list of self-hosted runners that are part of an organization runner group.
+         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+         * this endpoint.
          */
         suspend fun setSelfHostedRunnersInGroupForOrg(
             org: String,
             runnerGroupId: Long,
             runners: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelfHostedRunnersInGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                runners,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelfHostedRunnersInGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    runners,
+                    options,
+                )
         }
 
         /**
-         * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens
+         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun addSelfHostedRunnerToGroupForOrg(
             org: String,
             runnerGroupId: Long,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddSelfHostedRunnerToGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddSelfHostedRunnerToGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the
-         * default group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Removes a self-hosted runner from a group configured in an organization. The runner is
+         * then returned to the default group. OAuth app tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint.
          */
         suspend fun removeSelfHostedRunnerFromGroupForOrg(
             org: String,
             runnerGroupId: Long,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveSelfHostedRunnerFromGroupForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerGroupId,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveSelfHostedRunnerFromGroupForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to
-         * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all self-hosted runners configured in an organization. Authenticated users must
+         * have admin access to the organization to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also required.
          */
         suspend fun listSelfHostedRunnersForOrg(
             org: String,
             name: String? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForOrgWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelfHostedRunnersForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version
-         * and the dates when registration and runtime support will end. Authenticated users must have admin access to
-         * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `admin:org` scope to use this endpoint.
+         * Gets the end-of-life schedule for a specific runner version in an organization. Returns
+         * the runner version and the dates when registration and runtime support will end.
+         * Authenticated users must have admin access to the organization to use this endpoint.
+         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+         * this endpoint.
          */
         suspend fun getRunnerVersionDeprecationForOrg(
             org: String,
             version: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForOrgResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetRunnerVersionDeprecationForOrgWithRawResponse(
-                clientConfig,
-                org,
-                version,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetRunnerVersionDeprecationForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    version,
+                    options,
+                )
         }
 
         /**
-         * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-         * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-         * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists binaries for the runner application that you can download and run. Authenticated
+         * users must have admin access to the organization to use this endpoint. OAuth app tokens
+         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If
+         * the repository is private, the `repo` scope is also required.
          */
         suspend fun listRunnerApplicationsForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RunnerApplication>> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRunnerApplicationsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRunnerApplicationsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Generates a configuration that can be passed to the runner application at startup. The authenticated user
-         * must have admin access to the organization. OAuth tokens and personal access tokens (classic) need
-         * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Generates a configuration that can be passed to the runner application at startup. The
+         * authenticated user must have admin access to the organization. OAuth tokens and personal
+         * access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository
+         * is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun generateRunnerJitconfigForOrg(
             org: String,
@@ -6957,254 +7573,279 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runnerGroupId: Long,
             labels: List<String>,
             workFolder: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerJitconfig> {
-            return dev.octri.showcase.github.methods.Actions.actionsGenerateRunnerJitconfigForOrgWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                runnerGroupId,
-                labels,
-                workFolder,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGenerateRunnerJitconfigForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    runnerGroupId,
+                    labels,
+                    workFolder,
+                    options,
+                )
         }
 
         /**
-         * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you
-         * can replace `TOKEN` in the following example with the registration token provided by this endpoint to
-         * configure your self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users
-         * must have admin access to the organization to use this endpoint. OAuth tokens and personal access tokens
-         * (classic) need the`admin:org` scope to use this endpoint.…
+         * Returns a token that you can pass to the `config` script. The token expires after one
+         * hour. For example, you can replace `TOKEN` in the following example with the registration
+         * token provided by this endpoint to configure your self-hosted runner: ``` ./config.sh
+         * --url github.com --token TOKEN ``` Authenticated users must have admin access to the
+         * organization to use this endpoint. OAuth tokens and personal access tokens (classic) need
+         * the`admin:org` scope to use this endpoint.…
          */
         suspend fun createRegistrationTokenForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AuthenticationToken> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRegistrationTokenForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRegistrationTokenForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization.
-         * The token expires after one hour. For example, you can replace `TOKEN` in the following example with the
-         * registration token provided by this endpoint to remove your self-hosted runner from an organization: ```
-         * ./config.sh remove --token TOKEN ``` Authenticated users must have admin access to the organization to use
-         * this endpoint. OAuth tokens and personal access…
+         * Returns a token that you can pass to the `config` script to remove a self-hosted runner
+         * from an organization. The token expires after one hour. For example, you can replace
+         * `TOKEN` in the following example with the registration token provided by this endpoint to
+         * remove your self-hosted runner from an organization: ``` ./config.sh remove --token
+         * TOKEN ``` Authenticated users must have admin access to the organization to use this
+         * endpoint. OAuth tokens and personal access…
          */
         suspend fun createRemoveTokenForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AuthenticationToken> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRemoveTokenForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRemoveTokenForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access
-         * to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+         * Gets a specific self-hosted runner configured in an organization. Authenticated users
+         * must have admin access to the organization to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also required.
          */
         suspend fun getSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Runner> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely
-         * remove the runner when the machine you were using no longer exists. Authenticated users must have admin
-         * access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need
-         * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Forces the removal of a self-hosted runner from an organization. You can use this
+         * endpoint to completely remove the runner when the machine you were using no longer
+         * exists. Authenticated users must have admin access to the organization to use this
+         * endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to
+         * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteSelfHostedRunnerFromOrg(
             org: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerFromOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteSelfHostedRunnerFromOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin
-         * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-         * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all labels for a self-hosted runner configured in an organization. Authenticated
+         * users must have admin access to the organization to use this endpoint. OAuth app tokens
+         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If
+         * the repository is private, the `repo` scope is also required.
          */
         suspend fun listLabelsForSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsListLabelsForSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListLabelsForSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin
-         * access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
-         * `admin:org` scope to use this endpoint.
+         * Adds custom labels to a self-hosted runner configured in an organization. Authenticated
+         * users must have admin access to the organization to use this endpoint. OAuth tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun addCustomLabelsToSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
             labels: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddCustomLabelsToSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                labels,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddCustomLabelsToSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    labels,
+                    options,
+                )
         }
 
         /**
-         * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured
-         * in an organization. Authenticated users must have admin access to the organization to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-         * repository is private, the `repo` scope is also required.
+         * Remove all previous custom labels and set the new custom labels for a specific
+         * self-hosted runner configured in an organization. Authenticated users must have admin
+         * access to the organization to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+         * private, the `repo` scope is also required.
          */
         suspend fun setCustomLabelsForSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
             labels: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetCustomLabelsForSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                labels,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetCustomLabelsForSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    labels,
+                    options,
+                )
         }
 
         /**
-         * Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining
-         * read-only labels from the runner. Authenticated users must have admin access to the organization to use this
-         * endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also required.
+         * Remove all custom labels from a self-hosted runner configured in an organization. Returns
+         * the remaining read-only labels from the runner. Authenticated users must have admin
+         * access to the organization to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+         * private, the `repo` scope is also required.
          */
         suspend fun removeAllCustomLabelsFromSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabelsReadonly> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels
-         * from the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the
-         * runner. Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens
-         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, the `repo` scope is also required.
+         * Remove a custom label from a self-hosted runner configured in an organization. Returns
+         * the remaining labels from the runner. This endpoint returns a `404 Not Found` status if
+         * the custom label is not present on the runner. Authenticated users must have admin access
+         * to the organization to use this endpoint. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+         * the `repo` scope is also required.
          */
         suspend fun removeCustomLabelFromSelfHostedRunnerForOrg(
             org: String,
             runnerId: Long,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveCustomLabelFromSelfHostedRunnerForOrgWithRawResponse(
-                clientConfig,
-                org,
-                runnerId,
-                name,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveCustomLabelFromSelfHostedRunnerForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    runnerId,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
-         * must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, the `repo` scope is also required.
+         * Lists all secrets available in an organization without revealing their encrypted values.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint. If the repository is private, the `repo` scope is also
+         * required.
          */
         suspend fun listOrgSecrets(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListOrgSecretsResponse> {
             return dev.octri.showcase.github.methods.Actions.actionsListOrgSecretsWithRawResponse(
                 clientConfig,
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. The authenticated user must have collaborator access to a repository to create, update, or
-         * read secrets. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this
-         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. The authenticated user must have collaborator
+         * access to a repository to create, update, or read secrets. OAuth tokens and personal
+         * access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository
+         * is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
-        suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): SdkResponse<ActionsPublicKey> {
+        suspend fun getOrgPublicKey(
+            org: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ActionsPublicKey> {
             return dev.octri.showcase.github.methods.Actions.actionsGetOrgPublicKeyWithRawResponse(
                 clientConfig,
                 org,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-         * collaborator access to a repository to create, update, or read secrets OAuth tokens and personal access
-         * tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens
-         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a single organization secret without revealing its encrypted value. The
+         * authenticated user must have collaborator access to a repository to create, update, or
+         * read secrets OAuth tokens and personal access tokens (classic) need the`admin:org` scope
+         * to use this endpoint. If the repository is private, OAuth tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationActionsSecret> {
             return dev.octri.showcase.github.methods.Actions.actionsGetOrgSecretWithRawResponse(
                 clientConfig,
                 org,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For
-         * more information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator
-         * access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic)
-         * need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use…
+         * Creates or updates an organization secret with an encrypted value. Encrypt your secret
+         * using LibSodium. For more information, see "Encrypting secrets for the REST API."
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth tokens and personal access tokens (classic) need the`admin:org` scope
+         * to use this endpoint. If the repository is private, OAuth tokens and personal access
+         * tokens (classic) need the `repo` scope to use…
          */
         suspend fun createOrUpdateOrgSecret(
             org: String,
@@ -7213,163 +7854,178 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             keyId: String,
             visibility: ActionsCreateOrUpdateOrgSecretVisibilityEnum,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                encryptedValue,
-                keyId,
-                visibility,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateOrUpdateOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    visibility,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access
-         * to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-         * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Deletes a secret in an organization using the secret name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+         * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun deleteOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgSecretWithRawResponse(
                 clientConfig,
                 org,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set
-         * to `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-         * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all repositories that have been selected when the `visibility` for repository
+         * access to a secret is set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read secrets. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also required.
          */
         suspend fun listSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgSecretResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgSecretResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
-         * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
-         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
-         * `repo` scope is also required.
+         * Replaces all repositories for an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. Authenticated users must have collaborator access to a repository to
+         * create, update, or read secrets. OAuth app tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
+         * scope is also required.
          */
         suspend fun setSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-         * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository.
-         * OAuth tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo` scope for
-         * private repositories.
+         * Adds a repository to an organization secret's selected repository list. Use this
+         * operation when the secret's `visibility` is set to `selected`; the authenticated user
+         * must have collaborator access to the repository. OAuth tokens and personal access tokens
+         * (classic) need the `admin:org` scope, plus the `repo` scope for private repositories.
          *
-         * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`.
-         * For more information about setting the visibility, see Create or update an organization secret. Authenticated
-         * users must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, OAuth tokens and personal access tokens…
+         * Adds a repository to an organization secret when the `visibility` for repository access
+         * is set to `selected`. For more information about setting the visibility, see Create or
+         * update an organization secret. Authenticated users must have collaborator access to a
+         * repository to create, update, or read secrets. OAuth tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+         * OAuth tokens and personal access tokens…
          */
         suspend fun addSelectedRepoToOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddSelectedRepoToOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddSelectedRepoToOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization secret's selected repository list. Use this operation when the
-         * secret's `visibility` is set to `selected`; the authenticated user must have collaborator access to the
-         * repository. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo`
-         * scope for private repositories.
+         * Removes a repository from an organization secret's selected repository list. Use this
+         * operation when the secret's `visibility` is set to `selected`; the authenticated user
+         * must have collaborator access to the repository. OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope, plus the `repo` scope for private
+         * repositories.
          *
-         * Removes a repository from an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
-         * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
-         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
-         * `repo` scope is also required.
+         * Removes a repository from an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. Authenticated users must have collaborator access to a repository to
+         * create, update, or read secrets. OAuth app tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
+         * scope is also required.
          */
         suspend fun removeSelectedRepoFromOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveSelectedRepoFromOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveSelectedRepoFromOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists all organization variables. Authenticated users must have collaborator access to a repository to
-         * create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-         * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all organization variables. Authenticated users must have collaborator access to a
+         * repository to create, update, or read variables. OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+         * private, the `repo` scope is also required.
          */
         suspend fun listOrgVariables(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListOrgVariablesResponse> {
             return dev.octri.showcase.github.methods.Actions.actionsListOrgVariablesWithRawResponse(
                 clientConfig,
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users
-         * must have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
-         * access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Creates an organization variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth tokens and personal access tokens (classic) need the`admin:org`
+         * scope to use this endpoint. If the repository is private, OAuth tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun createOrgVariable(
             org: String,
@@ -7377,43 +8033,46 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             value: String,
             visibility: ActionsCreateOrgVariableVisibilityEnum,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                value,
-                visibility,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    value,
+                    visibility,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific variable in an organization. The authenticated user must have collaborator access to a
-         * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need
-         * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a specific variable in an organization. The authenticated user must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If
+         * the repository is private, OAuth tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun getOrgVariable(
             org: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationActionsVariable> {
             return dev.octri.showcase.github.methods.Actions.actionsGetOrgVariableWithRawResponse(
                 clientConfig,
                 org,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users
-         * must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, the `repo` scope is also required.
+         * Updates an organization variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+         * also required.
          */
         suspend fun updateOrgVariable(
             org: String,
@@ -7422,138 +8081,157 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             value: String? = null,
             visibility: ActionsUpdateOrgVariableVisibilityEnum? = null,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                name2,
-                value,
-                visibility,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    name2,
+                    value,
+                    visibility,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes an organization variable using the variable name. Authenticated users must have collaborator access
-         * to a repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need
-         * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Deletes an organization variable using the variable name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If
+         * the repository is private, OAuth tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
-        suspend fun deleteOrgVariable(org: String, name: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                options
-            )
+        suspend fun deleteOrgVariable(
+            org: String,
+            name: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Lists all repositories that can access an organization variable that is available to selected repositories.
-         * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
-         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-         * repository is private, the `repo` scope is also required.
+         * Lists all repositories that can access an organization variable that is available to
+         * selected repositories. Authenticated users must have collaborator access to a repository
+         * to create, update, or read variables. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+         * the `repo` scope is also required.
          */
         suspend fun listSelectedReposForOrgVariable(
             org: String,
             name: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgVariableResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelectedReposForOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelectedReposForOrgVariableResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelectedReposForOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization variable that is available to selected repositories.
-         * Organization variables that are available to selected repositories have their `visibility` field set to
-         * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-         * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also…
+         * Replaces all repositories for an organization variable that is available to selected
+         * repositories. Organization variables that are available to selected repositories have
+         * their `visibility` field set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read variables. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also…
          */
         suspend fun setSelectedReposForOrgVariable(
             org: String,
             name: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetSelectedReposForOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetSelectedReposForOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization variable configured for selected repositories. Use `name` and
-         * `repository_id` to identify the variable and repository to include; the variable must have `visibility` set
-         * to `selected`. The authenticated user must have collaborator access to the repository, and the token must
-         * have the required organization scope.
+         * Adds a repository to an organization variable configured for selected repositories. Use
+         * `name` and `repository_id` to identify the variable and repository to include; the
+         * variable must have `visibility` set to `selected`. The authenticated user must have
+         * collaborator access to the repository, and the token must have the required organization
+         * scope.
          *
-         * Adds a repository to an organization variable that is available to selected repositories. Organization
-         * variables that are available to selected repositories have their `visibility` field set to `selected`.
-         * Authenticated users must have collaborator access to a repository to create, update, or read secrets. OAuth
-         * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-         * repository is private, OAuth tokens and personal access tokens…
+         * Adds a repository to an organization variable that is available to selected repositories.
+         * Organization variables that are available to selected repositories have their
+         * `visibility` field set to `selected`. Authenticated users must have collaborator access
+         * to a repository to create, update, or read secrets. OAuth tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+         * private, OAuth tokens and personal access tokens…
          */
         suspend fun addSelectedRepoToOrgVariable(
             org: String,
             name: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddSelectedRepoToOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddSelectedRepoToOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization variable configured for selected repositories. Use `name` and
-         * `repository_id` to identify the variable and repository to remove; the variable must have `visibility` set to
-         * `selected`. The authenticated user must have collaborator access to the repository, and the token must have
-         * the required organization scope.
+         * Removes a repository from an organization variable configured for selected repositories.
+         * Use `name` and `repository_id` to identify the variable and repository to remove; the
+         * variable must have `visibility` set to `selected`. The authenticated user must have
+         * collaborator access to the repository, and the token must have the required organization
+         * scope.
          *
-         * Removes a repository from an organization variable that is available to selected repositories. Organization
-         * variables that are available to selected repositories have their `visibility` field set to `selected`.
-         * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
-         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * Removes a repository from an organization variable that is available to selected
+         * repositories. Organization variables that are available to selected repositories have
+         * their `visibility` field set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read variables. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
          * repository is private, the `repo` scope is also…
          */
         suspend fun removeSelectedRepoFromOrgVariable(
             org: String,
             name: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveSelectedRepoFromOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveSelectedRepoFromOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-         * repository.
+         * Lists all artifacts for a repository. Anyone with read access to the repository can use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun listArtifactsForRepo(
             owner: String,
@@ -7561,74 +8239,78 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             page: Long? = null,
             name: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListArtifactsForRepoResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListArtifactsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                name,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListArtifactsForRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListArtifactsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint.
-         * If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Gets a specific artifact for a workflow run. Anyone with read access to the repository
+         * can use this endpoint. If the repository is private, OAuth tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getArtifact(
             owner: String,
             repo: String,
             artifactId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Artifact> {
             return dev.octri.showcase.github.methods.Actions.actionsGetArtifactWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 artifactId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun deleteArtifact(
             owner: String,
             repo: String,
             artifactId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Actions.actionsDeleteArtifactWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 artifactId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`,
-         * `repo`, and `artifact_id` to identify the repository and artifact; the download URL expires after one minute.
-         * Send `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo`
-         * scope.
+         * Retrieves a short-lived redirect URL for downloading an artifact archive from a
+         * repository. Use `owner`, `repo`, and `artifact_id` to identify the repository and
+         * artifact; the download URL expires after one minute. Send `archive_format` as `zip`, and
+         * use an OAuth token or personal access token (classic) with the `repo` scope.
          *
-         * Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute. Look for
-         * `Location:` in the response header to find the URL for the download. The `:archive_format` must be `zip`.
-         * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a redirect URL to download an archive for a repository. This URL expires after 1
+         * minute. Look for `Location:` in the response header to find the URL for the download. The
+         * `:archive_format` must be `zip`. OAuth tokens and personal access tokens (classic) need
+         * the `repo` scope to use this endpoint.
          */
         suspend fun downloadArtifact(
             owner: String,
             repo: String,
             artifactId: Long,
             archiveFormat: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
             return dev.octri.showcase.github.methods.Actions.actionsDownloadArtifactWithRawResponse(
                 clientConfig,
@@ -7636,108 +8318,116 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 artifactId,
                 archiveFormat,
-                options
+                options,
             )
         }
 
         /**
-         * Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
-         * for, if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens
-         * (classic) need the `admin:repository` scope to use this endpoint.
+         * Gets GitHub Actions cache retention limit for a repository. This determines how long
+         * caches will be retained for, if not manually removed or evicted due to size constraints.
+         * OAuth tokens and personal access tokens (classic) need the `admin:repository` scope to
+         * use this endpoint.
          */
         suspend fun getActionsCacheRetentionLimitForRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheRetentionLimitForRepository> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheRetentionLimitForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheRetentionLimitForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
-         * for, if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens
-         * (classic) need the `admin:repository` scope to use this endpoint.
+         * Sets GitHub Actions cache retention limit for a repository. This determines how long
+         * caches will be retained for, if not manually removed or evicted due to size constraints.
+         * OAuth tokens and personal access tokens (classic) need the `admin:repository` scope to
+         * use this endpoint.
          */
         suspend fun setActionsCacheRetentionLimitForRepository(
             owner: String,
             repo: String,
             maxCacheRetentionDays: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheRetentionLimitForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                maxCacheRetentionDays,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheRetentionLimitForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    maxCacheRetentionDays,
+                    options,
+                )
         }
 
         /**
-         * Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can
-         * be stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the
-         * `admin:repository` scope to use this endpoint.
+         * Gets GitHub Actions cache storage limit for a repository. This determines the maximum
+         * size of caches that can be stored before eviction occurs. OAuth tokens and personal
+         * access tokens (classic) need the `admin:repository` scope to use this endpoint.
          */
         suspend fun getActionsCacheStorageLimitForRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheStorageLimitForRepository> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheStorageLimitForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheStorageLimitForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can
-         * be stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the
-         * `admin:repository` scope to use this endpoint.
+         * Sets GitHub Actions cache storage limit for a repository. This determines the maximum
+         * size of caches that can be stored before eviction occurs. OAuth tokens and personal
+         * access tokens (classic) need the `admin:repository` scope to use this endpoint.
          */
         suspend fun setActionsCacheStorageLimitForRepository(
             owner: String,
             repo: String,
             maxCacheSizeGb: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetActionsCacheStorageLimitForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                maxCacheSizeGb,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetActionsCacheStorageLimitForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    maxCacheSizeGb,
+                    options,
+                )
         }
 
         /**
-         * Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately
-         * every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone
-         * with read access to the repository can use this endpoint. If the repository is private, OAuth tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets GitHub Actions cache usage for a repository. The data fetched using this API is
+         * refreshed approximately every 5 minutes, so values returned from this endpoint may take
+         * at least 5 minutes to get updated. Anyone with read access to the repository can use this
+         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun getActionsCacheUsage(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheUsageByRepository> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheUsageWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheUsageWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getActionsCacheList(
             owner: String,
@@ -7748,90 +8438,97 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             key: String? = null,
             sort: ActionsGetActionsCacheListSort? = null,
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheList> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetActionsCacheListWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                ref,
-                key,
-                sort,
-                direction,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetActionsCacheListWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    ref,
+                    key,
+                    sort,
+                    direction,
+                    options,
+                )
         }
 
         /**
-         * Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all
-         * caches that match the provided key are deleted, but you can optionally provide a Git ref to restrict
-         * deletions to caches that match both the provided key and the Git ref. OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Deletes one or more GitHub Actions caches for a repository, using a complete cache key.
+         * By default, all caches that match the provided key are deleted, but you can optionally
+         * provide a Git ref to restrict deletions to caches that match both the provided key and
+         * the Git ref. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun deleteActionsCacheByKey(
             owner: String,
             repo: String,
             key: String,
             ref: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsCacheList> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteActionsCacheByKeyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                key,
-                ref,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteActionsCacheByKeyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    key,
+                    ref,
+                    options,
+                )
         }
 
         /**
-         * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteActionsCacheById(
             owner: String,
             repo: String,
             cacheId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteActionsCacheByIdWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                cacheId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteActionsCacheByIdWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    cacheId,
+                    options,
+                )
         }
 
         /**
-         * Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint with a private repository.
+         * Lists the active concurrency groups for a repository. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint with a private
+         * repository.
          */
         suspend fun listConcurrencyGroupsForRepository(
             owner: String,
             repo: String,
             perPage: Long? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConcurrencyGroupList> {
-            return dev.octri.showcase.github.methods.Actions.actionsListConcurrencyGroupsForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListConcurrencyGroupsForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific concurrency group for a repository, including all instances in the group's queue. Returns 404
-         * if the group is inactive or does not exist. Optionally, pass `ahead_of_run` or `ahead_of_job` to filter the
-         * results to only the items ahead of the specified workflow run or job in the queue, plus the specified item
-         * itself (returned as the last element). This is useful for determining what is blocking a particular run or
+         * Gets a specific concurrency group for a repository, including all instances in the
+         * group's queue. Returns 404 if the group is inactive or does not exist. Optionally, pass
+         * `ahead_of_run` or `ahead_of_job` to filter the results to only the items ahead of the
+         * specified workflow run or job in the queue, plus the specified item itself (returned as
+         * the last element). This is useful for determining what is blocking a particular run or
          * job. Returns 422 if the specified run or job is…
          */
         suspend fun getConcurrencyGroupForRepository(
@@ -7840,63 +8537,67 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             concurrencyGroupName: String,
             aheadOfRun: Long? = null,
             aheadOfJob: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConcurrencyGroup> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetConcurrencyGroupForRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                concurrencyGroupName,
-                aheadOfRun,
-                aheadOfJob,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetConcurrencyGroupForRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    concurrencyGroupName,
+                    aheadOfRun,
+                    aheadOfJob,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If
-         * the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Gets a specific job in a workflow run. Anyone with read access to the repository can use
+         * this endpoint. If the repository is private, OAuth tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getJobForWorkflowRun(
             owner: String,
             repo: String,
             jobId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Job> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetJobForWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                jobId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetJobForWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    jobId,
+                    options,
+                )
         }
 
         /**
-         * Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1
-         * minute. Look for `Location:` in the response header to find the URL for the download. Anyone with read access
-         * to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a redirect URL to download a plain text file of logs for a workflow job. This link
+         * expires after 1 minute. Look for `Location:` in the response header to find the URL for
+         * the download. Anyone with read access to the repository can use this endpoint. If the
+         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun downloadJobLogsForWorkflowRun(
             owner: String,
             repo: String,
             jobId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Actions.actionsDownloadJobLogsForWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                jobId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDownloadJobLogsForWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    jobId,
+                    options,
+                )
         }
 
         /**
-         * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun reRunJobForWorkflowRun(
             owner: String,
@@ -7904,24 +8605,26 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             jobId: Long,
             enableDebugLogging: Boolean? = null,
             enableDebugger: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsReRunJobForWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                jobId,
-                enableDebugLogging,
-                enableDebugger,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsReRunJobForWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    jobId,
+                    enableDebugLogging,
+                    enableDebugger,
+                    options,
+                )
         }
 
         /**
-         * Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link
-         * expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. This
-         * endpoint is intended for selective retrieval of one step. To download complete job logs, use the job logs
-         * endpoint. Anyone with read access to the repository can use this endpoint. If the repository is private,
+         * Gets a redirect URL to download a plain text file of logs for a specific step of a
+         * workflow job. This link expires after 1 minute. Look for `Location:` in the response
+         * header to find the URL for the download. This endpoint is intended for selective
+         * retrieval of one step. To download complete job logs, use the job logs endpoint. Anyone
+         * with read access to the repository can use this endpoint. If the repository is private,
          * OAuth tokens and personal access tokens (classic) need…
          */
         suspend fun downloadStepLogsForWorkflowRunJob(
@@ -7929,39 +8632,41 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             repo: String,
             jobId: Long,
             stepNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Actions.actionsDownloadStepLogsForWorkflowRunJobWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                jobId,
-                stepNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDownloadStepLogsForWorkflowRunJobWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    jobId,
+                    stepNumber,
+                    options,
+                )
         }
 
         /**
-         * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getCustomOidcSubClaimForRepo(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OidcCustomSubRepo> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetCustomOidcSubClaimForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetCustomOidcSubClaimForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for
-         * a repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint.
+         * Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect
+         * (OIDC) subject claim for a repository. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun setCustomOidcSubClaimForRepo(
             owner: String,
@@ -7969,85 +8674,95 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             useDefault: Boolean,
             includeClaimKeys: List<String>? = null,
             useImmutableSubject: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetCustomOidcSubClaimForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                useDefault,
-                includeClaimKeys,
-                useImmutableSubject,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetCustomOidcSubClaimForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    useDefault,
+                    includeClaimKeys,
+                    useImmutableSubject,
+                    options,
+                )
         }
 
         /**
-         * Lists all organization secrets shared with a repository without revealing their encrypted values.
-         * Authenticated users must have collaborator access to a repository to create, update, or read secrets. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all organization secrets shared with a repository without revealing their encrypted
+         * values. Authenticated users must have collaborator access to a repository to create,
+         * update, or read secrets. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun listRepoOrganizationSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationSecretsResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationSecretsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRepoOrganizationSecretsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Lists all organization variables shared with a repository. Authenticated users must have collaborator access
-         * to a repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Lists all organization variables shared with a repository. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listRepoOrganizationVariables(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationVariablesResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRepoOrganizationVariablesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListRepoOrganizationVariablesResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRepoOrganizationVariablesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and
-         * the actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets the GitHub Actions permissions policy for a repository, including whether GitHub
+         * Actions is enabled and the actions and reusable workflows allowed to run in the
+         * repository. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun getGithubActionsPermissionsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRepositoryPermissions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetGithubActionsPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions and reusable
-         * workflows in the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-         * use this endpoint.
+         * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed
+         * actions and reusable workflows in the repository. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun setGithubActionsPermissionsRepository(
             owner: String,
@@ -8055,155 +8770,169 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enabled: ActionsEnabled,
             allowedActions: AllowedActions? = null,
             shaPinningRequired: ShaPinningRequired? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                enabled,
-                allowedActions,
-                shaPinningRequired,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetGithubActionsPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    enabled,
+                    allowedActions,
+                    shaPinningRequired,
+                    options,
+                )
         }
 
         /**
-         * Gets the level of access that workflows outside of the repository have to actions and reusable workflows in
-         * the repository. This endpoint only applies to private repositories. For more information, see "Allowing
-         * access to components in a private repository." OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Gets the level of access that workflows outside of the repository have to actions and
+         * reusable workflows in the repository. This endpoint only applies to private repositories.
+         * For more information, see "Allowing access to components in a private repository." OAuth
+         * app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun getWorkflowAccessToRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsWorkflowAccessToRepository> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowAccessToRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetWorkflowAccessToRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the level of access that workflows outside of the repository have to actions and reusable workflows in
-         * the repository. This endpoint only applies to private repositories. For more information, see "Allowing
-         * access to components in a private repository". OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Sets the level of access that workflows outside of the repository have to actions and
+         * reusable workflows in the repository. This endpoint only applies to private repositories.
+         * For more information, see "Allowing access to components in a private repository". OAuth
+         * app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun setWorkflowAccessToRepository(
             owner: String,
             repo: String,
             accessLevel: ActionsWorkflowAccessToRepositoryAccessLevelEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetWorkflowAccessToRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                accessLevel,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetWorkflowAccessToRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    accessLevel,
+                    options,
+                )
         }
 
         /**
-         * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository.
-         * Checks include check suites, check runs, and check annotations. These settings also apply to checks and
-         * commit statuses created by third-party integrations, and are not limited to data created by GitHub Actions.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs
+         * for a repository. Checks include check suites, check runs, and check annotations. These
+         * settings also apply to checks and commit statuses created by third-party integrations,
+         * and are not limited to data created by GitHub Actions. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getArtifactAndLogRetentionSettingsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsArtifactAndLogRetentionResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository.
-         * Checks include check suites, check runs, and check annotations. These settings also apply to checks and
-         * commit statuses created by third-party integrations, and are not limited to data created by GitHub Actions.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs
+         * for a repository. Checks include check suites, check runs, and check annotations. These
+         * settings also apply to checks and commit statuses created by third-party integrations,
+         * and are not limited to data created by GitHub Actions. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun setArtifactAndLogRetentionSettingsRepository(
             owner: String,
             repo: String,
             days: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                days,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    days,
+                    options,
+                )
         }
 
         /**
-         * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getForkPrContributorApprovalPermissionsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsForkPrContributorApproval> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun setForkPrContributorApprovalPermissionsRepository(
             owner: String,
             repo: String,
             approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                approvalPolicy,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    approvalPolicy,
+                    options,
+                )
         }
 
         /**
-         * Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets the settings for whether workflows from fork pull requests can run on a private
+         * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun getPrivateRepoForkPrWorkflowsSettingsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsForkPrWorkflowsPrivateRepos> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Sets the settings for whether workflows from fork pull requests can run on a private
+         * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun setPrivateRepoForkPrWorkflowsSettingsRepository(
             owner: String,
@@ -8212,44 +8941,48 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             sendWriteTokensToWorkflows: Boolean? = null,
             sendSecretsAndVariables: Boolean? = null,
             requireApprovalForForkPrWorkflows: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runWorkflowsFromForkPullRequests,
-                sendWriteTokensToWorkflows,
-                sendSecretsAndVariables,
-                requireApprovalForForkPrWorkflows,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runWorkflowsFromForkPullRequests,
+                    sendWriteTokensToWorkflows,
+                    sendSecretsAndVariables,
+                    requireApprovalForForkPrWorkflows,
+                    options,
+                )
         }
 
         /**
-         * Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
-         * endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information,
-         * see "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need
-         * the `repo` scope to use this endpoint.
+         * Gets the settings for selected actions and reusable workflows that are allowed in a
+         * repository. To use this endpoint, the repository policy for `allowed_actions` must be
+         * configured to `selected`. For more information, see "Set GitHub Actions permissions for a
+         * repository." OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun getAllowedActionsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SelectedActions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetAllowedActionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetAllowedActionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the
-         * repository permission policy for `allowed_actions` must be configured to `selected`. For more information,
-         * see "Set GitHub Actions permissions for a repository." OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Sets the actions and reusable workflows that are allowed in a repository. To use this
+         * endpoint, the repository permission policy for `allowed_actions` must be configured to
+         * `selected`. For more information, see "Set GitHub Actions permissions for a repository."
+         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun setAllowedActionsRepository(
             owner: String,
@@ -8257,64 +8990,69 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             githubOwnedAllowed: Boolean? = null,
             verifiedAllowed: Boolean? = null,
             patternsAllowed: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetAllowedActionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                githubOwnedAllowed,
-                verifiedAllowed,
-                patternsAllowed,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetAllowedActionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    githubOwnedAllowed,
+                    verifiedAllowed,
+                    patternsAllowed,
+                    options,
+                )
         }
 
         /**
-         * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository,
-         * as well as if GitHub Actions can submit approving pull request reviews. For more information, see "Setting
-         * the permissions of the GITHUB_TOKEN for your repository." OAuth tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running
+         * workflows in a repository, as well as if GitHub Actions can submit approving pull request
+         * reviews. For more information, see "Setting the permissions of the GITHUB_TOKEN for your
+         * repository." OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun getGithubActionsDefaultWorkflowPermissionsRepository(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsGetDefaultWorkflowPermissions> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository,
-         * and sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-         * permissions of the GITHUB_TOKEN for your repository." OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running
+         * workflows in a repository, and sets if GitHub Actions can submit approving pull request
+         * reviews. For more information, see "Setting the permissions of the GITHUB_TOKEN for your
+         * repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun setGithubActionsDefaultWorkflowPermissionsRepository(
             owner: String,
             repo: String,
             defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
             canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                defaultWorkflowPermissions,
-                canApprovePullRequestReviews,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    defaultWorkflowPermissions,
+                    canApprovePullRequestReviews,
+                    options,
+                )
         }
 
         /**
-         * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-         * levels, and `page` and `per_page` to paginate the results.
+         * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+         * configured at higher levels, and `page` and `per_page` to paginate the results.
          *
          * List all Actions policies for a repository.
          */
@@ -8324,22 +9062,25 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             page: Long? = null,
             hasParents: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetRepoActionsPoliciesResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPoliciesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                hasParents,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetRepoActionsPoliciesResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetRepoActionsPoliciesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    hasParents,
+                    options,
+                )
         }
 
         /**
-         * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
-         * explicit condition.
+         * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows
+         * without storing an explicit condition.
          */
         suspend fun createRepoActionsPolicy(
             owner: String,
@@ -8348,23 +9089,24 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement: RepositoryRuleEnforcement,
             conditions: ActionsPolicyRepoConditions? = null,
             rules: List<ActionsRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRepoActionsPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                enforcement,
-                conditions,
-                rules,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRepoActionsPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    enforcement,
+                    conditions,
+                    rules,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its
-         * target, source, enforcement level, and rules.
+         * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the
+         * policy and inspect its target, source, enforcement level, and rules.
          *
          * Get a specific Actions policy for a repository.
          */
@@ -8372,20 +9114,21 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             policyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetRepoActionsPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                policyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetRepoActionsPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    policyId,
+                    options,
+                )
         }
 
         /**
-         * Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
-         * targeting.
+         * Update an Actions policy for a repository. Omitting `workflow_path` preserves the
+         * policy's existing workflow targeting.
          */
         suspend fun updateRepoActionsPolicy(
             owner: String,
@@ -8395,24 +9138,25 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             enforcement: RepositoryRuleEnforcement? = null,
             conditions: ActionsPolicyRepoConditions? = null,
             rules: List<ActionsRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPolicy> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateRepoActionsPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                policyId,
-                name,
-                enforcement,
-                conditions,
-                rules,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateRepoActionsPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    policyId,
+                    name,
+                    enforcement,
+                    conditions,
+                    rules,
+                    options,
+                )
         }
 
         /**
-         * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
-         * operation does not return a response body when successful.
+         * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you
+         * want to remove; this operation does not return a response body when successful.
          *
          * Delete an Actions policy for a repository.
          */
@@ -8420,21 +9164,22 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             policyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoActionsPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                policyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteRepoActionsPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    policyId,
+                    options,
+                )
         }
 
         /**
-         * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-         * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Lists all self-hosted runners configured in a repository. Authenticated users must have
+         * admin access to the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listSelfHostedRunnersForRepo(
             owner: String,
@@ -8442,62 +9187,70 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForRepoResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListSelfHostedRunnersForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListSelfHostedRunnersForRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListSelfHostedRunnersForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and
-         * the dates when registration and runtime support will end. Authenticated users must have admin access to the
-         * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Gets the end-of-life schedule for a specific runner version in a repository. Returns the
+         * runner version and the dates when registration and runtime support will end.
+         * Authenticated users must have admin access to the repository to use this endpoint. OAuth
+         * app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun getRunnerVersionDeprecationForRepo(
             owner: String,
             repo: String,
             version: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForRepoResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetRunnerVersionDeprecationForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                version,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsGetRunnerVersionDeprecationForRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetRunnerVersionDeprecationForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    version,
+                    options,
+                )
         }
 
         /**
-         * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-         * access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Lists binaries for the runner application that you can download and run. Authenticated
+         * users must have admin access to the repository to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listRunnerApplicationsForRepo(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RunnerApplication>> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRunnerApplicationsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRunnerApplicationsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Generates a configuration that can be passed to the runner application at startup. The authenticated user
-         * must have admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo`
-         * scope to use this endpoint.
+         * Generates a configuration that can be passed to the runner application at startup. The
+         * authenticated user must have admin access to the repository. OAuth tokens and personal
+         * access tokens (classic) need the`repo` scope to use this endpoint.
          */
         suspend fun generateRunnerJitconfigForRepo(
             owner: String,
@@ -8506,214 +9259,230 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runnerGroupId: Long,
             labels: List<String>,
             workFolder: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerJitconfig> {
-            return dev.octri.showcase.github.methods.Actions.actionsGenerateRunnerJitconfigForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                runnerGroupId,
-                labels,
-                workFolder,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGenerateRunnerJitconfigForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    runnerGroupId,
+                    labels,
+                    workFolder,
+                    options,
+                )
         }
 
         /**
-         * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you
-         * can replace `TOKEN` in the following example with the registration token provided by this endpoint to
-         * configure your self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users
-         * must have admin access to the repository to use this endpoint. OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Returns a token that you can pass to the `config` script. The token expires after one
+         * hour. For example, you can replace `TOKEN` in the following example with the registration
+         * token provided by this endpoint to configure your self-hosted runner: ``` ./config.sh
+         * --url github.com --token TOKEN ``` Authenticated users must have admin access to the
+         * repository to use this endpoint. OAuth tokens and personal access tokens (classic) need
+         * the `repo` scope to use this endpoint.
          */
         suspend fun createRegistrationTokenForRepo(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AuthenticationToken> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRegistrationTokenForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRegistrationTokenForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository.
-         * The token expires after one hour. For example, you can replace `TOKEN` in the following example with the
-         * registration token provided by this endpoint to remove your self-hosted runner from an organization: ```
-         * ./config.sh remove --token TOKEN ``` Authenticated users must have admin access to the repository to use this
+         * Returns a token that you can pass to the `config` script to remove a self-hosted runner
+         * from an repository. The token expires after one hour. For example, you can replace
+         * `TOKEN` in the following example with the registration token provided by this endpoint to
+         * remove your self-hosted runner from an organization: ``` ./config.sh remove --token
+         * TOKEN ``` Authenticated users must have admin access to the repository to use this
          * endpoint. OAuth tokens and personal access tokens…
          */
         suspend fun createRemoveTokenForRepo(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AuthenticationToken> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRemoveTokenForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRemoveTokenForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to
-         * the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Gets a specific self-hosted runner configured in a repository. Authenticated users must
+         * have admin access to the repository to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Runner> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove
-         * the runner when the machine you were using no longer exists. Authenticated users must have admin access to
-         * the repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Forces the removal of a self-hosted runner from a repository. You can use this endpoint
+         * to completely remove the runner when the machine you were using no longer exists.
+         * Authenticated users must have admin access to the repository to use this endpoint. OAuth
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteSelfHostedRunnerFromRepo(
             owner: String,
             repo: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteSelfHostedRunnerFromRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteSelfHostedRunnerFromRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin
-         * access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Lists all labels for a self-hosted runner configured in a repository. Authenticated users
+         * must have admin access to the repository to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listLabelsForSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsListLabelsForSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListLabelsForSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin
-         * access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Adds custom labels to a self-hosted runner configured in a repository. Authenticated
+         * users must have admin access to the organization to use this endpoint. OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun addCustomLabelsToSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
             labels: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsAddCustomLabelsToSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                labels,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsAddCustomLabelsToSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    labels,
+                    options,
+                )
         }
 
         /**
-         * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured
-         * in a repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Remove all previous custom labels and set the new custom labels for a specific
+         * self-hosted runner configured in a repository. Authenticated users must have admin access
+         * to the repository to use this endpoint. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun setCustomLabelsForSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
             labels: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsSetCustomLabelsForSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                labels,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsSetCustomLabelsForSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    labels,
+                    options,
+                )
         }
 
         /**
-         * Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining
-         * read-only labels from the runner. Authenticated users must have admin access to the repository to use this
-         * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Remove all custom labels from a self-hosted runner configured in a repository. Returns
+         * the remaining read-only labels from the runner. Authenticated users must have admin
+         * access to the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun removeAllCustomLabelsFromSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabelsReadonly> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    options,
+                )
         }
 
         /**
-         * Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from
-         * the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-         * Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Remove a custom label from a self-hosted runner configured in a repository. Returns the
+         * remaining labels from the runner. This endpoint returns a `404 Not Found` status if the
+         * custom label is not present on the runner. Authenticated users must have admin access to
+         * the repository to use this endpoint. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun removeCustomLabelFromSelfHostedRunnerForRepo(
             owner: String,
             repo: String,
             runnerId: Long,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsRunnerLabels> {
-            return dev.octri.showcase.github.methods.Actions.actionsRemoveCustomLabelFromSelfHostedRunnerForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runnerId,
-                name,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsRemoveCustomLabelFromSelfHostedRunnerForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runnerId,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-         * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-         * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint
-         * with a private repository. This endpoint will return up to 1,000 results for each search when using the
-         * following parameters: `actor`, `branch`,…
+         * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+         * results. For more information about using parameters, see Parameters. Anyone with read
+         * access to the repository can use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+         * This endpoint will return up to 1,000 results for each search when using the following
+         * parameters: `actor`, `branch`,…
          */
         suspend fun listWorkflowRunsForRepo(
             owner: String,
@@ -8728,37 +9497,40 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests: Boolean? = null,
             checkSuiteId: Long? = null,
             headSha: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsForRepoResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                actor,
-                branch,
-                event,
-                status,
-                perPage,
-                page,
-                created,
-                excludePullRequests,
-                checkSuiteId,
-                headSha,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsForRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListWorkflowRunsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    actor,
+                    branch,
+                    event,
+                    status,
+                    perPage,
+                    page,
+                    created,
+                    excludePullRequests,
+                    checkSuiteId,
+                    headSha,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-         * repository.
+         * Gets a specific workflow run. Anyone with read access to the repository can use this
+         * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint with a private repository.
          */
         suspend fun getWorkflowRun(
             owner: String,
             repo: String,
             runId: Long,
             excludePullRequests: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WorkflowRun> {
             return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRunWithRawResponse(
                 clientConfig,
@@ -8766,73 +9538,76 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 runId,
                 excludePullRequests,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific workflow run. Anyone with write access to the repository can use this endpoint. If the
-         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint.
+         * Deletes a specific workflow run. Anyone with write access to the repository can use this
+         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun deleteWorkflowRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint with a private repository.
+         * Anyone with read access to the repository can use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint with a
+         * private repository.
          */
         suspend fun getReviewsForRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<EnvironmentApprovals>> {
             return dev.octri.showcase.github.methods.Actions.actionsGetReviewsForRunWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 runId,
-                options
+                options,
             )
         }
 
         /**
-         * Approves a workflow run for a pull request from a public fork of a first time contributor. For more
-         * information, see "Approving workflow runs from public forks." OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Approves a workflow run for a pull request from a public fork of a first time
+         * contributor. For more information, see "Approving workflow runs from public forks." OAuth
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun approveWorkflowRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsApproveWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsApproveWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-         * repository.
+         * Lists artifacts for a workflow run. Anyone with read access to the repository can use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun listWorkflowRunArtifacts(
             owner: String,
@@ -8842,25 +9617,28 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             name: String? = null,
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunArtifactsResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunArtifactsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                perPage,
-                page,
-                name,
-                direction,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunArtifactsResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListWorkflowRunArtifactsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    perPage,
+                    page,
+                    name,
+                    direction,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-         * repository.
+         * Gets a specific workflow run attempt. Anyone with read access to the repository can use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun getWorkflowRunAttempt(
             owner: String,
@@ -8868,24 +9646,25 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             runId: Long,
             attemptNumber: Long,
             excludePullRequests: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WorkflowRun> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRunAttemptWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                attemptNumber,
-                excludePullRequests,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetWorkflowRunAttemptWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    attemptNumber,
+                    excludePullRequests,
+                    options,
+                )
         }
 
         /**
-         * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For
-         * more information about using parameters, see Parameters. Anyone with read access to the repository can use
-         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint with a private repository.
+         * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list
+         * of results. For more information about using parameters, see Parameters. Anyone with read
+         * access to the repository can use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
          */
         suspend fun listJobsForWorkflowRunAttempt(
             owner: String,
@@ -8894,67 +9673,75 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             attemptNumber: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunAttemptResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunAttemptWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                attemptNumber,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunAttemptResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListJobsForWorkflowRunAttemptWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    attemptNumber,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets a redirect URL to download an archive of log files for a specific workflow run attempt. This link
-         * expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. Anyone
-         * with read access to the repository can use this endpoint. If the repository is private, OAuth tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a redirect URL to download an archive of log files for a specific workflow run
+         * attempt. This link expires after 1 minute. Look for `Location:` in the response header to
+         * find the URL for the download. Anyone with read access to the repository can use this
+         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun downloadWorkflowRunAttemptLogs(
             owner: String,
             repo: String,
             runId: Long,
             attemptNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Actions.actionsDownloadWorkflowRunAttemptLogsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                attemptNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDownloadWorkflowRunAttemptLogsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    attemptNumber,
+                    options,
+                )
         }
 
         /**
-         * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun cancelWorkflowRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCancelWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCancelWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is derived from
-         * the run's configuration, so a group is included even when the run no longer has any items currently holding
-         * or waiting in it. In that case the `group_members` array will be empty. `total_count` reflects the number of
-         * groups the run participates in by configuration, not the number with active items. This differs from `GET…
+         * Lists all concurrency groups associated with a workflow run or its jobs. The set of
+         * groups is derived from the run's configuration, so a group is included even when the run
+         * no longer has any items currently holding or waiting in it. In that case the
+         * `group_members` array will be empty. `total_count` reflects the number of groups the run
+         * participates in by configuration, not the number with active items. This differs from
+         * `GET…
          */
         suspend fun listConcurrencyGroupsForWorkflowRun(
             owner: String,
@@ -8963,75 +9750,81 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConcurrencyGroupRunList> {
-            return dev.octri.showcase.github.methods.Actions.actionsListConcurrencyGroupsForWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                perPage,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListConcurrencyGroupsForWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    perPage,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Submits an approval or rejection for a custom deployment protection rule on a workflow run. Use this endpoint
-         * when your GitHub App owns the rule; to review a deployment waiting on a person or team, use POST
-         * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments instead. OAuth app tokens and personal access
-         * tokens (classic) need the `repo` scope for private repositories.
+         * Submits an approval or rejection for a custom deployment protection rule on a workflow
+         * run. Use this endpoint when your GitHub App owns the rule; to review a deployment waiting
+         * on a person or team, use POST
+         * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments instead. OAuth app tokens
+         * and personal access tokens (classic) need the `repo` scope for private repositories.
          *
-         * Approve or reject custom deployment protection rules provided by a GitHub App for a workflow run. For more
-         * information, see "Using environments for deployment." > \[!NOTE\] > GitHub Apps can only review their own
-         * custom deployment protection rules. To approve or reject pending deployments that are waiting for review from
-         * a specific person or team, see `POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`. OAuth
-         * app tokens and personal access tokens (classic)…
+         * Approve or reject custom deployment protection rules provided by a GitHub App for a
+         * workflow run. For more information, see "Using environments for deployment." >
+         * \[!NOTE\] > GitHub Apps can only review their own custom deployment protection rules. To
+         * approve or reject pending deployments that are waiting for review from a specific person
+         * or team, see `POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`.
+         * OAuth app tokens and personal access tokens (classic)…
          */
         suspend fun reviewCustomGatesForRun(
             owner: String,
             repo: String,
             runId: Long,
             body: ActionsReviewCustomGatesForRunBody,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsReviewCustomGatesForRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsReviewCustomGatesForRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to continue,
-         * such as an `always()` condition on a job. You should only use this endpoint to cancel a workflow run when the
-         * workflow run is not responding to `POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow
+         * execution to continue, such as an `always()` condition on a job. You should only use this
+         * endpoint to cancel a workflow run when the workflow run is not responding to `POST
+         * /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun forceCancelWorkflowRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsForceCancelWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsForceCancelWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information
-         * about using parameters, see Parameters. Anyone with read access to the repository can use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-         * private repository.
+         * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For
+         * more information about using parameters, see Parameters. Anyone with read access to the
+         * repository can use this endpoint. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint with a private repository.
          */
         suspend fun listJobsForWorkflowRun(
             owner: String,
@@ -9040,84 +9833,93 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             filter: ActionsListJobsForWorkflowRunFilter? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListJobsForWorkflowRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                filter,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListJobsForWorkflowRunResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListJobsForWorkflowRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    filter,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets a redirect URL to download an archive of log files for a workflow run. This link expires after 1 minute.
-         * Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
-         * repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets a redirect URL to download an archive of log files for a workflow run. This link
+         * expires after 1 minute. Look for `Location:` in the response header to find the URL for
+         * the download. Anyone with read access to the repository can use this endpoint. If the
+         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun downloadWorkflowRunLogs(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Actions.actionsDownloadWorkflowRunLogsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDownloadWorkflowRunLogsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun deleteWorkflowRunLogs(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteWorkflowRunLogsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteWorkflowRunLogsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Get all deployment environments for a workflow run that are waiting for protection rules to pass. Anyone with
-         * read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Get all deployment environments for a workflow run that are waiting for protection rules
+         * to pass. Anyone with read access to the repository can use this endpoint. If the
+         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun getPendingDeploymentsForRun(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PendingDeployment>> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetPendingDeploymentsForRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetPendingDeploymentsForRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Approve or reject pending deployments that are waiting on approval by a required reviewer. Required reviewers
-         * with read access to the repository contents and deployments can use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Approve or reject pending deployments that are waiting on approval by a required
+         * reviewer. Required reviewers with read access to the repository contents and deployments
+         * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun reviewPendingDeploymentsForRun(
             owner: String,
@@ -9126,30 +9928,31 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentIds: List<Long>,
             state: ActionsReviewPendingDeploymentsForRunStateEnum,
             comment: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Deployment>> {
-            return dev.octri.showcase.github.methods.Actions.actionsReviewPendingDeploymentsForRunWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                environmentIds,
-                state,
-                comment,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsReviewPendingDeploymentsForRunWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    environmentIds,
+                    state,
+                    comment,
+                    options,
+                )
         }
 
         /**
-         * Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun reRunWorkflow(
             owner: String,
             repo: String,
             runId: Long,
             enableDebugLogging: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
             return dev.octri.showcase.github.methods.Actions.actionsReRunWorkflowWithRawResponse(
                 clientConfig,
@@ -9157,64 +9960,69 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 runId,
                 enableDebugLogging,
-                options
+                options,
             )
         }
 
         /**
-         * Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id`
+         * of the workflow run. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun reRunWorkflowFailedJobs(
             owner: String,
             repo: String,
             runId: Long,
             enableDebugLogging: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsReRunWorkflowFailedJobsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                enableDebugLogging,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsReRunWorkflowFailedJobsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    enableDebugLogging,
+                    options,
+                )
         }
 
         /**
-         * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get workflow usage and Get
-         * workflow run usage endpoints closing down" for more information. Gets the number of billable minutes and
-         * total run time for a specific workflow run. Billable minutes only apply to workflows in private repositories
-         * that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
-         * milliseconds. Any job re-runs are also included in the…
+         * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get
+         * > workflow usage and Get workflow run usage endpoints closing down" for more information.
+         * > Gets the number of billable minutes and total run time for a specific workflow run.
+         * > Billable minutes only apply to workflows in private repositories that use GitHub-hosted
+         * > runners. Usage is listed for each GitHub-hosted runner operating system in
+         * > milliseconds. Any job re-runs are also included in the…
          */
         suspend fun getWorkflowRunUsage(
             owner: String,
             repo: String,
             runId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WorkflowRunUsage> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowRunUsageWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                runId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetWorkflowRunUsageWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    options,
+                )
         }
 
         /**
-         * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users
-         * must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all secrets available in a repository without revealing their encrypted values.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun listRepoSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoSecretsResponse> {
             return dev.octri.showcase.github.methods.Actions.actionsListRepoSecretsWithRawResponse(
                 clientConfig,
@@ -9222,53 +10030,55 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. Anyone with read access to the repository can use this endpoint. If the repository is
-         * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. Anyone with read access to the repository can
+         * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoPublicKey(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPublicKey> {
             return dev.octri.showcase.github.methods.Actions.actionsGetRepoPublicKeyWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a single repository secret without revealing its encrypted value. The authenticated user must have
-         * collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets a single repository secret without revealing its encrypted value. The authenticated
+         * user must have collaborator access to the repository to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsSecret> {
             return dev.octri.showcase.github.methods.Actions.actionsGetRepoSecretWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-         * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to
-         * a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+         * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+         * users must have collaborator access to a repository to create, update, or read secrets.
+         * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun createOrUpdateRepoSecret(
             owner: String,
@@ -9276,107 +10086,112 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             secretName: String,
             encryptedValue: String,
             keyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                encryptedValue,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateOrUpdateRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to
-         * a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Deletes a secret in a repository using the secret name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoSecretWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-         * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Lists all repository variables. Authenticated users must have collaborator access to a
+         * repository to create, update, or read variables. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listRepoVariables(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoVariablesResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRepoVariablesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRepoVariablesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Creates a repository variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun createRepoVariable(
             owner: String,
             repo: String,
             name: String,
             value: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateRepoVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                value,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateRepoVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    value,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific variable in a repository. The authenticated user must have collaborator access to the
-         * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Gets a specific variable in a repository. The authenticated user must have collaborator
+         * access to the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoVariable(
             owner: String,
             repo: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsVariable> {
             return dev.octri.showcase.github.methods.Actions.actionsGetRepoVariableWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Updates a repository variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun updateRepoVariable(
             owner: String,
@@ -9384,107 +10199,113 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             name: String,
             name2: String? = null,
             value: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateRepoVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                name2,
-                value,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateRepoVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    name2,
+                    value,
+                    options,
+                )
         }
 
         /**
-         * Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
-         * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Deletes a repository variable using the variable name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteRepoVariable(
             owner: String,
             repo: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteRepoVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteRepoVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-         * repository.
+         * Lists the workflows in a repository. Anyone with read access to the repository can use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun listRepoWorkflows(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListRepoWorkflowsResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListRepoWorkflowsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListRepoWorkflowsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could
-         * use `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+         * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For
+         * example, you could use `main.yaml`. Anyone with read access to the repository can use
+         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun getWorkflow(
             owner: String,
             repo: String,
             workflowId: ActionsGetWorkflowWorkflowId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Workflow> {
             return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 workflowId,
-                options
+                options,
             )
         }
 
         /**
-         * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace
-         * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can
+         * replace `workflow_id` with the workflow file name. For example, you could use
+         * `main.yaml`. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun disableWorkflow(
             owner: String,
             repo: String,
             workflowId: ActionsGetWorkflowWorkflowId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Actions.actionsDisableWorkflowWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 workflowId,
-                options
+                options,
             )
         }
 
         /**
-         * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id`
-         * with the workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions
-         * workflow to run when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the
-         * workflow file. For more information about how to configure the `workflow_dispatch` event in the workflow
-         * file, see "Events that trigger workflows." OAuth tokens…
+         * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can
+         * replace `workflow_id` with the workflow file name. For example, you could use
+         * `main.yaml`. You must configure your GitHub Actions workflow to run when the
+         * `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow
+         * file. For more information about how to configure the `workflow_dispatch` event in the
+         * workflow file, see "Events that trigger workflows." OAuth tokens…
          */
         suspend fun createWorkflowDispatch(
             owner: String,
@@ -9493,46 +10314,48 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             ref: String,
             inputs: Map<String, Any>? = null,
             returnRunDetails: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WorkflowDispatchResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateWorkflowDispatchWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                workflowId,
-                ref,
-                inputs,
-                returnRunDetails,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateWorkflowDispatchWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    workflowId,
+                    ref,
+                    inputs,
+                    returnRunDetails,
+                    options,
+                )
         }
 
         /**
-         * Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the
-         * workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Enables a workflow and sets the `state` of the workflow to `active`. You can replace
+         * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. OAuth
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun enableWorkflow(
             owner: String,
             repo: String,
             workflowId: ActionsGetWorkflowWorkflowId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Actions.actionsEnableWorkflowWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 workflowId,
-                options
+                options,
             )
         }
 
         /**
-         * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For
-         * example, you could use `main.yaml`. You can use parameters to narrow the list of results. For more
-         * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-         * endpoint OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint
-         * with a private repository. This endpoint will return up to 1,000…
+         * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow
+         * file name. For example, you could use `main.yaml`. You can use parameters to narrow the
+         * list of results. For more information about using parameters, see Parameters. Anyone with
+         * read access to the repository can use this endpoint OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+         * This endpoint will return up to 1,000…
          */
         suspend fun listWorkflowRuns(
             owner: String,
@@ -9548,7 +10371,7 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             excludePullRequests: Boolean? = null,
             checkSuiteId: Long? = null,
             headSha: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListWorkflowRunsResponse> {
             return dev.octri.showcase.github.methods.Actions.actionsListWorkflowRunsWithRawResponse(
                 clientConfig,
@@ -9565,36 +10388,38 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
                 excludePullRequests,
                 checkSuiteId,
                 headSha,
-                options
+                options,
             )
         }
 
         /**
-         * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get workflow usage and Get
-         * workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by
-         * a specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
-         * repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system
-         * in milliseconds. Any job re-runs are also…
+         * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get
+         * > workflow usage and Get workflow run usage endpoints closing down" for more information.
+         * > Gets the number of billable minutes used by a specific workflow during the current
+         * > billing cycle. Billable minutes only apply to workflows in private repositories that
+         * > use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating
+         * > system in milliseconds. Any job re-runs are also…
          */
         suspend fun getWorkflowUsage(
             owner: String,
             repo: String,
             workflowId: ActionsGetWorkflowWorkflowId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WorkflowUsage> {
             return dev.octri.showcase.github.methods.Actions.actionsGetWorkflowUsageWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 workflowId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users
-         * must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all secrets available in an environment without revealing their encrypted values.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun listEnvironmentSecrets(
             owner: String,
@@ -9602,67 +10427,74 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentSecretsResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentSecretsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListEnvironmentSecretsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Get the public key for an environment, which you need to encrypt environment secrets. You need to encrypt a
-         * secret before you can create or update secrets. Anyone with read access to the repository can use this
-         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Get the public key for an environment, which you need to encrypt environment secrets. You
+         * need to encrypt a secret before you can create or update secrets. Anyone with read access
+         * to the repository can use this endpoint. If the repository is private, OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getEnvironmentPublicKey(
             owner: String,
             repo: String,
             environmentName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPublicKey> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentPublicKeyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetEnvironmentPublicKeyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    options,
+                )
         }
 
         /**
-         * Gets a single environment secret without revealing its encrypted value. Authenticated users must have
-         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a single environment secret without revealing its encrypted value. Authenticated
+         * users must have collaborator access to a repository to create, update, or read secrets.
+         * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun getEnvironmentSecret(
             owner: String,
             repo: String,
             environmentName: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsSecret> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetEnvironmentSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates an environment secret with an encrypted value. Encrypt your secret using LibSodium. For
-         * more information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator
-         * access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Creates or updates an environment secret with an encrypted value. Encrypt your secret
+         * using LibSodium. For more information, see "Encrypting secrets for the REST API."
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+         * use this endpoint.
          */
         suspend fun createOrUpdateEnvironmentSecret(
             owner: String,
@@ -9671,46 +10503,48 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             secretName: String,
             encryptedValue: String,
             keyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateOrUpdateEnvironmentSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                secretName,
-                encryptedValue,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateOrUpdateEnvironmentSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in an environment using the secret name. Authenticated users must have collaborator access
-         * to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-         * the `repo` scope to use this endpoint.
+         * Deletes a secret in an environment using the secret name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteEnvironmentSecret(
             owner: String,
             repo: String,
             environmentName: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteEnvironmentSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteEnvironmentSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-         * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Lists all environment variables. Authenticated users must have collaborator access to a
+         * repository to create, update, or read variables. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listEnvironmentVariables(
             owner: String,
@@ -9718,23 +10552,27 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentVariablesResponse> {
-            return dev.octri.showcase.github.methods.Actions.actionsListEnvironmentVariablesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Actions.ActionsListEnvironmentVariablesResponse
+        > {
+            return dev.octri.showcase.github.methods.Actions
+                .actionsListEnvironmentVariablesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Create an environment variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun createEnvironmentVariable(
             owner: String,
@@ -9742,45 +10580,48 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             name: String,
             value: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Actions.actionsCreateEnvironmentVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                name,
-                value,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsCreateEnvironmentVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    name,
+                    value,
+                    options,
+                )
         }
 
         /**
-         * Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository
-         * to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Gets a specific variable in an environment. Authenticated users must have collaborator
+         * access to a repository to create, update, or read variables. OAuth tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getEnvironmentVariable(
             owner: String,
             repo: String,
             environmentName: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsVariable> {
-            return dev.octri.showcase.github.methods.Actions.actionsGetEnvironmentVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                name,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsGetEnvironmentVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Updates an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Updates an environment variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun updateEnvironmentVariable(
             owner: String,
@@ -9789,41 +10630,42 @@ class ActionsNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             name2: String? = null,
             value: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsUpdateEnvironmentVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                environmentName,
-                name2,
-                value,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsUpdateEnvironmentVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    environmentName,
+                    name2,
+                    value,
+                    options,
+                )
         }
 
         /**
-         * Deletes an environment variable using the variable name. Authenticated users must have collaborator access to
-         * a repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Deletes an environment variable using the variable name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteEnvironmentVariable(
             owner: String,
             repo: String,
             name: String,
             environmentName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Actions.actionsDeleteEnvironmentVariableWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                environmentName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Actions
+                .actionsDeleteEnvironmentVariableWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    environmentName,
+                    options,
+                )
         }
-
     }
 }

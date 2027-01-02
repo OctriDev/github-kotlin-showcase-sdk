@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The type of item to add to the project. Must be either Issue or PullRequest.
- */
-class ProjectsAddItemForOrgTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsAddItemForOrgTypeEnum && value == other.value
+/** The type of item to add to the project. Must be either Issue or PullRequest. */
+class ProjectsAddItemForOrgTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsAddItemForOrgTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,18 +21,18 @@ class ProjectsAddItemForOrgTypeEnum private constructor(
         @JvmField val PULLREQUEST = ProjectsAddItemForOrgTypeEnum("PullRequest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddItemForOrgTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddItemForOrgTypeEnum(value)
     }
 }
 
-/**
- * The layout of the view.
- */
-class ProjectsCreateViewForOrgLayoutEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsCreateViewForOrgLayoutEnum && value == other.value
+/** The layout of the view. */
+class ProjectsCreateViewForOrgLayoutEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsCreateViewForOrgLayoutEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,18 +42,18 @@ class ProjectsCreateViewForOrgLayoutEnum private constructor(
         @JvmField val ROADMAP = ProjectsCreateViewForOrgLayoutEnum("roadmap")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsCreateViewForOrgLayoutEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsCreateViewForOrgLayoutEnum(value)
     }
 }
 
-/**
- * The layout of the view.
- */
-class ProjectsCreateViewForUserLayoutEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsCreateViewForUserLayoutEnum && value == other.value
+/** The layout of the view. */
+class ProjectsCreateViewForUserLayoutEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsCreateViewForUserLayoutEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,18 +63,18 @@ class ProjectsCreateViewForUserLayoutEnum private constructor(
         @JvmField val ROADMAP = ProjectsCreateViewForUserLayoutEnum("roadmap")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsCreateViewForUserLayoutEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsCreateViewForUserLayoutEnum(value)
     }
 }
 
-/**
- * The type of item to add to the project. Must be either Issue or PullRequest.
- */
-class ProjectsAddItemForUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsAddItemForUserTypeEnum && value == other.value
+/** The type of item to add to the project. Must be either Issue or PullRequest. */
+class ProjectsAddItemForUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsAddItemForUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -84,6 +83,7 @@ class ProjectsAddItemForUserTypeEnum private constructor(
         @JvmField val PULLREQUEST = ProjectsAddItemForUserTypeEnum("PullRequest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddItemForUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddItemForUserTypeEnum(value)
     }
 }

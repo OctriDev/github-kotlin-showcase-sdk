@@ -15,8 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * The new value for the field: - For text, number, and date fields, provide the new value directly. - For single select
- * and iteration fields, provide the ID of the option or iteration. - To clear the field, set this to null.
+ * The new value for the field: - For text, number, and date fields, provide the new value
+ * directly. - For single select and iteration fields, provide the ID of the option or iteration. -
+ * To clear the field, set this to null.
  */
 @JsonDeserialize(using = ProjectsUpdateItemForOrgBodyFieldsItemValue.Deserializer::class)
 sealed interface ProjectsUpdateItemForOrgBodyFieldsItemValue {
@@ -29,24 +30,33 @@ sealed interface ProjectsUpdateItemForOrgBodyFieldsItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsUpdateItemForOrgBodyFieldsItemValue::class.java,
-                    "no ProjectsUpdateItemForOrgBodyFieldsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsUpdateItemForOrgBodyFieldsItemValue::class.java,
+                        "no ProjectsUpdateItemForOrgBodyFieldsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ProjectsUpdateItemForOrgBodyFieldsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ProjectsUpdateItemForOrgBodyFieldsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : ProjectsUpdateItemForOrgBodyFieldsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        ProjectsUpdateItemForOrgBodyFieldsItemValue
 
     companion object {
         fun of(value: String): ProjectsUpdateItemForOrgBodyFieldsItemValue = StringValue(value)
+
         fun of(value: Double): ProjectsUpdateItemForOrgBodyFieldsItemValue = DoubleValue(value)
     }
 }

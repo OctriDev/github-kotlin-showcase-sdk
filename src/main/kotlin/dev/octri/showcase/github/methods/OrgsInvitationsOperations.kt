@@ -21,15 +21,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListPendingInvitationsOperation {
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
-     * GitHub member, the `login` field in the return hash will be `null`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`, or
+     * `hiring_manager`. If the invitee is not a GitHub member, the `login` field in the return hash
+     * will be `null`.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param role Filter invitations by their member role.
      * @param invitationSource Filter invitations by their invitation source.
      */
@@ -40,21 +41,23 @@ internal object OrgsListPendingInvitationsOperation {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> {
         return orgsListPendingInvitationsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            role,
-            invitationSource,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListPendingInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListPendingInvitations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListPendingInvitationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -63,36 +66,38 @@ internal object OrgsListPendingInvitationsOperation {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> {
         return SdkClient.request<List<OrganizationInvitation>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/invitations",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "role" to SdkClient.queryValue(role),
-                    "invitation_source" to
-                            SdkClient.queryValue(invitationSource)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "role" to SdkClient.queryValue(role),
+                        "invitation_source" to SdkClient.queryValue(invitationSource),
+                    ),
                 operationId = "orgsListPendingInvitations",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
-     * GitHub member, the `login` field in the return hash will be `null`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`, or
+     * `hiring_manager`. If the invitee is not a GitHub member, the `login` field in the return hash
+     * will be `null`.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param role Filter invitations by their member role.
      * @param invitationSource Filter invitations by their invitation source.
      */
@@ -103,9 +108,19 @@ internal object OrgsListPendingInvitationsOperation {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        sdkItems(orgsListPendingInvitationsPages(clientConfig, org, perPage, page, role, invitationSource, options))
+        sdkItems(
+            orgsListPendingInvitationsPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
+        )
 
     /** The pages of [orgsListPendingInvitationsPaginated], each with the answer it came in. */
     fun orgsListPendingInvitationsPages(
@@ -115,35 +130,45 @@ internal object OrgsListPendingInvitationsOperation {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListPendingInvitations(clientConfig, org, perPage, count, role, invitationSource, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsListPendingInvitations(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    role,
+                    invitationSource,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCreateInvitationOperation {
     /**
-     * Invite people to an organization by using their GitHub user ID or their email address. In order to create
-     * invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
-     * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-     * information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * Invite people to an organization by using their GitHub user ID or their email address. In
+     * order to create invitations in an organization, the authenticated user must be an
+     * organization owner. This endpoint triggers notifications. Creating content too quickly using
+     * this endpoint may result in secondary rate limiting. For more information, see "Rate limits
+     * for the API" and "Best practices for using the REST API."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param inviteeId **Required unless you provide `email`**. GitHub user ID for
-     *   the person you are inviting.
-     * @param email **Required unless you provide `invitee_id`**. Email address of
-     *   the person you are inviting, which can be an existing GitHub user.
-     * @param role The role for the new member. * `admin` - Organization owners with
-     *   full administrative rights to the organization and complete access to all
-     *   repositories and teams. * `direct_member` - Non-owner organization members
-     *   with ability to see other members and join teams by invitation. *
-     *   `billing_manager` - Non-owner organization members with ability to manage the
-     *   billing settings of your organization. * `reinstate` - The previous role
-     *   assigned to the invitee before they were…
+     * @param inviteeId **Required unless you provide `email`**. GitHub user ID for the person you
+     *   are inviting.
+     * @param email **Required unless you provide `invitee_id`**. Email address of the person you
+     *   are inviting, which can be an existing GitHub user.
+     * @param role The role for the new member. * `admin` - Organization owners with full
+     *   administrative rights to the organization and complete access to all repositories and
+     *   teams. * `direct_member` - Non-owner organization members with ability to see other members
+     *   and join teams by invitation. * `billing_manager` - Non-owner organization members with
+     *   ability to manage the billing settings of your organization. * `reinstate` - The previous
+     *   role assigned to the invitee before they were…
      * @param teamIds Specify IDs for the teams you want to invite new members to.
      */
     suspend fun orgsCreateInvitation(
@@ -153,12 +178,24 @@ internal object OrgsCreateInvitationOperation {
         email: String? = null,
         role: OrgsCreateInvitationRoleEnum? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitation {
-        return orgsCreateInvitationWithRawResponse(clientConfig, org, inviteeId, email, role, teamIds, options).data
+        return orgsCreateInvitationWithRawResponse(
+                clientConfig,
+                org,
+                inviteeId,
+                email,
+                role,
+                teamIds,
+                options,
+            )
+            .data
     }
 
-    /** [orgsCreateInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCreateInvitation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsCreateInvitationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -166,22 +203,24 @@ internal object OrgsCreateInvitationOperation {
         email: String? = null,
         role: OrgsCreateInvitationRoleEnum? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationInvitation> {
         return SdkClient.request<OrganizationInvitation>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/invitations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "invitee_id" to SdkClient.omitIfNull(inviteeId),
-                    "email" to SdkClient.omitIfNull(email),
-                    "role" to SdkClient.omitIfNull(role),
-                    "team_ids" to SdkClient.omitIfNull(teamIds)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "invitee_id" to SdkClient.omitIfNull(inviteeId),
+                        "email" to SdkClient.omitIfNull(email),
+                        "role" to SdkClient.omitIfNull(role),
+                        "team_ids" to SdkClient.omitIfNull(teamIds),
+                    ),
                 operationId = "orgsCreateInvitation",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -189,8 +228,8 @@ internal object OrgsCreateInvitationOperation {
 
 internal object OrgsCancelInvitationOperation {
     /**
-     * Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
-     * an organization owner. This endpoint triggers notifications.
+     * Cancel an organization invitation. In order to cancel an organization invitation, the
+     * authenticated user must be an organization owner. This endpoint triggers notifications.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param invitationId The unique identifier of the invitation.
@@ -199,17 +238,20 @@ internal object OrgsCancelInvitationOperation {
         clientConfig: ClientConfig,
         org: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsCancelInvitationWithRawResponse(clientConfig, org, invitationId, options).data
     }
 
-    /** [orgsCancelInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCancelInvitation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsCancelInvitationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -220,7 +262,8 @@ internal object OrgsCancelInvitationOperation {
                 operationId = "orgsCancelInvitation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -228,15 +271,15 @@ internal object OrgsCancelInvitationOperation {
 
 internal object OrgsListInvitationTeamsOperation {
     /**
-     * List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-     * user must be an organization owner.
+     * List all teams associated with an invitation. In order to see invitations in an organization,
+     * the authenticated user must be an organization owner.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param invitationId The unique identifier of the invitation.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListInvitationTeams(
         clientConfig: ClientConfig,
@@ -244,13 +287,22 @@ internal object OrgsListInvitationTeamsOperation {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return orgsListInvitationTeamsWithRawResponse(clientConfig, org, invitationId, perPage, page, options).data
+        return orgsListInvitationTeamsWithRawResponse(
+                clientConfig,
+                org,
+                invitationId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListInvitationTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListInvitationTeams], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListInvitationTeamsWithRawResponse(
         clientConfig: ClientConfig,
@@ -258,7 +310,7 @@ internal object OrgsListInvitationTeamsOperation {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -266,24 +318,28 @@ internal object OrgsListInvitationTeamsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/invitations" +
                     "/${SdkClient.encodePathSegment(invitationId, name = "invitation_id")}/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListInvitationTeams",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-     * user must be an organization owner.
+     * List all teams associated with an invitation. In order to see invitations in an organization,
+     * the authenticated user must be an organization owner.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param invitationId The unique identifier of the invitation.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListInvitationTeamsPaginated(
         clientConfig: ClientConfig,
@@ -291,9 +347,11 @@ internal object OrgsListInvitationTeamsOperation {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
-        sdkItems(orgsListInvitationTeamsPages(clientConfig, org, invitationId, perPage, page, options))
+        sdkItems(
+            orgsListInvitationTeamsPages(clientConfig, org, invitationId, perPage, page, options)
+        )
 
     /** The pages of [orgsListInvitationTeamsPaginated], each with the answer it came in. */
     fun orgsListInvitationTeamsPages(
@@ -302,12 +360,14 @@ internal object OrgsListInvitationTeamsOperation {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Team>, Team>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListInvitationTeams(clientConfig, org, invitationId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Team>, Team>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsListInvitationTeams(clientConfig, org, invitationId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

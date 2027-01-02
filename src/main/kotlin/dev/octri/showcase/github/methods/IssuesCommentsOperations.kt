@@ -22,24 +22,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListCommentsForRepoOperation {
     /**
-     * You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-     * issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This
-     * endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-     * default if you do not pass any specific media type.…
+     * You can use the REST API to list comments on issues and pull requests for a repository. Every
+     * pull request is an issue, but not every issue is a pull request. By default, issue comments
+     * are ordered by ascending ID. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param sort The property to sort the results by.
      * @param direction Either `asc` or `desc`. Ignored without the `sort` parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListCommentsForRepo(
         clientConfig: ClientConfig,
@@ -50,23 +50,25 @@ internal object IssuesListCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueComment> {
         return issuesListCommentsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListCommentsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesListCommentsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListCommentsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -77,7 +79,7 @@ internal object IssuesListCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueComment>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -89,39 +91,41 @@ internal object IssuesListCommentsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues/comments",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListCommentsForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-     * issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This
-     * endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-     * default if you do not pass any specific media type.…
+     * You can use the REST API to list comments on issues and pull requests for a repository. Every
+     * pull request is an issue, but not every issue is a pull request. By default, issue comments
+     * are ordered by ascending ID. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param sort The property to sort the results by.
      * @param direction Either `asc` or `desc`. Ignored without the `sort` parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListCommentsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -132,10 +136,20 @@ internal object IssuesListCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueComment> =
         sdkItems(
-            issuesListCommentsForRepoPages(clientConfig, owner, repo, sort, direction, since, perPage, page, options)
+            issuesListCommentsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [issuesListCommentsForRepoPaginated], each with the answer it came in. */
@@ -148,38 +162,40 @@ internal object IssuesListCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueComment>, IssueComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListCommentsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueComment>, IssueComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListCommentsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesGetCommentOperation {
     /**
-     * You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
-     * `body`. This is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**:
-     * Returns a text only…
+     * You can use the REST API to get comments on issues and pull requests. Every pull request is
+     * an issue, but not every issue is a pull request. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun issuesGetComment(
@@ -187,18 +203,21 @@ internal object IssuesGetCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment {
         return issuesGetCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
     }
 
-    /** [issuesGetComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGetComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesGetCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> {
         return SdkClient.request<IssueComment>(
             SdkClient.RequestSpec(
@@ -209,7 +228,7 @@ internal object IssuesGetCommentOperation {
                 config = clientConfig,
                 operationId = "issuesGetComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -217,16 +236,16 @@ internal object IssuesGetCommentOperation {
 
 internal object IssuesUpdateCommentOperation {
     /**
-     * You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
-     * `body`. This is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**:
-     * Returns a text only…
+     * You can use the REST API to update comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param body The contents of the comment.
      */
@@ -236,19 +255,30 @@ internal object IssuesUpdateCommentOperation {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment {
-        return issuesUpdateCommentWithRawResponse(clientConfig, owner, repo, commentId, body, options).data
+        return issuesUpdateCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [issuesUpdateComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUpdateComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesUpdateCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> {
         return SdkClient.request<IssueComment>(
             SdkClient.RequestSpec(
@@ -260,7 +290,7 @@ internal object IssuesUpdateCommentOperation {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "issuesUpdateComment",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -268,13 +298,12 @@ internal object IssuesUpdateCommentOperation {
 
 internal object IssuesDeleteCommentOperation {
     /**
-     * You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
+     * You can use the REST API to delete comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun issuesDeleteComment(
@@ -282,18 +311,22 @@ internal object IssuesDeleteCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return issuesDeleteCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
+        return issuesDeleteCommentWithRawResponse(clientConfig, owner, repo, commentId, options)
+            .data
     }
 
-    /** [issuesDeleteComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesDeleteComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesDeleteCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -304,7 +337,7 @@ internal object IssuesDeleteCommentOperation {
                 config = clientConfig,
                 operationId = "issuesDeleteComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -312,19 +345,20 @@ internal object IssuesDeleteCommentOperation {
 
 internal object IssuesPinCommentOperation {
     /**
-     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment
-     * to pin. The response includes the comment and details about who pinned it and when.
+     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
+     * identify the comment to pin. The response includes the comment and details about who pinned
+     * it and when.
      *
-     * You can use the REST API to pin comments on issues. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to pin comments on issues. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun issuesPinComment(
@@ -332,18 +366,21 @@ internal object IssuesPinCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment {
         return issuesPinCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
     }
 
-    /** [issuesPinComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesPinComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesPinCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> {
         return SdkClient.request<IssueComment>(
             SdkClient.RequestSpec(
@@ -354,13 +391,14 @@ internal object IssuesPinCommentOperation {
                 config = clientConfig,
                 operationId = "issuesPinComment",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -368,15 +406,14 @@ internal object IssuesPinCommentOperation {
 
 internal object IssuesUnpinCommentOperation {
     /**
-     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
-     * identify the comment whose pin you want to remove.
+     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and
+     * `comment_id` to identify the comment whose pin you want to remove.
      *
      * You can use the REST API to unpin comments on issues.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun issuesUnpinComment(
@@ -384,18 +421,21 @@ internal object IssuesUnpinCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return issuesUnpinCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
     }
 
-    /** [issuesUnpinComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUnpinComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesUnpinCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -407,13 +447,14 @@ internal object IssuesUnpinCommentOperation {
                 operationId = "issuesUnpinComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -421,27 +462,27 @@ internal object IssuesUnpinCommentOperation {
 
 internal object IssuesListCommentsOperation {
     /**
-     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
-     * filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
-     * plain text, or rendered HTML according to the requested media type.
+     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID.
+     * Use `since` to filter by update time and `page` with `per_page` to paginate results; the
+     * response can include raw Markdown, plain text, or rendered HTML according to the requested
+     * media type.
      *
-     * You can use the REST API to list comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request. Issue comments are ordered by ascending ID. This endpoint supports the following
-     * custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
-     * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
-     * -…
+     * You can use the REST API to list comments on issues and pull requests. Every pull request is
+     * an issue, but not every issue is a pull request. Issue comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will
+     * include `body`. This is the default if you do not pass any specific media type. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListComments(
         clientConfig: ClientConfig,
@@ -451,21 +492,25 @@ internal object IssuesListCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueComment> {
         return issuesListCommentsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListComments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListComments], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListCommentsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -474,7 +519,7 @@ internal object IssuesListCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueComment>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -487,40 +532,41 @@ internal object IssuesListCommentsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/comments",
                 config = clientConfig,
-                query = mapOf(
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListComments",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "410" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
-     * filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
-     * plain text, or rendered HTML according to the requested media type.
+     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID.
+     * Use `since` to filter by update time and `page` with `per_page` to paginate results; the
+     * response can include raw Markdown, plain text, or rendered HTML according to the requested
+     * media type.
      *
-     * You can use the REST API to list comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request. Issue comments are ordered by ascending ID. This endpoint supports the following
-     * custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
-     * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
-     * -…
+     * You can use the REST API to list comments on issues and pull requests. Every pull request is
+     * an issue, but not every issue is a pull request. Issue comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will
+     * include `body`. This is the default if you do not pass any specific media type. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListCommentsPaginated(
         clientConfig: ClientConfig,
@@ -530,9 +576,20 @@ internal object IssuesListCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueComment> =
-        sdkItems(issuesListCommentsPages(clientConfig, owner, repo, issueNumber, since, perPage, page, options))
+        sdkItems(
+            issuesListCommentsPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                since,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListCommentsPaginated], each with the answer it came in. */
     fun issuesListCommentsPages(
@@ -543,32 +600,44 @@ internal object IssuesListCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueComment>, IssueComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListComments(clientConfig, owner, repo, issueNumber, since, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueComment>, IssueComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListComments(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesCreateCommentOperation {
     /**
-     * Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating a
-     * comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The
-     * response can include raw Markdown, plain text, or rendered HTML according to the requested media type.
+     * Creates a comment on an issue or pull request in a repository. Provide the comment contents
+     * in `body`; creating a comment triggers notifications, and creating content too quickly may
+     * result in secondary rate limiting. The response can include raw Markdown, plain text, or
+     * rendered HTML according to the requested media type.
      *
-     * You can use the REST API to create comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request. This endpoint triggers notifications. Creating content too quickly using this
-     * endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best
-     * practices for using the REST API." This endpoint supports the following custom media types. For more information,
-     * see "Media types." -…
+     * You can use the REST API to create comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request. This endpoint triggers notifications.
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param body The contents of the comment.
      */
@@ -578,19 +647,30 @@ internal object IssuesCreateCommentOperation {
         repo: String,
         issueNumber: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment {
-        return issuesCreateCommentWithRawResponse(clientConfig, owner, repo, issueNumber, body, options).data
+        return issuesCreateCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [issuesCreateComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesCreateComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesCreateCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> {
         return SdkClient.request<IssueComment>(
             SdkClient.RequestSpec(
@@ -602,12 +682,13 @@ internal object IssuesCreateCommentOperation {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "issuesCreateComment",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

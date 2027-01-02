@@ -13,20 +13,27 @@ import dev.octri.showcase.github.models.RateLimitOverview
 object RateLimitMethods {
 
     /**
-     * > !NOTE] > Accessing this endpoint does not count against your REST API rate limit. Rate limit status reflects
-     * the applicable limits for the requester and resource category, not the hostname used for the request. Requests
-     * authenticated as a user share the user's rate limit across credentials. Requests without authentication use the
-     * requesting IP address. API requests routed through either an API hostname or a web hostname can count against the
-     * same applicable limit. Some…
+     * > !NOTE] > Accessing this endpoint does not count against your REST API rate limit. Rate
+     * > limit status reflects the applicable limits for the requester and resource category, not
+     * > the hostname used for the request. Requests authenticated as a user share the user's rate
+     * > limit across credentials. Requests without authentication use the requesting IP address.
+     * > API requests routed through either an API hostname or a web hostname can count against the
+     * > same applicable limit. Some…
      */
-    suspend fun rateLimitGet(clientConfig: ClientConfig, options: RequestOptions? = null): RateLimitOverview {
+    suspend fun rateLimitGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): RateLimitOverview {
         return rateLimitGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [rateLimitGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rateLimitGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun rateLimitGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RateLimitOverview> {
         return SdkClient.request<RateLimitOverview>(
             SdkClient.RequestSpec(
@@ -35,9 +42,8 @@ object RateLimitMethods {
                 config = clientConfig,
                 operationId = "rateLimitGet",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
-
 }

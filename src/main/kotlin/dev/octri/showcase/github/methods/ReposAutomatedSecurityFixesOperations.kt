@@ -11,33 +11,33 @@ import dev.octri.showcase.github.models.CheckAutomatedSecurityFixes
 
 internal object ReposCheckAutomatedSecurityFixesOperation {
     /**
-     * Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
-     * user must have admin read access to the repository. For more information, see "Configuring Dependabot security
-     * updates".
+     * Shows whether Dependabot security updates are enabled, disabled or paused for a repository.
+     * The authenticated user must have admin read access to the repository. For more information,
+     * see "Configuring Dependabot security updates".
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposCheckAutomatedSecurityFixes(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckAutomatedSecurityFixes {
-        return reposCheckAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options).data
+        return reposCheckAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [reposCheckAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposCheckAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposCheckAutomatedSecurityFixesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckAutomatedSecurityFixes> {
         return SdkClient.request<CheckAutomatedSecurityFixes>(
             SdkClient.RequestSpec(
@@ -46,7 +46,7 @@ internal object ReposCheckAutomatedSecurityFixesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/automated-security-fixes",
                 config = clientConfig,
                 operationId = "reposCheckAutomatedSecurityFixes",
-                options = options
+                options = options,
             )
         )
     }
@@ -54,32 +54,33 @@ internal object ReposCheckAutomatedSecurityFixesOperation {
 
 internal object ReposEnableAutomatedSecurityFixesOperation {
     /**
-     * Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Configuring Dependabot security updates".
+     * Enables Dependabot security updates for a repository. The authenticated user must have admin
+     * access to the repository. For more information, see "Configuring Dependabot security
+     * updates".
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposEnableAutomatedSecurityFixes(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposEnableAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options).data
+        return reposEnableAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [reposEnableAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposEnableAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposEnableAutomatedSecurityFixesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -89,7 +90,7 @@ internal object ReposEnableAutomatedSecurityFixesOperation {
                 config = clientConfig,
                 operationId = "reposEnableAutomatedSecurityFixes",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -97,32 +98,33 @@ internal object ReposEnableAutomatedSecurityFixesOperation {
 
 internal object ReposDisableAutomatedSecurityFixesOperation {
     /**
-     * Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Configuring Dependabot security updates".
+     * Disables Dependabot security updates for a repository. The authenticated user must have admin
+     * access to the repository. For more information, see "Configuring Dependabot security
+     * updates".
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposDisableAutomatedSecurityFixes(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDisableAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options).data
+        return reposDisableAutomatedSecurityFixesWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [reposDisableAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDisableAutomatedSecurityFixes], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDisableAutomatedSecurityFixesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -132,7 +134,7 @@ internal object ReposDisableAutomatedSecurityFixesOperation {
                 config = clientConfig,
                 operationId = "reposDisableAutomatedSecurityFixes",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

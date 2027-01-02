@@ -7,25 +7,21 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Code Of Conduct
- */
+/** Code Of Conduct */
 data class CodeOfConduct(
     val key: String,
     val name: String,
     val url: String,
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
-    val body: String? = null
+    val body: String? = null,
 ) : SdkResource()
 
-/**
- * Code of Conduct Simple
- */
+/** Code of Conduct Simple */
 data class CodeOfConductSimple(
     val url: String,
     val key: String,
     val name: String,
-    @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?
+    @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
 ) : SdkResource()
 
 typealias CodeScanningRef = String

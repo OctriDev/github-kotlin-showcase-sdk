@@ -12,160 +12,149 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodespacesCreateForAuthenticatedUserBodyWithRepositoryId(
-    /**
-     * Repository id for this codespace
-     */
+    /** Repository id for this codespace */
     @JsonProperty("repository_id") val repositoryId: Long,
-    /**
-     * Git ref (typically a branch name) for this codespace
-     */
+    /** Git ref (typically a branch name) for this codespace */
     val ref: String? = null,
     /**
-     * The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP
-     * if not provided.
+     * The requested location for a new codespace. Best efforts are made to respect this upon
+     * creation. Assigned by IP if not provided.
      */
     val location: String? = null,
     /**
-     * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
-     * `location`, which is closing down.
+     * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+     * property replaces `location`, which is closing down.
      */
     val geo: CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum? = null,
-    /**
-     * IP for location auto-detection when proxying a request
-     */
+    /** IP for location auto-detection when proxying a request */
     @JsonProperty("client_ip") val clientIp: String? = null,
-    /**
-     * Machine type to use for this codespace
-     */
+    /** Machine type to use for this codespace */
     val machine: String? = null,
-    /**
-     * Path to devcontainer.json config to use for this codespace
-     */
+    /** Path to devcontainer.json config to use for this codespace */
     @JsonProperty("devcontainer_path") val devcontainerPath: String? = null,
-    /**
-     * Whether to authorize requested permissions from devcontainer.json
-     */
+    /** Whether to authorize requested permissions from devcontainer.json */
     @JsonProperty("multi_repo_permissions_opt_out") val multiRepoPermissionsOptOut: Boolean? = null,
-    /**
-     * Working directory for this codespace
-     */
+    /** Working directory for this codespace */
     @JsonProperty("working_directory") val workingDirectory: String? = null,
-    /**
-     * Time in minutes before codespace stops from inactivity
-     */
+    /** Time in minutes before codespace stops from inactivity */
     @JsonProperty("idle_timeout_minutes") val idleTimeoutMinutes: Long? = null,
-    /**
-     * Display name for this codespace
-     */
+    /** Display name for this codespace */
     @JsonProperty("display_name") val displayName: String? = null,
     /**
-     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
-     * and 43200 (30 days).
+     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be
+     * integer minutes between 0 and 43200 (30 days).
      */
-    @JsonProperty("retention_period_minutes") val retentionPeriodMinutes: Long? = null
+    @JsonProperty("retention_period_minutes") val retentionPeriodMinutes: Long? = null,
 ) : SdkResource(), CodespacesCreateForAuthenticatedUserBody
 
 /**
- * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
- * `location`, which is closing down.
+ * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+ * property replaces `location`, which is closing down.
  */
-class CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum && value == other.value
+        other is CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EUROPEWEST = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("EuropeWest")
-        @JvmField val SOUTHEASTASIA = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("SoutheastAsia")
-        @JvmField val USEAST = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("UsEast")
-        @JvmField val USWEST = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("UsWest")
+        @JvmField
+        val EUROPEWEST =
+            CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("EuropeWest")
+        @JvmField
+        val SOUTHEASTASIA =
+            CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("SoutheastAsia")
+        @JvmField
+        val USEAST = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("UsEast")
+        @JvmField
+        val USWEST = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum("UsWest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodespacesCreateForAuthenticatedUserBodyWithRepositoryIdGeoEnum(value)
     }
 }
 
-/**
- * Pull request number for this codespace
- */
+/** Pull request number for this codespace */
 data class CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest(
-    /**
-     * Pull request number
-     */
+    /** Pull request number */
     @JsonProperty("pull_request_number") val pullRequestNumber: Long,
-    /**
-     * Repository id for this codespace
-     */
-    @JsonProperty("repository_id") val repositoryId: Long
+    /** Repository id for this codespace */
+    @JsonProperty("repository_id") val repositoryId: Long,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodespacesCreateForAuthenticatedUserBodyWithPullRequest(
+    /** Pull request number for this codespace */
+    @JsonProperty("pull_request")
+    val pullRequest: CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest,
     /**
-     * Pull request number for this codespace
-     */
-    @JsonProperty("pull_request") val pullRequest: CodespacesCreateForAuthenticatedUserBodyWithPullRequestPullRequest,
-    /**
-     * The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP
-     * if not provided.
+     * The requested location for a new codespace. Best efforts are made to respect this upon
+     * creation. Assigned by IP if not provided.
      */
     val location: String? = null,
     /**
-     * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
-     * `location`, which is closing down.
+     * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+     * property replaces `location`, which is closing down.
      */
     val geo: CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum? = null,
-    /**
-     * Machine type to use for this codespace
-     */
+    /** Machine type to use for this codespace */
     val machine: String? = null,
-    /**
-     * Path to devcontainer.json config to use for this codespace
-     */
+    /** Path to devcontainer.json config to use for this codespace */
     @JsonProperty("devcontainer_path") val devcontainerPath: String? = null,
-    /**
-     * Working directory for this codespace
-     */
+    /** Working directory for this codespace */
     @JsonProperty("working_directory") val workingDirectory: String? = null,
-    /**
-     * Time in minutes before codespace stops from inactivity
-     */
-    @JsonProperty("idle_timeout_minutes") val idleTimeoutMinutes: Long? = null
+    /** Time in minutes before codespace stops from inactivity */
+    @JsonProperty("idle_timeout_minutes") val idleTimeoutMinutes: Long? = null,
 ) : SdkResource(), CodespacesCreateForAuthenticatedUserBody
 
 /**
- * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
- * `location`, which is closing down.
+ * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+ * property replaces `location`, which is closing down.
  */
-class CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum && value == other.value
+        other is CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EUROPEWEST = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("EuropeWest")
-        @JvmField val SOUTHEASTASIA = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("SoutheastAsia")
-        @JvmField val USEAST = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("UsEast")
-        @JvmField val USWEST = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("UsWest")
+        @JvmField
+        val EUROPEWEST =
+            CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("EuropeWest")
+        @JvmField
+        val SOUTHEASTASIA =
+            CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("SoutheastAsia")
+        @JvmField
+        val USEAST = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("UsEast")
+        @JvmField
+        val USWEST = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum("UsWest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodespacesCreateForAuthenticatedUserBodyWithPullRequestGeoEnum(value)
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CodespacesCreateForAuthenticatedUserBodyWithRepositoryId::class),
-    JsonSubTypes.Type(value = CodespacesCreateForAuthenticatedUserBodyWithPullRequest::class)
+    JsonSubTypes.Type(value = CodespacesCreateForAuthenticatedUserBodyWithPullRequest::class),
 )
 sealed interface CodespacesCreateForAuthenticatedUserBody

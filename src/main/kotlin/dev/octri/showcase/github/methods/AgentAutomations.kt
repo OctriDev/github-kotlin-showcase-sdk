@@ -249,418 +249,395 @@ import java.time.OffsetDateTime
 import kotlinx.coroutines.flow.Flow
 
 object AgentAutomations {
-    /**
-     * Repository identity for an automation in cross-repository list responses.
-     */
+    /** Repository identity for an automation in cross-repository list responses. */
     data class AgentAutomationsListAutomationsResponseItemRepository(
-        /**
-         * The unique identifier of the repository.
-         */
+        /** The unique identifier of the repository. */
         val id: Long,
-        /**
-         * The repository owner login.
-         */
+        /** The repository owner login. */
         val owner: String,
-        /**
-         * The repository name.
-         */
-        val name: String
+        /** The repository name. */
+        val name: String,
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsListAutomationsResponseItemCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersInterval(
+        /** One or more schedules on which the Automation runs. */
+        val cadence:
+            List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItemEnum>,
         /**
-         * One or more schedules on which the Automation runs.
-         */
-        val cadence: List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItemEnum>,
-        /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsListAutomationsResponseItemTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsListAutomationsResponseItemTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReviewWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergeConflictWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmittedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequestedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationsResponseItemTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListAutomationsResponseItemTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListAutomationsResponseItemTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsListAutomationsResponseItemTriggers(
         val interval: AgentAutomationsListAutomationsResponseItemTriggersInterval? = null,
@@ -671,2251 +648,2142 @@ object AgentAutomations {
         @JsonProperty("workflow_run")
         val workflowRun: AgentAutomationsListAutomationsResponseItemTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsListAutomationsResponseItemTriggersPullRequestOpened? = null,
+        val pullRequestOpened:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsListAutomationsResponseItemTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsListAutomationsResponseItemTriggersPullRequestMerged? = null,
+        val pullRequestMerged:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsListAutomationsResponseItemTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsListAutomationsResponseItemTriggersPullRequestComment? = null,
+        val pullRequestComment:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
-        val discussionOpened: AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpened? = null,
+        val discussionOpened: AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpened? =
+            null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdated? = null,
+        val discussionUpdated:
+            AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment? = null,
+        val discussionComment:
+            AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsListAutomationsResponseItemTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsListAutomationsResponseItemTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReview? =
+        val pullRequestReadyForReview:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReview? =
             null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergeConflict? =
+        val pullRequestMergeConflict:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestMergeConflict? =
             null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmitted? =
+        val pullRequestReviewSubmitted:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewSubmitted? =
             null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequested? =
+        val pullRequestReviewRequested:
+            AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequested? =
             null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsListAutomationsResponseItemTriggersAutomationCompleted? = null
+        val automationCompleted:
+            AgentAutomationsListAutomationsResponseItemTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
     /**
-     * A summary representation of an automation including repository identity (used in cross-repository list
-     * responses).
+     * A summary representation of an automation including repository identity (used in
+     * cross-repository list responses).
      */
     data class AgentAutomationsListAutomationsResponseItem(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * Repository identity for an automation in cross-repository list responses.
-         */
+        /** Repository identity for an automation in cross-repository list responses. */
         val repository: AgentAutomationsListAutomationsResponseItemRepository,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
-        @JsonProperty("created_by") val createdBy: AgentAutomationsListAutomationsResponseItemCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** A GitHub user */
+        @JsonProperty("created_by")
+        val createdBy: AgentAutomationsListAutomationsResponseItemCreatedBy,
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
-        @JsonProperty("owner_type") val ownerType: AgentAutomationsListAutomationsResponseItemOwnerTypeEnum? = null,
+        @JsonProperty("owner_type")
+        val ownerType: AgentAutomationsListAutomationsResponseItemOwnerTypeEnum? = null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
-        @JsonProperty("write_scope") val writeScope: AgentAutomationsListAutomationsResponseItemWriteScopeEnum? = null,
+        @JsonProperty("write_scope")
+        val writeScope: AgentAutomationsListAutomationsResponseItemWriteScopeEnum? = null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
         @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
-        val triggers: AgentAutomationsListAutomationsResponseItemTriggers? = null
+        val triggers: AgentAutomationsListAutomationsResponseItemTriggers? = null,
     ) : SdkResource()
 
-    /**
-     * A tool that can be selected in an Automation.
-     */
+    /** A tool that can be selected in an Automation. */
     data class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem(
         /**
-         * The exact tool identifier accepted by Automation create and edit requests. The catalog is authoritative and
-         * open-ended; clients must accept identifiers they have not seen before.
+         * The exact tool identifier accepted by Automation create and edit requests. The catalog is
+         * authoritative and open-ended; clients must accept identifiers they have not seen before.
          */
         val id: String,
-        /**
-         * The human-readable tool title.
-         */
+        /** The human-readable tool title. */
         val title: String,
-        /**
-         * A short description of what the tool does.
-         */
+        /** A short description of what the tool does. */
         val description: String,
         /**
-         * The tool's behavior level. `read` tools only retrieve data. `write` tools can change data. This describes
-         * tool behavior, not a specific GitHub token permission.
+         * The tool's behavior level. `read` tools only retrieve data. `write` tools can change
+         * data. This describes tool behavior, not a specific GitHub token permission.
          */
-        val scope: AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum? = null
+        val scope: AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * A CMC-controlled presentation category for Automation tools. Clients must not depend on group identifiers,
-     * membership, or ordering remaining stable.
+     * A CMC-controlled presentation category for Automation tools. Clients must not depend on group
+     * identifiers, membership, or ordering remaining stable.
      */
     data class AgentAutomationsListAvailableAutomationToolsResponseItem(
-        /**
-         * A presentation-category identifier controlled by CMC.
-         */
+        /** A presentation-category identifier controlled by CMC. */
         val id: String,
-        /**
-         * The human-readable group title.
-         */
+        /** The human-readable group title. */
         val title: String,
-        /**
-         * The tools currently presented in this group.
-         */
-        val tools: List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>
+        /** The tools currently presented in this group. */
+        val tools: List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>,
     ) : SdkResource()
 
-    /**
-     * A configurable field in a public Automation trigger definition.
-     */
+    /** A configurable field in a public Automation trigger definition. */
     data class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem(
-        /**
-         * The stable field identifier used in configured triggers.
-         */
+        /** The stable field identifier used in configured triggers. */
         val id: String,
-        /**
-         * The human-readable field label.
-         */
+        /** The human-readable field label. */
         val label: String,
-        /**
-         * Whether the field must be provided.
-         */
+        /** Whether the field must be provided. */
         val required: Boolean,
         /**
-         * A restricted JSON Schema fragment describing the field value accepted by Automation create and update
-         * requests.
+         * A restricted JSON Schema fragment describing the field value accepted by Automation
+         * create and update requests.
          */
         val schema: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema,
-        /**
-         * Markdown guidance for configuring the field.
-         */
-        val description: String? = null
+        /** Markdown guidance for configuring the field. */
+        val description: String? = null,
     ) : SdkResource()
 
-    /**
-     * A public Automation trigger and its configurable fields.
-     */
+    /** A public Automation trigger and its configurable fields. */
     data class AgentAutomationsListAvailableAutomationTriggersResponseItem(
-        /**
-         * The stable public trigger identifier.
-         */
+        /** The stable public trigger identifier. */
         val id: String,
-        /**
-         * The human-readable trigger title.
-         */
+        /** The human-readable trigger title. */
         val title: String,
-        /**
-         * A short description of when the trigger fires.
-         */
+        /** A short description of when the trigger fires. */
         val description: String,
-        /**
-         * The trigger-specific public configuration fields.
-         */
+        /** The trigger-specific public configuration fields. */
         val fields: List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>,
         /**
-         * Whether this trigger supports event-specific Run now simulation. Omit to indicate support.
+         * Whether this trigger supports event-specific Run now simulation. Omit to indicate
+         * support.
          */
-        @JsonProperty("supports_run_now") val supportsRunNow: Boolean? = null
+        @JsonProperty("supports_run_now") val supportsRunNow: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * Repository identity for an automation in cross-repository list responses.
-     */
+    /** Repository identity for an automation in cross-repository list responses. */
     data class AgentAutomationsGetAutomationResponseRepository(
-        /**
-         * The unique identifier of the repository.
-         */
+        /** The unique identifier of the repository. */
         val id: Long,
-        /**
-         * The repository owner login.
-         */
+        /** The repository owner login. */
         val owner: String,
-        /**
-         * The repository name.
-         */
-        val name: String
+        /** The repository name. */
+        val name: String,
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsGetAutomationResponseCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersInterval(
-        /**
-         * One or more schedules on which the Automation runs.
-         */
+        /** One or more schedules on which the Automation runs. */
         val cadence: List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItemEnum>,
         /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersIntervalWriteScopeEnum? = null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsGetAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsGetAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsGetAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsGetAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsGetAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsGetAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetAutomationResponseTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetAutomationResponseTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetAutomationResponseTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetAutomationResponseTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsGetAutomationResponseTriggers(
         val interval: AgentAutomationsGetAutomationResponseTriggersInterval? = null,
-        @JsonProperty("issue_opened") val issueOpened: AgentAutomationsGetAutomationResponseTriggersIssueOpened? = null,
+        @JsonProperty("issue_opened")
+        val issueOpened: AgentAutomationsGetAutomationResponseTriggersIssueOpened? = null,
         @JsonProperty("issue_labeled")
         val issueLabeled: AgentAutomationsGetAutomationResponseTriggersIssueLabeled? = null,
-        @JsonProperty("workflow_run") val workflowRun: AgentAutomationsGetAutomationResponseTriggersWorkflowRun? = null,
+        @JsonProperty("workflow_run")
+        val workflowRun: AgentAutomationsGetAutomationResponseTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsGetAutomationResponseTriggersPullRequestOpened? = null,
+        val pullRequestOpened: AgentAutomationsGetAutomationResponseTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsGetAutomationResponseTriggersPullRequestMerged? = null,
+        val pullRequestMerged: AgentAutomationsGetAutomationResponseTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsGetAutomationResponseTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsGetAutomationResponseTriggersPullRequestComment? = null,
+        val pullRequestComment: AgentAutomationsGetAutomationResponseTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
         val discussionOpened: AgentAutomationsGetAutomationResponseTriggersDiscussionOpened? = null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated? = null,
+        val discussionUpdated: AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsGetAutomationResponseTriggersDiscussionComment? = null,
+        val discussionComment: AgentAutomationsGetAutomationResponseTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsGetAutomationResponseTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned: AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsGetAutomationResponseTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview? = null,
+        val pullRequestReadyForReview:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview? =
+            null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled: AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict? = null,
+        val pullRequestMergeConflict:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict? =
+            null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted? = null,
+        val pullRequestReviewSubmitted:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted? =
+            null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested? = null,
+        val pullRequestReviewRequested:
+            AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested? =
+            null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsGetAutomationResponseTriggersAutomationCompleted? = null
+        val automationCompleted: AgentAutomationsGetAutomationResponseTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
     /**
-     * A full representation of an automation including all configuration fields and repository identity (used in
-     * cross-repository get responses).
+     * A full representation of an automation including all configuration fields and repository
+     * identity (used in cross-repository get responses).
      */
     data class AgentAutomationsGetAutomationResponse(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * Repository identity for an automation in cross-repository list responses.
-         */
+        /** Repository identity for an automation in cross-repository list responses. */
         val repository: AgentAutomationsGetAutomationResponseRepository,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * The prompt template for the automation.
-         */
+        /** The prompt template for the automation. */
         val prompt: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
+        /** A GitHub user */
         @JsonProperty("created_by") val createdBy: AgentAutomationsGetAutomationResponseCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
-        @JsonProperty("owner_type") val ownerType: AgentAutomationsGetAutomationResponseOwnerTypeEnum? = null,
+        @JsonProperty("owner_type")
+        val ownerType: AgentAutomationsGetAutomationResponseOwnerTypeEnum? = null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
-        @JsonProperty("write_scope") val writeScope: AgentAutomationsGetAutomationResponseWriteScopeEnum? = null,
+        @JsonProperty("write_scope")
+        val writeScope: AgentAutomationsGetAutomationResponseWriteScopeEnum? = null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
         val triggers: AgentAutomationsGetAutomationResponseTriggers? = null,
-        /**
-         * The tools available to the automation.
-         */
+        /** The tools available to the automation. */
         val tools: List<String>? = null,
-        /**
-         * Custom agents (subagents) this automation is allowed to invoke.
-         */
+        /** Custom agents (subagents) this automation is allowed to invoke. */
         @JsonProperty("allowed_custom_agents") val allowedCustomAgents: List<String>? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
-        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null
+        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
     ) : SdkResource()
 
-    /**
-     * The entity who created this task
-     */
+    /** The entity who created this task */
     data class AgentAutomationsListAutomationTasksResponseTasksItemCreator(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
-    /**
-     * The owner of the repository
-     */
+    /** The owner of the repository */
     data class AgentAutomationsListAutomationTasksResponseTasksItemOwner(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
-    /**
-     * The repository this task belongs to
-     */
+    /** The repository this task belongs to */
     data class AgentAutomationsListAutomationTasksResponseTasksItemRepository(
-        /**
-         * The unique identifier of the repository
-         */
+        /** The unique identifier of the repository */
         val id: Long? = null
     ) : SdkResource()
 
-    /**
-     * A resource generated by the task
-     */
+    /** A resource generated by the task */
     data class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItem(
-        /**
-         * Provider namespace
-         */
+        /** Provider namespace */
         val provider: AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum,
-        /**
-         * Type of artifact. Available Values: `pull`, `branch`.
-         */
+        /** Type of artifact. Available Values: `pull`, `branch`. */
         val type: AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum,
-        /**
-         * Resource data (shape depends on type)
-         */
-        val data: AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData
+        /** Resource data (shape depends on type) */
+        val data: AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData,
     ) : SdkResource()
 
-    /**
-     * Custom agent metadata associated with this task
-     */
+    /** Custom agent metadata associated with this task */
     data class AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent(
         /**
-         * The custom agent's filename without the extension - for example, `performance-optimizer` for a
-         * `.github/agents/performance-optimizer.agent.md` custom agent.
+         * The custom agent's filename without the extension - for example, `performance-optimizer`
+         * for a `.github/agents/performance-optimizer.agent.md` custom agent.
          */
         val id: String? = null
     ) : SdkResource()
 
     data class AgentAutomationsListAutomationTasksResponseTasksItem(
-        /**
-         * Unique task identifier
-         */
+        /** Unique task identifier */
         val id: String,
-        /**
-         * Current state of the task, derived from its most recent session
-         */
+        /** Current state of the task, derived from its most recent session */
         val state: AgentAutomationsListAutomationTasksResponseTasksItemStateEnum,
-        /**
-         * Timestamp when the task was created
-         */
+        /** Timestamp when the task was created */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * API URL for this task
-         */
+        /** API URL for this task */
         val url: String? = null,
-        /**
-         * Web URL for this task
-         */
+        /** Web URL for this task */
         @JsonProperty("html_url") val htmlUrl: String? = null,
-        /**
-         * Human-readable name derived from the task prompt
-         */
+        /** Human-readable name derived from the task prompt */
         val name: String? = null,
-        /**
-         * The entity who created this task
-         */
+        /** The entity who created this task */
         val creator: AgentAutomationsListAutomationTasksResponseTasksItemCreator? = null,
-        /**
-         * Type of the task creator
-         */
+        /** Type of the task creator */
         @JsonProperty("creator_type")
-        val creatorType: AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum? = null,
-        /**
-         * User objects of collaborators on this task
-         */
+        val creatorType: AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum? =
+            null,
+        /** User objects of collaborators on this task */
         @JsonProperty("user_collaborators")
-        val userCollaborators: List<AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem>? = null,
-        /**
-         * The owner of the repository
-         */
+        val userCollaborators:
+            List<AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem>? =
+            null,
+        /** The owner of the repository */
         val owner: AgentAutomationsListAutomationTasksResponseTasksItemOwner? = null,
-        /**
-         * The repository this task belongs to
-         */
+        /** The repository this task belongs to */
         val repository: AgentAutomationsListAutomationTasksResponseTasksItemRepository? = null,
-        /**
-         * Number of sessions in this task
-         */
+        /** Number of sessions in this task */
         @JsonProperty("session_count") val sessionCount: Int? = null,
-        /**
-         * Resources created by this task (PRs, branches, etc.)
-         */
-        val artifacts: List<AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItem>? = null,
-        /**
-         * Timestamp when the task was archived, null if not archived
-         */
+        /** Resources created by this task (PRs, branches, etc.) */
+        val artifacts: List<AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItem>? =
+            null,
+        /** Timestamp when the task was archived, null if not archived */
         @JsonProperty("archived_at") val archivedAt: OffsetDateTime? = null,
-        /**
-         * Timestamp of the most recent update
-         */
+        /** Timestamp of the most recent update */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-        /**
-         * Custom agent metadata associated with this task
-         */
+        /** Custom agent metadata associated with this task */
         @JsonProperty("custom_agent")
-        val customAgent: AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent? = null
+        val customAgent: AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent? = null,
     ) : SdkResource()
 
-    /**
-     * A page of tasks created by an automation.
-     */
+    /** A page of tasks created by an automation. */
     data class AgentAutomationsListAutomationTasksResponse(
-        /**
-         * Tasks created by the automation.
-         */
+        /** Tasks created by the automation. */
         val tasks: List<AgentAutomationsListAutomationTasksResponseTasksItem>
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersInterval(
+        /** One or more schedules on which the Automation runs. */
+        val cadence:
+            List<
+                AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIntervalCadenceItemEnum
+            >,
         /**
-         * One or more schedules on which the Automation runs.
-         */
-        val cadence: List<AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIntervalCadenceItemEnum>,
-        /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIntervalWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIntervalWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpenedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeledWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<
+                AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRunConclusionsItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRunWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestOpenedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestSynchronizeWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueCommentWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestCommentWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpenedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionUpdatedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionCommentWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssignedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssignedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAddedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReadyForReviewWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestLabeledWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergeConflictWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmittedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewRequestedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompletedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers(
-        val interval: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersInterval? = null,
+        val interval: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersInterval? =
+            null,
         @JsonProperty("issue_opened")
-        val issueOpened: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpened? = null,
+        val issueOpened:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpened? =
+            null,
         @JsonProperty("issue_labeled")
-        val issueLabeled: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeled? = null,
+        val issueLabeled:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeled? =
+            null,
         @JsonProperty("workflow_run")
-        val workflowRun: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun? = null,
+        val workflowRun:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersWorkflowRun? =
+            null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestOpened? =
+        val pullRequestOpened:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestOpened? =
             null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestSynchronize? =
+        val pullRequestSynchronize:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestSynchronize? =
             null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged? =
+        val pullRequestMerged:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged? =
             null,
         @JsonProperty("issue_comment")
-        val issueComment: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueComment? = null,
+        val issueComment:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueComment? =
+            null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestComment? =
+        val pullRequestComment:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestComment? =
             null,
         @JsonProperty("discussion_opened")
-        val discussionOpened: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpened? =
+        val discussionOpened:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpened? =
             null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionUpdated? =
+        val discussionUpdated:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionUpdated? =
             null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionComment? =
+        val discussionComment:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionComment? =
             null,
         @JsonProperty("issue_assigned")
-        val issueAssigned: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssigned? = null,
+        val issueAssigned:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssigned? =
+            null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssigned? =
+        val pullRequestAssigned:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssigned? =
             null,
         @JsonProperty("sub_issue_added")
-        val subIssueAdded: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAdded? = null,
+        val subIssueAdded:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersSubIssueAdded? =
+            null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReadyForReview? =
+        val pullRequestReadyForReview:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReadyForReview? =
             null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestLabeled? =
+        val pullRequestLabeled:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestLabeled? =
             null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergeConflict? =
+        val pullRequestMergeConflict:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMergeConflict? =
             null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmitted? =
+        val pullRequestReviewSubmitted:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewSubmitted? =
             null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewRequested? =
+        val pullRequestReviewRequested:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestReviewRequested? =
             null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompleted? =
-            null
+        val automationCompleted:
+            AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A summary representation of an automation (used in list responses).
-     */
+    /** A summary representation of an automation (used in list responses). */
     data class AgentAutomationsListRepoAutomationsResponseAutomationsItem(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
-        @JsonProperty("created_by") val createdBy: AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** A GitHub user */
+        @JsonProperty("created_by")
+        val createdBy: AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy,
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
         @JsonProperty("owner_type")
-        val ownerType: AgentAutomationsListRepoAutomationsResponseAutomationsItemOwnerTypeEnum? = null,
+        val ownerType: AgentAutomationsListRepoAutomationsResponseAutomationsItemOwnerTypeEnum? =
+            null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemWriteScopeEnum? = null,
+        val writeScope: AgentAutomationsListRepoAutomationsResponseAutomationsItemWriteScopeEnum? =
+            null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
         @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
-        val triggers: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers? = null
+        val triggers: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers? = null,
     ) : SdkResource()
 
-    /**
-     * A page of automations for a repository and the complete filtered result count.
-     */
+    /** A page of automations for a repository and the complete filtered result count. */
     data class AgentAutomationsListRepoAutomationsResponse(
-        /**
-         * List of automations in the repository
-         */
+        /** List of automations in the repository */
         val automations: List<AgentAutomationsListRepoAutomationsResponseAutomationsItem>,
         /**
-         * Total count of caller-visible automations matching the supplied filters (across all pages)
+         * Total count of caller-visible automations matching the supplied filters (across all
+         * pages)
          */
-        @JsonProperty("total_count") val totalCount: Int
+        @JsonProperty("total_count") val totalCount: Int,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersInterval(
-        /**
-         * One or more schedules on which the Automation runs.
-         */
+        /** One or more schedules on which the Automation runs. */
         val cadence: List<AgentAutomationsCreateRepoAutomationTriggersIntervalCadenceItemEnum>,
         /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIntervalWriteScopeEnum? = null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsCreateRepoAutomationTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsCreateRepoAutomationTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsCreateRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsCreateRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsCreateRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsCreateRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsCreateRepoAutomationTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsCreateRepoAutomationTriggers(
         val interval: AgentAutomationsCreateRepoAutomationTriggersInterval? = null,
-        @JsonProperty("issue_opened") val issueOpened: AgentAutomationsCreateRepoAutomationTriggersIssueOpened? = null,
+        @JsonProperty("issue_opened")
+        val issueOpened: AgentAutomationsCreateRepoAutomationTriggersIssueOpened? = null,
         @JsonProperty("issue_labeled")
         val issueLabeled: AgentAutomationsCreateRepoAutomationTriggersIssueLabeled? = null,
-        @JsonProperty("workflow_run") val workflowRun: AgentAutomationsCreateRepoAutomationTriggersWorkflowRun? = null,
+        @JsonProperty("workflow_run")
+        val workflowRun: AgentAutomationsCreateRepoAutomationTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsCreateRepoAutomationTriggersPullRequestOpened? = null,
+        val pullRequestOpened: AgentAutomationsCreateRepoAutomationTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsCreateRepoAutomationTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsCreateRepoAutomationTriggersPullRequestMerged? = null,
+        val pullRequestMerged: AgentAutomationsCreateRepoAutomationTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsCreateRepoAutomationTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsCreateRepoAutomationTriggersPullRequestComment? = null,
+        val pullRequestComment: AgentAutomationsCreateRepoAutomationTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
         val discussionOpened: AgentAutomationsCreateRepoAutomationTriggersDiscussionOpened? = null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsCreateRepoAutomationTriggersDiscussionUpdated? = null,
+        val discussionUpdated: AgentAutomationsCreateRepoAutomationTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsCreateRepoAutomationTriggersDiscussionComment? = null,
+        val discussionComment: AgentAutomationsCreateRepoAutomationTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsCreateRepoAutomationTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsCreateRepoAutomationTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned: AgentAutomationsCreateRepoAutomationTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsCreateRepoAutomationTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsCreateRepoAutomationTriggersPullRequestReadyForReview? = null,
+        val pullRequestReadyForReview:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReadyForReview? =
+            null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsCreateRepoAutomationTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled: AgentAutomationsCreateRepoAutomationTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsCreateRepoAutomationTriggersPullRequestMergeConflict? = null,
+        val pullRequestMergeConflict:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestMergeConflict? =
+            null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmitted? = null,
+        val pullRequestReviewSubmitted:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewSubmitted? =
+            null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewRequested? = null,
+        val pullRequestReviewRequested:
+            AgentAutomationsCreateRepoAutomationTriggersPullRequestReviewRequested? =
+            null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsCreateRepoAutomationTriggersAutomationCompleted? = null
+        val automationCompleted: AgentAutomationsCreateRepoAutomationTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsCreateRepoAutomationResponseCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersInterval(
+        /** One or more schedules on which the Automation runs. */
+        val cadence:
+            List<AgentAutomationsCreateRepoAutomationResponseTriggersIntervalCadenceItemEnum>,
         /**
-         * One or more schedules on which the Automation runs.
-         */
-        val cadence: List<AgentAutomationsCreateRepoAutomationResponseTriggersIntervalCadenceItemEnum>,
-        /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersIntervalWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersIntervalWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<
+                AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsCreateRepoAutomationResponseTriggers(
         val interval: AgentAutomationsCreateRepoAutomationResponseTriggersInterval? = null,
@@ -2926,511 +2794,510 @@ object AgentAutomations {
         @JsonProperty("workflow_run")
         val workflowRun: AgentAutomationsCreateRepoAutomationResponseTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened? = null,
+        val pullRequestOpened:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged? = null,
+        val pullRequestMerged:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment? = null,
+        val pullRequestComment:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
-        val discussionOpened: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened? = null,
+        val discussionOpened:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened? =
+            null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated? = null,
+        val discussionUpdated:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment? = null,
+        val discussionComment:
+            AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
-        val issueAssigned: AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned? = null,
+        val issueAssigned: AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned? =
+            null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
-        val subIssueAdded: AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded? = null,
+        val subIssueAdded: AgentAutomationsCreateRepoAutomationResponseTriggersSubIssueAdded? =
+            null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview? =
+        val pullRequestReadyForReview:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview? =
             null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict? =
+        val pullRequestMergeConflict:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestMergeConflict? =
             null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
+        val pullRequestReviewSubmitted:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
             null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested? =
+        val pullRequestReviewRequested:
+            AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested? =
             null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted? = null
+        val automationCompleted:
+            AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A full representation of an automation including all configuration fields.
-     */
+    /** A full representation of an automation including all configuration fields. */
     data class AgentAutomationsCreateRepoAutomationResponse(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * The prompt template for the automation.
-         */
+        /** The prompt template for the automation. */
         val prompt: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
-        @JsonProperty("created_by") val createdBy: AgentAutomationsCreateRepoAutomationResponseCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** A GitHub user */
+        @JsonProperty("created_by")
+        val createdBy: AgentAutomationsCreateRepoAutomationResponseCreatedBy,
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
-        @JsonProperty("owner_type") val ownerType: AgentAutomationsCreateRepoAutomationResponseOwnerTypeEnum? = null,
+        @JsonProperty("owner_type")
+        val ownerType: AgentAutomationsCreateRepoAutomationResponseOwnerTypeEnum? = null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
-        @JsonProperty("write_scope") val writeScope: AgentAutomationsCreateRepoAutomationResponseWriteScopeEnum? = null,
+        @JsonProperty("write_scope")
+        val writeScope: AgentAutomationsCreateRepoAutomationResponseWriteScopeEnum? = null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
         val triggers: AgentAutomationsCreateRepoAutomationResponseTriggers? = null,
-        /**
-         * The tools available to the automation.
-         */
+        /** The tools available to the automation. */
         val tools: List<String>? = null,
-        /**
-         * Custom agents (subagents) this automation is allowed to invoke.
-         */
+        /** Custom agents (subagents) this automation is allowed to invoke. */
         @JsonProperty("allowed_custom_agents") val allowedCustomAgents: List<String>? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
-        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null
+        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsGetRepoAutomationResponseCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersInterval(
-        /**
-         * One or more schedules on which the Automation runs.
-         */
+        /** One or more schedules on which the Automation runs. */
         val cadence: List<AgentAutomationsGetRepoAutomationResponseTriggersIntervalCadenceItemEnum>,
         /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIntervalWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsGetRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsGetRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsGetRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsGetRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsGetRepoAutomationResponseTriggers(
         val interval: AgentAutomationsGetRepoAutomationResponseTriggersInterval? = null,
@@ -3441,512 +3308,501 @@ object AgentAutomations {
         @JsonProperty("workflow_run")
         val workflowRun: AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpened? = null,
+        val pullRequestOpened: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged? = null,
+        val pullRequestMerged: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsGetRepoAutomationResponseTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestComment? = null,
+        val pullRequestComment:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
-        val discussionOpened: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionOpened? = null,
+        val discussionOpened: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionOpened? =
+            null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionUpdated? = null,
+        val discussionUpdated: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionComment? = null,
+        val discussionComment: AgentAutomationsGetRepoAutomationResponseTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsGetRepoAutomationResponseTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReview? =
+        val pullRequestReadyForReview:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReview? =
             null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergeConflict? = null,
+        val pullRequestMergeConflict:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMergeConflict? =
+            null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
+        val pullRequestReviewSubmitted:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
             null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested? =
+        val pullRequestReviewRequested:
+            AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested? =
             null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted? = null
+        val automationCompleted:
+            AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A full representation of an automation including all configuration fields.
-     */
+    /** A full representation of an automation including all configuration fields. */
     data class AgentAutomationsGetRepoAutomationResponse(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * The prompt template for the automation.
-         */
+        /** The prompt template for the automation. */
         val prompt: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
-        @JsonProperty("created_by") val createdBy: AgentAutomationsGetRepoAutomationResponseCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** A GitHub user */
+        @JsonProperty("created_by")
+        val createdBy: AgentAutomationsGetRepoAutomationResponseCreatedBy,
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
-        @JsonProperty("owner_type") val ownerType: AgentAutomationsGetRepoAutomationResponseOwnerTypeEnum? = null,
+        @JsonProperty("owner_type")
+        val ownerType: AgentAutomationsGetRepoAutomationResponseOwnerTypeEnum? = null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
-        @JsonProperty("write_scope") val writeScope: AgentAutomationsGetRepoAutomationResponseWriteScopeEnum? = null,
+        @JsonProperty("write_scope")
+        val writeScope: AgentAutomationsGetRepoAutomationResponseWriteScopeEnum? = null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
         val triggers: AgentAutomationsGetRepoAutomationResponseTriggers? = null,
-        /**
-         * The tools available to the automation.
-         */
+        /** The tools available to the automation. */
         val tools: List<String>? = null,
-        /**
-         * Custom agents (subagents) this automation is allowed to invoke.
-         */
+        /** Custom agents (subagents) this automation is allowed to invoke. */
         @JsonProperty("allowed_custom_agents") val allowedCustomAgents: List<String>? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
-        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null
+        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersInterval(
-        /**
-         * One or more schedules on which the Automation runs.
-         */
+        /** One or more schedules on which the Automation runs. */
         val cadence: List<AgentAutomationsEditRepoAutomationTriggersIntervalCadenceItemEnum>,
         /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersIntervalWriteScopeEnum? = null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueOpenedWriteScopeEnum? = null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsEditRepoAutomationTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersWorkflowRunWriteScopeEnum? = null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<AgentAutomationsEditRepoAutomationTriggersPullRequestCommentCommentTypesItemEnum>,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum>? = null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        val commentTypes:
+            List<AgentAutomationsEditRepoAutomationTriggersDiscussionCommentCommentTypesItemEnum>? =
+            null,
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsEditRepoAutomationTriggers(
         val interval: AgentAutomationsEditRepoAutomationTriggersInterval? = null,
-        @JsonProperty("issue_opened") val issueOpened: AgentAutomationsEditRepoAutomationTriggersIssueOpened? = null,
-        @JsonProperty("issue_labeled") val issueLabeled: AgentAutomationsEditRepoAutomationTriggersIssueLabeled? = null,
-        @JsonProperty("workflow_run") val workflowRun: AgentAutomationsEditRepoAutomationTriggersWorkflowRun? = null,
+        @JsonProperty("issue_opened")
+        val issueOpened: AgentAutomationsEditRepoAutomationTriggersIssueOpened? = null,
+        @JsonProperty("issue_labeled")
+        val issueLabeled: AgentAutomationsEditRepoAutomationTriggersIssueLabeled? = null,
+        @JsonProperty("workflow_run")
+        val workflowRun: AgentAutomationsEditRepoAutomationTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
         val pullRequestOpened: AgentAutomationsEditRepoAutomationTriggersPullRequestOpened? = null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
         val pullRequestMerged: AgentAutomationsEditRepoAutomationTriggersPullRequestMerged? = null,
-        @JsonProperty("issue_comment") val issueComment: AgentAutomationsEditRepoAutomationTriggersIssueComment? = null,
+        @JsonProperty("issue_comment")
+        val issueComment: AgentAutomationsEditRepoAutomationTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsEditRepoAutomationTriggersPullRequestComment? = null,
+        val pullRequestComment: AgentAutomationsEditRepoAutomationTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
         val discussionOpened: AgentAutomationsEditRepoAutomationTriggersDiscussionOpened? = null,
         @JsonProperty("discussion_updated")
@@ -3956,416 +3812,413 @@ object AgentAutomations {
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsEditRepoAutomationTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsEditRepoAutomationTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned: AgentAutomationsEditRepoAutomationTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsEditRepoAutomationTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReview? = null,
+        val pullRequestReadyForReview:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReadyForReview? =
+            null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsEditRepoAutomationTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled: AgentAutomationsEditRepoAutomationTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflict? = null,
+        val pullRequestMergeConflict:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestMergeConflict? =
+            null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmitted? = null,
+        val pullRequestReviewSubmitted:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewSubmitted? =
+            null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequested? = null,
+        val pullRequestReviewRequested:
+            AgentAutomationsEditRepoAutomationTriggersPullRequestReviewRequested? =
+            null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsEditRepoAutomationTriggersAutomationCompleted? = null
+        val automationCompleted: AgentAutomationsEditRepoAutomationTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A GitHub user
-     */
+    /** A GitHub user */
     data class AgentAutomationsEditRepoAutomationResponseCreatedBy(
-        /**
-         * The unique identifier of the user
-         */
+        /** The unique identifier of the user */
         val id: Long? = null
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersInterval(
+        /** One or more schedules on which the Automation runs. */
+        val cadence:
+            List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItemEnum>,
         /**
-         * One or more schedules on which the Automation runs.
-         */
-        val cadence: List<AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceItemEnum>,
-        /**
-         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
-         * (midnight UTC).
+         * UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly
+         * values default to `0` (midnight UTC).
          */
         @JsonProperty("hour_utc") val hourUtc: Long? = null,
         /**
-         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values
-         * default to Monday (`1`).
+         * UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted
+         * weekly values default to Monday (`1`).
          */
         @JsonProperty("day_of_week") val dayOfWeek: Long? = null,
         /**
-         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be
-         * omitted whenever `cadence` includes `hourly`.
+         * UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default
+         * to `0`. Must be omitted whenever `cadence` includes `hourly`.
          */
         @JsonProperty("minute_utc") val minuteUtc: Long? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScopeEnum? = null
+        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIntervalWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersIssueOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersIssueOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRun(
-        /**
-         * Workflow names matched against the name in each workflow YAML file.
-         */
+        /** Workflow names matched against the name in each workflow YAML file. */
         val workflows: List<String>,
-        /**
-         * Workflow conclusions to match. The current trigger supports failure.
-         */
-        val conclusions: List<AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Workflow conclusions to match. The current trigger supports failure. */
+        val conclusions:
+            List<AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRunConclusionsItemEnum>,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRunWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpened(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestSynchronize(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestSynchronizeWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerged(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersIssueComment(
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersIssueCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComment(
-        /**
-         * Pull request conversation and inline review comment types to match.
-         */
+        /** Pull request conversation and inline review comment types to match. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsEditRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum>,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        val commentTypes:
+            List<
+                AgentAutomationsEditRepoAutomationResponseTriggersPullRequestCommentCommentTypesItemEnum
+            >,
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersDiscussionOpened(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersDiscussionOpenedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdated(
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdatedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersDiscussionComment(
-        /**
-         * Top-level discussion comments and replies to match. Omit to match both.
-         */
+        /** Top-level discussion comments and replies to match. Omit to match both. */
         @JsonProperty("comment_types")
-        val commentTypes: List<AgentAutomationsEditRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum>? =
+        val commentTypes:
+            List<
+                AgentAutomationsEditRepoAutomationResponseTriggersDiscussionCommentCommentTypesItemEnum
+            >? =
             null,
-        /**
-         * Discussion category names matched case-insensitively.
-         */
+        /** Discussion category names matched case-insensitively. */
         val categories: List<String>? = null,
-        /**
-         * A case-insensitive substring matched against the event body.
-         */
+        /** A case-insensitive substring matched against the event body. */
         @JsonProperty("body_substring") val bodySubstring: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersDiscussionCommentWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersIssueAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersIssueAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestAssigned(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
-        /**
-         * Affected assignee logins matched case-insensitively.
-         */
+        /** Affected assignee logins matched case-insensitively. */
         val assignees: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestAssignedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAdded(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAddedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestLabeled(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
-         * match every added label.
+         * Label names matched case-insensitively against the label added by the event. Omit or use
+         * an empty array to match every added label.
          */
         val labels: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestLabeledWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflict(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflictWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmitted(
-        /**
-         * Submitted review states to match.
-         */
-        val states: List<AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum>,
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** Submitted review states to match. */
+        val states:
+            List<
+                AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItemEnum
+            >,
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequested(
-        /**
-         * A GitHub issue or pull request search query.
-         */
+        /** A GitHub issue or pull request search query. */
         val query: String? = null,
-        /**
-         * Gitignore-style changed-file path globs.
-         */
+        /** Gitignore-style changed-file path globs. */
         val paths: List<String>? = null,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
-            null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     data class AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompleted(
-        /**
-         * Upstream Automation IDs in the same repository.
-         */
+        /** Upstream Automation IDs in the same repository. */
         @JsonProperty("automation_ids") val automationIds: List<String>,
         /**
-         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
-         * `write_scope` is used. Organization or repository policy may restrict the effective scope to `trigger`.
+         * Override the Automation `write_scope` for runs started by this trigger. If omitted, the
+         * automation's `write_scope` is used. Organization or repository policy may restrict the
+         * effective scope to `trigger`.
          */
         @JsonProperty("write_scope")
-        val writeScope: AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? = null
+        val writeScope:
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompletedWriteScopeEnum? =
+            null,
     ) : SdkResource()
 
     /**
-     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-     * trigger-specific configuration schema.
+     * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a
+     * closed, trigger-specific configuration schema.
      */
     data class AgentAutomationsEditRepoAutomationResponseTriggers(
         val interval: AgentAutomationsEditRepoAutomationResponseTriggersInterval? = null,
@@ -4376,430 +4229,439 @@ object AgentAutomations {
         @JsonProperty("workflow_run")
         val workflowRun: AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRun? = null,
         @JsonProperty("pull_request_opened")
-        val pullRequestOpened: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpened? = null,
+        val pullRequestOpened:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpened? =
+            null,
         @JsonProperty("pull_request_synchronize")
-        val pullRequestSynchronize: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestSynchronize? = null,
+        val pullRequestSynchronize:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestSynchronize? =
+            null,
         @JsonProperty("pull_request_merged")
-        val pullRequestMerged: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerged? = null,
+        val pullRequestMerged:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerged? =
+            null,
         @JsonProperty("issue_comment")
         val issueComment: AgentAutomationsEditRepoAutomationResponseTriggersIssueComment? = null,
         @JsonProperty("pull_request_comment")
-        val pullRequestComment: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComment? = null,
+        val pullRequestComment:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComment? =
+            null,
         @JsonProperty("discussion_opened")
-        val discussionOpened: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionOpened? = null,
+        val discussionOpened: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionOpened? =
+            null,
         @JsonProperty("discussion_updated")
-        val discussionUpdated: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdated? = null,
+        val discussionUpdated:
+            AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdated? =
+            null,
         @JsonProperty("discussion_comment")
-        val discussionComment: AgentAutomationsEditRepoAutomationResponseTriggersDiscussionComment? = null,
+        val discussionComment:
+            AgentAutomationsEditRepoAutomationResponseTriggersDiscussionComment? =
+            null,
         @JsonProperty("issue_assigned")
         val issueAssigned: AgentAutomationsEditRepoAutomationResponseTriggersIssueAssigned? = null,
         @JsonProperty("pull_request_assigned")
-        val pullRequestAssigned: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestAssigned? = null,
+        val pullRequestAssigned:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestAssigned? =
+            null,
         @JsonProperty("sub_issue_added")
         val subIssueAdded: AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAdded? = null,
         @JsonProperty("pull_request_ready_for_review")
-        val pullRequestReadyForReview: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview? =
+        val pullRequestReadyForReview:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview? =
             null,
         @JsonProperty("pull_request_labeled")
-        val pullRequestLabeled: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestLabeled? = null,
+        val pullRequestLabeled:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestLabeled? =
+            null,
         @JsonProperty("pull_request_merge_conflict")
-        val pullRequestMergeConflict: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflict? =
+        val pullRequestMergeConflict:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflict? =
             null,
         @JsonProperty("pull_request_review_submitted")
-        val pullRequestReviewSubmitted: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
+        val pullRequestReviewSubmitted:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewSubmitted? =
             null,
         @JsonProperty("pull_request_review_requested")
-        val pullRequestReviewRequested: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequested? =
+        val pullRequestReviewRequested:
+            AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequested? =
             null,
         @JsonProperty("automation_completed")
-        val automationCompleted: AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompleted? = null
+        val automationCompleted:
+            AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompleted? =
+            null,
     ) : SdkResource()
 
-    /**
-     * A full representation of an automation including all configuration fields.
-     */
+    /** A full representation of an automation including all configuration fields. */
     data class AgentAutomationsEditRepoAutomationResponse(
-        /**
-         * The unique identifier of the automation.
-         */
+        /** The unique identifier of the automation. */
         val id: String,
-        /**
-         * The name of the automation.
-         */
+        /** The name of the automation. */
         val name: String,
-        /**
-         * The prompt template for the automation.
-         */
+        /** The prompt template for the automation. */
         val prompt: String,
-        /**
-         * When the automation was created.
-         */
+        /** When the automation was created. */
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        /**
-         * When the automation was last updated.
-         */
+        /** When the automation was last updated. */
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * A GitHub user
-         */
-        @JsonProperty("created_by") val createdBy: AgentAutomationsEditRepoAutomationResponseCreatedBy,
-        /**
-         * Whether the automation is currently enabled.
-         */
+        /** A GitHub user */
+        @JsonProperty("created_by")
+        val createdBy: AgentAutomationsEditRepoAutomationResponseCreatedBy,
+        /** Whether the automation is currently enabled. */
         val enabled: Boolean? = null,
         /**
-         * Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository`
-         * makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as
-         * the Copilot app rather than as a person.
+         * Who owns the automation. `user` keeps it private to its creator and its runs act as that
+         * user. `repository` makes it belong to the repository, visible to anyone with read access
+         * to the repository, and its runs act as the Copilot app rather than as a person.
          */
-        @JsonProperty("owner_type") val ownerType: AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum? = null,
+        @JsonProperty("owner_type")
+        val ownerType: AgentAutomationsEditRepoAutomationResponseOwnerTypeEnum? = null,
         /**
-         * Controls which repository resources a run may modify. `trigger` limits writes to the resource that started
-         * the run, when one exists, and resources created during the run; `repository` allows writes to any resource in
-         * the repository. Supported values: `trigger`, `repository`.
+         * Controls which repository resources a run may modify. `trigger` limits writes to the
+         * resource that started the run, when one exists, and resources created during the run;
+         * `repository` allows writes to any resource in the repository. Supported values:
+         * `trigger`, `repository`.
          */
-        @JsonProperty("write_scope") val writeScope: AgentAutomationsEditRepoAutomationResponseWriteScopeEnum? = null,
+        @JsonProperty("write_scope")
+        val writeScope: AgentAutomationsEditRepoAutomationResponseWriteScopeEnum? = null,
         /**
-         * When true, event-triggered runs require the event actor to have repo write permission, even when the org's
-         * allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as
-         * the automation owner.
+         * When true, event-triggered runs require the event actor to have repo write permission,
+         * even when the org's allow_read_access_triggers policy is enabled. Does not apply to
+         * interval-scheduled runs, which always run as the automation owner.
          */
-        @JsonProperty("require_actor_write_permission") val requireActorWritePermission: Boolean? = null,
+        @JsonProperty("require_actor_write_permission")
+        val requireActorWritePermission: Boolean? = null,
         /**
-         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
-         * trigger-specific configuration schema.
+         * Public trigger configuration keyed by stable public trigger identifier. Each trigger has
+         * a closed, trigger-specific configuration schema.
          */
         val triggers: AgentAutomationsEditRepoAutomationResponseTriggers? = null,
-        /**
-         * The tools available to the automation.
-         */
+        /** The tools available to the automation. */
         val tools: List<String>? = null,
-        /**
-         * Custom agents (subagents) this automation is allowed to invoke.
-         */
+        /** Custom agents (subagents) this automation is allowed to invoke. */
         @JsonProperty("allowed_custom_agents") val allowedCustomAgents: List<String>? = null,
         /**
-         * The model to use for sessions triggered by this automation. Omit to use the platform default.
+         * The model to use for sessions triggered by this automation. Omit to use the platform
+         * default.
          */
         val model: String? = null,
         /**
-         * The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
-         * Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
+         * The reasoning effort to use for sessions triggered by this automation. Omit or leave
+         * empty for no override. Currently supported values: `none`, `low`, `medium`, `high`,
+         * `xhigh`, `max`
          */
-        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null
+        @JsonProperty("reasoning_effort") val reasoningEffort: String? = null,
     ) : SdkResource()
 
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across
-     * repositories the caller can read. This includes both user-owned and repository-owned
-     * automations created by the caller but excludes repository-owned automations created by
-     * someone else even if the caller has write access to the repository.
-     * Use the repository-scoped list operation for those automations. The `owner_type` filter
-     * only narrows this creator-scoped collection.
-     * **Fine-grained access tokens for "List automations for user"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access tokens for "List automations for user"** This endpoint works with the
+     * following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListAutomations(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<AgentAutomationsListAutomationsResponseItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation.agentAutomationsListAutomations(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation
+            .agentAutomationsListAutomations(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across
-     * repositories the caller can read. This includes both user-owned and repository-owned
-     * automations created by the caller but excludes repository-owned automations created by
-     * someone else even if the caller has write access to the repository.
-     * Use the repository-scoped list operation for those automations. The `owner_type` filter
-     * only narrows this creator-scoped collection.
-     * **Fine-grained access tokens for "List automations for user"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access tokens for "List automations for user"** This endpoint works with the
+     * following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListAutomationsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<AgentAutomationsListAutomationsResponseItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation.agentAutomationsListAutomationsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation
+            .agentAutomationsListAutomationsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Returns automations whose `created_by` user is the authenticated caller, across
-     * repositories the caller can read. This includes both user-owned and repository-owned
-     * automations created by the caller but excludes repository-owned automations created by
-     * someone else even if the caller has write access to the repository.
-     * Use the repository-scoped list operation for those automations. The `owner_type` filter
-     * only narrows this creator-scoped collection.
-     * **Fine-grained access tokens for "List automations for user"**
-     * This endpoint works with the following fine-grained token types:
+     * Iterates through all pages: Returns automations whose `created_by` user is the authenticated
+     * caller, across repositories the caller can read. This includes both user-owned and
+     * repository-owned automations created by the caller but excludes repository-owned automations
+     * created by someone else even if the caller has write access to the repository. Use the
+     * repository-scoped list operation for those automations. The `owner_type` filter only narrows
+     * this creator-scoped collection. **Fine-grained access tokens for "List automations for
+     * user"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListAutomationsPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AgentAutomationsListAutomationsResponseItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation.agentAutomationsListAutomationsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation
+            .agentAutomationsListAutomationsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across
-     * repositories the caller can read. This includes both user-owned and repository-owned
-     * automations created by the caller but excludes repository-owned automations created by
-     * someone else even if the caller has write access to the repository.
-     * Use the repository-scoped list operation for those automations. The `owner_type` filter
-     * only narrows this creator-scoped collection.
-     * **Fine-grained access tokens for "List automations for user"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access tokens for "List automations for user"** This endpoint works with the
+     * following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListAutomationsPages(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<AgentAutomationsListAutomationsResponseItem>, AgentAutomationsListAutomationsResponseItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation.agentAutomationsListAutomationsPages(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            List<AgentAutomationsListAutomationsResponseItem>,
+            AgentAutomationsListAutomationsResponseItem,
+        >
+    > =
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationsOperation
+            .agentAutomationsListAutomationsPages(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Returns the tools available to the authenticated caller for use when creating or updating an automation.
-     * **Fine-grained access tokens for "List available automation tools"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns the tools available to the authenticated caller for use when creating or updating an
+     * automation. **Fine-grained access tokens for "List available automation tools"** This
+     * endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * This endpoint does not require repository permissions.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     *   This endpoint does not require repository permissions. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsListAvailableAutomationTools(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<AgentAutomationsListAvailableAutomationToolsResponseItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationToolsOperation.agentAutomationsListAvailableAutomationTools(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationToolsOperation
+            .agentAutomationsListAvailableAutomationTools(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Returns the tools available to the authenticated caller for use when creating or updating an automation.
-     * **Fine-grained access tokens for "List available automation tools"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns the tools available to the authenticated caller for use when creating or updating an
+     * automation. **Fine-grained access tokens for "List available automation tools"** This
+     * endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * This endpoint does not require repository permissions.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     *   This endpoint does not require repository permissions. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsListAvailableAutomationToolsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<AgentAutomationsListAvailableAutomationToolsResponseItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationToolsOperation.agentAutomationsListAvailableAutomationToolsWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationToolsOperation
+            .agentAutomationsListAvailableAutomationToolsWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Returns the triggers available to the authenticated caller, including machine-readable schemas for their
-     * configurable fields.
-     * **Fine-grained access tokens for "List available automation triggers"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns the triggers available to the authenticated caller, including machine-readable
+     * schemas for their configurable fields. **Fine-grained access tokens for "List available
+     * automation triggers"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * This endpoint does not require repository permissions.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     *   This endpoint does not require repository permissions. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsListAvailableAutomationTriggers(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<AgentAutomationsListAvailableAutomationTriggersResponseItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationTriggersOperation.agentAutomationsListAvailableAutomationTriggers(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationTriggersOperation
+            .agentAutomationsListAvailableAutomationTriggers(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Returns the triggers available to the authenticated caller, including machine-readable schemas for their
-     * configurable fields.
-     * **Fine-grained access tokens for "List available automation triggers"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns the triggers available to the authenticated caller, including machine-readable
+     * schemas for their configurable fields. **Fine-grained access tokens for "List available
+     * automation triggers"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * This endpoint does not require repository permissions.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     *   This endpoint does not require repository permissions. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsListAvailableAutomationTriggersWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<AgentAutomationsListAvailableAutomationTriggersResponseItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationTriggersOperation.agentAutomationsListAvailableAutomationTriggersWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAvailableAutomationTriggersOperation
+            .agentAutomationsListAvailableAutomationTriggersWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Returns an automation by ID without requiring repository context when its `created_by`
-     * user is the authenticated caller and the caller can read its repository. This includes
-     * both user-owned and repository-owned automations created by the caller but excludes
-     * repository-owned automations created by someone else even if the caller has write
-     * access to the repository.
-     * Use the repository-scoped get operation for those automations. The response includes
-     * repository identity so clients can link back to the repository.
-     * **Fine-grained access tokens for "Get an automation by ID"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns an automation by ID without requiring repository context when its `created_by` user
+     * is the authenticated caller and the caller can read its repository. This includes both
+     * user-owned and repository-owned automations created by the caller but excludes
+     * repository-owned automations created by someone else even if the caller has write access to
+     * the repository. Use the repository-scoped get operation for those automations. The response
+     * includes repository identity so clients can link back to the repository. **Fine-grained
+     * access tokens for "Get an automation by ID"** This endpoint works with the following
+     * fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsGetAutomation(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsGetAutomationResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsGetAutomationOperation.agentAutomationsGetAutomation(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsGetAutomationOperation
+            .agentAutomationsGetAutomation(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Returns an automation by ID without requiring repository context when its `created_by`
-     * user is the authenticated caller and the caller can read its repository. This includes
-     * both user-owned and repository-owned automations created by the caller but excludes
-     * repository-owned automations created by someone else even if the caller has write
-     * access to the repository.
-     * Use the repository-scoped get operation for those automations. The response includes
-     * repository identity so clients can link back to the repository.
-     * **Fine-grained access tokens for "Get an automation by ID"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns an automation by ID without requiring repository context when its `created_by` user
+     * is the authenticated caller and the caller can read its repository. This includes both
+     * user-owned and repository-owned automations created by the caller but excludes
+     * repository-owned automations created by someone else even if the caller has write access to
+     * the repository. Use the repository-scoped get operation for those automations. The response
+     * includes repository identity so clients can link back to the repository. **Fine-grained
+     * access tokens for "Get an automation by ID"** This endpoint works with the following
+     * fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsGetAutomationWithRawResponse(
         clientConfig: ClientConfig,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsGetAutomationResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsGetAutomationOperation.agentAutomationsGetAutomationWithRawResponse(
-            clientConfig,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsGetAutomationOperation
+            .agentAutomationsGetAutomationWithRawResponse(
+                clientConfig,
+                automationId,
+                options,
+            )
 
     /**
-     * Returns a list of tasks triggered by the specified automation.
-     * User-owned automation history is available only to its creator, while repository-owned automation
-     * history is available to anyone with read access to the repository. Deleted and unlisted tasks are excluded.
-     * Tasks produced by private-session agents are excluded unless the caller created the task,
-     * is a task collaborator, or the task is shared.
-     * **Fine-grained access tokens for "List tasks for an automation"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListAutomationTasks(
         clientConfig: ClientConfig,
@@ -4810,39 +4672,38 @@ object AgentAutomations {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsListAutomationTasksResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation.agentAutomationsListAutomationTasks(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation
+            .agentAutomationsListAutomationTasks(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
 
     /**
-     * Returns a list of tasks triggered by the specified automation.
-     * User-owned automation history is available only to its creator, while repository-owned automation
-     * history is available to anyone with read access to the repository. Deleted and unlisted tasks are excluded.
-     * Tasks produced by private-session agents are excluded unless the caller created the task,
-     * is a task collaborator, or the task is shared.
-     * **Fine-grained access tokens for "List tasks for an automation"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListAutomationTasksWithRawResponse(
         clientConfig: ClientConfig,
@@ -4853,39 +4714,39 @@ object AgentAutomations {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsListAutomationTasksResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation.agentAutomationsListAutomationTasksWithRawResponse(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation
+            .agentAutomationsListAutomationTasksWithRawResponse(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
 
     /**
      * Iterates through all pages: Returns a list of tasks triggered by the specified automation.
-     * User-owned automation history is available only to its creator, while repository-owned automation
-     * history is available to anyone with read access to the repository. Deleted and unlisted tasks are excluded.
-     * Tasks produced by private-session agents are excluded unless the caller created the task,
-     * is a task collaborator, or the task is shared.
-     * **Fine-grained access tokens for "List tasks for an automation"**
-     * This endpoint works with the following fine-grained token types:
+     * User-owned automation history is available only to its creator, while repository-owned
+     * automation history is available to anyone with read access to the repository. Deleted and
+     * unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the
+     * caller created the task, is a task collaborator, or the task is shared. **Fine-grained access
+     * tokens for "List tasks for an automation"** This endpoint works with the following
+     * fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListAutomationTasksPaginated(
         clientConfig: ClientConfig,
@@ -4896,39 +4757,38 @@ object AgentAutomations {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AgentAutomationsListAutomationTasksResponseTasksItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation.agentAutomationsListAutomationTasksPaginated(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation
+            .agentAutomationsListAutomationTasksPaginated(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
 
     /**
-     * Returns a list of tasks triggered by the specified automation.
-     * User-owned automation history is available only to its creator, while repository-owned automation
-     * history is available to anyone with read access to the repository. Deleted and unlisted tasks are excluded.
-     * Tasks produced by private-session agents are excluded unless the caller created the task,
-     * is a task collaborator, or the task is shared.
-     * **Fine-grained access tokens for "List tasks for an automation"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListAutomationTasksPages(
         clientConfig: ClientConfig,
@@ -4939,40 +4799,44 @@ object AgentAutomations {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AgentAutomationsListAutomationTasksResponse, AgentAutomationsListAutomationTasksResponseTasksItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation.agentAutomationsListAutomationTasksPages(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            AgentAutomationsListAutomationTasksResponse,
+            AgentAutomationsListAutomationTasksResponseTasksItem,
+        >
+    > =
+        dev.octri.showcase.github.methods.AgentAutomationsListAutomationTasksOperation
+            .agentAutomationsListAutomationTasksPages(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository,
-     * together with every repository-owned automation in it. `total_count` is the number of
-     * caller-visible automations matching the supplied filters across all pages.
-     * Repository-owned automations are visible to anyone with read access to the repository,
-     * so the results are not limited to automations the caller created. Use the `owner_type`
-     * field on each automation to tell the two apart.
-     * **Fine-grained access tokens for "List automations for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart. **Fine-grained access tokens for "List automations for a repository"** This endpoint
+     * works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListRepoAutomations(
         clientConfig: ClientConfig,
@@ -4981,38 +4845,37 @@ object AgentAutomations {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsListRepoAutomationsResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation.agentAutomationsListRepoAutomations(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation
+            .agentAutomationsListRepoAutomations(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository,
-     * together with every repository-owned automation in it. `total_count` is the number of
-     * caller-visible automations matching the supplied filters across all pages.
-     * Repository-owned automations are visible to anyone with read access to the repository,
-     * so the results are not limited to automations the caller created. Use the `owner_type`
-     * field on each automation to tell the two apart.
-     * **Fine-grained access tokens for "List automations for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart. **Fine-grained access tokens for "List automations for a repository"** This endpoint
+     * works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsListRepoAutomationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -5021,38 +4884,37 @@ object AgentAutomations {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsListRepoAutomationsResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation.agentAutomationsListRepoAutomationsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation
+            .agentAutomationsListRepoAutomationsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Returns a paginated list of the authenticated user's automations for a repository,
-     * together with every repository-owned automation in it. `total_count` is the number of
-     * caller-visible automations matching the supplied filters across all pages.
-     * Repository-owned automations are visible to anyone with read access to the repository,
-     * so the results are not limited to automations the caller created. Use the `owner_type`
-     * field on each automation to tell the two apart.
-     * **Fine-grained access tokens for "List automations for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Iterates through all pages: Returns a paginated list of the authenticated user's automations
+     * for a repository, together with every repository-owned automation in it. `total_count` is the
+     * number of caller-visible automations matching the supplied filters across all pages.
+     * Repository-owned automations are visible to anyone with read access to the repository, so the
+     * results are not limited to automations the caller created. Use the `owner_type` field on each
+     * automation to tell the two apart. **Fine-grained access tokens for "List automations for a
+     * repository"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListRepoAutomationsPaginated(
         clientConfig: ClientConfig,
@@ -5061,38 +4923,37 @@ object AgentAutomations {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AgentAutomationsListRepoAutomationsResponseAutomationsItem> =
-        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation.agentAutomationsListRepoAutomationsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation
+            .agentAutomationsListRepoAutomationsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository,
-     * together with every repository-owned automation in it. `total_count` is the number of
-     * caller-visible automations matching the supplied filters across all pages.
-     * Repository-owned automations are visible to anyone with read access to the repository,
-     * so the results are not limited to automations the caller created. Use the `owner_type`
-     * field on each automation to tell the two apart.
-     * **Fine-grained access tokens for "List automations for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart. **Fine-grained access tokens for "List automations for a repository"** This endpoint
+     * works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     fun agentAutomationsListRepoAutomationsPages(
         clientConfig: ClientConfig,
@@ -5101,35 +4962,40 @@ object AgentAutomations {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AgentAutomationsListRepoAutomationsResponse, AgentAutomationsListRepoAutomationsResponseAutomationsItem>> =
-        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation.agentAutomationsListRepoAutomationsPages(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            AgentAutomationsListRepoAutomationsResponse,
+            AgentAutomationsListRepoAutomationsResponseAutomationsItem,
+        >
+    > =
+        dev.octri.showcase.github.methods.AgentAutomationsListRepoAutomationsOperation
+            .agentAutomationsListRepoAutomationsPages(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
 
     /**
-     * Creates a new automation in a repository. User-owned automations remain private to
-     * their creator. Repository-owned automations are visible to anyone with read access to
-     * the repository and manageable by anyone with write access to the repository.
-     * **Fine-grained access tokens for "Create an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Creates a new automation in a repository. User-owned automations remain private to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository and manageable by anyone with write access to the repository. **Fine-grained
+     * access tokens for "Create an automation for a repository"** This endpoint works with the
+     * following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsCreateRepoAutomation(
         clientConfig: ClientConfig,
@@ -5146,43 +5012,43 @@ object AgentAutomations {
         ownerType: AgentAutomationsCreateRepoAutomationOwnerTypeEnum? = null,
         writeScope: AgentAutomationsCreateRepoAutomationWriteScopeEnum? = null,
         requireActorWritePermission: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsCreateRepoAutomationResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsCreateRepoAutomationOperation.agentAutomationsCreateRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            prompt,
-            triggers,
-            model,
-            reasoningEffort,
-            tools,
-            allowedCustomAgents,
-            enabled,
-            ownerType,
-            writeScope,
-            requireActorWritePermission,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsCreateRepoAutomationOperation
+            .agentAutomationsCreateRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                prompt,
+                triggers,
+                model,
+                reasoningEffort,
+                tools,
+                allowedCustomAgents,
+                enabled,
+                ownerType,
+                writeScope,
+                requireActorWritePermission,
+                options,
+            )
 
     /**
-     * Creates a new automation in a repository. User-owned automations remain private to
-     * their creator. Repository-owned automations are visible to anyone with read access to
-     * the repository and manageable by anyone with write access to the repository.
-     * **Fine-grained access tokens for "Create an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Creates a new automation in a repository. User-owned automations remain private to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository and manageable by anyone with write access to the repository. **Fine-grained
+     * access tokens for "Create an automation for a repository"** This endpoint works with the
+     * following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsCreateRepoAutomationWithRawResponse(
         clientConfig: ClientConfig,
@@ -5199,113 +5065,108 @@ object AgentAutomations {
         ownerType: AgentAutomationsCreateRepoAutomationOwnerTypeEnum? = null,
         writeScope: AgentAutomationsCreateRepoAutomationWriteScopeEnum? = null,
         requireActorWritePermission: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsCreateRepoAutomationResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsCreateRepoAutomationOperation.agentAutomationsCreateRepoAutomationWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            prompt,
-            triggers,
-            model,
-            reasoningEffort,
-            tools,
-            allowedCustomAgents,
-            enabled,
-            ownerType,
-            writeScope,
-            requireActorWritePermission,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsCreateRepoAutomationOperation
+            .agentAutomationsCreateRepoAutomationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                prompt,
+                triggers,
+                model,
+                reasoningEffort,
+                tools,
+                allowedCustomAgents,
+                enabled,
+                ownerType,
+                writeScope,
+                requireActorWritePermission,
+                options,
+            )
 
     /**
-     * Returns an automation by ID in a repository.
-     * User-owned automations are visible only to their creator. Repository-owned
-     * automations are visible to anyone with read access to the repository. The
-     * `created_by` field identifies the creator and is distinct from the automation's
-     * `owner_type`.
-     * **Fine-grained access tokens for "Get an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns an automation by ID in a repository. User-owned automations are visible only to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository. The `created_by` field identifies the creator and is distinct from the
+     * automation's `owner_type`. **Fine-grained access tokens for "Get an automation for a
+     * repository"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsGetRepoAutomation(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsGetRepoAutomationResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsGetRepoAutomationOperation.agentAutomationsGetRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsGetRepoAutomationOperation
+            .agentAutomationsGetRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                options,
+            )
 
     /**
-     * Returns an automation by ID in a repository.
-     * User-owned automations are visible only to their creator. Repository-owned
-     * automations are visible to anyone with read access to the repository. The
-     * `created_by` field identifies the creator and is distinct from the automation's
-     * `owner_type`.
-     * **Fine-grained access tokens for "Get an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Returns an automation by ID in a repository. User-owned automations are visible only to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository. The `created_by` field identifies the creator and is distinct from the
+     * automation's `owner_type`. **Fine-grained access tokens for "Get an automation for a
+     * repository"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read)
-     * * "Contents" repository permissions (read)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read) The required permission set depends on each
+     *   repository's Automation permission configuration. GitHub App installation access tokens are
+     *   not supported for this endpoint.
      */
     suspend fun agentAutomationsGetRepoAutomationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsGetRepoAutomationResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsGetRepoAutomationOperation.agentAutomationsGetRepoAutomationWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsGetRepoAutomationOperation
+            .agentAutomationsGetRepoAutomationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                options,
+            )
 
     /**
-     * Edits specified fields on an existing automation in a repository. Omitted fields
-     * are left unchanged.
-     * The automation's `owner_type` is immutable and cannot be changed by this operation.
-     * **Fine-grained access tokens for "Edit an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Edits specified fields on an existing automation in a repository. Omitted fields are left
+     * unchanged. The automation's `owner_type` is immutable and cannot be changed by this
+     * operation. **Fine-grained access tokens for "Edit an automation for a repository"** This
+     * endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsEditRepoAutomation(
         clientConfig: ClientConfig,
@@ -5322,43 +5183,42 @@ object AgentAutomations {
         prompt: String? = null,
         tools: List<String>? = null,
         allowedCustomAgents: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentAutomationsEditRepoAutomationResponse =
-        dev.octri.showcase.github.methods.AgentAutomationsEditRepoAutomationOperation.agentAutomationsEditRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            name,
-            enabled,
-            writeScope,
-            requireActorWritePermission,
-            model,
-            reasoningEffort,
-            triggers,
-            prompt,
-            tools,
-            allowedCustomAgents,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsEditRepoAutomationOperation
+            .agentAutomationsEditRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                name,
+                enabled,
+                writeScope,
+                requireActorWritePermission,
+                model,
+                reasoningEffort,
+                triggers,
+                prompt,
+                tools,
+                allowedCustomAgents,
+                options,
+            )
 
     /**
-     * Edits specified fields on an existing automation in a repository. Omitted fields
-     * are left unchanged.
-     * The automation's `owner_type` is immutable and cannot be changed by this operation.
-     * **Fine-grained access tokens for "Edit an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Edits specified fields on an existing automation in a repository. Omitted fields are left
+     * unchanged. The automation's `owner_type` is immutable and cannot be changed by this
+     * operation. **Fine-grained access tokens for "Edit an automation for a repository"** This
+     * endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsEditRepoAutomationWithRawResponse(
         clientConfig: ClientConfig,
@@ -5375,85 +5235,84 @@ object AgentAutomations {
         prompt: String? = null,
         tools: List<String>? = null,
         allowedCustomAgents: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AgentAutomationsEditRepoAutomationResponse> =
-        dev.octri.showcase.github.methods.AgentAutomationsEditRepoAutomationOperation.agentAutomationsEditRepoAutomationWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            name,
-            enabled,
-            writeScope,
-            requireActorWritePermission,
-            model,
-            reasoningEffort,
-            triggers,
-            prompt,
-            tools,
-            allowedCustomAgents,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsEditRepoAutomationOperation
+            .agentAutomationsEditRepoAutomationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                name,
+                enabled,
+                writeScope,
+                requireActorWritePermission,
+                model,
+                reasoningEffort,
+                triggers,
+                prompt,
+                tools,
+                allowedCustomAgents,
+                options,
+            )
 
     /**
-     * Deletes an automation in a repository.
-     * **Fine-grained access tokens for "Delete an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation
+     * for a repository"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsDeleteRepoAutomation(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.AgentAutomationsDeleteRepoAutomationOperation.agentAutomationsDeleteRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsDeleteRepoAutomationOperation
+            .agentAutomationsDeleteRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                options,
+            )
 
     /**
-     * Deletes an automation in a repository.
-     * **Fine-grained access tokens for "Delete an automation for a repository"**
-     * This endpoint works with the following fine-grained token types:
+     * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation
+     * for a repository"** This endpoint works with the following fine-grained token types:
      * * [GitHub App user access
      *   tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
      * * [Fine-grained personal access
      *   tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
-     * The fine-grained token must have one of the following permission sets for each
-     * repository accessed by this request:
+     *   The fine-grained token must have one of the following permission sets for each repository
+     *   accessed by this request:
      * * "Agent tasks" repository permissions (read and write)
-     * * "Contents" repository permissions (read and write)
-     * The required permission set depends on each repository's Automation permission
-     * configuration.
-     * GitHub App installation access tokens are not supported for this endpoint.
+     * * "Contents" repository permissions (read and write) The required permission set depends on
+     *   each repository's Automation permission configuration. GitHub App installation access
+     *   tokens are not supported for this endpoint.
      */
     suspend fun agentAutomationsDeleteRepoAutomationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.AgentAutomationsDeleteRepoAutomationOperation.agentAutomationsDeleteRepoAutomationWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.AgentAutomationsDeleteRepoAutomationOperation
+            .agentAutomationsDeleteRepoAutomationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                options,
+            )
 }

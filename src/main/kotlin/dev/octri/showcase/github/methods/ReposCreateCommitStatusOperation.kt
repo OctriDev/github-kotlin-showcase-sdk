@@ -12,26 +12,25 @@ import dev.octri.showcase.github.models.Status
 
 internal object ReposCreateCommitStatusOperation {
     /**
-     * Creates a commit status for a specific commit in a repository. You need push access to the repository, and
-     * `state` must be one of the supported values; each `sha` and `context` pair is limited to 1,000 statuses.
+     * Creates a commit status for a specific commit in a repository. You need push access to the
+     * repository, and `state` must be one of the supported values; each `sha` and `context` pair is
+     * limited to 1,000 statuses.
      *
-     * Users with push access in a repository can create commit statuses for a given SHA. Note: there is a limit of 1000
-     * statuses per `sha` and `context` within a repository. Attempts to create more than 1000 statuses will result in a
-     * validation error.
+     * Users with push access in a repository can create commit statuses for a given SHA. Note:
+     * there is a limit of 1000 statuses per `sha` and `context` within a repository. Attempts to
+     * create more than 1000 statuses will result in a validation error.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state The state of the status.
-     * @param targetUrl The target URL to associate with this status. This URL will
-     *   be linked from the GitHub UI to allow users to easily see the source of the
-     *   status. For example, if your continuous integration system is posting build
-     *   status, you would want to provide the deep link for the build output for this
-     *   specific SHA: `ci.example.com
+     * @param targetUrl The target URL to associate with this status. This URL will be linked from
+     *   the GitHub UI to allow users to easily see the source of the status. For example, if your
+     *   continuous integration system is posting build status, you would want to provide the deep
+     *   link for the build output for this specific SHA: `ci.example.com
      * @param description A short description of the status.
-     * @param context A string label to differentiate this status from the status of
-     *   other systems. This field is case-insensitive.
+     * @param context A string label to differentiate this status from the status of other systems.
+     *   This field is case-insensitive.
      */
     suspend fun reposCreateCommitStatus(
         clientConfig: ClientConfig,
@@ -42,23 +41,25 @@ internal object ReposCreateCommitStatusOperation {
         targetUrl: String? = null,
         description: String? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Status {
         return reposCreateCommitStatusWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            sha,
-            state,
-            targetUrl,
-            description,
-            context,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                sha,
+                state,
+                targetUrl,
+                description,
+                context,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateCommitStatus], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposCreateCommitStatus], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCreateCommitStatusWithRawResponse(
         clientConfig: ClientConfig,
@@ -69,7 +70,7 @@ internal object ReposCreateCommitStatusOperation {
         targetUrl: String? = null,
         description: String? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Status> {
         return SdkClient.request<Status>(
             SdkClient.RequestSpec(
@@ -78,14 +79,15 @@ internal object ReposCreateCommitStatusOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/statuses" +
                     "/${SdkClient.encodePathSegment(sha, name = "sha")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "state" to state,
-                    "target_url" to SdkClient.omitIfNull(targetUrl),
-                    "description" to SdkClient.omitIfNull(description),
-                    "context" to SdkClient.omitIfNull(context)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "state" to state,
+                        "target_url" to SdkClient.omitIfNull(targetUrl),
+                        "description" to SdkClient.omitIfNull(description),
+                        "context" to SdkClient.omitIfNull(context),
+                    ),
                 operationId = "reposCreateCommitStatus",
-                options = options
+                options = options,
             )
         )
     }

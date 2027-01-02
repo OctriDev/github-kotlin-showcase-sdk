@@ -31,14 +31,15 @@ data class WebhooksAlertDismisser(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksAlertDismisserTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhooksAlertDismisserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksAlertDismisserTypeEnum && value == other.value
+class WebhooksAlertDismisserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksAlertDismisserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,13 +49,12 @@ class WebhooksAlertDismisserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksAlertDismisserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksAlertDismisserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksAlertDismisserTypeEnum(value)
     }
 }
 
-/**
- * The security alert of the vulnerable dependency.
- */
+/** The security alert of the vulnerable dependency. */
 data class WebhooksAlert(
     @JsonProperty("affected_package_name") val affectedPackageName: String,
     @JsonProperty("affected_range") val affectedRange: String,
@@ -72,14 +72,15 @@ data class WebhooksAlert(
     val dismisser: WebhooksAlertDismisser? = null,
     @JsonProperty("fix_reason") val fixReason: String? = null,
     @JsonProperty("fixed_at") val fixedAt: OffsetDateTime? = null,
-    @JsonProperty("fixed_in") val fixedIn: String? = null
+    @JsonProperty("fixed_in") val fixedIn: String? = null,
 ) : SdkResource()
 
-class WebhooksAlertStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksAlertStateEnum && value == other.value
+class WebhooksAlertStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksAlertStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,7 +89,8 @@ class WebhooksAlertStateEnum private constructor(
         @JvmField val OPEN = WebhooksAlertStateEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksAlertStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksAlertStateEnum(value)
     }
 }
 
@@ -114,14 +116,15 @@ data class WebhooksAnswerUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksAnswerUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksAnswerUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksAnswerUserTypeEnum && value == other.value
+class WebhooksAnswerUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksAnswerUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,7 +134,8 @@ class WebhooksAnswerUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksAnswerUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksAnswerUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksAnswerUserTypeEnum(value)
     }
 }
 
@@ -145,13 +149,11 @@ data class WebhooksAnswerReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksAnswer(
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: WebhooksAnswerAuthorAssociationEnum,
     val body: String,
     @JsonProperty("child_comment_count") val childCommentCount: Long,
@@ -164,17 +166,16 @@ data class WebhooksAnswer(
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude val user: WebhooksAnswerUser?,
-    val reactions: WebhooksAnswerReactions? = null
+    val reactions: WebhooksAnswerReactions? = null,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksAnswerAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksAnswerAuthorAssociationEnum && value == other.value
+/** How the author is associated with the repository. */
+class WebhooksAnswerAuthorAssociationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksAnswerAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -182,14 +183,16 @@ class WebhooksAnswerAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksAnswerAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksAnswerAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksAnswerAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksAnswerAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR = WebhooksAnswerAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksAnswerAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksAnswerAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksAnswerAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksAnswerAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksAnswerAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksAnswerAuthorAssociationEnum(value)
     }
 }
 
@@ -212,26 +215,20 @@ data class WebhooksApprover(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: String? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhooksChangesBody(
-    /**
-     * The previous version of the body.
-     */
+    /** The previous version of the body. */
     val from: String
 ) : SdkResource()
 
-/**
- * The changes to the comment.
- */
-data class WebhooksChanges(
-    val body: WebhooksChangesBody? = null
-) : SdkResource()
+/** The changes to the comment. */
+data class WebhooksChanges(val body: WebhooksChangesBody? = null) : SdkResource()
 
 /**
- * The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change. For
- * more information, see the pending tier change payload.
+ * The `tier_changed` and `pending_tier_change` will include the original tier before the change or
+ * pending change. For more information, see the pending tier change payload.
  */
 data class WebhooksChanges8TierFrom(
     @JsonProperty("created_at") val createdAt: String,
@@ -242,20 +239,18 @@ data class WebhooksChanges8TierFrom(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("is_custom_ammount") val isCustomAmmount: Boolean? = null,
-    @JsonProperty("is_custom_amount") val isCustomAmount: Boolean? = null
+    @JsonProperty("is_custom_amount") val isCustomAmount: Boolean? = null,
 ) : SdkResource()
 
 data class WebhooksChanges8Tier(
     /**
-     * The `tier_changed` and `pending_tier_change` will include the original tier before the change or pending change.
-     * For more information, see the pending tier change payload.
+     * The `tier_changed` and `pending_tier_change` will include the original tier before the change
+     * or pending change. For more information, see the pending tier change payload.
      */
     val from: WebhooksChanges8TierFrom
 ) : SdkResource()
 
-data class WebhooksChanges8(
-    val tier: WebhooksChanges8Tier
-) : SdkResource()
+data class WebhooksChanges8(val tier: WebhooksChanges8Tier) : SdkResource()
 
 data class WebhooksCommentReactions(
     @JsonProperty("+1") val plus1: Long,
@@ -267,7 +262,7 @@ data class WebhooksCommentReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksCommentUser(
@@ -292,14 +287,15 @@ data class WebhooksCommentUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksCommentUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksCommentUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksCommentUserTypeEnum && value == other.value
+class WebhooksCommentUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksCommentUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -309,14 +305,13 @@ class WebhooksCommentUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksCommentUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksCommentUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksCommentUserTypeEnum(value)
     }
 }
 
 data class WebhooksComment(
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: WebhooksCommentAuthorAssociationEnum,
     val body: String,
     @JsonProperty("child_comment_count") val childCommentCount: Long,
@@ -329,17 +324,16 @@ data class WebhooksComment(
     val reactions: WebhooksCommentReactions,
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("updated_at") val updatedAt: String,
-    @get:JsonInclude val user: WebhooksCommentUser?
+    @get:JsonInclude val user: WebhooksCommentUser?,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksCommentAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksCommentAuthorAssociationEnum && value == other.value
+/** How the author is associated with the repository. */
+class WebhooksCommentAuthorAssociationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksCommentAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,14 +341,16 @@ class WebhooksCommentAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksCommentAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksCommentAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksCommentAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR = WebhooksCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksCommentAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksCommentAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksCommentAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksCommentAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksCommentAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksCommentAuthorAssociationEnum(value)
     }
 }
 
@@ -382,14 +378,15 @@ data class WebhooksIssue2AssigneesItem(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksIssue2AssigneesItemTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksIssue2AssigneesItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssue2AssigneesItemTypeEnum && value == other.value
+class WebhooksIssue2AssigneesItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssue2AssigneesItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -399,7 +396,8 @@ class WebhooksIssue2AssigneesItemTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksIssue2AssigneesItemTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssue2AssigneesItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssue2AssigneesItemTypeEnum(value)
     }
 }
 
@@ -425,14 +423,15 @@ data class WebhooksIssue2MilestoneCreator(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksIssue2MilestoneCreatorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksIssue2MilestoneCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssue2MilestoneCreatorTypeEnum && value == other.value
+class WebhooksIssue2MilestoneCreatorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssue2MilestoneCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -442,13 +441,12 @@ class WebhooksIssue2MilestoneCreatorTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksIssue2MilestoneCreatorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssue2MilestoneCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssue2MilestoneCreatorTypeEnum(value)
     }
 }
 
-/**
- * A collection of related issues and pull requests.
- */
+/** A collection of related issues and pull requests. */
 data class WebhooksIssue2Milestone(
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @JsonProperty("closed_issues") val closedIssues: Long,
@@ -460,31 +458,24 @@ data class WebhooksIssue2Milestone(
     val id: Long,
     @JsonProperty("labels_url") val labelsUrl: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The number of the milestone.
-     */
+    /** The number of the milestone. */
     val number: Long,
     @JsonProperty("open_issues") val openIssues: Long,
-    /**
-     * The state of the milestone.
-     */
+    /** The state of the milestone. */
     val state: WebhooksIssue2MilestoneStateEnum,
-    /**
-     * The title of the milestone.
-     */
+    /** The title of the milestone. */
     val title: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * The state of the milestone.
- */
-class WebhooksIssue2MilestoneStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssue2MilestoneStateEnum && value == other.value
+/** The state of the milestone. */
+class WebhooksIssue2MilestoneStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssue2MilestoneStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -493,7 +484,8 @@ class WebhooksIssue2MilestoneStateEnum private constructor(
         @JvmField val CLOSED = WebhooksIssue2MilestoneStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssue2MilestoneStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssue2MilestoneStateEnum(value)
     }
 }
 
@@ -507,7 +499,7 @@ data class WebhooksIssue2Reactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksIssue2User(
@@ -532,14 +524,15 @@ data class WebhooksIssue2User(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksIssue2UserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksIssue2UserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssue2UserTypeEnum && value == other.value
+class WebhooksIssue2UserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssue2UserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -549,7 +542,8 @@ class WebhooksIssue2UserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksIssue2UserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssue2UserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssue2UserTypeEnum(value)
     }
 }
 
@@ -575,14 +569,15 @@ data class WebhooksIssue2Assignee(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksIssue2AssigneeTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksIssue2AssigneeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssue2AssigneeTypeEnum && value == other.value
+class WebhooksIssue2AssigneeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssue2AssigneeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -592,25 +587,20 @@ class WebhooksIssue2AssigneeTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksIssue2AssigneeTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssue2AssigneeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssue2AssigneeTypeEnum(value)
     }
 }
 
 data class WebhooksIssue2LabelsItem(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()

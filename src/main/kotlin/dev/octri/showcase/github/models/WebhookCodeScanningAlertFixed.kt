@@ -32,60 +32,54 @@ data class WebhookCodeScanningAlertFixedAlertDismissedBy(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum("Bot")
         @JvmField val USER = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertDismissedByTypeEnum(value)
     }
 }
 
 data class WebhookCodeScanningAlertFixedAlertRule(
-    /**
-     * A short description of the rule used to detect the alert.
-     */
+    /** A short description of the rule used to detect the alert. */
     val description: String,
-    /**
-     * A unique identifier for the rule used to detect the alert.
-     */
+    /** A unique identifier for the rule used to detect the alert. */
     val id: String,
-    /**
-     * The severity of the alert.
-     */
+    /** The severity of the alert. */
     @get:JsonInclude val severity: WebhookCodeScanningAlertFixedAlertRuleSeverityEnum?,
     @JsonProperty("full_description") val fullDescription: String? = null,
     val help: String? = null,
-    /**
-     * A link to the documentation for the rule used to detect the alert.
-     */
+    /** A link to the documentation for the rule used to detect the alert. */
     @JsonProperty("help_uri") val helpUri: String? = null,
     val name: String? = null,
-    val tags: List<String>? = null
+    val tags: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The severity of the alert.
- */
-class WebhookCodeScanningAlertFixedAlertRuleSeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The severity of the alert. */
+class WebhookCodeScanningAlertFixedAlertRuleSeverityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCodeScanningAlertFixedAlertRuleSeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,20 +90,17 @@ class WebhookCodeScanningAlertFixedAlertRuleSeverityEnum private constructor(
         @JvmField val ERROR = WebhookCodeScanningAlertFixedAlertRuleSeverityEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertRuleSeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertRuleSeverityEnum(value)
     }
 }
 
 data class WebhookCodeScanningAlertFixedAlertTool(
-    /**
-     * The name of the tool used to generate the code scanning analysis alert.
-     */
+    /** The name of the tool used to generate the code scanning analysis alert. */
     val name: String,
-    /**
-     * The version of the tool used to detect the alert.
-     */
+    /** The version of the tool used to detect the alert. */
     @get:JsonInclude val version: String?,
-    val guid: String? = null
+    val guid: String? = null,
 ) : SdkResource()
 
 data class WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
@@ -117,145 +108,132 @@ data class WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation(
     @JsonProperty("end_line") val endLine: Long? = null,
     val path: String? = null,
     @JsonProperty("start_column") val startColumn: Long? = null,
-    @JsonProperty("start_line") val startLine: Long? = null
+    @JsonProperty("start_line") val startLine: Long? = null,
 ) : SdkResource()
 
-data class WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(
-    val text: String? = null
-) : SdkResource()
+data class WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage(val text: String? = null) :
+    SdkResource()
 
 data class WebhookCodeScanningAlertFixedAlertMostRecentInstance(
     /**
-     * Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes
-     * the workflow filename and job name.
+     * Identifies the configuration under which the analysis was executed. For example, in GitHub
+     * Actions this includes the workflow filename and job name.
      */
     @JsonProperty("analysis_key") val analysisKey: String,
     /**
-     * Identifies the variable values associated with the environment in which the analysis that generated this alert
-     * instance was performed, such as the language that was analyzed.
+     * Identifies the variable values associated with the environment in which the analysis that
+     * generated this alert instance was performed, such as the language that was analyzed.
      */
     val environment: String,
-    /**
-     * The full Git reference, formatted as `refs/heads/<branch name>`.
-     */
+    /** The full Git reference, formatted as `refs/heads/<branch name>`. */
     val ref: String,
-    /**
-     * State of a code scanning alert.
-     */
+    /** State of a code scanning alert. */
     val state: WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum,
-    /**
-     * Identifies the configuration under which the analysis was executed.
-     */
+    /** Identifies the configuration under which the analysis was executed. */
     val category: String? = null,
     val classifications: List<String>? = null,
     @JsonProperty("commit_sha") val commitSha: String? = null,
     val location: WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation? = null,
-    val message: WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage? = null
+    val message: WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage? = null,
 ) : SdkResource()
 
-/**
- * State of a code scanning alert.
- */
-class WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of a code scanning alert. */
+class WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum && value == other.value
+        other is WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val OPEN = WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum("open")
-        @JvmField val DISMISSED = WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum("dismissed")
+        @JvmField
+        val DISMISSED = WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum("dismissed")
         @JvmField val FIXED = WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCodeScanningAlertFixedAlertMostRecentInstanceStateEnum(value)
     }
 }
 
-/**
- * The code scanning alert involved in the event.
- */
+/** The code scanning alert involved in the event. */
 data class WebhookCodeScanningAlertFixedAlert(
-    /**
-     * The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
-     */
+    /** The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.` */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @get:JsonInclude @JsonProperty("dismissed_at") val dismissedAt: OffsetDateTime?,
-    @get:JsonInclude @JsonProperty("dismissed_by") val dismissedBy: WebhookCodeScanningAlertFixedAlertDismissedBy?,
-    /**
-     * The reason for dismissing or closing the alert.
-     */
     @get:JsonInclude
-    @JsonProperty("dismissed_reason") val dismissedReason: WebhookCodeScanningAlertFixedAlertDismissedReasonEnum?,
-    /**
-     * The GitHub URL of the alert resource.
-     */
+    @JsonProperty("dismissed_by")
+    val dismissedBy: WebhookCodeScanningAlertFixedAlertDismissedBy?,
+    /** The reason for dismissing or closing the alert. */
+    @get:JsonInclude
+    @JsonProperty("dismissed_reason")
+    val dismissedReason: WebhookCodeScanningAlertFixedAlertDismissedReasonEnum?,
+    /** The GitHub URL of the alert resource. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The code scanning alert number.
-     */
+    /** The code scanning alert number. */
     val number: Long,
     val rule: WebhookCodeScanningAlertFixedAlertRule,
     /**
-     * State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value
-     * until they are dismissed or fixed.
+     * State of a code scanning alert. Events for alerts found outside the default branch will
+     * return a `null` value until they are dismissed or fixed.
      */
     @get:JsonInclude val state: WebhookCodeScanningAlertFixedAlertStateEnum?,
     val tool: WebhookCodeScanningAlertFixedAlertTool,
     val url: String,
     val assignees: List<SimpleUser>? = null,
-    /**
-     * The dismissal comment associated with the dismissal of the alert.
-     */
-    @JsonProperty("dismissed_comment") val dismissedComment: CodeScanningAlertDismissedComment? = null,
-    /**
-     * The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The dismissal comment associated with the dismissal of the alert. */
+    @JsonProperty("dismissed_comment")
+    val dismissedComment: CodeScanningAlertDismissedComment? = null,
+    /** The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("fixed_at") val fixedAt: Any? = null,
     @JsonProperty("instances_url") val instancesUrl: String? = null,
     @JsonProperty("most_recent_instance")
-    val mostRecentInstance: WebhookCodeScanningAlertFixedAlertMostRecentInstance? = null
+    val mostRecentInstance: WebhookCodeScanningAlertFixedAlertMostRecentInstance? = null,
 ) : SdkResource()
 
-/**
- * The reason for dismissing or closing the alert.
- */
-class WebhookCodeScanningAlertFixedAlertDismissedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reason for dismissing or closing the alert. */
+class WebhookCodeScanningAlertFixedAlertDismissedReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCodeScanningAlertFixedAlertDismissedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val FALSE_POSITIVE = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("false positive")
+        @JvmField
+        val FALSE_POSITIVE = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("false positive")
         @JvmField val WON_T_FIX = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("won't fix")
-        @JvmField val USED_IN_TESTS = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("used in tests")
+        @JvmField
+        val USED_IN_TESTS = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("used in tests")
         @JvmField val MITIGATED = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum("mitigated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertDismissedReasonEnum(value)
     }
 }
 
 /**
- * State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value until
- * they are dismissed or fixed.
+ * State of a code scanning alert. Events for alerts found outside the default branch will return a
+ * `null` value until they are dismissed or fixed.
  */
-class WebhookCodeScanningAlertFixedAlertStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCodeScanningAlertFixedAlertStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCodeScanningAlertFixedAlertStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -263,58 +241,59 @@ class WebhookCodeScanningAlertFixedAlertStateEnum private constructor(
         @JvmField val FIXED = WebhookCodeScanningAlertFixedAlertStateEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCodeScanningAlertFixedAlertStateEnum(value)
     }
 }
 
 data class WebhookCodeScanningAlertFixed(
     val action: WebhookCodeScanningAlertFixedActionEnum,
-    /**
-     * The code scanning alert involved in the event.
-     */
+    /** The code scanning alert involved in the event. */
     val alert: WebhookCodeScanningAlertFixedAlert,
     /**
-     * The commit SHA of the code scanning alert. When the action is `reopened_by_user` or `closed_by_user`, the event
-     * was triggered by the `sender` and this value will be empty.
+     * The commit SHA of the code scanning alert. When the action is `reopened_by_user` or
+     * `closed_by_user`, the event was triggered by the `sender` and this value will be empty.
      */
     @JsonProperty("commit_oid") val commitOid: WebhooksCodeScanningCommitOid,
     /**
-     * The Git reference of the code scanning alert. When the action is `reopened_by_user` or `closed_by_user`, the
-     * event was triggered by the `sender` and this value will be empty.
+     * The Git reference of the code scanning alert. When the action is `reopened_by_user` or
+     * `closed_by_user`, the event was triggered by the `sender` and this value will be empty.
      */
     val ref: WebhooksCodeScanningRef,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookCodeScanningAlertFixedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookCodeScanningAlertFixedActionEnum && value == other.value
+class WebhookCodeScanningAlertFixedActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCodeScanningAlertFixedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -322,6 +301,7 @@ class WebhookCodeScanningAlertFixedActionEnum private constructor(
         @JvmField val FIXED = WebhookCodeScanningAlertFixedActionEnum("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCodeScanningAlertFixedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCodeScanningAlertFixedActionEnum(value)
     }
 }

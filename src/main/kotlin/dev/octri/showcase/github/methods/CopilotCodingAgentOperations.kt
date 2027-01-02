@@ -18,32 +18,40 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CopilotGetCopilotCodingAgentPermissionsOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets information about which
-     * repositories in an organization have been enabled or disabled for the Copilot cloud agent. Organization owners
-     * can configure whether Copilot cloud agent is enabled for all repositories, selected repositories, or no
-     * repositories owned by organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets information
+     * > about which repositories in an organization have been enabled or disabled for the Copilot
+     * > cloud agent. Organization owners can configure whether Copilot cloud agent is enabled for
+     * > all repositories, selected repositories, or no repositories owned by organization. OAuth
+     * > app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * > endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun copilotGetCopilotCodingAgentPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotGetCopilotCodingAgentPermissionsOrganizationResponse {
-        return copilotGetCopilotCodingAgentPermissionsOrganizationWithRawResponse(clientConfig, org, options).data
+        return copilotGetCopilotCodingAgentPermissionsOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotGetCopilotCodingAgentPermissionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [copilotGetCopilotCodingAgentPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun copilotGetCopilotCodingAgentPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> {
-        return SdkClient.request<Copilot.CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>(
+        return SdkClient.request<
+            Copilot.CopilotGetCopilotCodingAgentPermissionsOrganizationResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/copilot/coding-agent" +
@@ -51,12 +59,13 @@ internal object CopilotGetCopilotCodingAgentPermissionsOrganizationOperation {
                 config = clientConfig,
                 operationId = "copilotGetCopilotCodingAgentPermissionsOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -64,38 +73,42 @@ internal object CopilotGetCopilotCodingAgentPermissionsOrganizationOperation {
 
 internal object CopilotSetCopilotCodingAgentPermissionsOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Sets the policy for which repositories
-     * in an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud agent is
-     * enabled for all repositories, selected repositories, or no repositories owned by the organization. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Sets the policy
+     * > for which repositories in an organization can use Copilot cloud agent. Organization owners
+     * > can configure whether Copilot cloud agent is enabled for all repositories, selected
+     * > repositories, or no repositories owned by the organization. OAuth app tokens and personal
+     * > access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param enabledRepositories The policy for which repositories can use Copilot
-     *   cloud agent. Can be one of `all`, `selected`, or `none`.
+     * @param enabledRepositories The policy for which repositories can use Copilot cloud agent. Can
+     *   be one of `all`, `selected`, or `none`.
      */
     suspend fun copilotSetCopilotCodingAgentPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum,
-        options: RequestOptions? = null
+        enabledRepositories:
+            CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum,
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSetCopilotCodingAgentPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            enabledRepositories,
-            options
-        ).data
+                clientConfig,
+                org,
+                enabledRepositories,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSetCopilotCodingAgentPermissionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [copilotSetCopilotCodingAgentPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun copilotSetCopilotCodingAgentPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum,
-        options: RequestOptions? = null
+        enabledRepositories:
+            CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum,
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -107,13 +120,14 @@ internal object CopilotSetCopilotCodingAgentPermissionsOrganizationOperation {
                 operationId = "copilotSetCopilotCodingAgentPermissionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -121,82 +135,94 @@ internal object CopilotSetCopilotCodingAgentPermissionsOrganizationOperation {
 
 internal object CopilotListCopilotCodingAgentRepositoriesForOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Lists the selected repositories that
-     * are enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the coding
-     * agent repository policy is set to `selected` to see which repositories have been enabled. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Lists the selected
+     * > repositories that are enabled for Copilot cloud agent in an organization. Organization
+     * > owners can use this endpoint when the coding agent repository policy is set to `selected`
+     * > to see which repositories have been enabled. OAuth app tokens and personal access tokens
+     * > (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse {
         return copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotListCopilotCodingAgentSelectedRepositoriesForOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [copilotListCopilotCodingAgentSelectedRepositoriesForOrganization], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): SdkResponse<Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse> {
-        return SdkClient.request<Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>(
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse
+    > {
+        return SdkClient.request<
+            Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/copilot/coding-agent" +
                     "/permissions/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "copilotListCopilotCodingAgentSelectedRepositoriesForOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Lists the selected repositories that
-     * are enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the coding
-     * agent repository policy is set to `selected` to see which repositories have been enabled. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Lists the selected
+     * > repositories that are enabled for Copilot cloud agent in an organization. Organization
+     * > owners can use this endpoint when the coding agent repository policy is set to `selected`
+     * > to see which repositories have been enabled. OAuth app tokens and personal access tokens
+     * > (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
         sdkItems(
             copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPages(
@@ -204,71 +230,78 @@ internal object CopilotListCopilotCodingAgentRepositoriesForOrganizationOperatio
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
     /**
-     * The pages of [copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPaginated], each with the answer it
-     * came in.
+     * The pages of [copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPaginated],
+     * each with the answer it came in.
      */
     fun copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse, MinimalRepository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Copilot.CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse,
+            MinimalRepository,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Replaces the list of selected
-     * repositories that are enabled for Copilot cloud agent in an organization. This method can only be called when the
-     * cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Replaces the list
+     * > of selected repositories that are enabled for Copilot cloud agent in an organization. This
+     * > method can only be called when the cloud agent repository policy is set to `selected`.
+     * > OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     * > this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedRepositoryIds List of repository IDs to enable for Copilot
-     *   cloud agent.
+     * @param selectedRepositoryIds List of repository IDs to enable for Copilot cloud agent.
      */
     suspend fun copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun copilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -280,14 +313,15 @@ internal object CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationO
                 operationId = "copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -295,10 +329,11 @@ internal object CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationO
 
 internal object CopilotEnableCopilotCodingAgentForRepositoryInOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Adds a repository to the list of
-     * selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when the
-     * cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Adds a repository
+     * > to the list of selected repositories enabled for Copilot cloud agent in an organization.
+     * > This method can only be called when the cloud agent repository policy is set to `selected`.
+     * > OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     * > this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -307,25 +342,26 @@ internal object CopilotEnableCopilotCodingAgentForRepositoryInOrganizationOperat
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotEnableCopilotCodingAgentForRepositoryInOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotEnableCopilotCodingAgentForRepositoryInOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [copilotEnableCopilotCodingAgentForRepositoryInOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun copilotEnableCopilotCodingAgentForRepositoryInOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -337,14 +373,15 @@ internal object CopilotEnableCopilotCodingAgentForRepositoryInOrganizationOperat
                 operationId = "copilotEnableCopilotCodingAgentForRepositoryInOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -352,10 +389,11 @@ internal object CopilotEnableCopilotCodingAgentForRepositoryInOrganizationOperat
 
 internal object CopilotDisableCopilotCodingAgentForRepositoryInOrganizationOperation {
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Removes a repository from the list of
-     * selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when the
-     * cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scopes to use this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Removes a
+     * > repository from the list of selected repositories enabled for Copilot cloud agent in an
+     * > organization. This method can only be called when the cloud agent repository policy is set
+     * > to `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * > scopes to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -364,25 +402,26 @@ internal object CopilotDisableCopilotCodingAgentForRepositoryInOrganizationOpera
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotDisableCopilotCodingAgentForRepositoryInOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotDisableCopilotCodingAgentForRepositoryInOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [copilotDisableCopilotCodingAgentForRepositoryInOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun copilotDisableCopilotCodingAgentForRepositoryInOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -394,13 +433,14 @@ internal object CopilotDisableCopilotCodingAgentForRepositoryInOrganizationOpera
                 operationId = "copilotDisableCopilotCodingAgentForRepositoryInOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

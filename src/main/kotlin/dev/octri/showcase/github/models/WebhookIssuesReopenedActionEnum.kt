@@ -6,11 +6,12 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class WebhookIssuesReopenedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssuesReopenedActionEnum && value == other.value
+class WebhookIssuesReopenedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesReopenedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -18,6 +19,7 @@ class WebhookIssuesReopenedActionEnum private constructor(
         @JvmField val REOPENED = WebhookIssuesReopenedActionEnum("reopened")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesReopenedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesReopenedActionEnum(value)
     }
 }

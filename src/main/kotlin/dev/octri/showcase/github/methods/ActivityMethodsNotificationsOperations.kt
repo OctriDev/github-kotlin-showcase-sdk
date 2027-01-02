@@ -23,16 +23,16 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
      * List all notifications for the current user, sorted by most recently updated.
      *
      * @param all If `true`, show notifications marked as read.
-     * @param participating If `true`, only shows notifications in which the user is
-     *   directly participating or mentioned.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param before Only show notifications updated before the given time. This is a
+     * @param participating If `true`, only shows notifications in which the user is directly
+     *   participating or mentioned.
+     * @param since Only show results that were last updated after the given time. This is a
      *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 50). For more information,
-     *   see "Using pagination in the REST API."
+     * @param before Only show notifications updated before the given time. This is a timestamp in
+     *   ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 50). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListNotificationsForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -42,23 +42,24 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
         before: OffsetDateTime? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Thread> {
         return activityListNotificationsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            all,
-            participating,
-            since,
-            before,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                all,
+                participating,
+                since,
+                before,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListNotificationsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityListNotificationsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun activityListNotificationsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -68,7 +69,7 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
         before: OffsetDateTime? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Thread>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -83,21 +84,23 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
                 "GET",
                 "/notifications",
                 config = clientConfig,
-                query = mapOf(
-                    "all" to SdkClient.queryValue(all),
-                    "participating" to SdkClient.queryValue(participating),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "before" to
-                            SdkClient.queryValue(before, format = "date-time"),
-                            "page" to SdkClient.queryValue(page),
-                            "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "all" to SdkClient.queryValue(all),
+                        "participating" to SdkClient.queryValue(participating),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "before" to SdkClient.queryValue(before, format = "date-time"),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "activityListNotificationsForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -106,16 +109,16 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
      * List all notifications for the current user, sorted by most recently updated.
      *
      * @param all If `true`, show notifications marked as read.
-     * @param participating If `true`, only shows notifications in which the user is
-     *   directly participating or mentioned.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param before Only show notifications updated before the given time. This is a
+     * @param participating If `true`, only shows notifications in which the user is directly
+     *   participating or mentioned.
+     * @param since Only show results that were last updated after the given time. This is a
      *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 50). For more information,
-     *   see "Using pagination in the REST API."
+     * @param before Only show notifications updated before the given time. This is a timestamp in
+     *   ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 50). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListNotificationsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -125,7 +128,7 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
         before: OffsetDateTime? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Thread> =
         sdkItems(
             activityListNotificationsForAuthenticatedUserPages(
@@ -136,11 +139,14 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
                 before,
                 page,
                 perPage,
-                options
+                options,
             )
         )
 
-    /** The pages of [activityListNotificationsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityListNotificationsForAuthenticatedUserPaginated], each with the answer
+     * it came in.
+     */
     fun activityListNotificationsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         all: Boolean? = null,
@@ -149,56 +155,65 @@ internal object ActivityMethodsActivityListNotificationsForAuthenticatedUserOper
         before: OffsetDateTime? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Thread>, Thread>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListNotificationsForAuthenticatedUser(
-            clientConfig,
-            all,
-            participating,
-            since,
-            before,
-            count,
-            perPage,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Thread>, Thread>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListNotificationsForAuthenticatedUser(
+                    clientConfig,
+                    all,
+                    participating,
+                    since,
+                    before,
+                    count,
+                    perPage,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityMarkNotificationsAsReadOperation {
     /**
-     * Marks all notifications as "read" for the current user. If the number of notifications is too large to complete
-     * in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to mark
-     * notifications as "read." To check whether any "unread" notifications remain, you can use the List notifications
-     * for the authenticated user endpoint and pass the query parameter `all=false`.
+     * Marks all notifications as "read" for the current user. If the number of notifications is too
+     * large to complete in one request, you will receive a `202 Accepted` status and GitHub will
+     * run an asynchronous process to mark notifications as "read." To check whether any "unread"
+     * notifications remain, you can use the List notifications for the authenticated user endpoint
+     * and pass the query parameter `all=false`.
      *
-     * @param lastReadAt Describes the last point that notifications were checked.
-     *   Anything updated since this time will not be marked as read. If you omit this
-     *   parameter, all notifications are marked as read. This is a timestamp in ISO
-     *   8601 format: `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
+     * @param lastReadAt Describes the last point that notifications were checked. Anything updated
+     *   since this time will not be marked as read. If you omit this parameter, all notifications
+     *   are marked as read. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     *   Default: The current timestamp.
      * @param read Whether the notification has been read.
      */
     suspend fun activityMarkNotificationsAsRead(
         clientConfig: ClientConfig,
         lastReadAt: OffsetDateTime? = null,
         read: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityMethods.ActivityMarkNotificationsAsReadResponse {
-        return activityMarkNotificationsAsReadWithRawResponse(clientConfig, lastReadAt, read, options).data
+        return activityMarkNotificationsAsReadWithRawResponse(
+                clientConfig,
+                lastReadAt,
+                read,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityMarkNotificationsAsRead], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityMarkNotificationsAsRead], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityMarkNotificationsAsReadWithRawResponse(
         clientConfig: ClientConfig,
         lastReadAt: OffsetDateTime? = null,
         read: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityMethods.ActivityMarkNotificationsAsReadResponse> {
         if (lastReadAt != null) {
             Validation.validateDateTime("last_read_at", lastReadAt)
@@ -209,13 +224,14 @@ internal object ActivityMethodsActivityMarkNotificationsAsReadOperation {
                 "PUT",
                 "/notifications",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "last_read_at" to SdkClient.omitIfNull(lastReadAt),
-                    "read" to SdkClient.omitIfNull(read)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "last_read_at" to SdkClient.omitIfNull(lastReadAt),
+                        "read" to SdkClient.omitIfNull(read),
+                    ),
                 operationId = "activityMarkNotificationsAsRead",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -223,24 +239,32 @@ internal object ActivityMethodsActivityMarkNotificationsAsReadOperation {
 
 internal object ActivityMethodsActivityGetThreadOperation {
     /**
-     * Retrieves a notification thread by its unique identifier. Use the `thread_id` value returned in a notification's
-     * `id` field to inspect the thread's repository, subject, unread state, and subscription URL.
+     * Retrieves a notification thread by its unique identifier. Use the `thread_id` value returned
+     * in a notification's `id` field to inspect the thread's repository, subject, unread state, and
+     * subscription URL.
      *
      * Gets information about a notification thread.
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      */
-    suspend fun activityGetThread(clientConfig: ClientConfig, threadId: Long, options: RequestOptions? = null): Thread {
+    suspend fun activityGetThread(
+        clientConfig: ClientConfig,
+        threadId: Long,
+        options: RequestOptions? = null,
+    ): Thread {
         return activityGetThreadWithRawResponse(clientConfig, threadId, options).data
     }
 
-    /** [activityGetThread], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [activityGetThread], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun activityGetThreadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Thread> {
         return SdkClient.request<Thread>(
             SdkClient.RequestSpec(
@@ -250,7 +274,7 @@ internal object ActivityMethodsActivityGetThreadOperation {
                 config = clientConfig,
                 operationId = "activityGetThread",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -258,28 +282,29 @@ internal object ActivityMethodsActivityGetThreadOperation {
 
 internal object ActivityMethodsActivityMarkThreadAsReadOperation {
     /**
-     * Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your
-     * notification inbox on GitHub: github.com
+     * Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification
+     * in your notification inbox on GitHub: github.com
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      */
     suspend fun activityMarkThreadAsRead(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return activityMarkThreadAsReadWithRawResponse(clientConfig, threadId, options).data
     }
 
     /**
-     * [activityMarkThreadAsRead], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [activityMarkThreadAsRead], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityMarkThreadAsReadWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -290,7 +315,7 @@ internal object ActivityMethodsActivityMarkThreadAsReadOperation {
                 operationId = "activityMarkThreadAsRead",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -298,28 +323,29 @@ internal object ActivityMethodsActivityMarkThreadAsReadOperation {
 
 internal object ActivityMethodsActivityMarkThreadAsDoneOperation {
     /**
-     * Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your notification
-     * inbox on GitHub as done: github.com
+     * Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification
+     * in your notification inbox on GitHub as done: github.com
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      */
     suspend fun activityMarkThreadAsDone(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return activityMarkThreadAsDoneWithRawResponse(clientConfig, threadId, options).data
     }
 
     /**
-     * [activityMarkThreadAsDone], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [activityMarkThreadAsDone], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityMarkThreadAsDoneWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -329,7 +355,7 @@ internal object ActivityMethodsActivityMarkThreadAsDoneOperation {
                 config = clientConfig,
                 operationId = "activityMarkThreadAsDone",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -337,30 +363,36 @@ internal object ActivityMethodsActivityMarkThreadAsDoneOperation {
 
 internal object ActivityMethodsActivityGetThreadForAuthenticatedUserOperation {
     /**
-     * This checks to see if the current user is subscribed to a thread. You can also get a repository subscription.
-     * Note that subscriptions are only generated if a user is participating in a conversation--for example, they've
-     * replied to the thread, were **@mentioned**, or manually subscribe to a thread.
+     * This checks to see if the current user is subscribed to a thread. You can also get a
+     * repository subscription. Note that subscriptions are only generated if a user is
+     * participating in a conversation--for example, they've replied to the thread, were
+     * **@mentioned**, or manually subscribe to a thread.
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      */
     suspend fun activityGetThreadSubscriptionForAuthenticatedUser(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadSubscription {
-        return activityGetThreadSubscriptionForAuthenticatedUserWithRawResponse(clientConfig, threadId, options).data
+        return activityGetThreadSubscriptionForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                threadId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityGetThreadSubscriptionForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityGetThreadSubscriptionForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun activityGetThreadSubscriptionForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadSubscription> {
         return SdkClient.request<ThreadSubscription>(
             SdkClient.RequestSpec(
@@ -370,7 +402,7 @@ internal object ActivityMethodsActivityGetThreadForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "activityGetThreadSubscriptionForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -378,35 +410,42 @@ internal object ActivityMethodsActivityGetThreadForAuthenticatedUserOperation {
 
 internal object ActivityMethodsActivitySetThreadSubscriptionOperation {
     /**
-     * If you are watching a repository, you receive notifications for all threads by default. Use this endpoint to
-     * ignore future notifications for threads until you comment on the thread or get an **@mention**. You can also use
-     * this endpoint to subscribe to threads that you are currently not receiving notifications for or to subscribed to
-     * threads that you have previously ignored. Unsubscribing from a conversation in a repository that you are not
+     * If you are watching a repository, you receive notifications for all threads by default. Use
+     * this endpoint to ignore future notifications for threads until you comment on the thread or
+     * get an **@mention**. You can also use this endpoint to subscribe to threads that you are
+     * currently not receiving notifications for or to subscribed to threads that you have
+     * previously ignored. Unsubscribing from a conversation in a repository that you are not
      * watching is functionally equivalent…
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      * @param ignored Whether to block all notifications from a thread.
      */
     suspend fun activitySetThreadSubscription(
         clientConfig: ClientConfig,
         threadId: Long,
         ignored: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ThreadSubscription {
-        return activitySetThreadSubscriptionWithRawResponse(clientConfig, threadId, ignored, options).data
+        return activitySetThreadSubscriptionWithRawResponse(
+                clientConfig,
+                threadId,
+                ignored,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activitySetThreadSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activitySetThreadSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activitySetThreadSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
         ignored: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ThreadSubscription> {
         return SdkClient.request<ThreadSubscription>(
             SdkClient.RequestSpec(
@@ -417,7 +456,7 @@ internal object ActivityMethodsActivitySetThreadSubscriptionOperation {
                 body = SdkClient.bodyMap("ignored" to SdkClient.omitIfNull(ignored)),
                 operationId = "activitySetThreadSubscription",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -425,30 +464,31 @@ internal object ActivityMethodsActivitySetThreadSubscriptionOperation {
 
 internal object ActivityMethodsActivityDeleteThreadSubscriptionOperation {
     /**
-     * Mutes all future notifications for a conversation until you comment on the thread or get an **@mention**. If you
-     * are watching the repository of the thread, you will still receive notifications. To ignore future notifications
-     * for a repository you are watching, use the Set a thread subscription endpoint and set `ignore` to `true`.
+     * Mutes all future notifications for a conversation until you comment on the thread or get an
+     * **@mention**. If you are watching the repository of the thread, you will still receive
+     * notifications. To ignore future notifications for a repository you are watching, use the Set
+     * a thread subscription endpoint and set `ignore` to `true`.
      *
-     * @param threadId The unique identifier of the notification thread. This
-     *   corresponds to the value returned in the `id` field when you retrieve
-     *   notifications (for example with the `GET /notifications` operation).
+     * @param threadId The unique identifier of the notification thread. This corresponds to the
+     *   value returned in the `id` field when you retrieve notifications (for example with the `GET
+     *   /notifications` operation).
      */
     suspend fun activityDeleteThreadSubscription(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return activityDeleteThreadSubscriptionWithRawResponse(clientConfig, threadId, options).data
     }
 
     /**
-     * [activityDeleteThreadSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityDeleteThreadSubscription], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityDeleteThreadSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         threadId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -459,7 +499,7 @@ internal object ActivityMethodsActivityDeleteThreadSubscriptionOperation {
                 operationId = "activityDeleteThreadSubscription",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }

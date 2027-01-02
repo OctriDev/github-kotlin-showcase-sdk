@@ -14,20 +14,18 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CodespacesCheckPermissionsForDevcontainerOperation {
     /**
-     * Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
-     * authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
-     * endpoint.
+     * Checks whether the permissions defined by a given devcontainer configuration have been
+     * accepted by the authenticated user. OAuth app tokens and personal access tokens (classic)
+     * need the `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ref The git reference that points to the location of the devcontainer
-     *   configuration to use for the permission check. The value of `ref` will
-     *   typically be a branch name (`heads/BRANCH_NAME`). For more information, see
-     *   "Git References" in the Git documentation.
-     * @param devcontainerPath Path to the devcontainer.json configuration to use for
-     *   the permission check.
+     * @param ref The git reference that points to the location of the devcontainer configuration to
+     *   use for the permission check. The value of `ref` will typically be a branch name
+     *   (`heads/BRANCH_NAME`). For more information, see "Git References" in the Git documentation.
+     * @param devcontainerPath Path to the devcontainer.json configuration to use for the permission
+     *   check.
      */
     suspend fun codespacesCheckPermissionsForDevcontainer(
         clientConfig: ClientConfig,
@@ -35,21 +33,22 @@ internal object CodespacesCheckPermissionsForDevcontainerOperation {
         repo: String,
         ref: String,
         devcontainerPath: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesPermissionsCheckForDevcontainer {
         return codespacesCheckPermissionsForDevcontainerWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            devcontainerPath,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                devcontainerPath,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCheckPermissionsForDevcontainer], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesCheckPermissionsForDevcontainer], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesCheckPermissionsForDevcontainerWithRawResponse(
         clientConfig: ClientConfig,
@@ -57,7 +56,7 @@ internal object CodespacesCheckPermissionsForDevcontainerOperation {
         repo: String,
         ref: String,
         devcontainerPath: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesPermissionsCheckForDevcontainer> {
         return SdkClient.request<CodespacesPermissionsCheckForDevcontainer>(
             SdkClient.RequestSpec(
@@ -66,17 +65,21 @@ internal object CodespacesCheckPermissionsForDevcontainerOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces" +
                     "/permissions_check",
                 config = clientConfig,
-                query = mapOf("ref" to SdkClient.queryValue(ref), "devcontainer_path" to
-                        SdkClient.queryValue(devcontainerPath)),
+                query =
+                    mapOf(
+                        "ref" to SdkClient.queryValue(ref),
+                        "devcontainer_path" to SdkClient.queryValue(devcontainerPath),
+                    ),
                 operationId = "codespacesCheckPermissionsForDevcontainer",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }

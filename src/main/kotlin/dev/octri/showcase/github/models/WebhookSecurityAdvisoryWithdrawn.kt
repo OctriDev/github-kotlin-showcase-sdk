@@ -11,22 +11,21 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss(
     val score: Double,
-    @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?
+    @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
 ) : SdkResource()
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem(
     @JsonProperty("cwe_id") val cweId: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem(
     val type: String,
-    val value: String
+    val value: String,
 ) : SdkResource()
 
-data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem(
-    val url: String
-) : SdkResource()
+data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem(val url: String) :
+    SdkResource()
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
     val identifier: String
@@ -34,21 +33,21 @@ data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFi
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage(
     val ecosystem: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem(
     @get:JsonInclude
     @JsonProperty("first_patched_version")
-    val firstPatchedVersion: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?,
-    @JsonProperty("package") val `package`: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage,
+    val firstPatchedVersion:
+        WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?,
+    @JsonProperty("package")
+    val `package`: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage,
     val severity: String,
-    @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String
+    @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String,
 ) : SdkResource()
 
-/**
- * The details of the security advisory, including summary, description, and severity.
- */
+/** The details of the security advisory, including summary, description, and severity. */
 data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisory(
     val cvss: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss,
     val cwes: List<WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem>,
@@ -62,48 +61,48 @@ data class WebhookSecurityAdvisoryWithdrawnSecurityAdvisory(
     @JsonProperty("updated_at") val updatedAt: String,
     val vulnerabilities: List<WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem>,
     @JsonProperty("withdrawn_at") val withdrawnAt: String,
-    @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null
+    @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null,
 ) : SdkResource()
 
 data class WebhookSecurityAdvisoryWithdrawn(
     val action: WebhookSecurityAdvisoryWithdrawnActionEnum,
+    /** The details of the security advisory, including summary, description, and severity. */
+    @JsonProperty("security_advisory")
+    val securityAdvisory: WebhookSecurityAdvisoryWithdrawnSecurityAdvisory,
     /**
-     * The details of the security advisory, including summary, description, and severity.
-     */
-    @JsonProperty("security_advisory") val securityAdvisory: WebhookSecurityAdvisoryWithdrawnSecurityAdvisory,
-    /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookSecurityAdvisoryWithdrawnActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookSecurityAdvisoryWithdrawnActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSecurityAdvisoryWithdrawnActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,6 +110,7 @@ class WebhookSecurityAdvisoryWithdrawnActionEnum private constructor(
         @JvmField val WITHDRAWN = WebhookSecurityAdvisoryWithdrawnActionEnum("withdrawn")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSecurityAdvisoryWithdrawnActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSecurityAdvisoryWithdrawnActionEnum(value)
     }
 }

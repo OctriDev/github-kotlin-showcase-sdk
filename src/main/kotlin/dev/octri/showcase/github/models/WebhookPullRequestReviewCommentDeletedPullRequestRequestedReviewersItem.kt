@@ -13,7 +13,8 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUser(
     val id: Long,
     val login: String,
@@ -34,145 +35,179 @@ data class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersIt
     @JsonProperty("site_admin") val siteAdmin: Boolean? = null,
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
-    val type: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum? = null,
+    val type: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum? =
+        null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource(), WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItem
 
-class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum &&
+        other is
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum("Organization")
+        val BOT =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum(
+                "Bot"
+            )
+        @JvmField
+        val USER =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum(
+                "User"
+            )
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum(
+                "Organization"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUserTypeEnum(
+                value
+            )
     }
 }
 
 data class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParent(
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     @get:JsonInclude val description: String?,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
     @JsonProperty("members_url") val membersUrl: String,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String,
-    val privacy: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum,
+    val privacy:
+        WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
     val slug: String,
-    /**
-     * URL for the team
-     */
-    val url: String
+    /** URL for the team */
+    val url: String,
 ) : SdkResource()
 
-class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum &&
+        other is
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val OPEN = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum("open")
+        val OPEN =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum(
+                "open"
+            )
         @JvmField
-        val CLOSED = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum("closed")
+        val CLOSED =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum(
+                "closed"
+            )
         @JvmField
-        val SECRET = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum("secret")
+        val SECRET =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum(
+                "secret"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParentPrivacyEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeam(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val deleted: Boolean? = null,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     val description: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
-    val parent: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParent? = null,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    val parent: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamParent? =
+        null,
+    /** Permission that the team will have for its repositories */
     val permission: String? = null,
-    val privacy: WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum? = null,
+    val privacy:
+        WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum? =
+        null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     val slug: String? = null,
-    /**
-     * URL for the team
-     */
-    val url: String? = null
+    /** URL for the team */
+    val url: String? = null,
 ) : SdkResource(), WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItem
 
-class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum &&
+        other is
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val OPEN = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum("open")
+        val OPEN =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum(
+                "open"
+            )
         @JvmField
-        val CLOSED = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum("closed")
+        val CLOSED =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum(
+                "closed"
+            )
         @JvmField
-        val SECRET = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum("secret")
+        val SECRET =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum(
+                "secret"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeamPrivacyEnum(
+                value
+            )
     }
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUser::class),
-    JsonSubTypes.Type(value = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeam::class)
+    JsonSubTypes.Type(
+        value = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemUser::class
+    ),
+    JsonSubTypes.Type(
+        value = WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItemTeam::class
+    ),
 )
 sealed interface WebhookPullRequestReviewCommentDeletedPullRequestRequestedReviewersItem

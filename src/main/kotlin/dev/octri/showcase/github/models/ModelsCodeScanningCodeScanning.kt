@@ -10,125 +10,87 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A CodeQL database.
- */
+/** A CodeQL database. */
 data class CodeScanningCodeqlDatabase(
-    /**
-     * The ID of the CodeQL database.
-     */
+    /** The ID of the CodeQL database. */
     val id: Long,
-    /**
-     * The name of the CodeQL database.
-     */
+    /** The name of the CodeQL database. */
     val name: String,
-    /**
-     * The language of the CodeQL database.
-     */
+    /** The language of the CodeQL database. */
     val language: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val uploader: SimpleUser,
-    /**
-     * The MIME type of the CodeQL database file.
-     */
+    /** The MIME type of the CodeQL database file. */
     @JsonProperty("content_type") val contentType: String,
-    /**
-     * The size of the CodeQL database file in bytes.
-     */
+    /** The size of the CodeQL database file in bytes. */
     val size: Long,
     /**
-     * The date and time at which the CodeQL database was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the CodeQL database was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The date and time at which the CodeQL database was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the CodeQL database was last updated, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     /**
-     * The URL at which to download the CodeQL database. The `Accept` header must be set to the value of the
-     * `content_type` property.
+     * The URL at which to download the CodeQL database. The `Accept` header must be set to the
+     * value of the `content_type` property.
      */
     val url: String,
-    /**
-     * The commit SHA of the repository at the time the CodeQL database was created.
-     */
-    @JsonProperty("commit_oid") val commitOid: String? = null
+    /** The commit SHA of the repository at the time the CodeQL database was created. */
+    @JsonProperty("commit_oid") val commitOid: String? = null,
 ) : SdkResource()
 
 data class CodeScanningOrganizationAlertItems(
-    /**
-     * The security alert number.
-     */
+    /** The security alert number. */
     val number: AlertNumber,
-    /**
-     * The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("created_at") val createdAt: AlertCreatedAt,
-    /**
-     * The REST API URL of the alert resource.
-     */
+    /** The REST API URL of the alert resource. */
     val url: AlertUrl,
-    /**
-     * The GitHub URL of the alert resource.
-     */
+    /** The GitHub URL of the alert resource. */
     @JsonProperty("html_url") val htmlUrl: AlertHtmlUrl,
-    /**
-     * The REST API URL for fetching the list of instances for an alert.
-     */
+    /** The REST API URL for fetching the list of instances for an alert. */
     @JsonProperty("instances_url") val instancesUrl: AlertInstancesUrl,
-    /**
-     * State of a code scanning alert.
-     */
+    /** State of a code scanning alert. */
     @get:JsonInclude val state: CodeScanningAlertState?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("dismissed_by") val dismissedBy: NullableSimpleUser?,
-    /**
-     * The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @get:JsonInclude @JsonProperty("dismissed_at") val dismissedAt: AlertDismissedAt?,
-    /**
-     * **Required when the state is dismissed.** The reason for dismissing or closing the alert.
-     */
-    @get:JsonInclude @JsonProperty("dismissed_reason") val dismissedReason: CodeScanningAlertDismissedReason?,
+    /** **Required when the state is dismissed.** The reason for dismissing or closing the alert. */
+    @get:JsonInclude
+    @JsonProperty("dismissed_reason")
+    val dismissedReason: CodeScanningAlertDismissedReason?,
     val rule: CodeScanningAlertRuleSummary,
     val tool: CodeScanningAnalysisTool,
     @JsonProperty("most_recent_instance") val mostRecentInstance: CodeScanningAlertInstance,
-    /**
-     * A GitHub repository.
-     */
+    /** A GitHub repository. */
     val repository: SimpleRepository,
-    /**
-     * The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("updated_at") val updatedAt: AlertUpdatedAt? = null,
     /**
      * The time that the alert was no longer detected and was considered fixed in ISO 8601 format:
      * `YYYY-MM-DDTHH:MM:SSZ`.
      */
     @JsonProperty("fixed_at") val fixedAt: AlertFixedAt? = null,
-    /**
-     * The dismissal comment associated with the dismissal of the alert.
-     */
-    @JsonProperty("dismissed_comment") val dismissedComment: CodeScanningAlertDismissedComment? = null,
-    /**
-     * A GitHub user.
-     */
+    /** The dismissal comment associated with the dismissal of the alert. */
+    @JsonProperty("dismissed_comment")
+    val dismissedComment: CodeScanningAlertDismissedComment? = null,
+    /** A GitHub user. */
     @JsonProperty("dismissal_approved_by") val dismissalApprovedBy: NullableSimpleUser? = null,
-    val assignees: List<SimpleUser>? = null
+    val assignees: List<SimpleUser>? = null,
 ) : SdkResource()
 
-/**
- * State of a code scanning alert.
- */
-class CodeScanningAlertState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAlertState && value == other.value
+/** State of a code scanning alert. */
+class CodeScanningAlertState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAlertState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,18 +100,18 @@ class CodeScanningAlertState private constructor(
         @JvmField val FIXED = CodeScanningAlertState("fixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAlertState(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAlertState(value)
     }
 }
 
-/**
- * **Required when the state is dismissed.** The reason for dismissing or closing the alert.
- */
-class CodeScanningAlertDismissedReason private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAlertDismissedReason && value == other.value
+/** **Required when the state is dismissed.** The reason for dismissing or closing the alert. */
+class CodeScanningAlertDismissedReason private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAlertDismissedReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -160,7 +122,8 @@ class CodeScanningAlertDismissedReason private constructor(
         @JvmField val MITIGATED = CodeScanningAlertDismissedReason("mitigated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAlertDismissedReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAlertDismissedReason(value)
     }
 }
 

@@ -18,21 +18,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PullsListFilesOperation {
     /**
-     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The paginated
-     * response returns 30 files per page by default. This endpoint supports the following custom media types. For more
-     * information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000
+     * files. The paginated response returns 30 files per page by default. This endpoint supports
+     * the following custom media types. For more information, see "\[Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullsListFiles(
         clientConfig: ClientConfig,
@@ -41,12 +41,24 @@ internal object PullsListFilesOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DiffEntry> {
-        return pullsListFilesWithRawResponse(clientConfig, owner, repo, pullNumber, perPage, page, options).data
+        return pullsListFilesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [pullsListFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsListFiles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsListFilesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -54,7 +66,7 @@ internal object PullsListFilesOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<DiffEntry>> {
         return SdkClient.request<List<DiffEntry>>(
             SdkClient.RequestSpec(
@@ -63,34 +75,39 @@ internal object PullsListFilesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/files",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullsListFiles",
                 options = options,
-                errors = mapOf(
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The paginated
-     * response returns 30 files per page by default. This endpoint supports the following custom media types. For more
-     * information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000
+     * files. The paginated response returns 30 files per page by default. This endpoint supports
+     * the following custom media types. For more information, see "\[Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullsListFilesPaginated(
         clientConfig: ClientConfig,
@@ -99,7 +116,7 @@ internal object PullsListFilesOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DiffEntry> =
         sdkItems(pullsListFilesPages(clientConfig, owner, repo, pullNumber, perPage, page, options))
 
@@ -111,12 +128,14 @@ internal object PullsListFilesOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<DiffEntry>, DiffEntry>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullsListFiles(clientConfig, owner, repo, pullNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<DiffEntry>, DiffEntry>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullsListFiles(clientConfig, owner, repo, pullNumber, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

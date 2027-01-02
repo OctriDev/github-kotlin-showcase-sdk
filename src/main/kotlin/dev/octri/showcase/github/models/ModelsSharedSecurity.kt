@@ -8,28 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The EPSS scores as calculated by the Exploit Prediction Scoring System.
- */
+/** The EPSS scores as calculated by the Exploit Prediction Scoring System. */
 data class SecurityAdvisoryEpss(
     val percentage: Double? = null,
-    val percentile: Double? = null
+    val percentile: Double? = null,
 ) : SdkResource()
 
 /**
- * Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning or Secret Protection
- * products, this parameter cannot be used.
+ * Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning or
+ * Secret Protection products, this parameter cannot be used.
  */
 data class SecurityAndAnalysisAdvancedSecurity(
     val status: SecurityAndAnalysisAdvancedSecurityStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisAdvancedSecurityStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisAdvancedSecurityStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisAdvancedSecurityStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,7 +37,8 @@ class SecurityAndAnalysisAdvancedSecurityStatusEnum private constructor(
         @JvmField val DISABLED = SecurityAndAnalysisAdvancedSecurityStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisAdvancedSecurityStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAndAnalysisAdvancedSecurityStatusEnum(value)
     }
 }
 
@@ -46,12 +46,13 @@ data class SecurityAndAnalysisCodeSecurity(
     val status: SecurityAndAnalysisCodeSecurityStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisCodeSecurityStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisCodeSecurityStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisCodeSecurityStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,29 +61,25 @@ class SecurityAndAnalysisCodeSecurityStatusEnum private constructor(
         @JvmField val DISABLED = SecurityAndAnalysisCodeSecurityStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisCodeSecurityStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAndAnalysisCodeSecurityStatusEnum(value)
     }
 }
 
-/**
- * Enable or disable Dependabot security updates for the repository.
- */
+/** Enable or disable Dependabot security updates for the repository. */
 data class SecurityAndAnalysisDependabotSecurityUpdates(
-    /**
-     * The enablement status of Dependabot security updates for the repository.
-     */
+    /** The enablement status of Dependabot security updates for the repository. */
     val status: SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum? = null
 ) : SdkResource()
 
-/**
- * The enablement status of Dependabot security updates for the repository.
- */
-class SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Dependabot security updates for the repository. */
+class SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,7 +88,8 @@ class SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum private constructor
         @JvmField val DISABLED = SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAndAnalysisDependabotSecurityUpdatesStatusEnum(value)
     }
 }
 
@@ -99,12 +97,13 @@ data class SecurityAndAnalysisSecretScanning(
     val status: SecurityAndAnalysisSecretScanningStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisSecretScanningStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,7 +112,8 @@ class SecurityAndAnalysisSecretScanningStatusEnum private constructor(
         @JvmField val DISABLED = SecurityAndAnalysisSecretScanningStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisSecretScanningStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAndAnalysisSecretScanningStatusEnum(value)
     }
 }
 
@@ -121,21 +121,25 @@ data class SecurityAndAnalysisSecretScanningPushProtection(
     val status: SecurityAndAnalysisSecretScanningPushProtectionStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningPushProtectionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningPushProtectionStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisSecretScanningPushProtectionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENABLED = SecurityAndAnalysisSecretScanningPushProtectionStatusEnum("enabled")
-        @JvmField val DISABLED = SecurityAndAnalysisSecretScanningPushProtectionStatusEnum("disabled")
+        @JvmField
+        val DISABLED = SecurityAndAnalysisSecretScanningPushProtectionStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisSecretScanningPushProtectionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningPushProtectionStatusEnum(value)
     }
 }
 
@@ -143,21 +147,27 @@ data class SecurityAndAnalysisSecretScanningNonProviderPatterns(
     val status: SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum && value == other.value
+        other is SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum("enabled")
-        @JvmField val DISABLED = SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum("disabled")
+        @JvmField
+        val ENABLED = SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum("enabled")
+        @JvmField
+        val DISABLED = SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningNonProviderPatternsStatusEnum(value)
     }
 }
 
@@ -165,12 +175,13 @@ data class SecurityAndAnalysisSecretScanningAiDetection(
     val status: SecurityAndAnalysisSecretScanningAiDetectionStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningAiDetectionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningAiDetectionStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisSecretScanningAiDetectionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,7 +190,8 @@ class SecurityAndAnalysisSecretScanningAiDetectionStatusEnum private constructor
         @JvmField val DISABLED = SecurityAndAnalysisSecretScanningAiDetectionStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisSecretScanningAiDetectionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAndAnalysisSecretScanningAiDetectionStatusEnum(value)
     }
 }
 
@@ -187,22 +199,28 @@ data class SecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
     val status: SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum && value == other.value
+        other is SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum("enabled")
-        @JvmField val DISABLED = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum("disabled")
+        @JvmField
+        val ENABLED = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum("enabled")
+        @JvmField
+        val DISABLED =
+            SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum(value)
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatusEnum(value)
     }
 }
 
@@ -210,117 +228,134 @@ data class SecurityAndAnalysisSecretScanningDelegatedBypass(
     val status: SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum? = null
 ) : SdkResource()
 
-class SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum("enabled")
-        @JvmField val DISABLED = SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum("disabled")
+        @JvmField
+        val ENABLED = SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum("enabled")
+        @JvmField
+        val DISABLED = SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningDelegatedBypassStatusEnum(value)
     }
 }
 
 data class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
-    /**
-     * The ID of the team or role selected as a bypass reviewer
-     */
+    /** The ID of the team or role selected as a bypass reviewer */
     @JsonProperty("reviewer_id") val reviewerId: Long,
-    /**
-     * The type of the bypass reviewer
-     */
+    /** The type of the bypass reviewer */
     @JsonProperty("reviewer_type")
-    val reviewerType: SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum,
-    /**
-     * The bypass mode for the reviewer
-     */
-    val mode: SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum? = null
+    val reviewerType:
+        SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum,
+    /** The bypass mode for the reviewer */
+    val mode: SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of the bypass reviewer
- */
-class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the bypass reviewer */
+class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
+        other is
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TEAM = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("TEAM")
+        val TEAM =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "TEAM"
+            )
         @JvmField
-        val ROLE = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("ROLE")
+        val ROLE =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "ROLE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(value)
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                value
+            )
     }
 }
 
-/**
- * The bypass mode for the reviewer
- */
-class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The bypass mode for the reviewer */
+class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum && value == other.value
+        other is SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALWAYS = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("ALWAYS")
-        @JvmField val EXEMPT = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("EXEMPT")
+        @JvmField
+        val ALWAYS =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("ALWAYS")
+        @JvmField
+        val EXEMPT =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("EXEMPT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(value)
+        fun fromValue(value: String) =
+            SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(value)
     }
 }
 
 data class SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
-    /**
-     * The bypass reviewers for secret scanning delegated bypass
-     */
-    val reviewers: List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? = null
+    /** The bypass reviewers for secret scanning delegated bypass */
+    val reviewers: List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? =
+        null
 ) : SdkResource()
 
 data class SecurityAndAnalysis(
     /**
-     * Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning or Secret Protection
-     * products, this parameter cannot be used.
+     * Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning
+     * or Secret Protection products, this parameter cannot be used.
      */
-    @JsonProperty("advanced_security") val advancedSecurity: SecurityAndAnalysisAdvancedSecurity? = null,
+    @JsonProperty("advanced_security")
+    val advancedSecurity: SecurityAndAnalysisAdvancedSecurity? = null,
     @JsonProperty("code_security") val codeSecurity: SecurityAndAnalysisCodeSecurity? = null,
-    /**
-     * Enable or disable Dependabot security updates for the repository.
-     */
+    /** Enable or disable Dependabot security updates for the repository. */
     @JsonProperty("dependabot_security_updates")
     val dependabotSecurityUpdates: SecurityAndAnalysisDependabotSecurityUpdates? = null,
     @JsonProperty("secret_scanning") val secretScanning: SecurityAndAnalysisSecretScanning? = null,
     @JsonProperty("secret_scanning_push_protection")
     val secretScanningPushProtection: SecurityAndAnalysisSecretScanningPushProtection? = null,
     @JsonProperty("secret_scanning_non_provider_patterns")
-    val secretScanningNonProviderPatterns: SecurityAndAnalysisSecretScanningNonProviderPatterns? = null,
+    val secretScanningNonProviderPatterns: SecurityAndAnalysisSecretScanningNonProviderPatterns? =
+        null,
     @JsonProperty("secret_scanning_ai_detection")
     val secretScanningAiDetection: SecurityAndAnalysisSecretScanningAiDetection? = null,
     @JsonProperty("secret_scanning_delegated_alert_dismissal")
-    val secretScanningDelegatedAlertDismissal: SecurityAndAnalysisSecretScanningDelegatedAlertDismissal? = null,
+    val secretScanningDelegatedAlertDismissal:
+        SecurityAndAnalysisSecretScanningDelegatedAlertDismissal? =
+        null,
     @JsonProperty("secret_scanning_delegated_bypass")
     val secretScanningDelegatedBypass: SecurityAndAnalysisSecretScanningDelegatedBypass? = null,
     @JsonProperty("secret_scanning_delegated_bypass_options")
-    val secretScanningDelegatedBypassOptions: SecurityAndAnalysisSecretScanningDelegatedBypassOptions? = null
+    val secretScanningDelegatedBypassOptions:
+        SecurityAndAnalysisSecretScanningDelegatedBypassOptions? =
+        null,
 ) : SdkResource()

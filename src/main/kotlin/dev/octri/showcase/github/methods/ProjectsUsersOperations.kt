@@ -25,30 +25,27 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ProjectsCreateViewForUserOperation {
     /**
-     * Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-     * filtered.
+     * Create a new view in a user-owned project. Views allow you to customize how items in a
+     * project are displayed and filtered.
      *
      * @param userId The unique identifier of the user.
      * @param projectNumber The project's number.
      * @param name The name of the view.
      * @param layout The layout of the view.
-     * @param filter The filter query for the view. See Filtering projects for more
-     *   information.
-     * @param visibleFields `visible_fields` is not applicable to `roadmap` layout
-     *   views. For `table` and `board` layouts, this represents the field IDs that
-     *   should be visible in the view. If not provided, the default visible fields
-     *   will be used.
-     * @param sortBy Sorting configuration for the view. Each element is a
-     *   two-element array of `[field_id, direction]` where `direction` is `"asc"` or
-     *   `"desc"`. Supports multiple sort criteria applied in order.
-     * @param groupBy The field IDs to group items by (horizontal grouping). Supports
-     *   a single field. The field must support grouping; fields such as `Title`,
-     *   `Reviewers`, `Linked pull requests`, `Sub-issues progress`, `Tracked by`, and
-     *   `Tracks` cannot be grouped on.
-     * @param verticalGroupBy The field IDs to use as columns in `board` layout
-     *   (vertical grouping). Supports a single field. The field must support grouping;
-     *   fields such as `Title`, `Reviewers`, `Linked pull requests`, `Sub-issues
-     *   progress`, `Tracked by`, and `Tracks` cannot be grouped on.
+     * @param filter The filter query for the view. See Filtering projects for more information.
+     * @param visibleFields `visible_fields` is not applicable to `roadmap` layout views. For
+     *   `table` and `board` layouts, this represents the field IDs that should be visible in the
+     *   view. If not provided, the default visible fields will be used.
+     * @param sortBy Sorting configuration for the view. Each element is a two-element array of
+     *   `[field_id, direction]` where `direction` is `"asc"` or `"desc"`. Supports multiple sort
+     *   criteria applied in order.
+     * @param groupBy The field IDs to group items by (horizontal grouping). Supports a single
+     *   field. The field must support grouping; fields such as `Title`, `Reviewers`, `Linked pull
+     *   requests`, `Sub-issues progress`, `Tracked by`, and `Tracks` cannot be grouped on.
+     * @param verticalGroupBy The field IDs to use as columns in `board` layout (vertical grouping).
+     *   Supports a single field. The field must support grouping; fields such as `Title`,
+     *   `Reviewers`, `Linked pull requests`, `Sub-issues progress`, `Tracked by`, and `Tracks`
+     *   cannot be grouped on.
      */
     suspend fun projectsCreateViewForUser(
         clientConfig: ClientConfig,
@@ -61,25 +58,27 @@ internal object ProjectsCreateViewForUserOperation {
         sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View {
         return projectsCreateViewForUserWithRawResponse(
-            clientConfig,
-            userId,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options
-        ).data
+                clientConfig,
+                userId,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsCreateViewForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsCreateViewForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsCreateViewForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -92,14 +91,18 @@ internal object ProjectsCreateViewForUserOperation {
         sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2View> {
         if (groupBy != null) {
             Validation.validateItems("group_by", groupBy, Validation.LengthOpts(max = 1))
         }
 
         if (verticalGroupBy != null) {
-            Validation.validateItems("vertical_group_by", verticalGroupBy, Validation.LengthOpts(max = 1))
+            Validation.validateItems(
+                "vertical_group_by",
+                verticalGroupBy,
+                Validation.LengthOpts(max = 1),
+            )
         }
 
         return SdkClient.request<ProjectsV2View>(
@@ -108,24 +111,26 @@ internal object ProjectsCreateViewForUserOperation {
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/views",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "layout" to layout,
-                    "filter" to SdkClient.omitIfNull(filter),
-                    "visible_fields" to SdkClient.omitIfNull(visibleFields),
-                    "sort_by" to SdkClient.omitIfNull(sortBy),
-                    "group_by" to SdkClient.omitIfNull(groupBy),
-                    "vertical_group_by" to SdkClient.omitIfNull(verticalGroupBy)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "layout" to layout,
+                        "filter" to SdkClient.omitIfNull(filter),
+                        "visible_fields" to SdkClient.omitIfNull(visibleFields),
+                        "sort_by" to SdkClient.omitIfNull(sortBy),
+                        "group_by" to SdkClient.omitIfNull(groupBy),
+                        "vertical_group_by" to SdkClient.omitIfNull(verticalGroupBy),
+                    ),
                 operationId = "projectsCreateViewForUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -137,14 +142,13 @@ internal object ProjectsListForUserOperation {
      *
      * @param username The handle for the GitHub user account.
      * @param q Limit results to projects of the specified type.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      */
     suspend fun projectsListForUser(
         clientConfig: ClientConfig,
@@ -153,12 +157,24 @@ internal object ProjectsListForUserOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> {
-        return projectsListForUserWithRawResponse(clientConfig, username, q, before, after, perPage, options).data
+        return projectsListForUserWithRawResponse(
+                clientConfig,
+                username,
+                q,
+                before,
+                after,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [projectsListForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsListForUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsListForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
@@ -166,22 +182,23 @@ internal object ProjectsListForUserOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2>> {
         return SdkClient.request<List<ProjectsV2>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/projectsV2",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "projectsListForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -189,8 +206,9 @@ internal object ProjectsListForUserOperation {
 
 internal object ProjectsGetForUserOperation {
     /**
-     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-     * the user and project; the response includes project metadata and ownership details.
+     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and
+     * `project_number` to identify the user and project; the response includes project metadata and
+     * ownership details.
      *
      * Get a specific user-owned project.
      *
@@ -201,17 +219,21 @@ internal object ProjectsGetForUserOperation {
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2 {
-        return projectsGetForUserWithRawResponse(clientConfig, projectNumber, username, options).data
+        return projectsGetForUserWithRawResponse(clientConfig, projectNumber, username, options)
+            .data
     }
 
-    /** [projectsGetForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetForUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsGetForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2> {
         return SdkClient.request<ProjectsV2>(
             SdkClient.RequestSpec(
@@ -221,7 +243,7 @@ internal object ProjectsGetForUserOperation {
                 config = clientConfig,
                 operationId = "projectsGetForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -233,14 +255,13 @@ internal object ProjectsListFieldsForUserOperation {
      *
      * @param projectNumber The project's number.
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun projectsListFieldsForUser(
         clientConfig: ClientConfig,
@@ -249,21 +270,23 @@ internal object ProjectsListFieldsForUserOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> {
         return projectsListFieldsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            perPage,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                username,
+                perPage,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListFieldsForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsListFieldsForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListFieldsForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -272,7 +295,7 @@ internal object ProjectsListFieldsForUserOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2Field>> {
         return SdkClient.request<List<ProjectsV2Field>>(
             SdkClient.RequestSpec(
@@ -280,14 +303,15 @@ internal object ProjectsListFieldsForUserOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/fields",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "projectsListFieldsForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -295,9 +319,9 @@ internal object ProjectsListFieldsForUserOperation {
 
 internal object ProjectsAddFieldForUserOperation {
     /**
-     * Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
-     * single_select, or iteration and provide the configuration required for that type. A 201 response returns the
-     * created field, including its identifier and project URL.
+     * Creates a field in a project owned by the specified user. Choose a `data_type` of text,
+     * number, date, single_select, or iteration and provide the configuration required for that
+     * type. A 201 response returns the created field, including its identifier and project URL.
      *
      * Add a field to a specified user owned project.
      *
@@ -309,20 +333,28 @@ internal object ProjectsAddFieldForUserOperation {
         username: String,
         projectNumber: Long,
         body: ProjectsAddFieldForUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
-        return projectsAddFieldForUserWithRawResponse(clientConfig, username, projectNumber, body, options).data
+        return projectsAddFieldForUserWithRawResponse(
+                clientConfig,
+                username,
+                projectNumber,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsAddFieldForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsAddFieldForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsAddFieldForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         projectNumber: Long,
         body: ProjectsAddFieldForUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> {
         return SdkClient.request<ProjectsV2Field>(
             SdkClient.RequestSpec(
@@ -333,11 +365,12 @@ internal object ProjectsAddFieldForUserOperation {
                 body = body,
                 operationId = "projectsAddFieldForUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -345,9 +378,9 @@ internal object ProjectsAddFieldForUserOperation {
 
 internal object ProjectsGetFieldForUserOperation {
     /**
-     * Retrieves a specific field from a project owned by the specified user. Use the project number and field
-     * identifier to select the field to inspect. The response includes the field's name, data type, project URL, and
-     * any field configuration.
+     * Retrieves a specific field from a project owned by the specified user. Use the project number
+     * and field identifier to select the field to inspect. The response includes the field's name,
+     * data type, project URL, and any field configuration.
      *
      * Get a specific field for a user-owned project.
      *
@@ -360,20 +393,28 @@ internal object ProjectsGetFieldForUserOperation {
         projectNumber: Long,
         fieldId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
-        return projectsGetFieldForUserWithRawResponse(clientConfig, projectNumber, fieldId, username, options).data
+        return projectsGetFieldForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                fieldId,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsGetFieldForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsGetFieldForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsGetFieldForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> {
         return SdkClient.request<ProjectsV2Field>(
             SdkClient.RequestSpec(
@@ -384,7 +425,7 @@ internal object ProjectsGetFieldForUserOperation {
                 config = clientConfig,
                 operationId = "projectsGetFieldForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -396,19 +437,17 @@ internal object ProjectsListItemsForUserOperation {
      *
      * @param projectNumber The project's number.
      * @param username The handle for the GitHub user account.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param q Search query to filter items, see Filtering projects for more
-     *   information.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
+     * @param q Search query to filter items, see Filtering projects for more information.
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: `fields[]=123&fields[]=456&fields[]=789` or
+     *   `fields=123,456,789`
      */
     suspend fun projectsListItemsForUser(
         clientConfig: ClientConfig,
@@ -419,23 +458,25 @@ internal object ProjectsListItemsForUserOperation {
         perPage: Long? = null,
         q: String? = null,
         fields: ProjectsListItemsForUserFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return projectsListItemsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            before,
-            after,
-            perPage,
-            q,
-            fields,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                username,
+                before,
+                after,
+                perPage,
+                q,
+                fields,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListItemsForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsListItemsForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListItemsForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -446,7 +487,7 @@ internal object ProjectsListItemsForUserOperation {
         perPage: Long? = null,
         q: String? = null,
         fields: ProjectsListItemsForUserFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> {
         return SdkClient.request<List<ProjectsV2ItemWithContent>>(
             SdkClient.RequestSpec(
@@ -454,16 +495,17 @@ internal object ProjectsListItemsForUserOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "q" to SdkClient.queryValue(q),
-                    "fields" to SdkClient.queryValue(fields)
-                ),
+                query =
+                    mapOf(
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "q" to SdkClient.queryValue(q),
+                        "fields" to SdkClient.queryValue(fields),
+                    ),
                 operationId = "projectsListItemsForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -475,10 +517,8 @@ internal object ProjectsAddItemForUserOperation {
      *
      * @param username The handle for the GitHub user account.
      * @param projectNumber The project's number.
-     * @param type The type of item to add to the project. Must be either Issue or
-     *   PullRequest.
-     * @param id The unique identifier of the issue or pull request to add to the
-     *   project.
+     * @param type The type of item to add to the project. Must be either Issue or PullRequest.
+     * @param id The unique identifier of the issue or pull request to add to the project.
      * @param owner The repository owner login.
      * @param repo The repository name.
      * @param number The issue or pull request number.
@@ -492,22 +532,26 @@ internal object ProjectsAddItemForUserOperation {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return projectsAddItemForUserWithRawResponse(
-            clientConfig,
-            username,
-            projectNumber,
-            type,
-            id,
-            owner,
-            repo,
-            number,
-            options
-        ).data
+                clientConfig,
+                username,
+                projectNumber,
+                type,
+                id,
+                owner,
+                repo,
+                number,
+                options,
+            )
+            .data
     }
 
-    /** [projectsAddItemForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsAddItemForUser], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsAddItemForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
@@ -517,7 +561,7 @@ internal object ProjectsAddItemForUserOperation {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> {
         return SdkClient.request<ProjectsV2ItemSimple>(
             SdkClient.RequestSpec(
@@ -525,16 +569,17 @@ internal object ProjectsAddItemForUserOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/items",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to type,
-                    "id" to SdkClient.omitIfNull(id),
-                    "owner" to SdkClient.omitIfNull(owner),
-                    "repo" to SdkClient.omitIfNull(repo),
-                    "number" to SdkClient.omitIfNull(number)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "id" to SdkClient.omitIfNull(id),
+                        "owner" to SdkClient.omitIfNull(owner),
+                        "repo" to SdkClient.omitIfNull(repo),
+                        "number" to SdkClient.omitIfNull(number),
+                    ),
                 operationId = "projectsAddItemForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -542,18 +587,18 @@ internal object ProjectsAddItemForUserOperation {
 
 internal object ProjectsGetUserItemOperation {
     /**
-     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-     * values; when omitted, the response includes the title field. The item response also identifies its content type
-     * and includes item and project details.
+     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit
+     * the returned field values; when omitted, the response includes the title field. The item
+     * response also identifies its content type and includes item and project details.
      *
      * Get a specific item from a user-owned project.
      *
      * @param projectNumber The project's number.
      * @param username The handle for the GitHub user account.
      * @param itemId The unique identifier of the project item.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   fields\[\]=123&fields\[\]=456&fields\[\]=789 or fields=123,456,789
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: fields\[\]=123&fields\[\]=456&fields\[\]=789 or
+     *   fields=123,456,789
      */
     suspend fun projectsGetUserItem(
         clientConfig: ClientConfig,
@@ -561,19 +606,30 @@ internal object ProjectsGetUserItemOperation {
         username: String,
         itemId: Long,
         fields: ProjectsGetUserItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
-        return projectsGetUserItemWithRawResponse(clientConfig, projectNumber, username, itemId, fields, options).data
+        return projectsGetUserItemWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                fields,
+                options,
+            )
+            .data
     }
 
-    /** [projectsGetUserItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetUserItem], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsGetUserItemWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
         itemId: Long,
         fields: ProjectsGetUserItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> {
         return SdkClient.request<ProjectsV2ItemWithContent>(
             SdkClient.RequestSpec(
@@ -585,7 +641,7 @@ internal object ProjectsGetUserItemOperation {
                 query = mapOf("fields" to SdkClient.queryValue(fields)),
                 operationId = "projectsGetUserItem",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -593,9 +649,9 @@ internal object ProjectsGetUserItemOperation {
 
 internal object ProjectsUpdateItemForUserOperation {
     /**
-     * Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-     * values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-     * returns the updated project item.
+     * Updates field values on a specific item in a project owned by the specified user. Supply the
+     * field IDs and new values in `fields`; only text, number, date, single-select, and iteration
+     * fields are supported. A 200 response returns the updated project item.
      *
      * Update a specific item in a user-owned project.
      *
@@ -610,20 +666,22 @@ internal object ProjectsUpdateItemForUserOperation {
         username: String,
         itemId: Long,
         fields: List<Projects.ProjectsUpdateItemForUserFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
         return projectsUpdateItemForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            fields,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                fields,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsUpdateItemForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsUpdateItemForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsUpdateItemForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -631,7 +689,7 @@ internal object ProjectsUpdateItemForUserOperation {
         username: String,
         itemId: Long,
         fields: List<Projects.ProjectsUpdateItemForUserFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> {
         return SdkClient.request<ProjectsV2ItemWithContent>(
             SdkClient.RequestSpec(
@@ -643,12 +701,13 @@ internal object ProjectsUpdateItemForUserOperation {
                 body = SdkClient.bodyMap("fields" to fields),
                 operationId = "projectsUpdateItemForUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -656,8 +715,9 @@ internal object ProjectsUpdateItemForUserOperation {
 
 internal object ProjectsDeleteItemForUserOperation {
     /**
-     * Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-     * item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+     * Deletes a specific item from a project owned by the specified user. Provide the project
+     * number, user handle, and item identifier to select the item to remove. A 204 response
+     * confirms the deletion and contains no response body.
      *
      * Delete a specific item from a user-owned project.
      *
@@ -670,20 +730,28 @@ internal object ProjectsDeleteItemForUserOperation {
         projectNumber: Long,
         username: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return projectsDeleteItemForUserWithRawResponse(clientConfig, projectNumber, username, itemId, options).data
+        return projectsDeleteItemForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsDeleteItemForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsDeleteItemForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsDeleteItemForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -695,7 +763,7 @@ internal object ProjectsDeleteItemForUserOperation {
                 operationId = "projectsDeleteItemForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -708,17 +776,16 @@ internal object ProjectsListViewItemsForUserOperation {
      * @param projectNumber The project's number.
      * @param username The handle for the GitHub user account.
      * @param viewNumber The number that identifies the project view.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: `fields[]=123&fields[]=456&fields[]=789` or
+     *   `fields=123,456,789`
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      */
     suspend fun projectsListViewItemsForUser(
         clientConfig: ClientConfig,
@@ -729,24 +796,25 @@ internal object ProjectsListViewItemsForUserOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return projectsListViewItemsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                username,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListViewItemsForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [projectsListViewItemsForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListViewItemsForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -757,7 +825,7 @@ internal object ProjectsListViewItemsForUserOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> {
         return SdkClient.request<List<ProjectsV2ItemWithContent>>(
             SdkClient.RequestSpec(
@@ -766,19 +834,21 @@ internal object ProjectsListViewItemsForUserOperation {
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/views" +
                     "/${SdkClient.encodePathSegment(viewNumber, name = "view_number")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "fields" to SdkClient.queryValue(fields),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "fields" to SdkClient.queryValue(fields),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "projectsListViewItemsForUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

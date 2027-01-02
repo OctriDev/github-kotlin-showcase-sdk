@@ -18,39 +18,51 @@ internal object UsersListGpgKeysForUserOperation {
      * Lists the GPG keys for a user. This information is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListGpgKeysForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GpgKey> {
-        return usersListGpgKeysForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListGpgKeysForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListGpgKeysForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersListGpgKeysForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListGpgKeysForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GpgKey>> {
         return SdkClient.request<List<GpgKey>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/gpg_keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListGpgKeysForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -59,17 +71,17 @@ internal object UsersListGpgKeysForUserOperation {
      * Lists the GPG keys for a user. This information is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListGpgKeysForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GpgKey> =
         sdkItems(usersListGpgKeysForUserPages(clientConfig, username, perPage, page, options))
 
@@ -79,12 +91,13 @@ internal object UsersListGpgKeysForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<GpgKey>, GpgKey>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListGpgKeysForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<GpgKey>, GpgKey>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListGpgKeysForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

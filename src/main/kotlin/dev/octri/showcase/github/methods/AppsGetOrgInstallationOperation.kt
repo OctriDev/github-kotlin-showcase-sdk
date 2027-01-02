@@ -11,24 +11,27 @@ import dev.octri.showcase.github.models.Installation
 
 internal object AppsGetOrgInstallationOperation {
     /**
-     * Enables an authenticated GitHub App to find the organization's installation information. You must use a JWT to
-     * access this endpoint.
+     * Enables an authenticated GitHub App to find the organization's installation information. You
+     * must use a JWT to access this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun appsGetOrgInstallation(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation {
         return appsGetOrgInstallationWithRawResponse(clientConfig, org, options).data
     }
 
-    /** [appsGetOrgInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetOrgInstallation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsGetOrgInstallationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> {
         return SdkClient.request<Installation>(
             SdkClient.RequestSpec(
@@ -36,7 +39,7 @@ internal object AppsGetOrgInstallationOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/installation",
                 config = clientConfig,
                 operationId = "appsGetOrgInstallation",
-                options = options
+                options = options,
             )
         )
     }

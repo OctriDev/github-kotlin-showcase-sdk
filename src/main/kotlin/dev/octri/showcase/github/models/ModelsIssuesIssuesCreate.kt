@@ -19,9 +19,7 @@ import dev.octri.showcase.github.SdkResource
 import dev.octri.showcase.github.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * The value to set for the field. For multi-select fields, provide an array of option names.
- */
+/** The value to set for the field. For multi-select fields, provide an array of option names. */
 @JsonDeserialize(using = IssuesCreateBodyIssueFieldValuesItemValue.Deserializer::class)
 sealed interface IssuesCreateBodyIssueFieldValuesItemValue {
     /** Chooses the branch this payload is shaped like. */
@@ -33,29 +31,42 @@ sealed interface IssuesCreateBodyIssueFieldValuesItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesCreateBodyIssueFieldValuesItemValue::class.java,
-                    "no IssuesCreateBodyIssueFieldValuesItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesCreateBodyIssueFieldValuesItemValue::class.java,
+                        "no IssuesCreateBodyIssueFieldValuesItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : IssuesCreateBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        IssuesCreateBodyIssueFieldValuesItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : IssuesCreateBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        IssuesCreateBodyIssueFieldValuesItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : IssuesCreateBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        IssuesCreateBodyIssueFieldValuesItemValue
 
     companion object {
         fun of(value: String): IssuesCreateBodyIssueFieldValuesItemValue = StringValue(value)
+
         fun of(value: Double): IssuesCreateBodyIssueFieldValuesItemValue = DoubleValue(value)
+
         fun of(value: List<String>): IssuesCreateBodyIssueFieldValuesItemValue = ListValue(value)
     }
 }
@@ -71,31 +82,36 @@ sealed interface IssuesCreateBodyMilestone {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesCreateBodyMilestone::class.java,
-                    "no IssuesCreateBodyMilestone branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesCreateBodyMilestone::class.java,
+                        "no IssuesCreateBodyMilestone branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssuesCreateBodyMilestone
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : IssuesCreateBodyMilestone
 
     companion object {
         fun of(value: String): IssuesCreateBodyMilestone = StringValue(value)
+
         fun of(value: Long): IssuesCreateBodyMilestone = LongValue(value)
     }
 }
 
-/**
- * The title of the issue.
- */
+/** The title of the issue. */
 @JsonDeserialize(using = IssuesCreateBodyTitle.Deserializer::class)
 sealed interface IssuesCreateBodyTitle {
     /** Chooses the branch this payload is shaped like. */
@@ -107,41 +123,50 @@ sealed interface IssuesCreateBodyTitle {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, IssuesCreateBodyTitle::class.java, "no IssuesCreateBodyTitle branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesCreateBodyTitle::class.java,
+                        "no IssuesCreateBodyTitle branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssuesCreateBodyTitle
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : IssuesCreateBodyTitle
 
     companion object {
         fun of(value: String): IssuesCreateBodyTitle = StringValue(value)
+
         fun of(value: Long): IssuesCreateBodyTitle = LongValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssuesCreateRequestLabelsItemObject(
     val id: Long? = null,
     val name: String? = null,
     val description: String? = null,
     val color: String? = null,
     /**
-     * The fields to send as null, such as `IssuesCreateRequestLabelsItemObject::description`. Any other null is left
-     * out.
+     * The fields to send as null, such as `IssuesCreateRequestLabelsItemObject::description`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<IssuesCreateRequestLabelsItemObject, Any?>> = emptySet()
+    val clear: Set<KProperty1<IssuesCreateRequestLabelsItemObject, Any?>> = emptySet(),
 ) : SdkResource(), IssuesCreateRequestLabelsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = IssuesCreateRequestLabelsItem.Deserializer::class)
@@ -154,9 +179,8 @@ sealed interface IssuesCreateRequestLabelsItem {
         ): IssuesCreateRequestLabelsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out IssuesCreateRequestLabelsItem>> = listOf(
-                IssuesCreateRequestLabelsItemObject::class.java
-            )
+            val objectTypes: List<Class<out IssuesCreateRequestLabelsItem>> =
+                listOf(IssuesCreateRequestLabelsItemObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -165,16 +189,20 @@ sealed interface IssuesCreateRequestLabelsItem {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesCreateRequestLabelsItem::class.java,
-                    "no IssuesCreateRequestLabelsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesCreateRequestLabelsItem::class.java,
+                        "no IssuesCreateRequestLabelsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssuesCreateRequestLabelsItem
 
     companion object {

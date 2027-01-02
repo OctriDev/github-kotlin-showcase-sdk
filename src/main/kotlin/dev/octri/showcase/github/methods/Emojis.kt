@@ -11,23 +11,34 @@ import dev.octri.showcase.github.SdkResponse
 object Emojis {
 
     /**
-     * Lists the emojis available to use on GitHub. Use the emoji names as keys and their string values to identify the
-     * corresponding entries.
+     * Lists the emojis available to use on GitHub. Use the emoji names as keys and their string
+     * values to identify the corresponding entries.
      *
      * Lists all the emojis available to use on GitHub.
      */
-    suspend fun emojisGet(clientConfig: ClientConfig, options: RequestOptions? = null): Map<String, String> {
+    suspend fun emojisGet(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Map<String, String> {
         return emojisGetWithRawResponse(clientConfig, options).data
     }
 
-    /** [emojisGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [emojisGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun emojisGetWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, String>> {
         return SdkClient.request<Map<String, String>>(
-            SdkClient.RequestSpec("GET", "/emojis", config = clientConfig, operationId = "emojisGet", options = options)
+            SdkClient.RequestSpec(
+                "GET",
+                "/emojis",
+                config = clientConfig,
+                operationId = "emojisGet",
+                options = options,
+            )
         )
     }
-
 }

@@ -6,21 +6,19 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Pull Request Merge Result
- */
+/** Pull Request Merge Result */
 data class PullRequestMergeResult(
     val sha: String,
     val merged: Boolean,
-    val message: String
+    val message: String,
 ) : SdkResource()
 
 data class PullsMergeConflictError(
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
 data class PullsMergeStatus405Error(
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody

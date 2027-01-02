@@ -12,11 +12,12 @@ import kotlinx.coroutines.flow.Flow
 
 class AgentTasksNamespace(private val clientConfig: ClientConfig) {
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
-     * repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for a specific repository **Fine-grained access tokens for "List tasks for
+     * > repository"** This endpoint works with the following fine-grained token types: * \[GitHub
+     * > App user access tokens * Fine-grained personal access tokens The fine-grained token must
+     * > have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+     * > installation access tokens are not…
      */
     suspend fun listTasksForRepo(
         owner: String,
@@ -29,7 +30,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
         creatorId: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponse {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksForRepo(
             clientConfig,
@@ -43,16 +44,17 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             isArchived,
             since,
             creatorId,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
-     * repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for a specific repository **Fine-grained access tokens for "List tasks for
+     * > repository"** This endpoint works with the following fine-grained token types: * \[GitHub
+     * > App user access tokens * Fine-grained personal access tokens The fine-grained token must
+     * > have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+     * > installation access tokens are not…
      */
     fun listTasksForRepoPaginated(
         owner: String,
@@ -65,8 +67,10 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
         creatorId: List<Long>? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponseTasksItem> {
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponseTasksItem
+    > {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksForRepoPaginated(
             clientConfig,
             owner,
@@ -79,16 +83,17 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             isArchived,
             since,
             creatorId,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
-     * repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for a specific repository **Fine-grained access tokens for "List tasks for
+     * > repository"** This endpoint works with the following fine-grained token types: * \[GitHub
+     * > App user access tokens * Fine-grained personal access tokens The fine-grained token must
+     * > have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+     * > installation access tokens are not…
      */
     fun listTasksForRepoPages(
         owner: String,
@@ -101,8 +106,13 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
         creatorId: List<Long>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponse, dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponseTasksItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponse,
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponseTasksItem,
+        >
+    > {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksForRepoPages(
             clientConfig,
             owner,
@@ -115,16 +125,17 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             isArchived,
             since,
             creatorId,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Starts a new Copilot cloud agent task for
-     * a repository. This endpoint is only available to users with a Copilot Business or Copilot Enterprise
-     * subscription. **Fine-grained access tokens for "Start a task"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: *…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Starts a new Copilot
+     * > cloud agent task for a repository. This endpoint is only available to users with a Copilot
+     * > Business or Copilot Enterprise subscription. **Fine-grained access tokens for "Start a
+     * > task"** This endpoint works with the following fine-grained token types: * \[GitHub App
+     * > user access tokens * Fine-grained personal access tokens The fine-grained token must have
+     * > the following permission set: *…
      */
     suspend fun createTaskInRepo(
         owner: String,
@@ -135,7 +146,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         createPullRequest: Boolean? = null,
         baseRef: String? = null,
         headRef: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentTasks.AgentTasksCreateTaskInRepoResponse {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksCreateTaskInRepo(
             clientConfig,
@@ -147,38 +158,40 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             createPullRequest,
             baseRef,
             headRef,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
-     * owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not supported…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID
+     * > scoped to an owner/repo path **Fine-grained access tokens for "Get a task by repo"** This
+     * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+     * > tokens * Fine-grained personal access tokens The fine-grained token must have the following
+     * > permission set: * "Agent tasks" repository permissions (read) GitHub App installation
+     * > access tokens are not supported…
      */
     suspend fun getTaskByRepoAndId(
         owner: String,
         repo: String,
         taskId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentTasks.AgentTasksGetTaskByRepoAndIdResponse {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksGetTaskByRepoAndId(
             clientConfig,
             owner,
             repo,
             taskId,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
-     * authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not supported for…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for the authenticated user **Fine-grained access tokens for "List tasks"** This
+     * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+     * > tokens * Fine-grained personal access tokens The fine-grained token must have the following
+     * > permission set: * "Agent tasks" repository permissions (read) GitHub App installation
+     * > access tokens are not supported for…
      */
     suspend fun listTasks(
         perPage: Long? = null,
@@ -188,7 +201,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         state: String? = null,
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponse {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasks(
             clientConfig,
@@ -199,16 +212,17 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             state,
             isArchived,
             since,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
-     * authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not supported for…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for the authenticated user **Fine-grained access tokens for "List tasks"** This
+     * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+     * > tokens * Fine-grained personal access tokens The fine-grained token must have the following
+     * > permission set: * "Agent tasks" repository permissions (read) GitHub App installation
+     * > access tokens are not supported for…
      */
     fun listTasksPaginated(
         perPage: Long? = null,
@@ -218,7 +232,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         state: String? = null,
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponseTasksItem> {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksPaginated(
             clientConfig,
@@ -229,16 +243,17 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             state,
             isArchived,
             since,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
-     * authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not supported for…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+     * > tasks for the authenticated user **Fine-grained access tokens for "List tasks"** This
+     * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+     * > tokens * Fine-grained personal access tokens The fine-grained token must have the following
+     * > permission set: * "Agent tasks" repository permissions (read) GitHub App installation
+     * > access tokens are not supported for…
      */
     fun listTasksPages(
         perPage: Long? = null,
@@ -248,8 +263,13 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         state: String? = null,
         isArchived: Boolean? = null,
         since: OffsetDateTime? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponse, dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponseTasksItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponse,
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponseTasksItem,
+        >
+    > {
         return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksPages(
             clientConfig,
             perPage,
@@ -259,35 +279,47 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             state,
             isArchived,
             since,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID with its associated
-     * sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the following
-     * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-     * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub
-     * App installation access tokens are not supported…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID
+     * > with its associated sessions **Fine-grained access tokens for "Get a task by ID"** This
+     * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+     * > tokens * Fine-grained personal access tokens The fine-grained token must have the following
+     * > permission set: * "Agent tasks" repository permissions (read) GitHub App installation
+     * > access tokens are not supported…
      */
     suspend fun getTaskById(
         taskId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentTasks.AgentTasksGetTaskByIdResponse {
-        return dev.octri.showcase.github.methods.AgentTasks.agentTasksGetTaskById(clientConfig, taskId, options)
+        return dev.octri.showcase.github.methods.AgentTasks.agentTasksGetTaskById(
+            clientConfig,
+            taskId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AgentTasksNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AgentTasksNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a
-         * specific repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with
-         * the following fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access
-         * tokens The fine-grained token must have the following permission set: * "Agent tasks" repository permissions
-         * (read) GitHub App installation access tokens are not…
+         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+         * > tasks for a specific repository **Fine-grained access tokens for "List tasks for
+         * > repository"** This endpoint works with the following fine-grained token types: *
+         * > \[GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+         * > token must have the following permission set: * "Agent tasks" repository permissions
+         * > (read) GitHub App installation access tokens are not…
          */
         suspend fun listTasksForRepo(
             owner: String,
@@ -300,30 +332,34 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             isArchived: Boolean? = null,
             since: OffsetDateTime? = null,
             creatorId: List<Long>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponse> {
-            return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                sort,
-                direction,
-                state,
-                isArchived,
-                since,
-                creatorId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksForRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentTasks
+                .agentTasksListTasksForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    sort,
+                    direction,
+                    state,
+                    isArchived,
+                    since,
+                    creatorId,
+                    options,
+                )
         }
 
         /**
-         * > !NOTE] > This endpoint is in public preview and is subject to change. Starts a new Copilot cloud agent task
-         * for a repository. This endpoint is only available to users with a Copilot Business or Copilot Enterprise
-         * subscription. **Fine-grained access tokens for "Start a task"** This endpoint works with the following
-         * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-         * fine-grained token must have the following permission set: *…
+         * > !NOTE] > This endpoint is in public preview and is subject to change. Starts a new
+         * > Copilot cloud agent task for a repository. This endpoint is only available to users
+         * > with a Copilot Business or Copilot Enterprise subscription. **Fine-grained access
+         * > tokens for "Start a task"** This endpoint works with the following fine-grained token
+         * > types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
+         * > fine-grained token must have the following permission set: *…
          */
         suspend fun createTaskInRepo(
             owner: String,
@@ -334,50 +370,58 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             createPullRequest: Boolean? = null,
             baseRef: String? = null,
             headRef: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentTasks.AgentTasksCreateTaskInRepoResponse> {
-            return dev.octri.showcase.github.methods.AgentTasks.agentTasksCreateTaskInRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                prompt,
-                model,
-                customAgent,
-                createPullRequest,
-                baseRef,
-                headRef,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksCreateTaskInRepoResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentTasks
+                .agentTasksCreateTaskInRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    prompt,
+                    model,
+                    customAgent,
+                    createPullRequest,
+                    baseRef,
+                    headRef,
+                    options,
+                )
         }
 
         /**
-         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
-         * owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the
-         * following fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens
-         * The fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read)
-         * GitHub App installation access tokens are not supported…
+         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by
+         * > ID scoped to an owner/repo path **Fine-grained access tokens for "Get a task by repo"**
+         * > This endpoint works with the following fine-grained token types: * \[GitHub App user
+         * > access tokens * Fine-grained personal access tokens The fine-grained token must have
+         * > the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+         * > installation access tokens are not supported…
          */
         suspend fun getTaskByRepoAndId(
             owner: String,
             repo: String,
             taskId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentTasks.AgentTasksGetTaskByRepoAndIdResponse> {
-            return dev.octri.showcase.github.methods.AgentTasks.agentTasksGetTaskByRepoAndIdWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                taskId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentTasks.AgentTasksGetTaskByRepoAndIdResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentTasks
+                .agentTasksGetTaskByRepoAndIdWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    taskId,
+                    options,
+                )
         }
 
         /**
-         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
-         * authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
-         * fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens The
-         * fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read)
-         * GitHub App installation access tokens are not supported for…
+         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a list of
+         * > tasks for the authenticated user **Fine-grained access tokens for "List tasks"** This
+         * > endpoint works with the following fine-grained token types: * \[GitHub App user access
+         * > tokens * Fine-grained personal access tokens The fine-grained token must have the
+         * > following permission set: * "Agent tasks" repository permissions (read) GitHub App
+         * > installation access tokens are not supported for…
          */
         suspend fun listTasks(
             perPage: Long? = null,
@@ -387,7 +431,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             state: String? = null,
             isArchived: Boolean? = null,
             since: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.AgentTasks.AgentTasksListTasksResponse> {
             return dev.octri.showcase.github.methods.AgentTasks.agentTasksListTasksWithRawResponse(
                 clientConfig,
@@ -398,27 +442,28 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
                 state,
                 isArchived,
                 since,
-                options
+                options,
             )
         }
 
         /**
-         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID with its
-         * associated sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the
-         * following fine-grained token types: * \[GitHub App user access tokens * Fine-grained personal access tokens
-         * The fine-grained token must have the following permission set: * "Agent tasks" repository permissions (read)
-         * GitHub App installation access tokens are not supported…
+         * > !NOTE] > This endpoint is in public preview and is subject to change. Returns a task by
+         * > ID with its associated sessions **Fine-grained access tokens for "Get a task by ID"**
+         * > This endpoint works with the following fine-grained token types: * \[GitHub App user
+         * > access tokens * Fine-grained personal access tokens The fine-grained token must have
+         * > the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+         * > installation access tokens are not supported…
          */
         suspend fun getTaskById(
             taskId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.AgentTasks.AgentTasksGetTaskByIdResponse> {
-            return dev.octri.showcase.github.methods.AgentTasks.agentTasksGetTaskByIdWithRawResponse(
-                clientConfig,
-                taskId,
-                options
-            )
+            return dev.octri.showcase.github.methods.AgentTasks
+                .agentTasksGetTaskByIdWithRawResponse(
+                    clientConfig,
+                    taskId,
+                    options,
+                )
         }
-
     }
 }

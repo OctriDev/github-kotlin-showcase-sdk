@@ -6,15 +6,14 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The source of the runner image.
- */
-class ActionsCreateHostedRunnerForOrgImageSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The source of the runner image. */
+class ActionsCreateHostedRunnerForOrgImageSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsCreateHostedRunnerForOrgImageSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,20 +23,22 @@ class ActionsCreateHostedRunnerForOrgImageSourceEnum private constructor(
         @JvmField val CUSTOM = ActionsCreateHostedRunnerForOrgImageSourceEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsCreateHostedRunnerForOrgImageSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsCreateHostedRunnerForOrgImageSourceEnum(value)
     }
 }
 
 /**
- * The source type of the runner image to use. Must match the source of the image specified by `image_id`. Can be one of
- * `github`, `partner`, or `custom`.
+ * The source type of the runner image to use. Must match the source of the image specified by
+ * `image_id`. Can be one of `github`, `partner`, or `custom`.
  */
-class ActionsUpdateHostedRunnerForOrgImageSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsUpdateHostedRunnerForOrgImageSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsUpdateHostedRunnerForOrgImageSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,43 +48,50 @@ class ActionsUpdateHostedRunnerForOrgImageSourceEnum private constructor(
         @JvmField val CUSTOM = ActionsUpdateHostedRunnerForOrgImageSourceEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsUpdateHostedRunnerForOrgImageSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsUpdateHostedRunnerForOrgImageSourceEnum(value)
     }
 }
 
-/**
- * The policy that controls whether self-hosted runners can be used in the organization
- */
-class ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy that controls whether self-hosted runners can be used in the organization */
+class ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum && value == other.value
+        other is ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("all")
-        @JvmField val SELECTED = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("selected")
-        @JvmField val NONE = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("none")
+        @JvmField
+        val ALL = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("all")
+        @JvmField
+        val SELECTED =
+            ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("selected")
+        @JvmField
+        val NONE = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum(value)
+        fun fromValue(value: String) =
+            ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum(value)
     }
 }
 
 /**
- * Visibility of a runner group. You can select all repositories, select individual repositories, or limit access to
- * private repositories.
+ * Visibility of a runner group. You can select all repositories, select individual repositories, or
+ * limit access to private repositories.
  */
-class ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,20 +101,22 @@ class ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum private constructor
         @JvmField val PRIVATE = ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsCreateSelfHostedRunnerGroupForOrgVisibilityEnum(value)
     }
 }
 
 /**
- * Visibility of a runner group. You can select all repositories, select individual repositories, or all private
- * repositories.
+ * Visibility of a runner group. You can select all repositories, select individual repositories, or
+ * all private repositories.
  */
-class ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,20 +126,22 @@ class ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum private constructor
         @JvmField val PRIVATE = ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsUpdateSelfHostedRunnerGroupForOrgVisibilityEnum(value)
     }
 }
 
 /**
- * Which type of organization repositories have access to the organization secret. `selected` means only the
- * repositories specified by `selected_repository_ids` can access the secret.
+ * Which type of organization repositories have access to the organization secret. `selected` means
+ * only the repositories specified by `selected_repository_ids` can access the secret.
  */
-class ActionsCreateOrUpdateOrgSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsCreateOrUpdateOrgSecretVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsCreateOrUpdateOrgSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -139,19 +151,21 @@ class ActionsCreateOrUpdateOrgSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = ActionsCreateOrUpdateOrgSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsCreateOrUpdateOrgSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsCreateOrUpdateOrgSecretVisibilityEnum(value)
     }
 }
 
 /**
- * The type of repositories in the organization that can access the variable. `selected` means only the repositories
- * specified by `selected_repository_ids` can access the variable.
+ * The type of repositories in the organization that can access the variable. `selected` means only
+ * the repositories specified by `selected_repository_ids` can access the variable.
  */
-class ActionsCreateOrgVariableVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsCreateOrgVariableVisibilityEnum && value == other.value
+class ActionsCreateOrgVariableVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsCreateOrgVariableVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -161,19 +175,21 @@ class ActionsCreateOrgVariableVisibilityEnum private constructor(
         @JvmField val SELECTED = ActionsCreateOrgVariableVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsCreateOrgVariableVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsCreateOrgVariableVisibilityEnum(value)
     }
 }
 
 /**
- * The type of repositories in the organization that can access the variable. `selected` means only the repositories
- * specified by `selected_repository_ids` can access the variable.
+ * The type of repositories in the organization that can access the variable. `selected` means only
+ * the repositories specified by `selected_repository_ids` can access the variable.
  */
-class ActionsUpdateOrgVariableVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsUpdateOrgVariableVisibilityEnum && value == other.value
+class ActionsUpdateOrgVariableVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsUpdateOrgVariableVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -183,19 +199,19 @@ class ActionsUpdateOrgVariableVisibilityEnum private constructor(
         @JvmField val SELECTED = ActionsUpdateOrgVariableVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsUpdateOrgVariableVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsUpdateOrgVariableVisibilityEnum(value)
     }
 }
 
-/**
- * Whether to approve or reject deployment to the specified environments.
- */
-class ActionsReviewPendingDeploymentsForRunStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether to approve or reject deployment to the specified environments. */
+class ActionsReviewPendingDeploymentsForRunStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsReviewPendingDeploymentsForRunStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -204,6 +220,7 @@ class ActionsReviewPendingDeploymentsForRunStateEnum private constructor(
         @JvmField val REJECTED = ActionsReviewPendingDeploymentsForRunStateEnum("rejected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsReviewPendingDeploymentsForRunStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsReviewPendingDeploymentsForRunStateEnum(value)
     }
 }

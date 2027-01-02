@@ -43,36 +43,31 @@ import kotlinx.coroutines.flow.Flow
 
 object Pulls {
     data class PullsCreateReviewCommentsItem(
-        /**
-         * The relative path to the file that necessitates a review comment.
-         */
+        /** The relative path to the file that necessitates a review comment. */
         val path: String,
-        /**
-         * Text of the review comment.
-         */
+        /** Text of the review comment. */
         val body: String,
         /**
-         * The position in the diff where you want to add a review comment. Note this value is not the same as the line
-         * number in the file. The `position` value equals the number of lines down from the first "@@" hunk header in
-         * the file you want to add a comment. The line just below the "@@" line is position 1, the next line is
-         * position 2, and so on. The position in the diff continues to increase through lines of whitespace and
-         * additional hunks until the beginning of a new file.
+         * The position in the diff where you want to add a review comment. Note this value is not
+         * the same as the line number in the file. The `position` value equals the number of lines
+         * down from the first "@@" hunk header in the file you want to add a comment. The line just
+         * below the "@@" line is position 1, the next line is position 2, and so on. The position
+         * in the diff continues to increase through lines of whitespace and additional hunks until
+         * the beginning of a new file.
          */
         val position: Long? = null,
         val line: Long? = null,
         val side: String? = null,
         @JsonProperty("start_line") val startLine: Long? = null,
-        @JsonProperty("start_side") val startSide: String? = null
+        @JsonProperty("start_side") val startSide: String? = null,
     ) : SdkResource()
 
     data class PullsUpdateBranchResponse(
         val message: String? = null,
-        val url: String? = null
+        val url: String? = null,
     ) : SdkResource()
 
-    data class PullRequestStacksCreateResponseBase(
-        val ref: String
-    ) : SdkResource()
+    data class PullRequestStacksCreateResponseBase(val ref: String) : SdkResource()
 
     data class PullRequestStacksCreateResponse(
         val id: Long,
@@ -81,16 +76,15 @@ object Pulls {
         val url: String,
         val base: PullRequestStacksCreateResponseBase,
         /**
-         * Whether the stack has any open pull request. False when all pull requests are merged or closed.
+         * Whether the stack has any open pull request. False when all pull requests are merged or
+         * closed.
          */
         val open: Boolean,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>
+        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>,
     ) : SdkResource()
 
-    data class PullRequestStacksGetResponseBase(
-        val ref: String
-    ) : SdkResource()
+    data class PullRequestStacksGetResponseBase(val ref: String) : SdkResource()
 
     data class PullRequestStacksGetResponse(
         val id: Long,
@@ -99,16 +93,15 @@ object Pulls {
         val url: String,
         val base: PullRequestStacksGetResponseBase,
         /**
-         * Whether the stack has any open pull request. False when all pull requests are merged or closed.
+         * Whether the stack has any open pull request. False when all pull requests are merged or
+         * closed.
          */
         val open: Boolean,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>
+        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>,
     ) : SdkResource()
 
-    data class PullRequestStacksAddResponseBase(
-        val ref: String
-    ) : SdkResource()
+    data class PullRequestStacksAddResponseBase(val ref: String) : SdkResource()
 
     data class PullRequestStacksAddResponse(
         val id: Long,
@@ -117,16 +110,15 @@ object Pulls {
         val url: String,
         val base: PullRequestStacksAddResponseBase,
         /**
-         * Whether the stack has any open pull request. False when all pull requests are merged or closed.
+         * Whether the stack has any open pull request. False when all pull requests are merged or
+         * closed.
          */
         val open: Boolean,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>
+        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>,
     ) : SdkResource()
 
-    data class PullRequestStacksUnstackResponseBase(
-        val ref: String
-    ) : SdkResource()
+    data class PullRequestStacksUnstackResponseBase(val ref: String) : SdkResource()
 
     data class PullRequestStacksUnstackResponse(
         val id: Long,
@@ -135,31 +127,31 @@ object Pulls {
         val url: String,
         val base: PullRequestStacksUnstackResponseBase,
         /**
-         * Whether the stack has any open pull request. False when all pull requests are merged or closed.
+         * Whether the stack has any open pull request. False when all pull requests are merged or
+         * closed.
          */
         val open: Boolean,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
-        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>
+        @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackPullRequest>,
     ) : SdkResource()
 
     /**
-     * Lists pull requests in a specified repository.
-     * Draft pull requests are available in public repositories with GitHub
-     * Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing
-     * plans, and in public and private repositories with GitHub Team and GitHub Enterprise
-     * Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products)
-     * in the GitHub Help documentation.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. This endpoint supports the following custom media types.
+     * For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsList(
         clientConfig: ClientConfig,
@@ -172,7 +164,7 @@ object Pulls {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestSimple> =
         dev.octri.showcase.github.methods.PullsListOperation.pullsList(
             clientConfig,
@@ -189,23 +181,22 @@ object Pulls {
         )
 
     /**
-     * Lists pull requests in a specified repository.
-     * Draft pull requests are available in public repositories with GitHub
-     * Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing
-     * plans, and in public and private repositories with GitHub Team and GitHub Enterprise
-     * Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products)
-     * in the GitHub Help documentation.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. This endpoint supports the following custom media types.
+     * For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListWithRawResponse(
         clientConfig: ClientConfig,
@@ -218,7 +209,7 @@ object Pulls {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestSimple>> =
         dev.octri.showcase.github.methods.PullsListOperation.pullsListWithRawResponse(
             clientConfig,
@@ -235,23 +226,22 @@ object Pulls {
         )
 
     /**
-     * Iterates through all pages: Lists pull requests in a specified repository.
-     * Draft pull requests are available in public repositories with GitHub
-     * Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing
-     * plans, and in public and private repositories with GitHub Team and GitHub Enterprise
-     * Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products)
-     * in the GitHub Help documentation.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: Lists pull requests in a specified repository. Draft pull
+     * requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. This endpoint supports the following custom media types.
+     * For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListPaginated(
         clientConfig: ClientConfig,
@@ -264,7 +254,7 @@ object Pulls {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestSimple> =
         dev.octri.showcase.github.methods.PullsListOperation.pullsListPaginated(
             clientConfig,
@@ -281,23 +271,22 @@ object Pulls {
         )
 
     /**
-     * Lists pull requests in a specified repository.
-     * Draft pull requests are available in public repositories with GitHub
-     * Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing
-     * plans, and in public and private repositories with GitHub Team and GitHub Enterprise
-     * Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products)
-     * in the GitHub Help documentation.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. This endpoint supports the following custom media types.
+     * For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListPages(
         clientConfig: ClientConfig,
@@ -310,7 +299,7 @@ object Pulls {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestSimple>, PullRequestSimple>> =
         dev.octri.showcase.github.methods.PullsListOperation.pullsListPages(
             clientConfig,
@@ -327,31 +316,30 @@ object Pulls {
         )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * To open or update a pull request in a public repository, you must have write access to the head or the source
-     * branch. For organization-owned repositories, you must be a member of the organization that owns the repository to
-     * open or update a pull request.
-     * This endpoint triggers
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To open or update a pull request in a public repository,
+     * you must have write access to the head or the source branch. For organization-owned
+     * repositories, you must be a member of the organization that owns the repository to open or
+     * update a pull request. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreate(
         clientConfig: ClientConfig,
@@ -365,7 +353,7 @@ object Pulls {
         maintainerCanModify: Boolean? = null,
         draft: Boolean? = null,
         issue: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest =
         dev.octri.showcase.github.methods.PullsCreateOperation.pullsCreate(
             clientConfig,
@@ -383,31 +371,30 @@ object Pulls {
         )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * To open or update a pull request in a public repository, you must have write access to the head or the source
-     * branch. For organization-owned repositories, you must be a member of the organization that owns the repository to
-     * open or update a pull request.
-     * This endpoint triggers
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To open or update a pull request in a public repository,
+     * you must have write access to the head or the source branch. For organization-owned
+     * repositories, you must be a member of the organization that owns the repository to open or
+     * update a pull request. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateWithRawResponse(
         clientConfig: ClientConfig,
@@ -421,7 +408,7 @@ object Pulls {
         maintainerCanModify: Boolean? = null,
         draft: Boolean? = null,
         issue: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> =
         dev.octri.showcase.github.methods.PullsCreateOperation.pullsCreateWithRawResponse(
             clientConfig,
@@ -439,9 +426,10 @@ object Pulls {
         )
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      */
     suspend fun pullsListReviewCommentsForRepo(
         clientConfig: ClientConfig,
@@ -452,24 +440,26 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation.pullsListReviewCommentsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation
+            .pullsListReviewCommentsForRepo(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      */
     suspend fun pullsListReviewCommentsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -480,25 +470,26 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation.pullsListReviewCommentsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation
+            .pullsListReviewCommentsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists review comments across all pull requests in a repository, ordered by ID in
-     * ascending order by default. Use `sort`, `direction`, and `since` to control the results, and select a custom
-     * media type to receive the comment body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and
-     * `per_page` to paginate the results.
+     * Iterates through all pages: Lists review comments across all pull requests in a repository,
+     * ordered by ID in ascending order by default. Use `sort`, `direction`, and `since` to control
+     * the results, and select a custom media type to receive the comment body as raw Markdown,
+     * plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
      */
     fun pullsListReviewCommentsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -509,24 +500,26 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation.pullsListReviewCommentsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation
+            .pullsListReviewCommentsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      */
     fun pullsListReviewCommentsForRepoPages(
         clientConfig: ClientConfig,
@@ -537,39 +530,41 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation.pullsListReviewCommentsForRepoPages(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsForRepoOperation
+            .pullsListReviewCommentsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Provides details for a specified review comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Provides details for a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsGetReviewComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment =
         dev.octri.showcase.github.methods.PullsGetReviewCommentOperation.pullsGetReviewComment(
             clientConfig,
@@ -580,45 +575,48 @@ object Pulls {
         )
 
     /**
-     * Provides details for a specified review comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Provides details for a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsGetReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsGetReviewCommentOperation.pullsGetReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsGetReviewCommentOperation
+            .pullsGetReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
 
     /**
-     * Edits the content of a specified review comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Edits the content of a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdateReviewComment(
         clientConfig: ClientConfig,
@@ -626,29 +624,31 @@ object Pulls {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment =
-        dev.octri.showcase.github.methods.PullsUpdateReviewCommentOperation.pullsUpdateReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsUpdateReviewCommentOperation
+            .pullsUpdateReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
 
     /**
-     * Edits the content of a specified review comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Edits the content of a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdateReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -656,108 +656,114 @@ object Pulls {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsUpdateReviewCommentOperation.pullsUpdateReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsUpdateReviewCommentOperation
+            .pullsUpdateReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
 
     /**
-     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
-     * repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a response
-     * body.
+     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to
+     * identify the repository and `comment_id` to select the comment. A 204 response confirms
+     * deletion without returning a response body.
      */
     suspend fun pullsDeleteReviewComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PullsDeleteReviewCommentOperation.pullsDeleteReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsDeleteReviewCommentOperation
+            .pullsDeleteReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
 
     /**
-     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
-     * repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a response
-     * body.
+     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to
+     * identify the repository and `comment_id` to select the comment. A 204 response confirms
+     * deletion without returning a response body.
      */
     suspend fun pullsDeleteReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PullsDeleteReviewCommentOperation.pullsDeleteReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsDeleteReviewCommentOperation
+            .pullsDeleteReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * Lists details of a pull request by providing its number.
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. Lists details of a pull request by providing its number.
      * When you get, [create](https://docs.github.com/rest/pulls/pulls/#create-a-pull-request), or
-     * [edit](https://docs.github.com/rest/pulls/pulls#update-a-pull-request) a pull request, GitHub creates a merge
-     * commit to test whether the pull request can be automatically merged into the base branch. This test commit is not
-     * added to the base branch or the head branch. You can review the status of the test commit using the `mergeable`
-     * key. For more information, see "[Checking mergeability of pull
+     * [edit](https://docs.github.com/rest/pulls/pulls#update-a-pull-request) a pull request, GitHub
+     * creates a merge commit to test whether the pull request can be automatically merged into the
+     * base branch. This test commit is not added to the base branch or the head branch. You can
+     * review the status of the test commit using the `mergeable` key. For more information, see
+     * "[Checking mergeability of pull
      * requests](https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests)".
-     * The value of the `mergeable` attribute can be `true`, `false`, or `null`. If the value is `null`, then GitHub has
-     * started a background job to compute the mergeability. After giving the job time to complete, resubmit the
-     * request. When the job finishes, you will see a non-`null` value for the `mergeable` attribute in the response. If
-     * `mergeable` is `true`, then `merge_commit_sha` will be the SHA of the _test_ merge commit.
-     * The value of the `merge_commit_sha` attribute changes depending on the state of the pull request. Before merging
-     * a pull request, the `merge_commit_sha` attribute holds the SHA of the _test_ merge commit. After merging a pull
-     * request, the `merge_commit_sha` attribute changes depending on how you merged the pull request:
-     * *  If merged as a [merge commit](https://docs.github.com/articles/about-merge-methods-on-github/),
+     * The value of the `mergeable` attribute can be `true`, `false`, or `null`. If the value is
+     * `null`, then GitHub has started a background job to compute the mergeability. After giving
+     * the job time to complete, resubmit the request. When the job finishes, you will see a
+     * non-`null` value for the `mergeable` attribute in the response. If `mergeable` is `true`,
+     * then `merge_commit_sha` will be the SHA of the _test_ merge commit. The value of the
+     * `merge_commit_sha` attribute changes depending on the state of the pull request. Before
+     * merging a pull request, the `merge_commit_sha` attribute holds the SHA of the _test_ merge
+     * commit. After merging a pull request, the `merge_commit_sha` attribute changes depending on
+     * how you merged the pull request:
+     * * If merged as a
+     *   [merge commit](https://docs.github.com/articles/about-merge-methods-on-github/),
      *   `merge_commit_sha` represents the SHA of the merge commit.
-     * *  If merged via a
+     * * If merged via a
      *   [squash](https://docs.github.com/articles/about-merge-methods-on-github/#squashing-your-merge-commits),
      *   `merge_commit_sha` represents the SHA of the squashed commit on the base branch.
-     * *  If
-     *   [rebased](https://docs.github.com/articles/about-merge-methods-on-github/#rebasing-and-merging-your-commits),
-     *   `merge_commit_sha` represents the commit that the base branch was updated to.
-     * Pass the appropriate [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch
-     * diff and patch formats.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
-     * - **`application/vnd.github.diff`**: For more information, see "[git-diff](https://git-scm.com/docs/git-diff)"
-     *   in the Git documentation. If a diff is corrupt, contact us through the [GitHub Support
-     *   portal](https://support.github.com/). Include the repository name and pull request ID in your message.
+     * * If [rebased](https://docs.github.com/articles/about-merge-methods-on-github/#rebasing-and-merging-your-commits),
+     *   `merge_commit_sha` represents the commit that the base branch was updated to. Pass the
+     *   appropriate
+     *   [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)
+     *   to fetch diff and patch formats. This endpoint supports the following custom media types.
+     *   For more information, see "[Media
+     *   types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.diff`**: For more information, see
+     *   "[git-diff](https://git-scm.com/docs/git-diff)" in the Git documentation. If a diff is
+     *   corrupt, contact us through the [GitHub Support portal](https://support.github.com/).
+     *   Include the repository name and pull request ID in your message.
      */
     suspend fun pullsGet(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest =
         dev.octri.showcase.github.methods.PullsGetOperation.pullsGet(
             clientConfig,
@@ -768,56 +774,59 @@ object Pulls {
         )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * Lists details of a pull request by providing its number.
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. Lists details of a pull request by providing its number.
      * When you get, [create](https://docs.github.com/rest/pulls/pulls/#create-a-pull-request), or
-     * [edit](https://docs.github.com/rest/pulls/pulls#update-a-pull-request) a pull request, GitHub creates a merge
-     * commit to test whether the pull request can be automatically merged into the base branch. This test commit is not
-     * added to the base branch or the head branch. You can review the status of the test commit using the `mergeable`
-     * key. For more information, see "[Checking mergeability of pull
+     * [edit](https://docs.github.com/rest/pulls/pulls#update-a-pull-request) a pull request, GitHub
+     * creates a merge commit to test whether the pull request can be automatically merged into the
+     * base branch. This test commit is not added to the base branch or the head branch. You can
+     * review the status of the test commit using the `mergeable` key. For more information, see
+     * "[Checking mergeability of pull
      * requests](https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests)".
-     * The value of the `mergeable` attribute can be `true`, `false`, or `null`. If the value is `null`, then GitHub has
-     * started a background job to compute the mergeability. After giving the job time to complete, resubmit the
-     * request. When the job finishes, you will see a non-`null` value for the `mergeable` attribute in the response. If
-     * `mergeable` is `true`, then `merge_commit_sha` will be the SHA of the _test_ merge commit.
-     * The value of the `merge_commit_sha` attribute changes depending on the state of the pull request. Before merging
-     * a pull request, the `merge_commit_sha` attribute holds the SHA of the _test_ merge commit. After merging a pull
-     * request, the `merge_commit_sha` attribute changes depending on how you merged the pull request:
-     * *  If merged as a [merge commit](https://docs.github.com/articles/about-merge-methods-on-github/),
+     * The value of the `mergeable` attribute can be `true`, `false`, or `null`. If the value is
+     * `null`, then GitHub has started a background job to compute the mergeability. After giving
+     * the job time to complete, resubmit the request. When the job finishes, you will see a
+     * non-`null` value for the `mergeable` attribute in the response. If `mergeable` is `true`,
+     * then `merge_commit_sha` will be the SHA of the _test_ merge commit. The value of the
+     * `merge_commit_sha` attribute changes depending on the state of the pull request. Before
+     * merging a pull request, the `merge_commit_sha` attribute holds the SHA of the _test_ merge
+     * commit. After merging a pull request, the `merge_commit_sha` attribute changes depending on
+     * how you merged the pull request:
+     * * If merged as a
+     *   [merge commit](https://docs.github.com/articles/about-merge-methods-on-github/),
      *   `merge_commit_sha` represents the SHA of the merge commit.
-     * *  If merged via a
+     * * If merged via a
      *   [squash](https://docs.github.com/articles/about-merge-methods-on-github/#squashing-your-merge-commits),
      *   `merge_commit_sha` represents the SHA of the squashed commit on the base branch.
-     * *  If
-     *   [rebased](https://docs.github.com/articles/about-merge-methods-on-github/#rebasing-and-merging-your-commits),
-     *   `merge_commit_sha` represents the commit that the base branch was updated to.
-     * Pass the appropriate [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch
-     * diff and patch formats.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
-     * - **`application/vnd.github.diff`**: For more information, see "[git-diff](https://git-scm.com/docs/git-diff)"
-     *   in the Git documentation. If a diff is corrupt, contact us through the [GitHub Support
-     *   portal](https://support.github.com/). Include the repository name and pull request ID in your message.
+     * * If [rebased](https://docs.github.com/articles/about-merge-methods-on-github/#rebasing-and-merging-your-commits),
+     *   `merge_commit_sha` represents the commit that the base branch was updated to. Pass the
+     *   appropriate
+     *   [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)
+     *   to fetch diff and patch formats. This endpoint supports the following custom media types.
+     *   For more information, see "[Media
+     *   types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.diff`**: For more information, see
+     *   "[git-diff](https://git-scm.com/docs/git-diff)" in the Git documentation. If a diff is
+     *   corrupt, contact us through the [GitHub Support portal](https://support.github.com/).
+     *   Include the repository name and pull request ID in your message.
      */
     suspend fun pullsGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> =
         dev.octri.showcase.github.methods.PullsGetOperation.pullsGetWithRawResponse(
             clientConfig,
@@ -828,24 +837,24 @@ object Pulls {
         )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * To open or update a pull request in a public repository, you must have write access to the head or the source
-     * branch. For organization-owned repositories, you must be a member of the organization that owns the repository to
-     * open or update a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To open or update a pull request in a public repository,
+     * you must have write access to the head or the source branch. For organization-owned
+     * repositories, you must be a member of the organization that owns the repository to open or
+     * update a pull request. This endpoint supports the following custom media types. For more
+     * information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdate(
         clientConfig: ClientConfig,
@@ -857,7 +866,7 @@ object Pulls {
         state: PullsUpdateStateEnum? = null,
         base: String? = null,
         maintainerCanModify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest =
         dev.octri.showcase.github.methods.PullsUpdateOperation.pullsUpdate(
             clientConfig,
@@ -873,24 +882,24 @@ object Pulls {
         )
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see [GitHub's
-     * products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help
-     * documentation.
-     * To open or update a pull request in a public repository, you must have write access to the head or the source
-     * branch. For organization-owned repositories, you must be a member of the organization that owns the repository to
-     * open or update a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To open or update a pull request in a public repository,
+     * you must have write access to the head or the source branch. For organization-owned
+     * repositories, you must be a member of the organization that owns the repository to open or
+     * update a pull request. This endpoint supports the following custom media types. For more
+     * information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdateWithRawResponse(
         clientConfig: ClientConfig,
@@ -902,7 +911,7 @@ object Pulls {
         state: PullsUpdateStateEnum? = null,
         base: String? = null,
         maintainerCanModify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> =
         dev.octri.showcase.github.methods.PullsUpdateOperation.pullsUpdateWithRawResponse(
             clientConfig,
@@ -918,18 +927,19 @@ object Pulls {
         )
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments
-     * are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListReviewComments(
         clientConfig: ClientConfig,
@@ -941,7 +951,7 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> =
         dev.octri.showcase.github.methods.PullsListReviewCommentsOperation.pullsListReviewComments(
             clientConfig,
@@ -957,18 +967,19 @@ object Pulls {
         )
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments
-     * are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListReviewCommentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -980,34 +991,36 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation.pullsListReviewCommentsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation
+            .pullsListReviewCommentsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists all review comments for a specified pull request. By default, review comments
-     * are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: Lists all review comments for a specified pull request. By
+     * default, review comments are in ascending order by ID. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListReviewCommentsPaginated(
         clientConfig: ClientConfig,
@@ -1019,34 +1032,36 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation.pullsListReviewCommentsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation
+            .pullsListReviewCommentsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments
-     * are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListReviewCommentsPages(
         clientConfig: ClientConfig,
@@ -1058,45 +1073,47 @@ object Pulls {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation.pullsListReviewCommentsPages(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListReviewCommentsOperation
+            .pullsListReviewCommentsPages(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
-     * timeline, see "[Create an issue comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)."
-     * If your comment applies to more than one line in the pull request diff, you should use the parameters `line`,
-     * `side`, and optionally `start_line` and `start_side` in your request.
-     * The `position` parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and
-     * `start_side` parameters are not required.
-     * This endpoint triggers
+     * Creates a review comment on the diff of a specified pull request. To add a regular comment to
+     * a pull request timeline, see "[Create an issue
+     * comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)." If your
+     * comment applies to more than one line in the pull request diff, you should use the parameters
+     * `line`, `side`, and optionally `start_line` and `start_side` in your request. The `position`
+     * parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and
+     * `start_side` parameters are not required. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReviewComment(
         clientConfig: ClientConfig,
@@ -1113,50 +1130,52 @@ object Pulls {
         startSide: PullsCreateReviewCommentStartSideEnum? = null,
         inReplyTo: Long? = null,
         subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment =
-        dev.octri.showcase.github.methods.PullsCreateReviewCommentOperation.pullsCreateReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            body,
-            commitId,
-            path,
-            position,
-            side,
-            line,
-            startLine,
-            startSide,
-            inReplyTo,
-            subjectType,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCreateReviewCommentOperation
+            .pullsCreateReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                body,
+                commitId,
+                path,
+                position,
+                side,
+                line,
+                startLine,
+                startSide,
+                inReplyTo,
+                subjectType,
+                options,
+            )
 
     /**
-     * Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
-     * timeline, see "[Create an issue comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)."
-     * If your comment applies to more than one line in the pull request diff, you should use the parameters `line`,
-     * `side`, and optionally `start_line` and `start_side` in your request.
-     * The `position` parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and
-     * `start_side` parameters are not required.
-     * This endpoint triggers
+     * Creates a review comment on the diff of a specified pull request. To add a regular comment to
+     * a pull request timeline, see "[Create an issue
+     * comment](https://docs.github.com/rest/issues/comments#create-an-issue-comment)." If your
+     * comment applies to more than one line in the pull request diff, you should use the parameters
+     * `line`, `side`, and optionally `start_line` and `start_side` in your request. The `position`
+     * parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and
+     * `start_side` parameters are not required. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1173,47 +1192,49 @@ object Pulls {
         startSide: PullsCreateReviewCommentStartSideEnum? = null,
         inReplyTo: Long? = null,
         subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsCreateReviewCommentOperation.pullsCreateReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            body,
-            commitId,
-            path,
-            position,
-            side,
-            line,
-            startLine,
-            startSide,
-            inReplyTo,
-            subjectType,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCreateReviewCommentOperation
+            .pullsCreateReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                body,
+                commitId,
+                path,
+                position,
+                side,
+                line,
+                startLine,
+                startSide,
+                inReplyTo,
+                subjectType,
+                options,
+            )
 
     /**
-     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
-     * comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
-     * Replies to replies are not supported.
-     * This endpoint triggers
+     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID
+     * of the review comment you are replying to. This must be the ID of a _top-level review
+     * comment_, not a reply to that comment. Replies to replies are not supported. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReplyForReviewComment(
         clientConfig: ClientConfig,
@@ -1222,39 +1243,41 @@ object Pulls {
         pullNumber: Long,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment =
-        dev.octri.showcase.github.methods.PullsCreateReplyForReviewCommentOperation.pullsCreateReplyForReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCreateReplyForReviewCommentOperation
+            .pullsCreateReplyForReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commentId,
+                body,
+                options,
+            )
 
     /**
-     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
-     * comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
-     * Replies to replies are not supported.
-     * This endpoint triggers
+     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID
+     * of the review comment you are replying to. This must be the ID of a _top-level review
+     * comment_, not a reply to that comment. Replies to replies are not supported. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReplyForReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1263,33 +1286,33 @@ object Pulls {
         pullNumber: Long,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> =
-        dev.octri.showcase.github.methods.PullsCreateReplyForReviewCommentOperation.pullsCreateReplyForReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCreateReplyForReviewCommentOperation
+            .pullsCreateReplyForReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commentId,
+                body,
+                options,
+            )
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete
-     * commit list for pull requests with more than 250 commits, use the [List
-     * commits](https://docs.github.com/rest/commits/commits#list-commits)
-     * endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the
+     * [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListCommits(
         clientConfig: ClientConfig,
@@ -1298,7 +1321,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Commit> =
         dev.octri.showcase.github.methods.PullsListCommitsOperation.pullsListCommits(
             clientConfig,
@@ -1311,20 +1334,19 @@ object Pulls {
         )
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete
-     * commit list for pull requests with more than 250 commits, use the [List
-     * commits](https://docs.github.com/rest/commits/commits#list-commits)
-     * endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the
+     * [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListCommitsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1333,7 +1355,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Commit>> =
         dev.octri.showcase.github.methods.PullsListCommitsOperation.pullsListCommitsWithRawResponse(
             clientConfig,
@@ -1346,20 +1368,19 @@ object Pulls {
         )
 
     /**
-     * Iterates through all pages: Lists a maximum of 250 commits for a pull request. To receive a complete
-     * commit list for pull requests with more than 250 commits, use the [List
-     * commits](https://docs.github.com/rest/commits/commits#list-commits)
-     * endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: Lists a maximum of 250 commits for a pull request. To receive a
+     * complete commit list for pull requests with more than 250 commits, use the
+     * [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListCommitsPaginated(
         clientConfig: ClientConfig,
@@ -1368,7 +1389,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> =
         dev.octri.showcase.github.methods.PullsListCommitsOperation.pullsListCommitsPaginated(
             clientConfig,
@@ -1381,20 +1402,19 @@ object Pulls {
         )
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete
-     * commit list for pull requests with more than 250 commits, use the [List
-     * commits](https://docs.github.com/rest/commits/commits#list-commits)
-     * endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the
+     * [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListCommitsPages(
         clientConfig: ClientConfig,
@@ -1403,7 +1423,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Commit>, Commit>> =
         dev.octri.showcase.github.methods.PullsListCommitsOperation.pullsListCommitsPages(
             clientConfig,
@@ -1417,18 +1437,18 @@ object Pulls {
 
     /**
      * Lists the files in a specified pull request.
-     * > [!NOTE]
-     * > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] Responses include a maximum of 3000 files. The paginated response returns 30 files
+     * > per page by default. This endpoint supports the following custom media types. For more
+     * > information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListFiles(
         clientConfig: ClientConfig,
@@ -1437,7 +1457,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DiffEntry> =
         dev.octri.showcase.github.methods.PullsListFilesOperation.pullsListFiles(
             clientConfig,
@@ -1451,18 +1471,18 @@ object Pulls {
 
     /**
      * Lists the files in a specified pull request.
-     * > [!NOTE]
-     * > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] Responses include a maximum of 3000 files. The paginated response returns 30 files
+     * > per page by default. This endpoint supports the following custom media types. For more
+     * > information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1471,7 +1491,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<DiffEntry>> =
         dev.octri.showcase.github.methods.PullsListFilesOperation.pullsListFilesWithRawResponse(
             clientConfig,
@@ -1485,18 +1505,18 @@ object Pulls {
 
     /**
      * Iterates through all pages: Lists the files in a specified pull request.
-     * > [!NOTE]
-     * > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] Responses include a maximum of 3000 files. The paginated response returns 30 files
+     * > per page by default. This endpoint supports the following custom media types. For more
+     * > information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListFilesPaginated(
         clientConfig: ClientConfig,
@@ -1505,7 +1525,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DiffEntry> =
         dev.octri.showcase.github.methods.PullsListFilesOperation.pullsListFilesPaginated(
             clientConfig,
@@ -1519,18 +1539,18 @@ object Pulls {
 
     /**
      * Lists the files in a specified pull request.
-     * > [!NOTE]
-     * > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] Responses include a maximum of 3000 files. The paginated response returns 30 files
+     * > per page by default. This endpoint supports the following custom media types. For more
+     * > information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListFilesPages(
         clientConfig: ClientConfig,
@@ -1539,7 +1559,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<DiffEntry>, DiffEntry>> =
         dev.octri.showcase.github.methods.PullsListFilesOperation.pullsListFilesPages(
             clientConfig,
@@ -1552,15 +1572,16 @@ object Pulls {
         )
 
     /**
-     * Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
-     * or not the pull request has been merged; the response body is empty.
+     * Checks if a pull request has been merged into the base branch. The HTTP status of the
+     * response indicates whether or not the pull request has been merged; the response body is
+     * empty.
      */
     suspend fun pullsCheckIfMerged(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.PullsCheckIfMergedOperation.pullsCheckIfMerged(
             clientConfig,
@@ -1571,37 +1592,37 @@ object Pulls {
         )
 
     /**
-     * Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
-     * or not the pull request has been merged; the response body is empty.
+     * Checks if a pull request has been merged into the base branch. The HTTP status of the
+     * response indicates whether or not the pull request has been merged; the response body is
+     * empty.
      */
     suspend fun pullsCheckIfMergedWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PullsCheckIfMergedOperation.pullsCheckIfMergedWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCheckIfMergedOperation
+            .pullsCheckIfMergedWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > We recommend using the [asynchronous merge
-     * API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously) instead. This endpoint does
-     * not support stacked pull requests or merging with a merge queue.
-     * Merges a pull request into the base branch.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * > [!NOTE] We recommend using the
+     * > [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously)
+     * > instead. This endpoint does not support stacked pull requests or merging with a merge
+     * > queue. Merges a pull request into the base branch. This endpoint triggers
+     * > [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     * > Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * > more information, see "[Rate limits for the
+     * > API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     * > and "[Best practices for using the REST
+     * > API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun pullsMerge(
         clientConfig: ClientConfig,
@@ -1612,7 +1633,7 @@ object Pulls {
         commitMessage: String? = null,
         sha: String? = null,
         mergeMethod: PullsMergeMergeMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeResult =
         dev.octri.showcase.github.methods.PullsMergeOperation.pullsMerge(
             clientConfig,
@@ -1627,18 +1648,16 @@ object Pulls {
         )
 
     /**
-     * > [!NOTE]
-     * > We recommend using the [asynchronous merge
-     * API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously) instead. This endpoint does
-     * not support stacked pull requests or merging with a merge queue.
-     * Merges a pull request into the base branch.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * > [!NOTE] We recommend using the
+     * > [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously)
+     * > instead. This endpoint does not support stacked pull requests or merging with a merge
+     * > queue. Merges a pull request into the base branch. This endpoint triggers
+     * > [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     * > Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * > more information, see "[Rate limits for the
+     * > API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     * > and "[Best practices for using the REST
+     * > API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun pullsMergeWithRawResponse(
         clientConfig: ClientConfig,
@@ -1649,7 +1668,7 @@ object Pulls {
         commitMessage: String? = null,
         sha: String? = null,
         mergeMethod: PullsMergeMergeMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeResult> =
         dev.octri.showcase.github.methods.PullsMergeOperation.pullsMergeWithRawResponse(
             clientConfig,
@@ -1664,20 +1683,20 @@ object Pulls {
         )
 
     /**
-     * Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
-     * allows certain types of errors to be retried and reduces the risk of timeouts for complex merges.
-     * This is the required API for merging stacked pull requests. For a stacked pull request, the operation includes
-     * all open downstack pull requests.
-     * A new asynchronous merge request returns a `202` response with a UUID that can be used to [fetch the result of
-     * the merge](https://docs.github.com/rest/pulls/pulls#get-the-result-of-an-asynchronous-merge). If another
-     * asynchronous merge request is already pending for this pull request, a `409` response returns that request's UUID
-     * and merge options instead.
-     * If the pull request is already merged or already in a merge queue, a `200` response is returned immediately. A
-     * `merged` result includes the merge commit OID. An `enqueued` result means the pull request was added to the merge
-     * queue, not that it has merged.
-     * If the pull request cannot be merged (e.g. because it is closed, or still a draft) this result will be returned
-     * immediately with a `400` response status. Branch protection rules and repository rules are not run at this stage,
-     * only basic pull request state checks are performed.
+     * Merges a pull request into the base branch in the background or adds it to a merge queue.
+     * Background processing allows certain types of errors to be retried and reduces the risk of
+     * timeouts for complex merges. This is the required API for merging stacked pull requests. For
+     * a stacked pull request, the operation includes all open downstack pull requests. A new
+     * asynchronous merge request returns a `202` response with a UUID that can be used to
+     * [fetch the result of the merge](https://docs.github.com/rest/pulls/pulls#get-the-result-of-an-asynchronous-merge).
+     * If another asynchronous merge request is already pending for this pull request, a `409`
+     * response returns that request's UUID and merge options instead. If the pull request is
+     * already merged or already in a merge queue, a `200` response is returned immediately. A
+     * `merged` result includes the merge commit OID. An `enqueued` result means the pull request
+     * was added to the merge queue, not that it has merged. If the pull request cannot be merged
+     * (e.g. because it is closed, or still a draft) this result will be returned immediately with a
+     * `400` response status. Branch protection rules and repository rules are not run at this
+     * stage, only basic pull request state checks are performed.
      */
     suspend fun pullsMergeAsync(
         clientConfig: ClientConfig,
@@ -1690,7 +1709,7 @@ object Pulls {
         mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
         mergeAction: PullsMergeAsyncMergeActionEnum? = null,
         bypassRules: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult =
         dev.octri.showcase.github.methods.PullsMergeAsyncOperation.pullsMergeAsync(
             clientConfig,
@@ -1707,20 +1726,20 @@ object Pulls {
         )
 
     /**
-     * Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
-     * allows certain types of errors to be retried and reduces the risk of timeouts for complex merges.
-     * This is the required API for merging stacked pull requests. For a stacked pull request, the operation includes
-     * all open downstack pull requests.
-     * A new asynchronous merge request returns a `202` response with a UUID that can be used to [fetch the result of
-     * the merge](https://docs.github.com/rest/pulls/pulls#get-the-result-of-an-asynchronous-merge). If another
-     * asynchronous merge request is already pending for this pull request, a `409` response returns that request's UUID
-     * and merge options instead.
-     * If the pull request is already merged or already in a merge queue, a `200` response is returned immediately. A
-     * `merged` result includes the merge commit OID. An `enqueued` result means the pull request was added to the merge
-     * queue, not that it has merged.
-     * If the pull request cannot be merged (e.g. because it is closed, or still a draft) this result will be returned
-     * immediately with a `400` response status. Branch protection rules and repository rules are not run at this stage,
-     * only basic pull request state checks are performed.
+     * Merges a pull request into the base branch in the background or adds it to a merge queue.
+     * Background processing allows certain types of errors to be retried and reduces the risk of
+     * timeouts for complex merges. This is the required API for merging stacked pull requests. For
+     * a stacked pull request, the operation includes all open downstack pull requests. A new
+     * asynchronous merge request returns a `202` response with a UUID that can be used to
+     * [fetch the result of the merge](https://docs.github.com/rest/pulls/pulls#get-the-result-of-an-asynchronous-merge).
+     * If another asynchronous merge request is already pending for this pull request, a `409`
+     * response returns that request's UUID and merge options instead. If the pull request is
+     * already merged or already in a merge queue, a `200` response is returned immediately. A
+     * `merged` result includes the merge commit OID. An `enqueued` result means the pull request
+     * was added to the merge queue, not that it has merged. If the pull request cannot be merged
+     * (e.g. because it is closed, or still a draft) this result will be returned immediately with a
+     * `400` response status. Branch protection rules and repository rules are not run at this
+     * stage, only basic pull request state checks are performed.
      */
     suspend fun pullsMergeAsyncWithRawResponse(
         clientConfig: ClientConfig,
@@ -1733,7 +1752,7 @@ object Pulls {
         mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
         mergeAction: PullsMergeAsyncMergeActionEnum? = null,
         bypassRules: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeAsyncResult> =
         dev.octri.showcase.github.methods.PullsMergeAsyncOperation.pullsMergeAsyncWithRawResponse(
             clientConfig,
@@ -1750,19 +1769,21 @@ object Pulls {
         )
 
     /**
-     * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
-     * merge was requested.
-     * While the request's status is `pending`, the response includes the UUID, merge method, merge action, and expected
-     * head SHA of the request. Once the asynchronous request completes, its status is one of:
-     * - `merged`: The pull request was merged into the base branch. The response includes the merge commit OID.
+     * Fetches the current result of an asynchronous merge request, identified by the UUID that was
+     * returned when the merge was requested. While the request's status is `pending`, the response
+     * includes the UUID, merge method, merge action, and expected head SHA of the request. Once the
+     * asynchronous request completes, its status is one of:
+     * - `merged`: The pull request was merged into the base branch. The response includes the merge
+     *   commit OID.
      * - `enqueued`: The pull request was added to a merge queue.
-     * - `failed`: The request failed. The response includes a message describing the failure.
-     * An `enqueued` result is final for the merge queue requests and does not mean the pull request has merged. This
-     * result does not change when the merge queue later merges the pull request. To get the eventual merge status,
-     * [check if a pull request has been
-     * merged](https://docs.github.com/rest/pulls/pulls#check-if-a-pull-request-has-been-merged).
-     * The result of an asynchronous merge request is retained for 24 hours after its most recent update. After this
-     * window the request expires and this endpoint returns a `404` response for its UUID.
+     * - `failed`: The request failed. The response includes a message describing the failure. An
+     *   `enqueued` result is final for the merge queue requests and does not mean the pull request
+     *   has merged. This result does not change when the merge queue later merges the pull request.
+     *   To get the eventual merge status,
+     *   [check if a pull request has been merged](https://docs.github.com/rest/pulls/pulls#check-if-a-pull-request-has-been-merged).
+     *   The result of an asynchronous merge request is retained for 24 hours after its most recent
+     *   update. After this window the request expires and this endpoint returns a `404` response
+     *   for its UUID.
      */
     suspend fun pullsGetMergeAsyncResult(
         clientConfig: ClientConfig,
@@ -1770,31 +1791,34 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult =
-        dev.octri.showcase.github.methods.PullsGetMergeAsyncResultOperation.pullsGetMergeAsyncResult(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsGetMergeAsyncResultOperation
+            .pullsGetMergeAsyncResult(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                uuid,
+                options,
+            )
 
     /**
-     * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
-     * merge was requested.
-     * While the request's status is `pending`, the response includes the UUID, merge method, merge action, and expected
-     * head SHA of the request. Once the asynchronous request completes, its status is one of:
-     * - `merged`: The pull request was merged into the base branch. The response includes the merge commit OID.
+     * Fetches the current result of an asynchronous merge request, identified by the UUID that was
+     * returned when the merge was requested. While the request's status is `pending`, the response
+     * includes the UUID, merge method, merge action, and expected head SHA of the request. Once the
+     * asynchronous request completes, its status is one of:
+     * - `merged`: The pull request was merged into the base branch. The response includes the merge
+     *   commit OID.
      * - `enqueued`: The pull request was added to a merge queue.
-     * - `failed`: The request failed. The response includes a message describing the failure.
-     * An `enqueued` result is final for the merge queue requests and does not mean the pull request has merged. This
-     * result does not change when the merge queue later merges the pull request. To get the eventual merge status,
-     * [check if a pull request has been
-     * merged](https://docs.github.com/rest/pulls/pulls#check-if-a-pull-request-has-been-merged).
-     * The result of an asynchronous merge request is retained for 24 hours after its most recent update. After this
-     * window the request expires and this endpoint returns a `404` response for its UUID.
+     * - `failed`: The request failed. The response includes a message describing the failure. An
+     *   `enqueued` result is final for the merge queue requests and does not mean the pull request
+     *   has merged. This result does not change when the merge queue later merges the pull request.
+     *   To get the eventual merge status,
+     *   [check if a pull request has been merged](https://docs.github.com/rest/pulls/pulls#check-if-a-pull-request-has-been-merged).
+     *   The result of an asynchronous merge request is retained for 24 hours after its most recent
+     *   update. After this window the request expires and this endpoint returns a `404` response
+     *   for its UUID.
      */
     suspend fun pullsGetMergeAsyncResultWithRawResponse(
         clientConfig: ClientConfig,
@@ -1802,63 +1826,70 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeAsyncResult> =
-        dev.octri.showcase.github.methods.PullsGetMergeAsyncResultOperation.pullsGetMergeAsyncResultWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            uuid,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsGetMergeAsyncResultOperation
+            .pullsGetMergeAsyncResultWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                uuid,
+                options,
+            )
 
     /**
-     * Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-     * they are no longer considered a requested reviewer. Their review will instead be returned by the [List reviews
-     * for a pull request](https://docs.github.com/rest/pulls/reviews#list-reviews-for-a-pull-request) operation.
+     * Gets the users or teams whose review is requested for a pull request. Once a requested
+     * reviewer submits a review, they are no longer considered a requested reviewer. Their review
+     * will instead be returned by the
+     * [List reviews for a pull request](https://docs.github.com/rest/pulls/reviews#list-reviews-for-a-pull-request)
+     * operation.
      */
     suspend fun pullsListRequestedReviewers(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewRequest =
-        dev.octri.showcase.github.methods.PullsListRequestedReviewersOperation.pullsListRequestedReviewers(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListRequestedReviewersOperation
+            .pullsListRequestedReviewers(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                options,
+            )
 
     /**
-     * Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-     * they are no longer considered a requested reviewer. Their review will instead be returned by the [List reviews
-     * for a pull request](https://docs.github.com/rest/pulls/reviews#list-reviews-for-a-pull-request) operation.
+     * Gets the users or teams whose review is requested for a pull request. Once a requested
+     * reviewer submits a review, they are no longer considered a requested reviewer. Their review
+     * will instead be returned by the
+     * [List reviews for a pull request](https://docs.github.com/rest/pulls/reviews#list-reviews-for-a-pull-request)
+     * operation.
      */
     suspend fun pullsListRequestedReviewersWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewRequest> =
-        dev.octri.showcase.github.methods.PullsListRequestedReviewersOperation.pullsListRequestedReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListRequestedReviewersOperation
+            .pullsListRequestedReviewersWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                options,
+            )
 
     /**
-     * Requests reviews for a pull request from a given set of users and/or teams.
-     * This endpoint triggers
+     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -1870,7 +1901,7 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple =
         dev.octri.showcase.github.methods.PullsRequestReviewersOperation.pullsRequestReviewers(
             clientConfig,
@@ -1883,11 +1914,11 @@ object Pulls {
         )
 
     /**
-     * Requests reviews for a pull request from a given set of users and/or teams.
-     * This endpoint triggers
+     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -1899,21 +1930,20 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> =
-        dev.octri.showcase.github.methods.PullsRequestReviewersOperation.pullsRequestReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsRequestReviewersOperation
+            .pullsRequestReviewersWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
 
-    /**
-     * Removes review requests from a pull request for a given set of users and/or teams.
-     */
+    /** Removes review requests from a pull request for a given set of users and/or teams. */
     suspend fun pullsRemoveRequestedReviewers(
         clientConfig: ClientConfig,
         owner: String,
@@ -1921,21 +1951,20 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple =
-        dev.octri.showcase.github.methods.PullsRemoveRequestedReviewersOperation.pullsRemoveRequestedReviewers(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsRemoveRequestedReviewersOperation
+            .pullsRemoveRequestedReviewers(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
 
-    /**
-     * Removes review requests from a pull request for a given set of users and/or teams.
-     */
+    /** Removes review requests from a pull request for a given set of users and/or teams. */
     suspend fun pullsRemoveRequestedReviewersWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -1943,24 +1972,25 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> =
-        dev.octri.showcase.github.methods.PullsRemoveRequestedReviewersOperation.pullsRemoveRequestedReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsRemoveRequestedReviewersOperation
+            .pullsRemoveRequestedReviewersWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
 
     /**
-     * Rerequests reviews for a pull request from a given set of users and/or teams.
-     * This endpoint triggers
+     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -1972,7 +2002,7 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple =
         dev.octri.showcase.github.methods.PullsRerequestReviewersOperation.pullsRerequestReviewers(
             clientConfig,
@@ -1985,11 +2015,11 @@ object Pulls {
         )
 
     /**
-     * Rerequests reviews for a pull request from a given set of users and/or teams.
-     * This endpoint triggers
+     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -2001,30 +2031,33 @@ object Pulls {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> =
-        dev.octri.showcase.github.methods.PullsRerequestReviewersOperation.pullsRerequestReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsRerequestReviewersOperation
+            .pullsRerequestReviewersWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListReviews(
         clientConfig: ClientConfig,
@@ -2033,7 +2066,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReview> =
         dev.octri.showcase.github.methods.PullsListReviewsOperation.pullsListReviews(
             clientConfig,
@@ -2046,17 +2079,19 @@ object Pulls {
         )
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListReviewsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2065,7 +2100,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestReview>> =
         dev.octri.showcase.github.methods.PullsListReviewsOperation.pullsListReviewsWithRawResponse(
             clientConfig,
@@ -2078,18 +2113,19 @@ object Pulls {
         )
 
     /**
-     * Iterates through all pages: Lists all reviews for a specified pull request. The list of reviews returns in
-     * chronological order.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: Lists all reviews for a specified pull request. The list of
+     * reviews returns in chronological order. This endpoint supports the following custom media
+     * types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListReviewsPaginated(
         clientConfig: ClientConfig,
@@ -2098,7 +2134,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReview> =
         dev.octri.showcase.github.methods.PullsListReviewsOperation.pullsListReviewsPaginated(
             clientConfig,
@@ -2111,17 +2147,19 @@ object Pulls {
         )
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListReviewsPages(
         clientConfig: ClientConfig,
@@ -2130,7 +2168,7 @@ object Pulls {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReview>, PullRequestReview>> =
         dev.octri.showcase.github.methods.PullsListReviewsOperation.pullsListReviewsPages(
             clientConfig,
@@ -2143,36 +2181,37 @@ object Pulls {
         )
 
     /**
-     * Creates a review on a specified pull request.
-     * This endpoint triggers
+     * Creates a review on a specified pull request. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * Pull request reviews created in the `PENDING` state are not submitted and therefore do not include the
-     * `submitted_at` property in the response. To create a pending review for a pull request, leave the `event`
-     * parameter blank. For more information about submitting a `PENDING` review, see "[Submit a review for a pull
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." Pull
+     * request reviews created in the `PENDING` state are not submitted and therefore do not include
+     * the `submitted_at` property in the response. To create a pending review for a pull request,
+     * leave the `event` parameter blank. For more information about submitting a `PENDING` review,
+     * see "[Submit a review for a pull
      * request](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request)."
-     * > [!NOTE]
-     * > To comment on a specific line in a file, you need to first determine the position of that line in the diff. To
-     * see a pull request diff, add the `application/vnd.github.v3.diff` media type to the `Accept` header of a call to
-     * the [Get a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) endpoint.
-     * The `position` value equals the number of lines down from the first "@@" hunk header in the file you want to add
-     * a comment. The line just below the "@@" line is position 1, the next line is position 2, and so on. The position
-     * in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a new
-     * file.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * > [!NOTE] To comment on a specific line in a file, you need to first determine the position
+     * > of that line in the diff. To see a pull request diff, add the
+     * > `application/vnd.github.v3.diff` media type to the `Accept` header of a call to the
+     * > [Get a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) endpoint.
+     * > The `position` value equals the number of lines down from the first "@@" hunk header in the
+     * > file you want to add a comment. The line just below the "@@" line is position 1, the next
+     * > line is position 2, and so on. The position in the diff continues to increase through lines
+     * > of whitespace and additional hunks until the beginning of a new file. This endpoint
+     * > supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReview(
         clientConfig: ClientConfig,
@@ -2183,7 +2222,7 @@ object Pulls {
         body: String? = null,
         event: PullsCreateReviewEventEnum? = null,
         comments: List<PullsCreateReviewCommentsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
         dev.octri.showcase.github.methods.PullsCreateReviewOperation.pullsCreateReview(
             clientConfig,
@@ -2198,36 +2237,37 @@ object Pulls {
         )
 
     /**
-     * Creates a review on a specified pull request.
-     * This endpoint triggers
+     * Creates a review on a specified pull request. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * Pull request reviews created in the `PENDING` state are not submitted and therefore do not include the
-     * `submitted_at` property in the response. To create a pending review for a pull request, leave the `event`
-     * parameter blank. For more information about submitting a `PENDING` review, see "[Submit a review for a pull
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." Pull
+     * request reviews created in the `PENDING` state are not submitted and therefore do not include
+     * the `submitted_at` property in the response. To create a pending review for a pull request,
+     * leave the `event` parameter blank. For more information about submitting a `PENDING` review,
+     * see "[Submit a review for a pull
      * request](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request)."
-     * > [!NOTE]
-     * > To comment on a specific line in a file, you need to first determine the position of that line in the diff. To
-     * see a pull request diff, add the `application/vnd.github.v3.diff` media type to the `Accept` header of a call to
-     * the [Get a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) endpoint.
-     * The `position` value equals the number of lines down from the first "@@" hunk header in the file you want to add
-     * a comment. The line just below the "@@" line is position 1, the next line is position 2, and so on. The position
-     * in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a new
-     * file.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * > [!NOTE] To comment on a specific line in a file, you need to first determine the position
+     * > of that line in the diff. To see a pull request diff, add the
+     * > `application/vnd.github.v3.diff` media type to the `Accept` header of a call to the
+     * > [Get a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) endpoint.
+     * > The `position` value equals the number of lines down from the first "@@" hunk header in the
+     * > file you want to add a comment. The line just below the "@@" line is position 1, the next
+     * > line is position 2, and so on. The position in the diff continues to increase through lines
+     * > of whitespace and additional hunks until the beginning of a new file. This endpoint
+     * > supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsCreateReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2238,32 +2278,34 @@ object Pulls {
         body: String? = null,
         event: PullsCreateReviewEventEnum? = null,
         comments: List<PullsCreateReviewCommentsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
-        dev.octri.showcase.github.methods.PullsCreateReviewOperation.pullsCreateReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commitId,
-            body,
-            event,
-            comments,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsCreateReviewOperation
+            .pullsCreateReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commitId,
+                body,
+                event,
+                comments,
+                options,
+            )
 
     /**
-     * Retrieves a pull request review by its ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Retrieves a pull request review by its ID. This endpoint supports the following custom media
+     * types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsGetReview(
         clientConfig: ClientConfig,
@@ -2271,7 +2313,7 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
         dev.octri.showcase.github.methods.PullsGetReviewOperation.pullsGetReview(
             clientConfig,
@@ -2283,17 +2325,18 @@ object Pulls {
         )
 
     /**
-     * Retrieves a pull request review by its ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Retrieves a pull request review by its ID. This endpoint supports the following custom media
+     * types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsGetReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2301,7 +2344,7 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
         dev.octri.showcase.github.methods.PullsGetReviewOperation.pullsGetReviewWithRawResponse(
             clientConfig,
@@ -2313,17 +2356,18 @@ object Pulls {
         )
 
     /**
-     * Updates the contents of a specified review summary comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Updates the contents of a specified review summary comment. This endpoint supports the
+     * following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdateReview(
         clientConfig: ClientConfig,
@@ -2332,7 +2376,7 @@ object Pulls {
         pullNumber: Long,
         reviewId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
         dev.octri.showcase.github.methods.PullsUpdateReviewOperation.pullsUpdateReview(
             clientConfig,
@@ -2345,17 +2389,18 @@ object Pulls {
         )
 
     /**
-     * Updates the contents of a specified review summary comment.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Updates the contents of a specified review summary comment. This endpoint supports the
+     * following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsUpdateReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2364,30 +2409,33 @@ object Pulls {
         pullNumber: Long,
         reviewId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
-        dev.octri.showcase.github.methods.PullsUpdateReviewOperation.pullsUpdateReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsUpdateReviewOperation
+            .pullsUpdateReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                body,
+                options,
+            )
 
     /**
-     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be
+     * deleted. This endpoint supports the following custom media types. For more information, see
+     * "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsDeletePendingReview(
         clientConfig: ClientConfig,
@@ -2395,29 +2443,32 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
-        dev.octri.showcase.github.methods.PullsDeletePendingReviewOperation.pullsDeletePendingReview(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsDeletePendingReviewOperation
+            .pullsDeletePendingReview(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                options,
+            )
 
     /**
-     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be
+     * deleted. This endpoint supports the following custom media types. For more information, see
+     * "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsDeletePendingReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2425,29 +2476,31 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
-        dev.octri.showcase.github.methods.PullsDeletePendingReviewOperation.pullsDeletePendingReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsDeletePendingReviewOperation
+            .pullsDeletePendingReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                options,
+            )
 
     /**
-     * Lists comments for a specific pull request review.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListCommentsForReview(
         clientConfig: ClientConfig,
@@ -2457,31 +2510,33 @@ object Pulls {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ReviewComment> =
-        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation.pullsListCommentsForReview(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation
+            .pullsListCommentsForReview(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists comments for a specific pull request review.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsListCommentsForReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2491,31 +2546,33 @@ object Pulls {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation.pullsListCommentsForReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation
+            .pullsListCommentsForReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists comments for a specific pull request review.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: Lists comments for a specific pull request review. This endpoint
+     * supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListCommentsForReviewPaginated(
         clientConfig: ClientConfig,
@@ -2525,31 +2582,33 @@ object Pulls {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReviewComment> =
-        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation.pullsListCommentsForReviewPaginated(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation
+            .pullsListCommentsForReviewPaginated(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists comments for a specific pull request review.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     fun pullsListCommentsForReviewPages(
         clientConfig: ClientConfig,
@@ -2559,24 +2618,25 @@ object Pulls {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<ReviewComment>, ReviewComment>> =
-        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation.pullsListCommentsForReviewPages(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsListCommentsForReviewOperation
+            .pullsListCommentsForReviewPages(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
-     * `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or
-     * be included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed
-     * review.
+     * Submits a dismissal for a specified review on a pull request in a repository. Provide the
+     * required `message`; `event` can only be `DISMISS` and is optional. For protected branches,
+     * you must be a repository administrator or be included in the people or teams allowed to
+     * dismiss reviews; a successful response returns the dismissed review.
      */
     suspend fun pullsDismissReview(
         clientConfig: ClientConfig,
@@ -2586,7 +2646,7 @@ object Pulls {
         reviewId: Long,
         message: String,
         event: PullsDismissReviewEventEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
         dev.octri.showcase.github.methods.PullsDismissReviewOperation.pullsDismissReview(
             clientConfig,
@@ -2600,10 +2660,10 @@ object Pulls {
         )
 
     /**
-     * Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
-     * `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or
-     * be included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed
-     * review.
+     * Submits a dismissal for a specified review on a pull request in a repository. Provide the
+     * required `message`; `event` can only be `DISMISS` and is optional. For protected branches,
+     * you must be a repository administrator or be included in the people or teams allowed to
+     * dismiss reviews; a successful response returns the dismissed review.
      */
     suspend fun pullsDismissReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2613,33 +2673,35 @@ object Pulls {
         reviewId: Long,
         message: String,
         event: PullsDismissReviewEventEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
-        dev.octri.showcase.github.methods.PullsDismissReviewOperation.pullsDismissReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            message,
-            event,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsDismissReviewOperation
+            .pullsDismissReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                message,
+                event,
+                options,
+            )
 
     /**
-     * Submits a pending review for a pull request. For more information about creating a pending review for a pull
-     * request, see "[Create a review for a pull
+     * Submits a pending review for a pull request. For more information about creating a pending
+     * review for a pull request, see "[Create a review for a pull
      * request](https://docs.github.com/rest/pulls/reviews#create-a-review-for-a-pull-request)."
      * This endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsSubmitReview(
         clientConfig: ClientConfig,
@@ -2649,7 +2711,7 @@ object Pulls {
         reviewId: Long,
         event: PullsSubmitReviewEventEnum,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview =
         dev.octri.showcase.github.methods.PullsSubmitReviewOperation.pullsSubmitReview(
             clientConfig,
@@ -2663,19 +2725,20 @@ object Pulls {
         )
 
     /**
-     * Submits a pending review for a pull request. For more information about creating a pending review for a pull
-     * request, see "[Create a review for a pull
+     * Submits a pending review for a pull request. For more information about creating a pending
+     * review for a pull request, see "[Create a review for a pull
      * request](https://docs.github.com/rest/pulls/reviews#create-a-review-for-a-pull-request)."
      * This endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-     *   `body`. This is the default if you do not pass any specific media type.
-     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     *   body. Response will include `body_text`.
-     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's markdown.
-     *   Response will include `body_html`.
-     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response
-     *   will include `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     *   Response will include `body`. This is the default if you do not pass any specific media
+     *   type.
+     * - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     *   the markdown body. Response will include `body_text`.
+     * - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body's
+     *   markdown. Response will include `body_html`.
+     * - **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML
+     *   representations. Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun pullsSubmitReviewWithRawResponse(
         clientConfig: ClientConfig,
@@ -2685,24 +2748,24 @@ object Pulls {
         reviewId: Long,
         event: PullsSubmitReviewEventEnum,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReview> =
-        dev.octri.showcase.github.methods.PullsSubmitReviewOperation.pullsSubmitReviewWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewId,
-            event,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsSubmitReviewOperation
+            .pullsSubmitReviewWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewId,
+                event,
+                body,
+                options,
+            )
 
     /**
-     * Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the
-     * pull request branch.
-     * Note: If making a request on behalf of a GitHub App you must also have permissions to write the contents of the
-     * head repository.
+     * Updates the pull request branch with the latest upstream changes by merging HEAD from the
+     * base branch into the pull request branch. Note: If making a request on behalf of a GitHub App
+     * you must also have permissions to write the contents of the head repository.
      */
     suspend fun pullsUpdateBranch(
         clientConfig: ClientConfig,
@@ -2710,7 +2773,7 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         expectedHeadSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullsUpdateBranchResponse =
         dev.octri.showcase.github.methods.PullsUpdateBranchOperation.pullsUpdateBranch(
             clientConfig,
@@ -2722,10 +2785,9 @@ object Pulls {
         )
 
     /**
-     * Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the
-     * pull request branch.
-     * Note: If making a request on behalf of a GitHub App you must also have permissions to write the contents of the
-     * head repository.
+     * Updates the pull request branch with the latest upstream changes by merging HEAD from the
+     * base branch into the pull request branch. Note: If making a request on behalf of a GitHub App
+     * you must also have permissions to write the contents of the head repository.
      */
     suspend fun pullsUpdateBranchWithRawResponse(
         clientConfig: ClientConfig,
@@ -2733,20 +2795,21 @@ object Pulls {
         repo: String,
         pullNumber: Long,
         expectedHeadSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullsUpdateBranchResponse> =
-        dev.octri.showcase.github.methods.PullsUpdateBranchOperation.pullsUpdateBranchWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            expectedHeadSha,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsUpdateBranchOperation
+            .pullsUpdateBranchWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                expectedHeadSha,
+                options,
+            )
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      */
     suspend fun pullRequestStacksList(
         clientConfig: ClientConfig,
@@ -2755,7 +2818,7 @@ object Pulls {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestStackMinimal> =
         dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation.pullRequestStacksList(
             clientConfig,
@@ -2768,8 +2831,8 @@ object Pulls {
         )
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      */
     suspend fun pullRequestStacksListWithRawResponse(
         clientConfig: ClientConfig,
@@ -2778,21 +2841,23 @@ object Pulls {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestStackMinimal>> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation.pullRequestStacksListWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullRequest,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation
+            .pullRequestStacksListWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullRequest,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
-     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists pull request stacks in a repository. Use `pull_request` to
+     * filter for the stack containing a specific pull request, and use `page` and `per_page` to
+     * paginate the results.
      */
     fun pullRequestStacksListPaginated(
         clientConfig: ClientConfig,
@@ -2801,21 +2866,22 @@ object Pulls {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestStackMinimal> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation.pullRequestStacksListPaginated(
-            clientConfig,
-            owner,
-            repo,
-            pullRequest,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation
+            .pullRequestStacksListPaginated(
+                clientConfig,
+                owner,
+                repo,
+                pullRequest,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      */
     fun pullRequestStacksListPages(
         clientConfig: ClientConfig,
@@ -2824,67 +2890,68 @@ object Pulls {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestStackMinimal>, PullRequestStackMinimal>> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation.pullRequestStacksListPages(
-            clientConfig,
-            owner,
-            repo,
-            pullRequest,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksListOperation
+            .pullRequestStacksListPages(
+                clientConfig,
+                owner,
+                repo,
+                pullRequest,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Creates a stack from an ordered list of pull request numbers. Provide the pull
-     * request numbers from the bottom of the stack to the top. Each pull request's
-     * base ref must match the previous pull request's head ref.
+     * Creates a stack from an ordered list of pull request numbers. Provide the pull request
+     * numbers from the bottom of the stack to the top. Each pull request's base ref must match the
+     * previous pull request's head ref.
      */
     suspend fun pullRequestStacksCreate(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestStacksCreateResponse =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksCreateOperation.pullRequestStacksCreate(
-            clientConfig,
-            owner,
-            repo,
-            pullRequests,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksCreateOperation
+            .pullRequestStacksCreate(
+                clientConfig,
+                owner,
+                repo,
+                pullRequests,
+                options,
+            )
 
     /**
-     * Creates a stack from an ordered list of pull request numbers. Provide the pull
-     * request numbers from the bottom of the stack to the top. Each pull request's
-     * base ref must match the previous pull request's head ref.
+     * Creates a stack from an ordered list of pull request numbers. Provide the pull request
+     * numbers from the bottom of the stack to the top. Each pull request's base ref must match the
+     * previous pull request's head ref.
      */
     suspend fun pullRequestStacksCreateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestStacksCreateResponse> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksCreateOperation.pullRequestStacksCreateWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullRequests,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksCreateOperation
+            .pullRequestStacksCreateWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullRequests,
+                options,
+            )
 
-    /**
-     * Gets a pull request stack by providing its stack number.
-     */
+    /** Gets a pull request stack by providing its stack number. */
     suspend fun pullRequestStacksGet(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestStacksGetResponse =
         dev.octri.showcase.github.methods.PullsPullRequestStacksGetOperation.pullRequestStacksGet(
             clientConfig,
@@ -2894,29 +2961,27 @@ object Pulls {
             options,
         )
 
-    /**
-     * Gets a pull request stack by providing its stack number.
-     */
+    /** Gets a pull request stack by providing its stack number. */
     suspend fun pullRequestStacksGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestStacksGetResponse> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksGetOperation.pullRequestStacksGetWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            stackNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksGetOperation
+            .pullRequestStacksGetWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                options,
+            )
 
     /**
-     * Appends an ordered list of pull request numbers onto the top of an existing
-     * stack. Provide only the pull requests you want to add, from the current top of
-     * the stack upward. The first new pull request's base ref must match the current
-     * top pull request's head ref.
+     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide
+     * only the pull requests you want to add, from the current top of the stack upward. The first
+     * new pull request's base ref must match the current top pull request's head ref.
      */
     suspend fun pullRequestStacksAdd(
         clientConfig: ClientConfig,
@@ -2924,7 +2989,7 @@ object Pulls {
         repo: String,
         stackNumber: Long,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestStacksAddResponse =
         dev.octri.showcase.github.methods.PullsPullRequestStacksAddOperation.pullRequestStacksAdd(
             clientConfig,
@@ -2936,10 +3001,9 @@ object Pulls {
         )
 
     /**
-     * Appends an ordered list of pull request numbers onto the top of an existing
-     * stack. Provide only the pull requests you want to add, from the current top of
-     * the stack upward. The first new pull request's base ref must match the current
-     * top pull request's head ref.
+     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide
+     * only the pull requests you want to add, from the current top of the stack upward. The first
+     * new pull request's base ref must match the current top pull request's head ref.
      */
     suspend fun pullRequestStacksAddWithRawResponse(
         clientConfig: ClientConfig,
@@ -2947,22 +3011,22 @@ object Pulls {
         repo: String,
         stackNumber: Long,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestStacksAddResponse> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksAddOperation.pullRequestStacksAddWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            stackNumber,
-            pullRequests,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksAddOperation
+            .pullRequestStacksAddWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                pullRequests,
+                options,
+            )
 
     /**
-     * Removes the unmerged pull requests from a stack. Pull requests that cannot be
-     * unstacked (for example, those that are queued for merge) are left in place. When pull requests remain in the
-     * stack, the updated
-     * stack is returned with a `200`. When no pull requests remain, the stack is
+     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for
+     * example, those that are queued for merge) are left in place. When pull requests remain in the
+     * stack, the updated stack is returned with a `200`. When no pull requests remain, the stack is
      * dissolved and a `204` is returned.
      */
     suspend fun pullRequestStacksUnstack(
@@ -2970,21 +3034,21 @@ object Pulls {
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestStacksUnstackResponse =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksUnstackOperation.pullRequestStacksUnstack(
-            clientConfig,
-            owner,
-            repo,
-            stackNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksUnstackOperation
+            .pullRequestStacksUnstack(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                options,
+            )
 
     /**
-     * Removes the unmerged pull requests from a stack. Pull requests that cannot be
-     * unstacked (for example, those that are queued for merge) are left in place. When pull requests remain in the
-     * stack, the updated
-     * stack is returned with a `200`. When no pull requests remain, the stack is
+     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for
+     * example, those that are queued for merge) are left in place. When pull requests remain in the
+     * stack, the updated stack is returned with a `200`. When no pull requests remain, the stack is
      * dissolved and a `204` is returned.
      */
     suspend fun pullRequestStacksUnstackWithRawResponse(
@@ -2992,13 +3056,14 @@ object Pulls {
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestStacksUnstackResponse> =
-        dev.octri.showcase.github.methods.PullsPullRequestStacksUnstackOperation.pullRequestStacksUnstackWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            stackNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.PullsPullRequestStacksUnstackOperation
+            .pullRequestStacksUnstackWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                options,
+            )
 }

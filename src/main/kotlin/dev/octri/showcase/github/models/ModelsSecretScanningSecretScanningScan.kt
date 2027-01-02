@@ -7,59 +7,44 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Information on a single scan performed by secret scanning on the repository
- */
+/** Information on a single scan performed by secret scanning on the repository */
 data class SecretScanningScan(
-    /**
-     * The type of scan
-     */
+    /** The type of scan */
     val type: String? = null,
     /**
-     * The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type
-     * has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next
-     * scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or
-     * currently unhandled state.
+     * The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
+     * "failed": this scan type has hit its retry limit and has been marked permanently failed. This
+     * usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact
+     * Support. "unknown": the scan is in an unrecognized or currently unhandled state.
      */
     val status: String? = null,
-    /**
-     * The time that the scan was completed. Empty if the scan is running
-     */
+    /** The time that the scan was completed. Empty if the scan is running */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * The time that the scan was started. Empty if the scan is pending
-     */
-    @JsonProperty("started_at") val startedAt: OffsetDateTime? = null
+    /** The time that the scan was started. Empty if the scan is pending */
+    @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class SecretScanningScanHistoryCustomPatternBackfillScansItem(
-    /**
-     * The type of scan
-     */
+    /** The type of scan */
     val type: String? = null,
     /**
-     * The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type
-     * has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next
-     * scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or
-     * currently unhandled state.
+     * The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
+     * "failed": this scan type has hit its retry limit and has been marked permanently failed. This
+     * usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact
+     * Support. "unknown": the scan is in an unrecognized or currently unhandled state.
      */
     val status: String? = null,
-    /**
-     * The time that the scan was completed. Empty if the scan is running
-     */
+    /** The time that the scan was completed. Empty if the scan is running */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * The time that the scan was started. Empty if the scan is pending
-     */
+    /** The time that the scan was started. Empty if the scan is pending */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * Name of the custom pattern for custom pattern scans
-     */
+    /** Name of the custom pattern for custom pattern scans */
     @JsonProperty("pattern_name") val patternName: String? = null,
     /**
-     * Level at which the custom pattern is defined, one of "repository", "organization", or "enterprise"
+     * Level at which the custom pattern is defined, one of "repository", "organization", or
+     * "enterprise"
      */
-    @JsonProperty("pattern_scope") val patternScope: String? = null
+    @JsonProperty("pattern_scope") val patternScope: String? = null,
 ) : SdkResource()
 
 data class SecretScanningScanHistory(
@@ -67,6 +52,8 @@ data class SecretScanningScanHistory(
     @JsonProperty("pattern_update_scans") val patternUpdateScans: List<SecretScanningScan>? = null,
     @JsonProperty("backfill_scans") val backfillScans: List<SecretScanningScan>? = null,
     @JsonProperty("custom_pattern_backfill_scans")
-    val customPatternBackfillScans: List<SecretScanningScanHistoryCustomPatternBackfillScansItem>? = null,
-    @JsonProperty("generic_secrets_backfill_scans") val genericSecretsBackfillScans: List<SecretScanningScan>? = null
+    val customPatternBackfillScans: List<SecretScanningScanHistoryCustomPatternBackfillScansItem>? =
+        null,
+    @JsonProperty("generic_secrets_backfill_scans")
+    val genericSecretsBackfillScans: List<SecretScanningScan>? = null,
 ) : SdkResource()

@@ -10,29 +10,28 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Milestoned Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Milestoned Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MilestonedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    val milestone: MilestonedIssueEventMilestone
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    val milestone: MilestonedIssueEventMilestone,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
 data class MovedColumnInProjectIssueEventProjectCard(
@@ -41,90 +40,88 @@ data class MovedColumnInProjectIssueEventProjectCard(
     @JsonProperty("project_id") val projectId: Long,
     @JsonProperty("project_url") val projectUrl: String,
     @JsonProperty("column_name") val columnName: String,
-    @JsonProperty("previous_column_name") val previousColumnName: String? = null
+    @JsonProperty("previous_column_name") val previousColumnName: String? = null,
 ) : SdkResource()
 
-/**
- * Moved Column in Project Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Moved Column in Project Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MovedColumnInProjectIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    @JsonProperty("project_card") val projectCard: MovedColumnInProjectIssueEventProjectCard? = null
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    @JsonProperty("project_card")
+    val projectCard: MovedColumnInProjectIssueEventProjectCard? = null,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Parent-issue Added Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parent-issue Added Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ParentIssueAddedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
     /**
-     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency
-     * events).
+     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue,
+     * or dependency events).
      */
-    @get:JsonInclude @JsonProperty("parent_issue") val parentIssue: NullableIssueReference?
+    @get:JsonInclude @JsonProperty("parent_issue") val parentIssue: NullableIssueReference?,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Parent-issue Removed Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parent-issue Removed Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ParentIssueRemovedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
     /**
-     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency
-     * events).
+     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue,
+     * or dependency events).
      */
-    @get:JsonInclude @JsonProperty("parent_issue") val parentIssue: NullableIssueReference?
+    @get:JsonInclude @JsonProperty("parent_issue") val parentIssue: NullableIssueReference?,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
 data class RemovedFromProjectIssueEventProjectCard(
@@ -133,259 +130,239 @@ data class RemovedFromProjectIssueEventProjectCard(
     @JsonProperty("project_id") val projectId: Long,
     @JsonProperty("project_url") val projectUrl: String,
     @JsonProperty("column_name") val columnName: String,
-    @JsonProperty("previous_column_name") val previousColumnName: String? = null
+    @JsonProperty("previous_column_name") val previousColumnName: String? = null,
 ) : SdkResource()
 
-/**
- * Removed from Project Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Removed from Project Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RemovedFromProjectIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    @JsonProperty("project_card") val projectCard: RemovedFromProjectIssueEventProjectCard? = null
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    @JsonProperty("project_card") val projectCard: RemovedFromProjectIssueEventProjectCard? = null,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
 data class RenamedIssueEventRename(
     val from: String,
-    val to: String
+    val to: String,
 ) : SdkResource()
 
-/**
- * Renamed Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Renamed Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RenamedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    val rename: RenamedIssueEventRename
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    val rename: RenamedIssueEventRename,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
 data class ReviewDismissedIssueEventDismissedReview(
     val state: String,
     @JsonProperty("review_id") val reviewId: Long,
     @get:JsonInclude @JsonProperty("dismissal_message") val dismissalMessage: String?,
-    @JsonProperty("dismissal_commit_id") val dismissalCommitId: String? = null
+    @JsonProperty("dismissal_commit_id") val dismissalCommitId: String? = null,
 ) : SdkResource()
 
-/**
- * Review Dismissed Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Review Dismissed Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReviewDismissedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    @JsonProperty("dismissed_review") val dismissedReview: ReviewDismissedIssueEventDismissedReview
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    @JsonProperty("dismissed_review") val dismissedReview: ReviewDismissedIssueEventDismissedReview,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Review Requested Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Review Requested Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReviewRequestedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    /**
-     * A GitHub user.
-     */
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    /** A GitHub user. */
     @JsonProperty("review_requester") val reviewRequester: SimpleUser,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** Groups of organization members that gives permissions on specified repositories. */
     @JsonProperty("requested_team") val requestedTeam: Team? = null,
-    /**
-     * A GitHub user.
-     */
-    @JsonProperty("requested_reviewer") val requestedReviewer: SimpleUser? = null
+    /** A GitHub user. */
+    @JsonProperty("requested_reviewer") val requestedReviewer: SimpleUser? = null,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Review Request Removed Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Review Request Removed Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReviewRequestRemovedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    /**
-     * A GitHub user.
-     */
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    /** A GitHub user. */
     @JsonProperty("review_requester") val reviewRequester: SimpleUser,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** Groups of organization members that gives permissions on specified repositories. */
     @JsonProperty("requested_team") val requestedTeam: Team? = null,
-    /**
-     * A GitHub user.
-     */
-    @JsonProperty("requested_reviewer") val requestedReviewer: SimpleUser? = null
+    /** A GitHub user. */
+    @JsonProperty("requested_reviewer") val requestedReviewer: SimpleUser? = null,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Sub-issue Added Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sub-issue Added Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SubIssueAddedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
     /**
-     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency
-     * events).
+     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue,
+     * or dependency events).
      */
-    @get:JsonInclude @JsonProperty("sub_issue") val subIssue: NullableIssueReference?
+    @get:JsonInclude @JsonProperty("sub_issue") val subIssue: NullableIssueReference?,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
-/**
- * Sub-issue Removed Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Sub-issue Removed Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SubIssueRemovedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
     /**
-     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency
-     * events).
+     * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue,
+     * or dependency events).
      */
-    @get:JsonInclude @JsonProperty("sub_issue") val subIssue: NullableIssueReference?
+    @get:JsonInclude @JsonProperty("sub_issue") val subIssue: NullableIssueReference?,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents
 
 data class UnlabeledIssueEventLabel(
     val name: String,
-    val color: String
+    val color: String,
 ) : SdkResource()
 
-/**
- * Unlabeled Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Unlabeled Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UnlabeledIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
     val label: UnlabeledIssueEventLabel,
     /**
-     * The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
-     * the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for
-     * the repository; the property is omitted entirely when the feature is disabled or the event type does not support
-     * intent.
+     * The intent behind an agent's action on an issue, including the rationale and confidence.
+     * Present (and `null` when the event carried no agent intent) on supported event types while
+     * the issue suggestions feature is enabled for the repository; the property is omitted entirely
+     * when the feature is disabled or the event type does not support intent.
      */
-    val intent: NullableIssueEventIntent? = null
+    val intent: NullableIssueEventIntent? = null,
 ) : SdkResource(), IssueEventForIssue, TimelineIssueEvents

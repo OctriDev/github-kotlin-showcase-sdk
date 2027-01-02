@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Check Annotation
- */
+/** Check Annotation */
 data class CheckAnnotation(
     val path: String,
     @JsonProperty("start_line") val startLine: Long,
@@ -20,5 +18,5 @@ data class CheckAnnotation(
     @get:JsonInclude val title: String?,
     @get:JsonInclude val message: String?,
     @get:JsonInclude @JsonProperty("raw_details") val rawDetails: String?,
-    @JsonProperty("blob_href") val blobHref: String
+    @JsonProperty("blob_href") val blobHref: String,
 ) : SdkResource()

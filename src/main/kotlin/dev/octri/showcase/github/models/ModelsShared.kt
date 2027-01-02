@@ -8,72 +8,69 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The permissions granted to the fine-grained access token.
- */
+/** The permissions granted to the fine-grained access token. */
 class AppPermissions(
     /**
-     * The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and artifacts.
+     * The level of permission to grant the access token for GitHub Actions workflows, workflow
+     * runs, and artifacts.
      */
     val actions: AppPermissionsActionsEnum? = null,
     /**
-     * The level of permission to grant the access token for repository creation, deletion, settings, teams, and
-     * collaborators creation.
+     * The level of permission to grant the access token for repository creation, deletion,
+     * settings, teams, and collaborators creation.
      */
     val administration: AppPermissionsAdministrationEnum? = null,
     /**
-     * The level of permission to grant the access token to create and retrieve build artifact metadata records.
+     * The level of permission to grant the access token to create and retrieve build artifact
+     * metadata records.
      */
-    @JsonProperty("artifact_metadata") val artifactMetadata: AppPermissionsArtifactMetadataEnum? = null,
+    @JsonProperty("artifact_metadata")
+    val artifactMetadata: AppPermissionsArtifactMetadataEnum? = null,
     /**
      * The level of permission to create and retrieve the access token for repository attestations.
      */
     val attestations: AppPermissionsAttestationsEnum? = null,
-    /**
-     * The level of permission to grant the access token for checks on code.
-     */
+    /** The level of permission to grant the access token for checks on code. */
     val checks: AppPermissionsChecksEnum? = null,
-    /**
-     * The level of permission to grant the access token to view and manage code quality data.
-     */
+    /** The level of permission to grant the access token to view and manage code quality data. */
     @JsonProperty("code_quality") val codeQuality: AppPermissionsCodeQualityEnum? = null,
     /**
-     * The level of permission to grant the access token to create, edit, delete, and list Codespaces.
+     * The level of permission to grant the access token to create, edit, delete, and list
+     * Codespaces.
      */
     val codespaces: AppPermissionsCodespacesEnum? = null,
     /**
-     * The level of permission to grant the access token for repository contents, commits, branches, downloads,
-     * releases, and merges.
+     * The level of permission to grant the access token for repository contents, commits, branches,
+     * downloads, releases, and merges.
      */
     val contents: AppPermissionsContentsEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage Dependabot secrets.
-     */
-    @JsonProperty("dependabot_secrets") val dependabotSecrets: AppPermissionsDependabotSecretsEnum? = null,
+    /** The level of permission to grant the access token to manage Dependabot secrets. */
+    @JsonProperty("dependabot_secrets")
+    val dependabotSecrets: AppPermissionsDependabotSecretsEnum? = null,
     /**
      * The level of permission to grant the access token for deployments and deployment statuses.
      */
     val deployments: AppPermissionsDeploymentsEnum? = null,
     /**
-     * The level of permission to grant the access token for discussions and related comments and labels.
+     * The level of permission to grant the access token for discussions and related comments and
+     * labels.
      */
     val discussions: AppPermissionsDiscussionsEnum? = null,
-    /**
-     * The level of permission to grant the access token for managing repository environments.
-     */
+    /** The level of permission to grant the access token for managing repository environments. */
     val environments: AppPermissionsEnvironmentsEnum? = null,
     /**
-     * The level of permission to grant the access token for issues and related comments, assignees, labels, and
-     * milestones.
+     * The level of permission to grant the access token for issues and related comments, assignees,
+     * labels, and milestones.
      */
     val issues: AppPermissionsIssuesEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the merge queues for a repository.
+     * The level of permission to grant the access token to manage the merge queues for a
+     * repository.
      */
     @JsonProperty("merge_queues") val mergeQueues: AppPermissionsMergeQueuesEnum? = null,
     /**
-     * The level of permission to grant the access token to search repositories, list collaborators, and access
-     * repository metadata.
+     * The level of permission to grant the access token to search repositories, list collaborators,
+     * and access repository metadata.
      */
     val metadata: AppPermissionsMetadataEnum? = null,
     /**
@@ -81,75 +78,69 @@ class AppPermissions(
      */
     val packages: AppPermissionsPackagesEnum? = null,
     /**
-     * The level of permission to grant the access token to retrieve Pages statuses, configuration, and builds, as well
-     * as create new builds.
+     * The level of permission to grant the access token to retrieve Pages statuses, configuration,
+     * and builds, as well as create new builds.
      */
     val pages: AppPermissionsPagesEnum? = null,
     /**
-     * The level of permission to grant the access token for pull requests and related comments, assignees, labels,
-     * milestones, and merges.
+     * The level of permission to grant the access token for pull requests and related comments,
+     * assignees, labels, milestones, and merges.
      */
     @JsonProperty("pull_requests") val pullRequests: AppPermissionsPullRequestsEnum? = null,
     /**
-     * The level of permission to grant the access token to view and edit custom properties for a repository, when
-     * allowed by the property.
+     * The level of permission to grant the access token to view and edit custom properties for a
+     * repository, when allowed by the property.
      */
     @JsonProperty("repository_custom_properties")
     val repositoryCustomProperties: AppPermissionsRepositoryCustomPropertiesEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the post-receive hooks for a repository.
+     * The level of permission to grant the access token to manage the post-receive hooks for a
+     * repository.
      */
-    @JsonProperty("repository_hooks") val repositoryHooks: AppPermissionsRepositoryHooksEnum? = null,
+    @JsonProperty("repository_hooks")
+    val repositoryHooks: AppPermissionsRepositoryHooksEnum? = null,
     /**
-     * The level of permission to grant the access token to manage repository projects, columns, and cards.
+     * The level of permission to grant the access token to manage repository projects, columns, and
+     * cards.
      */
-    @JsonProperty("repository_projects") val repositoryProjects: AppPermissionsRepositoryProjectsEnum? = null,
+    @JsonProperty("repository_projects")
+    val repositoryProjects: AppPermissionsRepositoryProjectsEnum? = null,
     /**
      * The level of permission to grant the access token to view and manage secret scanning alerts.
      */
-    @JsonProperty("secret_scanning_alerts") val secretScanningAlerts: AppPermissionsSecretScanningAlertsEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage repository secrets.
-     */
+    @JsonProperty("secret_scanning_alerts")
+    val secretScanningAlerts: AppPermissionsSecretScanningAlertsEnum? = null,
+    /** The level of permission to grant the access token to manage repository secrets. */
     val secrets: AppPermissionsSecretsEnum? = null,
     /**
-     * The level of permission to grant the access token to view and manage security events like code scanning alerts.
+     * The level of permission to grant the access token to view and manage security events like
+     * code scanning alerts.
      */
     @JsonProperty("security_events") val securityEvents: AppPermissionsSecurityEventsEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage just a single file.
-     */
+    /** The level of permission to grant the access token to manage just a single file. */
     @JsonProperty("single_file") val singleFile: AppPermissionsSingleFileEnum? = null,
-    /**
-     * The level of permission to grant the access token for commit statuses.
-     */
+    /** The level of permission to grant the access token for commit statuses. */
     val statuses: AppPermissionsStatusesEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage Dependabot alerts.
-     */
-    @JsonProperty("vulnerability_alerts") val vulnerabilityAlerts: AppPermissionsVulnerabilityAlertsEnum? = null,
+    /** The level of permission to grant the access token to manage Dependabot alerts. */
+    @JsonProperty("vulnerability_alerts")
+    val vulnerabilityAlerts: AppPermissionsVulnerabilityAlertsEnum? = null,
     /**
      * The level of permission to grant the access token to update GitHub Actions workflow files.
      */
     val workflows: AppPermissionsWorkflowsEnum? = null,
     /**
-     * The level of permission to grant the access token to view and edit custom properties for an organization, when
-     * allowed by the property.
+     * The level of permission to grant the access token to view and edit custom properties for an
+     * organization, when allowed by the property.
      */
     @JsonProperty("custom_properties_for_organizations")
-    val customPropertiesForOrganizations: AppPermissionsCustomPropertiesForOrganizationsEnum? = null,
-    /**
-     * The level of permission to grant the access token for organization teams and members.
-     */
+    val customPropertiesForOrganizations: AppPermissionsCustomPropertiesForOrganizationsEnum? =
+        null,
+    /** The level of permission to grant the access token for organization teams and members. */
     val members: AppPermissionsMembersEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage access to an organization.
-     */
+    /** The level of permission to grant the access token to manage access to an organization. */
     @JsonProperty("organization_administration")
     val organizationAdministration: AppPermissionsOrganizationAdministrationEnum? = null,
-    /**
-     * The level of permission to grant the access token for custom repository roles management.
-     */
+    /** The level of permission to grant the access token for custom repository roles management. */
     @JsonProperty("organization_custom_roles")
     val organizationCustomRoles: AppPermissionsOrganizationCustomRolesEnum? = null,
     /**
@@ -158,132 +149,157 @@ class AppPermissions(
     @JsonProperty("organization_custom_org_roles")
     val organizationCustomOrgRoles: AppPermissionsOrganizationCustomOrgRolesEnum? = null,
     /**
-     * The level of permission to grant the access token for repository custom properties management at the organization
-     * level.
+     * The level of permission to grant the access token for repository custom properties management
+     * at the organization level.
      */
     @JsonProperty("organization_custom_properties")
     val organizationCustomProperties: AppPermissionsOrganizationCustomPropertiesEnum? = null,
     /**
-     * The level of permission to grant the access token for managing access to GitHub Copilot for members of an
-     * organization with a Copilot Business subscription. This property is in public preview and is subject to change.
+     * The level of permission to grant the access token for managing access to GitHub Copilot for
+     * members of an organization with a Copilot Business subscription. This property is in public
+     * preview and is subject to change.
      */
     @JsonProperty("organization_copilot_seat_management")
-    val organizationCopilotSeatManagement: AppPermissionsOrganizationCopilotSeatManagementEnum? = null,
+    val organizationCopilotSeatManagement: AppPermissionsOrganizationCopilotSeatManagementEnum? =
+        null,
     /**
-     * The level of permission to grant the access token to view and manage Copilot cloud agent settings for an
-     * organization.
+     * The level of permission to grant the access token to view and manage Copilot cloud agent
+     * settings for an organization.
      */
     @JsonProperty("organization_copilot_agent_settings")
-    val organizationCopilotAgentSettings: AppPermissionsOrganizationCopilotAgentSettingsEnum? = null,
+    val organizationCopilotAgentSettings: AppPermissionsOrganizationCopilotAgentSettingsEnum? =
+        null,
     /**
-     * The level of permission to grant the access token to make Copilot requests billed to the organization where the
-     * app is installed. This property is in public preview and is subject to change.
+     * The level of permission to grant the access token to make Copilot requests billed to the
+     * organization where the app is installed. This property is in public preview and is subject to
+     * change.
      */
     @JsonProperty("organization_copilot_requests")
     val organizationCopilotRequests: AppPermissionsOrganizationCopilotRequestsEnum? = null,
     /**
-     * The level of permission to grant the access token for managing external custom properties for repositories in an
-     * organization.
+     * The level of permission to grant the access token for managing external custom properties for
+     * repositories in an organization.
      */
     @JsonProperty("organization_external_properties_for_repos")
-    val organizationExternalPropertiesForRepos: AppPermissionsOrganizationExternalPropertiesForReposEnum? = null,
+    val organizationExternalPropertiesForRepos:
+        AppPermissionsOrganizationExternalPropertiesForReposEnum? =
+        null,
     /**
-     * The level of permission to grant the access token to view and manage announcement banners for an organization.
+     * The level of permission to grant the access token to view and manage announcement banners for
+     * an organization.
      */
     @JsonProperty("organization_announcement_banners")
     val organizationAnnouncementBanners: AppPermissionsOrganizationAnnouncementBannersEnum? = null,
     /**
-     * The level of permission to grant the access token to view events triggered by an activity in an organization.
+     * The level of permission to grant the access token to view events triggered by an activity in
+     * an organization.
      */
-    @JsonProperty("organization_events") val organizationEvents: AppPermissionsOrganizationEventsEnum? = null,
+    @JsonProperty("organization_events")
+    val organizationEvents: AppPermissionsOrganizationEventsEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the post-receive hooks for an organization.
+     * The level of permission to grant the access token to manage the post-receive hooks for an
+     * organization.
      */
-    @JsonProperty("organization_hooks") val organizationHooks: AppPermissionsOrganizationHooksEnum? = null,
+    @JsonProperty("organization_hooks")
+    val organizationHooks: AppPermissionsOrganizationHooksEnum? = null,
     /**
-     * The level of permission to grant the access token for viewing and managing fine-grained personal access token
-     * requests to an organization.
+     * The level of permission to grant the access token for viewing and managing fine-grained
+     * personal access token requests to an organization.
      */
     @JsonProperty("organization_personal_access_tokens")
-    val organizationPersonalAccessTokens: AppPermissionsOrganizationPersonalAccessTokensEnum? = null,
+    val organizationPersonalAccessTokens: AppPermissionsOrganizationPersonalAccessTokensEnum? =
+        null,
     /**
-     * The level of permission to grant the access token for viewing and managing fine-grained personal access tokens
-     * that have been approved by an organization.
+     * The level of permission to grant the access token for viewing and managing fine-grained
+     * personal access tokens that have been approved by an organization.
      */
     @JsonProperty("organization_personal_access_token_requests")
-    val organizationPersonalAccessTokenRequests: AppPermissionsOrganizationPersonalAccessTokenRequestsEnum? = null,
+    val organizationPersonalAccessTokenRequests:
+        AppPermissionsOrganizationPersonalAccessTokenRequestsEnum? =
+        null,
+    /** The level of permission to grant the access token for viewing an organization's plan. */
+    @JsonProperty("organization_plan")
+    val organizationPlan: AppPermissionsOrganizationPlanEnum? = null,
     /**
-     * The level of permission to grant the access token for viewing an organization's plan.
+     * The level of permission to grant the access token to manage organization projects and
+     * projects public preview (where available).
      */
-    @JsonProperty("organization_plan") val organizationPlan: AppPermissionsOrganizationPlanEnum? = null,
+    @JsonProperty("organization_projects")
+    val organizationProjects: AppPermissionsOrganizationProjectsEnum? = null,
     /**
-     * The level of permission to grant the access token to manage organization projects and projects public preview
-     * (where available).
+     * The level of permission to grant the access token for organization packages published to
+     * GitHub Packages.
      */
-    @JsonProperty("organization_projects") val organizationProjects: AppPermissionsOrganizationProjectsEnum? = null,
+    @JsonProperty("organization_packages")
+    val organizationPackages: AppPermissionsOrganizationPackagesEnum? = null,
+    /** The level of permission to grant the access token to manage organization secrets. */
+    @JsonProperty("organization_secrets")
+    val organizationSecrets: AppPermissionsOrganizationSecretsEnum? = null,
     /**
-     * The level of permission to grant the access token for organization packages published to GitHub Packages.
-     */
-    @JsonProperty("organization_packages") val organizationPackages: AppPermissionsOrganizationPackagesEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage organization secrets.
-     */
-    @JsonProperty("organization_secrets") val organizationSecrets: AppPermissionsOrganizationSecretsEnum? = null,
-    /**
-     * The level of permission to grant the access token to view and manage GitHub Actions self-hosted runners available
-     * to an organization.
+     * The level of permission to grant the access token to view and manage GitHub Actions
+     * self-hosted runners available to an organization.
      */
     @JsonProperty("organization_self_hosted_runners")
     val organizationSelfHostedRunners: AppPermissionsOrganizationSelfHostedRunnersEnum? = null,
     /**
-     * The level of permission to grant the access token to view and manage users blocked by the organization.
+     * The level of permission to grant the access token to view and manage users blocked by the
+     * organization.
      */
     @JsonProperty("organization_user_blocking")
     val organizationUserBlocking: AppPermissionsOrganizationUserBlockingEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the email addresses belonging to a user.
+     * The level of permission to grant the access token to manage the email addresses belonging to
+     * a user.
      */
     @JsonProperty("email_addresses") val emailAddresses: AppPermissionsEmailAddressesEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the followers belonging to a user.
+     * The level of permission to grant the access token to manage the followers belonging to a
+     * user.
      */
     val followers: AppPermissionsFollowersEnum? = null,
-    /**
-     * The level of permission to grant the access token to manage git SSH keys.
-     */
+    /** The level of permission to grant the access token to manage git SSH keys. */
     @JsonProperty("git_ssh_keys") val gitSshKeys: AppPermissionsGitSshKeysEnum? = null,
     /**
-     * The level of permission to grant the access token to view and manage GPG keys belonging to a user.
+     * The level of permission to grant the access token to view and manage GPG keys belonging to a
+     * user.
      */
     @JsonProperty("gpg_keys") val gpgKeys: AppPermissionsGpgKeysEnum? = null,
     /**
-     * The level of permission to grant the access token to view and manage interaction limits on a repository.
+     * The level of permission to grant the access token to view and manage interaction limits on a
+     * repository.
      */
-    @JsonProperty("interaction_limits") val interactionLimits: AppPermissionsInteractionLimitsEnum? = null,
+    @JsonProperty("interaction_limits")
+    val interactionLimits: AppPermissionsInteractionLimitsEnum? = null,
     /**
-     * The level of permission to grant the access token to manage the profile settings belonging to a user.
+     * The level of permission to grant the access token to manage the profile settings belonging to
+     * a user.
      */
     val profile: AppPermissionsProfileEnum? = null,
     /**
-     * The level of permission to grant the access token to list and manage repositories a user is starring.
+     * The level of permission to grant the access token to list and manage repositories a user is
+     * starring.
      */
     val starring: AppPermissionsStarringEnum? = null,
     /**
-     * The level of permission to grant the access token for organization custom properties management at the enterprise
-     * level.
+     * The level of permission to grant the access token for organization custom properties
+     * management at the enterprise level.
      */
     @JsonProperty("enterprise_custom_properties_for_organizations")
-    val enterpriseCustomPropertiesForOrganizations: AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum? = null
+    val enterpriseCustomPropertiesForOrganizations:
+        AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum? =
+        null,
 ) : SdkResource()
 
 /**
- * The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and artifacts.
+ * The level of permission to grant the access token for GitHub Actions workflows, workflow runs,
+ * and artifacts.
  */
-class AppPermissionsActionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsActionsEnum && value == other.value
+class AppPermissionsActionsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsActionsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -292,19 +308,21 @@ class AppPermissionsActionsEnum private constructor(
         @JvmField val WRITE = AppPermissionsActionsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsActionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsActionsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for repository creation, deletion, settings, teams, and
- * collaborators creation.
+ * The level of permission to grant the access token for repository creation, deletion, settings,
+ * teams, and collaborators creation.
  */
-class AppPermissionsAdministrationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsAdministrationEnum && value == other.value
+class AppPermissionsAdministrationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsAdministrationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -313,18 +331,21 @@ class AppPermissionsAdministrationEnum private constructor(
         @JvmField val WRITE = AppPermissionsAdministrationEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsAdministrationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsAdministrationEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to create and retrieve build artifact metadata records.
+ * The level of permission to grant the access token to create and retrieve build artifact metadata
+ * records.
  */
-class AppPermissionsArtifactMetadataEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsArtifactMetadataEnum && value == other.value
+class AppPermissionsArtifactMetadataEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsArtifactMetadataEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -333,18 +354,18 @@ class AppPermissionsArtifactMetadataEnum private constructor(
         @JvmField val WRITE = AppPermissionsArtifactMetadataEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsArtifactMetadataEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsArtifactMetadataEnum(value)
     }
 }
 
-/**
- * The level of permission to create and retrieve the access token for repository attestations.
- */
-class AppPermissionsAttestationsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsAttestationsEnum && value == other.value
+/** The level of permission to create and retrieve the access token for repository attestations. */
+class AppPermissionsAttestationsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsAttestationsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -353,18 +374,18 @@ class AppPermissionsAttestationsEnum private constructor(
         @JvmField val WRITE = AppPermissionsAttestationsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsAttestationsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsAttestationsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for checks on code.
- */
-class AppPermissionsChecksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsChecksEnum && value == other.value
+/** The level of permission to grant the access token for checks on code. */
+class AppPermissionsChecksEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsChecksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -373,18 +394,18 @@ class AppPermissionsChecksEnum private constructor(
         @JvmField val WRITE = AppPermissionsChecksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsChecksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsChecksEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to view and manage code quality data.
- */
-class AppPermissionsCodeQualityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsCodeQualityEnum && value == other.value
+/** The level of permission to grant the access token to view and manage code quality data. */
+class AppPermissionsCodeQualityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsCodeQualityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -393,18 +414,20 @@ class AppPermissionsCodeQualityEnum private constructor(
         @JvmField val WRITE = AppPermissionsCodeQualityEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsCodeQualityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsCodeQualityEnum(value)
     }
 }
 
 /**
  * The level of permission to grant the access token to create, edit, delete, and list Codespaces.
  */
-class AppPermissionsCodespacesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsCodespacesEnum && value == other.value
+class AppPermissionsCodespacesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsCodespacesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -413,19 +436,21 @@ class AppPermissionsCodespacesEnum private constructor(
         @JvmField val WRITE = AppPermissionsCodespacesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsCodespacesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsCodespacesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for repository contents, commits, branches, downloads, releases,
- * and merges.
+ * The level of permission to grant the access token for repository contents, commits, branches,
+ * downloads, releases, and merges.
  */
-class AppPermissionsContentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsContentsEnum && value == other.value
+class AppPermissionsContentsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsContentsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -434,18 +459,18 @@ class AppPermissionsContentsEnum private constructor(
         @JvmField val WRITE = AppPermissionsContentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsContentsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsContentsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage Dependabot secrets.
- */
-class AppPermissionsDependabotSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsDependabotSecretsEnum && value == other.value
+/** The level of permission to grant the access token to manage Dependabot secrets. */
+class AppPermissionsDependabotSecretsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsDependabotSecretsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -454,18 +479,18 @@ class AppPermissionsDependabotSecretsEnum private constructor(
         @JvmField val WRITE = AppPermissionsDependabotSecretsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsDependabotSecretsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsDependabotSecretsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for deployments and deployment statuses.
- */
-class AppPermissionsDeploymentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsDeploymentsEnum && value == other.value
+/** The level of permission to grant the access token for deployments and deployment statuses. */
+class AppPermissionsDeploymentsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsDeploymentsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -474,18 +499,21 @@ class AppPermissionsDeploymentsEnum private constructor(
         @JvmField val WRITE = AppPermissionsDeploymentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsDeploymentsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsDeploymentsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for discussions and related comments and labels.
+ * The level of permission to grant the access token for discussions and related comments and
+ * labels.
  */
-class AppPermissionsDiscussionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsDiscussionsEnum && value == other.value
+class AppPermissionsDiscussionsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsDiscussionsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -494,18 +522,18 @@ class AppPermissionsDiscussionsEnum private constructor(
         @JvmField val WRITE = AppPermissionsDiscussionsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsDiscussionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsDiscussionsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for managing repository environments.
- */
-class AppPermissionsEnvironmentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsEnvironmentsEnum && value == other.value
+/** The level of permission to grant the access token for managing repository environments. */
+class AppPermissionsEnvironmentsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsEnvironmentsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -514,18 +542,21 @@ class AppPermissionsEnvironmentsEnum private constructor(
         @JvmField val WRITE = AppPermissionsEnvironmentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsEnvironmentsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsEnvironmentsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for issues and related comments, assignees, labels, and milestones.
+ * The level of permission to grant the access token for issues and related comments, assignees,
+ * labels, and milestones.
  */
-class AppPermissionsIssuesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsIssuesEnum && value == other.value
+class AppPermissionsIssuesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsIssuesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -534,18 +565,20 @@ class AppPermissionsIssuesEnum private constructor(
         @JvmField val WRITE = AppPermissionsIssuesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsIssuesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsIssuesEnum(value)
     }
 }
 
 /**
  * The level of permission to grant the access token to manage the merge queues for a repository.
  */
-class AppPermissionsMergeQueuesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsMergeQueuesEnum && value == other.value
+class AppPermissionsMergeQueuesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsMergeQueuesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -554,19 +587,21 @@ class AppPermissionsMergeQueuesEnum private constructor(
         @JvmField val WRITE = AppPermissionsMergeQueuesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsMergeQueuesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsMergeQueuesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to search repositories, list collaborators, and access repository
- * metadata.
+ * The level of permission to grant the access token to search repositories, list collaborators, and
+ * access repository metadata.
  */
-class AppPermissionsMetadataEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsMetadataEnum && value == other.value
+class AppPermissionsMetadataEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsMetadataEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -575,18 +610,18 @@ class AppPermissionsMetadataEnum private constructor(
         @JvmField val WRITE = AppPermissionsMetadataEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsMetadataEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsMetadataEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for packages published to GitHub Packages.
- */
-class AppPermissionsPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsPackagesEnum && value == other.value
+/** The level of permission to grant the access token for packages published to GitHub Packages. */
+class AppPermissionsPackagesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsPackagesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -595,19 +630,21 @@ class AppPermissionsPackagesEnum private constructor(
         @JvmField val WRITE = AppPermissionsPackagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsPackagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsPackagesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to retrieve Pages statuses, configuration, and builds, as well as
- * create new builds.
+ * The level of permission to grant the access token to retrieve Pages statuses, configuration, and
+ * builds, as well as create new builds.
  */
-class AppPermissionsPagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsPagesEnum && value == other.value
+class AppPermissionsPagesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsPagesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -616,19 +653,21 @@ class AppPermissionsPagesEnum private constructor(
         @JvmField val WRITE = AppPermissionsPagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsPagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsPagesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for pull requests and related comments, assignees, labels,
- * milestones, and merges.
+ * The level of permission to grant the access token for pull requests and related comments,
+ * assignees, labels, milestones, and merges.
  */
-class AppPermissionsPullRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsPullRequestsEnum && value == other.value
+class AppPermissionsPullRequestsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsPullRequestsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -637,6 +676,7 @@ class AppPermissionsPullRequestsEnum private constructor(
         @JvmField val WRITE = AppPermissionsPullRequestsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsPullRequestsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsPullRequestsEnum(value)
     }
 }

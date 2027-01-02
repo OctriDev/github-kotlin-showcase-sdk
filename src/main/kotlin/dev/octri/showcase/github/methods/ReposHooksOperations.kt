@@ -26,17 +26,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListWebhooksOperation {
     /**
-     * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
-     * days.
+     * Lists webhooks for a repository. `last response` may return null if there have not been any
+     * deliveries within 30 days.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListWebhooks(
         clientConfig: ClientConfig,
@@ -44,19 +43,23 @@ internal object ReposListWebhooksOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Hook> {
-        return reposListWebhooksWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListWebhooksWithRawResponse(clientConfig, owner, repo, perPage, page, options)
+            .data
     }
 
-    /** [reposListWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListWebhooks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListWebhooksWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Hook>> {
         return SdkClient.request<List<Hook>>(
             SdkClient.RequestSpec(
@@ -64,26 +67,29 @@ internal object ReposListWebhooksOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/hooks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListWebhooks",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
-     * days.
+     * Lists webhooks for a repository. `last response` may return null if there have not been any
+     * deliveries within 30 days.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListWebhooksPaginated(
         clientConfig: ClientConfig,
@@ -91,7 +97,7 @@ internal object ReposListWebhooksOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Hook> =
         sdkItems(reposListWebhooksPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -102,31 +108,32 @@ internal object ReposListWebhooksOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Hook>, Hook>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListWebhooks(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Hook>, Hook>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListWebhooks(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateWebhookOperation {
     /**
-     * Repositories can have multiple webhooks installed. Each webhook should have a unique `config`. Multiple webhooks
-     * can share the same `config` as long as those webhooks do not have any `events` that overlap.
+     * Repositories can have multiple webhooks installed. Each webhook should have a unique
+     * `config`. Multiple webhooks can share the same `config` as long as those webhooks do not have
+     * any `events` that overlap.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param name Use `web` to create a webhook. Default: `web`. This parameter only
-     *   accepts the value `web`.
+     * @param name Use `web` to create a webhook. Default: `web`. This parameter only accepts the
+     *   value `web`.
      * @param config Key/value pairs to provide settings for this webhook.
      * @param events Determines what events the hook is triggered for.
-     * @param active Determines if notifications are sent when the webhook is
-     *   triggered. Set to `true` to send notifications.
+     * @param active Determines if notifications are sent when the webhook is triggered. Set to
+     *   `true` to send notifications.
      */
     suspend fun reposCreateWebhook(
         clientConfig: ClientConfig,
@@ -136,12 +143,25 @@ internal object ReposCreateWebhookOperation {
         config: Repos.ReposCreateWebhookConfig? = null,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Hook {
-        return reposCreateWebhookWithRawResponse(clientConfig, owner, repo, name, config, events, active, options).data
+        return reposCreateWebhookWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                config,
+                events,
+                active,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposCreateWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -150,7 +170,7 @@ internal object ReposCreateWebhookOperation {
         config: Repos.ReposCreateWebhookConfig? = null,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Hook> {
         return SdkClient.request<Hook>(
             SdkClient.RequestSpec(
@@ -158,19 +178,21 @@ internal object ReposCreateWebhookOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/hooks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "config" to SdkClient.omitIfNull(config),
-                    "events" to SdkClient.omitIfNull(events),
-                    "active" to SdkClient.omitIfNull(active)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "config" to SdkClient.omitIfNull(config),
+                        "events" to SdkClient.omitIfNull(events),
+                        "active" to SdkClient.omitIfNull(active),
+                    ),
                 operationId = "reposCreateWebhook",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -178,33 +200,35 @@ internal object ReposCreateWebhookOperation {
 
 internal object ReposGetWebhookOperation {
     /**
-     * Returns a webhook configured in a repository. To get only the webhook `config` properties, see "Get a webhook
-     * configuration for a repository."
+     * Returns a webhook configured in a repository. To get only the webhook `config` properties,
+     * see "Get a webhook configuration for a repository."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposGetWebhook(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Hook {
         return reposGetWebhookWithRawResponse(clientConfig, owner, repo, hookId, options).data
     }
 
-    /** [reposGetWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Hook> {
         return SdkClient.request<Hook>(
             SdkClient.RequestSpec(
@@ -215,7 +239,7 @@ internal object ReposGetWebhookOperation {
                 config = clientConfig,
                 operationId = "reposGetWebhook",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -223,25 +247,25 @@ internal object ReposGetWebhookOperation {
 
 internal object ReposUpdateWebhookOperation {
     /**
-     * Updates a webhook configured in a repository. If you previously had a `secret` set, you must provide the same
-     * `secret` or set a new `secret` or the secret will be removed. If you are only updating individual webhook
-     * `config` properties, use "Update a webhook configuration for a repository."
+     * Updates a webhook configured in a repository. If you previously had a `secret` set, you must
+     * provide the same `secret` or set a new `secret` or the secret will be removed. If you are
+     * only updating individual webhook `config` properties, use "Update a webhook configuration for
+     * a repository."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      * @param config Configuration object of the webhook
-     * @param events Determines what events the hook is triggered for. This replaces
-     *   the entire array of events.
-     * @param addEvents Determines a list of events to be added to the list of events
-     *   that the Hook triggers for.
-     * @param removeEvents Determines a list of events to be removed from the list of
-     *   events that the Hook triggers for.
-     * @param active Determines if notifications are sent when the webhook is
-     *   triggered. Set to `true` to send notifications.
+     * @param events Determines what events the hook is triggered for. This replaces the entire
+     *   array of events.
+     * @param addEvents Determines a list of events to be added to the list of events that the Hook
+     *   triggers for.
+     * @param removeEvents Determines a list of events to be removed from the list of events that
+     *   the Hook triggers for.
+     * @param active Determines if notifications are sent when the webhook is triggered. Set to
+     *   `true` to send notifications.
      */
     suspend fun reposUpdateWebhook(
         clientConfig: ClientConfig,
@@ -253,23 +277,27 @@ internal object ReposUpdateWebhookOperation {
         addEvents: List<String>? = null,
         removeEvents: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Hook {
         return reposUpdateWebhookWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            hookId,
-            config,
-            events,
-            addEvents,
-            removeEvents,
-            active,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                config,
+                events,
+                addEvents,
+                removeEvents,
+                active,
+                options,
+            )
+            .data
     }
 
-    /** [reposUpdateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposUpdateWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposUpdateWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -280,7 +308,7 @@ internal object ReposUpdateWebhookOperation {
         addEvents: List<String>? = null,
         removeEvents: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Hook> {
         return SdkClient.request<Hook>(
             SdkClient.RequestSpec(
@@ -289,16 +317,18 @@ internal object ReposUpdateWebhookOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "config" to SdkClient.omitIfNull(config),
-                    "events" to SdkClient.omitIfNull(events),
-                    "add_events" to SdkClient.omitIfNull(addEvents),
-                    "remove_events" to SdkClient.omitIfNull(removeEvents),
-                    "active" to SdkClient.omitIfNull(active)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "events" to SdkClient.omitIfNull(events),
+                        "add_events" to SdkClient.omitIfNull(addEvents),
+                        "remove_events" to SdkClient.omitIfNull(removeEvents),
+                        "active" to SdkClient.omitIfNull(active),
+                    ),
                 operationId = "reposUpdateWebhook",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -306,33 +336,35 @@ internal object ReposUpdateWebhookOperation {
 
 internal object ReposDeleteWebhookOperation {
     /**
-     * Delete a webhook for an organization. The authenticated user must be a repository owner, or have admin access in
-     * the repository, to delete the webhook.
+     * Delete a webhook for an organization. The authenticated user must be a repository owner, or
+     * have admin access in the repository, to delete the webhook.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposDeleteWebhook(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeleteWebhookWithRawResponse(clientConfig, owner, repo, hookId, options).data
     }
 
-    /** [reposDeleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposDeleteWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -344,7 +376,7 @@ internal object ReposDeleteWebhookOperation {
                 operationId = "reposDeleteWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -352,37 +384,44 @@ internal object ReposDeleteWebhookOperation {
 
 internal object ReposGetWebhookConfigForRepoOperation {
     /**
-     * Returns the webhook configuration for a repository. To get more information about the webhook, including the
-     * `active` state and `events`, use "Get a repository webhook." OAuth app tokens and personal access tokens
-     * (classic) need the `read:repo_hook` or `repo` scope to use this endpoint.
+     * Returns the webhook configuration for a repository. To get more information about the
+     * webhook, including the `active` state and `events`, use "Get a repository webhook." OAuth app
+     * tokens and personal access tokens (classic) need the `read:repo_hook` or `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposGetWebhookConfigForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
-        return reposGetWebhookConfigForRepoWithRawResponse(clientConfig, owner, repo, hookId, options).data
+        return reposGetWebhookConfigForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetWebhookConfigForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetWebhookConfigForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetWebhookConfigForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         return SdkClient.request<WebhookConfig>(
             SdkClient.RequestSpec(
@@ -392,7 +431,7 @@ internal object ReposGetWebhookConfigForRepoOperation {
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/config",
                 config = clientConfig,
                 operationId = "reposGetWebhookConfigForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -400,25 +439,26 @@ internal object ReposGetWebhookConfigForRepoOperation {
 
 internal object ReposUpdateWebhookConfigForRepoOperation {
     /**
-     * Updates the delivery settings for a webhook configured in a repository. Supply the configuration fields you want
-     * to change; use the repository webhook update endpoint to change its active state or subscribed events. OAuth app
-     * tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope.
+     * Updates the delivery settings for a webhook configured in a repository. Supply the
+     * configuration fields you want to change; use the repository webhook update endpoint to change
+     * its active state or subscribed events. OAuth app tokens and personal access tokens (classic)
+     * need the `write:repo_hook` or `repo` scope.
      *
-     * Updates the webhook configuration for a repository. To update more information about the webhook, including the
-     * `active` state and `events`, use "Update a repository webhook." OAuth app tokens and personal access tokens
-     * (classic) need the `write:repo_hook` or `repo` scope to use this endpoint.
+     * Updates the webhook configuration for a repository. To update more information about the
+     * webhook, including the `active` state and `events`, use "Update a repository webhook." OAuth
+     * app tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope to
+     * use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      * @param url The URL to which the payloads will be delivered.
-     * @param contentType The media type used to serialize the payloads. Supported
-     *   values include `json` and `form`. The default is `form`.
-     * @param secret If provided, the `secret` will be used as the `key` to generate
-     *   the HMAC hex digest value for delivery signature headers.
+     * @param contentType The media type used to serialize the payloads. Supported values include
+     *   `json` and `form`. The default is `form`.
+     * @param secret If provided, the `secret` will be used as the `key` to generate the HMAC hex
+     *   digest value for delivery signature headers.
      */
     suspend fun reposUpdateWebhookConfigForRepo(
         clientConfig: ClientConfig,
@@ -429,24 +469,25 @@ internal object ReposUpdateWebhookConfigForRepoOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return reposUpdateWebhookConfigForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            hookId,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateWebhookConfigForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposUpdateWebhookConfigForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposUpdateWebhookConfigForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -457,7 +498,7 @@ internal object ReposUpdateWebhookConfigForRepoOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         if (url != null) {
             Validation.validateUri("url", url)
@@ -470,14 +511,15 @@ internal object ReposUpdateWebhookConfigForRepoOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/config",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "url" to SdkClient.omitIfNull(url),
-                    "content_type" to SdkClient.omitIfNull(contentType),
-                    "secret" to SdkClient.omitIfNull(secret),
-                    "insecure_ssl" to SdkClient.omitIfNull(insecureSsl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "url" to SdkClient.omitIfNull(url),
+                        "content_type" to SdkClient.omitIfNull(contentType),
+                        "secret" to SdkClient.omitIfNull(secret),
+                        "insecure_ssl" to SdkClient.omitIfNull(insecureSsl),
+                    ),
                 operationId = "reposUpdateWebhookConfigForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -487,22 +529,19 @@ internal object ReposListWebhookDeliveriesOperation {
     /**
      * Returns a list of webhook deliveries for a webhook configured in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param cursor Used for pagination: the starting delivery from which the page
-     *   of deliveries is fetched. Refer to the `link` header for the next and previous
-     *   page cursors.
-     * @param status Returns webhook deliveries filtered by delivery outcome
-     *   classification based on `status_code` range. A `status` of `success` returns
-     *   deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
-     *   of `failure` returns deliveries with a `status_code` in the 400-599 range
-     *   (inclusive).
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param cursor Used for pagination: the starting delivery from which the page of deliveries is
+     *   fetched. Refer to the `link` header for the next and previous page cursors.
+     * @param status Returns webhook deliveries filtered by delivery outcome classification based on
+     *   `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the
+     *   200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code`
+     *   in the 400-599 range (inclusive).
      */
     suspend fun reposListWebhookDeliveries(
         clientConfig: ClientConfig,
@@ -512,22 +551,24 @@ internal object ReposListWebhookDeliveriesOperation {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> {
         return reposListWebhookDeliveriesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            hookId,
-            perPage,
-            cursor,
-            status,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposListWebhookDeliveriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -537,7 +578,7 @@ internal object ReposListWebhookDeliveriesOperation {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<HookDeliveryItem>> {
         return SdkClient.request<List<HookDeliveryItem>>(
             SdkClient.RequestSpec(
@@ -546,14 +587,16 @@ internal object ReposListWebhookDeliveriesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/hooks" +
                     "/${SdkClient.encodePathSegment(hookId, name = "hook_id")}/deliveries",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "reposListWebhookDeliveries",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -561,17 +604,17 @@ internal object ReposListWebhookDeliveriesOperation {
 
 internal object ReposGetWebhookDeliveryOperation {
     /**
-     * Retrieves a delivery record for a webhook configured in a repository. Use the repository owner, repository name,
-     * hook ID, and delivery ID to inspect the delivery status, event metadata, and request and response details.
+     * Retrieves a delivery record for a webhook configured in a repository. Use the repository
+     * owner, repository name, hook ID, and delivery ID to inspect the delivery status, event
+     * metadata, and request and response details.
      *
      * Returns a delivery for a webhook configured in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposGetWebhookDelivery(
         clientConfig: ClientConfig,
@@ -579,13 +622,22 @@ internal object ReposGetWebhookDeliveryOperation {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery {
-        return reposGetWebhookDeliveryWithRawResponse(clientConfig, owner, repo, hookId, deliveryId, options).data
+        return reposGetWebhookDeliveryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                deliveryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
@@ -593,7 +645,7 @@ internal object ReposGetWebhookDeliveryOperation {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HookDelivery> {
         return SdkClient.request<HookDelivery>(
             SdkClient.RequestSpec(
@@ -605,7 +657,8 @@ internal object ReposGetWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "reposGetWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -613,18 +666,17 @@ internal object ReposGetWebhookDeliveryOperation {
 
 internal object ReposRedeliverWebhookDeliveryOperation {
     /**
-     * Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use the repository
-     * owner, repository name, hook ID, and delivery ID to identify the delivery to retry. A 202 response confirms that
-     * the redelivery request was accepted.
+     * Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use
+     * the repository owner, repository name, hook ID, and delivery ID to identify the delivery to
+     * retry. A 202 response confirms that the redelivery request was accepted.
      *
      * Redeliver a webhook delivery for a webhook configured in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposRedeliverWebhookDelivery(
         clientConfig: ClientConfig,
@@ -632,14 +684,22 @@ internal object ReposRedeliverWebhookDeliveryOperation {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return reposRedeliverWebhookDeliveryWithRawResponse(clientConfig, owner, repo, hookId, deliveryId, options).data
+        return reposRedeliverWebhookDeliveryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                hookId,
+                deliveryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposRedeliverWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
@@ -647,7 +707,7 @@ internal object ReposRedeliverWebhookDeliveryOperation {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -659,7 +719,8 @@ internal object ReposRedeliverWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "reposRedeliverWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -669,30 +730,32 @@ internal object ReposPingWebhookOperation {
     /**
      * This will trigger a ping event to be sent to the hook.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposPingWebhook(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposPingWebhookWithRawResponse(clientConfig, owner, repo, hookId, options).data
     }
 
-    /** [reposPingWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposPingWebhook], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposPingWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -704,7 +767,7 @@ internal object ReposPingWebhookOperation {
                 operationId = "reposPingWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -712,34 +775,37 @@ internal object ReposPingWebhookOperation {
 
 internal object ReposTestPushWebhookOperation {
     /**
-     * This will trigger the hook with the latest push to the current repository if the hook is subscribed to `push`
-     * events. If the hook is not subscribed to `push` events, the server will respond with 204 but no test POST will be
-     * generated. > \[!NOTE\] > Previously `/repos/:owner/:repo/hooks/:hook_id/test`
+     * This will trigger the hook with the latest push to the current repository if the hook is
+     * subscribed to `push` events. If the hook is not subscribed to `push` events, the server will
+     * respond with 204 but no test POST will be generated. > \[!NOTE\] > Previously
+     * `/repos/:owner/:repo/hooks/:hook_id/test`
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param hookId The unique identifier of the hook. You can find this value in
-     *   the `X-GitHub-Hook-ID` header of a webhook delivery.
+     * @param hookId The unique identifier of the hook. You can find this value in the
+     *   `X-GitHub-Hook-ID` header of a webhook delivery.
      */
     suspend fun reposTestPushWebhook(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposTestPushWebhookWithRawResponse(clientConfig, owner, repo, hookId, options).data
     }
 
-    /** [reposTestPushWebhook], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposTestPushWebhook], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposTestPushWebhookWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -751,7 +817,7 @@ internal object ReposTestPushWebhookOperation {
                 operationId = "reposTestPushWebhook",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

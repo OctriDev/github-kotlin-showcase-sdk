@@ -6,46 +6,64 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum && value == other.value
+        other is SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NO_TEXT_TERMS = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("no_text_terms")
-        @JvmField val QUOTED_TEXT = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("quoted_text")
         @JvmField
-        val NON_ISSUE_TARGET = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("non_issue_target")
+        val NO_TEXT_TERMS =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("no_text_terms")
         @JvmField
-        val OR_BOOLEAN_NOT_SUPPORTED = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("or_boolean_not_supported")
+        val QUOTED_TEXT =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("quoted_text")
         @JvmField
-        val NO_ACCESSIBLE_REPOS = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("no_accessible_repos")
-        @JvmField val SERVER_ERROR = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("server_error")
+        val NON_ISSUE_TARGET =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("non_issue_target")
+        @JvmField
+        val OR_BOOLEAN_NOT_SUPPORTED =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum(
+                "or_boolean_not_supported"
+            )
+        @JvmField
+        val NO_ACCESSIBLE_REPOS =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("no_accessible_repos")
+        @JvmField
+        val SERVER_ERROR =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("server_error")
         @JvmField
         val ONLY_NON_SEMANTIC_FIELDS_REQUESTED =
-            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("only_non_semantic_fields_requested")
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum(
+                "only_non_semantic_fields_requested"
+            )
         @JvmField
-        val SERVICE_UNAVAILABLE = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("service_unavailable")
+        val SERVICE_UNAVAILABLE =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum("service_unavailable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum(value)
+        fun fromValue(value: String) =
+            SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum(value)
     }
 }
 
 /**
  * The type of search that was performed. Possible values are `lexical`, `semantic`, or `hybrid`.
  */
-class SearchIssuesAndPullRequestsResponseSearchTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchIssuesAndPullRequestsResponseSearchTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SearchIssuesAndPullRequestsResponseSearchTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,6 +73,7 @@ class SearchIssuesAndPullRequestsResponseSearchTypeEnum private constructor(
         @JvmField val HYBRID = SearchIssuesAndPullRequestsResponseSearchTypeEnum("hybrid")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchIssuesAndPullRequestsResponseSearchTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchIssuesAndPullRequestsResponseSearchTypeEnum(value)
     }
 }

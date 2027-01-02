@@ -25,22 +25,31 @@ sealed interface WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(
-        @get:JsonValue val value: OffsetDateTime
-    ) : WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt
 
     companion object {
-        fun of(value: Long): WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt = LongValue(value)
-        fun of(value: OffsetDateTime): WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt = DateTimeValue(value)
+        fun of(value: Long): WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt =
+            LongValue(value)
+
+        fun of(value: OffsetDateTime): WebhookPullRequestEnqueuedPullRequestBaseRepoPushedAt =
+            DateTimeValue(value)
     }
 }

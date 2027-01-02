@@ -18,9 +18,9 @@ import dev.octri.showcase.github.SdkResource
 import java.time.LocalDate
 
 /**
- * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If not set, the budget
- * will not expire. Setting to `null` or `0` will remove the expiration date from a budget if set. Only supported for
- * existing user-scoped budgets.
+ * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If
+ * not set, the budget will not expire. Setting to `null` or `0` will remove the expiration date
+ * from a budget if set. Only supported for existing user-scoped budgets.
  */
 @JsonDeserialize(using = BillingUpdateBudgetOrgBodyExpiresAt.Deserializer::class)
 sealed interface BillingUpdateBudgetOrgBodyExpiresAt {
@@ -33,89 +33,82 @@ sealed interface BillingUpdateBudgetOrgBodyExpiresAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
                 else -> DateValue(mapper.convertValue(node, object : TypeReference<LocalDate>() {}))
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DateValue(@get:JsonValue val value: LocalDate) : BillingUpdateBudgetOrgBodyExpiresAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : BillingUpdateBudgetOrgBodyExpiresAt
 
     companion object {
         fun of(value: LocalDate): BillingUpdateBudgetOrgBodyExpiresAt = DateValue(value)
+
         fun of(value: Long): BillingUpdateBudgetOrgBodyExpiresAt = LongValue(value)
     }
 }
 
 data class UpdateBudgetBudgetBudgetAlerting(
     /**
-     * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is always disabled for them.
+     * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is always
+     * disabled for them.
      */
     @JsonProperty("will_alert") val willAlert: Boolean? = null,
     /**
-     * Array of user login names who will receive alerts. Ignored for user-scope as alerting is always disabled for
-     * them.
+     * Array of user login names who will receive alerts. Ignored for user-scope as alerting is
+     * always disabled for them.
      */
-    @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null
+    @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null,
 ) : SdkResource()
 
 data class UpdateBudgetBudget(
-    /**
-     * ID of the budget.
-     */
+    /** ID of the budget. */
     val id: String? = null,
-    /**
-     * The type of scope for the budget
-     */
+    /** The type of scope for the budget */
     @JsonProperty("budget_scope") val budgetScope: UpdateBudgetBudgetBudgetScopeEnum? = null,
-    /**
-     * The name of the entity to apply the budget to
-     */
+    /** The name of the entity to apply the budget to */
     @JsonProperty("budget_entity_name") val budgetEntityName: String? = null,
-    /**
-     * The user login when the budget is scoped to a single user (`user` scope).
-     */
+    /** The user login when the budget is scoped to a single user (`user` scope). */
     val user: String? = null,
     /**
-     * The consumed amount for the specified user within the budget. Only included for `user`-scoped budgets.
+     * The consumed amount for the specified user within the budget. Only included for `user`-scoped
+     * budgets.
      */
     @JsonProperty("consumed_amount") val consumedAmount: Double? = null,
     /**
-     * The budget amount in whole dollars. For license-based products, this represents the number of licenses.
+     * The budget amount in whole dollars. For license-based products, this represents the number of
+     * licenses.
      */
     @JsonProperty("budget_amount") val budgetAmount: Long? = null,
-    /**
-     * Whether to prevent additional spending once the budget is exceeded
-     */
+    /** Whether to prevent additional spending once the budget is exceeded */
     @JsonProperty("prevent_further_usage") val preventFurtherUsage: Boolean? = null,
-    /**
-     * A single product or sku to apply the budget to.
-     */
+    /** A single product or sku to apply the budget to. */
     @JsonProperty("budget_product_sku") val budgetProductSku: String? = null,
-    /**
-     * The type of pricing for the budget
-     */
+    /** The type of pricing for the budget */
     @JsonProperty("budget_type") val budgetType: UpdateBudgetBudgetBudgetTypeEnum? = null,
     @JsonProperty("budget_alerting") val budgetAlerting: UpdateBudgetBudgetBudgetAlerting? = null,
     /**
-     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If not provided,
-     * the budget will not expire. Only supported for budgets with `budget_scope` of `user`
+     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are
+     * accepted. If not provided, the budget will not expire. Only supported for budgets with
+     * `budget_scope` of `user`
      */
-    @JsonProperty("expires_at") val expiresAt: LocalDate? = null
+    @JsonProperty("expires_at") val expiresAt: LocalDate? = null,
 ) : SdkResource()
 
-/**
- * The type of scope for the budget
- */
-class UpdateBudgetBudgetBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateBudgetBudgetBudgetScopeEnum && value == other.value
+/** The type of scope for the budget */
+class UpdateBudgetBudgetBudgetScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateBudgetBudgetBudgetScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -125,22 +118,23 @@ class UpdateBudgetBudgetBudgetScopeEnum private constructor(
         @JvmField val REPOSITORY = UpdateBudgetBudgetBudgetScopeEnum("repository")
         @JvmField val COST_CENTER = UpdateBudgetBudgetBudgetScopeEnum("cost_center")
         @JvmField val MULTI_USER_CUSTOMER = UpdateBudgetBudgetBudgetScopeEnum("multi_user_customer")
-        @JvmField val MULTI_USER_COST_CENTER = UpdateBudgetBudgetBudgetScopeEnum("multi_user_cost_center")
+        @JvmField
+        val MULTI_USER_COST_CENTER = UpdateBudgetBudgetBudgetScopeEnum("multi_user_cost_center")
         @JvmField val USER = UpdateBudgetBudgetBudgetScopeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateBudgetBudgetBudgetScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateBudgetBudgetBudgetScopeEnum(value)
     }
 }
 
-/**
- * The type of pricing for the budget
- */
-class UpdateBudgetBudgetBudgetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateBudgetBudgetBudgetTypeEnum && value == other.value
+/** The type of pricing for the budget */
+class UpdateBudgetBudgetBudgetTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateBudgetBudgetBudgetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,14 +143,13 @@ class UpdateBudgetBudgetBudgetTypeEnum private constructor(
         @JvmField val SKUPRICING = UpdateBudgetBudgetBudgetTypeEnum("SkuPricing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateBudgetBudgetBudgetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateBudgetBudgetBudgetTypeEnum(value)
     }
 }
 
 data class UpdateBudget(
-    /**
-     * A message indicating the result of the update operation
-     */
+    /** A message indicating the result of the update operation */
     val message: String,
-    val budget: UpdateBudgetBudget
+    val budget: UpdateBudgetBudget,
 ) : SdkResource()

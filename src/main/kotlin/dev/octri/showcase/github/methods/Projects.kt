@@ -32,34 +32,28 @@ import dev.octri.showcase.github.models.ProjectsV2View
 
 object Projects {
     data class ProjectsUpdateItemForOrgFieldsItem(
-        /**
-         * The ID of the project field to update.
-         */
+        /** The ID of the project field to update. */
         val id: Long,
         /**
-         * The new value for the field: - For text, number, and date fields, provide the new value directly. - For
-         * single select and iteration fields, provide the ID of the option or iteration. - To clear the field, set this
-         * to null.
+         * The new value for the field: - For text, number, and date fields, provide the new value
+         * directly. - For single select and iteration fields, provide the ID of the option or
+         * iteration. - To clear the field, set this to null.
          */
-        @get:JsonInclude val value: ProjectsUpdateItemForOrgBodyFieldsItemValue?
+        @get:JsonInclude val value: ProjectsUpdateItemForOrgBodyFieldsItemValue?,
     ) : SdkResource()
 
     data class ProjectsUpdateItemForUserFieldsItem(
-        /**
-         * The ID of the project field to update.
-         */
+        /** The ID of the project field to update. */
         val id: Long,
         /**
-         * The new value for the field: - For text, number, and date fields, provide the new value directly. - For
-         * single select and iteration fields, provide the ID of the option or iteration. - To clear the field, set this
-         * to null.
+         * The new value for the field: - For text, number, and date fields, provide the new value
+         * directly. - For single select and iteration fields, provide the ID of the option or
+         * iteration. - To clear the field, set this to null.
          */
-        @get:JsonInclude val value: ProjectsUpdateItemForUserBodyFieldsItemValue?
+        @get:JsonInclude val value: ProjectsUpdateItemForUserBodyFieldsItemValue?,
     ) : SdkResource()
 
-    /**
-     * List all projects owned by a specific organization accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific organization accessible by the authenticated user. */
     suspend fun projectsListForOrg(
         clientConfig: ClientConfig,
         org: String,
@@ -67,7 +61,7 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> =
         dev.octri.showcase.github.methods.ProjectsListForOrgOperation.projectsListForOrg(
             clientConfig,
@@ -79,9 +73,7 @@ object Projects {
             options,
         )
 
-    /**
-     * List all projects owned by a specific organization accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific organization accessible by the authenticated user. */
     suspend fun projectsListForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -89,27 +81,29 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2>> =
-        dev.octri.showcase.github.methods.ProjectsListForOrgOperation.projectsListForOrgWithRawResponse(
-            clientConfig,
-            org,
-            q,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListForOrgOperation
+            .projectsListForOrgWithRawResponse(
+                clientConfig,
+                org,
+                q,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
     /**
-     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
-     * organization and project. The response includes project details such as its title, owner, visibility, and state.
+     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to
+     * identify the organization and project. The response includes project details such as its
+     * title, owner, visibility, and state.
      */
     suspend fun projectsGetForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2 =
         dev.octri.showcase.github.methods.ProjectsGetForOrgOperation.projectsGetForOrg(
             clientConfig,
@@ -119,65 +113,63 @@ object Projects {
         )
 
     /**
-     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
-     * organization and project. The response includes project details such as its title, owner, visibility, and state.
+     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to
+     * identify the organization and project. The response includes project details such as its
+     * title, owner, visibility, and state.
      */
     suspend fun projectsGetForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2> =
-        dev.octri.showcase.github.methods.ProjectsGetForOrgOperation.projectsGetForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetForOrgOperation
+            .projectsGetForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                options,
+            )
 
-    /**
-     * Create draft issue item for the specified organization owned project.
-     */
+    /** Create draft issue item for the specified organization owned project. */
     suspend fun projectsCreateDraftItemForOrg(
         clientConfig: ClientConfig,
         org: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple =
-        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForOrgOperation.projectsCreateDraftItemForOrg(
-            clientConfig,
-            org,
-            projectNumber,
-            title,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForOrgOperation
+            .projectsCreateDraftItemForOrg(
+                clientConfig,
+                org,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
 
-    /**
-     * Create draft issue item for the specified organization owned project.
-     */
+    /** Create draft issue item for the specified organization owned project. */
     suspend fun projectsCreateDraftItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> =
-        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForOrgOperation.projectsCreateDraftItemForOrgWithRawResponse(
-            clientConfig,
-            org,
-            projectNumber,
-            title,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForOrgOperation
+            .projectsCreateDraftItemForOrgWithRawResponse(
+                clientConfig,
+                org,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
 
-    /**
-     * List all fields for a specific organization-owned project.
-     */
+    /** List all fields for a specific organization-owned project. */
     suspend fun projectsListFieldsForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -185,21 +177,20 @@ object Projects {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsListFieldsForOrgOperation.projectsListFieldsForOrg(
-            clientConfig,
-            projectNumber,
-            org,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListFieldsForOrgOperation
+            .projectsListFieldsForOrg(
+                clientConfig,
+                projectNumber,
+                org,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
-    /**
-     * List all fields for a specific organization-owned project.
-     */
+    /** List all fields for a specific organization-owned project. */
     suspend fun projectsListFieldsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -207,29 +198,30 @@ object Projects {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2Field>> =
-        dev.octri.showcase.github.methods.ProjectsListFieldsForOrgOperation.projectsListFieldsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListFieldsForOrgOperation
+            .projectsListFieldsForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
     /**
-     * Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-     * such as an issue field reference or a named field with its data type. A single-select field configuration
-     * includes its available options.
+     * Creates a field in an organization-owned project. Supply a request body matching a supported
+     * field configuration, such as an issue field reference or a named field with its data type. A
+     * single-select field configuration includes its available options.
      */
     suspend fun projectsAddFieldForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         body: ProjectsAddFieldForOrgBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field =
         dev.octri.showcase.github.methods.ProjectsAddFieldForOrgOperation.projectsAddFieldForOrg(
             clientConfig,
@@ -240,34 +232,33 @@ object Projects {
         )
 
     /**
-     * Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-     * such as an issue field reference or a named field with its data type. A single-select field configuration
-     * includes its available options.
+     * Creates a field in an organization-owned project. Supply a request body matching a supported
+     * field configuration, such as an issue field reference or a named field with its data type. A
+     * single-select field configuration includes its available options.
      */
     suspend fun projectsAddFieldForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         body: ProjectsAddFieldForOrgBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsAddFieldForOrgOperation.projectsAddFieldForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsAddFieldForOrgOperation
+            .projectsAddFieldForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                body,
+                options,
+            )
 
-    /**
-     * Get a specific field for an organization-owned project.
-     */
+    /** Get a specific field for an organization-owned project. */
     suspend fun projectsGetFieldForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field =
         dev.octri.showcase.github.methods.ProjectsGetFieldForOrgOperation.projectsGetFieldForOrg(
             clientConfig,
@@ -277,26 +268,26 @@ object Projects {
             options,
         )
 
-    /**
-     * Get a specific field for an organization-owned project.
-     */
+    /** Get a specific field for an organization-owned project. */
     suspend fun projectsGetFieldForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsGetFieldForOrgOperation.projectsGetFieldForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            fieldId,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetFieldForOrgOperation
+            .projectsGetFieldForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                fieldId,
+                org,
+                options,
+            )
 
     /**
-     * List all items for a specific organization-owned project accessible by the authenticated user.
+     * List all items for a specific organization-owned project accessible by the authenticated
+     * user.
      */
     suspend fun projectsListItemsForOrg(
         clientConfig: ClientConfig,
@@ -307,7 +298,7 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> =
         dev.octri.showcase.github.methods.ProjectsListItemsForOrgOperation.projectsListItemsForOrg(
             clientConfig,
@@ -322,7 +313,8 @@ object Projects {
         )
 
     /**
-     * List all items for a specific organization-owned project accessible by the authenticated user.
+     * List all items for a specific organization-owned project accessible by the authenticated
+     * user.
      */
     suspend fun projectsListItemsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -333,23 +325,22 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> =
-        dev.octri.showcase.github.methods.ProjectsListItemsForOrgOperation.projectsListItemsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            q,
-            fields,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListItemsForOrgOperation
+            .projectsListItemsForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                q,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
-    /**
-     * Add an issue or pull request item to the specified organization owned project.
-     */
+    /** Add an issue or pull request item to the specified organization owned project. */
     suspend fun projectsAddItemForOrg(
         clientConfig: ClientConfig,
         org: String,
@@ -359,7 +350,7 @@ object Projects {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple =
         dev.octri.showcase.github.methods.ProjectsAddItemForOrgOperation.projectsAddItemForOrg(
             clientConfig,
@@ -373,9 +364,7 @@ object Projects {
             options,
         )
 
-    /**
-     * Add an issue or pull request item to the specified organization owned project.
-     */
+    /** Add an issue or pull request item to the specified organization owned project. */
     suspend fun projectsAddItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -385,30 +374,29 @@ object Projects {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> =
-        dev.octri.showcase.github.methods.ProjectsAddItemForOrgOperation.projectsAddItemForOrgWithRawResponse(
-            clientConfig,
-            org,
-            projectNumber,
-            type,
-            id,
-            owner,
-            repo,
-            number,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsAddItemForOrgOperation
+            .projectsAddItemForOrgWithRawResponse(
+                clientConfig,
+                org,
+                projectNumber,
+                type,
+                id,
+                owner,
+                repo,
+                number,
+                options,
+            )
 
-    /**
-     * Get a specific item from an organization-owned project.
-     */
+    /** Get a specific item from an organization-owned project. */
     suspend fun projectsGetOrgItem(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: ProjectsGetOrgItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent =
         dev.octri.showcase.github.methods.ProjectsGetOrgItemOperation.projectsGetOrgItem(
             clientConfig,
@@ -419,105 +407,100 @@ object Projects {
             options,
         )
 
-    /**
-     * Get a specific item from an organization-owned project.
-     */
+    /** Get a specific item from an organization-owned project. */
     suspend fun projectsGetOrgItemWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: ProjectsGetOrgItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsGetOrgItemOperation.projectsGetOrgItemWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetOrgItemOperation
+            .projectsGetOrgItemWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                fields,
+                options,
+            )
 
-    /**
-     * Update a specific item in an organization-owned project.
-     */
+    /** Update a specific item in an organization-owned project. */
     suspend fun projectsUpdateItemForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: List<ProjectsUpdateItemForOrgFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent =
-        dev.octri.showcase.github.methods.ProjectsUpdateItemForOrgOperation.projectsUpdateItemForOrg(
-            clientConfig,
-            projectNumber,
-            org,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsUpdateItemForOrgOperation
+            .projectsUpdateItemForOrg(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                fields,
+                options,
+            )
 
-    /**
-     * Update a specific item in an organization-owned project.
-     */
+    /** Update a specific item in an organization-owned project. */
     suspend fun projectsUpdateItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: List<ProjectsUpdateItemForOrgFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsUpdateItemForOrgOperation.projectsUpdateItemForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsUpdateItemForOrgOperation
+            .projectsUpdateItemForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                fields,
+                options,
+            )
 
-    /**
-     * Delete a specific item from an organization-owned project.
-     */
+    /** Delete a specific item from an organization-owned project. */
     suspend fun projectsDeleteItemForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ProjectsDeleteItemForOrgOperation.projectsDeleteItemForOrg(
-            clientConfig,
-            projectNumber,
-            org,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsDeleteItemForOrgOperation
+            .projectsDeleteItemForOrg(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                options,
+            )
 
-    /**
-     * Delete a specific item from an organization-owned project.
-     */
+    /** Delete a specific item from an organization-owned project. */
     suspend fun projectsDeleteItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ProjectsDeleteItemForOrgOperation.projectsDeleteItemForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsDeleteItemForOrgOperation
+            .projectsDeleteItemForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                options,
+            )
 
     /**
-     * Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-     * displayed and filtered.
+     * Create a new view in an organization-owned project. Views allow you to customize how items in
+     * a project are displayed and filtered.
      */
     suspend fun projectsCreateViewForOrg(
         clientConfig: ClientConfig,
@@ -530,25 +513,26 @@ object Projects {
         sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View =
-        dev.octri.showcase.github.methods.ProjectsCreateViewForOrgOperation.projectsCreateViewForOrg(
-            clientConfig,
-            org,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateViewForOrgOperation
+            .projectsCreateViewForOrg(
+                clientConfig,
+                org,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
 
     /**
-     * Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-     * displayed and filtered.
+     * Create a new view in an organization-owned project. Views allow you to customize how items in
+     * a project are displayed and filtered.
      */
     suspend fun projectsCreateViewForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -561,25 +545,24 @@ object Projects {
         sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2View> =
-        dev.octri.showcase.github.methods.ProjectsCreateViewForOrgOperation.projectsCreateViewForOrgWithRawResponse(
-            clientConfig,
-            org,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateViewForOrgOperation
+            .projectsCreateViewForOrgWithRawResponse(
+                clientConfig,
+                org,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
 
-    /**
-     * List items in an organization project with the saved view's filter applied.
-     */
+    /** List items in an organization project with the saved view's filter applied. */
     suspend fun projectsListViewItemsForOrg(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -589,23 +572,22 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsListViewItemsForOrgOperation.projectsListViewItemsForOrg(
-            clientConfig,
-            projectNumber,
-            org,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListViewItemsForOrgOperation
+            .projectsListViewItemsForOrg(
+                clientConfig,
+                projectNumber,
+                org,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
-    /**
-     * List items in an organization project with the saved view's filter applied.
-     */
+    /** List items in an organization project with the saved view's filter applied. */
     suspend fun projectsListViewItemsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -615,63 +597,62 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> =
-        dev.octri.showcase.github.methods.ProjectsListViewItemsForOrgOperation.projectsListViewItemsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListViewItemsForOrgOperation
+            .projectsListViewItemsForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
-    /**
-     * Create draft issue item for the specified user owned project.
-     */
+    /** Create draft issue item for the specified user owned project. */
     suspend fun projectsCreateDraftItemForAuthenticatedUser(
         clientConfig: ClientConfig,
         userId: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple =
-        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForAuthenticatedUserOperation.projectsCreateDraftItemForAuthenticatedUser(
-            clientConfig,
-            userId,
-            projectNumber,
-            title,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForAuthenticatedUserOperation
+            .projectsCreateDraftItemForAuthenticatedUser(
+                clientConfig,
+                userId,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
 
-    /**
-     * Create draft issue item for the specified user owned project.
-     */
+    /** Create draft issue item for the specified user owned project. */
     suspend fun projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> =
-        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForAuthenticatedUserOperation.projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            userId,
-            projectNumber,
-            title,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateDraftItemForAuthenticatedUserOperation
+            .projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                userId,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
 
     /**
-     * Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-     * filtered.
+     * Create a new view in a user-owned project. Views allow you to customize how items in a
+     * project are displayed and filtered.
      */
     suspend fun projectsCreateViewForUser(
         clientConfig: ClientConfig,
@@ -684,25 +665,26 @@ object Projects {
         sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View =
-        dev.octri.showcase.github.methods.ProjectsCreateViewForUserOperation.projectsCreateViewForUser(
-            clientConfig,
-            userId,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateViewForUserOperation
+            .projectsCreateViewForUser(
+                clientConfig,
+                userId,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
 
     /**
-     * Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-     * filtered.
+     * Create a new view in a user-owned project. Views allow you to customize how items in a
+     * project are displayed and filtered.
      */
     suspend fun projectsCreateViewForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -715,25 +697,24 @@ object Projects {
         sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2View> =
-        dev.octri.showcase.github.methods.ProjectsCreateViewForUserOperation.projectsCreateViewForUserWithRawResponse(
-            clientConfig,
-            userId,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsCreateViewForUserOperation
+            .projectsCreateViewForUserWithRawResponse(
+                clientConfig,
+                userId,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
 
-    /**
-     * List all projects owned by a specific user accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific user accessible by the authenticated user. */
     suspend fun projectsListForUser(
         clientConfig: ClientConfig,
         username: String,
@@ -741,7 +722,7 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> =
         dev.octri.showcase.github.methods.ProjectsListForUserOperation.projectsListForUser(
             clientConfig,
@@ -753,9 +734,7 @@ object Projects {
             options,
         )
 
-    /**
-     * List all projects owned by a specific user accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific user accessible by the authenticated user. */
     suspend fun projectsListForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
@@ -763,27 +742,29 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2>> =
-        dev.octri.showcase.github.methods.ProjectsListForUserOperation.projectsListForUserWithRawResponse(
-            clientConfig,
-            username,
-            q,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListForUserOperation
+            .projectsListForUserWithRawResponse(
+                clientConfig,
+                username,
+                q,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
     /**
-     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-     * the user and project; the response includes project metadata and ownership details.
+     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and
+     * `project_number` to identify the user and project; the response includes project metadata and
+     * ownership details.
      */
     suspend fun projectsGetForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2 =
         dev.octri.showcase.github.methods.ProjectsGetForUserOperation.projectsGetForUser(
             clientConfig,
@@ -793,25 +774,25 @@ object Projects {
         )
 
     /**
-     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-     * the user and project; the response includes project metadata and ownership details.
+     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and
+     * `project_number` to identify the user and project; the response includes project metadata and
+     * ownership details.
      */
     suspend fun projectsGetForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2> =
-        dev.octri.showcase.github.methods.ProjectsGetForUserOperation.projectsGetForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetForUserOperation
+            .projectsGetForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                options,
+            )
 
-    /**
-     * List all fields for a specific user-owned project.
-     */
+    /** List all fields for a specific user-owned project. */
     suspend fun projectsListFieldsForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -819,21 +800,20 @@ object Projects {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsListFieldsForUserOperation.projectsListFieldsForUser(
-            clientConfig,
-            projectNumber,
-            username,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListFieldsForUserOperation
+            .projectsListFieldsForUser(
+                clientConfig,
+                projectNumber,
+                username,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
-    /**
-     * List all fields for a specific user-owned project.
-     */
+    /** List all fields for a specific user-owned project. */
     suspend fun projectsListFieldsForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -841,29 +821,30 @@ object Projects {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2Field>> =
-        dev.octri.showcase.github.methods.ProjectsListFieldsForUserOperation.projectsListFieldsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListFieldsForUserOperation
+            .projectsListFieldsForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
     /**
-     * Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
-     * single_select, or iteration and provide the configuration required for that type. A 201 response returns the
-     * created field, including its identifier and project URL.
+     * Creates a field in a project owned by the specified user. Choose a `data_type` of text,
+     * number, date, single_select, or iteration and provide the configuration required for that
+     * type. A 201 response returns the created field, including its identifier and project URL.
      */
     suspend fun projectsAddFieldForUser(
         clientConfig: ClientConfig,
         username: String,
         projectNumber: Long,
         body: ProjectsAddFieldForUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field =
         dev.octri.showcase.github.methods.ProjectsAddFieldForUserOperation.projectsAddFieldForUser(
             clientConfig,
@@ -874,36 +855,37 @@ object Projects {
         )
 
     /**
-     * Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
-     * single_select, or iteration and provide the configuration required for that type. A 201 response returns the
-     * created field, including its identifier and project URL.
+     * Creates a field in a project owned by the specified user. Choose a `data_type` of text,
+     * number, date, single_select, or iteration and provide the configuration required for that
+     * type. A 201 response returns the created field, including its identifier and project URL.
      */
     suspend fun projectsAddFieldForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         projectNumber: Long,
         body: ProjectsAddFieldForUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsAddFieldForUserOperation.projectsAddFieldForUserWithRawResponse(
-            clientConfig,
-            username,
-            projectNumber,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsAddFieldForUserOperation
+            .projectsAddFieldForUserWithRawResponse(
+                clientConfig,
+                username,
+                projectNumber,
+                body,
+                options,
+            )
 
     /**
-     * Retrieves a specific field from a project owned by the specified user. Use the project number and field
-     * identifier to select the field to inspect. The response includes the field's name, data type, project URL, and
-     * any field configuration.
+     * Retrieves a specific field from a project owned by the specified user. Use the project number
+     * and field identifier to select the field to inspect. The response includes the field's name,
+     * data type, project URL, and any field configuration.
      */
     suspend fun projectsGetFieldForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field =
         dev.octri.showcase.github.methods.ProjectsGetFieldForUserOperation.projectsGetFieldForUser(
             clientConfig,
@@ -914,28 +896,27 @@ object Projects {
         )
 
     /**
-     * Retrieves a specific field from a project owned by the specified user. Use the project number and field
-     * identifier to select the field to inspect. The response includes the field's name, data type, project URL, and
-     * any field configuration.
+     * Retrieves a specific field from a project owned by the specified user. Use the project number
+     * and field identifier to select the field to inspect. The response includes the field's name,
+     * data type, project URL, and any field configuration.
      */
     suspend fun projectsGetFieldForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> =
-        dev.octri.showcase.github.methods.ProjectsGetFieldForUserOperation.projectsGetFieldForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            fieldId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetFieldForUserOperation
+            .projectsGetFieldForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                fieldId,
+                username,
+                options,
+            )
 
-    /**
-     * List all items for a specific user-owned project accessible by the authenticated user.
-     */
+    /** List all items for a specific user-owned project accessible by the authenticated user. */
     suspend fun projectsListItemsForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -945,23 +926,22 @@ object Projects {
         perPage: Long? = null,
         q: String? = null,
         fields: ProjectsListItemsForUserFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsListItemsForUserOperation.projectsListItemsForUser(
-            clientConfig,
-            projectNumber,
-            username,
-            before,
-            after,
-            perPage,
-            q,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListItemsForUserOperation
+            .projectsListItemsForUser(
+                clientConfig,
+                projectNumber,
+                username,
+                before,
+                after,
+                perPage,
+                q,
+                fields,
+                options,
+            )
 
-    /**
-     * List all items for a specific user-owned project accessible by the authenticated user.
-     */
+    /** List all items for a specific user-owned project accessible by the authenticated user. */
     suspend fun projectsListItemsForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -971,23 +951,22 @@ object Projects {
         perPage: Long? = null,
         q: String? = null,
         fields: ProjectsListItemsForUserFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> =
-        dev.octri.showcase.github.methods.ProjectsListItemsForUserOperation.projectsListItemsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            before,
-            after,
-            perPage,
-            q,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListItemsForUserOperation
+            .projectsListItemsForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                before,
+                after,
+                perPage,
+                q,
+                fields,
+                options,
+            )
 
-    /**
-     * Add an issue or pull request item to the specified user owned project.
-     */
+    /** Add an issue or pull request item to the specified user owned project. */
     suspend fun projectsAddItemForUser(
         clientConfig: ClientConfig,
         username: String,
@@ -997,7 +976,7 @@ object Projects {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple =
         dev.octri.showcase.github.methods.ProjectsAddItemForUserOperation.projectsAddItemForUser(
             clientConfig,
@@ -1011,9 +990,7 @@ object Projects {
             options,
         )
 
-    /**
-     * Add an issue or pull request item to the specified user owned project.
-     */
+    /** Add an issue or pull request item to the specified user owned project. */
     suspend fun projectsAddItemForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
@@ -1023,24 +1000,25 @@ object Projects {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> =
-        dev.octri.showcase.github.methods.ProjectsAddItemForUserOperation.projectsAddItemForUserWithRawResponse(
-            clientConfig,
-            username,
-            projectNumber,
-            type,
-            id,
-            owner,
-            repo,
-            number,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsAddItemForUserOperation
+            .projectsAddItemForUserWithRawResponse(
+                clientConfig,
+                username,
+                projectNumber,
+                type,
+                id,
+                owner,
+                repo,
+                number,
+                options,
+            )
 
     /**
-     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-     * values; when omitted, the response includes the title field. The item response also identifies its content type
-     * and includes item and project details.
+     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit
+     * the returned field values; when omitted, the response includes the title field. The item
+     * response also identifies its content type and includes item and project details.
      */
     suspend fun projectsGetUserItem(
         clientConfig: ClientConfig,
@@ -1048,7 +1026,7 @@ object Projects {
         username: String,
         itemId: Long,
         fields: ProjectsGetUserItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent =
         dev.octri.showcase.github.methods.ProjectsGetUserItemOperation.projectsGetUserItem(
             clientConfig,
@@ -1060,9 +1038,9 @@ object Projects {
         )
 
     /**
-     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-     * values; when omitted, the response includes the title field. The item response also identifies its content type
-     * and includes item and project details.
+     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit
+     * the returned field values; when omitted, the response includes the title field. The item
+     * response also identifies its content type and includes item and project details.
      */
     suspend fun projectsGetUserItemWithRawResponse(
         clientConfig: ClientConfig,
@@ -1070,21 +1048,22 @@ object Projects {
         username: String,
         itemId: Long,
         fields: ProjectsGetUserItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsGetUserItemOperation.projectsGetUserItemWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsGetUserItemOperation
+            .projectsGetUserItemWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                fields,
+                options,
+            )
 
     /**
-     * Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-     * values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-     * returns the updated project item.
+     * Updates field values on a specific item in a project owned by the specified user. Supply the
+     * field IDs and new values in `fields`; only text, number, date, single-select, and iteration
+     * fields are supported. A 200 response returns the updated project item.
      */
     suspend fun projectsUpdateItemForUser(
         clientConfig: ClientConfig,
@@ -1092,21 +1071,22 @@ object Projects {
         username: String,
         itemId: Long,
         fields: List<ProjectsUpdateItemForUserFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent =
-        dev.octri.showcase.github.methods.ProjectsUpdateItemForUserOperation.projectsUpdateItemForUser(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsUpdateItemForUserOperation
+            .projectsUpdateItemForUser(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                fields,
+                options,
+            )
 
     /**
-     * Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-     * values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-     * returns the updated project item.
+     * Updates field values on a specific item in a project owned by the specified user. Supply the
+     * field IDs and new values in `fields`; only text, number, date, single-select, and iteration
+     * fields are supported. A 200 response returns the updated project item.
      */
     suspend fun projectsUpdateItemForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1114,58 +1094,61 @@ object Projects {
         username: String,
         itemId: Long,
         fields: List<ProjectsUpdateItemForUserFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsUpdateItemForUserOperation.projectsUpdateItemForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            fields,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsUpdateItemForUserOperation
+            .projectsUpdateItemForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                fields,
+                options,
+            )
 
     /**
-     * Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-     * item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+     * Deletes a specific item from a project owned by the specified user. Provide the project
+     * number, user handle, and item identifier to select the item to remove. A 204 response
+     * confirms the deletion and contains no response body.
      */
     suspend fun projectsDeleteItemForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ProjectsDeleteItemForUserOperation.projectsDeleteItemForUser(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsDeleteItemForUserOperation
+            .projectsDeleteItemForUser(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                options,
+            )
 
     /**
-     * Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-     * item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+     * Deletes a specific item from a project owned by the specified user. Provide the project
+     * number, user handle, and item identifier to select the item to remove. A 204 response
+     * confirms the deletion and contains no response body.
      */
     suspend fun projectsDeleteItemForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         username: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ProjectsDeleteItemForUserOperation.projectsDeleteItemForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            itemId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsDeleteItemForUserOperation
+            .projectsDeleteItemForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                itemId,
+                options,
+            )
 
-    /**
-     * List items in a user project with the saved view's filter applied.
-     */
+    /** List items in a user project with the saved view's filter applied. */
     suspend fun projectsListViewItemsForUser(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -1175,23 +1158,22 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> =
-        dev.octri.showcase.github.methods.ProjectsListViewItemsForUserOperation.projectsListViewItemsForUser(
-            clientConfig,
-            projectNumber,
-            username,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListViewItemsForUserOperation
+            .projectsListViewItemsForUser(
+                clientConfig,
+                projectNumber,
+                username,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
 
-    /**
-     * List items in a user project with the saved view's filter applied.
-     */
+    /** List items in a user project with the saved view's filter applied. */
     suspend fun projectsListViewItemsForUserWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
@@ -1201,17 +1183,18 @@ object Projects {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> =
-        dev.octri.showcase.github.methods.ProjectsListViewItemsForUserOperation.projectsListViewItemsForUserWithRawResponse(
-            clientConfig,
-            projectNumber,
-            username,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.ProjectsListViewItemsForUserOperation
+            .projectsListViewItemsForUserWithRawResponse(
+                clientConfig,
+                projectNumber,
+                username,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
 }

@@ -9,9 +9,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-data class WebhookPageBuildBuildError(
-    @get:JsonInclude val message: String?
-) : SdkResource()
+data class WebhookPageBuildBuildError(@get:JsonInclude val message: String?) : SdkResource()
 
 data class WebhookPageBuildBuildPusher(
     val id: Long,
@@ -35,14 +33,15 @@ data class WebhookPageBuildBuildPusher(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPageBuildBuildPusherTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPageBuildBuildPusherTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookPageBuildBuildPusherTypeEnum && value == other.value
+class WebhookPageBuildBuildPusherTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPageBuildBuildPusherTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,13 +51,12 @@ class WebhookPageBuildBuildPusherTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookPageBuildBuildPusherTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPageBuildBuildPusherTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPageBuildBuildPusherTypeEnum(value)
     }
 }
 
-/**
- * The List GitHub Pages builds itself.
- */
+/** The List GitHub Pages builds itself. */
 data class WebhookPageBuildBuild(
     @get:JsonInclude val commit: String?,
     @JsonProperty("created_at") val createdAt: String,
@@ -67,38 +65,36 @@ data class WebhookPageBuildBuild(
     @get:JsonInclude val pusher: WebhookPageBuildBuildPusher?,
     val status: String,
     @JsonProperty("updated_at") val updatedAt: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookPageBuild(
-    /**
-     * The List GitHub Pages builds itself.
-     */
+    /** The List GitHub Pages builds itself. */
     val build: WebhookPageBuildBuild,
     val id: Long,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()

@@ -42,32 +42,33 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListOperation {
     /**
-     * Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-     * and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-     * `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-     * and use the pull requests endpoint to retrieve a pull request ID.
+     * Lists issues assigned to the authenticated user across repositories the user can access,
+     * including owned, member, and organization repositories. Use `filter`, `state`, and `labels`
+     * to narrow the results, and use `page` and `per_page` to paginate the results. Responses can
+     * include pull requests; identify them by the `pull_request` key, and use the pull requests
+     * endpoint to retrieve a pull request ID.
      *
-     * List issues assigned to the authenticated user across all visible repositories including owned repositories,
-     * member repositories, and organization repositories. You can use the `filter` query parameter to fetch issues that
-     * are not necessarily assigned to you. > !NOTE] > GitHub's REST API considers every pull request an issue, but not
-     * every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in
-     * the response. You can identify…
+     * List issues assigned to the authenticated user across all visible repositories including
+     * owned repositories, member repositories, and organization repositories. You can use the
+     * `filter` query parameter to fetch issues that are not necessarily assigned to you. > !NOTE] >
+     * GitHub's REST API considers every pull request an issue, but not every issue is a pull
+     * request. For this reason, "Issues" endpoints may return both issues and pull requests in the
+     * response. You can identify…
      *
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesList(
         clientConfig: ClientConfig,
@@ -83,27 +84,31 @@ internal object IssuesListOperation {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListWithRawResponse(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            collab,
-            orgs,
-            owned,
-            pulls,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                collab,
+                orgs,
+                owned,
+                pulls,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesListWithRawResponse(
         clientConfig: ClientConfig,
         filter: IssuesListFilter? = null,
@@ -118,7 +123,7 @@ internal object IssuesListOperation {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -129,54 +134,57 @@ internal object IssuesListOperation {
                 "GET",
                 "/issues",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "state" to SdkClient.queryValue(state),
-                    "labels" to SdkClient.queryValue(labels),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "collab" to SdkClient.queryValue(collab),
-                    "orgs" to SdkClient.queryValue(orgs),
-                    "owned" to SdkClient.queryValue(owned),
-                    "pulls" to SdkClient.queryValue(pulls),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "state" to SdkClient.queryValue(state),
+                        "labels" to SdkClient.queryValue(labels),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "collab" to SdkClient.queryValue(collab),
+                        "orgs" to SdkClient.queryValue(orgs),
+                        "owned" to SdkClient.queryValue(owned),
+                        "pulls" to SdkClient.queryValue(pulls),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesList",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-     * and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-     * `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-     * and use the pull requests endpoint to retrieve a pull request ID.
+     * Lists issues assigned to the authenticated user across repositories the user can access,
+     * including owned, member, and organization repositories. Use `filter`, `state`, and `labels`
+     * to narrow the results, and use `page` and `per_page` to paginate the results. Responses can
+     * include pull requests; identify them by the `pull_request` key, and use the pull requests
+     * endpoint to retrieve a pull request ID.
      *
-     * List issues assigned to the authenticated user across all visible repositories including owned repositories,
-     * member repositories, and organization repositories. You can use the `filter` query parameter to fetch issues that
-     * are not necessarily assigned to you. > !NOTE] > GitHub's REST API considers every pull request an issue, but not
-     * every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in
-     * the response. You can identify…
+     * List issues assigned to the authenticated user across all visible repositories including
+     * owned repositories, member repositories, and organization repositories. You can use the
+     * `filter` query parameter to fetch issues that are not necessarily assigned to you. > !NOTE] >
+     * GitHub's REST API considers every pull request an issue, but not every issue is a pull
+     * request. For this reason, "Issues" endpoints may return both issues and pull requests in the
+     * response. You can identify…
      *
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListPaginated(
         clientConfig: ClientConfig,
@@ -192,7 +200,7 @@ internal object IssuesListOperation {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         sdkItems(
             issuesListPages(
@@ -209,7 +217,7 @@ internal object IssuesListOperation {
                 pulls,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -228,56 +236,58 @@ internal object IssuesListOperation {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesList(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            collab,
-            orgs,
-            owned,
-            pulls,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesList(
+                    clientConfig,
+                    filter,
+                    state,
+                    labels,
+                    sort,
+                    direction,
+                    since,
+                    collab,
+                    orgs,
+                    owned,
+                    pulls,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesListForOrgOperation {
     /**
-     * List issues in an organization assigned to the authenticated user. > !NOTE] > GitHub's REST API considers every
-     * pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
-     * issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that
-     * the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request
-     * id, use the "\[List pull…
+     * List issues in an organization assigned to the authenticated user. > !NOTE] > GitHub's REST
+     * API considers every pull request an issue, but not every issue is a pull request. For this
+     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can
+     * identify pull requests by the `pull_request` key. Be aware that the `id` of a pull request
+     * returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use
+     * the "\[List pull…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param type Can be the name of an issue type.
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListForOrg(
         clientConfig: ClientConfig,
@@ -291,25 +301,29 @@ internal object IssuesListForOrgOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListForOrgWithRawResponse(
-            clientConfig,
-            org,
-            filter,
-            state,
-            labels,
-            type,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                filter,
+                state,
+                labels,
+                type,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -322,7 +336,7 @@ internal object IssuesListForOrgOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -333,48 +347,49 @@ internal object IssuesListForOrgOperation {
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/issues",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "state" to SdkClient.queryValue(state),
-                    "labels" to SdkClient.queryValue(labels),
-                    "type" to SdkClient.queryValue(type),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "state" to SdkClient.queryValue(state),
+                        "labels" to SdkClient.queryValue(labels),
+                        "type" to SdkClient.queryValue(type),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List issues in an organization assigned to the authenticated user. > !NOTE] > GitHub's REST API considers every
-     * pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
-     * issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that
-     * the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request
-     * id, use the "\[List pull…
+     * List issues in an organization assigned to the authenticated user. > !NOTE] > GitHub's REST
+     * API considers every pull request an issue, but not every issue is a pull request. For this
+     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can
+     * identify pull requests by the `pull_request` key. Be aware that the `id` of a pull request
+     * returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use
+     * the "\[List pull…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param type Can be the name of an issue type.
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListForOrgPaginated(
         clientConfig: ClientConfig,
@@ -388,7 +403,7 @@ internal object IssuesListForOrgOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         sdkItems(
             issuesListForOrgPages(
@@ -403,7 +418,7 @@ internal object IssuesListForOrgOperation {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -420,69 +435,68 @@ internal object IssuesListForOrgOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListForOrg(
-            clientConfig,
-            org,
-            filter,
-            state,
-            labels,
-            type,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListForOrg(
+                    clientConfig,
+                    org,
+                    filter,
+                    state,
+                    labels,
+                    type,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesListForRepoOperation {
     /**
-     * List issues in a repository. Only open issues will be listed. > !NOTE] > GitHub's REST API considers every pull
-     * request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
-     * issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that
-     * the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request
-     * id, use the "\[List pull…
+     * List issues in a repository. Only open issues will be listed. > !NOTE] > GitHub's REST API
+     * considers every pull request an issue, but not every issue is a pull request. For this
+     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can
+     * identify pull requests by the `pull_request` key. Be aware that the `id` of a pull request
+     * returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use
+     * the "\[List pull…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param milestone If an `integer` is passed, it should refer to a milestone by
-     *   its `number` field. If the string `*` is passed, issues with any milestone are
-     *   accepted. If the string `none` is passed, issues without milestones are
-     *   returned.
+     * @param milestone If an `integer` is passed, it should refer to a milestone by its `number`
+     *   field. If the string `*` is passed, issues with any milestone are accepted. If the string
+     *   `none` is passed, issues without milestones are returned.
      * @param state Indicates the state of the issues to return.
-     * @param assignee Can be the name of a user. Pass in `none` for issues with no
-     *   assigned user, and `*` for issues assigned to any user.
-     * @param type Can be the name of an issue type. If the string `*` is passed,
-     *   issues with any type are accepted. If the string `none` is passed, issues
-     *   without type are returned.
+     * @param assignee Can be the name of a user. Pass in `none` for issues with no assigned user,
+     *   and `*` for issues assigned to any user.
+     * @param type Can be the name of an issue type. If the string `*` is passed, issues with any
+     *   type are accepted. If the string `none` is passed, issues without type are returned.
      * @param creator The user that created the issue.
      * @param mentioned A user that's mentioned in the issue.
-     * @param issueFieldValues A comma-separated list of issue field filters in
-     *   `field_slug:value` format. Only issues matching all specified field values are
-     *   returned. Requires issue fields to be enabled for the repository. Issue fields
-     *   are not available for user-owned repositories, and field availability for
-     *   organization-owned public repositories depends on the organization's
-     *   visibility settings. For example, `priority:Urgent,severity:High` filters
-     *   issues where the `priority` field is `Urgent` AND the…
+     * @param issueFieldValues A comma-separated list of issue field filters in `field_slug:value`
+     *   format. Only issues matching all specified field values are returned. Requires issue fields
+     *   to be enabled for the repository. Issue fields are not available for user-owned
+     *   repositories, and field availability for organization-owned public repositories depends on
+     *   the organization's visibility settings. For example, `priority:Urgent,severity:High`
+     *   filters issues where the `priority` field is `Urgent` AND the…
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListForRepo(
         clientConfig: ClientConfig,
@@ -501,30 +515,34 @@ internal object IssuesListForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestone,
-            state,
-            assignee,
-            type,
-            creator,
-            mentioned,
-            issueFieldValues,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                milestone,
+                state,
+                assignee,
+                type,
+                creator,
+                mentioned,
+                issueFieldValues,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListForRepo], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -542,7 +560,7 @@ internal object IssuesListForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -554,71 +572,70 @@ internal object IssuesListForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues",
                 config = clientConfig,
-                query = mapOf(
-                    "milestone" to SdkClient.queryValue(milestone),
-                    "state" to SdkClient.queryValue(state),
-                    "assignee" to SdkClient.queryValue(assignee),
-                    "type" to SdkClient.queryValue(type),
-                    "creator" to SdkClient.queryValue(creator),
-                    "mentioned" to SdkClient.queryValue(mentioned),
-                    "issue_field_values" to
-                            SdkClient.queryValue(issueFieldValues),
-                            "labels" to SdkClient.queryValue(labels),
-                            "sort" to SdkClient.queryValue(sort),
-                            "direction" to SdkClient.queryValue(direction),
-                            "since" to SdkClient.queryValue(since, format = "date-time"),
-                            "per_page" to SdkClient.queryValue(perPage),
-                            "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "milestone" to SdkClient.queryValue(milestone),
+                        "state" to SdkClient.queryValue(state),
+                        "assignee" to SdkClient.queryValue(assignee),
+                        "type" to SdkClient.queryValue(type),
+                        "creator" to SdkClient.queryValue(creator),
+                        "mentioned" to SdkClient.queryValue(mentioned),
+                        "issue_field_values" to SdkClient.queryValue(issueFieldValues),
+                        "labels" to SdkClient.queryValue(labels),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListForRepo",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List issues in a repository. Only open issues will be listed. > !NOTE] > GitHub's REST API considers every pull
-     * request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
-     * issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that
-     * the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request
-     * id, use the "\[List pull…
+     * List issues in a repository. Only open issues will be listed. > !NOTE] > GitHub's REST API
+     * considers every pull request an issue, but not every issue is a pull request. For this
+     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can
+     * identify pull requests by the `pull_request` key. Be aware that the `id` of a pull request
+     * returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use
+     * the "\[List pull…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param milestone If an `integer` is passed, it should refer to a milestone by
-     *   its `number` field. If the string `*` is passed, issues with any milestone are
-     *   accepted. If the string `none` is passed, issues without milestones are
-     *   returned.
+     * @param milestone If an `integer` is passed, it should refer to a milestone by its `number`
+     *   field. If the string `*` is passed, issues with any milestone are accepted. If the string
+     *   `none` is passed, issues without milestones are returned.
      * @param state Indicates the state of the issues to return.
-     * @param assignee Can be the name of a user. Pass in `none` for issues with no
-     *   assigned user, and `*` for issues assigned to any user.
-     * @param type Can be the name of an issue type. If the string `*` is passed,
-     *   issues with any type are accepted. If the string `none` is passed, issues
-     *   without type are returned.
+     * @param assignee Can be the name of a user. Pass in `none` for issues with no assigned user,
+     *   and `*` for issues assigned to any user.
+     * @param type Can be the name of an issue type. If the string `*` is passed, issues with any
+     *   type are accepted. If the string `none` is passed, issues without type are returned.
      * @param creator The user that created the issue.
      * @param mentioned A user that's mentioned in the issue.
-     * @param issueFieldValues A comma-separated list of issue field filters in
-     *   `field_slug:value` format. Only issues matching all specified field values are
-     *   returned. Requires issue fields to be enabled for the repository. Issue fields
-     *   are not available for user-owned repositories, and field availability for
-     *   organization-owned public repositories depends on the organization's
-     *   visibility settings. For example, `priority:Urgent,severity:High` filters
-     *   issues where the `priority` field is `Urgent` AND the…
+     * @param issueFieldValues A comma-separated list of issue field filters in `field_slug:value`
+     *   format. Only issues matching all specified field values are returned. Requires issue fields
+     *   to be enabled for the repository. Issue fields are not available for user-owned
+     *   repositories, and field availability for organization-owned public repositories depends on
+     *   the organization's visibility settings. For example, `priority:Urgent,severity:High`
+     *   filters issues where the `priority` field is `Urgent` AND the…
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListForRepoPaginated(
         clientConfig: ClientConfig,
@@ -637,7 +654,7 @@ internal object IssuesListForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         sdkItems(
             issuesListForRepoPages(
@@ -657,7 +674,7 @@ internal object IssuesListForRepoOperation {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -679,70 +696,71 @@ internal object IssuesListForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListForRepo(
-            clientConfig,
-            owner,
-            repo,
-            milestone,
-            state,
-            assignee,
-            type,
-            creator,
-            mentioned,
-            issueFieldValues,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    milestone,
+                    state,
+                    assignee,
+                    type,
+                    creator,
+                    mentioned,
+                    issueFieldValues,
+                    labels,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesCreateOperation {
     /**
-     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
-     * issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content
-     * too quickly may result in secondary rate limiting.
+     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels,
+     * assignees, milestone, issue type, parent issue, or issue field values. Creating an issue
+     * triggers notifications, and creating content too quickly may result in secondary rate
+     * limiting.
      *
-     * Any user with pull access to a repository can create an issue. If issues are disabled in the repository, the API
-     * returns a `410 Gone` status. This endpoint triggers notifications. Creating content too quickly using this
-     * endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best
-     * practices for using the REST API." This endpoint supports the following custom media types. For more information,
-     * see "Media types." -…
+     * Any user with pull access to a repository can create an issue. If issues are disabled in the
+     * repository, the API returns a `410 Gone` status. This endpoint triggers notifications.
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param title The title of the issue.
      * @param body The contents of the issue.
-     * @param assignee Login for the user that this issue should be assigned to.
-     *   _NOTE: Only users with push access can set the assignee for new issues. The
-     *   assignee is silently dropped otherwise. **This field is closing down.**_
-     * @param labels Labels to associate with this issue. _NOTE: Only users with push
-     *   access can set labels for new issues. Labels are silently dropped otherwise._
-     * @param assignees Logins for Users to assign to this issue. _NOTE: Only users
-     *   with push access can set assignees for new issues. Assignees are silently
-     *   dropped otherwise._
-     * @param issueFieldValues An array of issue field values to set on this issue.
-     *   Each field value must include the field ID and the value to set. Issue fields
-     *   are only available for organization-owned repositories with the feature
-     *   enabled. Field values are silently dropped otherwise.
-     * @param type The name of the issue type to associate with this issue. _NOTE:
-     *   Only users with push access can set the type for new issues. The type is
-     *   silently dropped otherwise._
-     * @param parentIssueId The id of the parent issue to add this issue to as a
-     *   sub-issue. _NOTE: Only users with triage access to both the parent issue's
-     *   repository and this repository can set the parent issue._
+     * @param assignee Login for the user that this issue should be assigned to. _NOTE: Only users
+     *   with push access can set the assignee for new issues. The assignee is silently dropped
+     *   otherwise. **This field is closing down.**_
+     * @param labels Labels to associate with this issue. _NOTE: Only users with push access can set
+     *   labels for new issues. Labels are silently dropped otherwise._
+     * @param assignees Logins for Users to assign to this issue. _NOTE: Only users with push access
+     *   can set assignees for new issues. Assignees are silently dropped otherwise._
+     * @param issueFieldValues An array of issue field values to set on this issue. Each field value
+     *   must include the field ID and the value to set. Issue fields are only available for
+     *   organization-owned repositories with the feature enabled. Field values are silently dropped
+     *   otherwise.
+     * @param type The name of the issue type to associate with this issue. _NOTE: Only users with
+     *   push access can set the type for new issues. The type is silently dropped otherwise._
+     * @param parentIssueId The id of the parent issue to add this issue to as a sub-issue. _NOTE:
+     *   Only users with triage access to both the parent issue's repository and this repository can
+     *   set the parent issue._
      */
     suspend fun issuesCreate(
         clientConfig: ClientConfig,
@@ -757,26 +775,30 @@ internal object IssuesCreateOperation {
         issueFieldValues: List<Issues.IssuesCreateIssueFieldValuesItem>? = null,
         type: String? = null,
         parentIssueId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
         return issuesCreateWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            title,
-            body,
-            assignee,
-            milestone,
-            labels,
-            assignees,
-            issueFieldValues,
-            type,
-            parentIssueId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                title,
+                body,
+                assignee,
+                milestone,
+                labels,
+                assignees,
+                issueFieldValues,
+                type,
+                parentIssueId,
+                options,
+            )
+            .data
     }
 
-    /** [issuesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesCreateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -790,7 +812,7 @@ internal object IssuesCreateOperation {
         issueFieldValues: List<Issues.IssuesCreateIssueFieldValuesItem>? = null,
         type: String? = null,
         parentIssueId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -798,27 +820,29 @@ internal object IssuesCreateOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "body" to SdkClient.omitIfNull(body),
-                    "assignee" to SdkClient.omitIfNull(assignee),
-                    "milestone" to SdkClient.omitIfNull(milestone),
-                    "labels" to SdkClient.omitIfNull(labels),
-                    "assignees" to SdkClient.omitIfNull(assignees),
-                    "issue_field_values" to
-                            SdkClient.omitIfNull(issueFieldValues),
-                            "type" to SdkClient.omitIfNull(type),
-                            "parent_issue_id" to SdkClient.omitIfNull(parentIssueId)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "body" to SdkClient.omitIfNull(body),
+                        "assignee" to SdkClient.omitIfNull(assignee),
+                        "milestone" to SdkClient.omitIfNull(milestone),
+                        "labels" to SdkClient.omitIfNull(labels),
+                        "assignees" to SdkClient.omitIfNull(assignees),
+                        "issue_field_values" to SdkClient.omitIfNull(issueFieldValues),
+                        "type" to SdkClient.omitIfNull(type),
+                        "parent_issue_id" to SdkClient.omitIfNull(parentIssueId),
+                    ),
                 operationId = "issuesCreate",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -826,20 +850,21 @@ internal object IssuesCreateOperation {
 
 internal object IssuesGetOperation {
     /**
-     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify the
-     * repository and issue; the response may also represent a pull request. Transferred issues return a 301 redirect,
-     * while deleted issues return 404 or 410 depending on the authenticated user's read access.
+     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and
+     * `issue_number` to identify the repository and issue; the response may also represent a pull
+     * request. Transferred issues return a 301 redirect, while deleted issues return 404 or 410
+     * depending on the authenticated user's read access.
      *
-     * The API returns a `301 Moved Permanently` status if the issue was transferred to another repository. If the issue
-     * was transferred to or deleted from a repository where the authenticated user lacks read access, the API returns a
-     * `404 Not Found` status. If the issue was deleted from a repository where the authenticated user has read access,
-     * the API returns a `410 Gone` status. To receive webhook events for transferred and deleted issues, subscribe to
+     * The API returns a `301 Moved Permanently` status if the issue was transferred to another
+     * repository. If the issue was transferred to or deleted from a repository where the
+     * authenticated user lacks read access, the API returns a `404 Not Found` status. If the issue
+     * was deleted from a repository where the authenticated user has read access, the API returns a
+     * `410 Gone` status. To receive webhook events for transferred and deleted issues, subscribe to
      * the `issues` webhook. >…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesGet(
@@ -847,18 +872,21 @@ internal object IssuesGetOperation {
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
         return issuesGetWithRawResponse(clientConfig, owner, repo, issueNumber, options).data
     }
 
-    /** [issuesGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -869,11 +897,12 @@ internal object IssuesGetOperation {
                 config = clientConfig,
                 operationId = "issuesGet",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -881,48 +910,45 @@ internal object IssuesGetOperation {
 
 internal object IssuesUpdateOperation {
     /**
-     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
-     * properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id`
-     * applies only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but
-     * milestone, label, type, and field-value changes require push access.
+     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an
+     * issue. Supply only the properties you want to change; `state_reason` applies only when you
+     * change `state`, and `duplicate_issue_id` applies only when `state_reason` is `duplicate`.
+     * Users with push access or the Triage role can edit issues, but milestone, label, type, and
+     * field-value changes require push access.
      *
-     * Issue owners and users with push access or Triage role can edit an issue. This endpoint supports the following
-     * custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
-     * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
-     * include `body_text`. -…
+     * Issue owners and users with push access or Triage role can edit an issue. This endpoint
+     * supports the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param title The title of the issue.
      * @param body The contents of the issue.
-     * @param assignee Username to assign to this issue. **This field is closing
-     *   down.**
+     * @param assignee Username to assign to this issue. **This field is closing down.**
      * @param state The open or closed state of the issue.
-     * @param stateReason The reason for the state change. Ignored unless `state` is
-     *   changed.
-     * @param duplicateIssueId The ID of the issue to mark as the canonical duplicate
-     *   when `state_reason` is `duplicate`. The issue must exist and be accessible to
-     *   the authenticated user. Ignored when `state_reason` is not `duplicate`.
-     * @param labels Labels to associate with this issue. Pass one or more labels to
-     *   _replace_ the set of labels on this issue. Send an empty array (`[]`) to clear
-     *   all labels from the issue. Only users with push access can set labels for
-     *   issues. Without push access to the repository, label changes are silently
+     * @param stateReason The reason for the state change. Ignored unless `state` is changed.
+     * @param duplicateIssueId The ID of the issue to mark as the canonical duplicate when
+     *   `state_reason` is `duplicate`. The issue must exist and be accessible to the authenticated
+     *   user. Ignored when `state_reason` is not `duplicate`.
+     * @param labels Labels to associate with this issue. Pass one or more labels to _replace_ the
+     *   set of labels on this issue. Send an empty array (`[]`) to clear all labels from the issue.
+     *   Only users with push access can set labels for issues. Without push access to the
+     *   repository, label changes are silently dropped.
+     * @param assignees Usernames to assign to this issue. Pass one or more user logins to _replace_
+     *   the set of assignees on this issue. Send an empty array (`[]`) to clear all assignees from
+     *   the issue. Only users with push access can set assignees for new issues. Without push
+     *   access to the repository, assignee changes are silently dropped.
+     * @param issueFieldValues An array of issue field values to set on this issue. Each field value
+     *   must include the field ID and the value to set. Only users with push access can set field
+     *   values for issues
+     * @param type The issue type to associate with this issue. Only users with push access can set
+     *   the type for issues. Without push access to the repository, type changes are silently
      *   dropped.
-     * @param assignees Usernames to assign to this issue. Pass one or more user
-     *   logins to _replace_ the set of assignees on this issue. Send an empty array
-     *   (`[]`) to clear all assignees from the issue. Only users with push access can
-     *   set assignees for new issues. Without push access to the repository, assignee
-     *   changes are silently dropped.
-     * @param issueFieldValues An array of issue field values to set on this issue.
-     *   Each field value must include the field ID and the value to set. Only users
-     *   with push access can set field values for issues
-     * @param type The issue type to associate with this issue. Only users with push
-     *   access can set the type for issues. Without push access to the repository,
-     *   type changes are silently dropped.
      */
     suspend fun issuesUpdate(
         clientConfig: ClientConfig,
@@ -940,29 +966,33 @@ internal object IssuesUpdateOperation {
         assignees: List<IssuesUpdateRequestAssigneesItem>? = null,
         issueFieldValues: List<Issues.IssuesUpdateIssueFieldValuesItem>? = null,
         type: IssuesUpdateRequestType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issues.IssuesUpdateResponse {
         return issuesUpdateWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            title,
-            body,
-            assignee,
-            state,
-            stateReason,
-            duplicateIssueId,
-            milestone,
-            labels,
-            assignees,
-            issueFieldValues,
-            type,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                title,
+                body,
+                assignee,
+                state,
+                stateReason,
+                duplicateIssueId,
+                milestone,
+                labels,
+                assignees,
+                issueFieldValues,
+                type,
+                options,
+            )
+            .data
     }
 
-    /** [issuesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesUpdateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -979,7 +1009,7 @@ internal object IssuesUpdateOperation {
         assignees: List<IssuesUpdateRequestAssigneesItem>? = null,
         issueFieldValues: List<Issues.IssuesUpdateIssueFieldValuesItem>? = null,
         type: IssuesUpdateRequestType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issues.IssuesUpdateResponse> {
         return SdkClient.request<Issues.IssuesUpdateResponse>(
             SdkClient.RequestSpec(
@@ -988,29 +1018,31 @@ internal object IssuesUpdateOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "body" to SdkClient.omitIfNull(body),
-                    "assignee" to SdkClient.omitIfNull(assignee),
-                    "state" to SdkClient.omitIfNull(state),
-                    "state_reason" to SdkClient.omitIfNull(stateReason),
-                    "duplicate_issue_id" to
-                            SdkClient.omitIfNull(duplicateIssueId),
-                            "milestone" to SdkClient.omitIfNull(milestone),
-                            "labels" to SdkClient.omitIfNull(labels),
-                            "assignees" to SdkClient.omitIfNull(assignees),
-                            "issue_field_values" to
-                            SdkClient.omitIfNull(issueFieldValues), "type" to SdkClient.omitIfNull(type)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "body" to SdkClient.omitIfNull(body),
+                        "assignee" to SdkClient.omitIfNull(assignee),
+                        "state" to SdkClient.omitIfNull(state),
+                        "state_reason" to SdkClient.omitIfNull(stateReason),
+                        "duplicate_issue_id" to SdkClient.omitIfNull(duplicateIssueId),
+                        "milestone" to SdkClient.omitIfNull(milestone),
+                        "labels" to SdkClient.omitIfNull(labels),
+                        "assignees" to SdkClient.omitIfNull(assignees),
+                        "issue_field_values" to SdkClient.omitIfNull(issueFieldValues),
+                        "type" to SdkClient.omitIfNull(type),
+                    ),
                 operationId = "issuesUpdate",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -1018,27 +1050,27 @@ internal object IssuesUpdateOperation {
 
 internal object IssuesListForAuthenticatedUserOperation {
     /**
-     * List issues across owned and member repositories assigned to the authenticated user. > !NOTE] > GitHub's REST API
-     * considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints
-     * may return both issues and pull requests in the response. You can identify pull requests by the `pull_request`
-     * key. Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out
+     * List issues across owned and member repositories assigned to the authenticated user. >
+     * !NOTE] > GitHub's REST API considers every pull request an issue, but not every issue is a
+     * pull request. For this reason, "Issues" endpoints may return both issues and pull requests in
+     * the response. You can identify pull requests by the `pull_request` key. Be aware that the
+     * `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out
      * the pull request id, use…
      *
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -1050,25 +1082,26 @@ internal object IssuesListForAuthenticatedUserOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1080,7 +1113,7 @@ internal object IssuesListForAuthenticatedUserOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -1091,45 +1124,46 @@ internal object IssuesListForAuthenticatedUserOperation {
                 "GET",
                 "/user/issues",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "state" to SdkClient.queryValue(state),
-                    "labels" to SdkClient.queryValue(labels),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "state" to SdkClient.queryValue(state),
+                        "labels" to SdkClient.queryValue(labels),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListForAuthenticatedUser",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List issues across owned and member repositories assigned to the authenticated user. > !NOTE] > GitHub's REST API
-     * considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints
-     * may return both issues and pull requests in the response. You can identify pull requests by the `pull_request`
-     * key. Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out
+     * List issues across owned and member repositories assigned to the authenticated user. >
+     * !NOTE] > GitHub's REST API considers every pull request an issue, but not every issue is a
+     * pull request. For this reason, "Issues" endpoints may return both issues and pull requests in
+     * the response. You can identify pull requests by the `pull_request` key. Be aware that the
+     * `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out
      * the pull request id, use…
      *
-     * @param filter Indicates which sorts of issues to return. `assigned` means
-     *   issues assigned to you. `created` means issues created by you. `mentioned`
-     *   means issues mentioning you. `subscribed` means issues you're subscribed to
-     *   updates for. `all` or `repos` means all issues you can see, regardless of
-     *   participation or creation.
+     * @param filter Indicates which sorts of issues to return. `assigned` means issues assigned to
+     *   you. `created` means issues created by you. `mentioned` means issues mentioning you.
+     *   `subscribed` means issues you're subscribed to updates for. `all` or `repos` means all
+     *   issues you can see, regardless of participation or creation.
      * @param state Indicates the state of the issues to return.
      * @param labels A list of comma separated label names. Example: `bug,ui,@high`
      * @param sort What to sort results by.
      * @param direction The direction to sort the results by.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -1141,7 +1175,7 @@ internal object IssuesListForAuthenticatedUserOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         sdkItems(
             issuesListForAuthenticatedUserPages(
@@ -1154,7 +1188,7 @@ internal object IssuesListForAuthenticatedUserOperation {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -1169,23 +1203,25 @@ internal object IssuesListForAuthenticatedUserOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListForAuthenticatedUser(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListForAuthenticatedUser(
+                    clientConfig,
+                    filter,
+                    state,
+                    labels,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

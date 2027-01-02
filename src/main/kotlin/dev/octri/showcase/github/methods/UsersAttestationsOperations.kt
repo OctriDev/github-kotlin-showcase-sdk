@@ -13,25 +13,25 @@ import dev.octri.showcase.github.models.UsersDeleteAttestationsBulkBody
 
 internal object UsersListAttestationsBulkOperation {
     /**
-     * List a collection of artifact attestations associated with any entry in a list of subject digests owned by a
-     * user. The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-     * permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-     * will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
+     * List a collection of artifact attestations associated with any entry in a list of subject
+     * digests owned by a user. The collection of attestations returned by this endpoint is filtered
+     * according to the authenticated user's permissions; if the authenticated user cannot read a
+     * repository, the attestations associated with that repository will not be included in the
+     * response. In addition, when using a fine-grained access token the `attestations:read`
      * permission is required.…
      *
      * @param username The handle for the GitHub user account.
      * @param subjectDigests List of subject digests to fetch attestations for.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun usersListAttestationsBulk(
         clientConfig: ClientConfig,
@@ -41,22 +41,24 @@ internal object UsersListAttestationsBulkOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.UsersListAttestationsBulkResponse {
         return usersListAttestationsBulkWithRawResponse(
-            clientConfig,
-            username,
-            subjectDigests,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                username,
+                subjectDigests,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListAttestationsBulk], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersListAttestationsBulk], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
@@ -66,9 +68,13 @@ internal object UsersListAttestationsBulkOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.UsersListAttestationsBulkResponse> {
-        Validation.validateItems("subject_digests", subjectDigests, Validation.LengthOpts(min = 1, max = 1024))
+        Validation.validateItems(
+            "subject_digests",
+            subjectDigests,
+            Validation.LengthOpts(min = 1, max = 1024),
+        )
 
         return SdkClient.request<Users.UsersListAttestationsBulkResponse>(
             SdkClient.RequestSpec(
@@ -76,17 +82,19 @@ internal object UsersListAttestationsBulkOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/attestations" +
                     "/bulk-list",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
-                body = SdkClient.bodyMap(
-                    "subject_digests" to subjectDigests,
-                    "predicate_type" to SdkClient.omitIfNull(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "subject_digests" to subjectDigests,
+                        "predicate_type" to SdkClient.omitIfNull(predicateType),
+                    ),
                 operationId = "usersListAttestationsBulk",
-                options = options
+                options = options,
             )
         )
     }
@@ -94,9 +102,9 @@ internal object UsersListAttestationsBulkOperation {
 
 internal object UsersDeleteAttestationsBulkOperation {
     /**
-     * Deletes artifact attestations for a user in bulk, identifying them by subject digest or unique attestation ID.
-     * Provide either `subject_digests` or `attestation_ids`, but not both; the selected list must contain between 1 and
-     * 1,024 entries.
+     * Deletes artifact attestations for a user in bulk, identifying them by subject digest or
+     * unique attestation ID. Provide either `subject_digests` or `attestation_ids`, but not both;
+     * the selected list must contain between 1 and 1,024 entries.
      *
      * Delete artifact attestations in bulk by either subject digests or unique ID.
      *
@@ -106,20 +114,21 @@ internal object UsersDeleteAttestationsBulkOperation {
         clientConfig: ClientConfig,
         username: String,
         body: UsersDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeleteAttestationsBulkWithRawResponse(clientConfig, username, body, options).data
+        return usersDeleteAttestationsBulkWithRawResponse(clientConfig, username, body, options)
+            .data
     }
 
     /**
-     * [usersDeleteAttestationsBulk], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersDeleteAttestationsBulk], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersDeleteAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         body: UsersDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -131,7 +140,7 @@ internal object UsersDeleteAttestationsBulkOperation {
                 operationId = "usersDeleteAttestationsBulk",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -139,9 +148,9 @@ internal object UsersDeleteAttestationsBulkOperation {
 
 internal object UsersDeleteAttestationsBySubjectDigestOperation {
     /**
-     * Deletes artifact attestations associated with a subject digest for a GitHub user account. Use `username` and
-     * `subject_digest` to identify the account and the attestation subject; a successful response confirms the
-     * deletion.
+     * Deletes artifact attestations associated with a subject digest for a GitHub user account. Use
+     * `username` and `subject_digest` to identify the account and the attestation subject; a
+     * successful response confirms the deletion.
      *
      * Delete an artifact attestation by subject digest.
      *
@@ -152,25 +161,26 @@ internal object UsersDeleteAttestationsBySubjectDigestOperation {
         clientConfig: ClientConfig,
         username: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return usersDeleteAttestationsBySubjectDigestWithRawResponse(
-            clientConfig,
-            username,
-            subjectDigest,
-            options
-        ).data
+                clientConfig,
+                username,
+                subjectDigest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersDeleteAttestationsBySubjectDigest], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersDeleteAttestationsBySubjectDigest], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersDeleteAttestationsBySubjectDigestWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -181,7 +191,7 @@ internal object UsersDeleteAttestationsBySubjectDigestOperation {
                 operationId = "usersDeleteAttestationsBySubjectDigest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -189,7 +199,8 @@ internal object UsersDeleteAttestationsBySubjectDigestOperation {
 
 internal object UsersDeleteAttestationsByIdOperation {
     /**
-     * Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
+     * Delete an artifact attestation by unique ID that is associated with a repository owned by a
+     * user.
      *
      * @param username The handle for the GitHub user account.
      * @param attestationId Attestation ID
@@ -198,20 +209,26 @@ internal object UsersDeleteAttestationsByIdOperation {
         clientConfig: ClientConfig,
         username: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeleteAttestationsByIdWithRawResponse(clientConfig, username, attestationId, options).data
+        return usersDeleteAttestationsByIdWithRawResponse(
+                clientConfig,
+                username,
+                attestationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersDeleteAttestationsById], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersDeleteAttestationsById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersDeleteAttestationsByIdWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -222,7 +239,7 @@ internal object UsersDeleteAttestationsByIdOperation {
                 operationId = "usersDeleteAttestationsById",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -230,25 +247,25 @@ internal object UsersDeleteAttestationsByIdOperation {
 
 internal object UsersListAttestationsOperation {
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with repositories
-     * owned by a user. The collection of attestations returned by this endpoint is filtered according to the
-     * authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated
-     * with that repository will not be included in the response. In addition, when using a fine-grained access token
-     * the `attestations:read` permission is…
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with repositories owned by a user. The collection of attestations returned by this endpoint
+     * is filtered according to the authenticated user's permissions; if the authenticated user
+     * cannot read a repository, the attestations associated with that repository will not be
+     * included in the response. In addition, when using a fine-grained access token the
+     * `attestations:read` permission is…
      *
      * @param username The handle for the GitHub user account.
      * @param subjectDigest Subject Digest
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun usersListAttestations(
         clientConfig: ClientConfig,
@@ -258,21 +275,25 @@ internal object UsersListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.UsersListAttestationsResponse {
         return usersListAttestationsWithRawResponse(
-            clientConfig,
-            username,
-            subjectDigest,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                username,
+                subjectDigest,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
-    /** [usersListAttestations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersListAttestations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun usersListAttestationsWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
@@ -281,7 +302,7 @@ internal object UsersListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.UsersListAttestationsResponse> {
         return SdkClient.request<Users.UsersListAttestationsResponse>(
             SdkClient.RequestSpec(
@@ -289,15 +310,16 @@ internal object UsersListAttestationsOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/attestations" +
                     "/${SdkClient.encodePathSegment(subjectDigest, name = "subject_digest")}",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "predicate_type" to SdkClient.queryValue(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "predicate_type" to SdkClient.queryValue(predicateType),
+                    ),
                 operationId = "usersListAttestations",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

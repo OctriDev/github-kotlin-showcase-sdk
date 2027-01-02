@@ -18,34 +18,36 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CopilotGetCopilotOrganizationDetailsOperation {
     /**
-     * Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
-     * `org` to identify the organization; only organization owners can view these details. OAuth app tokens and classic
-     * personal access tokens need the `manage_billing:copilot` or `read:org` scope.
+     * Retrieves an organization's Copilot subscription details, including its seat breakdown and
+     * feature policies. Use `org` to identify the organization; only organization owners can view
+     * these details. OAuth app tokens and classic personal access tokens need the
+     * `manage_billing:copilot` or `read:org` scope.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets information about an organization's
-     * Copilot subscription, including seat breakdown and feature policies. To configure these settings, go to your
-     * organization's settings on GitHub.com. For more information, see "\[Managing policies for Copilot in your
-     * organization." Only organization owners can view details about the organization's Copilot Business or Copilot
-     * Enterprise subscription. OAuth app tokens…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets information
+     * > about an organization's Copilot subscription, including seat breakdown and feature
+     * > policies. To configure these settings, go to your organization's settings on GitHub.com.
+     * > For more information, see "\[Managing policies for Copilot in your organization." Only
+     * > organization owners can view details about the organization's Copilot Business or Copilot
+     * > Enterprise subscription. OAuth app tokens…
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun copilotGetCopilotOrganizationDetails(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotOrganizationDetails {
         return copilotGetCopilotOrganizationDetailsWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [copilotGetCopilotOrganizationDetails], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotGetCopilotOrganizationDetails], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotGetCopilotOrganizationDetailsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotOrganizationDetails> {
         return SdkClient.request<CopilotOrganizationDetails>(
             SdkClient.RequestSpec(
@@ -54,12 +56,13 @@ internal object CopilotGetCopilotOrganizationDetailsOperation {
                 config = clientConfig,
                 operationId = "copilotGetCopilotOrganizationDetails",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -67,75 +70,84 @@ internal object CopilotGetCopilotOrganizationDetailsOperation {
 
 internal object CopilotListCopilotSeatsOperation {
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
-     * organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only
-     * organization owners can view assigned seats. Each seat object contains information about the assigned user's most
-     * recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to be
-     * reflected in `last_activity_at`. For more…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot
+     * > seats for which an organization with a Copilot Business or Copilot Enterprise subscription
+     * > is currently being billed. Only organization owners can view assigned seats. Each seat
+     * > object contains information about the assigned user's most recent Copilot activity. Users
+     * > must have telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in
+     * > `last_activity_at`. For more…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun copilotListCopilotSeats(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotListCopilotSeatsResponse {
-        return copilotListCopilotSeatsWithRawResponse(clientConfig, org, page, perPage, options).data
+        return copilotListCopilotSeatsWithRawResponse(clientConfig, org, page, perPage, options)
+            .data
     }
 
     /**
-     * [copilotListCopilotSeats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [copilotListCopilotSeats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun copilotListCopilotSeatsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotListCopilotSeatsResponse> {
         return SdkClient.request<Copilot.CopilotListCopilotSeatsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/copilot/billing/seats",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "copilotListCopilotSeats",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
-     * organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only
-     * organization owners can view assigned seats. Each seat object contains information about the assigned user's most
-     * recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to be
-     * reflected in `last_activity_at`. For more…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot
+     * > seats for which an organization with a Copilot Business or Copilot Enterprise subscription
+     * > is currently being billed. Only organization owners can view assigned seats. Each seat
+     * > object contains information about the assigned user's most recent Copilot activity. Users
+     * > must have telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in
+     * > `last_activity_at`. For more…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun copilotListCopilotSeatsPaginated(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CopilotSeatDetails> =
         sdkItems(copilotListCopilotSeatsPages(clientConfig, org, page, perPage, options))
 
@@ -145,51 +157,60 @@ internal object CopilotListCopilotSeatsOperation {
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Copilot.CopilotListCopilotSeatsResponse, CopilotSeatDetails>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = copilotListCopilotSeats(clientConfig, org, count, perPage, options)
-        val found = answer.seats.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Copilot.CopilotListCopilotSeatsResponse, CopilotSeatDetails>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = copilotListCopilotSeats(clientConfig, org, count, perPage, options)
+            val found = answer.seats.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CopilotAddCopilotSeatsForTeamsOperation {
     /**
-     * Creates Copilot seats for users in the specified organization teams. Supply `selected_teams` with at least one
-     * team name; the organization must have a Copilot Business or Copilot Enterprise subscription and a configured
-     * public code suggestions policy. The organization is billed for each seat according to its Copilot plan.
+     * Creates Copilot seats for users in the specified organization teams. Supply `selected_teams`
+     * with at least one team name; the organization must have a Copilot Business or Copilot
+     * Enterprise subscription and a configured public code suggestions policy. The organization is
+     * billed for each seat according to its Copilot plan.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub Copilot seat for all
-     * users within each specified team. The organization will be billed for each seat based on the organization's
-     * Copilot plan. For more information about Copilot pricing, see "\[About billing for GitHub Copilot in your
-     * organization." Only organization owners can purchase Copilot seats for their organization members. The
-     * organization must have a Copilot Business or…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub
+     * > Copilot seat for all users within each specified team. The organization will be billed for
+     * > each seat based on the organization's Copilot plan. For more information about Copilot
+     * > pricing, see "\[About billing for GitHub Copilot in your organization." Only organization
+     * > owners can purchase Copilot seats for their organization members. The organization must
+     * > have a Copilot Business or…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedTeams List of team names within the organization to which to
-     *   grant access to GitHub Copilot.
+     * @param selectedTeams List of team names within the organization to which to grant access to
+     *   GitHub Copilot.
      */
     suspend fun copilotAddCopilotSeatsForTeams(
         clientConfig: ClientConfig,
         org: String,
         selectedTeams: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotAddCopilotSeatsForTeamsResponse {
-        return copilotAddCopilotSeatsForTeamsWithRawResponse(clientConfig, org, selectedTeams, options).data
+        return copilotAddCopilotSeatsForTeamsWithRawResponse(
+                clientConfig,
+                org,
+                selectedTeams,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotAddCopilotSeatsForTeams], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotAddCopilotSeatsForTeams], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun copilotAddCopilotSeatsForTeamsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedTeams: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotAddCopilotSeatsForTeamsResponse> {
         Validation.validateItems("selected_teams", selectedTeams, Validation.LengthOpts(min = 1))
 
@@ -202,12 +223,13 @@ internal object CopilotAddCopilotSeatsForTeamsOperation {
                 body = SdkClient.bodyMap("selected_teams" to selectedTeams),
                 operationId = "copilotAddCopilotSeatsForTeams",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -215,39 +237,46 @@ internal object CopilotAddCopilotSeatsForTeamsOperation {
 
 internal object CopilotCancelCopilotSeatAssignmentForTeamsOperation {
     /**
-     * Triggers cancellation of Copilot seats for users in the specified organization teams by setting those seats to
-     * pending cancellation. Supply `selected_teams` with at least one team name; only organization owners can cancel
-     * seats for organization members. Affected users lose Copilot access at the end of the current billing cycle unless
-     * they retain access through another team.
+     * Triggers cancellation of Copilot seats for users in the specified organization teams by
+     * setting those seats to pending cancellation. Supply `selected_teams` with at least one team
+     * name; only organization owners can cancel seats for organization members. Affected users lose
+     * Copilot access at the end of the current billing cycle unless they retain access through
+     * another team.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all members of each team
-     * specified to "pending cancellation". This will cause the members of the specified team(s) to lose access to
-     * GitHub Copilot at the end of the current billing cycle unless they retain access through another team. For more
-     * information about disabling access to Copilot, see "\[Revoking access to Copilot for members of your
-     * organization." Only organization owners can…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all
+     * > members of each team specified to "pending cancellation". This will cause the members of
+     * > the specified team(s) to lose access to GitHub Copilot at the end of the current billing
+     * > cycle unless they retain access through another team. For more information about disabling
+     * > access to Copilot, see "\[Revoking access to Copilot for members of your organization."
+     * > Only organization owners can…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedTeams The names of teams from which to revoke access to GitHub
-     *   Copilot.
+     * @param selectedTeams The names of teams from which to revoke access to GitHub Copilot.
      */
     suspend fun copilotCancelCopilotSeatAssignmentForTeams(
         clientConfig: ClientConfig,
         org: String,
         selectedTeams: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotCancelCopilotSeatAssignmentForTeamsResponse {
-        return copilotCancelCopilotSeatAssignmentForTeamsWithRawResponse(clientConfig, org, selectedTeams, options).data
+        return copilotCancelCopilotSeatAssignmentForTeamsWithRawResponse(
+                clientConfig,
+                org,
+                selectedTeams,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCancelCopilotSeatAssignmentForTeams], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [copilotCancelCopilotSeatAssignmentForTeams], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCancelCopilotSeatAssignmentForTeamsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedTeams: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotCancelCopilotSeatAssignmentForTeamsResponse> {
         Validation.validateItems("selected_teams", selectedTeams, Validation.LengthOpts(min = 1))
 
@@ -260,12 +289,13 @@ internal object CopilotCancelCopilotSeatAssignmentForTeamsOperation {
                 body = SdkClient.bodyMap("selected_teams" to selectedTeams),
                 operationId = "copilotCancelCopilotSeatAssignmentForTeams",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -273,41 +303,52 @@ internal object CopilotCancelCopilotSeatAssignmentForTeamsOperation {
 
 internal object CopilotAddCopilotSeatsForUsersOperation {
     /**
-     * Creates Copilot seats for organization members listed in `selected_usernames`. Submit at least one username; the
-     * organization must have a Copilot Business or Copilot Enterprise subscription, billing configured, and a
-     * suggestion matching policy set. The organization is billed for each seat, and only organization owners can
-     * purchase seats.
+     * Creates Copilot seats for organization members listed in `selected_usernames`. Submit at
+     * least one username; the organization must have a Copilot Business or Copilot Enterprise
+     * subscription, billing configured, and a suggestion matching policy set. The organization is
+     * billed for each seat, and only organization owners can purchase seats.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub Copilot seat for each
-     * user specified. The organization will be billed for each seat based on the organization's Copilot plan. For more
-     * information about Copilot pricing, see "\[About billing for GitHub Copilot in your organization." Only
-     * organization owners can purchase Copilot seats for their organization members. The organization must have a
-     * Copilot Business or Copilot Enterprise…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub
+     * > Copilot seat for each user specified. The organization will be billed for each seat based
+     * > on the organization's Copilot plan. For more information about Copilot pricing, see
+     * > "\[About billing for GitHub Copilot in your organization." Only organization owners can
+     * > purchase Copilot seats for their organization members. The organization must have a Copilot
+     * > Business or Copilot Enterprise…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedUsernames The usernames of the organization members to be
-     *   granted access to GitHub Copilot.
+     * @param selectedUsernames The usernames of the organization members to be granted access to
+     *   GitHub Copilot.
      */
     suspend fun copilotAddCopilotSeatsForUsers(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotAddCopilotSeatsForUsersResponse {
-        return copilotAddCopilotSeatsForUsersWithRawResponse(clientConfig, org, selectedUsernames, options).data
+        return copilotAddCopilotSeatsForUsersWithRawResponse(
+                clientConfig,
+                org,
+                selectedUsernames,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotAddCopilotSeatsForUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotAddCopilotSeatsForUsers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun copilotAddCopilotSeatsForUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotAddCopilotSeatsForUsersResponse> {
-        Validation.validateItems("selected_usernames", selectedUsernames, Validation.LengthOpts(min = 1))
+        Validation.validateItems(
+            "selected_usernames",
+            selectedUsernames,
+            Validation.LengthOpts(min = 1),
+        )
 
         return SdkClient.request<Copilot.CopilotAddCopilotSeatsForUsersResponse>(
             SdkClient.RequestSpec(
@@ -318,12 +359,13 @@ internal object CopilotAddCopilotSeatsForUsersOperation {
                 body = SdkClient.bodyMap("selected_usernames" to selectedUsernames),
                 operationId = "copilotAddCopilotSeatsForUsers",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -331,45 +373,52 @@ internal object CopilotAddCopilotSeatsForUsersOperation {
 
 internal object CopilotCancelCopilotSeatAssignmentForUsersOperation {
     /**
-     * Cancels Copilot seat assignments for the organization members listed in `selected_usernames`. Their seats become
-     * pending cancellation, and members lose access at the end of the current billing cycle unless they retain access
-     * through team membership. Only organization owners can cancel seats for organization members.
+     * Cancels Copilot seat assignments for the organization members listed in `selected_usernames`.
+     * Their seats become pending cancellation, and members lose access at the end of the current
+     * billing cycle unless they retain access through team membership. Only organization owners can
+     * cancel seats for organization members.
      *
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all users specified to
-     * "pending cancellation". This will cause the specified users to lose access to GitHub Copilot at the end of the
-     * current billing cycle unless they retain access through team membership. For more information about disabling
-     * access to Copilot, see "\[Revoking access to Copilot for members of your organization." Only organization owners
-     * can cancel Copilot seats for their…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all
+     * > users specified to "pending cancellation". This will cause the specified users to lose
+     * > access to GitHub Copilot at the end of the current billing cycle unless they retain access
+     * > through team membership. For more information about disabling access to Copilot, see
+     * > "\[Revoking access to Copilot for members of your organization." Only organization owners
+     * > can cancel Copilot seats for their…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedUsernames The usernames of the organization members for which
-     *   to revoke access to GitHub Copilot.
+     * @param selectedUsernames The usernames of the organization members for which to revoke access
+     *   to GitHub Copilot.
      */
     suspend fun copilotCancelCopilotSeatAssignmentForUsers(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Copilot.CopilotCancelCopilotSeatAssignmentForUsersResponse {
         return copilotCancelCopilotSeatAssignmentForUsersWithRawResponse(
-            clientConfig,
-            org,
-            selectedUsernames,
-            options
-        ).data
+                clientConfig,
+                org,
+                selectedUsernames,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCancelCopilotSeatAssignmentForUsers], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [copilotCancelCopilotSeatAssignmentForUsers], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCancelCopilotSeatAssignmentForUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Copilot.CopilotCancelCopilotSeatAssignmentForUsersResponse> {
-        Validation.validateItems("selected_usernames", selectedUsernames, Validation.LengthOpts(min = 1))
+        Validation.validateItems(
+            "selected_usernames",
+            selectedUsernames,
+            Validation.LengthOpts(min = 1),
+        )
 
         return SdkClient.request<Copilot.CopilotCancelCopilotSeatAssignmentForUsersResponse>(
             SdkClient.RequestSpec(
@@ -380,12 +429,13 @@ internal object CopilotCancelCopilotSeatAssignmentForUsersOperation {
                 body = SdkClient.bodyMap("selected_usernames" to selectedUsernames),
                 operationId = "copilotCancelCopilotSeatAssignmentForUsers",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

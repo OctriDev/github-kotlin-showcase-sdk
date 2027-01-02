@@ -12,46 +12,34 @@ import dev.octri.showcase.github.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class OrganizationUpdateIssueFieldOptionsItem(
-    /**
-     * Name of the option.
-     */
+    /** Name of the option. */
     val name: String,
-    /**
-     * Color for the option.
-     */
+    /** Color for the option. */
     val color: OrganizationUpdateIssueFieldOptionsItemColorEnum,
-    /**
-     * Priority of the option for ordering.
-     */
+    /** Priority of the option for ordering. */
     val priority: Long,
-    /**
-     * The id of an existing option to retain or update. Omit this when creating a new option.
-     */
+    /** The id of an existing option to retain or update. Omit this when creating a new option. */
     val id: Long? = null,
-    /**
-     * Description of the option.
-     */
+    /** Description of the option. */
     val description: String? = null,
     /**
-     * The fields to send as null, such as `OrganizationUpdateIssueFieldOptionsItem::description`. Any other null is
-     * left out.
+     * The fields to send as null, such as `OrganizationUpdateIssueFieldOptionsItem::description`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<OrganizationUpdateIssueFieldOptionsItem, Any?>> = emptySet()
+    val clear: Set<KProperty1<OrganizationUpdateIssueFieldOptionsItem, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Color for the option.
- */
-class OrganizationUpdateIssueFieldOptionsItemColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Color for the option. */
+class OrganizationUpdateIssueFieldOptionsItemColorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationUpdateIssueFieldOptionsItemColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,58 +54,62 @@ class OrganizationUpdateIssueFieldOptionsItemColorEnum private constructor(
         @JvmField val PURPLE = OrganizationUpdateIssueFieldOptionsItemColorEnum("purple")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationUpdateIssueFieldOptionsItemColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationUpdateIssueFieldOptionsItemColorEnum(value)
     }
 }
 
 data class OrganizationUpdateIssueField(
-    /**
-     * Name of the issue field.
-     */
+    /** Name of the issue field. */
     val name: String? = null,
-    /**
-     * Description of the issue field.
-     */
+    /** Description of the issue field. */
     val description: String? = null,
     /**
-     * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
-     * `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled.
+     * The visibility of the issue field. Can be `organization_members_only` (visible only within
+     * the organization) or `all` (visible to all users who can see issues). Only used when the
+     * visibility settings feature is enabled.
      */
     val visibility: OrganizationUpdateIssueFieldVisibilityEnum? = null,
     /**
-     * Options for select fields. Only applicable when updating single_select or multi_select fields. When provided,
-     * this array **replaces** the entire existing set of options rather than adding to or updating individual options.
-     * To retain or update an existing option, include it in the array with its `id`. Options sent without an `id` are
-     * treated as new options and may cause existing options to be deleted and recreated.
+     * Options for select fields. Only applicable when updating single_select or multi_select
+     * fields. When provided, this array **replaces** the entire existing set of options rather than
+     * adding to or updating individual options. To retain or update an existing option, include it
+     * in the array with its `id`. Options sent without an `id` are treated as new options and may
+     * cause existing options to be deleted and recreated.
      */
     val options: List<OrganizationUpdateIssueFieldOptionsItem>? = null,
-    /** The fields to send as null, such as `OrganizationUpdateIssueField::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<OrganizationUpdateIssueField, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `OrganizationUpdateIssueField::description`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<OrganizationUpdateIssueField, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all`
- * (visible to all users who can see issues). Only used when the visibility settings feature is enabled.
+ * The visibility of the issue field. Can be `organization_members_only` (visible only within the
+ * organization) or `all` (visible to all users who can see issues). Only used when the visibility
+ * settings feature is enabled.
  */
-class OrganizationUpdateIssueFieldVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrganizationUpdateIssueFieldVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationUpdateIssueFieldVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ORGANIZATION_MEMBERS_ONLY = OrganizationUpdateIssueFieldVisibilityEnum("organization_members_only")
+        val ORGANIZATION_MEMBERS_ONLY =
+            OrganizationUpdateIssueFieldVisibilityEnum("organization_members_only")
         @JvmField val ALL = OrganizationUpdateIssueFieldVisibilityEnum("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationUpdateIssueFieldVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationUpdateIssueFieldVisibilityEnum(value)
     }
 }

@@ -14,40 +14,58 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo.Deserializer::class)
+@JsonDeserialize(
+    using = WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo.Deserializer::class
+)
 sealed interface WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>() {
+    class Deserializer :
+        JsonDeserializer<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>> = listOf(
-                ProjectsV2SingleSelectOption::class.java,
-                ProjectsV2IterationSetting::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>> =
+                listOf(
+                    ProjectsV2SingleSelectOption::class.java,
+                    ProjectsV2IterationSetting::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo::class.java,
-                    "no WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo::class.java,
+                        "no WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
 
     companion object {
-        fun of(value: String): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo = StringValue(value)
-        fun of(value: Long): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo = LongValue(value)
+        fun of(value: String): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo =
+            StringValue(value)
+
+        fun of(value: Long): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo =
+            LongValue(value)
     }
 }

@@ -6,80 +6,46 @@ package dev.octri.showcase.github.models
 import dev.octri.showcase.github.SdkResource
 
 data class BillingUsageSummaryReportOrgTimePeriod(
-    /**
-     * The year for the usage report.
-     */
+    /** The year for the usage report. */
     val year: Long,
-    /**
-     * The month for the usage report.
-     */
+    /** The month for the usage report. */
     val month: Long? = null,
-    /**
-     * The day for the usage report.
-     */
-    val day: Long? = null
+    /** The day for the usage report. */
+    val day: Long? = null,
 ) : SdkResource()
 
 data class BillingUsageSummaryReportOrgUsageItemsItem(
-    /**
-     * Product name.
-     */
+    /** Product name. */
     val product: String,
-    /**
-     * SKU name.
-     */
+    /** SKU name. */
     val sku: String,
-    /**
-     * Unit type of the usage line item.
-     */
+    /** Unit type of the usage line item. */
     val unitType: String,
-    /**
-     * Price per unit of the usage line item.
-     */
+    /** Price per unit of the usage line item. */
     val pricePerUnit: Double,
-    /**
-     * Gross quantity of the usage line item.
-     */
+    /** Gross quantity of the usage line item. */
     val grossQuantity: Double,
-    /**
-     * Gross amount of the usage line item.
-     */
+    /** Gross amount of the usage line item. */
     val grossAmount: Double,
-    /**
-     * Discount quantity of the usage line item.
-     */
+    /** Discount quantity of the usage line item. */
     val discountQuantity: Double,
-    /**
-     * Discount amount of the usage line item.
-     */
+    /** Discount amount of the usage line item. */
     val discountAmount: Double,
-    /**
-     * Net quantity of the usage line item.
-     */
+    /** Net quantity of the usage line item. */
     val netQuantity: Double,
-    /**
-     * Net amount of the usage line item.
-     */
-    val netAmount: Double
+    /** Net amount of the usage line item. */
+    val netAmount: Double,
 ) : SdkResource()
 
 data class BillingUsageSummaryReportOrg(
     val timePeriod: BillingUsageSummaryReportOrgTimePeriod,
-    /**
-     * The unique identifier of the organization.
-     */
+    /** The unique identifier of the organization. */
     val organization: String,
     val usageItems: List<BillingUsageSummaryReportOrgUsageItemsItem>,
-    /**
-     * The name of the repository for the usage report.
-     */
+    /** The name of the repository for the usage report. */
     val repository: String? = null,
-    /**
-     * The product for the usage report.
-     */
+    /** The product for the usage report. */
     val product: String? = null,
-    /**
-     * The SKU for the usage report.
-     */
-    val sku: String? = null
+    /** The SKU for the usage report. */
+    val sku: String? = null,
 ) : SdkResource()

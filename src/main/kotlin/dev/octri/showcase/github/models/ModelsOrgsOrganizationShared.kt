@@ -10,29 +10,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The GitHub App installation that was registered.
- */
+/** The GitHub App installation that was registered. */
 data class OrganizationExternalPropertyInstallationInstallation(
-    /**
-     * The unique identifier of the GitHub App installation.
-     */
+    /** The unique identifier of the GitHub App installation. */
     val id: Long
 ) : SdkResource()
 
 /**
- * A GitHub App installation that has been registered to read and write an organization's external custom properties,
- * together with the display name assigned to it.
+ * A GitHub App installation that has been registered to read and write an organization's external
+ * custom properties, together with the display name assigned to it.
  */
 data class OrganizationExternalPropertyInstallation(
     /**
-     * The display name assigned to the app installation's external custom properties in the organization.
+     * The display name assigned to the app installation's external custom properties in the
+     * organization.
      */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * The GitHub App installation that was registered.
-     */
-    val installation: OrganizationExternalPropertyInstallationInstallation
+    /** The GitHub App installation that was registered. */
+    val installation: OrganizationExternalPropertyInstallationInstallation,
 ) : SdkResource()
 
 data class OrganizationFullPlan(
@@ -40,12 +35,10 @@ data class OrganizationFullPlan(
     val space: Long,
     @JsonProperty("private_repos") val privateRepos: Long,
     @JsonProperty("filled_seats") val filledSeats: Long? = null,
-    val seats: Long? = null
+    val seats: Long? = null,
 ) : SdkResource()
 
-/**
- * Organization Full
- */
+/** Organization Full */
 class OrganizationFull(
     val login: String,
     val id: Long,
@@ -82,145 +75,143 @@ class OrganizationFull(
     @JsonProperty("private_gists") val privateGists: Long? = null,
     @JsonProperty("disk_usage") val diskUsage: Long? = null,
     /**
-     * The number of collaborators on private repositories. This field may be null if the number of private repositories
-     * is over 50,000.
+     * The number of collaborators on private repositories. This field may be null if the number of
+     * private repositories is over 50,000.
      */
     val collaborators: Long? = null,
     @JsonProperty("billing_email") val billingEmail: String? = null,
     val plan: OrganizationFullPlan? = null,
     @JsonProperty("default_repository_permission") val defaultRepositoryPermission: String? = null,
-    /**
-     * The default branch for repositories created in this organization.
-     */
+    /** The default branch for repositories created in this organization. */
     @JsonProperty("default_repository_branch") val defaultRepositoryBranch: String? = null,
-    @JsonProperty("members_can_create_repositories") val membersCanCreateRepositories: Boolean? = null,
-    @JsonProperty("two_factor_requirement_enabled") val twoFactorRequirementEnabled: Boolean? = null,
-    @JsonProperty("members_allowed_repository_creation_type") val membersAllowedRepositoryCreationType: String? = null,
-    @JsonProperty("members_can_create_public_repositories") val membersCanCreatePublicRepositories: Boolean? = null,
-    @JsonProperty("members_can_create_private_repositories") val membersCanCreatePrivateRepositories: Boolean? = null,
-    @JsonProperty("members_can_create_internal_repositories") val membersCanCreateInternalRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_repositories")
+    val membersCanCreateRepositories: Boolean? = null,
+    @JsonProperty("two_factor_requirement_enabled")
+    val twoFactorRequirementEnabled: Boolean? = null,
+    @JsonProperty("members_allowed_repository_creation_type")
+    val membersAllowedRepositoryCreationType: String? = null,
+    @JsonProperty("members_can_create_public_repositories")
+    val membersCanCreatePublicRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_private_repositories")
+    val membersCanCreatePrivateRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_internal_repositories")
+    val membersCanCreateInternalRepositories: Boolean? = null,
     @JsonProperty("members_can_create_pages") val membersCanCreatePages: Boolean? = null,
-    @JsonProperty("members_can_create_public_pages") val membersCanCreatePublicPages: Boolean? = null,
-    @JsonProperty("members_can_create_private_pages") val membersCanCreatePrivatePages: Boolean? = null,
-    @JsonProperty("members_can_delete_repositories") val membersCanDeleteRepositories: Boolean? = null,
-    @JsonProperty("members_can_change_repo_visibility") val membersCanChangeRepoVisibility: Boolean? = null,
-    @JsonProperty("members_can_invite_outside_collaborators") val membersCanInviteOutsideCollaborators: Boolean? = null,
+    @JsonProperty("members_can_create_public_pages")
+    val membersCanCreatePublicPages: Boolean? = null,
+    @JsonProperty("members_can_create_private_pages")
+    val membersCanCreatePrivatePages: Boolean? = null,
+    @JsonProperty("members_can_delete_repositories")
+    val membersCanDeleteRepositories: Boolean? = null,
+    @JsonProperty("members_can_change_repo_visibility")
+    val membersCanChangeRepoVisibility: Boolean? = null,
+    @JsonProperty("members_can_invite_outside_collaborators")
+    val membersCanInviteOutsideCollaborators: Boolean? = null,
     @JsonProperty("members_can_delete_issues") val membersCanDeleteIssues: Boolean? = null,
     @JsonProperty("display_commenter_full_name_setting_enabled")
     val displayCommenterFullNameSettingEnabled: Boolean? = null,
-    @JsonProperty("readers_can_create_discussions") val readersCanCreateDiscussions: Boolean? = null,
+    @JsonProperty("readers_can_create_discussions")
+    val readersCanCreateDiscussions: Boolean? = null,
     @JsonProperty("members_can_create_teams") val membersCanCreateTeams: Boolean? = null,
-    @JsonProperty("members_can_view_dependency_insights") val membersCanViewDependencyInsights: Boolean? = null,
-    @JsonProperty("members_can_fork_private_repositories") val membersCanForkPrivateRepositories: Boolean? = null,
+    @JsonProperty("members_can_view_dependency_insights")
+    val membersCanViewDependencyInsights: Boolean? = null,
+    @JsonProperty("members_can_fork_private_repositories")
+    val membersCanForkPrivateRepositories: Boolean? = null,
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether GitHub Advanced
-     * Security is enabled for new repositories and repositories transferred to this organization. This field is only
-     * visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * GitHub Advanced Security is enabled for new repositories and repositories transferred to this
+     * organization. This field is only visible to organization owners or members of a team with the
+     * security manager role.
      */
     @JsonProperty("advanced_security_enabled_for_new_repositories")
     val advancedSecurityEnabledForNewRepositories: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether Dependabot alerts are
-     * automatically enabled for new repositories and repositories transferred to this organization. This field is only
-     * visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * Dependabot alerts are automatically enabled for new repositories and repositories transferred
+     * to this organization. This field is only visible to organization owners or members of a team
+     * with the security manager role.
      */
     @JsonProperty("dependabot_alerts_enabled_for_new_repositories")
     val dependabotAlertsEnabledForNewRepositories: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether Dependabot security
-     * updates are automatically enabled for new repositories and repositories transferred to this organization. This
-     * field is only visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * Dependabot security updates are automatically enabled for new repositories and repositories
+     * transferred to this organization. This field is only visible to organization owners or
+     * members of a team with the security manager role.
      */
     @JsonProperty("dependabot_security_updates_enabled_for_new_repositories")
     val dependabotSecurityUpdatesEnabledForNewRepositories: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether dependency graph is
-     * automatically enabled for new repositories and repositories transferred to this organization. This field is only
-     * visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * dependency graph is automatically enabled for new repositories and repositories transferred
+     * to this organization. This field is only visible to organization owners or members of a team
+     * with the security manager role.
      */
     @JsonProperty("dependency_graph_enabled_for_new_repositories")
     val dependencyGraphEnabledForNewRepositories: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether secret scanning is
-     * automatically enabled for new repositories and repositories transferred to this organization. This field is only
-     * visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * secret scanning is automatically enabled for new repositories and repositories transferred to
+     * this organization. This field is only visible to organization owners or members of a team
+     * with the security manager role.
      */
     @JsonProperty("secret_scanning_enabled_for_new_repositories")
     val secretScanningEnabledForNewRepositories: Boolean? = null,
     /**
-     * **Endpoint closing down notice.** Please use code security configurations instead. Whether secret scanning push
-     * protection is automatically enabled for new repositories and repositories transferred to this organization. This
-     * field is only visible to organization owners or members of a team with the security manager role.
+     * **Endpoint closing down notice.** Please use code security configurations instead. Whether
+     * secret scanning push protection is automatically enabled for new repositories and
+     * repositories transferred to this organization. This field is only visible to organization
+     * owners or members of a team with the security manager role.
      */
     @JsonProperty("secret_scanning_push_protection_enabled_for_new_repositories")
     val secretScanningPushProtectionEnabledForNewRepositories: Boolean? = null,
     /**
-     * Whether a custom link is shown to contributors who are blocked from pushing a secret by push protection.
+     * Whether a custom link is shown to contributors who are blocked from pushing a secret by push
+     * protection.
      */
     @JsonProperty("secret_scanning_push_protection_custom_link_enabled")
     val secretScanningPushProtectionCustomLinkEnabled: Boolean? = null,
-    /**
-     * An optional URL string to display to contributors who are blocked from pushing a secret.
-     */
+    /** An optional URL string to display to contributors who are blocked from pushing a secret. */
     @JsonProperty("secret_scanning_push_protection_custom_link")
     val secretScanningPushProtectionCustomLink: String? = null,
     /**
-     * Controls whether or not deploy keys may be added and used for repositories in the organization.
+     * Controls whether or not deploy keys may be added and used for repositories in the
+     * organization.
      */
-    @JsonProperty("deploy_keys_enabled_for_repositories") val deployKeysEnabledForRepositories: Boolean? = null
+    @JsonProperty("deploy_keys_enabled_for_repositories")
+    val deployKeysEnabledForRepositories: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Organization roles
- */
+/** Organization roles */
 data class OrganizationRole(
-    /**
-     * The unique identifier of the role.
-     */
+    /** The unique identifier of the role. */
     val id: Long,
-    /**
-     * The name of the role.
-     */
+    /** The name of the role. */
     val name: String,
-    /**
-     * A list of permissions included in this role.
-     */
+    /** A list of permissions included in this role. */
     val permissions: List<String>,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val organization: NullableSimpleUser?,
-    /**
-     * The date and time the role was created.
-     */
+    /** The date and time the role was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The date and time the role was last updated.
-     */
+    /** The date and time the role was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * A short description about who this role is for or what permissions it grants.
-     */
+    /** A short description about who this role is for or what permissions it grants. */
     val description: String? = null,
-    /**
-     * The system role from which this role inherits permissions.
-     */
+    /** The system role from which this role inherits permissions. */
     @JsonProperty("base_role") val baseRole: OrganizationRoleBaseRoleEnum? = null,
-    /**
-     * Source answers the question, "where did this role come from?"
-     */
-    val source: OrganizationRoleSourceEnum? = null
+    /** Source answers the question, "where did this role come from?" */
+    val source: OrganizationRoleSourceEnum? = null,
 ) : SdkResource()
 
-/**
- * The system role from which this role inherits permissions.
- */
-class OrganizationRoleBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationRoleBaseRoleEnum && value == other.value
+/** The system role from which this role inherits permissions. */
+class OrganizationRoleBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationRoleBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,18 +223,18 @@ class OrganizationRoleBaseRoleEnum private constructor(
         @JvmField val ADMIN = OrganizationRoleBaseRoleEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationRoleBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationRoleBaseRoleEnum(value)
     }
 }
 
-/**
- * Source answers the question, "where did this role come from?"
- */
-class OrganizationRoleSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationRoleSourceEnum && value == other.value
+/** Source answers the question, "where did this role come from?" */
+class OrganizationRoleSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationRoleSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,6 +244,7 @@ class OrganizationRoleSourceEnum private constructor(
         @JvmField val PREDEFINED = OrganizationRoleSourceEnum("Predefined")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationRoleSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationRoleSourceEnum(value)
     }
 }

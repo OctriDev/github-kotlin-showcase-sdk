@@ -10,9 +10,7 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Code Search Result Item
- */
+/** Code Search Result Item */
 data class CodeSearchResultItem(
     val name: String,
     val path: String,
@@ -20,73 +18,61 @@ data class CodeSearchResultItem(
     val url: String,
     @JsonProperty("git_url") val gitUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
     val score: Double,
     @JsonProperty("file_size") val fileSize: Long? = null,
     val language: String? = null,
     @JsonProperty("last_modified_at") val lastModifiedAt: OffsetDateTime? = null,
     @JsonProperty("line_numbers") val lineNumbers: List<String>? = null,
-    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null
+    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
 ) : SdkResource()
 
 data class CommitSearchResultItemCommitAuthor(
     val name: String,
     val email: String,
-    val date: OffsetDateTime
+    val date: OffsetDateTime,
 ) : SdkResource()
 
 data class CommitSearchResultItemCommitTree(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class CommitSearchResultItemCommit(
     val author: CommitSearchResultItemCommitAuthor,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     @get:JsonInclude val committer: NullableGitUser?,
     @JsonProperty("comment_count") val commentCount: Long,
     val message: String,
     val tree: CommitSearchResultItemCommitTree,
     val url: String,
-    val verification: Verification? = null
+    val verification: Verification? = null,
 ) : SdkResource()
 
 data class CommitSearchResultItemParentsItem(
     val url: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource()
 
-/**
- * Commit Search Result Item
- */
+/** Commit Search Result Item */
 data class CommitSearchResultItem(
     val url: String,
     val sha: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("comments_url") val commentsUrl: String,
     val commit: CommitSearchResultItemCommit,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val author: NullableSimpleUser?,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     @get:JsonInclude val committer: NullableGitUser?,
     val parents: List<CommitSearchResultItemParentsItem>,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
     val score: Double,
     @JsonProperty("node_id") val nodeId: String,
-    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null
+    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
 ) : SdkResource()
 
 data class IssueSearchResultItemLabelsItem(
@@ -97,14 +83,10 @@ data class IssueSearchResultItemLabelsItem(
     val color: String? = null,
     val default: Boolean? = null,
     val description: String? = null,
-    /**
-     * Timestamp indicating when the label was archived, or `null` if it has not been archived.
-     */
+    /** Timestamp indicating when the label was archived, or `null` if it has not been archived. */
     @JsonProperty("archived_at") val archivedAt: OffsetDateTime? = null,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null,
 ) : SdkResource()
 
 data class IssueSearchResultItemPullRequest(
@@ -112,12 +94,10 @@ data class IssueSearchResultItemPullRequest(
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("patch_url") val patchUrl: String?,
     @get:JsonInclude val url: String?,
-    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null
+    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Issue Search Result Item
- */
+/** Issue Search Result Item */
 class IssueSearchResultItem(
     val url: String,
     @JsonProperty("repository_url") val repositoryUrl: String,
@@ -130,66 +110,55 @@ class IssueSearchResultItem(
     val number: Long,
     val title: String,
     val locked: Boolean,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     val labels: List<IssueSearchResultItemLabelsItem>,
     val state: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     val comments: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     val score: Double,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
     @JsonProperty("active_lock_reason") val activeLockReason: String? = null,
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
     @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null,
     @JsonProperty("state_reason") val stateReason: String? = null,
     @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
     @JsonProperty("pull_request") val pullRequest: IssueSearchResultItemPullRequest? = null,
     val body: String? = null,
     val draft: Boolean? = null,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repository: Repository? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
     val type: IssueType? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
-    /**
-     * Comments provide a way for people to collaborate on an issue.
-     */
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
+    /** Comments provide a way for people to collaborate on an issue. */
     @JsonProperty("pinned_comment") val pinnedComment: NullableIssueComment? = null,
-    val reactions: ReactionRollup? = null
+    val reactions: ReactionRollup? = null,
 ) : SdkResource()
 
-/**
- * Label Search Result Item
- */
+/** Label Search Result Item */
 data class LabelSearchResultItem(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
@@ -198,16 +167,12 @@ data class LabelSearchResultItem(
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
-    /**
-     * Timestamp indicating when the label was archived, or `null` if it has not been archived.
-     */
+    /** Timestamp indicating when the label was archived, or `null` if it has not been archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
+    /** The user who archived the label, or `null` if it has not been archived. */
     @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
     val score: Double,
-    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null
+    @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
 ) : SdkResource()
 
 data class RepoSearchResultItemPermissions(
@@ -215,20 +180,16 @@ data class RepoSearchResultItemPermissions(
     val push: Boolean,
     val pull: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Repo Search Result Item
- */
+/** Repo Search Result Item */
 class RepoSearchResultItem(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val owner: NullableSimpleUser?,
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -297,26 +258,18 @@ class RepoSearchResultItem(
     @JsonProperty("has_wiki") val hasWiki: Boolean,
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
     val archived: Boolean,
-    /**
-     * Returns whether or not this repository disabled.
-     */
+    /** Returns whether or not this repository disabled. */
     val disabled: Boolean,
-    /**
-     * License Simple
-     */
+    /** License Simple */
     @get:JsonInclude val license: NullableLicenseSimple?,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     val topics: List<String>? = null,
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: RepoSearchResultItemPullRequestCreationPolicyEnum? = null,
-    /**
-     * The repository visibility: public, private, or internal.
-     */
+    /** The repository visibility: public, private, or internal. */
     val visibility: String? = null,
     val permissions: RepoSearchResultItemPermissions? = null,
     @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
@@ -328,33 +281,35 @@ class RepoSearchResultItem(
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class RepoSearchResultItemPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class RepoSearchResultItemPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepoSearchResultItemPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = RepoSearchResultItemPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = RepoSearchResultItemPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            RepoSearchResultItemPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepoSearchResultItemPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepoSearchResultItemPullRequestCreationPolicyEnum(value)
     }
 }
 
 data class SearchResultTextMatchesItemMatchesItem(
     val text: String? = null,
-    val indices: List<Long>? = null
+    val indices: List<Long>? = null,
 ) : SdkResource()
 
 data class SearchResultTextMatchesItem(
@@ -362,7 +317,7 @@ data class SearchResultTextMatchesItem(
     @JsonProperty("object_type") val objectType: String? = null,
     val property: String? = null,
     val fragment: String? = null,
-    val matches: List<SearchResultTextMatchesItemMatchesItem>? = null
+    val matches: List<SearchResultTextMatchesItemMatchesItem>? = null,
 ) : SdkResource()
 
 typealias SearchResultTextMatches = List<SearchResultTextMatchesItem>
@@ -371,27 +326,27 @@ data class TopicSearchResultItemRelatedItemTopicRelation(
     val id: Long? = null,
     val name: String? = null,
     @JsonProperty("topic_id") val topicId: Long? = null,
-    @JsonProperty("relation_type") val relationType: String? = null
+    @JsonProperty("relation_type") val relationType: String? = null,
 ) : SdkResource()
 
 data class TopicSearchResultItemRelatedItem(
-    @JsonProperty("topic_relation") val topicRelation: TopicSearchResultItemRelatedItemTopicRelation? = null
+    @JsonProperty("topic_relation")
+    val topicRelation: TopicSearchResultItemRelatedItemTopicRelation? = null
 ) : SdkResource()
 
 data class TopicSearchResultItemAliasesItemTopicRelation(
     val id: Long? = null,
     val name: String? = null,
     @JsonProperty("topic_id") val topicId: Long? = null,
-    @JsonProperty("relation_type") val relationType: String? = null
+    @JsonProperty("relation_type") val relationType: String? = null,
 ) : SdkResource()
 
 data class TopicSearchResultItemAliasesItem(
-    @JsonProperty("topic_relation") val topicRelation: TopicSearchResultItemAliasesItemTopicRelation? = null
+    @JsonProperty("topic_relation")
+    val topicRelation: TopicSearchResultItemAliasesItemTopicRelation? = null
 ) : SdkResource()
 
-/**
- * Topic Search Result Item
- */
+/** Topic Search Result Item */
 data class TopicSearchResultItem(
     val name: String,
     @get:JsonInclude @JsonProperty("display_name") val displayName: String?,
@@ -408,12 +363,10 @@ data class TopicSearchResultItem(
     @JsonProperty("logo_url") val logoUrl: String? = null,
     @JsonProperty("text_matches") val textMatches: SearchResultTextMatches? = null,
     val related: List<TopicSearchResultItemRelatedItem>? = null,
-    val aliases: List<TopicSearchResultItemAliasesItem>? = null
+    val aliases: List<TopicSearchResultItemAliasesItem>? = null,
 ) : SdkResource()
 
-/**
- * User Search Result Item
- */
+/** User Search Result Item */
 class UserSearchResultItem(
     val login: String,
     val id: Long,
@@ -449,5 +402,5 @@ class UserSearchResultItem(
     val blog: String? = null,
     val company: String? = null,
     @JsonProperty("suspended_at") val suspendedAt: OffsetDateTime? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()

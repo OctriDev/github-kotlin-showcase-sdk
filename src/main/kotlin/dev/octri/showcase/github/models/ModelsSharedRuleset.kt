@@ -7,41 +7,27 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The actor who updated the ruleset
- */
+/** The actor who updated the ruleset */
 data class RulesetVersionActor(
     val id: Long? = null,
-    val type: String? = null
+    val type: String? = null,
 ) : SdkResource()
 
-/**
- * The historical version of a ruleset
- */
+/** The historical version of a ruleset */
 data class RulesetVersion(
-    /**
-     * The ID of the previous version of the ruleset
-     */
+    /** The ID of the previous version of the ruleset */
     @JsonProperty("version_id") val versionId: Long,
-    /**
-     * The actor who updated the ruleset
-     */
+    /** The actor who updated the ruleset */
     val actor: RulesetVersionActor,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 data class RulesetVersionWithState(
-    /**
-     * The ID of the previous version of the ruleset
-     */
+    /** The ID of the previous version of the ruleset */
     @JsonProperty("version_id") val versionId: Long,
-    /**
-     * The actor who updated the ruleset
-     */
+    /** The actor who updated the ruleset */
     val actor: RulesetVersionActor,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The state of the ruleset version
-     */
-    val state: Map<String, Any>
+    /** The state of the ruleset version */
+    val state: Map<String, Any>,
 ) : SdkResource()

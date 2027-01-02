@@ -14,10 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody.Deserializer::class)
+@JsonDeserialize(
+    using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody.Deserializer::class
+)
 sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody>() {
+    class Deserializer :
+        JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,27 +28,39 @@ sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionBod
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody::class.java,
-                    "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody::class
+                            .java,
+                        "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Any>
-    ) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody
 
     companion object {
-        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody = StringValue(value)
-        fun of(value: Map<String, Any>): WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody =
-            MapValue(value)
+        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody =
+            StringValue(value)
+
+        fun of(
+            value: Map<String, Any>
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionBody = MapValue(value)
     }
 }

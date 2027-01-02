@@ -6,9 +6,7 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-data class WebhookRubygemsMetadataVersionInfo(
-    val version: String? = null
-) : SdkResource()
+data class WebhookRubygemsMetadataVersionInfo(val version: String? = null) : SdkResource()
 
 data class WebhookRubygemsMetadata(
     val name: String? = null,
@@ -20,5 +18,5 @@ data class WebhookRubygemsMetadata(
     val metadata: Map<String, String>? = null,
     val repo: String? = null,
     val dependencies: List<Map<String, String>>? = null,
-    @JsonProperty("commit_oid") val commitOid: String? = null
+    @JsonProperty("commit_oid") val commitOid: String? = null,
 ) : SdkResource()

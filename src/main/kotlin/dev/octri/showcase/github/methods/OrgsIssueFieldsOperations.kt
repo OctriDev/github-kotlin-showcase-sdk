@@ -16,24 +16,27 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object OrgsListIssueFieldsOperation {
     /**
-     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsListIssueFields(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueField?> {
         return orgsListIssueFieldsWithRawResponse(clientConfig, org, options).data
     }
 
-    /** [orgsListIssueFields], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListIssueFields], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsListIssueFieldsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueField?>> {
         return SdkClient.request<List<IssueField?>>(
             SdkClient.RequestSpec(
@@ -42,7 +45,7 @@ internal object OrgsListIssueFieldsOperation {
                 config = clientConfig,
                 operationId = "orgsListIssueFields",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -50,20 +53,21 @@ internal object OrgsListIssueFieldsOperation {
 
 internal object OrgsCreateIssueFieldOperation {
     /**
-     * Creates a new issue field for an organization. You can find out more about issue fields in Managing issue fields
-     * in an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Creates a new issue field for an organization. You can find out more about issue fields in
+     * Managing issue fields in an organization. To use this endpoint, the authenticated user must
+     * be an administrator for the organization. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name Name of the issue field.
      * @param dataType The data type of the issue field.
      * @param description Description of the issue field.
-     * @param visibility The visibility of the issue field. Can be
-     *   `organization_members_only` (visible only within the organization) or `all`
-     *   (visible to all users who can see issues). Only used when the visibility
-     *   settings feature is enabled. Defaults to `organization_members_only`.
-     * @param options Options for select fields. Required when data_type is
-     *   'single_select' or 'multi_select'.
+     * @param visibility The visibility of the issue field. Can be `organization_members_only`
+     *   (visible only within the organization) or `all` (visible to all users who can see issues).
+     *   Only used when the visibility settings feature is enabled. Defaults to
+     *   `organization_members_only`.
+     * @param options Options for select fields. Required when data_type is 'single_select' or
+     *   'multi_select'.
      */
     suspend fun orgsCreateIssueField(
         clientConfig: ClientConfig,
@@ -73,21 +77,25 @@ internal object OrgsCreateIssueFieldOperation {
         description: String? = null,
         visibility: OrganizationCreateIssueFieldVisibilityEnum? = null,
         options: List<Orgs.OrganizationCreateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): IssueField {
         return orgsCreateIssueFieldWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            dataType,
-            description,
-            visibility,
-            options,
-            requestOptions
-        ).data
+                clientConfig,
+                org,
+                name,
+                dataType,
+                description,
+                visibility,
+                options,
+                requestOptions,
+            )
+            .data
     }
 
-    /** [orgsCreateIssueField], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCreateIssueField], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsCreateIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -96,23 +104,28 @@ internal object OrgsCreateIssueFieldOperation {
         description: String? = null,
         visibility: OrganizationCreateIssueFieldVisibilityEnum? = null,
         options: List<Orgs.OrganizationCreateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): SdkResponse<IssueField> {
         return SdkClient.request<IssueField>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/issue-fields",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "data_type" to dataType,
-                    "description" to SdkClient.omitIfNull(description),
-                    "visibility" to SdkClient.omitIfNull(visibility),
-                    "options" to SdkClient.omitIfNull(options)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "data_type" to dataType,
+                        "description" to SdkClient.omitIfNull(description),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                        "options" to SdkClient.omitIfNull(options),
+                    ),
                 operationId = "orgsCreateIssueField",
                 options = requestOptions,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -120,24 +133,23 @@ internal object OrgsCreateIssueFieldOperation {
 
 internal object OrgsUpdateIssueFieldOperation {
     /**
-     * Updates an issue field for an organization. You can find out more about issue fields in Managing issue fields in
-     * an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue field for an organization. You can find out more about issue fields in
+     * Managing issue fields in an organization. To use this endpoint, the authenticated user must
+     * be an administrator for the organization. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param issueFieldId The unique identifier of the issue field.
      * @param name Name of the issue field.
      * @param description Description of the issue field.
-     * @param visibility The visibility of the issue field. Can be
-     *   `organization_members_only` (visible only within the organization) or `all`
-     *   (visible to all users who can see issues). Only used when the visibility
-     *   settings feature is enabled.
-     * @param options Options for select fields. Only applicable when updating
-     *   single_select or multi_select fields. When provided, this array **replaces**
-     *   the entire existing set of options rather than adding to or updating
-     *   individual options. To retain or update an existing option, include it in the
-     *   array with its `id`. Options sent without an `id` are treated as new options
-     *   and may cause existing options to be deleted and recreated.
+     * @param visibility The visibility of the issue field. Can be `organization_members_only`
+     *   (visible only within the organization) or `all` (visible to all users who can see issues).
+     *   Only used when the visibility settings feature is enabled.
+     * @param options Options for select fields. Only applicable when updating single_select or
+     *   multi_select fields. When provided, this array **replaces** the entire existing set of
+     *   options rather than adding to or updating individual options. To retain or update an
+     *   existing option, include it in the array with its `id`. Options sent without an `id` are
+     *   treated as new options and may cause existing options to be deleted and recreated.
      */
     suspend fun orgsUpdateIssueField(
         clientConfig: ClientConfig,
@@ -147,21 +159,25 @@ internal object OrgsUpdateIssueFieldOperation {
         description: String? = null,
         visibility: OrganizationUpdateIssueFieldVisibilityEnum? = null,
         options: List<Orgs.OrganizationUpdateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): IssueField {
         return orgsUpdateIssueFieldWithRawResponse(
-            clientConfig,
-            org,
-            issueFieldId,
-            name,
-            description,
-            visibility,
-            options,
-            requestOptions
-        ).data
+                clientConfig,
+                org,
+                issueFieldId,
+                name,
+                description,
+                visibility,
+                options,
+                requestOptions,
+            )
+            .data
     }
 
-    /** [orgsUpdateIssueField], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUpdateIssueField], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsUpdateIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -170,7 +186,7 @@ internal object OrgsUpdateIssueFieldOperation {
         description: String? = null,
         visibility: OrganizationUpdateIssueFieldVisibilityEnum? = null,
         options: List<Orgs.OrganizationUpdateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): SdkResponse<IssueField> {
         return SdkClient.request<IssueField>(
             SdkClient.RequestSpec(
@@ -178,15 +194,20 @@ internal object OrgsUpdateIssueFieldOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/issue-fields" +
                     "/${SdkClient.encodePathSegment(issueFieldId, name = "issue_field_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "visibility" to SdkClient.omitIfNull(visibility),
-                    "options" to SdkClient.omitIfNull(options)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                        "options" to SdkClient.omitIfNull(options),
+                    ),
                 operationId = "orgsUpdateIssueField",
                 options = requestOptions,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -194,9 +215,10 @@ internal object OrgsUpdateIssueFieldOperation {
 
 internal object OrgsDeleteIssueFieldOperation {
     /**
-     * Deletes an issue field for an organization. You can find out more about issue fields in Managing issue fields in
-     * an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue field for an organization. You can find out more about issue fields in
+     * Managing issue fields in an organization. To use this endpoint, the authenticated user must
+     * be an administrator for the organization. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param issueFieldId The unique identifier of the issue field.
@@ -205,17 +227,20 @@ internal object OrgsDeleteIssueFieldOperation {
         clientConfig: ClientConfig,
         org: String,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsDeleteIssueFieldWithRawResponse(clientConfig, org, issueFieldId, options).data
     }
 
-    /** [orgsDeleteIssueField], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsDeleteIssueField], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsDeleteIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -226,7 +251,11 @@ internal object OrgsDeleteIssueFieldOperation {
                 operationId = "orgsDeleteIssueField",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

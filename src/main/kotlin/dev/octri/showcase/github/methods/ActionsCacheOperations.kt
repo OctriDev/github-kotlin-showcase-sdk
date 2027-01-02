@@ -23,10 +23,11 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsGetActionsCacheRetentionLimitForEnterpriseOperation {
     /**
-     * Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
+     * Gets GitHub Actions cache retention limit for an enterprise. All organizations and
+     * repositories under this enterprise may not set a higher cache retention limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+     * available to callers. To use this API, you must use an OAuth app token or a personal access
      * token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
@@ -34,19 +35,24 @@ internal object ActionsGetActionsCacheRetentionLimitForEnterpriseOperation {
     suspend fun actionsGetActionsCacheRetentionLimitForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForEnterprise {
-        return actionsGetActionsCacheRetentionLimitForEnterpriseWithRawResponse(clientConfig, enterprise, options).data
+        return actionsGetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
+                clientConfig,
+                enterprise,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheRetentionLimitForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetActionsCacheRetentionLimitForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheRetentionLimitForEnterprise> {
         return SdkClient.request<ActionsCacheRetentionLimitForEnterprise>(
             SdkClient.RequestSpec(
@@ -56,7 +62,7 @@ internal object ActionsGetActionsCacheRetentionLimitForEnterpriseOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheRetentionLimitForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -64,40 +70,41 @@ internal object ActionsGetActionsCacheRetentionLimitForEnterpriseOperation {
 
 internal object ActionsSetActionsCacheRetentionLimitForEnterpriseOperation {
     /**
-     * Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
+     * Sets GitHub Actions cache retention limit for an enterprise. All organizations and
+     * repositories under this enterprise may not set a higher cache retention limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:enterprise` scope to use this
+     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not
+     * available to callers. To use this API, you must use an OAuth app token or a personal access
      * token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param maxCacheRetentionDays For repositories & organizations in an
-     *   enterprise, the maximum duration, in days, for which caches in a repository
-     *   may be retained.
+     * @param maxCacheRetentionDays For repositories & organizations in an enterprise, the maximum
+     *   duration, in days, for which caches in a repository may be retained.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            maxCacheRetentionDays,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                maxCacheRetentionDays,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheRetentionLimitForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetActionsCacheRetentionLimitForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -105,16 +112,19 @@ internal object ActionsSetActionsCacheRetentionLimitForEnterpriseOperation {
                 "/enterprises/${SdkClient.encodePathSegment(enterprise, name = "enterprise")}" +
                     "/actions/cache/retention-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_retention_days" to
-                        SdkClient.omitIfNull(maxCacheRetentionDays)),
+                body =
+                    SdkClient.bodyMap(
+                        "max_cache_retention_days" to SdkClient.omitIfNull(maxCacheRetentionDays)
+                    ),
                 operationId = "actionsSetActionsCacheRetentionLimitForEnterprise",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -122,30 +132,35 @@ internal object ActionsSetActionsCacheRetentionLimitForEnterpriseOperation {
 
 internal object ActionsGetActionsCacheStorageLimitForEnterpriseOperation {
     /**
-     * Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-     * token (classic).
+     * Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories
+     * under this enterprise may not set a higher cache storage limit. OAuth tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] >
+     * The "Enterprise administration" fine-grained permission is not available to callers. To use
+     * this API, you must use an OAuth app token or a personal access token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
      */
     suspend fun actionsGetActionsCacheStorageLimitForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForEnterprise {
-        return actionsGetActionsCacheStorageLimitForEnterpriseWithRawResponse(clientConfig, enterprise, options).data
+        return actionsGetActionsCacheStorageLimitForEnterpriseWithRawResponse(
+                clientConfig,
+                enterprise,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheStorageLimitForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetActionsCacheStorageLimitForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheStorageLimitForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheStorageLimitForEnterprise> {
         return SdkClient.request<ActionsCacheStorageLimitForEnterprise>(
             SdkClient.RequestSpec(
@@ -155,7 +170,7 @@ internal object ActionsGetActionsCacheStorageLimitForEnterpriseOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheStorageLimitForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -163,39 +178,40 @@ internal object ActionsGetActionsCacheStorageLimitForEnterpriseOperation {
 
 internal object ActionsSetActionsCacheStorageLimitForEnterpriseOperation {
     /**
-     * Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
-     * enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained
-     * permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
-     * token (classic).
+     * Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories
+     * under this enterprise may not set a higher cache storage limit. OAuth tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint. > \[!NOTE\] >
+     * The "Enterprise administration" fine-grained permission is not available to callers. To use
+     * this API, you must use an OAuth app token or a personal access token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param maxCacheSizeGb For repositories & organizations in an enterprise, the
-     *   maximum size limit for the sum of all caches in a repository, in gigabytes.
+     * @param maxCacheSizeGb For repositories & organizations in an enterprise, the maximum size
+     *   limit for the sum of all caches in a repository, in gigabytes.
      */
     suspend fun actionsSetActionsCacheStorageLimitForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheStorageLimitForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            maxCacheSizeGb,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                maxCacheSizeGb,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheStorageLimitForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetActionsCacheStorageLimitForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheStorageLimitForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -203,15 +219,17 @@ internal object ActionsSetActionsCacheStorageLimitForEnterpriseOperation {
                 "/enterprises/${SdkClient.encodePathSegment(enterprise, name = "enterprise")}" +
                     "/actions/cache/storage-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
+                body =
+                    SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
                 operationId = "actionsSetActionsCacheStorageLimitForEnterprise",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -219,28 +237,33 @@ internal object ActionsSetActionsCacheStorageLimitForEnterpriseOperation {
 
 internal object ActionsGetActionsCacheRetentionLimitForOrganizationOperation {
     /**
-     * Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
-     * set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Gets GitHub Actions cache retention limit for an organization. All repositories under this
+     * organization may not set a higher cache retention limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetActionsCacheRetentionLimitForOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForOrganization {
-        return actionsGetActionsCacheRetentionLimitForOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetActionsCacheRetentionLimitForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheRetentionLimitForOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetActionsCacheRetentionLimitForOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheRetentionLimitForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheRetentionLimitForOrganization> {
         return SdkClient.request<ActionsCacheRetentionLimitForOrganization>(
             SdkClient.RequestSpec(
@@ -250,7 +273,7 @@ internal object ActionsGetActionsCacheRetentionLimitForOrganizationOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheRetentionLimitForOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -258,37 +281,38 @@ internal object ActionsGetActionsCacheRetentionLimitForOrganizationOperation {
 
 internal object ActionsSetActionsCacheRetentionLimitForOrganizationOperation {
     /**
-     * Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
-     * set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Sets GitHub Actions cache retention limit for an organization. All repositories under this
+     * organization may not set a higher cache retention limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param maxCacheRetentionDays For repositories in this organization, the
-     *   maximum duration, in days, for which caches in a repository may be retained.
+     * @param maxCacheRetentionDays For repositories in this organization, the maximum duration, in
+     *   days, for which caches in a repository may be retained.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForOrganization(
         clientConfig: ClientConfig,
         org: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheRetentionLimitForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            maxCacheRetentionDays,
-            options
-        ).data
+                clientConfig,
+                org,
+                maxCacheRetentionDays,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheRetentionLimitForOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetActionsCacheRetentionLimitForOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -296,16 +320,19 @@ internal object ActionsSetActionsCacheRetentionLimitForOrganizationOperation {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/actions/cache" +
                     "/retention-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_retention_days" to
-                        SdkClient.omitIfNull(maxCacheRetentionDays)),
+                body =
+                    SdkClient.bodyMap(
+                        "max_cache_retention_days" to SdkClient.omitIfNull(maxCacheRetentionDays)
+                    ),
                 operationId = "actionsSetActionsCacheRetentionLimitForOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -313,28 +340,33 @@ internal object ActionsSetActionsCacheRetentionLimitForOrganizationOperation {
 
 internal object ActionsGetActionsCacheStorageLimitForOrganizationOperation {
     /**
-     * Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not set
-     * a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
-     * scope to use this endpoint.
+     * Gets GitHub Actions cache storage limit for an organization. All repositories under this
+     * organization may not set a higher cache storage limit. OAuth tokens and personal access
+     * tokens (classic) need the `admin:organization` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetActionsCacheStorageLimitForOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForOrganization {
-        return actionsGetActionsCacheStorageLimitForOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetActionsCacheStorageLimitForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheStorageLimitForOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetActionsCacheStorageLimitForOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheStorageLimitForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheStorageLimitForOrganization> {
         return SdkClient.request<ActionsCacheStorageLimitForOrganization>(
             SdkClient.RequestSpec(
@@ -344,7 +376,7 @@ internal object ActionsGetActionsCacheStorageLimitForOrganizationOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheStorageLimitForOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -352,37 +384,39 @@ internal object ActionsGetActionsCacheStorageLimitForOrganizationOperation {
 
 internal object ActionsSetActionsCacheStorageLimitForOrganizationOperation {
     /**
-     * Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
-     * organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-     * `admin:organization` scope to use this endpoint.
+     * Sets GitHub Actions cache storage limit for an organization. All organizations and
+     * repositories under this organization may not set a higher cache storage limit. OAuth tokens
+     * and personal access tokens (classic) need the `admin:organization` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param maxCacheSizeGb For repositories in the organization, the maximum size
-     *   limit for the sum of all caches in a repository, in gigabytes.
+     * @param maxCacheSizeGb For repositories in the organization, the maximum size limit for the
+     *   sum of all caches in a repository, in gigabytes.
      */
     suspend fun actionsSetActionsCacheStorageLimitForOrganization(
         clientConfig: ClientConfig,
         org: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheStorageLimitForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            maxCacheSizeGb,
-            options
-        ).data
+                clientConfig,
+                org,
+                maxCacheSizeGb,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheStorageLimitForOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetActionsCacheStorageLimitForOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheStorageLimitForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -390,15 +424,17 @@ internal object ActionsSetActionsCacheStorageLimitForOrganizationOperation {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/actions/cache" +
                     "/storage-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
+                body =
+                    SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
                 operationId = "actionsSetActionsCacheStorageLimitForOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -406,28 +442,29 @@ internal object ActionsSetActionsCacheStorageLimitForOrganizationOperation {
 
 internal object ActionsGetActionsCacheUsageForOrgOperation {
     /**
-     * Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
-     * approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated.
-     * OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Gets the total GitHub Actions cache usage for an organization. The data fetched using this
+     * API is refreshed approximately every 5 minutes, so values returned from this endpoint may
+     * take at least 5 minutes to get updated. OAuth tokens and personal access tokens (classic)
+     * need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetActionsCacheUsageForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheUsageOrgEnterprise {
         return actionsGetActionsCacheUsageForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsGetActionsCacheUsageForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetActionsCacheUsageForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheUsageForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheUsageOrgEnterprise> {
         return SdkClient.request<ActionsCacheUsageOrgEnterprise>(
             SdkClient.RequestSpec(
@@ -435,7 +472,7 @@ internal object ActionsGetActionsCacheUsageForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/cache/usage",
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheUsageForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -443,36 +480,44 @@ internal object ActionsGetActionsCacheUsageForOrgOperation {
 
 internal object ActionsGetActionsCacheUsageByRepoForOrgOperation {
     /**
-     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-     * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched
+     * using this API is refreshed approximately every 5 minutes, so values returned from this
+     * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsGetActionsCacheUsageByRepoForOrg(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse {
-        return actionsGetActionsCacheUsageByRepoForOrgWithRawResponse(clientConfig, org, perPage, page, options).data
+        return actionsGetActionsCacheUsageByRepoForOrgWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheUsageByRepoForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetActionsCacheUsageByRepoForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheUsageByRepoForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse>(
             SdkClient.RequestSpec(
@@ -480,80 +525,102 @@ internal object ActionsGetActionsCacheUsageByRepoForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/cache" +
                     "/usage-by-repository",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsGetActionsCacheUsageByRepoForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-     * updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists repositories and their GitHub Actions cache usage for an organization. The data fetched
+     * using this API is refreshed approximately every 5 minutes, so values returned from this
+     * endpoint may take at least 5 minutes to get updated. OAuth tokens and personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsGetActionsCacheUsageByRepoForOrgPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsCacheUsageByRepository> =
-        sdkItems(actionsGetActionsCacheUsageByRepoForOrgPages(clientConfig, org, perPage, page, options))
+        sdkItems(
+            actionsGetActionsCacheUsageByRepoForOrgPages(clientConfig, org, perPage, page, options)
+        )
 
-    /** The pages of [actionsGetActionsCacheUsageByRepoForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsGetActionsCacheUsageByRepoForOrgPaginated], each with the answer it came
+     * in.
+     */
     fun actionsGetActionsCacheUsageByRepoForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse, ActionsCacheUsageByRepository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Actions.ActionsGetActionsCacheUsageByRepoForOrgResponse,
+            ActionsCacheUsageByRepository,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsGetActionsCacheUsageByRepoForOrg(clientConfig, org, perPage, count, options)
-        val found = answer.repositoryCacheUsages.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsGetActionsCacheUsageByRepoForOrg(clientConfig, org, perPage, count, options)
+            val found = answer.repositoryCacheUsages.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetActionsCacheRetentionLimitForRepositoryOperation {
     /**
-     * Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for,
-     * if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic)
-     * need the `admin:repository` scope to use this endpoint.
+     * Gets GitHub Actions cache retention limit for a repository. This determines how long caches
+     * will be retained for, if not manually removed or evicted due to size constraints. OAuth
+     * tokens and personal access tokens (classic) need the `admin:repository` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetActionsCacheRetentionLimitForRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheRetentionLimitForRepository {
-        return actionsGetActionsCacheRetentionLimitForRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsGetActionsCacheRetentionLimitForRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheRetentionLimitForRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetActionsCacheRetentionLimitForRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheRetentionLimitForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheRetentionLimitForRepository> {
         return SdkClient.request<ActionsCacheRetentionLimitForRepository>(
             SdkClient.RequestSpec(
@@ -564,7 +631,7 @@ internal object ActionsGetActionsCacheRetentionLimitForRepositoryOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheRetentionLimitForRepository",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -572,43 +639,43 @@ internal object ActionsGetActionsCacheRetentionLimitForRepositoryOperation {
 
 internal object ActionsSetActionsCacheRetentionLimitForRepositoryOperation {
     /**
-     * Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for,
-     * if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic)
-     * need the `admin:repository` scope to use this endpoint.
+     * Sets GitHub Actions cache retention limit for a repository. This determines how long caches
+     * will be retained for, if not manually removed or evicted due to size constraints. OAuth
+     * tokens and personal access tokens (classic) need the `admin:repository` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param maxCacheRetentionDays The maximum number of days to keep caches in this
-     *   repository.
+     * @param maxCacheRetentionDays The maximum number of days to keep caches in this repository.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheRetentionLimitForRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            maxCacheRetentionDays,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                maxCacheRetentionDays,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheRetentionLimitForRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetActionsCacheRetentionLimitForRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheRetentionLimitForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         maxCacheRetentionDays: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -617,16 +684,19 @@ internal object ActionsSetActionsCacheRetentionLimitForRepositoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/cache" +
                     "/retention-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_retention_days" to
-                        SdkClient.omitIfNull(maxCacheRetentionDays)),
+                body =
+                    SdkClient.bodyMap(
+                        "max_cache_retention_days" to SdkClient.omitIfNull(maxCacheRetentionDays)
+                    ),
                 operationId = "actionsSetActionsCacheRetentionLimitForRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -634,33 +704,38 @@ internal object ActionsSetActionsCacheRetentionLimitForRepositoryOperation {
 
 internal object ActionsGetActionsCacheStorageLimitForRepositoryOperation {
     /**
-     * Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-     * stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
-     * scope to use this endpoint.
+     * Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of
+     * caches that can be stored before eviction occurs. OAuth tokens and personal access tokens
+     * (classic) need the `admin:repository` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetActionsCacheStorageLimitForRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheStorageLimitForRepository {
-        return actionsGetActionsCacheStorageLimitForRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsGetActionsCacheStorageLimitForRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetActionsCacheStorageLimitForRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetActionsCacheStorageLimitForRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetActionsCacheStorageLimitForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheStorageLimitForRepository> {
         return SdkClient.request<ActionsCacheStorageLimitForRepository>(
             SdkClient.RequestSpec(
@@ -670,7 +745,7 @@ internal object ActionsGetActionsCacheStorageLimitForRepositoryOperation {
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheStorageLimitForRepository",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -678,43 +753,42 @@ internal object ActionsGetActionsCacheStorageLimitForRepositoryOperation {
 
 internal object ActionsSetActionsCacheStorageLimitForRepositoryOperation {
     /**
-     * Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-     * stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
-     * scope to use this endpoint.
+     * Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of
+     * caches that can be stored before eviction occurs. OAuth tokens and personal access tokens
+     * (classic) need the `admin:repository` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param maxCacheSizeGb The maximum total cache size for this repository, in
-     *   gigabytes.
+     * @param maxCacheSizeGb The maximum total cache size for this repository, in gigabytes.
      */
     suspend fun actionsSetActionsCacheStorageLimitForRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetActionsCacheStorageLimitForRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            maxCacheSizeGb,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                maxCacheSizeGb,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetActionsCacheStorageLimitForRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetActionsCacheStorageLimitForRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetActionsCacheStorageLimitForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         maxCacheSizeGb: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -722,15 +796,17 @@ internal object ActionsSetActionsCacheStorageLimitForRepositoryOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/cache/storage-limit",
                 config = clientConfig,
-                body = SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
+                body =
+                    SdkClient.bodyMap("max_cache_size_gb" to SdkClient.omitIfNull(maxCacheSizeGb)),
                 operationId = "actionsSetActionsCacheStorageLimitForRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -738,34 +814,34 @@ internal object ActionsSetActionsCacheStorageLimitForRepositoryOperation {
 
 internal object ActionsGetActionsCacheUsageOperation {
     /**
-     * Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately
-     * every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with
-     * read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets GitHub Actions cache usage for a repository. The data fetched using this API is
+     * refreshed approximately every 5 minutes, so values returned from this endpoint may take at
+     * least 5 minutes to get updated. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetActionsCacheUsage(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsCacheUsageByRepository {
         return actionsGetActionsCacheUsageWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [actionsGetActionsCacheUsage], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetActionsCacheUsage], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetActionsCacheUsageWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsCacheUsageByRepository> {
         return SdkClient.request<ActionsCacheUsageByRepository>(
             SdkClient.RequestSpec(
@@ -774,7 +850,7 @@ internal object ActionsGetActionsCacheUsageOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/cache/usage",
                 config = clientConfig,
                 operationId = "actionsGetActionsCacheUsage",
-                options = options
+                options = options,
             )
         )
     }

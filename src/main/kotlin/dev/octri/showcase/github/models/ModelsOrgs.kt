@@ -10,9 +10,7 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Artifact Metadata Deployment Record
- */
+/** Artifact Metadata Deployment Record */
 data class ArtifactDeploymentRecord(
     val id: Long? = null,
     val digest: String? = null,
@@ -21,125 +19,108 @@ data class ArtifactDeploymentRecord(
     val cluster: String? = null,
     @JsonProperty("deployment_name") val deploymentName: String? = null,
     val tags: Map<String, String>? = null,
-    /**
-     * A list of runtime risks associated with the deployment.
-     */
-    @JsonProperty("runtime_risks") val runtimeRisks: List<ArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
+    /** A list of runtime risks associated with the deployment. */
+    @JsonProperty("runtime_risks")
+    val runtimeRisks: List<ArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
     @JsonProperty("created_at") val createdAt: String? = null,
     @JsonProperty("updated_at") val updatedAt: String? = null,
-    /**
-     * The ID of the provenance attestation associated with the deployment record.
-     */
-    @JsonProperty("attestation_id") val attestationId: Long? = null
+    /** The ID of the provenance attestation associated with the deployment record. */
+    @JsonProperty("attestation_id") val attestationId: Long? = null,
 ) : SdkResource()
 
-class ArtifactDeploymentRecordRuntimeRisksItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ArtifactDeploymentRecordRuntimeRisksItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ArtifactDeploymentRecordRuntimeRisksItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CRITICAL_RESOURCE = ArtifactDeploymentRecordRuntimeRisksItemEnum("critical-resource")
-        @JvmField val INTERNET_EXPOSED = ArtifactDeploymentRecordRuntimeRisksItemEnum("internet-exposed")
-        @JvmField val LATERAL_MOVEMENT = ArtifactDeploymentRecordRuntimeRisksItemEnum("lateral-movement")
-        @JvmField val SENSITIVE_DATA = ArtifactDeploymentRecordRuntimeRisksItemEnum("sensitive-data")
+        @JvmField
+        val CRITICAL_RESOURCE = ArtifactDeploymentRecordRuntimeRisksItemEnum("critical-resource")
+        @JvmField
+        val INTERNET_EXPOSED = ArtifactDeploymentRecordRuntimeRisksItemEnum("internet-exposed")
+        @JvmField
+        val LATERAL_MOVEMENT = ArtifactDeploymentRecordRuntimeRisksItemEnum("lateral-movement")
+        @JvmField
+        val SENSITIVE_DATA = ArtifactDeploymentRecordRuntimeRisksItemEnum("sensitive-data")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArtifactDeploymentRecordRuntimeRisksItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArtifactDeploymentRecordRuntimeRisksItemEnum(value)
     }
 }
 
-/**
- * External custom property defined for a GitHub App installation
- */
+/** External custom property defined for a GitHub App installation */
 data class ExternalProperty(
-    /**
-     * The name of the external property
-     */
+    /** The name of the external property */
     @JsonProperty("property_name") val propertyName: String
 ) : SdkResource()
 
-/**
- * Check immutable releases settings for an organization.
- */
+/** Check immutable releases settings for an organization. */
 data class ImmutableReleasesOrganizationSettings(
-    /**
-     * The policy that controls how immutable releases are enforced in the organization.
-     */
+    /** The policy that controls how immutable releases are enforced in the organization. */
     @JsonProperty("enforced_repositories")
     val enforcedRepositories: ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum,
     /**
-     * The API URL to use to get or set the selected repositories for immutable releases enforcement, when
-     * `enforced_repositories` is set to `selected`.
+     * The API URL to use to get or set the selected repositories for immutable releases
+     * enforcement, when `enforced_repositories` is set to `selected`.
      */
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The policy that controls how immutable releases are enforced in the organization.
- */
-class ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy that controls how immutable releases are enforced in the organization. */
+class ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum && value == other.value
+        other is ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum("all")
         @JvmField val NONE = ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum("none")
-        @JvmField val SELECTED = ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum("selected")
+        @JvmField
+        val SELECTED = ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ImmutableReleasesOrganizationSettingsEnforcedRepositoriesEnum(value)
     }
 }
 
 data class IssueFieldOptionsItem(
-    /**
-     * The unique identifier of the option.
-     */
+    /** The unique identifier of the option. */
     val id: Long,
-    /**
-     * The name of the option.
-     */
+    /** The name of the option. */
     val name: String,
-    /**
-     * The description of the option.
-     */
+    /** The description of the option. */
     val description: String? = null,
-    /**
-     * The color of the option.
-     */
+    /** The color of the option. */
     val color: IssueFieldOptionsItemColorEnum? = null,
-    /**
-     * The priority of the option for ordering.
-     */
+    /** The priority of the option for ordering. */
     val priority: Long? = null,
-    /**
-     * The time the option was created.
-     */
+    /** The time the option was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the option was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** The time the option was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The color of the option.
- */
-class IssueFieldOptionsItemColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssueFieldOptionsItemColorEnum && value == other.value
+/** The color of the option. */
+class IssueFieldOptionsItemColorEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssueFieldOptionsItemColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,61 +135,43 @@ class IssueFieldOptionsItemColorEnum private constructor(
         @JvmField val PURPLE = IssueFieldOptionsItemColorEnum("purple")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueFieldOptionsItemColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueFieldOptionsItemColorEnum(value)
     }
 }
 
-/**
- * A custom attribute defined at the organization level for attaching structured data to issues.
- */
+/** A custom attribute defined at the organization level for attaching structured data to issues. */
 data class IssueField(
-    /**
-     * The unique identifier of the issue field.
-     */
+    /** The unique identifier of the issue field. */
     val id: Long,
-    /**
-     * The node identifier of the issue field.
-     */
+    /** The node identifier of the issue field. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the issue field.
-     */
+    /** The name of the issue field. */
     val name: String,
-    /**
-     * The data type of the issue field.
-     */
+    /** The data type of the issue field. */
     @JsonProperty("data_type") val dataType: IssueFieldDataTypeEnum,
-    /**
-     * The description of the issue field.
-     */
+    /** The description of the issue field. */
     val description: String? = null,
     /**
-     * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
-     * `all` (visible to all users who can see issues).
+     * The visibility of the issue field. Can be `organization_members_only` (visible only within
+     * the organization) or `all` (visible to all users who can see issues).
      */
     val visibility: IssueFieldVisibilityEnum? = null,
-    /**
-     * Available options for single select and multi select fields.
-     */
+    /** Available options for single select and multi select fields. */
     val options: List<IssueFieldOptionsItem>? = null,
-    /**
-     * The time the issue field was created.
-     */
+    /** The time the issue field was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the issue field was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** The time the issue field was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The data type of the issue field.
- */
-class IssueFieldDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssueFieldDataTypeEnum && value == other.value
+/** The data type of the issue field. */
+class IssueFieldDataTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssueFieldDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -220,43 +183,43 @@ class IssueFieldDataTypeEnum private constructor(
         @JvmField val NUMBER = IssueFieldDataTypeEnum("number")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueFieldDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueFieldDataTypeEnum(value)
     }
 }
 
 /**
- * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all`
- * (visible to all users who can see issues).
+ * The visibility of the issue field. Can be `organization_members_only` (visible only within the
+ * organization) or `all` (visible to all users who can see issues).
  */
-class IssueFieldVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssueFieldVisibilityEnum && value == other.value
+class IssueFieldVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssueFieldVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION_MEMBERS_ONLY = IssueFieldVisibilityEnum("organization_members_only")
+        @JvmField
+        val ORGANIZATION_MEMBERS_ONLY = IssueFieldVisibilityEnum("organization_members_only")
         @JvmField val ALL = IssueFieldVisibilityEnum("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueFieldVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueFieldVisibilityEnum(value)
     }
 }
 
-/**
- * Repository name and associated external custom property value
- */
+/** Repository name and associated external custom property value */
 data class RepositoryExternalPropertyPayload(
-    /**
-     * The name of the repository
-     */
+    /** The name of the repository */
     @JsonProperty("repository_name") val repositoryName: String,
     /**
      * The value assigned to the repository. Set to `null` to unset the value for this repository.
      */
-    @get:JsonInclude val value: String?
+    @get:JsonInclude val value: String?,
 ) : SdkResource()
 
 data class TeamRoleAssignmentPermissions(
@@ -264,12 +227,10 @@ data class TeamRoleAssignmentPermissions(
     val triage: Boolean,
     val push: Boolean,
     val maintain: Boolean,
-    val admin: Boolean
+    val admin: Boolean,
 ) : SdkResource()
 
-/**
- * The Relationship a Team has with a role.
- */
+/** The Relationship a Team has with a role. */
 data class TeamRoleAssignment(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
@@ -281,39 +242,28 @@ data class TeamRoleAssignment(
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("members_url") val membersUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** Groups of organization members that gives permissions on specified repositories. */
     @get:JsonInclude val parent: NullableTeamSimple?,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: TeamRoleAssignmentTypeEnum,
-    /**
-     * Determines if the team has a direct, indirect, or mixed relationship to a role
-     */
+    /** Determines if the team has a direct, indirect, or mixed relationship to a role */
     val assignment: TeamRoleAssignmentAssignmentEnum? = null,
     val privacy: String? = null,
     @JsonProperty("notification_setting") val notificationSetting: String? = null,
     val permissions: TeamRoleAssignmentPermissions? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
 ) : SdkResource()
 
-/**
- * The ownership type of the team
- */
-class TeamRoleAssignmentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamRoleAssignmentTypeEnum && value == other.value
+/** The ownership type of the team */
+class TeamRoleAssignmentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamRoleAssignmentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -322,18 +272,18 @@ class TeamRoleAssignmentTypeEnum private constructor(
         @JvmField val ORGANIZATION = TeamRoleAssignmentTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamRoleAssignmentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamRoleAssignmentTypeEnum(value)
     }
 }
 
-/**
- * Determines if the team has a direct, indirect, or mixed relationship to a role
- */
-class TeamRoleAssignmentAssignmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamRoleAssignmentAssignmentEnum && value == other.value
+/** Determines if the team has a direct, indirect, or mixed relationship to a role */
+class TeamRoleAssignmentAssignmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamRoleAssignmentAssignmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -343,13 +293,12 @@ class TeamRoleAssignmentAssignmentEnum private constructor(
         @JvmField val MIXED = TeamRoleAssignmentAssignmentEnum("mixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamRoleAssignmentAssignmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamRoleAssignmentAssignmentEnum(value)
     }
 }
 
-/**
- * The Relationship a User has with a role.
- */
+/** The Relationship a User has with a role. */
 data class UserRoleAssignment(
     val login: String,
     val id: Long,
@@ -369,28 +318,23 @@ data class UserRoleAssignment(
     @JsonProperty("received_events_url") val receivedEventsUrl: String,
     val type: String,
     @JsonProperty("site_admin") val siteAdmin: Boolean,
-    /**
-     * Determines if the user has a direct, indirect, or mixed relationship to a role
-     */
+    /** Determines if the user has a direct, indirect, or mixed relationship to a role */
     val assignment: UserRoleAssignmentAssignmentEnum? = null,
-    /**
-     * Team the user has gotten the role through
-     */
+    /** Team the user has gotten the role through */
     @JsonProperty("inherited_from") val inheritedFrom: List<TeamSimple>? = null,
     val name: String? = null,
     val email: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-/**
- * Determines if the user has a direct, indirect, or mixed relationship to a role
- */
-class UserRoleAssignmentAssignmentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UserRoleAssignmentAssignmentEnum && value == other.value
+/** Determines if the user has a direct, indirect, or mixed relationship to a role */
+class UserRoleAssignmentAssignmentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UserRoleAssignmentAssignmentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -400,6 +344,7 @@ class UserRoleAssignmentAssignmentEnum private constructor(
         @JvmField val MIXED = UserRoleAssignmentAssignmentEnum("mixed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UserRoleAssignmentAssignmentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UserRoleAssignmentAssignmentEnum(value)
     }
 }

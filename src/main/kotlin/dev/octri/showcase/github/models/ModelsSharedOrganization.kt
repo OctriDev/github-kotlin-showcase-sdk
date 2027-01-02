@@ -10,31 +10,25 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Secrets for GitHub Actions for an organization.
- */
+/** Secrets for GitHub Actions for an organization. */
 data class OrganizationActionsSecret(
-    /**
-     * The name of the secret.
-     */
+    /** The name of the secret. */
     val name: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Visibility of a secret
-     */
+    /** Visibility of a secret */
     val visibility: OrganizationActionsSecretVisibilityEnum,
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Visibility of a secret
- */
-class OrganizationActionsSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationActionsSecretVisibilityEnum && value == other.value
+/** Visibility of a secret */
+class OrganizationActionsSecretVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationActionsSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,46 +38,40 @@ class OrganizationActionsSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = OrganizationActionsSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationActionsSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationActionsSecretVisibilityEnum(value)
     }
 }
 
-/**
- * Organization variable for GitHub Actions.
- */
+/** Organization variable for GitHub Actions. */
 data class OrganizationActionsVariable(
-    /**
-     * The name of the variable.
-     */
+    /** The name of the variable. */
     val name: String,
-    /**
-     * The value of the variable.
-     */
+    /** The value of the variable. */
     val value: String,
     /**
-     * The date and time at which the variable was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variable was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The date and time at which the variable was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variable was last updated, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Visibility of a variable
-     */
+    /** Visibility of a variable */
     val visibility: OrganizationActionsVariableVisibilityEnum,
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Visibility of a variable
- */
-class OrganizationActionsVariableVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Visibility of a variable */
+class OrganizationActionsVariableVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationActionsVariableVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,27 +81,24 @@ class OrganizationActionsVariableVisibilityEnum private constructor(
         @JvmField val SELECTED = OrganizationActionsVariableVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationActionsVariableVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationActionsVariableVisibilityEnum(value)
     }
 }
 
-/**
- * Organization Invitation
- */
+/** Organization Invitation */
 data class OrganizationInvitation(
     val id: Long,
     @get:JsonInclude val login: String?,
     @get:JsonInclude val email: String?,
     val role: String,
     @JsonProperty("created_at") val createdAt: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val inviter: SimpleUser,
     @JsonProperty("team_count") val teamCount: Long,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("invitation_teams_url") val invitationTeamsUrl: String,
     @JsonProperty("failed_at") val failedAt: String? = null,
     @JsonProperty("failed_reason") val failedReason: String? = null,
-    @JsonProperty("invitation_source") val invitationSource: String? = null
+    @JsonProperty("invitation_source") val invitationSource: String? = null,
 ) : SdkResource()

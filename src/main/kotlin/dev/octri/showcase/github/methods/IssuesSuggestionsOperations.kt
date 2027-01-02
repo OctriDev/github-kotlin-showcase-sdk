@@ -19,23 +19,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListSuggestionsOperation {
     /**
-     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-     * assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
-     * returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
-     * Use `action=<action>` to return only suggestions for a specific change. This endpoint is only available while the
-     * issue suggestions feature is…
+     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's
+     * type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss. By
+     * default only pending suggestions are returned. Use `state=all` to return suggestions in every
+     * state, or `state=<state>` to filter to a single state. Use `action=<action>` to return only
+     * suggestions for a specific change. This endpoint is only available while the issue
+     * suggestions feature is…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param state Filter suggestions by their state.
      * @param action Filter suggestions by the change they propose.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListSuggestions(
         clientConfig: ClientConfig,
@@ -46,22 +46,26 @@ internal object IssuesListSuggestionsOperation {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueSuggestion> {
         return issuesListSuggestionsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            state,
-            action,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                state,
+                action,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListSuggestions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListSuggestions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesListSuggestionsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -71,7 +75,7 @@ internal object IssuesListSuggestionsOperation {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueSuggestion>> {
         return SdkClient.request<List<IssueSuggestion>>(
             SdkClient.RequestSpec(
@@ -80,37 +84,39 @@ internal object IssuesListSuggestionsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/suggestions",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "action" to SdkClient.queryValue(action),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "action" to SdkClient.queryValue(action),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListSuggestions",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-     * assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
-     * returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
-     * Use `action=<action>` to return only suggestions for a specific change. This endpoint is only available while the
-     * issue suggestions feature is…
+     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's
+     * type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss. By
+     * default only pending suggestions are returned. Use `state=all` to return suggestions in every
+     * state, or `state=<state>` to filter to a single state. Use `action=<action>` to return only
+     * suggestions for a specific change. This endpoint is only available while the issue
+     * suggestions feature is…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param state Filter suggestions by their state.
      * @param action Filter suggestions by the change they propose.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListSuggestionsPaginated(
         clientConfig: ClientConfig,
@@ -121,10 +127,20 @@ internal object IssuesListSuggestionsOperation {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueSuggestion> =
         sdkItems(
-            issuesListSuggestionsPages(clientConfig, owner, repo, issueNumber, state, action, perPage, page, options)
+            issuesListSuggestionsPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                state,
+                action,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [issuesListSuggestionsPaginated], each with the answer it came in. */
@@ -137,38 +153,40 @@ internal object IssuesListSuggestionsOperation {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueSuggestion>, IssueSuggestion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListSuggestions(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            state,
-            action,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueSuggestion>, IssueSuggestion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListSuggestions(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    state,
+                    action,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesApproveSuggestionOperation {
     /**
-     * Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline
-     * event), transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same
-     * change. Requires triage access to the repository. Approving a suggestion also requires permission to perform the
-     * change it applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this
-     * only affects fine-grained access…
+     * Approves a pending suggestion on an issue. Applies the proposed change (creating the
+     * corresponding timeline event), transitions the suggestion to `approved`, and dismisses any
+     * competing pending suggestions for the same change. Requires triage access to the repository.
+     * Approving a suggestion also requires permission to perform the change it applies (for
+     * example, setting the issue type, adding a label or assignee, or closing the issue); this only
+     * affects fine-grained access…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param suggestionId The unique identifier of the suggestion.
      */
@@ -178,20 +196,22 @@ internal object IssuesApproveSuggestionOperation {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueSuggestion {
         return issuesApproveSuggestionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            suggestionId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                suggestionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesApproveSuggestion], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesApproveSuggestion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesApproveSuggestionWithRawResponse(
         clientConfig: ClientConfig,
@@ -199,7 +219,7 @@ internal object IssuesApproveSuggestionOperation {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueSuggestion> {
         return SdkClient.request<IssueSuggestion>(
             SdkClient.RequestSpec(
@@ -211,11 +231,12 @@ internal object IssuesApproveSuggestionOperation {
                 config = clientConfig,
                 operationId = "issuesApproveSuggestion",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -223,14 +244,13 @@ internal object IssuesApproveSuggestionOperation {
 
 internal object IssuesDismissSuggestionOperation {
     /**
-     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any change
-     * or creating a timeline event. Requires triage access to the repository. This endpoint only supports issues, not
-     * pull requests.
+     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without
+     * applying any change or creating a timeline event. Requires triage access to the repository.
+     * This endpoint only supports issues, not pull requests.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param suggestionId The unique identifier of the suggestion.
      */
@@ -240,20 +260,22 @@ internal object IssuesDismissSuggestionOperation {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueSuggestion {
         return issuesDismissSuggestionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            suggestionId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                suggestionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesDismissSuggestion], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesDismissSuggestion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesDismissSuggestionWithRawResponse(
         clientConfig: ClientConfig,
@@ -261,7 +283,7 @@ internal object IssuesDismissSuggestionOperation {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueSuggestion> {
         return SdkClient.request<IssueSuggestion>(
             SdkClient.RequestSpec(
@@ -273,11 +295,12 @@ internal object IssuesDismissSuggestionOperation {
                 config = clientConfig,
                 operationId = "issuesDismissSuggestion",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

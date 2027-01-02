@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 @JsonDeserialize(
-    using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories.Deserializer::class
+    using =
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
+            .Deserializer::class
 )
 sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories>() {
+    class Deserializer :
+        JsonDeserializer<
+            WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,28 +32,42 @@ sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpm
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories::class.java,
-                    "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories::class
+                            .java,
+                        "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Any>
-    ) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories
 
     companion object {
-        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories =
+        fun of(
+            value: String
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories =
             StringValue(value)
-        fun of(value: Map<String, Any>): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories =
+
+        fun of(
+            value: Map<String, Any>
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataDirectories =
             MapValue(value)
     }
 }

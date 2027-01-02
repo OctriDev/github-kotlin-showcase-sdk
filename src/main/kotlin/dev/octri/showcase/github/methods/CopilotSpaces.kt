@@ -34,208 +34,132 @@ import dev.octri.showcase.github.models.CopilotSpacesUpdateForUserResourcesAttri
 
 object CopilotSpaces {
     data class CopilotSpacesListForOrgResponse(
-        /**
-         * The list of Copilot Spaces on this page of results.
-         */
+        /** The list of Copilot Spaces on this page of results. */
         val spaces: List<CopilotSpace>
     ) : SdkResource()
 
-    /**
-     * Metadata specific to the resource type.
-     */
+    /** Metadata specific to the resource type. */
     data class CopilotSpacesCreateForOrgResourcesAttributesItemMetadata(
-        /**
-         * Repository ID for repository or file resources.
-         */
+        /** Repository ID for repository or file resources. */
         @JsonProperty("repository_id") val repositoryId: Long? = null,
-        /**
-         * File path for file resources.
-         */
+        /** File path for file resources. */
         @JsonProperty("file_path") val filePath: String? = null,
-        /**
-         * Text content for free text resources.
-         */
+        /** Text content for free text resources. */
         val text: String? = null,
-        /**
-         * Name for the resource.
-         */
+        /** Name for the resource. */
         val name: String? = null,
-        /**
-         * Issue or PR number.
-         */
-        val number: Long? = null
+        /** Issue or PR number. */
+        val number: Long? = null,
     ) : SdkResource()
 
     data class CopilotSpacesCreateForOrgResourcesAttributesItem(
-        /**
-         * The type of resource.
-         */
+        /** The type of resource. */
         @JsonProperty("resource_type")
         val resourceType: CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum? = null,
-        /**
-         * Metadata specific to the resource type.
-         */
-        val metadata: CopilotSpacesCreateForOrgResourcesAttributesItemMetadata? = null
+        /** Metadata specific to the resource type. */
+        val metadata: CopilotSpacesCreateForOrgResourcesAttributesItemMetadata? = null,
     ) : SdkResource()
 
-    /**
-     * Metadata specific to the resource type.
-     */
+    /** Metadata specific to the resource type. */
     data class CopilotSpacesUpdateForOrgResourcesAttributesItemMetadata(
-        /**
-         * Repository ID for repository or file resources.
-         */
+        /** Repository ID for repository or file resources. */
         @JsonProperty("repository_id") val repositoryId: Long? = null,
-        /**
-         * File path for file resources.
-         */
+        /** File path for file resources. */
         @JsonProperty("file_path") val filePath: String? = null,
-        /**
-         * Text content for free text resources.
-         */
+        /** Text content for free text resources. */
         val text: String? = null,
-        /**
-         * Name for the resource.
-         */
+        /** Name for the resource. */
         val name: String? = null,
-        /**
-         * Issue or PR number.
-         */
-        val number: Long? = null
+        /** Issue or PR number. */
+        val number: Long? = null,
     ) : SdkResource()
 
     data class CopilotSpacesUpdateForOrgResourcesAttributesItem(
-        /**
-         * The type of resource.
-         */
+        /** The type of resource. */
         @JsonProperty("resource_type")
         val resourceType: CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum? = null,
-        /**
-         * Metadata specific to the resource type.
-         */
-        val metadata: CopilotSpacesUpdateForOrgResourcesAttributesItemMetadata? = null
+        /** Metadata specific to the resource type. */
+        val metadata: CopilotSpacesUpdateForOrgResourcesAttributesItemMetadata? = null,
     ) : SdkResource()
 
     data class CopilotSpacesListCollaboratorsForOrgResponse(
-        /**
-         * The list of collaborators for this Copilot Space.
-         */
+        /** The list of collaborators for this Copilot Space. */
         val collaborators: List<CopilotSpaceCollaborator>
     ) : SdkResource()
 
     data class CopilotSpacesListResourcesForOrgResponse(
-        /**
-         * The list of resources attached to this Copilot Space.
-         */
+        /** The list of resources attached to this Copilot Space. */
         val resources: List<CopilotSpaceResource>
     ) : SdkResource()
 
     data class CopilotSpacesListForUserResponse(
-        /**
-         * The list of Copilot Spaces on this page of results.
-         */
+        /** The list of Copilot Spaces on this page of results. */
         val spaces: List<CopilotSpace>
     ) : SdkResource()
 
-    /**
-     * Metadata specific to the resource type.
-     */
+    /** Metadata specific to the resource type. */
     data class CopilotSpacesCreateForUserResourcesAttributesItemMetadata(
-        /**
-         * Repository ID for repository or file resources.
-         */
+        /** Repository ID for repository or file resources. */
         @JsonProperty("repository_id") val repositoryId: Long? = null,
-        /**
-         * File path for file resources.
-         */
+        /** File path for file resources. */
         @JsonProperty("file_path") val filePath: String? = null,
-        /**
-         * Text content for free text resources.
-         */
+        /** Text content for free text resources. */
         val text: String? = null,
-        /**
-         * Name for the resource.
-         */
+        /** Name for the resource. */
         val name: String? = null,
-        /**
-         * Issue or PR number.
-         */
-        val number: Long? = null
+        /** Issue or PR number. */
+        val number: Long? = null,
     ) : SdkResource()
 
     data class CopilotSpacesCreateForUserResourcesAttributesItem(
-        /**
-         * The type of resource.
-         */
+        /** The type of resource. */
         @JsonProperty("resource_type")
         val resourceType: CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum? = null,
-        /**
-         * Metadata specific to the resource type.
-         */
-        val metadata: CopilotSpacesCreateForUserResourcesAttributesItemMetadata? = null
+        /** Metadata specific to the resource type. */
+        val metadata: CopilotSpacesCreateForUserResourcesAttributesItemMetadata? = null,
     ) : SdkResource()
 
-    /**
-     * Metadata specific to the resource type.
-     */
+    /** Metadata specific to the resource type. */
     data class CopilotSpacesUpdateForUserResourcesAttributesItemMetadata(
-        /**
-         * Repository ID for repository or file resources.
-         */
+        /** Repository ID for repository or file resources. */
         @JsonProperty("repository_id") val repositoryId: Long? = null,
-        /**
-         * File path for file resources.
-         */
+        /** File path for file resources. */
         @JsonProperty("file_path") val filePath: String? = null,
-        /**
-         * Text content for free text resources.
-         */
+        /** Text content for free text resources. */
         val text: String? = null,
-        /**
-         * Name for the resource.
-         */
+        /** Name for the resource. */
         val name: String? = null,
-        /**
-         * Issue or PR number.
-         */
-        val number: Long? = null
+        /** Issue or PR number. */
+        val number: Long? = null,
     ) : SdkResource()
 
     data class CopilotSpacesUpdateForUserResourcesAttributesItem(
-        /**
-         * The type of resource.
-         */
+        /** The type of resource. */
         @JsonProperty("resource_type")
         val resourceType: CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum? = null,
-        /**
-         * Metadata specific to the resource type.
-         */
-        val metadata: CopilotSpacesUpdateForUserResourcesAttributesItemMetadata? = null
+        /** Metadata specific to the resource type. */
+        val metadata: CopilotSpacesUpdateForUserResourcesAttributesItemMetadata? = null,
     ) : SdkResource()
 
     data class CopilotSpacesListCollaboratorsForUserResponse(
-        /**
-         * The list of collaborators for this Copilot Space.
-         */
+        /** The list of collaborators for this Copilot Space. */
         val collaborators: List<CopilotSpaceCollaborator>
     ) : SdkResource()
 
     data class CopilotSpacesListResourcesForUserResponse(
-        /**
-         * The list of resources attached to this Copilot Space.
-         */
+        /** The list of resources attached to this Copilot Space. */
         val resources: List<CopilotSpaceResource>
     ) : SdkResource()
 
     /**
-     * Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the organization's
-     * Copilot Spaces.
-     * Only Spaces that are readable by the authenticated user are returned. This includes public Spaces and internal
-     * Spaces if the user is a member of the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in a space; spaces
-     * with inaccessible resources are omitted from the response.
+     * Lists Copilot Spaces owned by an organization. The authenticated user must have read access
+     * to the organization's Copilot Spaces. Only Spaces that are readable by the authenticated user
+     * are returned. This includes public Spaces and internal Spaces if the user is a member of the
+     * organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
+     * to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+     * granted access to the organization that owns the space. They must also have been granted
+     * access to every repository referenced by resources in a space; spaces with inaccessible
+     * resources are omitted from the response.
      */
     suspend fun copilotSpacesListForOrg(
         clientConfig: ClientConfig,
@@ -243,7 +167,7 @@ object CopilotSpaces {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListForOrgResponse =
         dev.octri.showcase.github.methods.CopilotSpacesListForOrgOperation.copilotSpacesListForOrg(
             clientConfig,
@@ -255,14 +179,14 @@ object CopilotSpaces {
         )
 
     /**
-     * Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the organization's
-     * Copilot Spaces.
-     * Only Spaces that are readable by the authenticated user are returned. This includes public Spaces and internal
-     * Spaces if the user is a member of the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in a space; spaces
-     * with inaccessible resources are omitted from the response.
+     * Lists Copilot Spaces owned by an organization. The authenticated user must have read access
+     * to the organization's Copilot Spaces. Only Spaces that are readable by the authenticated user
+     * are returned. This includes public Spaces and internal Spaces if the user is a member of the
+     * organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
+     * to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+     * granted access to the organization that owns the space. They must also have been granted
+     * access to every repository referenced by resources in a space; spaces with inaccessible
+     * resources are omitted from the response.
      */
     suspend fun copilotSpacesListForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -270,25 +194,26 @@ object CopilotSpaces {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListForOrgResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListForOrgOperation.copilotSpacesListForOrgWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListForOrgOperation
+            .copilotSpacesListForOrgWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
     /**
-     * Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create
-     * spaces in the organization.
-     * Organization members with appropriate permissions can create Copilot Spaces to be shared within their
-     * organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by the submitted resources.
+     * Creates a new Copilot Space owned by an organization. The authenticated user must have
+     * permissions to create spaces in the organization. Organization members with appropriate
+     * permissions can create Copilot Spaces to be shared within their organization. OAuth app
+     * tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by the submitted resources.
      */
     suspend fun copilotSpacesCreateForOrg(
         clientConfig: ClientConfig,
@@ -298,27 +223,28 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesCreateForOrgBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesCreateForOrgResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateForOrgOperation.copilotSpacesCreateForOrg(
-            clientConfig,
-            org,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateForOrgOperation
+            .copilotSpacesCreateForOrg(
+                clientConfig,
+                org,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create
-     * spaces in the organization.
-     * Organization members with appropriate permissions can create Copilot Spaces to be shared within their
-     * organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by the submitted resources.
+     * Creates a new Copilot Space owned by an organization. The authenticated user must have
+     * permissions to create spaces in the organization. Organization members with appropriate
+     * permissions can create Copilot Spaces to be shared within their organization. OAuth app
+     * tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by the submitted resources.
      */
     suspend fun copilotSpacesCreateForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -328,33 +254,34 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesCreateForOrgBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesCreateForOrgResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateForOrgOperation.copilotSpacesCreateForOrgWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateForOrgOperation
+            .copilotSpacesCreateForOrgWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read
-     * access to the Space.
-     * Internal Spaces require the authenticated user to be a member of the organization or have been granted read
-     * permissions.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Gets details about a specific Copilot Space owned by an organization. The authenticated user
+     * must have read access to the Space. Internal Spaces require the authenticated user to be a
+     * member of the organization or have been granted read permissions. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesGetForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
         dev.octri.showcase.github.methods.CopilotSpacesGetForOrgOperation.copilotSpacesGetForOrg(
             clientConfig,
@@ -364,35 +291,36 @@ object CopilotSpaces {
         )
 
     /**
-     * Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read
-     * access to the Space.
-     * Internal Spaces require the authenticated user to be a member of the organization or have been granted read
-     * permissions.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Gets details about a specific Copilot Space owned by an organization. The authenticated user
+     * must have read access to the Space. Internal Spaces require the authenticated user to be a
+     * member of the organization or have been granted read permissions. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesGetForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesGetForOrgOperation.copilotSpacesGetForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetForOrgOperation
+            .copilotSpacesGetForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Updates a Copilot Space owned by an organization. The authenticated user must have permissions to update spaces
-     * in the organization.
-     * Organization members with appropriate permissions can update Copilot Spaces owned by their organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including any being added or updated.
+     * Updates a Copilot Space owned by an organization. The authenticated user must have
+     * permissions to update spaces in the organization. Organization members with appropriate
+     * permissions can update Copilot Spaces owned by their organization. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space, including any being added or updated.
      */
     suspend fun copilotSpacesUpdateForOrg(
         clientConfig: ClientConfig,
@@ -403,28 +331,29 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesUpdateForOrgBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesUpdateForOrgResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateForOrgOperation.copilotSpacesUpdateForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateForOrgOperation
+            .copilotSpacesUpdateForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Updates a Copilot Space owned by an organization. The authenticated user must have permissions to update spaces
-     * in the organization.
-     * Organization members with appropriate permissions can update Copilot Spaces owned by their organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including any being added or updated.
+     * Updates a Copilot Space owned by an organization. The authenticated user must have
+     * permissions to update spaces in the organization. Organization members with appropriate
+     * permissions can update Copilot Spaces owned by their organization. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space, including any being added or updated.
      */
     suspend fun copilotSpacesUpdateForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -435,122 +364,130 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesUpdateForOrgBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesUpdateForOrgResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateForOrgOperation.copilotSpacesUpdateForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateForOrgOperation
+            .copilotSpacesUpdateForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces
-     * in the organization.
-     * **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will remove all associated
-     * resources and configurations.
-     * Organization members with appropriate permissions can delete Copilot Spaces owned by their organization.
-     * OAuth app tokens and personal access tokens (classic) need both the `read:org` and `repo` scopes to use this
-     * endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Deletes a Copilot Space owned by an organization. The authenticated user must have
+     * permissions to delete spaces in the organization. **Warning:** This action is permanent and
+     * cannot be undone. Deleting a Copilot Space will remove all associated resources and
+     * configurations. Organization members with appropriate permissions can delete Copilot Spaces
+     * owned by their organization. OAuth app tokens and personal access tokens (classic) need both
+     * the `read:org` and `repo` scopes to use this endpoint. Fine-grained tokens and GitHub App
+     * user access tokens must have been granted access to the organization that owns the space.
+     * They must also have been granted access to every repository referenced by resources in the
+     * space.
      */
     suspend fun copilotSpacesDeleteForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteForOrgOperation.copilotSpacesDeleteForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteForOrgOperation
+            .copilotSpacesDeleteForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces
-     * in the organization.
-     * **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will remove all associated
-     * resources and configurations.
-     * Organization members with appropriate permissions can delete Copilot Spaces owned by their organization.
-     * OAuth app tokens and personal access tokens (classic) need both the `read:org` and `repo` scopes to use this
-     * endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Deletes a Copilot Space owned by an organization. The authenticated user must have
+     * permissions to delete spaces in the organization. **Warning:** This action is permanent and
+     * cannot be undone. Deleting a Copilot Space will remove all associated resources and
+     * configurations. Organization members with appropriate permissions can delete Copilot Spaces
+     * owned by their organization. OAuth app tokens and personal access tokens (classic) need both
+     * the `read:org` and `repo` scopes to use this endpoint. Fine-grained tokens and GitHub App
+     * user access tokens must have been granted access to the organization that owns the space.
+     * They must also have been granted access to every repository referenced by resources in the
+     * space.
      */
     suspend fun copilotSpacesDeleteForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteForOrgOperation.copilotSpacesDeleteForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteForOrgOperation
+            .copilotSpacesDeleteForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to view collaborators.
-     * Each collaborator entry specifies which user or team has access to the space and at what level (reader, writer,
-     * or admin). The space owner (organization) is excluded from this list.
-     * **Note:** Team collaborators listed here are teams that are defined in the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Lists all collaborators for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view collaborators. Each collaborator
+     * entry specifies which user or team has access to the space and at what level (reader, writer,
+     * or admin). The space owner (organization) is excluded from this list. **Note:** Team
+     * collaborators listed here are teams that are defined in the organization. OAuth app tokens
+     * and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesListCollaboratorsForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListCollaboratorsForOrgResponse =
-        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForOrgOperation.copilotSpacesListCollaboratorsForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForOrgOperation
+            .copilotSpacesListCollaboratorsForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to view collaborators.
-     * Each collaborator entry specifies which user or team has access to the space and at what level (reader, writer,
-     * or admin). The space owner (organization) is excluded from this list.
-     * **Note:** Team collaborators listed here are teams that are defined in the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Lists all collaborators for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view collaborators. Each collaborator
+     * entry specifies which user or team has access to the space and at what level (reader, writer,
+     * or admin). The space owner (organization) is excluded from this list. **Note:** Team
+     * collaborators listed here are teams that are defined in the organization. OAuth app tokens
+     * and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesListCollaboratorsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListCollaboratorsForOrgResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForOrgOperation.copilotSpacesListCollaboratorsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForOrgOperation
+            .copilotSpacesListCollaboratorsForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators.
-     * **Note:** When adding users as collaborators, they must already be members of the organization.
-     * When adding teams as collaborators, they must be defined in the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. **Note:** When
+     * adding users as collaborators, they must already be members of the organization. When adding
+     * teams as collaborators, they must be defined in the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesAddCollaboratorForOrg(
         clientConfig: ClientConfig,
@@ -559,26 +496,28 @@ object CopilotSpaces {
         actorType: CopilotSpacesAddCollaboratorForOrgActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator =
-        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForOrgOperation.copilotSpacesAddCollaboratorForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForOrgOperation
+            .copilotSpacesAddCollaboratorForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators.
-     * **Note:** When adding users as collaborators, they must already be members of the organization.
-     * When adding teams as collaborators, they must be defined in the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. **Note:** When
+     * adding users as collaborators, they must already be members of the organization. When adding
+     * teams as collaborators, they must be defined in the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesAddCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -587,24 +526,26 @@ object CopilotSpaces {
         actorType: CopilotSpacesAddCollaboratorForOrgActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> =
-        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForOrgOperation.copilotSpacesAddCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForOrgOperation
+            .copilotSpacesAddCollaboratorForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesUpdateCollaboratorForOrg(
         clientConfig: ClientConfig,
@@ -613,24 +554,26 @@ object CopilotSpaces {
         actorType: CopilotSpacesUpdateCollaboratorForOrgActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForOrgOperation.copilotSpacesUpdateCollaboratorForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForOrgOperation
+            .copilotSpacesUpdateCollaboratorForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesUpdateCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -639,24 +582,26 @@ object CopilotSpaces {
         actorType: CopilotSpacesUpdateCollaboratorForOrgActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForOrgOperation.copilotSpacesUpdateCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForOrgOperation
+            .copilotSpacesUpdateCollaboratorForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to manage collaborators.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Removes a collaborator from a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesRemoveCollaboratorForOrg(
         clientConfig: ClientConfig,
@@ -664,23 +609,25 @@ object CopilotSpaces {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForOrgActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForOrgOperation.copilotSpacesRemoveCollaboratorForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForOrgOperation
+            .copilotSpacesRemoveCollaboratorForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
 
     /**
-     * Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to manage collaborators.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Removes a collaborator from a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the space.
      */
     suspend fun copilotSpacesRemoveCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -688,69 +635,73 @@ object CopilotSpaces {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForOrgActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForOrgOperation.copilotSpacesRemoveCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForOrgOperation
+            .copilotSpacesRemoveCollaboratorForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
 
     /**
-     * Lists all resources attached to a specific Copilot Space owned by an organization.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Lists all resources attached to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesListResourcesForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListResourcesForOrgResponse =
-        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForOrgOperation.copilotSpacesListResourcesForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForOrgOperation
+            .copilotSpacesListResourcesForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all resources attached to a specific Copilot Space owned by an organization.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Lists all resources attached to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesListResourcesForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListResourcesForOrgResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForOrgOperation.copilotSpacesListResourcesForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForOrgOperation
+            .copilotSpacesListResourcesForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Creates a new resource in a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * The following resource types are supported: `repository`, `github_file`, `free_text`, `github_issue`,
-     * `github_pull_request`.
-     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint.
-     * For `github_file` resources, if a resource with the same repository, file path, and SHA already exists, the
-     * existing resource is returned with a `200` status.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including the resource being created.
+     * Creates a new resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. The following resource types are
+     * supported: `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`.
+     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * exists, the existing resource is returned with a `200` status. OAuth app tokens and personal
+     * access tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens
+     * and GitHub App user access tokens must have been granted access to the organization that owns
+     * the space. They must also have been granted access to every repository referenced by
+     * resources in the space, including the resource being created.
      */
     suspend fun copilotSpacesCreateResourceForOrg(
         clientConfig: ClientConfig,
@@ -758,29 +709,29 @@ object CopilotSpaces {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForOrgResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForOrgOperation.copilotSpacesCreateResourceForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForOrgOperation
+            .copilotSpacesCreateResourceForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
 
     /**
-     * Creates a new resource in a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * The following resource types are supported: `repository`, `github_file`, `free_text`, `github_issue`,
-     * `github_pull_request`.
-     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint.
-     * For `github_file` resources, if a resource with the same repository, file path, and SHA already exists, the
-     * existing resource is returned with a `200` status.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including the resource being created.
+     * Creates a new resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. The following resource types are
+     * supported: `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`.
+     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * exists, the existing resource is returned with a `200` status. OAuth app tokens and personal
+     * access tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens
+     * and GitHub App user access tokens must have been granted access to the organization that owns
+     * the space. They must also have been granted access to every repository referenced by
+     * resources in the space, including the resource being created.
      */
     suspend fun copilotSpacesCreateResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -788,68 +739,73 @@ object CopilotSpaces {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForOrgResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForOrgOperation.copilotSpacesCreateResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForOrgOperation
+            .copilotSpacesCreateResourceForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
 
     /**
-     * Gets a specific resource attached to a Copilot Space owned by an organization.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Gets a specific resource attached to a Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesGetResourceForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForOrgOperation.copilotSpacesGetResourceForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForOrgOperation
+            .copilotSpacesGetResourceForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Gets a specific resource attached to a Copilot Space owned by an organization.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Gets a specific resource attached to a Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      */
     suspend fun copilotSpacesGetResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForOrgOperation.copilotSpacesGetResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForOrgOperation
+            .copilotSpacesGetResourceForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including the resource being updated.
+     * Updates the metadata of a resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens
+     * and GitHub App user access tokens must have been granted access to the organization that owns
+     * the space. They must also have been granted access to every repository referenced by
+     * resources in the space, including the resource being updated.
      */
     suspend fun copilotSpacesUpdateResourceForOrg(
         clientConfig: ClientConfig,
@@ -857,24 +813,25 @@ object CopilotSpaces {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForOrgOperation.copilotSpacesUpdateResourceForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForOrgOperation
+            .copilotSpacesUpdateResourceForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
 
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space,
-     * including the resource being updated.
+     * Updates the metadata of a resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens
+     * and GitHub App user access tokens must have been granted access to the organization that owns
+     * the space. They must also have been granted access to every repository referenced by
+     * resources in the space, including the resource being updated.
      */
     suspend fun copilotSpacesUpdateResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -882,66 +839,72 @@ object CopilotSpaces {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForOrgOperation.copilotSpacesUpdateResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForOrgOperation
+            .copilotSpacesUpdateResourceForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a resource from a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Deletes a resource from a specific Copilot Space owned by an organization. The authenticated
+     * user must have write permissions on the space. OAuth app tokens and personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App
+     * user access tokens must have been granted access to the organization that owns the space.
+     * They must also have been granted access to every repository referenced by resources in the
+     * space.
      */
     suspend fun copilotSpacesDeleteResourceForOrg(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForOrgOperation.copilotSpacesDeleteResourceForOrg(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForOrgOperation
+            .copilotSpacesDeleteResourceForOrg(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Deletes a resource from a specific Copilot Space owned by an organization.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-     * the space. They must also have been granted access to every repository referenced by resources in the space.
+     * Deletes a resource from a specific Copilot Space owned by an organization. The authenticated
+     * user must have write permissions on the space. OAuth app tokens and personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App
+     * user access tokens must have been granted access to the organization that owns the space.
+     * They must also have been granted access to every repository referenced by resources in the
+     * space.
      */
     suspend fun copilotSpacesDeleteResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForOrgOperation.copilotSpacesDeleteResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForOrgOperation
+            .copilotSpacesDeleteResourceForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Lists Copilot Spaces owned by a user. The authenticated user must have read access to the user's Copilot Spaces.
-     * Only Spaces that are readable by the authenticated user are returned. This includes the user's own spaces, and
-     * public user spaces when accessing another user's spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Lists Copilot Spaces owned by a user. The authenticated user must have read access to the
+     * user's Copilot Spaces. Only Spaces that are readable by the authenticated user are returned.
+     * This includes the user's own spaces, and public user spaces when accessing another user's
+     * spaces. OAuth app tokens and personal access tokens (classic) need the `read:user` scope to
+     * use this endpoint.
      */
     suspend fun copilotSpacesListForUser(
         clientConfig: ClientConfig,
@@ -949,22 +912,24 @@ object CopilotSpaces {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListForUserResponse =
-        dev.octri.showcase.github.methods.CopilotSpacesListForUserOperation.copilotSpacesListForUser(
-            clientConfig,
-            username,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListForUserOperation
+            .copilotSpacesListForUser(
+                clientConfig,
+                username,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
     /**
-     * Lists Copilot Spaces owned by a user. The authenticated user must have read access to the user's Copilot Spaces.
-     * Only Spaces that are readable by the authenticated user are returned. This includes the user's own spaces, and
-     * public user spaces when accessing another user's spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Lists Copilot Spaces owned by a user. The authenticated user must have read access to the
+     * user's Copilot Spaces. Only Spaces that are readable by the authenticated user are returned.
+     * This includes the user's own spaces, and public user spaces when accessing another user's
+     * spaces. OAuth app tokens and personal access tokens (classic) need the `read:user` scope to
+     * use this endpoint.
      */
     suspend fun copilotSpacesListForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -972,21 +937,23 @@ object CopilotSpaces {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListForUserResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListForUserOperation.copilotSpacesListForUserWithRawResponse(
-            clientConfig,
-            username,
-            perPage,
-            before,
-            after,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListForUserOperation
+            .copilotSpacesListForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                before,
+                after,
+                options,
+            )
 
     /**
-     * Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own account.
-     * Users can create personal Copilot Spaces for their individual use.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces
+     * for their own account. Users can create personal Copilot Spaces for their individual use.
+     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this
+     * endpoint.
      */
     suspend fun copilotSpacesCreateForUser(
         clientConfig: ClientConfig,
@@ -996,23 +963,25 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesCreateForUserBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesCreateForUserResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateForUserOperation.copilotSpacesCreateForUser(
-            clientConfig,
-            username,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateForUserOperation
+            .copilotSpacesCreateForUser(
+                clientConfig,
+                username,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own account.
-     * Users can create personal Copilot Spaces for their individual use.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces
+     * for their own account. Users can create personal Copilot Spaces for their individual use.
+     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this
+     * endpoint.
      */
     suspend fun copilotSpacesCreateForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1022,31 +991,31 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesCreateForUserBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesCreateForUserResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateForUserOperation.copilotSpacesCreateForUserWithRawResponse(
-            clientConfig,
-            username,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateForUserOperation
+            .copilotSpacesCreateForUserWithRawResponse(
+                clientConfig,
+                username,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the
-     * Space.
-     * Private user spaces require the authenticated user to be the owner of the space.
-     * Public user spaces are accessible to any authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets details about a specific Copilot Space owned by a user. The authenticated user must have
+     * read access to the Space. Private user spaces require the authenticated user to be the owner
+     * of the space. Public user spaces are accessible to any authenticated user. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun copilotSpacesGetForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
         dev.octri.showcase.github.methods.CopilotSpacesGetForUserOperation.copilotSpacesGetForUser(
             clientConfig,
@@ -1056,29 +1025,29 @@ object CopilotSpaces {
         )
 
     /**
-     * Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the
-     * Space.
-     * Private user spaces require the authenticated user to be the owner of the space.
-     * Public user spaces are accessible to any authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets details about a specific Copilot Space owned by a user. The authenticated user must have
+     * read access to the Space. Private user spaces require the authenticated user to be the owner
+     * of the space. Public user spaces are accessible to any authenticated user. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun copilotSpacesGetForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesGetForUserOperation.copilotSpacesGetForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetForUserOperation
+            .copilotSpacesGetForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account.
-     * Users can update their personal Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for
+     * their own account. Users can update their personal Copilot Spaces. OAuth app tokens and
+     * personal access tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateForUser(
         clientConfig: ClientConfig,
@@ -1089,24 +1058,25 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesUpdateForUserBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesUpdateForUserResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpace =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateForUserOperation.copilotSpacesUpdateForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateForUserOperation
+            .copilotSpacesUpdateForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account.
-     * Users can update their personal Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for
+     * their own account. Users can update their personal Copilot Spaces. OAuth app tokens and
+     * personal access tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1117,105 +1087,110 @@ object CopilotSpaces {
         generalInstructions: String? = null,
         baseRole: CopilotSpacesUpdateForUserBaseRoleEnum? = null,
         resourcesAttributes: List<CopilotSpacesUpdateForUserResourcesAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpace> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateForUserOperation.copilotSpacesUpdateForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            name,
-            description,
-            generalInstructions,
-            baseRole,
-            resourcesAttributes,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateForUserOperation
+            .copilotSpacesUpdateForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                name,
+                description,
+                generalInstructions,
+                baseRole,
+                resourcesAttributes,
+                options,
+            )
 
     /**
-     * Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space.
-     * **Warning:** This action is permanent and cannot be undone. Deleting a space will remove all associated resources
-     * and configurations.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the
+     * space. **Warning:** This action is permanent and cannot be undone. Deleting a space will
+     * remove all associated resources and configurations. OAuth app tokens and personal access
+     * tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesDeleteForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteForUserOperation.copilotSpacesDeleteForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteForUserOperation
+            .copilotSpacesDeleteForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space.
-     * **Warning:** This action is permanent and cannot be undone. Deleting a space will remove all associated resources
-     * and configurations.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the
+     * space. **Warning:** This action is permanent and cannot be undone. Deleting a space will
+     * remove all associated resources and configurations. OAuth app tokens and personal access
+     * tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesDeleteForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteForUserOperation.copilotSpacesDeleteForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteForUserOperation
+            .copilotSpacesDeleteForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space.
-     * Each collaborator entry specifies which user has access to the space and at what level (reader, writer, or
-     * admin). The space owner is excluded from this list.
-     * Team collaborators are not supported for user-owned Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. Each collaborator entry
+     * specifies which user has access to the space and at what level (reader, writer, or admin).
+     * The space owner is excluded from this list. Team collaborators are not supported for
+     * user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
+     * `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesListCollaboratorsForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListCollaboratorsForUserResponse =
-        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForUserOperation.copilotSpacesListCollaboratorsForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForUserOperation
+            .copilotSpacesListCollaboratorsForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space.
-     * Each collaborator entry specifies which user has access to the space and at what level (reader, writer, or
-     * admin). The space owner is excluded from this list.
-     * Team collaborators are not supported for user-owned Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. Each collaborator entry
+     * specifies which user has access to the space and at what level (reader, writer, or admin).
+     * The space owner is excluded from this list. Team collaborators are not supported for
+     * user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
+     * `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesListCollaboratorsForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListCollaboratorsForUserResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForUserOperation.copilotSpacesListCollaboratorsForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListCollaboratorsForUserOperation
+            .copilotSpacesListCollaboratorsForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
-     * space or have admin access to the space.
-     * Team collaborators are not supported for user-owned Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must
+     * be the owner of the space or have admin access to the space. Team collaborators are not
+     * supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens
+     * (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesAddCollaboratorForUser(
         clientConfig: ClientConfig,
@@ -1224,23 +1199,24 @@ object CopilotSpaces {
         actorType: CopilotSpacesAddCollaboratorForUserActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator =
-        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForUserOperation.copilotSpacesAddCollaboratorForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForUserOperation
+            .copilotSpacesAddCollaboratorForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
-     * space or have admin access to the space.
-     * Team collaborators are not supported for user-owned Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must
+     * be the owner of the space or have admin access to the space. Team collaborators are not
+     * supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens
+     * (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesAddCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1249,22 +1225,23 @@ object CopilotSpaces {
         actorType: CopilotSpacesAddCollaboratorForUserActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> =
-        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForUserOperation.copilotSpacesAddCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesAddCollaboratorForUserOperation
+            .copilotSpacesAddCollaboratorForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be
-     * the owner of the space or have admin access to the space.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The
+     * authenticated user must be the owner of the space or have admin access to the space. OAuth
+     * app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateCollaboratorForUser(
         clientConfig: ClientConfig,
@@ -1273,22 +1250,23 @@ object CopilotSpaces {
         actorType: CopilotSpacesUpdateCollaboratorForUserActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForUserOperation.copilotSpacesUpdateCollaboratorForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForUserOperation
+            .copilotSpacesUpdateCollaboratorForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be
-     * the owner of the space or have admin access to the space.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The
+     * authenticated user must be the owner of the space or have admin access to the space. OAuth
+     * app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1297,22 +1275,23 @@ object CopilotSpaces {
         actorType: CopilotSpacesUpdateCollaboratorForUserActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForUserOperation.copilotSpacesUpdateCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateCollaboratorForUserOperation
+            .copilotSpacesUpdateCollaboratorForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
 
     /**
-     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. OAuth app tokens and
+     * personal access tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesRemoveCollaboratorForUser(
         clientConfig: ClientConfig,
@@ -1320,21 +1299,22 @@ object CopilotSpaces {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForUserActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForUserOperation.copilotSpacesRemoveCollaboratorForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForUserOperation
+            .copilotSpacesRemoveCollaboratorForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
 
     /**
-     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. OAuth app tokens and
+     * personal access tokens (classic) need the `user` scope to use this endpoint.
      */
     suspend fun copilotSpacesRemoveCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1342,62 +1322,64 @@ object CopilotSpaces {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForUserActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForUserOperation.copilotSpacesRemoveCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesRemoveCollaboratorForUserOperation
+            .copilotSpacesRemoveCollaboratorForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
 
     /**
-     * Lists all resources attached to a specific Copilot Space owned by a user.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Lists all resources attached to a specific Copilot Space owned by a user. The authenticated
+     * user must have appropriate permissions to view the space. OAuth app tokens and personal
+     * access tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesListResourcesForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpacesListResourcesForUserResponse =
-        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForUserOperation.copilotSpacesListResourcesForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForUserOperation
+            .copilotSpacesListResourcesForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Lists all resources attached to a specific Copilot Space owned by a user.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Lists all resources attached to a specific Copilot Space owned by a user. The authenticated
+     * user must have appropriate permissions to view the space. OAuth app tokens and personal
+     * access tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesListResourcesForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpacesListResourcesForUserResponse> =
-        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForUserOperation.copilotSpacesListResourcesForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesListResourcesForUserOperation
+            .copilotSpacesListResourcesForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
 
     /**
-     * Creates a new resource in a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * The following resource types are supported: `repository`, `github_file`, `free_text`, `github_issue`,
-     * `github_pull_request`.
-     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint.
-     * For `github_file` resources, if a resource with the same repository, file path, and SHA already exists, the
-     * existing resource is returned with a `200` status.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Creates a new resource in a specific Copilot Space owned by a user. The authenticated user
+     * must have write permissions on the space. The following resource types are supported:
+     * `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`. The
+     * `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * exists, the existing resource is returned with a `200` status. OAuth app tokens and personal
+     * access tokens (classic) need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesCreateResourceForUser(
         clientConfig: ClientConfig,
@@ -1405,26 +1387,26 @@ object CopilotSpaces {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForUserResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForUserOperation.copilotSpacesCreateResourceForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForUserOperation
+            .copilotSpacesCreateResourceForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
 
     /**
-     * Creates a new resource in a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * The following resource types are supported: `repository`, `github_file`, `free_text`, `github_issue`,
-     * `github_pull_request`.
-     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint.
-     * For `github_file` resources, if a resource with the same repository, file path, and SHA already exists, the
-     * existing resource is returned with a `200` status.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Creates a new resource in a specific Copilot Space owned by a user. The authenticated user
+     * must have write permissions on the space. The following resource types are supported:
+     * `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`. The
+     * `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * exists, the existing resource is returned with a `200` status. OAuth app tokens and personal
+     * access tokens (classic) need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesCreateResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1432,61 +1414,64 @@ object CopilotSpaces {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForUserResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForUserOperation.copilotSpacesCreateResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesCreateResourceForUserOperation
+            .copilotSpacesCreateResourceForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
 
     /**
-     * Gets a specific resource attached to a Copilot Space owned by a user.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user
+     * must have appropriate permissions to view the space. OAuth app tokens and personal access
+     * tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesGetResourceForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForUserOperation.copilotSpacesGetResourceForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForUserOperation
+            .copilotSpacesGetResourceForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Gets a specific resource attached to a Copilot Space owned by a user.
-     * The authenticated user must have appropriate permissions to view the space.
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope to use this endpoint.
+     * Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user
+     * must have appropriate permissions to view the space. OAuth app tokens and personal access
+     * tokens (classic) need the `read:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesGetResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForUserOperation.copilotSpacesGetResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesGetResourceForUserOperation
+            .copilotSpacesGetResourceForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Updates the metadata of a resource in a specific Copilot Space owned by a user. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateResourceForUser(
         clientConfig: ClientConfig,
@@ -1494,21 +1479,22 @@ object CopilotSpaces {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForUserOperation.copilotSpacesUpdateResourceForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForUserOperation
+            .copilotSpacesUpdateResourceForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
 
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Updates the metadata of a resource in a specific Copilot Space owned by a user. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesUpdateResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1516,54 +1502,57 @@ object CopilotSpaces {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> =
-        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForUserOperation.copilotSpacesUpdateResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesUpdateResourceForUserOperation
+            .copilotSpacesUpdateResourceForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
 
     /**
-     * Deletes a resource from a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must
+     * have write permissions on the space. OAuth app tokens and personal access tokens (classic)
+     * need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesDeleteResourceForUser(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForUserOperation.copilotSpacesDeleteResourceForUser(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForUserOperation
+            .copilotSpacesDeleteResourceForUser(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 
     /**
-     * Deletes a resource from a specific Copilot Space owned by a user.
-     * The authenticated user must have write permissions on the space.
-     * OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this endpoint.
+     * Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must
+     * have write permissions on the space. OAuth app tokens and personal access tokens (classic)
+     * need the `write:user` scope to use this endpoint.
      */
     suspend fun copilotSpacesDeleteResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForUserOperation.copilotSpacesDeleteResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options,
-        )
+        dev.octri.showcase.github.methods.CopilotSpacesDeleteResourceForUserOperation
+            .copilotSpacesDeleteResourceForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
 }

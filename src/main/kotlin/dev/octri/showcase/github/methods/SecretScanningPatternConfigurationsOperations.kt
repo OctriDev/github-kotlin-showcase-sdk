@@ -14,27 +14,27 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object SecretScanningListOrgPatternConfigsOperation {
     /**
-     * Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-     * `read:org` scope to use this endpoint.
+     * Lists the secret scanning pattern configurations for an organization. Personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun secretScanningListOrgPatternConfigs(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningPatternConfiguration {
         return secretScanningListOrgPatternConfigsWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [secretScanningListOrgPatternConfigs], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningListOrgPatternConfigs], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningListOrgPatternConfigsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningPatternConfiguration> {
         return SdkClient.request<SecretScanningPatternConfiguration>(
             SdkClient.RequestSpec(
@@ -44,7 +44,7 @@ internal object SecretScanningListOrgPatternConfigsOperation {
                 config = clientConfig,
                 operationId = "secretScanningListOrgPatternConfigs",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -52,13 +52,13 @@ internal object SecretScanningListOrgPatternConfigsOperation {
 
 internal object SecretScanningUpdateOrgPatternConfigsOperation {
     /**
-     * Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Updates the secret scanning pattern configurations for an organization. Personal access
+     * tokens (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param patternConfigVersion The version of the entity. This is used to confirm
-     *   you're updating the current version of the entity and mitigate unintentionally
-     *   overriding someone else's update.
+     * @param patternConfigVersion The version of the entity. This is used to confirm you're
+     *   updating the current version of the entity and mitigate unintentionally overriding someone
+     *   else's update.
      * @param providerPatternSettings Pattern settings for provider patterns.
      * @param customPatternSettings Pattern settings for custom patterns.
      */
@@ -66,35 +66,40 @@ internal object SecretScanningUpdateOrgPatternConfigsOperation {
         clientConfig: ClientConfig,
         org: String,
         patternConfigVersion: SecretScanningRowVersion? = null,
-        providerPatternSettings: List<SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
+        providerPatternSettings:
+            List<SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
             null,
-        customPatternSettings: List<SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
+        customPatternSettings:
+            List<SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse {
         return secretScanningUpdateOrgPatternConfigsWithRawResponse(
-            clientConfig,
-            org,
-            patternConfigVersion,
-            providerPatternSettings,
-            customPatternSettings,
-            options
-        ).data
+                clientConfig,
+                org,
+                patternConfigVersion,
+                providerPatternSettings,
+                customPatternSettings,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningUpdateOrgPatternConfigs], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [secretScanningUpdateOrgPatternConfigs], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningUpdateOrgPatternConfigsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         patternConfigVersion: SecretScanningRowVersion? = null,
-        providerPatternSettings: List<SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
+        providerPatternSettings:
+            List<SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
             null,
-        customPatternSettings: List<SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
+        customPatternSettings:
+            List<SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse> {
         return SdkClient.request<SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse>(
             SdkClient.RequestSpec(
@@ -102,19 +107,23 @@ internal object SecretScanningUpdateOrgPatternConfigsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/secret-scanning" +
                     "/pattern-configurations",
                 config = clientConfig,
-                body = SdkClient.bodyMap("pattern_config_version" to
-                        SdkClient.omitIfNull(patternConfigVersion), "provider_pattern_settings" to
-                        SdkClient.omitIfNull(providerPatternSettings), "custom_pattern_settings" to
-                        SdkClient.omitIfNull(customPatternSettings)),
+                body =
+                    SdkClient.bodyMap(
+                        "pattern_config_version" to SdkClient.omitIfNull(patternConfigVersion),
+                        "provider_pattern_settings" to
+                            SdkClient.omitIfNull(providerPatternSettings),
+                        "custom_pattern_settings" to SdkClient.omitIfNull(customPatternSettings),
+                    ),
                 operationId = "secretScanningUpdateOrgPatternConfigs",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

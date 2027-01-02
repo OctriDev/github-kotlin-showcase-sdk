@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The status of a commit.
- */
+/** The status of a commit. */
 data class Status(
     val url: String,
     @get:JsonInclude @JsonProperty("avatar_url") val avatarUrl: String?,
@@ -21,24 +19,20 @@ data class Status(
     val context: String,
     @JsonProperty("created_at") val createdAt: String,
     @JsonProperty("updated_at") val updatedAt: String,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val creator: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val creator: NullableSimpleUser?,
 ) : SdkResource()
 
 data class StatusCheckPolicyChecksItem(
     val context: String,
-    @get:JsonInclude @JsonProperty("app_id") val appId: Long?
+    @get:JsonInclude @JsonProperty("app_id") val appId: Long?,
 ) : SdkResource()
 
-/**
- * Status Check Policy
- */
+/** Status Check Policy */
 data class StatusCheckPolicy(
     val url: String,
     val strict: Boolean,
     val contexts: List<String>,
     val checks: List<StatusCheckPolicyChecksItem>,
-    @JsonProperty("contexts_url") val contextsUrl: String
+    @JsonProperty("contexts_url") val contextsUrl: String,
 ) : SdkResource()

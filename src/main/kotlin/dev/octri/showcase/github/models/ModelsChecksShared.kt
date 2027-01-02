@@ -15,24 +15,16 @@ data class CheckRunOutput(
     @get:JsonInclude val summary: String?,
     @get:JsonInclude val text: String?,
     @JsonProperty("annotations_count") val annotationsCount: Long,
-    @JsonProperty("annotations_url") val annotationsUrl: String
+    @JsonProperty("annotations_url") val annotationsUrl: String,
 ) : SdkResource()
 
-data class CheckRunCheckSuite(
-    val id: Long
-) : SdkResource()
+data class CheckRunCheckSuite(val id: Long) : SdkResource()
 
-/**
- * A check performed on the code of a given code change
- */
+/** A check performed on the code of a given code change */
 data class CheckRun(
-    /**
-     * The id of the check.
-     */
+    /** The id of the check. */
     val id: Long,
-    /**
-     * The SHA of the commit that is being checked.
-     */
+    /** The SHA of the commit that is being checked. */
     @JsonProperty("head_sha") val headSha: String,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude @JsonProperty("external_id") val externalId: String?,
@@ -40,45 +32,44 @@ data class CheckRun(
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("details_url") val detailsUrl: String?,
     /**
-     * The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are
-     * reserved for GitHub Actions check runs.
+     * The phase of the lifecycle that the check is currently in. Statuses of waiting, requested,
+     * and pending are reserved for GitHub Actions check runs.
      */
     val status: CheckRunStatusEnum,
     @get:JsonInclude val conclusion: CheckRunConclusionEnum?,
     @get:JsonInclude @JsonProperty("started_at") val startedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: OffsetDateTime?,
     val output: CheckRunOutput,
-    /**
-     * The name of the check.
-     */
+    /** The name of the check. */
     val name: String,
     @get:JsonInclude @JsonProperty("check_suite") val checkSuite: CheckRunCheckSuite?,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     @get:JsonInclude val app: NullableIntegration?,
     /**
-     * Pull requests that are open with a `head_sha` or `head_branch` that matches the check. The returned pull requests
-     * do not necessarily indicate pull requests that triggered the check.
+     * Pull requests that are open with a `head_sha` or `head_branch` that matches the check. The
+     * returned pull requests do not necessarily indicate pull requests that triggered the check.
      */
     @JsonProperty("pull_requests") val pullRequests: List<PullRequestMinimal>,
     /**
-     * A deployment created as the result of an Actions check run from a workflow that references an environment
+     * A deployment created as the result of an Actions check run from a workflow that references an
+     * environment
      */
-    val deployment: DeploymentSimple? = null
+    val deployment: DeploymentSimple? = null,
 ) : SdkResource()
 
 /**
- * The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are reserved
- * for GitHub Actions check runs.
+ * The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and
+ * pending are reserved for GitHub Actions check runs.
  */
-class CheckRunStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CheckRunStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CheckRunStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,15 +82,17 @@ class CheckRunStatusEnum private constructor(
         @JvmField val PENDING = CheckRunStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckRunStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckRunStatusEnum(value)
     }
 }
 
-class CheckRunConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CheckRunConclusionEnum && value == other.value
+class CheckRunConclusionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CheckRunConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,24 +106,21 @@ class CheckRunConclusionEnum private constructor(
         @JvmField val ACTION_REQUIRED = CheckRunConclusionEnum("action_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckRunConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckRunConclusionEnum(value)
     }
 }
 
-/**
- * A suite of checks performed on the code of a given code change
- */
+/** A suite of checks performed on the code of a given code change */
 data class CheckSuite(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
-    /**
-     * The SHA of the head commit that is being checked.
-     */
+    /** The SHA of the head commit that is being checked. */
     @JsonProperty("head_sha") val headSha: String,
     /**
-     * The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested, and pending are
-     * reserved for GitHub Actions check suites.
+     * The phase of the lifecycle that the check suite is currently in. Statuses of waiting,
+     * requested, and pending are reserved for GitHub Actions check suites.
      */
     @get:JsonInclude val status: CheckSuiteStatusEnum?,
     @get:JsonInclude val conclusion: CheckSuiteConclusionEnum?,
@@ -139,36 +129,33 @@ data class CheckSuite(
     @get:JsonInclude val after: String?,
     @get:JsonInclude @JsonProperty("pull_requests") val pullRequests: List<PullRequestMinimal>?,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     @get:JsonInclude val app: NullableIntegration?,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
-    /**
-     * A commit.
-     */
+    /** A commit. */
     @JsonProperty("head_commit") val headCommit: SimpleCommit,
     @JsonProperty("latest_check_runs_count") val latestCheckRunsCount: Long,
     @JsonProperty("check_runs_url") val checkRunsUrl: String,
     val rerequestable: Boolean? = null,
-    @JsonProperty("runs_rerequestable") val runsRerequestable: Boolean? = null
+    @JsonProperty("runs_rerequestable") val runsRerequestable: Boolean? = null,
 ) : SdkResource()
 
 /**
- * The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested, and pending are
- * reserved for GitHub Actions check suites.
+ * The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested,
+ * and pending are reserved for GitHub Actions check suites.
  */
-class CheckSuiteStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CheckSuiteStatusEnum && value == other.value
+class CheckSuiteStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CheckSuiteStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,15 +168,17 @@ class CheckSuiteStatusEnum private constructor(
         @JvmField val PENDING = CheckSuiteStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckSuiteStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckSuiteStatusEnum(value)
     }
 }
 
-class CheckSuiteConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CheckSuiteConclusionEnum && value == other.value
+class CheckSuiteConclusionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CheckSuiteConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -205,27 +194,23 @@ class CheckSuiteConclusionEnum private constructor(
         @JvmField val STALE = CheckSuiteConclusionEnum("stale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckSuiteConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckSuiteConclusionEnum(value)
     }
 }
 
 /**
- * A deployment created as the result of an Actions check run from a workflow that references an environment
+ * A deployment created as the result of an Actions check run from a workflow that references an
+ * environment
  */
 data class DeploymentSimple(
     val url: String,
-    /**
-     * Unique identifier of the deployment
-     */
+    /** Unique identifier of the deployment */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Parameter to specify a task to execute
-     */
+    /** Parameter to specify a task to execute */
     val task: String,
-    /**
-     * Name for the target deployment environment.
-     */
+    /** Name for the target deployment environment. */
     val environment: String,
     @get:JsonInclude val description: String?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
@@ -234,75 +219,52 @@ data class DeploymentSimple(
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("original_environment") val originalEnvironment: String? = null,
     /**
-     * Specifies if the given environment is will no longer exist at some point in the future. Default: false.
+     * Specifies if the given environment is will no longer exist at some point in the future.
+     * Default: false.
      */
     @JsonProperty("transient_environment") val transientEnvironment: Boolean? = null,
     /**
-     * Specifies if the given environment is one that end-users directly interact with. Default: false.
+     * Specifies if the given environment is one that end-users directly interact with. Default:
+     * false.
      */
     @JsonProperty("production_environment") val productionEnvironment: Boolean? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
 ) : SdkResource()
 
-/**
- * Information about the Git author
- */
+/** Information about the Git author */
 data class SimpleCommitAuthor(
-    /**
-     * Name of the commit's author
-     */
+    /** Name of the commit's author */
     val name: String,
-    /**
-     * Git email address of the commit's author
-     */
-    val email: String
+    /** Git email address of the commit's author */
+    val email: String,
 ) : SdkResource()
 
-/**
- * Information about the Git committer
- */
+/** Information about the Git committer */
 data class SimpleCommitCommitter(
-    /**
-     * Name of the commit's committer
-     */
+    /** Name of the commit's committer */
     val name: String,
-    /**
-     * Git email address of the commit's committer
-     */
-    val email: String
+    /** Git email address of the commit's committer */
+    val email: String,
 ) : SdkResource()
 
-/**
- * A commit.
- */
+/** A commit. */
 data class SimpleCommit(
-    /**
-     * SHA for the commit
-     */
+    /** SHA for the commit */
     val id: String,
-    /**
-     * SHA for the commit's tree
-     */
+    /** SHA for the commit's tree */
     @JsonProperty("tree_id") val treeId: String,
-    /**
-     * Message describing the purpose of the commit
-     */
+    /** Message describing the purpose of the commit */
     val message: String,
-    /**
-     * Timestamp of the commit
-     */
+    /** Timestamp of the commit */
     val timestamp: OffsetDateTime,
-    /**
-     * Information about the Git author
-     */
+    /** Information about the Git author */
     @get:JsonInclude val author: SimpleCommitAuthor?,
-    /**
-     * Information about the Git committer
-     */
-    @get:JsonInclude val committer: SimpleCommitCommitter?
+    /** Information about the Git committer */
+    @get:JsonInclude val committer: SimpleCommitCommitter?,
 ) : SdkResource()

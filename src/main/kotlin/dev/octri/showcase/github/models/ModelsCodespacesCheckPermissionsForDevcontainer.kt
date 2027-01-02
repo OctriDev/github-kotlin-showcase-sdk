@@ -5,12 +5,8 @@ package dev.octri.showcase.github.models
 
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Permission check result for a given devcontainer config.
- */
+/** Permission check result for a given devcontainer config. */
 data class CodespacesPermissionsCheckForDevcontainer(
-    /**
-     * Whether the user has accepted the permissions defined by the devcontainer config
-     */
+    /** Whether the user has accepted the permissions defined by the devcontainer config */
     val accepted: Boolean
 ) : SdkResource()

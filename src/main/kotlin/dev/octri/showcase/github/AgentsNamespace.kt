@@ -17,92 +17,115 @@ import kotlinx.coroutines.flow.Flow
 
 class AgentsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun listOrgSecrets(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListOrgSecretsResponse {
-        return dev.octri.showcase.github.methods.Agents.agentsListOrgSecrets(clientConfig, org, perPage, page, options)
+        return dev.octri.showcase.github.methods.Agents.agentsListOrgSecrets(
+            clientConfig,
+            org,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgSecretsPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsSecret> {
         return dev.octri.showcase.github.methods.Agents.agentsListOrgSecretsPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgSecretsPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListOrgSecretsResponse, OrganizationActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListOrgSecretsResponse,
+            OrganizationActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListOrgSecretsPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. Authenticated users must have collaborator access to a repository to create, update, or read
-     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-     * If the repository is private, the `repo` scope is also required.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): ActionsPublicKey {
-        return dev.octri.showcase.github.methods.Agents.agentsGetOrgPublicKey(clientConfig, org, options)
+        return dev.octri.showcase.github.methods.Agents.agentsGetOrgPublicKey(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single organization secret without revealing its encrypted value. The authenticated
+     * user must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      */
     suspend fun getOrgSecret(
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsSecret {
-        return dev.octri.showcase.github.methods.Agents.agentsGetOrgSecret(clientConfig, org, secretName, options)
+        return dev.octri.showcase.github.methods.Agents.agentsGetOrgSecret(
+            clientConfig,
+            org,
+            secretName,
+            options,
+        )
     }
 
     /**
-     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use…
+     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use…
      */
     suspend fun createOrUpdateOrgSecret(
         org: String,
@@ -111,7 +134,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
         keyId: String,
         visibility: AgentsCreateOrUpdateOrgSecretVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Agents.agentsCreateOrUpdateOrgSecret(
             clientConfig,
@@ -121,32 +144,43 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             keyId,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a secret in an organization using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deleteOrgSecret(org: String, secretName: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgSecret(clientConfig, org, secretName, options)
+    suspend fun deleteOrgSecret(
+        org: String,
+        secretName: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgSecret(
+            clientConfig,
+            org,
+            secretName,
+            options,
+        )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     suspend fun listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgSecretResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgSecret(
             clientConfig,
@@ -154,200 +188,216 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgSecretPaginated(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Agents
+            .agentsListSelectedReposForOrgSecretPaginated(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      */
     fun listSelectedReposForOrgSecretPages(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgSecretResponse, MinimalRepository>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgSecretResponse,
+            MinimalRepository,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgSecretPages(
             clientConfig,
             org,
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Replaces all repositories for an organization secret when the `visibility` for repository
+     * access is set to `selected`. The visibility is set when you Create or update an organization
+     * secret. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsSetSelectedReposForOrgSecret(
             clientConfig,
             org,
             secretName,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * tokens and personal access tokens (classic) require the `admin:org` scope, and private repositories also require
-     * the `repo` scope.
+     * Adds a repository to an organization secret's selected repository list. Use this operation
+     * when the secret's `visibility` is set to `selected`; the authenticated user must have
+     * collaborator access to the repository. OAuth tokens and personal access tokens (classic)
+     * require the `admin:org` scope, and private repositories also require the `repo` scope.
      *
-     * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`. For
-     * more information about setting the visibility, see Create or update an organization secret. Authenticated users
-     * must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens…
+     * Adds a repository to an organization secret when the `visibility` for repository access is
+     * set to `selected`. For more information about setting the visibility, see Create or update an
+     * organization secret. Authenticated users must have collaborator access to a repository to
+     * create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+     * personal access tokens…
      */
     suspend fun addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsAddSelectedRepoToOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * app tokens and personal access tokens (classic) require the `admin:org` scope, and private repositories also
-     * require the `repo` scope.
+     * Removes a repository from an organization secret's selected repository list. Use this
+     * operation when the secret's `visibility` is set to `selected`; the authenticated user must
+     * have collaborator access to the repository. OAuth app tokens and personal access tokens
+     * (classic) require the `admin:org` scope, and private repositories also require the `repo`
+     * scope.
      *
-     * Removes a repository from an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Removes a repository from an organization secret when the `visibility` for repository access
+     * is set to `selected`. The visibility is set when you Create or update an organization secret.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsRemoveSelectedRepoFromOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all agent variables available in an organization. Returned variables include their values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-     * the `repo` scope is also required.
+     * Lists all agent variables available in an organization. Returned variables include their
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun listOrgVariables(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListOrgVariablesResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListOrgVariables(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all agent variables available in an organization. Returned variables include their values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-     * the `repo` scope is also required.
+     * Lists all agent variables available in an organization. Returned variables include their
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgVariablesPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsVariable> {
         return dev.octri.showcase.github.methods.Agents.agentsListOrgVariablesPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all agent variables available in an organization. Returned variables include their values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-     * the `repo` scope is also required.
+     * Lists all agent variables available in an organization. Returned variables include their
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     fun listOrgVariablesPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListOrgVariablesResponse, OrganizationActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListOrgVariablesResponse,
+            OrganizationActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListOrgVariablesPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated users
-     * must have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Creates an organization agent variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrgVariable(
         org: String,
@@ -355,7 +405,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
         value: String,
         visibility: AgentsCreateOrgVariableVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Agents.agentsCreateOrgVariable(
             clientConfig,
@@ -364,29 +414,35 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             value,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific agent variable in an organization. The authenticated user must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets a specific agent variable in an organization. The authenticated user must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
     suspend fun getOrgVariable(
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsVariable {
-        return dev.octri.showcase.github.methods.Agents.agentsGetOrgVariable(clientConfig, org, name, options)
+        return dev.octri.showcase.github.methods.Agents.agentsGetOrgVariable(
+            clientConfig,
+            org,
+            name,
+            options,
+        )
     }
 
     /**
-     * Updates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated users
-     * must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
-     * scope is also required.
+     * Updates an organization agent variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint. If the repository is private, the `repo` scope is also required.
      */
     suspend fun updateOrgVariable(
         org: String,
@@ -395,7 +451,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
         value: String? = null,
         visibility: AgentsUpdateOrgVariableVisibilityEnum? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsUpdateOrgVariable(
             clientConfig,
@@ -405,32 +461,43 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             value,
             visibility,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an organization agent variable using the variable name. Authenticated users must have collaborator access
-     * to a repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes an organization agent variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deleteOrgVariable(org: String, name: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgVariable(clientConfig, org, name, options)
+    suspend fun deleteOrgVariable(
+        org: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgVariable(
+            clientConfig,
+            org,
+            name,
+            options,
+        )
     }
 
     /**
-     * Lists all repositories that can access an organization agent variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization agent variable that is available to
+     * selected repositories. Authenticated users must have collaborator access to a repository to
+     * create, update, or read variables. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     suspend fun listSelectedReposForOrgVariable(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgVariableResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgVariable(
             clientConfig,
@@ -438,143 +505,156 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             name,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that can access an organization agent variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization agent variable that is available to
+     * selected repositories. Authenticated users must have collaborator access to a repository to
+     * create, update, or read variables. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     fun listSelectedReposForOrgVariablePaginated(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgVariablePaginated(
-            clientConfig,
-            org,
-            name,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Agents
+            .agentsListSelectedReposForOrgVariablePaginated(
+                clientConfig,
+                org,
+                name,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that can access an organization agent variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization agent variable that is available to
+     * selected repositories. Authenticated users must have collaborator access to a repository to
+     * create, update, or read variables. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      */
     fun listSelectedReposForOrgVariablePages(
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgVariableResponse, MinimalRepository>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgVariableResponse,
+            MinimalRepository,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgVariablePages(
             clientConfig,
             org,
             name,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces all repositories for an organization agent variable that is available to selected repositories.
-     * Organization variables that are available to selected repositories have their `visibility` field set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-     * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-     * If the repository is private, the `repo` scope is…
+     * Replaces all repositories for an organization agent variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is…
      */
     suspend fun setSelectedReposForOrgVariable(
         org: String,
         name: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsSetSelectedReposForOrgVariable(
             clientConfig,
             org,
             name,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization agent variable's selected repository access list. Use this operation when
-     * the variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to the
-     * repository, and OAuth tokens and personal access tokens (classic) need the `admin:org` scope; private
-     * repositories also require the `repo` scope.
+     * Adds a repository to an organization agent variable's selected repository access list. Use
+     * this operation when the variable's `visibility` is set to `selected`. The authenticated user
+     * needs collaborator access to the repository, and OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope; private repositories also require the `repo` scope.
      *
-     * Adds a repository to an organization agent variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, OAuth tokens and personal access…
+     * Adds a repository to an organization agent variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+     * OAuth tokens and personal access…
      */
     suspend fun addSelectedRepoToOrgVariable(
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsAddSelectedRepoToOrgVariable(
             clientConfig,
             org,
             name,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization agent variable's selected repository access list. Use this operation
-     * when the variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to the
-     * repository, and OAuth app tokens and personal access tokens (classic) need the `admin:org` scope; private
-     * repositories also require the `repo` scope.
+     * Removes a repository from an organization agent variable's selected repository access list.
+     * Use this operation when the variable's `visibility` is set to `selected`. The authenticated
+     * user needs collaborator access to the repository, and OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope; private repositories also require the `repo`
+     * scope.
      *
-     * Removes a repository from an organization agent variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also…
+     * Removes a repository from an organization agent variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also…
      */
     suspend fun removeSelectedRepoFromOrgVariable(
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsRemoveSelectedRepoFromOrgVariable(
             clientConfig,
             org,
             name,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     suspend fun listRepoOrganizationSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationSecretsResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationSecrets(
             clientConfig,
@@ -582,21 +662,22 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoOrganizationSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationSecretsPaginated(
             clientConfig,
@@ -604,43 +685,49 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoOrganizationSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationSecretsResponse, ActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationSecretsResponse,
+            ActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRepoOrganizationVariables(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationVariablesResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationVariables(
             clientConfig,
@@ -648,65 +735,72 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoOrganizationVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> {
-        return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationVariablesPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Agents
+            .agentsListRepoOrganizationVariablesPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoOrganizationVariablesPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationVariablesResponse, ActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationVariablesResponse,
+            ActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationVariablesPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListRepoSecretsResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoSecrets(
             clientConfig,
@@ -714,21 +808,22 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoSecretsPaginated(
             clientConfig,
@@ -736,66 +831,82 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     fun listRepoSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListRepoSecretsResponse, ActionsSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoSecretsResponse,
+            ActionsSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private,
-     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
-    suspend fun getRepoPublicKey(owner: String, repo: String, options: RequestOptions? = null): ActionsPublicKey {
-        return dev.octri.showcase.github.methods.Agents.agentsGetRepoPublicKey(clientConfig, owner, repo, options)
+    suspend fun getRepoPublicKey(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): ActionsPublicKey {
+        return dev.octri.showcase.github.methods.Agents.agentsGetRepoPublicKey(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Gets a single repository secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a single repository secret without revealing its encrypted value. The authenticated user
+     * must have collaborator access to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsSecret {
         return dev.octri.showcase.github.methods.Agents.agentsGetRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrUpdateRepoSecret(
         owner: String,
@@ -803,7 +914,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Agents.agentsCreateOrUpdateRepoSecret(
             clientConfig,
@@ -812,41 +923,41 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             secretName,
             encryptedValue,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Deletes a secret in a repository using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsDeleteRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRepoVariables(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Agents.AgentsListRepoVariablesResponse {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoVariables(
             clientConfig,
@@ -854,21 +965,21 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoVariablesPaginated(
             clientConfig,
@@ -876,43 +987,49 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoVariablesPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Agents.AgentsListRepoVariablesResponse, ActionsVariable>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoVariablesResponse,
+            ActionsVariable,
+        >
+    > {
         return dev.octri.showcase.github.methods.Agents.agentsListRepoVariablesPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Creates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun createRepoVariable(
         owner: String,
         repo: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Agents.agentsCreateRepoVariable(
             clientConfig,
@@ -920,28 +1037,35 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             repo,
             name,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository
-     * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific variable in a repository. The authenticated user must have collaborator
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRepoVariable(
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsVariable {
-        return dev.octri.showcase.github.methods.Agents.agentsGetRepoVariable(clientConfig, owner, repo, name, options)
+        return dev.octri.showcase.github.methods.Agents.agentsGetRepoVariable(
+            clientConfig,
+            owner,
+            repo,
+            name,
+            options,
+        )
     }
 
     /**
-     * Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun updateRepoVariable(
         owner: String,
@@ -949,7 +1073,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
         name: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsUpdateRepoVariable(
             clientConfig,
@@ -958,89 +1082,106 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             name,
             name2,
             value,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes a repository variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun deleteRepoVariable(owner: String, repo: String, name: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteRepoVariable(
+        owner: String,
+        repo: String,
+        name: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Agents.agentsDeleteRepoVariable(
             clientConfig,
             owner,
             repo,
             name,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AgentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AgentsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
-         * must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, the `repo` scope is also required.
+         * Lists all secrets available in an organization without revealing their encrypted values.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint. If the repository is private, the `repo` scope is also
+         * required.
          */
         suspend fun listOrgSecrets(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListOrgSecretsResponse> {
             return dev.octri.showcase.github.methods.Agents.agentsListOrgSecretsWithRawResponse(
                 clientConfig,
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. Authenticated users must have collaborator access to a repository to create, update, or
-         * read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also required.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. Authenticated users must have collaborator
+         * access to a repository to create, update, or read secrets. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also required.
          */
-        suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): SdkResponse<ActionsPublicKey> {
+        suspend fun getOrgPublicKey(
+            org: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ActionsPublicKey> {
             return dev.octri.showcase.github.methods.Agents.agentsGetOrgPublicKeyWithRawResponse(
                 clientConfig,
                 org,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens
-         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a single organization secret without revealing its encrypted value. The
+         * authenticated user must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint. If the repository is private, OAuth tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationActionsSecret> {
             return dev.octri.showcase.github.methods.Agents.agentsGetOrgSecretWithRawResponse(
                 clientConfig,
                 org,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For
-         * more information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator
-         * access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic)
-         * need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
+         * Creates or updates an organization secret with an encrypted value. Encrypt your secret
+         * using LibSodium. For more information, see "Encrypting secrets for the REST API."
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint. If the repository is private, OAuth tokens and personal
          * access tokens (classic) need the `repo` scope to use…
          */
         suspend fun createOrUpdateOrgSecret(
@@ -1050,164 +1191,180 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             keyId: String,
             visibility: AgentsCreateOrUpdateOrgSecretVisibilityEnum,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Agents.agentsCreateOrUpdateOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                encryptedValue,
-                keyId,
-                visibility,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsCreateOrUpdateOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    visibility,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access
-         * to a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-         * the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Deletes a secret in an organization using the secret name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun deleteOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgSecretWithRawResponse(
                 clientConfig,
                 org,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set
-         * to `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-         * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all repositories that have been selected when the `visibility` for repository
+         * access to a secret is set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read secrets. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also required.
          */
         suspend fun listSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgSecretResponse> {
-            return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgSecretResponse
+        > {
+            return dev.octri.showcase.github.methods.Agents
+                .agentsListSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
-         * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
-         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
-         * `repo` scope is also required.
+         * Replaces all repositories for an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. Authenticated users must have collaborator access to a repository to
+         * create, update, or read secrets. OAuth app tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
+         * scope is also required.
          */
         suspend fun setSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsSetSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsSetSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-         * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository.
-         * OAuth tokens and personal access tokens (classic) require the `admin:org` scope, and private repositories
-         * also require the `repo` scope.
+         * Adds a repository to an organization secret's selected repository list. Use this
+         * operation when the secret's `visibility` is set to `selected`; the authenticated user
+         * must have collaborator access to the repository. OAuth tokens and personal access tokens
+         * (classic) require the `admin:org` scope, and private repositories also require the `repo`
+         * scope.
          *
-         * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`.
-         * For more information about setting the visibility, see Create or update an organization secret. Authenticated
-         * users must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, OAuth tokens and personal access tokens…
+         * Adds a repository to an organization secret when the `visibility` for repository access
+         * is set to `selected`. For more information about setting the visibility, see Create or
+         * update an organization secret. Authenticated users must have collaborator access to a
+         * repository to create, update, or read secrets. OAuth tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+         * OAuth tokens and personal access tokens…
          */
         suspend fun addSelectedRepoToOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsAddSelectedRepoToOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsAddSelectedRepoToOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization secret's selected repository list. Use this operation when the
-         * secret's `visibility` is set to `selected`; the authenticated user must have collaborator access to the
-         * repository. OAuth app tokens and personal access tokens (classic) require the `admin:org` scope, and private
-         * repositories also require the `repo` scope.
+         * Removes a repository from an organization secret's selected repository list. Use this
+         * operation when the secret's `visibility` is set to `selected`; the authenticated user
+         * must have collaborator access to the repository. OAuth app tokens and personal access
+         * tokens (classic) require the `admin:org` scope, and private repositories also require the
+         * `repo` scope.
          *
-         * Removes a repository from an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
-         * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
-         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
-         * `repo` scope is also required.
+         * Removes a repository from an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. Authenticated users must have collaborator access to a repository to
+         * create, update, or read secrets. OAuth app tokens and personal access tokens (classic)
+         * need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
+         * scope is also required.
          */
         suspend fun removeSelectedRepoFromOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsRemoveSelectedRepoFromOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsRemoveSelectedRepoFromOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists all agent variables available in an organization. Returned variables include their values.
-         * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
-         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-         * repository is private, the `repo` scope is also required.
+         * Lists all agent variables available in an organization. Returned variables include their
+         * values. Authenticated users must have collaborator access to a repository to create,
+         * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+         * also required.
          */
         suspend fun listOrgVariables(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListOrgVariablesResponse> {
             return dev.octri.showcase.github.methods.Agents.agentsListOrgVariablesWithRawResponse(
                 clientConfig,
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated
-         * users must have collaborator access to a repository to create, update, or read variables. OAuth tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Creates an organization agent variable that you can reference in a GitHub Actions
+         * workflow. Authenticated users must have collaborator access to a repository to create,
+         * update, or read variables. OAuth tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun createOrgVariable(
             org: String,
@@ -1215,7 +1372,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             value: String,
             visibility: AgentsCreateOrgVariableVisibilityEnum,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
             return dev.octri.showcase.github.methods.Agents.agentsCreateOrgVariableWithRawResponse(
                 clientConfig,
@@ -1224,34 +1381,36 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 value,
                 visibility,
                 selectedRepositoryIds,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a specific agent variable in an organization. The authenticated user must have collaborator access to a
-         * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-         * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets a specific agent variable in an organization. The authenticated user must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If
+         * the repository is private, OAuth tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun getOrgVariable(
             org: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationActionsVariable> {
             return dev.octri.showcase.github.methods.Agents.agentsGetOrgVariableWithRawResponse(
                 clientConfig,
                 org,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an organization agent variable that you can reference in a GitHub Actions workflow. Authenticated
-         * users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens
-         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-         * private, the `repo` scope is also required.
+         * Updates an organization agent variable that you can reference in a GitHub Actions
+         * workflow. Authenticated users must have collaborator access to a repository to create,
+         * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+         * also required.
          */
         suspend fun updateOrgVariable(
             org: String,
@@ -1260,7 +1419,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             value: String? = null,
             visibility: AgentsUpdateOrgVariableVisibilityEnum? = null,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsUpdateOrgVariableWithRawResponse(
                 clientConfig,
@@ -1270,179 +1429,204 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 value,
                 visibility,
                 selectedRepositoryIds,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an organization agent variable using the variable name. Authenticated users must have collaborator
-         * access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Deletes an organization agent variable using the variable name. Authenticated users must
+         * have collaborator access to a repository to create, update, or read variables. OAuth
+         * tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
-        suspend fun deleteOrgVariable(org: String, name: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deleteOrgVariable(
+            org: String,
+            name: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsDeleteOrgVariableWithRawResponse(
                 clientConfig,
                 org,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all repositories that can access an organization agent variable that is available to selected
-         * repositories. Authenticated users must have collaborator access to a repository to create, update, or read
-         * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also required.
+         * Lists all repositories that can access an organization agent variable that is available
+         * to selected repositories. Authenticated users must have collaborator access to a
+         * repository to create, update, or read variables. OAuth app tokens and personal access
+         * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+         * private, the `repo` scope is also required.
          */
         suspend fun listSelectedReposForOrgVariable(
             org: String,
             name: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgVariableResponse> {
-            return dev.octri.showcase.github.methods.Agents.agentsListSelectedReposForOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Agents.AgentsListSelectedReposForOrgVariableResponse
+        > {
+            return dev.octri.showcase.github.methods.Agents
+                .agentsListSelectedReposForOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization agent variable that is available to selected repositories.
-         * Organization variables that are available to selected repositories have their `visibility` field set to
-         * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-         * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * Replaces all repositories for an organization agent variable that is available to
+         * selected repositories. Organization variables that are available to selected repositories
+         * have their `visibility` field set to `selected`. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope to use this
          * endpoint. If the repository is private, the `repo` scope is…
          */
         suspend fun setSelectedReposForOrgVariable(
             org: String,
             name: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsSetSelectedReposForOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsSetSelectedReposForOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization agent variable's selected repository access list. Use this operation
-         * when the variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to
-         * the repository, and OAuth tokens and personal access tokens (classic) need the `admin:org` scope; private
-         * repositories also require the `repo` scope.
+         * Adds a repository to an organization agent variable's selected repository access list.
+         * Use this operation when the variable's `visibility` is set to `selected`. The
+         * authenticated user needs collaborator access to the repository, and OAuth tokens and
+         * personal access tokens (classic) need the `admin:org` scope; private repositories also
+         * require the `repo` scope.
          *
-         * Adds a repository to an organization agent variable that is available to selected repositories. Organization
-         * variables that are available to selected repositories have their `visibility` field set to `selected`.
-         * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
-         * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * Adds a repository to an organization agent variable that is available to selected
+         * repositories. Organization variables that are available to selected repositories have
+         * their `visibility` field set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read variables. OAuth tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint. If the
          * repository is private, OAuth tokens and personal access…
          */
         suspend fun addSelectedRepoToOrgVariable(
             org: String,
             name: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsAddSelectedRepoToOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsAddSelectedRepoToOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization agent variable's selected repository access list. Use this
-         * operation when the variable's `visibility` is set to `selected`. The authenticated user needs collaborator
-         * access to the repository, and OAuth app tokens and personal access tokens (classic) need the `admin:org`
-         * scope; private repositories also require the `repo` scope.
+         * Removes a repository from an organization agent variable's selected repository access
+         * list. Use this operation when the variable's `visibility` is set to `selected`. The
+         * authenticated user needs collaborator access to the repository, and OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope; private repositories also
+         * require the `repo` scope.
          *
-         * Removes a repository from an organization agent variable that is available to selected repositories.
-         * Organization variables that are available to selected repositories have their `visibility` field set to
-         * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-         * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint. If the repository is private, the `repo` scope is also…
+         * Removes a repository from an organization agent variable that is available to selected
+         * repositories. Organization variables that are available to selected repositories have
+         * their `visibility` field set to `selected`. Authenticated users must have collaborator
+         * access to a repository to create, update, or read variables. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+         * repository is private, the `repo` scope is also…
          */
         suspend fun removeSelectedRepoFromOrgVariable(
             org: String,
             name: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Agents.agentsRemoveSelectedRepoFromOrgVariableWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsRemoveSelectedRepoFromOrgVariableWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists all organization secrets shared with a repository without revealing their encrypted values.
-         * Authenticated users must have collaborator access to a repository to create, update, or read secrets. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all organization secrets shared with a repository without revealing their encrypted
+         * values. Authenticated users must have collaborator access to a repository to create,
+         * update, or read secrets. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun listRepoOrganizationSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationSecretsResponse> {
-            return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationSecretsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Agents
+                .agentsListRepoOrganizationSecretsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Lists all organization variables shared with a repository. Authenticated users must have collaborator access
-         * to a repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Lists all organization variables shared with a repository. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listRepoOrganizationVariables(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationVariablesResponse> {
-            return dev.octri.showcase.github.methods.Agents.agentsListRepoOrganizationVariablesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Agents.AgentsListRepoOrganizationVariablesResponse
+        > {
+            return dev.octri.showcase.github.methods.Agents
+                .agentsListRepoOrganizationVariablesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users
-         * must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all secrets available in a repository without revealing their encrypted values.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun listRepoSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListRepoSecretsResponse> {
             return dev.octri.showcase.github.methods.Agents.agentsListRepoSecretsWithRawResponse(
                 clientConfig,
@@ -1450,53 +1634,55 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. Anyone with read access to the repository can use this endpoint. If the repository is
-         * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. Anyone with read access to the repository can
+         * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoPublicKey(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsPublicKey> {
             return dev.octri.showcase.github.methods.Agents.agentsGetRepoPublicKeyWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a single repository secret without revealing its encrypted value. The authenticated user must have
-         * collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Gets a single repository secret without revealing its encrypted value. The authenticated
+         * user must have collaborator access to the repository to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsSecret> {
             return dev.octri.showcase.github.methods.Agents.agentsGetRepoSecretWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-         * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to
-         * a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+         * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+         * users must have collaborator access to a repository to create, update, or read secrets.
+         * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun createOrUpdateRepoSecret(
             owner: String,
@@ -1504,50 +1690,51 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             secretName: String,
             encryptedValue: String,
             keyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Agents.agentsCreateOrUpdateRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                encryptedValue,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Agents
+                .agentsCreateOrUpdateRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to
-         * a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Deletes a secret in a repository using the secret name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsDeleteRepoSecretWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 secretName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-         * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Lists all repository variables. Authenticated users must have collaborator access to a
+         * repository to create, update, or read variables. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listRepoVariables(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Agents.AgentsListRepoVariablesResponse> {
             return dev.octri.showcase.github.methods.Agents.agentsListRepoVariablesWithRawResponse(
                 clientConfig,
@@ -1555,21 +1742,22 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Creates a repository variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope
+         * to use this endpoint.
          */
         suspend fun createRepoVariable(
             owner: String,
             repo: String,
             name: String,
             value: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
             return dev.octri.showcase.github.methods.Agents.agentsCreateRepoVariableWithRawResponse(
                 clientConfig,
@@ -1577,34 +1765,35 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 name,
                 value,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a specific variable in a repository. The authenticated user must have collaborator access to the
-         * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-         * to use this endpoint.
+         * Gets a specific variable in a repository. The authenticated user must have collaborator
+         * access to the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoVariable(
             owner: String,
             repo: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActionsVariable> {
             return dev.octri.showcase.github.methods.Agents.agentsGetRepoVariableWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must
-         * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Updates a repository variable that you can reference in a GitHub Actions workflow.
+         * Authenticated users must have collaborator access to a repository to create, update, or
+         * read variables. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint.
          */
         suspend fun updateRepoVariable(
             owner: String,
@@ -1612,7 +1801,7 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
             name: String,
             name2: String? = null,
             value: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsUpdateRepoVariableWithRawResponse(
                 clientConfig,
@@ -1621,29 +1810,28 @@ class AgentsNamespace(private val clientConfig: ClientConfig) {
                 name,
                 name2,
                 value,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
-         * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Deletes a repository variable using the variable name. Authenticated users must have
+         * collaborator access to a repository to create, update, or read variables. OAuth tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteRepoVariable(
             owner: String,
             repo: String,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Agents.agentsDeleteRepoVariableWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 name,
-                options
+                options,
             )
         }
-
     }
 }

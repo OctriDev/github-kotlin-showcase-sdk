@@ -8,49 +8,43 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Require a fresh authentication before a pull request can be merged.
- */
+/** Require a fresh authentication before a pull request can be merged. */
 data class RepositoryRuleParamsProofOfPresence(
-    /**
-     * The level of authentication required before a pull request can be merged.
-     */
+    /** The level of authentication required before a pull request can be merged. */
     @JsonProperty("required_authentication_level")
-    val requiredAuthenticationLevel: RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum
+    val requiredAuthenticationLevel:
+        RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum
 ) : SdkResource()
 
-/**
- * The level of authentication required before a pull request can be merged.
- */
-class RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of authentication required before a pull request can be merged. */
+class RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum && value == other.value
+        other is RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REAUTH = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum("reauth")
-        @JvmField val MFA = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum("mfa")
+        @JvmField
+        val REAUTH = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum("reauth")
+        @JvmField
+        val MFA = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum("mfa")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum(value)
+        fun fromValue(value: String) =
+            RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevelEnum(value)
     }
 }
 
-/**
- * Restricted commit
- */
+/** Restricted commit */
 data class RepositoryRuleParamsRestrictedCommits(
-    /**
-     * Full or abbreviated commit hash to reject
-     */
+    /** Full or abbreviated commit hash to reject */
     val oid: String,
-    /**
-     * Reason for restriction
-     */
-    val reason: String? = null
+    /** Reason for restriction */
+    val reason: String? = null,
 ) : SdkResource()

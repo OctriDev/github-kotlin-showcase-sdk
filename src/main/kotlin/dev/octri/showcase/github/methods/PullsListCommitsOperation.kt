@@ -15,21 +15,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PullsListCommitsOperation {
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-     * than 250 commits, use the List commits endpoint. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the List commits endpoint. This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullsListCommits(
         clientConfig: ClientConfig,
@@ -38,12 +38,24 @@ internal object PullsListCommitsOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Commit> {
-        return pullsListCommitsWithRawResponse(clientConfig, owner, repo, pullNumber, perPage, page, options).data
+        return pullsListCommitsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [pullsListCommits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsListCommits], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun pullsListCommitsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -51,7 +63,7 @@ internal object PullsListCommitsOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Commit>> {
         return SdkClient.request<List<Commit>>(
             SdkClient.RequestSpec(
@@ -60,29 +72,33 @@ internal object PullsListCommitsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/commits",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullsListCommits",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-     * than 250 commits, use the List commits endpoint. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the List commits endpoint. This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullsListCommitsPaginated(
         clientConfig: ClientConfig,
@@ -91,9 +107,11 @@ internal object PullsListCommitsOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> =
-        sdkItems(pullsListCommitsPages(clientConfig, owner, repo, pullNumber, perPage, page, options))
+        sdkItems(
+            pullsListCommitsPages(clientConfig, owner, repo, pullNumber, perPage, page, options)
+        )
 
     /** The pages of [pullsListCommitsPaginated], each with the answer it came in. */
     fun pullsListCommitsPages(
@@ -103,12 +121,14 @@ internal object PullsListCommitsOperation {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Commit>, Commit>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullsListCommits(clientConfig, owner, repo, pullNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Commit>, Commit>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullsListCommits(clientConfig, owner, repo, pullNumber, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

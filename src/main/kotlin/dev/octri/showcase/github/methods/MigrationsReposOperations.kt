@@ -23,8 +23,9 @@ import kotlinx.coroutines.flow.Flow
 
 internal object MigrationsUnlockRepoForOrgOperation {
     /**
-     * Unlocks a repository that was locked for migration. You should unlock each migrated repository and delete them
-     * when the migration is complete and you no longer need the source data.
+     * Unlocks a repository that was locked for migration. You should unlock each migrated
+     * repository and delete them when the migration is complete and you no longer need the source
+     * data.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param migrationId The unique identifier of the migration.
@@ -35,20 +36,28 @@ internal object MigrationsUnlockRepoForOrgOperation {
         org: String,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return migrationsUnlockRepoForOrgWithRawResponse(clientConfig, org, migrationId, repoName, options).data
+        return migrationsUnlockRepoForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                repoName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsUnlockRepoForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsUnlockRepoForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun migrationsUnlockRepoForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -60,7 +69,7 @@ internal object MigrationsUnlockRepoForOrgOperation {
                 operationId = "migrationsUnlockRepoForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -68,18 +77,17 @@ internal object MigrationsUnlockRepoForOrgOperation {
 
 internal object MigrationsGetImportStatusOperation {
     /**
-     * View the progress of an import. > !WARNING] > **Endpoint closing down notice:** Due to very low levels of usage
-     * and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on April
-     * 12, 2024. For more details and alternatives, see the \[changelog. **Import status** This section includes details
-     * about the possible values of the `status` field of the Import Progress response. An import that does not have
-     * errors will progress through…
+     * View the progress of an import. > !WARNING] > **Endpoint closing down notice:** Due to very
+     * low levels of usage and available alternatives, this endpoint is closing down and will no
+     * longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives, see
+     * the \[changelog. **Import status** This section includes details about the possible values of
+     * the `status` field of the Import Progress response. An import that does not have errors will
+     * progress through…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -87,20 +95,21 @@ internal object MigrationsGetImportStatusOperation {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import {
         return migrationsGetImportStatusWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [migrationsGetImportStatus], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsGetImportStatus], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsGetImportStatusWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> {
         return SdkClient.request<Import>(
             SdkClient.RequestSpec(
@@ -110,7 +119,7 @@ internal object MigrationsGetImportStatusOperation {
                 config = clientConfig,
                 operationId = "migrationsGetImportStatus",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "503" to BasicError::class.java),
             )
         )
     }
@@ -118,28 +127,24 @@ internal object MigrationsGetImportStatusOperation {
 
 internal object MigrationsStartImportOperation {
     /**
-     * Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub repository with
-     * GitHub Actions enabled is not supported and will return a status `422 Unprocessable Entity` response. > !WARNING] >
-     * **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the \[changelog.
+     * Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub
+     * repository with GitHub Actions enabled is not supported and will return a status `422
+     * Unprocessable Entity` response. > !WARNING] > **Endpoint closing down notice:** Due to very
+     * low levels of usage and available alternatives, this endpoint is closing down and will no
+     * longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives, see
+     * the \[changelog.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param vcsUrl The URL of the originating repository.
-     * @param vcs The originating VCS type. Without this parameter, the import job
-     *   will take additional time to detect the VCS type before beginning the import.
-     *   This detection step will be reflected in the response.
-     * @param vcsUsername If authentication is required, the username to provide to
-     *   `vcs_url`.
-     * @param vcsPassword If authentication is required, the password to provide to
-     *   `vcs_url`.
-     * @param tfvcProject For a tfvc import, the name of the project that is being
-     *   imported.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param vcs The originating VCS type. Without this parameter, the import job will take
+     *   additional time to detect the VCS type before beginning the import. This detection step
+     *   will be reflected in the response.
+     * @param vcsUsername If authentication is required, the username to provide to `vcs_url`.
+     * @param vcsPassword If authentication is required, the password to provide to `vcs_url`.
+     * @param tfvcProject For a tfvc import, the name of the project that is being imported.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -152,22 +157,26 @@ internal object MigrationsStartImportOperation {
         vcsUsername: String? = null,
         vcsPassword: String? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import {
         return migrationsStartImportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            vcsUrl,
-            vcs,
-            vcsUsername,
-            vcsPassword,
-            tfvcProject,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                vcsUrl,
+                vcs,
+                vcsUsername,
+                vcsPassword,
+                tfvcProject,
+                options,
+            )
+            .data
     }
 
-    /** [migrationsStartImport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [migrationsStartImport], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsStartImportWithRawResponse(
         clientConfig: ClientConfig,
@@ -178,7 +187,7 @@ internal object MigrationsStartImportOperation {
         vcsUsername: String? = null,
         vcsPassword: String? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> {
         return SdkClient.request<Import>(
             SdkClient.RequestSpec(
@@ -186,20 +195,22 @@ internal object MigrationsStartImportOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/import",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "vcs_url" to vcsUrl,
-                    "vcs" to SdkClient.omitIfNull(vcs),
-                    "vcs_username" to SdkClient.omitIfNull(vcsUsername),
-                    "vcs_password" to SdkClient.omitIfNull(vcsPassword),
-                    "tfvc_project" to SdkClient.omitIfNull(tfvcProject)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "vcs_url" to vcsUrl,
+                        "vcs" to SdkClient.omitIfNull(vcs),
+                        "vcs_username" to SdkClient.omitIfNull(vcsUsername),
+                        "vcs_password" to SdkClient.omitIfNull(vcsPassword),
+                        "tfvc_project" to SdkClient.omitIfNull(tfvcProject),
+                    ),
                 operationId = "migrationsStartImport",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -207,23 +218,21 @@ internal object MigrationsStartImportOperation {
 
 internal object MigrationsUpdateImportOperation {
     /**
-     * An import can be updated with credentials or a project choice by passing in the appropriate parameters in this
-     * API request. If no parameters are provided, the import will be restarted. Some servers (e.g. TFS servers) can
-     * have several projects at a single URL. In those cases the import progress will have the status
-     * `detection_found_multiple` and the Import Progress response will include a `project_choices` array. You can
-     * select the project to import by providing one of the…
+     * An import can be updated with credentials or a project choice by passing in the appropriate
+     * parameters in this API request. If no parameters are provided, the import will be restarted.
+     * Some servers (e.g. TFS servers) can have several projects at a single URL. In those cases the
+     * import progress will have the status `detection_found_multiple` and the Import Progress
+     * response will include a `project_choices` array. You can select the project to import by
+     * providing one of the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param vcsUsername The username to provide to the originating repository.
      * @param vcsPassword The password to provide to the originating repository.
      * @param vcs The type of version control system you are migrating from.
-     * @param tfvcProject For a tfvc import, the name of the project that is being
-     *   imported.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param tfvcProject For a tfvc import, the name of the project that is being imported.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -235,21 +244,25 @@ internal object MigrationsUpdateImportOperation {
         vcsPassword: String? = null,
         vcs: MigrationsUpdateImportVcsEnum? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import {
         return migrationsUpdateImportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            vcsUsername,
-            vcsPassword,
-            vcs,
-            tfvcProject,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                vcsUsername,
+                vcsPassword,
+                vcs,
+                tfvcProject,
+                options,
+            )
+            .data
     }
 
-    /** [migrationsUpdateImport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [migrationsUpdateImport], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsUpdateImportWithRawResponse(
         clientConfig: ClientConfig,
@@ -259,7 +272,7 @@ internal object MigrationsUpdateImportOperation {
         vcsPassword: String? = null,
         vcs: MigrationsUpdateImportVcsEnum? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> {
         return SdkClient.request<Import>(
             SdkClient.RequestSpec(
@@ -267,15 +280,16 @@ internal object MigrationsUpdateImportOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/import",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "vcs_username" to SdkClient.omitIfNull(vcsUsername),
-                    "vcs_password" to SdkClient.omitIfNull(vcsPassword),
-                    "vcs" to SdkClient.omitIfNull(vcs),
-                    "tfvc_project" to SdkClient.omitIfNull(tfvcProject)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "vcs_username" to SdkClient.omitIfNull(vcsUsername),
+                        "vcs_password" to SdkClient.omitIfNull(vcsPassword),
+                        "vcs" to SdkClient.omitIfNull(vcs),
+                        "tfvc_project" to SdkClient.omitIfNull(tfvcProject),
+                    ),
                 operationId = "migrationsUpdateImport",
                 options = options,
-                errors = mapOf("503" to BasicError::class.java)
+                errors = mapOf("503" to BasicError::class.java),
             )
         )
     }
@@ -283,16 +297,15 @@ internal object MigrationsUpdateImportOperation {
 
 internal object MigrationsCancelImportOperation {
     /**
-     * Stop an import for a repository. > !WARNING] > **Endpoint closing down notice:** Due to very low levels of usage
-     * and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on April
-     * 12, 2024. For more details and alternatives, see the \[changelog.
+     * Stop an import for a repository. > !WARNING] > **Endpoint closing down notice:** Due to very
+     * low levels of usage and available alternatives, this endpoint is closing down and will no
+     * longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives, see
+     * the \[changelog.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -300,18 +313,21 @@ internal object MigrationsCancelImportOperation {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return migrationsCancelImportWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [migrationsCancelImport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [migrationsCancelImport], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsCancelImportWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -322,7 +338,7 @@ internal object MigrationsCancelImportOperation {
                 operationId = "migrationsCancelImport",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("503" to BasicError::class.java)
+                errors = mapOf("503" to BasicError::class.java),
             )
         )
     }
@@ -330,19 +346,18 @@ internal object MigrationsCancelImportOperation {
 
 internal object MigrationsGetCommitAuthorsOperation {
     /**
-     * Each type of source control system represents authors in a different way. For example, a Git commit author has a
-     * display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
-     * make the author information valid, but the author might not be correct. For example, it will change the bare
-     * Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This
-     * endpoint and the Map a commit author…
+     * Each type of source control system represents authors in a different way. For example, a Git
+     * commit author has a display name and an email address, but a Subversion commit author just
+     * has a username. The GitHub Importer will make the author information valid, but the author
+     * might not be correct. For example, it will change the bare Subversion username `hubot` into
+     * something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * Map a commit author…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param since A user ID. Only return users with an ID greater than this ID.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -351,13 +366,15 @@ internal object MigrationsGetCommitAuthorsOperation {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PorterAuthor> {
-        return migrationsGetCommitAuthorsWithRawResponse(clientConfig, owner, repo, since, options).data
+        return migrationsGetCommitAuthorsWithRawResponse(clientConfig, owner, repo, since, options)
+            .data
     }
 
     /**
-     * [migrationsGetCommitAuthors], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsGetCommitAuthors], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsGetCommitAuthorsWithRawResponse(
@@ -365,7 +382,7 @@ internal object MigrationsGetCommitAuthorsOperation {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PorterAuthor>> {
         return SdkClient.request<List<PorterAuthor>>(
             SdkClient.RequestSpec(
@@ -376,25 +393,24 @@ internal object MigrationsGetCommitAuthorsOperation {
                 query = mapOf("since" to SdkClient.queryValue(since)),
                 operationId = "migrationsGetCommitAuthors",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "503" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Each type of source control system represents authors in a different way. For example, a Git commit author has a
-     * display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
-     * make the author information valid, but the author might not be correct. For example, it will change the bare
-     * Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This
-     * endpoint and the Map a commit author…
+     * Each type of source control system represents authors in a different way. For example, a Git
+     * commit author has a display name and an email address, but a Subversion commit author just
+     * has a username. The GitHub Importer will make the author information valid, but the author
+     * might not be correct. For example, it will change the bare Subversion username `hubot` into
+     * something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * Map a commit author…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param since A user ID. Only return users with an ID greater than this ID.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -403,7 +419,7 @@ internal object MigrationsGetCommitAuthorsOperation {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PorterAuthor> =
         sdkItems(migrationsGetCommitAuthorsPages(clientConfig, owner, repo, since, options))
 
@@ -415,33 +431,34 @@ internal object MigrationsGetCommitAuthorsOperation {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PorterAuthor>, PorterAuthor>> = sdkPages(since) { position ->
-        val found = migrationsGetCommitAuthors(clientConfig, owner, repo, position, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next = found.last().id
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PorterAuthor>, PorterAuthor>> =
+        sdkPages(since) { position ->
+            val found = migrationsGetCommitAuthors(clientConfig, owner, repo, position, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next = found.last().id
+            Triple(found, found, next)
+        }
 }
 
 internal object MigrationsMapCommitAuthorOperation {
     /**
-     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and `name` to change
-     * the author's identity before pushing new commits. This operation is closing down and will be removed on April 12, 2024.
+     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and
+     * `name` to change the author's identity before pushing new commits. This operation is closing
+     * down and will be removed on April 12, 2024.
      *
-     * Update an author's identity for the import. Your application can continue updating authors any time before you
-     * push new commits to the repository. > !WARNING] > **Endpoint closing down notice:** Due to very low levels of
-     * usage and available alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC on
-     * April 12, 2024. For more details and alternatives, see the \[changelog.
+     * Update an author's identity for the import. Your application can continue updating authors
+     * any time before you push new commits to the repository. > !WARNING] > **Endpoint closing down
+     * notice:** Due to very low levels of usage and available alternatives, this endpoint is
+     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more
+     * details and alternatives, see the \[changelog.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param email The new Git author email.
      * @param name The new Git author name.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -452,13 +469,23 @@ internal object MigrationsMapCommitAuthorOperation {
         authorId: Long,
         email: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PorterAuthor {
-        return migrationsMapCommitAuthorWithRawResponse(clientConfig, owner, repo, authorId, email, name, options).data
+        return migrationsMapCommitAuthorWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                authorId,
+                email,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsMapCommitAuthor], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsMapCommitAuthor], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsMapCommitAuthorWithRawResponse(
@@ -468,7 +495,7 @@ internal object MigrationsMapCommitAuthorOperation {
         authorId: Long,
         email: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PorterAuthor> {
         return SdkClient.request<PorterAuthor>(
             SdkClient.RequestSpec(
@@ -477,14 +504,19 @@ internal object MigrationsMapCommitAuthorOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/import/authors" +
                     "/${SdkClient.encodePathSegment(authorId, name = "author_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("email" to SdkClient.omitIfNull(email), "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "email" to SdkClient.omitIfNull(email),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "migrationsMapCommitAuthor",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -492,16 +524,15 @@ internal object MigrationsMapCommitAuthorOperation {
 
 internal object MigrationsGetLargeFilesOperation {
     /**
-     * List files larger than 100MB found during the import > !WARNING] > **Endpoint closing down notice:** Due to very
-     * low levels of usage and available alternatives, this endpoint is closing down and will no longer be available
-     * from 00:00 UTC on April 12, 2024. For more details and alternatives, see the \[changelog.
+     * List files larger than 100MB found during the import > !WARNING] > **Endpoint closing down
+     * notice:** Due to very low levels of usage and available alternatives, this endpoint is
+     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more
+     * details and alternatives, see the \[changelog.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -509,20 +540,21 @@ internal object MigrationsGetLargeFilesOperation {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PorterLargeFile> {
         return migrationsGetLargeFilesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [migrationsGetLargeFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsGetLargeFiles], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsGetLargeFilesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PorterLargeFile>> {
         return SdkClient.request<List<PorterLargeFile>>(
             SdkClient.RequestSpec(
@@ -532,7 +564,7 @@ internal object MigrationsGetLargeFilesOperation {
                 config = clientConfig,
                 operationId = "migrationsGetLargeFiles",
                 options = options,
-                errors = mapOf("503" to BasicError::class.java)
+                errors = mapOf("503" to BasicError::class.java),
             )
         )
     }
@@ -540,21 +572,19 @@ internal object MigrationsGetLargeFilesOperation {
 
 internal object MigrationsSetLfsPreferenceOperation {
     /**
-     * You can import repositories from Subversion, Mercurial, and TFS that include files larger than 100MB. This
-     * ability is powered by Git LFS. You can learn more about our LFS feature and working with large files on our help
-     * site. > !WARNING] > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives,
-     * this endpoint is closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details
-     * and alternatives, see the…
+     * You can import repositories from Subversion, Mercurial, and TFS that include files larger
+     * than 100MB. This ability is powered by Git LFS. You can learn more about our LFS feature and
+     * working with large files on our help site. > !WARNING] > **Endpoint closing down notice:**
+     * Due to very low levels of usage and available alternatives, this endpoint is closing down and
+     * will no longer be available from 00:00 UTC on April 12, 2024. For more details and
+     * alternatives, see the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param useLfs Whether to store large files during the import. `opt_in` means
-     *   large files will be stored using Git LFS. `opt_out` means large files will be
-     *   removed during the import.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param useLfs Whether to store large files during the import. `opt_in` means large files will
+     *   be stored using Git LFS. `opt_out` means large files will be removed during the import.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -563,13 +593,15 @@ internal object MigrationsSetLfsPreferenceOperation {
         owner: String,
         repo: String,
         useLfs: MigrationsSetLfsPreferenceUseLfsEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import {
-        return migrationsSetLfsPreferenceWithRawResponse(clientConfig, owner, repo, useLfs, options).data
+        return migrationsSetLfsPreferenceWithRawResponse(clientConfig, owner, repo, useLfs, options)
+            .data
     }
 
     /**
-     * [migrationsSetLfsPreference], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsSetLfsPreference], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun migrationsSetLfsPreferenceWithRawResponse(
@@ -577,7 +609,7 @@ internal object MigrationsSetLfsPreferenceOperation {
         owner: String,
         repo: String,
         useLfs: MigrationsSetLfsPreferenceUseLfsEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> {
         return SdkClient.request<Import>(
             SdkClient.RequestSpec(
@@ -588,7 +620,8 @@ internal object MigrationsSetLfsPreferenceOperation {
                 body = SdkClient.bodyMap("use_lfs" to useLfs),
                 operationId = "migrationsSetLfsPreference",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java, "503" to BasicError::class.java)
+                errors =
+                    mapOf("422" to ValidationError::class.java, "503" to BasicError::class.java),
             )
         )
     }
@@ -596,9 +629,10 @@ internal object MigrationsSetLfsPreferenceOperation {
 
 internal object MigrationsUnlockRepoForAuthenticatedUserOperation {
     /**
-     * Unlocks a repository. You can lock repositories when you start a user migration. Once the migration is complete
-     * you can unlock each repository to begin using it again or delete the repository if you no longer need the source
-     * data. Returns a status of `404 Not Found` if the repository is not locked.
+     * Unlocks a repository. You can lock repositories when you start a user migration. Once the
+     * migration is complete you can unlock each repository to begin using it again or delete the
+     * repository if you no longer need the source data. Returns a status of `404 Not Found` if the
+     * repository is not locked.
      *
      * @param migrationId The unique identifier of the migration.
      * @param repoName repo_name parameter
@@ -607,25 +641,26 @@ internal object MigrationsUnlockRepoForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return migrationsUnlockRepoForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            repoName,
-            options
-        ).data
+                clientConfig,
+                migrationId,
+                repoName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsUnlockRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [migrationsUnlockRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun migrationsUnlockRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -637,11 +672,12 @@ internal object MigrationsUnlockRepoForAuthenticatedUserOperation {
                 operationId = "migrationsUnlockRepoForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

@@ -10,60 +10,53 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookSubIssuesParentIssueAdded(
     val action: WebhookSubIssuesParentIssueAddedActionEnum,
-    /**
-     * The ID of the sub-issue.
-     */
+    /** The ID of the sub-issue. */
     @JsonProperty("sub_issue_id") val subIssueId: Double,
-    /**
-     * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
-     */
+    /** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
     @JsonProperty("sub_issue") val subIssue: Issue,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
-    /**
-     * The ID of the parent issue.
-     */
+    /** The ID of the parent issue. */
     @JsonProperty("parent_issue_id") val parentIssueId: Double? = null,
-    /**
-     * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
-     */
+    /** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
     @JsonProperty("parent_issue") val parentIssue: Issue? = null,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     @JsonProperty("parent_issue_repo") val parentIssueRepo: Repository? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookSubIssuesParentIssueAddedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookSubIssuesParentIssueAddedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookSubIssuesParentIssueAddedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PARENT_ISSUE_ADDED = WebhookSubIssuesParentIssueAddedActionEnum("parent_issue_added")
+        @JvmField
+        val PARENT_ISSUE_ADDED = WebhookSubIssuesParentIssueAddedActionEnum("parent_issue_added")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookSubIssuesParentIssueAddedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookSubIssuesParentIssueAddedActionEnum(value)
     }
 }

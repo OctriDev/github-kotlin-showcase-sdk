@@ -19,19 +19,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListMembersOperation {
     /**
-     * List all users who are members of an organization. If the authenticated user is also a member of this
-     * organization then both concealed and public members will be returned.
+     * List all users who are members of an organization. If the authenticated user is also a member
+     * of this organization then both concealed and public members will be returned.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Filter members returned in the list. `2fa_disabled` means that
-     *   only members without two-factor authentication enabled will be returned.
-     *   `2fa_insecure` means that only members with insecure 2FA methods will be
-     *   returned. These options are only available for organization owners.
+     * @param filter Filter members returned in the list. `2fa_disabled` means that only members
+     *   without two-factor authentication enabled will be returned. `2fa_insecure` means that only
+     *   members with insecure 2FA methods will be returned. These options are only available for
+     *   organization owners.
      * @param role Filter members returned by their role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListMembers(
         clientConfig: ClientConfig,
@@ -40,12 +40,24 @@ internal object OrgsListMembersOperation {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return orgsListMembersWithRawResponse(clientConfig, org, filter, role, perPage, page, options).data
+        return orgsListMembersWithRawResponse(
+                clientConfig,
+                org,
+                filter,
+                role,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [orgsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListMembers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsListMembersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -53,40 +65,41 @@ internal object OrgsListMembersOperation {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "role" to SdkClient.queryValue(role),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "role" to SdkClient.queryValue(role),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListMembers",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * List all users who are members of an organization. If the authenticated user is also a member of this
-     * organization then both concealed and public members will be returned.
+     * List all users who are members of an organization. If the authenticated user is also a member
+     * of this organization then both concealed and public members will be returned.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Filter members returned in the list. `2fa_disabled` means that
-     *   only members without two-factor authentication enabled will be returned.
-     *   `2fa_insecure` means that only members with insecure 2FA methods will be
-     *   returned. These options are only available for organization owners.
+     * @param filter Filter members returned in the list. `2fa_disabled` means that only members
+     *   without two-factor authentication enabled will be returned. `2fa_insecure` means that only
+     *   members with insecure 2FA methods will be returned. These options are only available for
+     *   organization owners.
      * @param role Filter members returned by their role.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListMembersPaginated(
         clientConfig: ClientConfig,
@@ -95,7 +108,7 @@ internal object OrgsListMembersOperation {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(orgsListMembersPages(clientConfig, org, filter, role, perPage, page, options))
 
@@ -107,14 +120,15 @@ internal object OrgsListMembersOperation {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListMembers(clientConfig, org, filter, role, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListMembers(clientConfig, org, filter, role, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCheckMembershipForUserOperation {
@@ -128,19 +142,20 @@ internal object OrgsCheckMembershipForUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsCheckMembershipForUserWithRawResponse(clientConfig, org, username, options).data
     }
 
     /**
-     * [orgsCheckMembershipForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsCheckMembershipForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsCheckMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -150,7 +165,7 @@ internal object OrgsCheckMembershipForUserOperation {
                 config = clientConfig,
                 operationId = "orgsCheckMembershipForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -158,10 +173,11 @@ internal object OrgsCheckMembershipForUserOperation {
 
 internal object OrgsRemoveMemberOperation {
     /**
-     * Removing a user from this list will remove them from all teams and they will no longer have any access to the
-     * organization's repositories. > \[!NOTE\] > If a user has both direct membership in the organization as well as
-     * indirect membership via an enterprise team, only their direct membership will be removed. Their indirect
-     * membership via an enterprise team remains until the user is removed from the enterprise team.
+     * Removing a user from this list will remove them from all teams and they will no longer have
+     * any access to the organization's repositories. > \[!NOTE\] > If a user has both direct
+     * membership in the organization as well as indirect membership via an enterprise team, only
+     * their direct membership will be removed. Their indirect membership via an enterprise team
+     * remains until the user is removed from the enterprise team.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -170,17 +186,20 @@ internal object OrgsRemoveMemberOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsRemoveMemberWithRawResponse(clientConfig, org, username, options).data
     }
 
-    /** [orgsRemoveMember], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsRemoveMember], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsRemoveMemberWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -191,7 +210,7 @@ internal object OrgsRemoveMemberOperation {
                 operationId = "orgsRemoveMember",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }

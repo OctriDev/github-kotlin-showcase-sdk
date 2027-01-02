@@ -15,7 +15,7 @@ data class RepositoryWebhooksPermissions(
     val pull: Boolean,
     val push: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
 data class RepositoryWebhooksTemplateRepositoryOwner(
@@ -36,7 +36,7 @@ data class RepositoryWebhooksTemplateRepositoryOwner(
     @JsonProperty("events_url") val eventsUrl: String? = null,
     @JsonProperty("received_events_url") val receivedEventsUrl: String? = null,
     val type: String? = null,
-    @JsonProperty("site_admin") val siteAdmin: Boolean? = null
+    @JsonProperty("site_admin") val siteAdmin: Boolean? = null,
 ) : SdkResource()
 
 data class RepositoryWebhooksTemplateRepositoryPermissions(
@@ -44,7 +44,7 @@ data class RepositoryWebhooksTemplateRepositoryPermissions(
     val maintain: Boolean? = null,
     val push: Boolean? = null,
     val triage: Boolean? = null,
-    val pull: Boolean? = null
+    val pull: Boolean? = null,
 ) : SdkResource()
 
 class RepositoryWebhooksTemplateRepository(
@@ -129,140 +129,172 @@ class RepositoryWebhooksTemplateRepository(
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
     @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
     /**
-     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-     * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
-     * than one commit).
+     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+     * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit)
+     * or the pull request's title (when more than one commit).
      */
     @JsonProperty("squash_merge_commit_title")
-    val squashMergeCommitTitle: RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum? = null,
+    val squashMergeCommitTitle: RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum? =
+        null,
     /**
-     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-     * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+     * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` -
+     * default to a blank commit message.
      */
     @JsonProperty("squash_merge_commit_message")
-    val squashMergeCommitMessage: RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum? = null,
+    val squashMergeCommitMessage:
+        RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum? =
+        null,
     /**
-     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
-     * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+     * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull
+     * request #123 from branch-name).
      */
     @JsonProperty("merge_commit_title")
     val mergeCommitTitle: RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum? = null,
     /**
-     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-     * default to the pull request's body. - `BLANK` - default to a blank commit message.
+     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+     * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank
+     * commit message.
      */
     @JsonProperty("merge_commit_message")
     val mergeCommitMessage: RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum? = null,
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
     @JsonProperty("subscribers_count") val subscribersCount: Long? = null,
-    @JsonProperty("network_count") val networkCount: Long? = null
+    @JsonProperty("network_count") val networkCount: Long? = null,
 ) : SdkResource()
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum && value == other.value
+        other is RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PR_TITLE = RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum("PR_TITLE")
         @JvmField
-        val COMMIT_OR_PR_TITLE = RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum(value)
-    }
-}
-
-/**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
- */
-class RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PR_BODY = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("PR_BODY")
+        val PR_TITLE = RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum("PR_TITLE")
         @JvmField
-        val COMMIT_MESSAGES = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
-        @JvmField val BLANK = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("BLANK")
+        val COMMIT_OR_PR_TITLE =
+            RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum(value)
+        fun fromValue(value: String) =
+            RepositoryWebhooksTemplateRepositorySquashMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum && value == other.value
+        other is RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PR_TITLE = RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val MERGE_MESSAGE = RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum("MERGE_MESSAGE")
+        @JvmField
+        val PR_BODY = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("PR_BODY")
+        @JvmField
+        val COMMIT_MESSAGES =
+            RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val BLANK = RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RepositoryWebhooksTemplateRepositorySquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
  */
-class RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum && value == other.value
+        other is RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PR_BODY = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum("PR_BODY")
-        @JvmField val PR_TITLE = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum("PR_TITLE")
+        @JvmField
+        val PR_TITLE = RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum("PR_TITLE")
+        @JvmField
+        val MERGE_MESSAGE =
+            RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum("MERGE_MESSAGE")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RepositoryWebhooksTemplateRepositoryMergeCommitTitleEnum(value)
+    }
+}
+
+/**
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
+ */
+class RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum && value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PR_BODY = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum("PR_BODY")
+        @JvmField
+        val PR_TITLE = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum("PR_TITLE")
         @JvmField val BLANK = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the event
- * occurs from activity in a repository.
+ * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+ * property when the event occurs from activity in a repository.
  *
  * @property id Unique identifier of the repository
  * @property name The name of the repository.
  * @property license License Simple
  * @property owner A GitHub user.
  * @property private Whether the repository is private or public.
- * @property size The size of the repository, in kilobytes. Size is calculated
- *   hourly. When a repository is initially created, the size is 0.
+ * @property size The size of the repository, in kilobytes. Size is calculated hourly. When a
+ *   repository is initially created, the size is 0.
  * @property defaultBranch The default branch of the repository.
  * @property hasIssues Whether issues are enabled.
  * @property hasProjects Whether projects are enabled.
@@ -271,49 +303,41 @@ class RepositoryWebhooksTemplateRepositoryMergeCommitMessageEnum private constru
  * @property archived Whether the repository is archived.
  * @property disabled Returns whether or not this repository disabled.
  * @property organization A GitHub user.
- * @property isTemplate Whether this repository acts as a template that can be
- *   used to generate new repositories.
- * @property customProperties The custom properties that were defined for the
- *   repository. The keys are the custom property names, and the values are the
- *   corresponding custom property values.
+ * @property isTemplate Whether this repository acts as a template that can be used to generate new
+ *   repositories.
+ * @property customProperties The custom properties that were defined for the repository. The keys
+ *   are the custom property names, and the values are the corresponding custom property values.
  * @property hasDiscussions Whether discussions are enabled.
  * @property hasPullRequests Whether pull requests are enabled.
- * @property pullRequestCreationPolicy The policy controlling who can create pull
- *   requests: all or collaborators_only.
+ * @property pullRequestCreationPolicy The policy controlling who can create pull requests: all or
+ *   collaborators_only.
  * @property visibility The repository visibility: public, private, or internal.
  * @property allowRebaseMerge Whether to allow rebase merges for pull requests.
  * @property allowSquashMerge Whether to allow squash merges for pull requests.
- * @property allowAutoMerge Whether to allow Auto-merge to be used on pull
- *   requests.
- * @property deleteBranchOnMerge Whether to delete head branches when pull
- *   requests are merged
- * @property allowUpdateBranch Whether or not a pull request head branch that is
- *   behind its base branch can always be updated even if it is not required to be
- *   up to date before merging.
- * @property useSquashPrTitleAsDefault Whether a squash merge commit can use the
- *   pull request title as default. **This property is closing down. Please use
- *   `squash_merge_commit_title` instead.
- * @property squashMergeCommitTitle The default value for a squash merge commit
- *   title: - `PR_TITLE` - default to the pull request's title. -
- *   `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or
- *   the pull request's title (when more than one commit).
- * @property squashMergeCommitMessage The default value for a squash merge commit
- *   message: - `PR_BODY` - default to the pull request's body. - `COMMIT_MESSAGES`
- *   - default to the branch's commit messages. - `BLANK` - default to a blank
- *   commit message.
- * @property mergeCommitTitle The default value for a merge commit title. -
- *   `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` - default
- *   to the classic title for a merge message (e.g., Merge pull request #123 from
- *   branch-name).
- * @property mergeCommitMessage The default value for a merge commit message. -
- *   `PR_TITLE` - default to the pull request's title. - `PR_BODY` - default to the
- *   pull request's body. - `BLANK` - default to a blank commit message.
+ * @property allowAutoMerge Whether to allow Auto-merge to be used on pull requests.
+ * @property deleteBranchOnMerge Whether to delete head branches when pull requests are merged
+ * @property allowUpdateBranch Whether or not a pull request head branch that is behind its base
+ *   branch can always be updated even if it is not required to be up to date before merging.
+ * @property useSquashPrTitleAsDefault Whether a squash merge commit can use the pull request title
+ *   as default. **This property is closing down. Please use `squash_merge_commit_title` instead.
+ * @property squashMergeCommitTitle The default value for a squash merge commit title: -
+ *   `PR_TITLE` - default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to the
+ *   commit's title (if only one commit) or the pull request's title (when more than one commit).
+ * @property squashMergeCommitMessage The default value for a squash merge commit message: -
+ *   `PR_BODY` - default to the pull request's body. - `COMMIT_MESSAGES`
+ *     - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ *
+ * @property mergeCommitTitle The default value for a merge commit title. - `PR_TITLE` - default to
+ *   the pull request's title. - `MERGE_MESSAGE` - default to the classic title for a merge message
+ *   (e.g., Merge pull request #123 from branch-name).
+ * @property mergeCommitMessage The default value for a merge commit message. - `PR_TITLE` - default
+ *   to the pull request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` -
+ *   default to a blank commit message.
  * @property allowMergeCommit Whether to allow merge commits for pull requests.
  * @property allowForking Whether to allow forking this repo
- * @property webCommitSignoffRequired Whether to require contributors to sign off
- *   on web-based commits
- * @property anonymousAccessEnabled Whether anonymous git access is enabled for
- *   this repository
+ * @property webCommitSignoffRequired Whether to require contributors to sign off on web-based
+ *   commits
+ * @property anonymousAccessEnabled Whether anonymous git access is enabled for this repository
  */
 class RepositoryWebhooks(
     val id: Long,
@@ -400,7 +424,8 @@ class RepositoryWebhooks(
     val pullRequestCreationPolicy: RepositoryWebhooksPullRequestCreationPolicyEnum? = null,
     val visibility: String? = null,
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
-    @JsonProperty("template_repository") val templateRepository: RepositoryWebhooksTemplateRepository? = null,
+    @JsonProperty("template_repository")
+    val templateRepository: RepositoryWebhooksTemplateRepository? = null,
     @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
@@ -411,8 +436,10 @@ class RepositoryWebhooks(
     val squashMergeCommitTitle: RepositoryWebhooksSquashMergeCommitTitleEnum? = null,
     @JsonProperty("squash_merge_commit_message")
     val squashMergeCommitMessage: RepositoryWebhooksSquashMergeCommitMessageEnum? = null,
-    @JsonProperty("merge_commit_title") val mergeCommitTitle: RepositoryWebhooksMergeCommitTitleEnum? = null,
-    @JsonProperty("merge_commit_message") val mergeCommitMessage: RepositoryWebhooksMergeCommitMessageEnum? = null,
+    @JsonProperty("merge_commit_title")
+    val mergeCommitTitle: RepositoryWebhooksMergeCommitTitleEnum? = null,
+    @JsonProperty("merge_commit_message")
+    val mergeCommitMessage: RepositoryWebhooksMergeCommitMessageEnum? = null,
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
@@ -420,85 +447,96 @@ class RepositoryWebhooks(
     @JsonProperty("network_count") val networkCount: Long? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null
+    @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class RepositoryWebhooksPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class RepositoryWebhooksPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryWebhooksPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = RepositoryWebhooksPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = RepositoryWebhooksPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            RepositoryWebhooksPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryWebhooksPullRequestCreationPolicyEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class RepositoryWebhooksSquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksSquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryWebhooksSquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = RepositoryWebhooksSquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = RepositoryWebhooksSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = RepositoryWebhooksSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksSquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryWebhooksSquashMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class RepositoryWebhooksSquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksSquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryWebhooksSquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_BODY = RepositoryWebhooksSquashMergeCommitMessageEnum("PR_BODY")
-        @JvmField val COMMIT_MESSAGES = RepositoryWebhooksSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val COMMIT_MESSAGES = RepositoryWebhooksSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
         @JvmField val BLANK = RepositoryWebhooksSquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksSquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryWebhooksSquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
  */
-class RepositoryWebhooksMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryWebhooksMergeCommitTitleEnum && value == other.value
+class RepositoryWebhooksMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryWebhooksMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -507,20 +545,23 @@ class RepositoryWebhooksMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = RepositoryWebhooksMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryWebhooksMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class RepositoryWebhooksMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryWebhooksMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryWebhooksMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -530,6 +571,7 @@ class RepositoryWebhooksMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = RepositoryWebhooksMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryWebhooksMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryWebhooksMergeCommitMessageEnum(value)
     }
 }

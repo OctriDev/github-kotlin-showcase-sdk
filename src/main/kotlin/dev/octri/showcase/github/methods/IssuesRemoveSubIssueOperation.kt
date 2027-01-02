@@ -12,16 +12,16 @@ import dev.octri.showcase.github.models.Issue
 
 internal object IssuesRemoveSubIssueOperation {
     /**
-     * You can use the REST API to remove a sub-issue from an issue. Removing content too quickly using this endpoint
-     * may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices
-     * for using the REST API." This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * You can use the REST API to remove a sub-issue from an issue. Removing content too quickly
+     * using this endpoint may result in secondary rate limiting. For more information, see "Rate
+     * limits for the API" and "Best practices for using the REST API." This endpoint supports the
+     * following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
      * `body`. This is the default if you do…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param subIssueId The id of the sub-issue to remove
      */
@@ -31,19 +31,30 @@ internal object IssuesRemoveSubIssueOperation {
         repo: String,
         issueNumber: Long,
         subIssueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
-        return issuesRemoveSubIssueWithRawResponse(clientConfig, owner, repo, issueNumber, subIssueId, options).data
+        return issuesRemoveSubIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                subIssueId,
+                options,
+            )
+            .data
     }
 
-    /** [issuesRemoveSubIssue], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesRemoveSubIssue], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesRemoveSubIssueWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         subIssueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -55,11 +66,12 @@ internal object IssuesRemoveSubIssueOperation {
                 body = SdkClient.bodyMap("sub_issue_id" to subIssueId),
                 operationId = "issuesRemoveSubIssue",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

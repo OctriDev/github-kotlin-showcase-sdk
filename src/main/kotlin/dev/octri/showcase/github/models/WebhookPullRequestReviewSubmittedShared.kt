@@ -10,48 +10,38 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksComments(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksComments(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksCommits(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksCommits(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksHtml(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksHtml(val href: String) : SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksIssue(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksIssue(val href: String) : SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksReviewComments(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksReviewComments(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksSelf(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksSelf(val href: String) : SdkResource()
 
-data class WebhookPullRequestReviewSubmittedPullRequestLinksStatuses(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewSubmittedPullRequestLinksStatuses(val href: String) :
+    SdkResource()
 
 data class WebhookPullRequestReviewSubmittedPullRequestLinks(
     val comments: WebhookPullRequestReviewSubmittedPullRequestLinksComments,
     val commits: WebhookPullRequestReviewSubmittedPullRequestLinksCommits,
     val html: WebhookPullRequestReviewSubmittedPullRequestLinksHtml,
     val issue: WebhookPullRequestReviewSubmittedPullRequestLinksIssue,
-    @JsonProperty("review_comment") val reviewComment: WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment,
+    @JsonProperty("review_comment")
+    val reviewComment: WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment,
     @JsonProperty("review_comments")
     val reviewComments: WebhookPullRequestReviewSubmittedPullRequestLinksReviewComments,
     val self: WebhookPullRequestReviewSubmittedPullRequestLinksSelf,
-    val statuses: WebhookPullRequestReviewSubmittedPullRequestLinksStatuses
+    val statuses: WebhookPullRequestReviewSubmittedPullRequestLinksStatuses,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewSubmittedPullRequestAssignee(
@@ -76,26 +66,33 @@ data class WebhookPullRequestReviewSubmittedPullRequestAssignee(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("Bot")
         @JvmField val USER = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("Organization")
-        @JvmField val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("Mannequin")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("Organization")
+        @JvmField
+        val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestAssigneeTypeEnum(value)
     }
 }
 
@@ -120,27 +117,35 @@ data class WebhookPullRequestReviewSubmittedPullRequestAssigneesItem(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("Organization")
-        @JvmField val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("Mannequin")
+        @JvmField
+        val USER = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("Organization")
+        @JvmField
+        val MANNEQUIN =
+            WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestAssigneesItemTypeEnum(value)
     }
 }
 
@@ -166,70 +171,74 @@ data class WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledBy(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("Organization")
+        val BOT = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByTypeEnum(value)
     }
 }
 
-/**
- * The status of auto merging a pull request.
- */
+/** The status of auto merging a pull request. */
 data class WebhookPullRequestReviewSubmittedPullRequestAutoMerge(
-    /**
-     * Commit message for the merge commit.
-     */
+    /** Commit message for the merge commit. */
     @get:JsonInclude @JsonProperty("commit_message") val commitMessage: String?,
-    /**
-     * Title for the merge commit message.
-     */
+    /** Title for the merge commit message. */
     @get:JsonInclude @JsonProperty("commit_title") val commitTitle: String?,
     @get:JsonInclude
-    @JsonProperty("enabled_by") val enabledBy: WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledBy?,
-    /**
-     * The merge method to use.
-     */
-    @JsonProperty("merge_method") val mergeMethod: WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum
+    @JsonProperty("enabled_by")
+    val enabledBy: WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledBy?,
+    /** The merge method to use. */
+    @JsonProperty("merge_method")
+    val mergeMethod: WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum,
 ) : SdkResource()
 
-/**
- * The merge method to use.
- */
-class WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The merge method to use. */
+class WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MERGE = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("merge")
-        @JvmField val SQUASH = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("squash")
-        @JvmField val REBASE = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("rebase")
+        @JvmField
+        val MERGE = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("merge")
+        @JvmField
+        val SQUASH = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("squash")
+        @JvmField
+        val REBASE = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestAutoMergeMergeMethodEnum(value)
     }
 }
 
@@ -238,7 +247,7 @@ data class WebhookPullRequestReviewSubmittedPullRequestBaseRepoLicense(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("spdx_id") val spdxId: String,
-    @get:JsonInclude val url: String?
+    @get:JsonInclude val url: String?,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwner(
@@ -263,26 +272,32 @@ data class WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum("Organization")
+        @JvmField
+        val USER = WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwnerTypeEnum(value)
     }
 }
 
@@ -291,17 +306,13 @@ data class WebhookPullRequestReviewSubmittedPullRequestBaseRepoPermissions(
     val pull: Boolean,
     val push: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A git repository
- */
+/** A git repository */
 class WebhookPullRequestReviewSubmittedPullRequestBaseRepo(
     @JsonProperty("archive_url") val archiveUrl: String,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
     @JsonProperty("assignees_url") val assigneesUrl: String,
     @JsonProperty("blobs_url") val blobsUrl: String,
@@ -313,10 +324,9 @@ class WebhookPullRequestReviewSubmittedPullRequestBaseRepo(
     @JsonProperty("compare_url") val compareUrl: String,
     @JsonProperty("contents_url") val contentsUrl: String,
     @JsonProperty("contributors_url") val contributorsUrl: String,
-    @JsonProperty("created_at") val createdAt: WebhookPullRequestReviewSubmittedPullRequestBaseRepoCreatedAt,
-    /**
-     * The default branch of the repository.
-     */
+    @JsonProperty("created_at")
+    val createdAt: WebhookPullRequestReviewSubmittedPullRequestBaseRepoCreatedAt,
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("deployments_url") val deploymentsUrl: String,
     @get:JsonInclude val description: String?,
@@ -331,33 +341,21 @@ class WebhookPullRequestReviewSubmittedPullRequestBaseRepo(
     @JsonProperty("git_refs_url") val gitRefsUrl: String,
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("git_url") val gitUrl: String,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean,
     @get:JsonInclude val homepage: String?,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -370,22 +368,19 @@ class WebhookPullRequestReviewSubmittedPullRequestBaseRepo(
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
     @get:JsonInclude @JsonProperty("mirror_url") val mirrorUrl: String?,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
     @get:JsonInclude val owner: WebhookPullRequestReviewSubmittedPullRequestBaseRepoOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
     @get:JsonInclude
-    @JsonProperty("pushed_at") val pushedAt: WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt?,
+    @JsonProperty("pushed_at")
+    val pushedAt: WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt?,
     @JsonProperty("releases_url") val releasesUrl: String,
     val size: Long,
     @JsonProperty("ssh_url") val sshUrl: String,
@@ -404,231 +399,276 @@ class WebhookPullRequestReviewSubmittedPullRequestBaseRepo(
     val visibility: WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum,
     val watchers: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
-    /**
-     * Whether to allow auto-merge for pull requests.
-     */
+    /** Whether to allow auto-merge for pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to allow private forks
-     */
+    /** Whether to allow private forks */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
-    /**
-     * Returns whether or not this repository is disabled.
-     */
+    /** Returns whether or not this repository is disabled. */
     val disabled: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
-    val pullRequestCreationPolicy: WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum? =
+    val pullRequestCreationPolicy:
+        WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum? =
         null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     /**
-     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-     * default to the pull request's body. - `BLANK` - default to a blank commit message.
+     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+     * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank
+     * commit message.
      */
     @JsonProperty("merge_commit_message")
-    val mergeCommitMessage: WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum? = null,
+    val mergeCommitMessage:
+        WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum? =
+        null,
     /**
-     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
-     * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+     * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull
+     * request #123 from branch-name).
      */
     @JsonProperty("merge_commit_title")
-    val mergeCommitTitle: WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum? = null,
+    val mergeCommitTitle:
+        WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum? =
+        null,
     val organization: String? = null,
     val permissions: WebhookPullRequestReviewSubmittedPullRequestBaseRepoPermissions? = null,
     val public: Boolean? = null,
     @JsonProperty("role_name") val roleName: String? = null,
     /**
-     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-     * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+     * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` -
+     * default to a blank commit message.
      */
     @JsonProperty("squash_merge_commit_message")
-    val squashMergeCommitMessage: WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum? =
+    val squashMergeCommitMessage:
+        WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum? =
         null,
     /**
-     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-     * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
-     * than one commit).
+     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+     * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit)
+     * or the pull request's title (when more than one commit).
      */
     @JsonProperty("squash_merge_commit_title")
-    val squashMergeCommitTitle: WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum? = null,
+    val squashMergeCommitTitle:
+        WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum? =
+        null,
     val stargazers: Long? = null,
     /**
-     * Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please
-     * use `squash_merge_commit_title` instead.
+     * Whether a squash merge commit can use the pull request title as default. **This property is
+     * closing down. Please use `squash_merge_commit_title` instead.
      */
     @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    /** Whether to require contributors to sign off on web-based commits */
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PUBLIC = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("public")
-        @JvmField val PRIVATE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("private")
-        @JvmField val INTERNAL = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("internal")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum(value)
-    }
-}
-
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum &&
+        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum("all")
         @JvmField
-        val COLLABORATORS_ONLY = WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum("collaborators_only")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum(value)
-    }
-}
-
-/**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
- */
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PR_BODY = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("PR_BODY")
-        @JvmField val PR_TITLE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("PR_TITLE")
-        @JvmField val BLANK = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("BLANK")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum(value)
-    }
-}
-
-/**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
- */
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val PR_TITLE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum("PR_TITLE")
+        val PUBLIC = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("public")
         @JvmField
-        val MERGE_MESSAGE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum("MERGE_MESSAGE")
+        val PRIVATE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("private")
+        @JvmField
+        val INTERNAL =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoVisibilityEnum(value)
+    }
+}
+
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val ALL =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum("all")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum(
+                "collaborators_only"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoPullRequestCreationPolicyEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PR_BODY =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("PR_BODY")
+        @JvmField
+        val PR_TITLE =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("PR_TITLE")
+        @JvmField
+        val BLANK =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum("BLANK")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMessageEnum(value)
+    }
+}
+
+/**
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
+ */
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val PR_TITLE =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum("PR_TITLE")
+        @JvmField
+        val MERGE_MESSAGE =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum(
+                "MERGE_MESSAGE"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitTitleEnum(value)
+    }
+}
+
+/**
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
+ */
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PR_BODY = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum("PR_BODY")
+        val PR_BODY =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum(
+                "PR_BODY"
+            )
         @JvmField
-        val COMMIT_MESSAGES = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
-        @JvmField val BLANK = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum("BLANK")
+        val COMMIT_MESSAGES =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum(
+                "COMMIT_MESSAGES"
+            )
+        @JvmField
+        val BLANK =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum(
+                "BLANK"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PR_TITLE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum("PR_TITLE")
+        val PR_TITLE =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum(
+                "PR_TITLE"
+            )
         @JvmField
-        val COMMIT_OR_PR_TITLE = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        val COMMIT_OR_PR_TITLE =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum(
+                "COMMIT_OR_PR_TITLE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestBaseRepoSquashMergeCommitTitleEnum(value)
     }
 }
 
@@ -654,5 +694,5 @@ data class WebhookPullRequestReviewSubmittedPullRequestBaseUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestBaseUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()

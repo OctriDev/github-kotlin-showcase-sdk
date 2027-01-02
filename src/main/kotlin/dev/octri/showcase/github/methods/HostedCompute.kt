@@ -23,45 +23,48 @@ object HostedCompute {
 
     data class HostedComputeListNetworkConfigurationsForOrgResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("network_configurations") val networkConfigurations: List<NetworkConfiguration>
+        @JsonProperty("network_configurations")
+        val networkConfigurations: List<NetworkConfiguration>,
     ) : SdkResource()
 
     /**
-     * Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+     * Lists all hosted compute network configurations configured in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `read:network_configurations` scope to
+     * use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun hostedComputeListNetworkConfigurationsForOrg(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HostedComputeListNetworkConfigurationsForOrgResponse {
         return hostedComputeListNetworkConfigurationsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeListNetworkConfigurationsForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [hostedComputeListNetworkConfigurationsForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun hostedComputeListNetworkConfigurationsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HostedComputeListNetworkConfigurationsForOrgResponse> {
         return SdkClient.request<HostedComputeListNetworkConfigurationsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -69,67 +72,87 @@ object HostedCompute {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/network-configurations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "hostedComputeListNetworkConfigurationsForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+     * Lists all hosted compute network configurations configured in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `read:network_configurations` scope to
+     * use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun hostedComputeListNetworkConfigurationsForOrgPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NetworkConfiguration> =
-        sdkItems(hostedComputeListNetworkConfigurationsForOrgPages(clientConfig, org, perPage, page, options))
+        sdkItems(
+            hostedComputeListNetworkConfigurationsForOrgPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [hostedComputeListNetworkConfigurationsForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [hostedComputeListNetworkConfigurationsForOrgPaginated], each with the answer it
+     * came in.
+     */
     fun hostedComputeListNetworkConfigurationsForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HostedComputeListNetworkConfigurationsForOrgResponse, NetworkConfiguration>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = hostedComputeListNetworkConfigurationsForOrg(clientConfig, org, perPage, count, options)
-        val found = answer.networkConfigurations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                hostedComputeListNetworkConfigurationsForOrg(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.networkConfigurations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `write:network_configurations` scope to use this endpoint.
+     * Creates a hosted compute network configuration for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:network_configurations` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param name Name of the network configuration. Must be between 1 and 100
-     *   characters and may only contain upper and lowercase letters a-z, numbers 0-9,
-     *   '.', '-', and '_'.
-     * @param networkSettingsIds A list of identifiers of the network settings
-     *   resources to use for the network configuration. Exactly one resource
-     *   identifier must be specified in the list.
-     * @param computeService The hosted compute service to use for the network
-     *   configuration.
-     * @param failoverNetworkSettingsIds A list of identifiers of the failover
-     *   network settings resources to use for the network configuration. Exactly one
-     *   resource identifier must be specified in the list.
-     * @param failoverNetworkEnabled Indicates whether the failover network resource
-     *   is enabled.
+     * @param name Name of the network configuration. Must be between 1 and 100 characters and may
+     *   only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
+     * @param networkSettingsIds A list of identifiers of the network settings resources to use for
+     *   the network configuration. Exactly one resource identifier must be specified in the list.
+     * @param computeService The hosted compute service to use for the network configuration.
+     * @param failoverNetworkSettingsIds A list of identifiers of the failover network settings
+     *   resources to use for the network configuration. Exactly one resource identifier must be
+     *   specified in the list.
+     * @param failoverNetworkEnabled Indicates whether the failover network resource is enabled.
      */
     suspend fun hostedComputeCreateNetworkConfigurationForOrg(
         clientConfig: ClientConfig,
@@ -139,23 +162,24 @@ object HostedCompute {
         computeService: HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum? = null,
         failoverNetworkSettingsIds: List<String>? = null,
         failoverNetworkEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NetworkConfiguration {
         return hostedComputeCreateNetworkConfigurationForOrgWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            networkSettingsIds,
-            computeService,
-            failoverNetworkSettingsIds,
-            failoverNetworkEnabled,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                networkSettingsIds,
+                computeService,
+                failoverNetworkSettingsIds,
+                failoverNetworkEnabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeCreateNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [hostedComputeCreateNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun hostedComputeCreateNetworkConfigurationForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -165,15 +189,19 @@ object HostedCompute {
         computeService: HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum? = null,
         failoverNetworkSettingsIds: List<String>? = null,
         failoverNetworkEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NetworkConfiguration> {
-        Validation.validateItems("network_settings_ids", networkSettingsIds, Validation.LengthOpts(min = 1, max = 1))
+        Validation.validateItems(
+            "network_settings_ids",
+            networkSettingsIds,
+            Validation.LengthOpts(min = 1, max = 1),
+        )
 
         if (failoverNetworkSettingsIds != null) {
             Validation.validateItems(
                 "failover_network_settings_ids",
                 failoverNetworkSettingsIds,
-                Validation.LengthOpts(min = 0, max = 1)
+                Validation.LengthOpts(min = 0, max = 1),
             )
         }
 
@@ -183,50 +211,53 @@ object HostedCompute {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/network-configurations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "network_settings_ids" to networkSettingsIds,
-                    "compute_service" to SdkClient.omitIfNull(computeService),
-                    "failover_network_settings_ids" to
-                            SdkClient.omitIfNull(failoverNetworkSettingsIds), "failover_network_enabled" to
-                            SdkClient.omitIfNull(failoverNetworkEnabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "network_settings_ids" to networkSettingsIds,
+                        "compute_service" to SdkClient.omitIfNull(computeService),
+                        "failover_network_settings_ids" to
+                            SdkClient.omitIfNull(failoverNetworkSettingsIds),
+                        "failover_network_enabled" to SdkClient.omitIfNull(failoverNetworkEnabled),
+                    ),
                 operationId = "hostedComputeCreateNetworkConfigurationForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Gets a hosted compute network configuration configured in an organization. OAuth app tokens and personal access
-     * tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+     * Gets a hosted compute network configuration configured in an organization. OAuth app tokens
+     * and personal access tokens (classic) need the `read:network_configurations` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param networkConfigurationId Unique identifier of the hosted compute network
-     *   configuration.
+     * @param networkConfigurationId Unique identifier of the hosted compute network configuration.
      */
     suspend fun hostedComputeGetNetworkConfigurationForOrg(
         clientConfig: ClientConfig,
         org: String,
         networkConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NetworkConfiguration {
         return hostedComputeGetNetworkConfigurationForOrgWithRawResponse(
-            clientConfig,
-            org,
-            networkConfigurationId,
-            options
-        ).data
+                clientConfig,
+                org,
+                networkConfigurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeGetNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [hostedComputeGetNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun hostedComputeGetNetworkConfigurationForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         networkConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NetworkConfiguration> {
         return SdkClient.request<NetworkConfiguration>(
             SdkClient.RequestSpec(
@@ -236,31 +267,27 @@ object HostedCompute {
                     "/${SdkClient.encodePathSegment(networkConfigurationId, name = "network_configuration_id")}",
                 config = clientConfig,
                 operationId = "hostedComputeGetNetworkConfigurationForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `write:network_configurations` scope to use this endpoint.
+     * Updates a hosted compute network configuration for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:network_configurations` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param networkConfigurationId Unique identifier of the hosted compute network
-     *   configuration.
-     * @param name Name of the network configuration. Must be between 1 and 100
-     *   characters and may only contain upper and lowercase letters a-z, numbers 0-9,
-     *   '.', '-', and '_'.
-     * @param computeService The hosted compute service to use for the network
-     *   configuration.
-     * @param networkSettingsIds A list of identifiers of the network settings
-     *   resources to use for the network configuration. Exactly one resource
-     *   identifier must be specified in the list.
-     * @param failoverNetworkSettingsIds A list of identifiers of the failover
-     *   network settings resources to use for the network configuration. Exactly one
-     *   resource identifier must be specified in the list.
-     * @param failoverNetworkEnabled Indicates whether the failover network resource
-     *   is enabled.
+     * @param networkConfigurationId Unique identifier of the hosted compute network configuration.
+     * @param name Name of the network configuration. Must be between 1 and 100 characters and may
+     *   only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
+     * @param computeService The hosted compute service to use for the network configuration.
+     * @param networkSettingsIds A list of identifiers of the network settings resources to use for
+     *   the network configuration. Exactly one resource identifier must be specified in the list.
+     * @param failoverNetworkSettingsIds A list of identifiers of the failover network settings
+     *   resources to use for the network configuration. Exactly one resource identifier must be
+     *   specified in the list.
+     * @param failoverNetworkEnabled Indicates whether the failover network resource is enabled.
      */
     suspend fun hostedComputeUpdateNetworkConfigurationForOrg(
         clientConfig: ClientConfig,
@@ -271,24 +298,25 @@ object HostedCompute {
         networkSettingsIds: List<String>? = null,
         failoverNetworkSettingsIds: List<String>? = null,
         failoverNetworkEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NetworkConfiguration {
         return hostedComputeUpdateNetworkConfigurationForOrgWithRawResponse(
-            clientConfig,
-            org,
-            networkConfigurationId,
-            name,
-            computeService,
-            networkSettingsIds,
-            failoverNetworkSettingsIds,
-            failoverNetworkEnabled,
-            options
-        ).data
+                clientConfig,
+                org,
+                networkConfigurationId,
+                name,
+                computeService,
+                networkSettingsIds,
+                failoverNetworkSettingsIds,
+                failoverNetworkEnabled,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeUpdateNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [hostedComputeUpdateNetworkConfigurationForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun hostedComputeUpdateNetworkConfigurationForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -299,13 +327,13 @@ object HostedCompute {
         networkSettingsIds: List<String>? = null,
         failoverNetworkSettingsIds: List<String>? = null,
         failoverNetworkEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NetworkConfiguration> {
         if (networkSettingsIds != null) {
             Validation.validateItems(
                 "network_settings_ids",
                 networkSettingsIds,
-                Validation.LengthOpts(min = 0, max = 1)
+                Validation.LengthOpts(min = 0, max = 1),
             )
         }
 
@@ -313,7 +341,7 @@ object HostedCompute {
             Validation.validateItems(
                 "failover_network_settings_ids",
                 failoverNetworkSettingsIds,
-                Validation.LengthOpts(min = 0, max = 1)
+                Validation.LengthOpts(min = 0, max = 1),
             )
         }
 
@@ -324,50 +352,53 @@ object HostedCompute {
                     "/network-configurations" +
                     "/${SdkClient.encodePathSegment(networkConfigurationId, name = "network_configuration_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "compute_service" to SdkClient.omitIfNull(computeService),
-                    "network_settings_ids" to
-                            SdkClient.omitIfNull(networkSettingsIds), "failover_network_settings_ids" to
-                            SdkClient.omitIfNull(failoverNetworkSettingsIds), "failover_network_enabled" to
-                            SdkClient.omitIfNull(failoverNetworkEnabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "compute_service" to SdkClient.omitIfNull(computeService),
+                        "network_settings_ids" to SdkClient.omitIfNull(networkSettingsIds),
+                        "failover_network_settings_ids" to
+                            SdkClient.omitIfNull(failoverNetworkSettingsIds),
+                        "failover_network_enabled" to SdkClient.omitIfNull(failoverNetworkEnabled),
+                    ),
                 operationId = "hostedComputeUpdateNetworkConfigurationForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `write:network_configurations` scope to use this endpoint.
+     * Deletes a hosted compute network configuration from an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:network_configurations` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param networkConfigurationId Unique identifier of the hosted compute network
-     *   configuration.
+     * @param networkConfigurationId Unique identifier of the hosted compute network configuration.
      */
     suspend fun hostedComputeDeleteNetworkConfigurationFromOrg(
         clientConfig: ClientConfig,
         org: String,
         networkConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return hostedComputeDeleteNetworkConfigurationFromOrgWithRawResponse(
-            clientConfig,
-            org,
-            networkConfigurationId,
-            options
-        ).data
+                clientConfig,
+                org,
+                networkConfigurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeDeleteNetworkConfigurationFromOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [hostedComputeDeleteNetworkConfigurationFromOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun hostedComputeDeleteNetworkConfigurationFromOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         networkConfigurationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -378,37 +409,43 @@ object HostedCompute {
                 config = clientConfig,
                 operationId = "hostedComputeDeleteNetworkConfigurationFromOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Gets a hosted compute network settings resource configured for an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+     * Gets a hosted compute network settings resource configured for an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `read:network_configurations` scope to
+     * use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param networkSettingsId Unique identifier of the hosted compute network
-     *   settings.
+     * @param networkSettingsId Unique identifier of the hosted compute network settings.
      */
     suspend fun hostedComputeGetNetworkSettingsForOrg(
         clientConfig: ClientConfig,
         org: String,
         networkSettingsId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NetworkSettings {
-        return hostedComputeGetNetworkSettingsForOrgWithRawResponse(clientConfig, org, networkSettingsId, options).data
+        return hostedComputeGetNetworkSettingsForOrgWithRawResponse(
+                clientConfig,
+                org,
+                networkSettingsId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [hostedComputeGetNetworkSettingsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [hostedComputeGetNetworkSettingsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun hostedComputeGetNetworkSettingsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         networkSettingsId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NetworkSettings> {
         return SdkClient.request<NetworkSettings>(
             SdkClient.RequestSpec(
@@ -418,9 +455,8 @@ object HostedCompute {
                     "/${SdkClient.encodePathSegment(networkSettingsId, name = "network_settings_id")}",
                 config = clientConfig,
                 operationId = "hostedComputeGetNetworkSettingsForOrg",
-                options = options
+                options = options,
             )
         )
     }
-
 }

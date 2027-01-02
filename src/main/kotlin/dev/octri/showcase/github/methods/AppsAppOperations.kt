@@ -31,19 +31,25 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AppsGetAuthenticatedOperation {
     /**
-     * Returns the GitHub App associated with the authentication credentials used. To see how many app installations are
-     * associated with this GitHub App, see the `installations_count` in the response. For more details about your app's
-     * installations, see the "List installations for the authenticated app" endpoint. You must use a JWT to access this
-     * endpoint.
+     * Returns the GitHub App associated with the authentication credentials used. To see how many
+     * app installations are associated with this GitHub App, see the `installations_count` in the
+     * response. For more details about your app's installations, see the "List installations for
+     * the authenticated app" endpoint. You must use a JWT to access this endpoint.
      */
-    suspend fun appsGetAuthenticated(clientConfig: ClientConfig, options: RequestOptions? = null): Integration {
+    suspend fun appsGetAuthenticated(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Integration {
         return appsGetAuthenticatedWithRawResponse(clientConfig, options).data
     }
 
-    /** [appsGetAuthenticated], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetAuthenticated], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsGetAuthenticatedWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integration> {
         return SdkClient.request<Integration>(
             SdkClient.RequestSpec(
@@ -51,7 +57,7 @@ internal object AppsGetAuthenticatedOperation {
                 "/app",
                 config = clientConfig,
                 operationId = "appsGetAuthenticated",
-                options = options
+                options = options,
             )
         )
     }
@@ -59,19 +65,24 @@ internal object AppsGetAuthenticatedOperation {
 
 internal object AppsGetWebhookConfigForAppOperation {
     /**
-     * Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
-     * app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
+     * Returns the webhook configuration for a GitHub App. For more information about configuring a
+     * webhook for your app, see "Creating a GitHub App." You must use a JWT to access this
+     * endpoint.
      */
-    suspend fun appsGetWebhookConfigForApp(clientConfig: ClientConfig, options: RequestOptions? = null): WebhookConfig {
+    suspend fun appsGetWebhookConfigForApp(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): WebhookConfig {
         return appsGetWebhookConfigForAppWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [appsGetWebhookConfigForApp], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsGetWebhookConfigForApp], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetWebhookConfigForAppWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         return SdkClient.request<WebhookConfig>(
             SdkClient.RequestSpec(
@@ -79,7 +90,7 @@ internal object AppsGetWebhookConfigForAppOperation {
                 "/app/hook/config",
                 config = clientConfig,
                 operationId = "appsGetWebhookConfigForApp",
-                options = options
+                options = options,
             )
         )
     }
@@ -87,18 +98,19 @@ internal object AppsGetWebhookConfigForAppOperation {
 
 internal object AppsUpdateWebhookConfigForAppOperation {
     /**
-     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url`
-     * as a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App
-     * JWT to access this endpoint.
+     * Updates the webhook configuration for a GitHub App, including its payload URL and delivery
+     * settings. Supply `url` as a URI; `content_type` defaults to `form`, and `insecure_ssl`
+     * defaults to `0`. Authenticate with a GitHub App JWT to access this endpoint.
      *
-     * Updates the webhook configuration for a GitHub App. For more information about configuring a webhook for your
-     * app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
+     * Updates the webhook configuration for a GitHub App. For more information about configuring a
+     * webhook for your app, see "Creating a GitHub App." You must use a JWT to access this
+     * endpoint.
      *
      * @param url The URL to which the payloads will be delivered.
-     * @param contentType The media type used to serialize the payloads. Supported
-     *   values include `json` and `form`. The default is `form`.
-     * @param secret If provided, the `secret` will be used as the `key` to generate
-     *   the HMAC hex digest value for delivery signature headers.
+     * @param contentType The media type used to serialize the payloads. Supported values include
+     *   `json` and `form`. The default is `form`.
+     * @param secret If provided, the `secret` will be used as the `key` to generate the HMAC hex
+     *   digest value for delivery signature headers.
      */
     suspend fun appsUpdateWebhookConfigForApp(
         clientConfig: ClientConfig,
@@ -106,21 +118,22 @@ internal object AppsUpdateWebhookConfigForAppOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return appsUpdateWebhookConfigForAppWithRawResponse(
-            clientConfig,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options
-        ).data
+                clientConfig,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsUpdateWebhookConfigForApp], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsUpdateWebhookConfigForApp], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsUpdateWebhookConfigForAppWithRawResponse(
         clientConfig: ClientConfig,
@@ -128,7 +141,7 @@ internal object AppsUpdateWebhookConfigForAppOperation {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> {
         if (url != null) {
             Validation.validateUri("url", url)
@@ -139,14 +152,15 @@ internal object AppsUpdateWebhookConfigForAppOperation {
                 "PATCH",
                 "/app/hook/config",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "url" to SdkClient.omitIfNull(url),
-                    "content_type" to SdkClient.omitIfNull(contentType),
-                    "secret" to SdkClient.omitIfNull(secret),
-                    "insecure_ssl" to SdkClient.omitIfNull(insecureSsl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "url" to SdkClient.omitIfNull(url),
+                        "content_type" to SdkClient.omitIfNull(contentType),
+                        "secret" to SdkClient.omitIfNull(secret),
+                        "insecure_ssl" to SdkClient.omitIfNull(insecureSsl),
+                    ),
                 operationId = "appsUpdateWebhookConfigForApp",
-                options = options
+                options = options,
             )
         )
     }
@@ -154,53 +168,61 @@ internal object AppsUpdateWebhookConfigForAppOperation {
 
 internal object AppsListWebhookDeliveriesOperation {
     /**
-     * Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a JWT to access
-     * this endpoint.
+     * Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must
+     * use a JWT to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param cursor Used for pagination: the starting delivery from which the page
-     *   of deliveries is fetched. Refer to the `link` header for the next and previous
-     *   page cursors.
-     * @param status Returns webhook deliveries filtered by delivery outcome
-     *   classification based on `status_code` range. A `status` of `success` returns
-     *   deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
-     *   of `failure` returns deliveries with a `status_code` in the 400-599 range
-     *   (inclusive).
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param cursor Used for pagination: the starting delivery from which the page of deliveries is
+     *   fetched. Refer to the `link` header for the next and previous page cursors.
+     * @param status Returns webhook deliveries filtered by delivery outcome classification based on
+     *   `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the
+     *   200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code`
+     *   in the 400-599 range (inclusive).
      */
     suspend fun appsListWebhookDeliveries(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> {
-        return appsListWebhookDeliveriesWithRawResponse(clientConfig, perPage, cursor, status, options).data
+        return appsListWebhookDeliveriesWithRawResponse(
+                clientConfig,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsListWebhookDeliveries], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsListWebhookDeliveriesWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<HookDeliveryItem>> {
         return SdkClient.request<List<HookDeliveryItem>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/app/hook/deliveries",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "appsListWebhookDeliveries",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -208,25 +230,29 @@ internal object AppsListWebhookDeliveriesOperation {
 
 internal object AppsGetWebhookDeliveryOperation {
     /**
-     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
-     * request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
-     * endpoint.
+     * Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify
+     * the delivery whose request, response, and delivery status you need to inspect. Authenticate
+     * with a GitHub App JWT to access this endpoint.
      *
-     * Returns a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
+     * Returns a delivery for the webhook configured for a GitHub App. You must use a JWT to access
+     * this endpoint.
      */
     suspend fun appsGetWebhookDelivery(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery {
         return appsGetWebhookDeliveryWithRawResponse(clientConfig, deliveryId, options).data
     }
 
-    /** [appsGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsGetWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HookDelivery> {
         return SdkClient.request<HookDelivery>(
             SdkClient.RequestSpec(
@@ -236,7 +262,8 @@ internal object AppsGetWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "appsGetWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -244,27 +271,29 @@ internal object AppsGetWebhookDeliveryOperation {
 
 internal object AppsRedeliverWebhookDeliveryOperation {
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
-     * to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App.
+     * Supply `delivery_id` to identify the delivery to attempt again. Authenticate with a GitHub
+     * App JWT to access this endpoint.
      *
-     * Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
+     * Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to
+     * access this endpoint.
      */
     suspend fun appsRedeliverWebhookDelivery(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return appsRedeliverWebhookDeliveryWithRawResponse(clientConfig, deliveryId, options).data
     }
 
     /**
-     * [appsRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsRedeliverWebhookDelivery], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsRedeliverWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -274,7 +303,8 @@ internal object AppsRedeliverWebhookDeliveryOperation {
                 config = clientConfig,
                 operationId = "appsRedeliverWebhookDelivery",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("400" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -284,39 +314,49 @@ internal object AppsListInstallationRequestsForAuthenticatedAppOperation {
     /**
      * Lists all the pending installation requests for the authenticated GitHub App.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListInstallationRequestsForAuthenticatedApp(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IntegrationInstallationRequest> {
-        return appsListInstallationRequestsForAuthenticatedAppWithRawResponse(clientConfig, perPage, page, options).data
+        return appsListInstallationRequestsForAuthenticatedAppWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListInstallationRequestsForAuthenticatedApp], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [appsListInstallationRequestsForAuthenticatedApp], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun appsListInstallationRequestsForAuthenticatedAppWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IntegrationInstallationRequest>> {
         return SdkClient.request<List<IntegrationInstallationRequest>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/app/installation-requests",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListInstallationRequestsForAuthenticatedApp",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java),
             )
         )
     }
@@ -324,50 +364,67 @@ internal object AppsListInstallationRequestsForAuthenticatedAppOperation {
     /**
      * Lists all the pending installation requests for the authenticated GitHub App.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListInstallationRequestsForAuthenticatedAppPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IntegrationInstallationRequest> =
-        sdkItems(appsListInstallationRequestsForAuthenticatedAppPages(clientConfig, perPage, page, options))
+        sdkItems(
+            appsListInstallationRequestsForAuthenticatedAppPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [appsListInstallationRequestsForAuthenticatedAppPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListInstallationRequestsForAuthenticatedAppPaginated], each with the answer
+     * it came in.
+     */
     fun appsListInstallationRequestsForAuthenticatedAppPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IntegrationInstallationRequest>, IntegrationInstallationRequest>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListInstallationRequestsForAuthenticatedApp(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+            val count = position ?: 1L
+            val found =
+                appsListInstallationRequestsForAuthenticatedApp(
+                    clientConfig,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsListInstallationsOperation {
     /**
-     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-     * timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-     * permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations
+     * updated after a timestamp, and use `page` and `per_page` to paginate the results. Each
+     * installation includes its granted permissions; authenticate with a GitHub App JWT to access
+     * this endpoint.
      *
-     * The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
-     * endpoint.
+     * The permissions the installation has are included under the `permissions` key. You must use a
+     * JWT to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun appsListInstallations(
         clientConfig: ClientConfig,
@@ -375,19 +432,30 @@ internal object AppsListInstallationsOperation {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Installation> {
-        return appsListInstallationsWithRawResponse(clientConfig, perPage, page, since, outdated, options).data
+        return appsListInstallationsWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                since,
+                outdated,
+                options,
+            )
+            .data
     }
 
-    /** [appsListInstallations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListInstallations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsListInstallationsWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Installation>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -398,32 +466,34 @@ internal object AppsListInstallationsOperation {
                 "GET",
                 "/app/installations",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "outdated" to SdkClient.queryValue(outdated)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "outdated" to SdkClient.queryValue(outdated),
+                    ),
                 operationId = "appsListInstallations",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-     * timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-     * permissions; authenticate with a GitHub App JWT to access this endpoint.
+     * Lists installations for the authenticated GitHub App. Use `since` to filter for installations
+     * updated after a timestamp, and use `page` and `per_page` to paginate the results. Each
+     * installation includes its granted permissions; authenticate with a GitHub App JWT to access
+     * this endpoint.
      *
-     * The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
-     * endpoint.
+     * The permissions the installation has are included under the `permissions` key. You must use a
+     * JWT to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     fun appsListInstallationsPaginated(
         clientConfig: ClientConfig,
@@ -431,7 +501,7 @@ internal object AppsListInstallationsOperation {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
         sdkItems(appsListInstallationsPages(clientConfig, perPage, page, since, outdated, options))
 
@@ -442,36 +512,41 @@ internal object AppsListInstallationsOperation {
         page: Long? = null,
         since: OffsetDateTime? = null,
         outdated: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Installation>, Installation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListInstallations(clientConfig, perPage, count, since, outdated, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Installation>, Installation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                appsListInstallations(clientConfig, perPage, count, since, outdated, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsGetInstallationOperation {
     /**
-     * Enables an authenticated GitHub App to find an installation's information using the installation id. You must use
-     * a JWT to access this endpoint.
+     * Enables an authenticated GitHub App to find an installation's information using the
+     * installation id. You must use a JWT to access this endpoint.
      *
      * @param installationId The unique identifier of the installation.
      */
     suspend fun appsGetInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation {
         return appsGetInstallationWithRawResponse(clientConfig, installationId, options).data
     }
 
-    /** [appsGetInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetInstallation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun appsGetInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> {
         return SdkClient.request<Installation>(
             SdkClient.RequestSpec(
@@ -481,7 +556,7 @@ internal object AppsGetInstallationOperation {
                 config = clientConfig,
                 operationId = "appsGetInstallation",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -489,25 +564,28 @@ internal object AppsGetInstallationOperation {
 
 internal object AppsDeleteInstallationOperation {
     /**
-     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
-     * app's access to your account's resources, then we recommend the "Suspend an app installation" endpoint. You must
-     * use a JWT to access this endpoint.
+     * Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to
+     * temporarily suspend an app's access to your account's resources, then we recommend the
+     * "Suspend an app installation" endpoint. You must use a JWT to access this endpoint.
      *
      * @param installationId The unique identifier of the installation.
      */
     suspend fun appsDeleteInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsDeleteInstallationWithRawResponse(clientConfig, installationId, options).data
     }
 
-    /** [appsDeleteInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsDeleteInstallation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsDeleteInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -518,7 +596,7 @@ internal object AppsDeleteInstallationOperation {
                 operationId = "appsDeleteInstallation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -526,17 +604,16 @@ internal object AppsDeleteInstallationOperation {
 
 internal object AppsCreateInstallationAccessTokenOperation {
     /**
-     * Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
-     * installation on an organization or individual account. Installation tokens expire one hour from the time you
-     * create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
-     * installation token. By default the installation token has access to all repositories that the installation can
+     * Creates an installation access token that enables a GitHub App to make authenticated API
+     * requests for the app's installation on an organization or individual account. Installation
+     * tokens expire one hour from the time you create them. Using an expired token produces a
+     * status code of `401 - Unauthorized`, and requires creating a new installation token. By
+     * default the installation token has access to all repositories that the installation can
      * access. > !NOTE] > Starting April…
      *
      * @param installationId The unique identifier of the installation.
-     * @param repositories List of repository names that the token should have access
-     *   to
-     * @param repositoryIds List of repository IDs that the token should have access
-     *   to
+     * @param repositories List of repository names that the token should have access to
+     * @param repositoryIds List of repository IDs that the token should have access to
      * @param permissions The permissions granted to the fine-grained access token.
      */
     suspend fun appsCreateInstallationAccessToken(
@@ -545,21 +622,22 @@ internal object AppsCreateInstallationAccessTokenOperation {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstallationToken {
         return appsCreateInstallationAccessTokenWithRawResponse(
-            clientConfig,
-            installationId,
-            repositories,
-            repositoryIds,
-            permissions,
-            options
-        ).data
+                clientConfig,
+                installationId,
+                repositories,
+                repositoryIds,
+                permissions,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsCreateInstallationAccessToken], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsCreateInstallationAccessToken], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun appsCreateInstallationAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -567,7 +645,7 @@ internal object AppsCreateInstallationAccessTokenOperation {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstallationToken> {
         return SdkClient.request<InstallationToken>(
             SdkClient.RequestSpec(
@@ -576,19 +654,21 @@ internal object AppsCreateInstallationAccessTokenOperation {
                     "/${SdkClient.encodePathSegment(installationId, name = "installation_id")}" +
                     "/access_tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "repositories" to SdkClient.omitIfNull(repositories),
-                    "repository_ids" to SdkClient.omitIfNull(repositoryIds),
-                    "permissions" to SdkClient.omitIfNull(permissions)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "repositories" to SdkClient.omitIfNull(repositories),
+                        "repository_ids" to SdkClient.omitIfNull(repositoryIds),
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                    ),
                 operationId = "appsCreateInstallationAccessToken",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -596,27 +676,29 @@ internal object AppsCreateInstallationAccessTokenOperation {
 
 internal object AppsSuspendInstallationOperation {
     /**
-     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
-     * account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
-     * blocked for that account. You must use a JWT to access this endpoint.
+     * Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app
+     * from accessing the account's resources. When a GitHub App is suspended, the app's access to
+     * the GitHub API or webhook events is blocked for that account. You must use a JWT to access
+     * this endpoint.
      *
      * @param installationId The unique identifier of the installation.
      */
     suspend fun appsSuspendInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsSuspendInstallationWithRawResponse(clientConfig, installationId, options).data
     }
 
     /**
-     * [appsSuspendInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsSuspendInstallation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsSuspendInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -628,7 +710,7 @@ internal object AppsSuspendInstallationOperation {
                 operationId = "appsSuspendInstallation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -643,18 +725,19 @@ internal object AppsUnsuspendInstallationOperation {
     suspend fun appsUnsuspendInstallation(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsUnsuspendInstallationWithRawResponse(clientConfig, installationId, options).data
     }
 
     /**
-     * [appsUnsuspendInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsUnsuspendInstallation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsUnsuspendInstallationWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -666,7 +749,7 @@ internal object AppsUnsuspendInstallationOperation {
                 operationId = "appsUnsuspendInstallation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

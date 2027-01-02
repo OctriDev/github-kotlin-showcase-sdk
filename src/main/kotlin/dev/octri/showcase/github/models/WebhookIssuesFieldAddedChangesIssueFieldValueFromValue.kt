@@ -14,13 +14,12 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The previous value. Present for text, date, and number field types.
- */
+/** The previous value. Present for text, date, and number field types. */
 @JsonDeserialize(using = WebhookIssuesFieldAddedChangesIssueFieldValueFromValue.Deserializer::class)
 sealed interface WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookIssuesFieldAddedChangesIssueFieldValueFromValue>() {
+    class Deserializer :
+        JsonDeserializer<WebhookIssuesFieldAddedChangesIssueFieldValueFromValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -28,29 +27,45 @@ sealed interface WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookIssuesFieldAddedChangesIssueFieldValueFromValue::class.java,
-                    "no WebhookIssuesFieldAddedChangesIssueFieldValueFromValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookIssuesFieldAddedChangesIssueFieldValueFromValue::class.java,
+                        "no WebhookIssuesFieldAddedChangesIssueFieldValueFromValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
 
     companion object {
-        fun of(value: String): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue = StringValue(value)
-        fun of(value: Double): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue = DoubleValue(value)
-        fun of(value: Long): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue = LongValue(value)
+        fun of(value: String): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue =
+            StringValue(value)
+
+        fun of(value: Double): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue =
+            DoubleValue(value)
+
+        fun of(value: Long): WebhookIssuesFieldAddedChangesIssueFieldValueFromValue =
+            LongValue(value)
     }
 }

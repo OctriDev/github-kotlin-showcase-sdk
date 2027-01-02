@@ -18,31 +18,38 @@ internal object UsersListSocialAccountsForUserOperation {
      * Lists social media accounts for a user. This endpoint is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListSocialAccountsForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SocialAccount> {
-        return usersListSocialAccountsForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListSocialAccountsForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListSocialAccountsForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersListSocialAccountsForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListSocialAccountsForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SocialAccount>> {
         return SdkClient.request<List<SocialAccount>>(
             SdkClient.RequestSpec(
@@ -50,9 +57,13 @@ internal object UsersListSocialAccountsForUserOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}" +
                     "/social_accounts",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListSocialAccountsForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -61,19 +72,21 @@ internal object UsersListSocialAccountsForUserOperation {
      * Lists social media accounts for a user. This endpoint is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListSocialAccountsForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SocialAccount> =
-        sdkItems(usersListSocialAccountsForUserPages(clientConfig, username, perPage, page, options))
+        sdkItems(
+            usersListSocialAccountsForUserPages(clientConfig, username, perPage, page, options)
+        )
 
     /** The pages of [usersListSocialAccountsForUserPaginated], each with the answer it came in. */
     fun usersListSocialAccountsForUserPages(
@@ -81,12 +94,14 @@ internal object UsersListSocialAccountsForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SocialAccount>, SocialAccount>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListSocialAccountsForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SocialAccount>, SocialAccount>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListSocialAccountsForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

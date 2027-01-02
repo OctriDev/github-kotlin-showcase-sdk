@@ -26,28 +26,28 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PullsListReviewCommentsForRepoOperation {
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      *
-     * Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
-     * by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists review comments for all pull requests in a repository. By default, review comments are
+     * in ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param direction The direction to sort results. Ignored without `sort`
-     *   parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction The direction to sort results. Ignored without `sort` parameter.
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullsListReviewCommentsForRepo(
         clientConfig: ClientConfig,
@@ -58,24 +58,25 @@ internal object PullsListReviewCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> {
         return pullsListReviewCommentsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsListReviewCommentsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [pullsListReviewCommentsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsListReviewCommentsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -86,7 +87,7 @@ internal object PullsListReviewCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestReviewComment>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -98,42 +99,43 @@ internal object PullsListReviewCommentsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls/comments",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullsListReviewCommentsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      *
-     * Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
-     * by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists review comments for all pull requests in a repository. By default, review comments are
+     * in ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param direction The direction to sort results. Ignored without `sort`
-     *   parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction The direction to sort results. Ignored without `sort` parameter.
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullsListReviewCommentsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -144,7 +146,7 @@ internal object PullsListReviewCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> =
         sdkItems(
             pullsListReviewCommentsForRepoPages(
@@ -156,7 +158,7 @@ internal object PullsListReviewCommentsForRepoOperation {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -170,38 +172,40 @@ internal object PullsListReviewCommentsForRepoOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullsListReviewCommentsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullsListReviewCommentsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PullsGetReviewCommentOperation {
     /**
-     * Provides details for a specified review comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Provides details for a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun pullsGetReviewComment(
@@ -209,18 +213,22 @@ internal object PullsGetReviewCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
-        return pullsGetReviewCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
+        return pullsGetReviewCommentWithRawResponse(clientConfig, owner, repo, commentId, options)
+            .data
     }
 
-    /** [pullsGetReviewComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsGetReviewComment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pullsGetReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> {
         return SdkClient.request<PullRequestReviewComment>(
             SdkClient.RequestSpec(
@@ -231,7 +239,7 @@ internal object PullsGetReviewCommentOperation {
                 config = clientConfig,
                 operationId = "pullsGetReviewComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -239,16 +247,16 @@ internal object PullsGetReviewCommentOperation {
 
 internal object PullsUpdateReviewCommentOperation {
     /**
-     * Edits the content of a specified review comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Edits the content of a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param body The text of the reply to the review comment.
      */
@@ -258,13 +266,22 @@ internal object PullsUpdateReviewCommentOperation {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
-        return pullsUpdateReviewCommentWithRawResponse(clientConfig, owner, repo, commentId, body, options).data
+        return pullsUpdateReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsUpdateReviewComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsUpdateReviewComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsUpdateReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -272,7 +289,7 @@ internal object PullsUpdateReviewCommentOperation {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> {
         return SdkClient.request<PullRequestReviewComment>(
             SdkClient.RequestSpec(
@@ -283,7 +300,7 @@ internal object PullsUpdateReviewCommentOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "pullsUpdateReviewComment",
-                options = options
+                options = options,
             )
         )
     }
@@ -291,16 +308,15 @@ internal object PullsUpdateReviewCommentOperation {
 
 internal object PullsDeleteReviewCommentOperation {
     /**
-     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
-     * repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a response
-     * body.
+     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to
+     * identify the repository and `comment_id` to select the comment. A 204 response confirms
+     * deletion without returning a response body.
      *
      * Deletes a review comment.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun pullsDeleteReviewComment(
@@ -308,20 +324,28 @@ internal object PullsDeleteReviewCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return pullsDeleteReviewCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
+        return pullsDeleteReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsDeleteReviewComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsDeleteReviewComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsDeleteReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -333,7 +357,7 @@ internal object PullsDeleteReviewCommentOperation {
                 operationId = "pullsDeleteReviewComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -341,26 +365,25 @@ internal object PullsDeleteReviewCommentOperation {
 
 internal object PullsListReviewCommentsOperation {
     /**
-     * Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param sort The property to sort the results by.
-     * @param direction The direction to sort results. Ignored without `sort`
-     *   parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction The direction to sort results. Ignored without `sort` parameter.
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullsListReviewComments(
         clientConfig: ClientConfig,
@@ -372,24 +395,26 @@ internal object PullsListReviewCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> {
         return pullsListReviewCommentsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsListReviewComments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsListReviewComments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsListReviewCommentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -401,7 +426,7 @@ internal object PullsListReviewCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestReviewComment>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -414,40 +439,40 @@ internal object PullsListReviewCommentsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/comments",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullsListReviewComments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param sort The property to sort the results by.
-     * @param direction The direction to sort results. Ignored without `sort`
-     *   parameter.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction The direction to sort results. Ignored without `sort` parameter.
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullsListReviewCommentsPaginated(
         clientConfig: ClientConfig,
@@ -459,7 +484,7 @@ internal object PullsListReviewCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> =
         sdkItems(
             pullsListReviewCommentsPages(
@@ -472,7 +497,7 @@ internal object PullsListReviewCommentsOperation {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -487,74 +512,73 @@ internal object PullsListReviewCommentsOperation {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullsListReviewComments(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            sort,
-            direction,
-            since,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullsListReviewComments(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PullsCreateReviewCommentOperation {
     /**
-     * Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
-     * timeline, see "Create an issue comment." If your comment applies to more than one line in the pull request diff,
-     * you should use the parameters `line`, `side`, and optionally `start_line` and `start_side` in your request. The
-     * `position` parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and `start_side`
-     * parameters are not required. This…
+     * Creates a review comment on the diff of a specified pull request. To add a regular comment to
+     * a pull request timeline, see "Create an issue comment." If your comment applies to more than
+     * one line in the pull request diff, you should use the parameters `line`, `side`, and
+     * optionally `start_line` and `start_side` in your request. The `position` parameter is closing
+     * down. If you use `position`, the `line`, `side`, `start_line`, and `start_side` parameters
+     * are not required. This…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param body The text of the review comment.
-     * @param commitId The SHA of the commit needing a comment. Not using the latest
-     *   commit SHA may render your comment outdated if a subsequent commit modifies
-     *   the line you specify as the `position`.
+     * @param commitId The SHA of the commit needing a comment. Not using the latest commit SHA may
+     *   render your comment outdated if a subsequent commit modifies the line you specify as the
+     *   `position`.
      * @param path The relative path to the file that necessitates a comment.
-     * @param position **This parameter is closing down. Use `line` instead**. The
-     *   position in the diff where you want to add a review comment. Note this value
-     *   is not the same as the line number in the file. The position value equals the
-     *   number of lines down from the first "@@" hunk header in the file you want to
-     *   add a comment. The line just below the "@@" line is position 1, the next line
-     *   is position 2, and so on. The position in the diff continues to increase
-     *   through lines of whitespace and…
-     * @param side In a split diff view, the side of the diff that the pull request's
-     *   changes appear on. Can be `LEFT` or `RIGHT`. Use `LEFT` for deletions that
-     *   appear in red. Use `RIGHT` for additions that appear in green or unchanged
-     *   lines that appear in white and are shown for context. For a multi-line
-     *   comment, side represents whether the last line of the comment range is a
-     *   deletion or addition. For more information, see "Diff view options" in the
+     * @param position **This parameter is closing down. Use `line` instead**. The position in the
+     *   diff where you want to add a review comment. Note this value is not the same as the line
+     *   number in the file. The position value equals the number of lines down from the first "@@"
+     *   hunk header in the file you want to add a comment. The line just below the "@@" line is
+     *   position 1, the next line is position 2, and so on. The position in the diff continues to
+     *   increase through lines of whitespace and…
+     * @param side In a split diff view, the side of the diff that the pull request's changes appear
+     *   on. Can be `LEFT` or `RIGHT`. Use `LEFT` for deletions that appear in red. Use `RIGHT` for
+     *   additions that appear in green or unchanged lines that appear in white and are shown for
+     *   context. For a multi-line comment, side represents whether the last line of the comment
+     *   range is a deletion or addition. For more information, see "Diff view options" in the
      *   GitHub Help documentation.
-     * @param line **Required unless using `subject_type:file`**. The line of the
-     *   blob in the pull request diff that the comment applies to. For a multi-line
-     *   comment, the last line of the range that your comment applies to.
-     * @param startLine **Required when using multi-line comments unless using
-     *   `in_reply_to`**. The `start_line` is the first line in the pull request diff
-     *   that your multi-line comment applies to. To learn more about multi-line
-     *   comments, see "Commenting on a pull request" in the GitHub Help documentation.
-     * @param startSide **Required when using multi-line comments unless using
-     *   `in_reply_to`**. The `start_side` is the starting side of the diff that the
-     *   comment applies to. Can be `LEFT` or `RIGHT`. To learn more about multi-line
-     *   comments, see "Commenting on a pull request" in the GitHub Help documentation.
-     *   See `side` in this table for additional context.
-     * @param inReplyTo The ID of the review comment to reply to. To find the ID of a
-     *   review comment with "List review comments on a pull request". When specified,
-     *   all parameters other than `body` in the request body are ignored.
+     * @param line **Required unless using `subject_type:file`**. The line of the blob in the pull
+     *   request diff that the comment applies to. For a multi-line comment, the last line of the
+     *   range that your comment applies to.
+     * @param startLine **Required when using multi-line comments unless using `in_reply_to`**. The
+     *   `start_line` is the first line in the pull request diff that your multi-line comment
+     *   applies to. To learn more about multi-line comments, see "Commenting on a pull request" in
+     *   the GitHub Help documentation.
+     * @param startSide **Required when using multi-line comments unless using `in_reply_to`**. The
+     *   `start_side` is the starting side of the diff that the comment applies to. Can be `LEFT` or
+     *   `RIGHT`. To learn more about multi-line comments, see "Commenting on a pull request" in the
+     *   GitHub Help documentation. See `side` in this table for additional context.
+     * @param inReplyTo The ID of the review comment to reply to. To find the ID of a review comment
+     *   with "List review comments on a pull request". When specified, all parameters other than
+     *   `body` in the request body are ignored.
      * @param subjectType The level at which the comment is targeted.
      */
     suspend fun pullsCreateReviewComment(
@@ -572,29 +596,31 @@ internal object PullsCreateReviewCommentOperation {
         startSide: PullsCreateReviewCommentStartSideEnum? = null,
         inReplyTo: Long? = null,
         subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return pullsCreateReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            body,
-            commitId,
-            path,
-            position,
-            side,
-            line,
-            startLine,
-            startSide,
-            inReplyTo,
-            subjectType,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                body,
+                commitId,
+                path,
+                position,
+                side,
+                line,
+                startLine,
+                startSide,
+                inReplyTo,
+                subjectType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsCreateReviewComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsCreateReviewComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsCreateReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -611,7 +637,7 @@ internal object PullsCreateReviewCommentOperation {
         startSide: PullsCreateReviewCommentStartSideEnum? = null,
         inReplyTo: Long? = null,
         subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> {
         return SdkClient.request<PullRequestReviewComment>(
             SdkClient.RequestSpec(
@@ -620,21 +646,23 @@ internal object PullsCreateReviewCommentOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/comments",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "body" to body,
-                    "commit_id" to commitId,
-                    "path" to path,
-                    "position" to SdkClient.omitIfNull(position),
-                    "side" to SdkClient.omitIfNull(side),
-                    "line" to SdkClient.omitIfNull(line),
-                    "start_line" to SdkClient.omitIfNull(startLine),
-                    "start_side" to SdkClient.omitIfNull(startSide),
-                    "in_reply_to" to SdkClient.omitIfNull(inReplyTo),
-                    "subject_type" to SdkClient.omitIfNull(subjectType)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "body" to body,
+                        "commit_id" to commitId,
+                        "path" to path,
+                        "position" to SdkClient.omitIfNull(position),
+                        "side" to SdkClient.omitIfNull(side),
+                        "line" to SdkClient.omitIfNull(line),
+                        "start_line" to SdkClient.omitIfNull(startLine),
+                        "start_side" to SdkClient.omitIfNull(startSide),
+                        "in_reply_to" to SdkClient.omitIfNull(inReplyTo),
+                        "subject_type" to SdkClient.omitIfNull(subjectType),
+                    ),
                 operationId = "pullsCreateReviewComment",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -642,16 +670,16 @@ internal object PullsCreateReviewCommentOperation {
 
 internal object PullsCreateReplyForReviewCommentOperation {
     /**
-     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
-     * comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
-     * Replies to replies are not supported. This endpoint triggers notifications. Creating content too quickly using
-     * this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and
-     * "Best practices for using the REST API."…
+     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID
+     * of the review comment you are replying to. This must be the ID of a _top-level review
+     * comment_, not a reply to that comment. Replies to replies are not supported. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param commentId The unique identifier of the comment.
      * @param body The text of the review comment.
@@ -663,22 +691,23 @@ internal object PullsCreateReplyForReviewCommentOperation {
         pullNumber: Long,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return pullsCreateReplyForReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commentId,
-            body,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commentId,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsCreateReplyForReviewComment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [pullsCreateReplyForReviewComment], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun pullsCreateReplyForReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -687,7 +716,7 @@ internal object PullsCreateReplyForReviewCommentOperation {
         pullNumber: Long,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewComment> {
         return SdkClient.request<PullRequestReviewComment>(
             SdkClient.RequestSpec(
@@ -700,7 +729,7 @@ internal object PullsCreateReplyForReviewCommentOperation {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "pullsCreateReplyForReviewComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

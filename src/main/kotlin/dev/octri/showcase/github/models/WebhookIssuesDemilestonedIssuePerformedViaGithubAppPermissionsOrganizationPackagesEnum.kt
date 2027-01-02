@@ -10,509 +10,746 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackagesEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum("read")
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum("write")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlanEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum(
+                "write"
+            )
         @JvmField
-        val ADMIN = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum("admin")
+        val ADMIN =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum(
+                "admin"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjectsEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecretsEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunnersEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlockingEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum(value)
-    }
-}
-
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum(value)
-    }
-}
-
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum(value)
-    }
-}
-
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum &&
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum("write")
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackagesEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum &&
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum("read")
+        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum("read")
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum("write")
+        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPagesEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum &&
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum("read")
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequestsEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum && value == other.value
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum("write")
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooksEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum(
+                "write"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjectsEnum(
+                value
+            )
+    }
+}
+
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum(
+                "write"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlertsEnum(
+                value
+            )
+    }
+}
+
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretsEnum(value)
+    }
+}
+
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum("write")
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEventsEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum &&
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum(
+                "read"
+            )
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlertEnum(
+                value
+            )
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum(value)
-    }
-}
-
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum(value)
-    }
-}
-
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum &&
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum("read")
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum("read")
         @JvmField
-        val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum("write")
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFileEnum(value)
     }
 }
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum && value == other.value
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum("read")
-        @JvmField val WRITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum("write")
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatusesEnum(value)
+    }
+}
+
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum(
+                "write"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlertsEnum(
+                value
+            )
+    }
+}
+
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflowsEnum(value)
     }
 }
 
 /**
- * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
- * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
- * first class actors within GitHub.
+ * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+ * user accounts and granted access to specific repositories. They come with granular permissions
+ * and built-in webhooks. GitHub apps are first class actors within GitHub.
  */
 data class WebhookIssuesDemilestonedIssuePerformedViaGithubApp(
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude val description: String?,
     @get:JsonInclude @JsonProperty("external_url") val externalUrl: String?,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the GitHub app
-     */
+    /** Unique identifier of the GitHub app */
     @get:JsonInclude val id: Long?,
-    /**
-     * The name of the GitHub app
-     */
+    /** The name of the GitHub app */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude val owner: WebhookIssuesDemilestonedIssuePerformedViaGithubAppOwner?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
-    /**
-     * The list of events for the GitHub app
-     */
+    /** The list of events for the GitHub app */
     val events: List<WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum>? = null,
-    /**
-     * The set of permissions for the GitHub app
-     */
+    /** The set of permissions for the GitHub app */
     val permissions: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissions? = null,
-    /**
-     * The slug name of the GitHub app
-     */
-    val slug: String? = null
+    /** The slug name of the GitHub app */
+    val slug: String? = null,
 ) : SdkResource()
 
-class WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum && value == other.value
+        other is WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BRANCH_PROTECTION_RULE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("branch_protection_rule")
-        @JvmField val CHECK_RUN = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("check_run")
-        @JvmField val CHECK_SUITE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("check_suite")
+        val BRANCH_PROTECTION_RULE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum(
+                "branch_protection_rule"
+            )
         @JvmField
-        val CODE_SCANNING_ALERT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("code_scanning_alert")
+        val CHECK_RUN =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("check_run")
         @JvmField
-        val COMMIT_COMMENT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("commit_comment")
+        val CHECK_SUITE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("check_suite")
         @JvmField
-        val CONTENT_REFERENCE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("content_reference")
-        @JvmField val CREATE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("create")
-        @JvmField val DELETE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("delete")
-        @JvmField val DEPLOYMENT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment")
+        val CODE_SCANNING_ALERT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("code_scanning_alert")
         @JvmField
-        val DEPLOYMENT_REVIEW = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment_review")
+        val COMMIT_COMMENT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("commit_comment")
         @JvmField
-        val DEPLOYMENT_STATUS = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment_status")
-        @JvmField val DEPLOY_KEY = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deploy_key")
-        @JvmField val DISCUSSION = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("discussion")
+        val CONTENT_REFERENCE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("content_reference")
         @JvmField
-        val DISCUSSION_COMMENT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("discussion_comment")
-        @JvmField val FORK = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("fork")
-        @JvmField val GOLLUM = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("gollum")
-        @JvmField val ISSUES = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("issues")
-        @JvmField val ISSUE_COMMENT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("issue_comment")
-        @JvmField val LABEL = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("label")
-        @JvmField val MEMBER = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("member")
-        @JvmField val MEMBERSHIP = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("membership")
-        @JvmField val MILESTONE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("milestone")
-        @JvmField val ORGANIZATION = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("organization")
-        @JvmField val ORG_BLOCK = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("org_block")
-        @JvmField val PAGE_BUILD = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("page_build")
-        @JvmField val PROJECT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project")
-        @JvmField val PROJECT_CARD = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project_card")
+        val CREATE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("create")
         @JvmField
-        val PROJECT_COLUMN = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project_column")
-        @JvmField val PUBLIC = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("public")
-        @JvmField val PULL_REQUEST = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("pull_request")
+        val DELETE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("delete")
         @JvmField
-        val PULL_REQUEST_REVIEW = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("pull_request_review")
+        val DEPLOYMENT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment")
+        @JvmField
+        val DEPLOYMENT_REVIEW =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment_review")
+        @JvmField
+        val DEPLOYMENT_STATUS =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deployment_status")
+        @JvmField
+        val DEPLOY_KEY =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("deploy_key")
+        @JvmField
+        val DISCUSSION =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("discussion")
+        @JvmField
+        val DISCUSSION_COMMENT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("discussion_comment")
+        @JvmField
+        val FORK = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("fork")
+        @JvmField
+        val GOLLUM = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("gollum")
+        @JvmField
+        val ISSUES = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("issues")
+        @JvmField
+        val ISSUE_COMMENT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("issue_comment")
+        @JvmField
+        val LABEL = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("label")
+        @JvmField
+        val MEMBER = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("member")
+        @JvmField
+        val MEMBERSHIP =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("membership")
+        @JvmField
+        val MILESTONE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("milestone")
+        @JvmField
+        val ORGANIZATION =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("organization")
+        @JvmField
+        val ORG_BLOCK =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("org_block")
+        @JvmField
+        val PAGE_BUILD =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("page_build")
+        @JvmField
+        val PROJECT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project")
+        @JvmField
+        val PROJECT_CARD =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project_card")
+        @JvmField
+        val PROJECT_COLUMN =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("project_column")
+        @JvmField
+        val PUBLIC = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("public")
+        @JvmField
+        val PULL_REQUEST =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("pull_request")
+        @JvmField
+        val PULL_REQUEST_REVIEW =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("pull_request_review")
         @JvmField
         val PULL_REQUEST_REVIEW_COMMENT =
-            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("pull_request_review_comment")
-        @JvmField val PUSH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("push")
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum(
+                "pull_request_review_comment"
+            )
         @JvmField
-        val REGISTRY_PACKAGE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("registry_package")
-        @JvmField val RELEASE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("release")
-        @JvmField val REPOSITORY = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("repository")
+        val PUSH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("push")
         @JvmField
-        val REPOSITORY_DISPATCH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("repository_dispatch")
+        val REGISTRY_PACKAGE =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("registry_package")
         @JvmField
-        val SECRET_SCANNING_ALERT = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("secret_scanning_alert")
-        @JvmField val STAR = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("star")
-        @JvmField val STATUS = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("status")
-        @JvmField val TEAM = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("team")
-        @JvmField val TEAM_ADD = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("team_add")
-        @JvmField val WATCH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("watch")
+        val RELEASE = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("release")
         @JvmField
-        val WORKFLOW_DISPATCH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("workflow_dispatch")
-        @JvmField val WORKFLOW_RUN = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("workflow_run")
+        val REPOSITORY =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("repository")
+        @JvmField
+        val REPOSITORY_DISPATCH =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("repository_dispatch")
+        @JvmField
+        val SECRET_SCANNING_ALERT =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum(
+                "secret_scanning_alert"
+            )
+        @JvmField
+        val STAR = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("star")
+        @JvmField
+        val STATUS = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("status")
+        @JvmField
+        val TEAM = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("team")
+        @JvmField
+        val TEAM_ADD = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("team_add")
+        @JvmField
+        val WATCH = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("watch")
+        @JvmField
+        val WORKFLOW_DISPATCH =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("workflow_dispatch")
+        @JvmField
+        val WORKFLOW_RUN =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum("workflow_run")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesDemilestonedIssuePerformedViaGithubAppEventsItemEnum(value)
     }
 }
 
@@ -521,23 +758,19 @@ data class WebhookIssuesDemilestonedIssuePullRequest(
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
     @JsonProperty("patch_url") val patchUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The issue itself.
- */
+/** The issue itself. */
 class WebhookIssuesDemilestonedIssue(
     @get:JsonInclude
-    @JsonProperty("active_lock_reason") val activeLockReason: WebhookIssuesDemilestonedIssueActiveLockReasonEnum?,
+    @JsonProperty("active_lock_reason")
+    val activeLockReason: WebhookIssuesDemilestonedIssueActiveLockReasonEnum?,
     val assignees: List<WebhookIssuesDemilestonedIssueAssigneesItem?>,
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: WebhookIssuesDemilestonedIssueAuthorAssociationEnum,
-    /**
-     * Contents of the issue
-     */
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association")
+    val authorAssociation: WebhookIssuesDemilestonedIssueAuthorAssociationEnum,
+    /** Contents of the issue */
     @get:JsonInclude val body: String?,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     val comments: Long,
@@ -547,22 +780,16 @@ class WebhookIssuesDemilestonedIssue(
     @JsonProperty("html_url") val htmlUrl: String,
     val id: Long,
     @JsonProperty("labels_url") val labelsUrl: String,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: WebhookIssuesDemilestonedIssueMilestone?,
     @JsonProperty("node_id") val nodeId: String,
     val number: Long,
     val reactions: WebhookIssuesDemilestonedIssueReactions,
     @JsonProperty("repository_url") val repositoryUrl: String,
-    /**
-     * Title of the issue
-     */
+    /** Title of the issue */
     val title: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * URL for the issue
-     */
+    /** URL for the issue */
     val url: String,
     @get:JsonInclude val user: WebhookIssuesDemilestonedIssueUser?,
     val assignee: WebhookIssuesDemilestonedIssueAssignee? = null,
@@ -570,38 +797,38 @@ class WebhookIssuesDemilestonedIssue(
     val labels: List<WebhookIssuesDemilestonedIssueLabelsItem?>? = null,
     val locked: Boolean? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     @JsonProperty("performed_via_github_app")
     val performedViaGithubApp: WebhookIssuesDemilestonedIssuePerformedViaGithubApp? = null,
-    @JsonProperty("pull_request") val pullRequest: WebhookIssuesDemilestonedIssuePullRequest? = null,
-    /**
-     * Comments provide a way for people to collaborate on an issue.
-     */
+    @JsonProperty("pull_request")
+    val pullRequest: WebhookIssuesDemilestonedIssuePullRequest? = null,
+    /** Comments provide a way for people to collaborate on an issue. */
     @JsonProperty("pinned_comment") val pinnedComment: NullableIssueComment? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
     @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null,
-    /**
-     * State of the issue; either 'open' or 'closed'
-     */
+    /** State of the issue; either 'open' or 'closed' */
     val state: WebhookIssuesDemilestonedIssueStateEnum? = null,
     @JsonProperty("state_reason") val stateReason: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
-    val type: IssueType? = null
+    val type: IssueType? = null,
 ) : SdkResource()
 
-class WebhookIssuesDemilestonedIssueActiveLockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesDemilestonedIssueActiveLockReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesDemilestonedIssueActiveLockReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -612,46 +839,51 @@ class WebhookIssuesDemilestonedIssueActiveLockReasonEnum private constructor(
         @JvmField val SPAM = WebhookIssuesDemilestonedIssueActiveLockReasonEnum("spam")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesDemilestonedIssueActiveLockReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesDemilestonedIssueActiveLockReasonEnum(value)
     }
 }
 
-/**
- * How the author is associated with the repository.
- */
-class WebhookIssuesDemilestonedIssueAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhookIssuesDemilestonedIssueAuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesDemilestonedIssueAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COLLABORATOR = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("COLLABORATOR")
-        @JvmField val CONTRIBUTOR = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("CONTRIBUTOR")
-        @JvmField val FIRST_TIMER = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("FIRST_TIMER")
         @JvmField
-        val FIRST_TIME_CONTRIBUTOR = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        val COLLABORATOR = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("COLLABORATOR")
+        @JvmField
+        val CONTRIBUTOR = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIMER = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("FIRST_TIMER")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhookIssuesDemilestonedIssueAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhookIssuesDemilestonedIssueAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesDemilestonedIssueAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesDemilestonedIssueAuthorAssociationEnum(value)
     }
 }
 
-/**
- * State of the issue; either 'open' or 'closed'
- */
-class WebhookIssuesDemilestonedIssueStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssuesDemilestonedIssueStateEnum && value == other.value
+/** State of the issue; either 'open' or 'closed' */
+class WebhookIssuesDemilestonedIssueStateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesDemilestonedIssueStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -660,43 +892,40 @@ class WebhookIssuesDemilestonedIssueStateEnum private constructor(
         @JvmField val CLOSED = WebhookIssuesDemilestonedIssueStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesDemilestonedIssueStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesDemilestonedIssueStateEnum(value)
     }
 }
 
 data class WebhookIssuesDemilestoned(
     val action: WebhookIssuesDemilestonedActionEnum,
-    /**
-     * The issue itself.
-     */
+    /** The issue itself. */
     val issue: WebhookIssuesDemilestonedIssue,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     val milestone: WebhooksMilestone? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()

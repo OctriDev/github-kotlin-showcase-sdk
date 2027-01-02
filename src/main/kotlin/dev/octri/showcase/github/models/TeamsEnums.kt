@@ -7,35 +7,41 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The notification setting the team has chosen. The options are: * `notifications_enabled` - team members receive
- * notifications when the team is @mentioned. * `notifications_disabled` - no one receives notifications. Default:
- * `notifications_enabled`
+ * The notification setting the team has chosen. The options are: * `notifications_enabled` - team
+ * members receive notifications when the team is @mentioned. * `notifications_disabled` - no one
+ * receives notifications. Default: `notifications_enabled`
  */
-class TeamsCreateNotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsCreateNotificationSettingEnum && value == other.value
+class TeamsCreateNotificationSettingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsCreateNotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = TeamsCreateNotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = TeamsCreateNotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED = TeamsCreateNotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED = TeamsCreateNotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsCreateNotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsCreateNotificationSettingEnum(value)
     }
 }
 
 /**
- * **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
+ * **Closing down notice**. The permission that new repositories will be added to the team with when
+ * none is specified.
  */
-class TeamsCreatePermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsCreatePermissionEnum && value == other.value
+class TeamsCreatePermissionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsCreatePermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,21 +50,23 @@ class TeamsCreatePermissionEnum private constructor(
         @JvmField val PUSH = TeamsCreatePermissionEnum("push")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsCreatePermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsCreatePermissionEnum(value)
     }
 }
 
 /**
- * The level of privacy this team should have. The options are: **For a non-nested team:** * `secret` - only visible to
- * organization owners and members of this team. * `closed` - visible to all members of this organization. Default:
- * `secret` **For a parent or child team:** * `closed` - visible to all members of this organization. Default for child
- * team: `closed`
+ * The level of privacy this team should have. The options are: **For a non-nested team:** *
+ * `secret` - only visible to organization owners and members of this team. * `closed` - visible to
+ * all members of this organization. Default: `secret` **For a parent or child team:** * `closed` -
+ * visible to all members of this organization. Default for child team: `closed`
  */
-class TeamsCreatePrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsCreatePrivacyEnum && value == other.value
+class TeamsCreatePrivacyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsCreatePrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,40 +75,50 @@ class TeamsCreatePrivacyEnum private constructor(
         @JvmField val CLOSED = TeamsCreatePrivacyEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsCreatePrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsCreatePrivacyEnum(value)
     }
 }
 
 /**
- * The notification setting the team has chosen. Editing teams without specifying this parameter leaves
- * `notification_setting` intact. The options are: * `notifications_enabled` - team members receive notifications when
- * the team is @mentioned. * `notifications_disabled` - no one receives notifications.
+ * The notification setting the team has chosen. Editing teams without specifying this parameter
+ * leaves `notification_setting` intact. The options are: * `notifications_enabled` - team members
+ * receive notifications when the team is @mentioned. * `notifications_disabled` - no one receives
+ * notifications.
  */
-class TeamsUpdateInOrgNotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsUpdateInOrgNotificationSettingEnum && value == other.value
+class TeamsUpdateInOrgNotificationSettingEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsUpdateInOrgNotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = TeamsUpdateInOrgNotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = TeamsUpdateInOrgNotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED = TeamsUpdateInOrgNotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED =
+            TeamsUpdateInOrgNotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateInOrgNotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateInOrgNotificationSettingEnum(value)
     }
 }
 
 /**
- * **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
+ * **Closing down notice**. The permission that new repositories will be added to the team with when
+ * none is specified.
  */
-class TeamsUpdateInOrgPermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsUpdateInOrgPermissionEnum && value == other.value
+class TeamsUpdateInOrgPermissionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsUpdateInOrgPermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,21 +128,24 @@ class TeamsUpdateInOrgPermissionEnum private constructor(
         @JvmField val ADMIN = TeamsUpdateInOrgPermissionEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateInOrgPermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateInOrgPermissionEnum(value)
     }
 }
 
 /**
- * The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact.
- * When a team is nested, the `privacy` for parent teams cannot be `secret`. The options are: **For a non-nested team:** *
- * `secret` - only visible to organization owners and members of this team. * `closed` - visible to all members of this
- * organization. **For a parent or child team:** * `closed` - visible to all members of this organization.
+ * The level of privacy this team should have. Editing teams without specifying this parameter
+ * leaves `privacy` intact. When a team is nested, the `privacy` for parent teams cannot be
+ * `secret`. The options are: **For a non-nested team:** * `secret` - only visible to organization
+ * owners and members of this team. * `closed` - visible to all members of this organization. **For
+ * a parent or child team:** * `closed` - visible to all members of this organization.
  */
-class TeamsUpdateInOrgPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsUpdateInOrgPrivacyEnum && value == other.value
+class TeamsUpdateInOrgPrivacyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsUpdateInOrgPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,19 +154,19 @@ class TeamsUpdateInOrgPrivacyEnum private constructor(
         @JvmField val CLOSED = TeamsUpdateInOrgPrivacyEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateInOrgPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateInOrgPrivacyEnum(value)
     }
 }
 
-/**
- * The role that this user should have in the team.
- */
-class TeamsAddOrUpdateMembershipForUserInOrgRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role that this user should have in the team. */
+class TeamsAddOrUpdateMembershipForUserInOrgRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamsAddOrUpdateMembershipForUserInOrgRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,41 +175,51 @@ class TeamsAddOrUpdateMembershipForUserInOrgRoleEnum private constructor(
         @JvmField val MAINTAINER = TeamsAddOrUpdateMembershipForUserInOrgRoleEnum("maintainer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsAddOrUpdateMembershipForUserInOrgRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsAddOrUpdateMembershipForUserInOrgRoleEnum(value)
     }
 }
 
 /**
- * The notification setting the team has chosen. Editing teams without specifying this parameter leaves
- * `notification_setting` intact. The options are: * `notifications_enabled` - team members receive notifications when
- * the team is @mentioned. * `notifications_disabled` - no one receives notifications.
+ * The notification setting the team has chosen. Editing teams without specifying this parameter
+ * leaves `notification_setting` intact. The options are: * `notifications_enabled` - team members
+ * receive notifications when the team is @mentioned. * `notifications_disabled` - no one receives
+ * notifications.
  */
-class TeamsUpdateLegacyNotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamsUpdateLegacyNotificationSettingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamsUpdateLegacyNotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = TeamsUpdateLegacyNotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = TeamsUpdateLegacyNotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED =
+            TeamsUpdateLegacyNotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED =
+            TeamsUpdateLegacyNotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateLegacyNotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateLegacyNotificationSettingEnum(value)
     }
 }
 
 /**
- * **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
+ * **Closing down notice**. The permission that new repositories will be added to the team with when
+ * none is specified.
  */
-class TeamsUpdateLegacyPermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsUpdateLegacyPermissionEnum && value == other.value
+class TeamsUpdateLegacyPermissionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsUpdateLegacyPermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -198,21 +229,24 @@ class TeamsUpdateLegacyPermissionEnum private constructor(
         @JvmField val ADMIN = TeamsUpdateLegacyPermissionEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateLegacyPermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateLegacyPermissionEnum(value)
     }
 }
 
 /**
- * The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact.
- * The options are: **For a non-nested team:** * `secret` - only visible to organization owners and members of this
- * team. * `closed` - visible to all members of this organization. **For a parent or child team:** * `closed` - visible
- * to all members of this organization.
+ * The level of privacy this team should have. Editing teams without specifying this parameter
+ * leaves `privacy` intact. The options are: **For a non-nested team:** * `secret` - only visible to
+ * organization owners and members of this team. * `closed` - visible to all members of this
+ * organization. **For a parent or child team:** * `closed` - visible to all members of this
+ * organization.
  */
-class TeamsUpdateLegacyPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsUpdateLegacyPrivacyEnum && value == other.value
+class TeamsUpdateLegacyPrivacyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsUpdateLegacyPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -221,19 +255,19 @@ class TeamsUpdateLegacyPrivacyEnum private constructor(
         @JvmField val CLOSED = TeamsUpdateLegacyPrivacyEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsUpdateLegacyPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsUpdateLegacyPrivacyEnum(value)
     }
 }
 
-/**
- * The role that this user should have in the team.
- */
-class TeamsAddOrUpdateMembershipForUserLegacyRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role that this user should have in the team. */
+class TeamsAddOrUpdateMembershipForUserLegacyRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamsAddOrUpdateMembershipForUserLegacyRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -242,20 +276,23 @@ class TeamsAddOrUpdateMembershipForUserLegacyRoleEnum private constructor(
         @JvmField val MAINTAINER = TeamsAddOrUpdateMembershipForUserLegacyRoleEnum("maintainer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsAddOrUpdateMembershipForUserLegacyRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsAddOrUpdateMembershipForUserLegacyRoleEnum(value)
     }
 }
 
 /**
- * The permission to grant the team on this repository. If no permission is specified, the team's `permission` attribute
- * will be used to determine what permission to grant the team on this repository.
+ * The permission to grant the team on this repository. If no permission is specified, the team's
+ * `permission` attribute will be used to determine what permission to grant the team on this
+ * repository.
  */
-class TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -265,6 +302,7 @@ class TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum private constructor(
         @JvmField val ADMIN = TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum(value)
     }
 }

@@ -19,20 +19,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListEnvironmentSecretsOperation {
     /**
-     * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in an environment without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListEnvironmentSecrets(
         clientConfig: ClientConfig,
@@ -41,22 +41,23 @@ internal object ActionsListEnvironmentSecretsOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListEnvironmentSecretsResponse {
         return actionsListEnvironmentSecretsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListEnvironmentSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListEnvironmentSecrets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListEnvironmentSecretsWithRawResponse(
         clientConfig: ClientConfig,
@@ -65,7 +66,7 @@ internal object ActionsListEnvironmentSecretsOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListEnvironmentSecretsResponse> {
         return SdkClient.request<Actions.ActionsListEnvironmentSecretsResponse>(
             SdkClient.RequestSpec(
@@ -75,28 +76,32 @@ internal object ActionsListEnvironmentSecretsOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}" +
                     "/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListEnvironmentSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in an environment without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListEnvironmentSecretsPaginated(
         clientConfig: ClientConfig,
@@ -105,9 +110,19 @@ internal object ActionsListEnvironmentSecretsOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> =
-        sdkItems(actionsListEnvironmentSecretsPages(clientConfig, owner, repo, environmentName, perPage, page, options))
+        sdkItems(
+            actionsListEnvironmentSecretsPages(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [actionsListEnvironmentSecretsPaginated], each with the answer it came in. */
     fun actionsListEnvironmentSecretsPages(
@@ -117,51 +132,67 @@ internal object ActionsListEnvironmentSecretsOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListEnvironmentSecretsResponse, ActionsSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListEnvironmentSecrets(clientConfig, owner, repo, environmentName, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListEnvironmentSecretsResponse, ActionsSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListEnvironmentSecrets(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetEnvironmentPublicKeyOperation {
     /**
-     * Get the public key for an environment, which you need to encrypt environment secrets. You need to encrypt a
-     * secret before you can create or update secrets. Anyone with read access to the repository can use this endpoint.
-     * If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Get the public key for an environment, which you need to encrypt environment secrets. You
+     * need to encrypt a secret before you can create or update secrets. Anyone with read access to
+     * the repository can use this endpoint. If the repository is private, OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      */
     suspend fun actionsGetEnvironmentPublicKey(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPublicKey {
-        return actionsGetEnvironmentPublicKeyWithRawResponse(clientConfig, owner, repo, environmentName, options).data
+        return actionsGetEnvironmentPublicKeyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetEnvironmentPublicKey], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetEnvironmentPublicKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetEnvironmentPublicKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPublicKey> {
         return SdkClient.request<ActionsPublicKey>(
             SdkClient.RequestSpec(
@@ -172,7 +203,7 @@ internal object ActionsGetEnvironmentPublicKeyOperation {
                     "/secrets/public-key",
                 config = clientConfig,
                 operationId = "actionsGetEnvironmentPublicKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -180,16 +211,15 @@ internal object ActionsGetEnvironmentPublicKeyOperation {
 
 internal object ActionsGetEnvironmentSecretOperation {
     /**
-     * Gets a single environment secret without revealing its encrypted value. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets a single environment secret without revealing its encrypted value. Authenticated users
+     * must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param secretName The name of the secret.
      */
     suspend fun actionsGetEnvironmentSecret(
@@ -198,21 +228,22 @@ internal object ActionsGetEnvironmentSecretOperation {
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsSecret {
         return actionsGetEnvironmentSecretWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            secretName,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetEnvironmentSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetEnvironmentSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetEnvironmentSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -220,7 +251,7 @@ internal object ActionsGetEnvironmentSecretOperation {
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsSecret> {
         return SdkClient.request<ActionsSecret>(
             SdkClient.RequestSpec(
@@ -231,7 +262,7 @@ internal object ActionsGetEnvironmentSecretOperation {
                     "/secrets/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "actionsGetEnvironmentSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -239,20 +270,19 @@ internal object ActionsGetEnvironmentSecretOperation {
 
 internal object ActionsCreateOrUpdateEnvironmentSecretOperation {
     /**
-     * Creates or updates an environment secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Creates or updates an environment secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param secretName The name of the secret.
-     * @param encryptedValue Value for your secret, encrypted with LibSodium using
-     *   the public key retrieved from the Get an environment public key endpoint.
+     * @param encryptedValue Value for your secret, encrypted with LibSodium using the public key
+     *   retrieved from the Get an environment public key endpoint.
      * @param keyId ID of the key you used to encrypt the secret.
      */
     suspend fun actionsCreateOrUpdateEnvironmentSecret(
@@ -263,23 +293,24 @@ internal object ActionsCreateOrUpdateEnvironmentSecretOperation {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsCreateOrUpdateEnvironmentSecretWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            secretName,
-            encryptedValue,
-            keyId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                secretName,
+                encryptedValue,
+                keyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateOrUpdateEnvironmentSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsCreateOrUpdateEnvironmentSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateOrUpdateEnvironmentSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -289,12 +320,12 @@ internal object ActionsCreateOrUpdateEnvironmentSecretOperation {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         Validation.validatePattern(
             "encrypted_value",
             encryptedValue,
-            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
         )
 
         return SdkClient.request<EmptyObject>(
@@ -307,7 +338,7 @@ internal object ActionsCreateOrUpdateEnvironmentSecretOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("encrypted_value" to encryptedValue, "key_id" to keyId),
                 operationId = "actionsCreateOrUpdateEnvironmentSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -315,16 +346,15 @@ internal object ActionsCreateOrUpdateEnvironmentSecretOperation {
 
 internal object ActionsDeleteEnvironmentSecretOperation {
     /**
-     * Deletes a secret in an environment using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Deletes a secret in an environment using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param secretName The name of the secret.
      */
     suspend fun actionsDeleteEnvironmentSecret(
@@ -333,21 +363,22 @@ internal object ActionsDeleteEnvironmentSecretOperation {
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDeleteEnvironmentSecretWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            secretName,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteEnvironmentSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteEnvironmentSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteEnvironmentSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -355,7 +386,7 @@ internal object ActionsDeleteEnvironmentSecretOperation {
         repo: String,
         environmentName: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -367,7 +398,7 @@ internal object ActionsDeleteEnvironmentSecretOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteEnvironmentSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -375,20 +406,19 @@ internal object ActionsDeleteEnvironmentSecretOperation {
 
 internal object ActionsListEnvironmentVariablesOperation {
     /**
-     * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all environment variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListEnvironmentVariables(
         clientConfig: ClientConfig,
@@ -397,22 +427,23 @@ internal object ActionsListEnvironmentVariablesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListEnvironmentVariablesResponse {
         return actionsListEnvironmentVariablesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListEnvironmentVariables], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListEnvironmentVariables], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListEnvironmentVariablesWithRawResponse(
         clientConfig: ClientConfig,
@@ -421,7 +452,7 @@ internal object ActionsListEnvironmentVariablesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListEnvironmentVariablesResponse> {
         return SdkClient.request<Actions.ActionsListEnvironmentVariablesResponse>(
             SdkClient.RequestSpec(
@@ -431,28 +462,31 @@ internal object ActionsListEnvironmentVariablesOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}" +
                     "/variables",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListEnvironmentVariables",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all environment variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListEnvironmentVariablesPaginated(
         clientConfig: ClientConfig,
@@ -461,10 +495,18 @@ internal object ActionsListEnvironmentVariablesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> =
         sdkItems(
-            actionsListEnvironmentVariablesPages(clientConfig, owner, repo, environmentName, perPage, page, options)
+            actionsListEnvironmentVariablesPages(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [actionsListEnvironmentVariablesPaginated], each with the answer it came in. */
@@ -475,37 +517,39 @@ internal object ActionsListEnvironmentVariablesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListEnvironmentVariablesResponse, ActionsVariable>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListEnvironmentVariables(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.variables.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListEnvironmentVariablesResponse, ActionsVariable>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListEnvironmentVariables(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.variables.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateEnvironmentVariableOperation {
     /**
-     * Create an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Create an environment variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param name The name of the variable.
      * @param value The value of the variable.
      */
@@ -516,22 +560,23 @@ internal object ActionsCreateEnvironmentVariableOperation {
         environmentName: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsCreateEnvironmentVariableWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            name,
-            value,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                name,
+                value,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateEnvironmentVariable], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateEnvironmentVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateEnvironmentVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -540,7 +585,7 @@ internal object ActionsCreateEnvironmentVariableOperation {
         environmentName: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -552,7 +597,7 @@ internal object ActionsCreateEnvironmentVariableOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name, "value" to value),
                 operationId = "actionsCreateEnvironmentVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -560,16 +605,15 @@ internal object ActionsCreateEnvironmentVariableOperation {
 
 internal object ActionsGetEnvironmentVariableOperation {
     /**
-     * Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository to
-     * create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Gets a specific variable in an environment. Authenticated users must have collaborator access
+     * to a repository to create, update, or read variables. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param name The name of the variable.
      */
     suspend fun actionsGetEnvironmentVariable(
@@ -578,21 +622,22 @@ internal object ActionsGetEnvironmentVariableOperation {
         repo: String,
         environmentName: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsVariable {
         return actionsGetEnvironmentVariableWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            name,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetEnvironmentVariable], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetEnvironmentVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetEnvironmentVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -600,7 +645,7 @@ internal object ActionsGetEnvironmentVariableOperation {
         repo: String,
         environmentName: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsVariable> {
         return SdkClient.request<ActionsVariable>(
             SdkClient.RequestSpec(
@@ -611,7 +656,7 @@ internal object ActionsGetEnvironmentVariableOperation {
                     "/variables/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
                 operationId = "actionsGetEnvironmentVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -619,17 +664,17 @@ internal object ActionsGetEnvironmentVariableOperation {
 
 internal object ActionsUpdateEnvironmentVariableOperation {
     /**
-     * Updates an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates an environment variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param name2 The name of the variable.
      * @param value The value of the variable.
      */
@@ -641,23 +686,24 @@ internal object ActionsUpdateEnvironmentVariableOperation {
         environmentName: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsUpdateEnvironmentVariableWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            environmentName,
-            name2,
-            value,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                environmentName,
+                name2,
+                value,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateEnvironmentVariable], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsUpdateEnvironmentVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsUpdateEnvironmentVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -667,7 +713,7 @@ internal object ActionsUpdateEnvironmentVariableOperation {
         environmentName: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -677,10 +723,14 @@ internal object ActionsUpdateEnvironmentVariableOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}" +
                     "/variables/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name2), "value" to SdkClient.omitIfNull(value)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name2),
+                        "value" to SdkClient.omitIfNull(value),
+                    ),
                 operationId = "actionsUpdateEnvironmentVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -688,17 +738,16 @@ internal object ActionsUpdateEnvironmentVariableOperation {
 
 internal object ActionsDeleteEnvironmentVariableOperation {
     /**
-     * Deletes an environment variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes an environment variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      */
     suspend fun actionsDeleteEnvironmentVariable(
         clientConfig: ClientConfig,
@@ -706,21 +755,22 @@ internal object ActionsDeleteEnvironmentVariableOperation {
         repo: String,
         name: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDeleteEnvironmentVariableWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            environmentName,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                environmentName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteEnvironmentVariable], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteEnvironmentVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteEnvironmentVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -728,7 +778,7 @@ internal object ActionsDeleteEnvironmentVariableOperation {
         repo: String,
         name: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -740,7 +790,7 @@ internal object ActionsDeleteEnvironmentVariableOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteEnvironmentVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

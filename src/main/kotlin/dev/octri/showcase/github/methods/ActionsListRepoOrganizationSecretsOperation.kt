@@ -15,18 +15,18 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListRepoOrganizationSecretsOperation {
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListRepoOrganizationSecrets(
         clientConfig: ClientConfig,
@@ -34,14 +34,22 @@ internal object ActionsListRepoOrganizationSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListRepoOrganizationSecretsResponse {
-        return actionsListRepoOrganizationSecretsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return actionsListRepoOrganizationSecretsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListRepoOrganizationSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListRepoOrganizationSecrets], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListRepoOrganizationSecretsWithRawResponse(
         clientConfig: ClientConfig,
@@ -49,7 +57,7 @@ internal object ActionsListRepoOrganizationSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListRepoOrganizationSecretsResponse> {
         return SdkClient.request<Actions.ActionsListRepoOrganizationSecretsResponse>(
             SdkClient.RequestSpec(
@@ -58,26 +66,30 @@ internal object ActionsListRepoOrganizationSecretsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions" +
                     "/organization-secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListRepoOrganizationSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-     * users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all organization secrets shared with a repository without revealing their encrypted
+     * values. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListRepoOrganizationSecretsPaginated(
         clientConfig: ClientConfig,
@@ -85,24 +97,44 @@ internal object ActionsListRepoOrganizationSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> =
-        sdkItems(actionsListRepoOrganizationSecretsPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            actionsListRepoOrganizationSecretsPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [actionsListRepoOrganizationSecretsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListRepoOrganizationSecretsPaginated], each with the answer it came in.
+     */
     fun actionsListRepoOrganizationSecretsPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListRepoOrganizationSecretsResponse, ActionsSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListRepoOrganizationSecrets(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListRepoOrganizationSecretsResponse, ActionsSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListRepoOrganizationSecrets(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

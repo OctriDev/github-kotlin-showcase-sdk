@@ -13,34 +13,35 @@ import kotlin.Deprecated
 object Classroom {
 
     /**
-     * Retrieves a classroom assignment by its unique identifier. This operation is closing down and will be removed on
-     * August 28, 2026. Use the `assignment_id` path parameter to identify the classroom assignment.
+     * Retrieves a classroom assignment by its unique identifier. This operation is closing down and
+     * will be removed on August 28, 2026. Use the `assignment_id` path parameter to identify the
+     * classroom assignment.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
      * @param assignmentId The unique identifier of the classroom assignment.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun classroomGetAnAssignment(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BasicError {
         return classroomGetAnAssignmentWithRawResponse(clientConfig, assignmentId, options).data
     }
 
     /**
-     * [classroomGetAnAssignment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [classroomGetAnAssignment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomGetAnAssignmentWithRawResponse(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -51,42 +52,46 @@ object Classroom {
                 operationId = "classroomGetAnAssignment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists accepted assignments for a classroom assignment. This operation is closing down and will be removed on
-     * August 28, 2026. Use the `assignment_id` path parameter to select the assignment whose accepted assignments you
-     * want to retrieve.
+     * Lists accepted assignments for a classroom assignment. This operation is closing down and
+     * will be removed on August 28, 2026. Use the `assignment_id` path parameter to select the
+     * assignment whose accepted assignments you want to retrieve.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
      * @param assignmentId The unique identifier of the classroom assignment.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun classroomListAcceptedAssignmentsForAnAssignment(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BasicError {
-        return classroomListAcceptedAssignmentsForAnAssignmentWithRawResponse(clientConfig, assignmentId, options).data
+        return classroomListAcceptedAssignmentsForAnAssignmentWithRawResponse(
+                clientConfig,
+                assignmentId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [classroomListAcceptedAssignmentsForAnAssignment], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [classroomListAcceptedAssignmentsForAnAssignment], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomListAcceptedAssignmentsForAnAssignmentWithRawResponse(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -98,41 +103,41 @@ object Classroom {
                 operationId = "classroomListAcceptedAssignmentsForAnAssignment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the assignment whose grades
-     * you need. This operation is no longer available as of August 28, 2026.
+     * Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the
+     * assignment whose grades you need. This operation is no longer available as of August
+     * 28, 2026.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
      * @param assignmentId The unique identifier of the classroom assignment.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun classroomGetAssignmentGrades(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BasicError {
         return classroomGetAssignmentGradesWithRawResponse(clientConfig, assignmentId, options).data
     }
 
     /**
-     * [classroomGetAssignmentGrades], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [classroomGetAssignmentGrades], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomGetAssignmentGradesWithRawResponse(
         clientConfig: ClientConfig,
         assignmentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -143,7 +148,7 @@ object Classroom {
                 operationId = "classroomGetAssignmentGrades",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
@@ -151,25 +156,28 @@ object Classroom {
     /**
      * Lists classrooms. This operation is no longer available as of August 28, 2026.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun classroomListClassrooms(clientConfig: ClientConfig, options: RequestOptions? = null): BasicError {
+    suspend fun classroomListClassrooms(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): BasicError {
         return classroomListClassroomsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [classroomListClassrooms], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [classroomListClassrooms], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomListClassroomsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -179,38 +187,40 @@ object Classroom {
                 operationId = "classroomListClassrooms",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
-     * retrieve. This operation is no longer available as of August 28, 2026.
+     * Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the
+     * classroom you want to retrieve. This operation is no longer available as of August 28, 2026.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
      * @param classroomId The unique identifier of the classroom.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun classroomGetAClassroom(
         clientConfig: ClientConfig,
         classroomId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BasicError {
         return classroomGetAClassroomWithRawResponse(clientConfig, classroomId, options).data
     }
 
-    /** [classroomGetAClassroom], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [classroomGetAClassroom], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomGetAClassroomWithRawResponse(
         clientConfig: ClientConfig,
         classroomId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -220,41 +230,46 @@ object Classroom {
                 operationId = "classroomGetAClassroom",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
-     * retrieve. This operation is no longer available as of August 28, 2026.
+     * Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose
+     * assignments you want to retrieve. This operation is no longer available as of August
+     * 28, 2026.
      *
-     * > !WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
-     * information, see the \[GitHub Classroom sunset notice.
+     * > !WARNING] > **Closed notice:** This operation is no longer available as of August
+     * > 28, 2026. > For more information, see the \[GitHub Classroom sunset notice.
      *
      * @param classroomId The unique identifier of the classroom.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun classroomListAssignmentsForAClassroom(
         clientConfig: ClientConfig,
         classroomId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BasicError {
-        return classroomListAssignmentsForAClassroomWithRawResponse(clientConfig, classroomId, options).data
+        return classroomListAssignmentsForAClassroomWithRawResponse(
+                clientConfig,
+                classroomId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [classroomListAssignmentsForAClassroom], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [classroomListAssignmentsForAClassroom], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun classroomListAssignmentsForAClassroomWithRawResponse(
         clientConfig: ClientConfig,
         classroomId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BasicError> {
         return SdkClient.request<BasicError>(
             SdkClient.RequestSpec(
@@ -265,9 +280,8 @@ object Classroom {
                 operationId = "classroomListAssignmentsForAClassroom",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
-
 }

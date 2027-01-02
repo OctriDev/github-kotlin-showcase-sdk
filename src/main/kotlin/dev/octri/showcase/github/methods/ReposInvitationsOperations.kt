@@ -16,17 +16,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListInvitationsOperation {
     /**
-     * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-     * repository invitations.
+     * When authenticating as a user with admin rights to a repository, this endpoint will list all
+     * currently open repository invitations.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListInvitations(
         clientConfig: ClientConfig,
@@ -34,19 +33,30 @@ internal object ReposListInvitationsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryInvitation> {
-        return reposListInvitationsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListInvitationsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListInvitations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposListInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryInvitation>> {
         return SdkClient.request<List<RepositoryInvitation>>(
             SdkClient.RequestSpec(
@@ -54,25 +64,28 @@ internal object ReposListInvitationsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/invitations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListInvitations",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-     * repository invitations.
+     * When authenticating as a user with admin rights to a repository, this endpoint will list all
+     * currently open repository invitations.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListInvitationsPaginated(
         clientConfig: ClientConfig,
@@ -80,7 +93,7 @@ internal object ReposListInvitationsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryInvitation> =
         sdkItems(reposListInvitationsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -91,30 +104,29 @@ internal object ReposListInvitationsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListInvitations(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListInvitations(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposUpdateInvitationOperation {
     /**
-     * Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
-     * accepted values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation,
-     * including its repository, invitee, inviter, and permissions.
+     * Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's
+     * access level; accepted values are read, write, maintain, triage, and admin. A 200 response
+     * returns the updated invitation, including its repository, invitee, inviter, and permissions.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param invitationId The unique identifier of the invitation.
-     * @param permissions The permissions that the associated user will have on the
-     *   repository. Valid values are `read`, `write`, `maintain`, `triage`, and
-     *   `admin`.
+     * @param permissions The permissions that the associated user will have on the repository.
+     *   Valid values are `read`, `write`, `maintain`, `triage`, and `admin`.
      */
     suspend fun reposUpdateInvitation(
         clientConfig: ClientConfig,
@@ -122,19 +134,30 @@ internal object ReposUpdateInvitationOperation {
         repo: String,
         invitationId: Long,
         permissions: ReposUpdateInvitationPermissionsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryInvitation {
-        return reposUpdateInvitationWithRawResponse(clientConfig, owner, repo, invitationId, permissions, options).data
+        return reposUpdateInvitationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                invitationId,
+                permissions,
+                options,
+            )
+            .data
     }
 
-    /** [reposUpdateInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposUpdateInvitation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposUpdateInvitationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         invitationId: Long,
         permissions: ReposUpdateInvitationPermissionsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryInvitation> {
         return SdkClient.request<RepositoryInvitation>(
             SdkClient.RequestSpec(
@@ -145,7 +168,7 @@ internal object ReposUpdateInvitationOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("permissions" to SdkClient.omitIfNull(permissions)),
                 operationId = "reposUpdateInvitation",
-                options = options
+                options = options,
             )
         )
     }
@@ -153,14 +176,13 @@ internal object ReposUpdateInvitationOperation {
 
 internal object ReposDeleteInvitationOperation {
     /**
-     * Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
-     * identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains no
-     * response body.
+     * Deletes a repository invitation from a repository. Use the repository owner, repository name,
+     * and invitation identifier to select the invitation to remove. A 204 response confirms the
+     * invitation was deleted and contains no response body.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param invitationId The unique identifier of the invitation.
      */
     suspend fun reposDeleteInvitation(
@@ -168,18 +190,28 @@ internal object ReposDeleteInvitationOperation {
         owner: String,
         repo: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteInvitationWithRawResponse(clientConfig, owner, repo, invitationId, options).data
+        return reposDeleteInvitationWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                invitationId,
+                options,
+            )
+            .data
     }
 
-    /** [reposDeleteInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteInvitation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposDeleteInvitationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -190,7 +222,7 @@ internal object ReposDeleteInvitationOperation {
                 config = clientConfig,
                 operationId = "reposDeleteInvitation",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

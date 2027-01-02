@@ -36,11 +36,12 @@ import kotlinx.coroutines.flow.Flow
 
 class PullsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-     * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
-     * and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
-     * information, see "Media types." -…
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. This endpoint supports the following custom media types. For more information,
+     * see "Media types." -…
      */
     suspend fun list(
         owner: String,
@@ -52,7 +53,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestSimple> {
         return dev.octri.showcase.github.methods.Pulls.pullsList(
             clientConfig,
@@ -65,16 +66,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-     * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
-     * and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
-     * information, see "Media types." -…
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. This endpoint supports the following custom media types. For more information,
+     * see "Media types." -…
      */
     fun listPaginated(
         owner: String,
@@ -86,7 +88,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestSimple> {
         return dev.octri.showcase.github.methods.Pulls.pullsListPaginated(
             clientConfig,
@@ -99,16 +101,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-     * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
-     * and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
-     * information, see "Media types." -…
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. This endpoint supports the following custom media types. For more information,
+     * see "Media types." -…
      */
     fun listPages(
         owner: String,
@@ -120,7 +123,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestSimple>, PullRequestSimple>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListPages(
             clientConfig,
@@ -133,15 +136,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To open or
-     * update a pull request in a public repository, you must have write access to the head or the source branch. For
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. To open or update a pull request in a public
+     * repository, you must have write access to the head or the source branch. For
      * organization-owned repositories,…
      */
     suspend fun create(
@@ -155,7 +159,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         maintainerCanModify: Boolean? = null,
         draft: Boolean? = null,
         issue: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest {
         return dev.octri.showcase.github.methods.Pulls.pullsCreate(
             clientConfig,
@@ -169,20 +173,22 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             maintainerCanModify,
             draft,
             issue,
-            options
+            options,
         )
     }
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      *
-     * Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
-     * by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists review comments for all pull requests in a repository. By default, review comments are
+     * in ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     suspend fun listReviewCommentsForRepo(
         owner: String,
@@ -192,7 +198,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsForRepo(
             clientConfig,
@@ -203,20 +209,22 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      *
-     * Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
-     * by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists review comments for all pull requests in a repository. By default, review comments are
+     * in ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     fun listReviewCommentsForRepoPaginated(
         owner: String,
@@ -226,7 +234,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsForRepoPaginated(
             clientConfig,
@@ -237,20 +245,22 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
-     * `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
-     * body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
+     * Lists review comments across all pull requests in a repository, ordered by ID in ascending
+     * order by default. Use `sort`, `direction`, and `since` to control the results, and select a
+     * custom media type to receive the comment body as raw Markdown, plain text, rendered HTML, or
+     * all three. Use `page` and `per_page` to paginate the results.
      *
-     * Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
-     * by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists review comments for all pull requests in a repository. By default, review comments are
+     * in ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     fun listReviewCommentsForRepoPages(
         owner: String,
@@ -260,7 +270,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsForRepoPages(
             clientConfig,
@@ -271,45 +281,47 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Provides details for a specified review comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Provides details for a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun getReviewComment(
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return dev.octri.showcase.github.methods.Pulls.pullsGetReviewComment(
             clientConfig,
             owner,
             repo,
             commentId,
-            options
+            options,
         )
     }
 
     /**
-     * Edits the content of a specified review comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Edits the content of a specified review comment. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun updateReviewComment(
         owner: String,
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return dev.octri.showcase.github.methods.Pulls.pullsUpdateReviewComment(
             clientConfig,
@@ -317,14 +329,14 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
-     * repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a response
-     * body.
+     * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to
+     * identify the repository and `comment_id` to select the comment. A 204 response confirms
+     * deletion without returning a response body.
      *
      * Deletes a review comment.
      */
@@ -332,33 +344,46 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Pulls.pullsDeleteReviewComment(
             clientConfig,
             owner,
             repo,
             commentId,
-            options
+            options,
         )
     }
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. Lists
-     * details of a pull request by providing its number. When you get, create, or edit a pull request, GitHub creates a
-     * merge commit to test whether the…
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. Lists details of a pull request by providing its
+     * number. When you get, create, or edit a pull request, GitHub creates a merge commit to test
+     * whether the…
      */
-    suspend fun get(owner: String, repo: String, pullNumber: Long, options: RequestOptions? = null): PullRequest {
-        return dev.octri.showcase.github.methods.Pulls.pullsGet(clientConfig, owner, repo, pullNumber, options)
+    suspend fun get(
+        owner: String,
+        repo: String,
+        pullNumber: Long,
+        options: RequestOptions? = null,
+    ): PullRequest {
+        return dev.octri.showcase.github.methods.Pulls.pullsGet(
+            clientConfig,
+            owner,
+            repo,
+            pullNumber,
+            options,
+        )
     }
 
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To open or
-     * update a pull request in a public repository, you must have write access to the head or the source branch. For
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. To open or update a pull request in a public
+     * repository, you must have write access to the head or the source branch. For
      * organization-owned repositories,…
      */
     suspend fun update(
@@ -370,7 +395,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         state: PullsUpdateStateEnum? = null,
         base: String? = null,
         maintainerCanModify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest {
         return dev.octri.showcase.github.methods.Pulls.pullsUpdate(
             clientConfig,
@@ -382,16 +407,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             state,
             base,
             maintainerCanModify,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     suspend fun listReviewComments(
         owner: String,
@@ -402,7 +428,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewComments(
             clientConfig,
@@ -414,16 +440,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     fun listReviewCommentsPaginated(
         owner: String,
@@ -434,7 +461,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsPaginated(
             clientConfig,
@@ -446,16 +473,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all review comments for a specified pull request. By default, review comments are in ascending order by ID.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+     * Lists all review comments for a specified pull request. By default, review comments are in
+     * ascending order by ID. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only…
      */
     fun listReviewCommentsPages(
         owner: String,
@@ -466,7 +494,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReviewComment>, PullRequestReviewComment>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsPages(
             clientConfig,
@@ -478,16 +506,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
-     * timeline, see "Create an issue comment." If your comment applies to more than one line in the pull request diff,
-     * you should use the parameters `line`, `side`, and optionally `start_line` and `start_side` in your request. The
-     * `position` parameter is closing down. If you use `position`, the `line`, `side`, `start_line`, and `start_side`
-     * parameters are not required. This…
+     * Creates a review comment on the diff of a specified pull request. To add a regular comment to
+     * a pull request timeline, see "Create an issue comment." If your comment applies to more than
+     * one line in the pull request diff, you should use the parameters `line`, `side`, and
+     * optionally `start_line` and `start_side` in your request. The `position` parameter is closing
+     * down. If you use `position`, the `line`, `side`, `start_line`, and `start_side` parameters
+     * are not required. This…
      */
     suspend fun createReviewComment(
         owner: String,
@@ -503,7 +532,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         startSide: PullsCreateReviewCommentStartSideEnum? = null,
         inReplyTo: Long? = null,
         subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return dev.octri.showcase.github.methods.Pulls.pullsCreateReviewComment(
             clientConfig,
@@ -520,16 +549,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             startSide,
             inReplyTo,
             subjectType,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
-     * comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
-     * Replies to replies are not supported. This endpoint triggers notifications. Creating content too quickly using
-     * this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and
-     * "Best practices for using the REST API."…
+     * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID
+     * of the review comment you are replying to. This must be the ID of a _top-level review
+     * comment_, not a reply to that comment. Replies to replies are not supported. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."…
      */
     suspend fun createReplyForReviewComment(
         owner: String,
@@ -537,7 +567,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewComment {
         return dev.octri.showcase.github.methods.Pulls.pullsCreateReplyForReviewComment(
             clientConfig,
@@ -546,15 +576,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             commentId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-     * than 250 commits, use the List commits endpoint. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the List commits endpoint. This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     suspend fun listCommits(
@@ -563,7 +594,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Commit> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommits(
             clientConfig,
@@ -572,15 +603,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-     * than 250 commits, use the List commits endpoint. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the List commits endpoint. This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     fun listCommitsPaginated(
@@ -589,7 +621,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommitsPaginated(
             clientConfig,
@@ -598,15 +630,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-     * than 250 commits, use the List commits endpoint. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull
+     * requests with more than 250 commits, use the List commits endpoint. This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     fun listCommitsPages(
@@ -615,7 +648,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Commit>, Commit>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommitsPages(
             clientConfig,
@@ -624,15 +657,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The paginated
-     * response returns 30 files per page by default. This endpoint supports the following custom media types. For more
-     * information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000
+     * files. The paginated response returns 30 files per page by default. This endpoint supports
+     * the following custom media types. For more information, see "\[Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     suspend fun listFiles(
@@ -641,7 +675,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DiffEntry> {
         return dev.octri.showcase.github.methods.Pulls.pullsListFiles(
             clientConfig,
@@ -650,15 +684,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The paginated
-     * response returns 30 files per page by default. This endpoint supports the following custom media types. For more
-     * information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000
+     * files. The paginated response returns 30 files per page by default. This endpoint supports
+     * the following custom media types. For more information, see "\[Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     fun listFilesPaginated(
@@ -667,7 +702,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DiffEntry> {
         return dev.octri.showcase.github.methods.Pulls.pullsListFilesPaginated(
             clientConfig,
@@ -676,15 +711,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The paginated
-     * response returns 30 files per page by default. This endpoint supports the following custom media types. For more
-     * information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
-     * Response will include `body`. This is the default if you do not pass any specific media type. -
+     * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000
+     * files. The paginated response returns 30 files per page by default. This endpoint supports
+     * the following custom media types. For more information, see "\[Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
      * **`application/vnd.github.text+json`**: Returns a…
      */
     fun listFilesPages(
@@ -693,7 +729,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<DiffEntry>, DiffEntry>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListFilesPages(
             clientConfig,
@@ -702,29 +738,36 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
-     * or not the pull request has been merged; the response body is empty.
+     * Checks if a pull request has been merged into the base branch. The HTTP status of the
+     * response indicates whether or not the pull request has been merged; the response body is
+     * empty.
      */
-    suspend fun checkIfMerged(owner: String, repo: String, pullNumber: Long, options: RequestOptions? = null): Unit {
+    suspend fun checkIfMerged(
+        owner: String,
+        repo: String,
+        pullNumber: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Pulls.pullsCheckIfMerged(
             clientConfig,
             owner,
             repo,
             pullNumber,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does not support stacked pull
-     * requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
-     * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-     * information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does not
+     * > support stacked pull requests or merging with a merge queue. Merges a pull request into the
+     * > base branch. This endpoint triggers notifications. Creating content too quickly using this
+     * > endpoint may result in secondary rate limiting. For more information, see "Rate limits for
+     * > the API" and "Best practices for using the REST API."
      */
     suspend fun merge(
         owner: String,
@@ -734,7 +777,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         commitMessage: String? = null,
         sha: String? = null,
         mergeMethod: PullsMergeMergeMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeResult {
         return dev.octri.showcase.github.methods.Pulls.pullsMerge(
             clientConfig,
@@ -745,16 +788,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             commitMessage,
             sha,
             mergeMethod,
-            options
+            options,
         )
     }
 
     /**
-     * Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
-     * allows certain types of errors to be retried and reduces the risk of timeouts for complex merges. This is the
-     * required API for merging stacked pull requests. For a stacked pull request, the operation includes all open
-     * downstack pull requests. A new asynchronous merge request returns a `202` response with a UUID that can be used
-     * to fetch the result of the merge. If…
+     * Merges a pull request into the base branch in the background or adds it to a merge queue.
+     * Background processing allows certain types of errors to be retried and reduces the risk of
+     * timeouts for complex merges. This is the required API for merging stacked pull requests. For
+     * a stacked pull request, the operation includes all open downstack pull requests. A new
+     * asynchronous merge request returns a `202` response with a UUID that can be used to fetch the
+     * result of the merge. If…
      */
     suspend fun mergeAsync(
         owner: String,
@@ -766,7 +810,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
         mergeAction: PullsMergeAsyncMergeActionEnum? = null,
         bypassRules: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult {
         return dev.octri.showcase.github.methods.Pulls.pullsMergeAsync(
             clientConfig,
@@ -779,23 +823,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             mergeMethod,
             mergeAction,
             bypassRules,
-            options
+            options,
         )
     }
 
     /**
-     * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
-     * merge was requested. While the request's status is `pending`, the response includes the UUID, merge method, merge
-     * action, and expected head SHA of the request. Once the asynchronous request completes, its status is one of: -
-     * `merged`: The pull request was merged into the base branch. The response includes the merge commit OID. -
-     * `enqueued`: The pull request was…
+     * Fetches the current result of an asynchronous merge request, identified by the UUID that was
+     * returned when the merge was requested. While the request's status is `pending`, the response
+     * includes the UUID, merge method, merge action, and expected head SHA of the request. Once the
+     * asynchronous request completes, its status is one of: - `merged`: The pull request was merged
+     * into the base branch. The response includes the merge commit OID. - `enqueued`: The pull
+     * request was…
      */
     suspend fun getMergeAsyncResult(
         owner: String,
         repo: String,
         pullNumber: Long,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult {
         return dev.octri.showcase.github.methods.Pulls.pullsGetMergeAsyncResult(
             clientConfig,
@@ -803,34 +848,35 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             pullNumber,
             uuid,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-     * they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews for
-     * a pull request operation.
+     * Gets the users or teams whose review is requested for a pull request. Once a requested
+     * reviewer submits a review, they are no longer considered a requested reviewer. Their review
+     * will instead be returned by the List reviews for a pull request operation.
      */
     suspend fun listRequestedReviewers(
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewRequest {
         return dev.octri.showcase.github.methods.Pulls.pullsListRequestedReviewers(
             clientConfig,
             owner,
             repo,
             pullNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "Rate limits for the API" and "Best practices for using the REST API."
+     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."
      */
     suspend fun requestReviewers(
         owner: String,
@@ -838,7 +884,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return dev.octri.showcase.github.methods.Pulls.pullsRequestReviewers(
             clientConfig,
@@ -847,20 +893,18 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             reviewers,
             teamReviewers,
-            options
+            options,
         )
     }
 
-    /**
-     * Removes review requests from a pull request for a given set of users and/or teams.
-     */
+    /** Removes review requests from a pull request for a given set of users and/or teams. */
     suspend fun removeRequestedReviewers(
         owner: String,
         repo: String,
         pullNumber: Long,
         reviewers: List<String>,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return dev.octri.showcase.github.methods.Pulls.pullsRemoveRequestedReviewers(
             clientConfig,
@@ -869,14 +913,15 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             reviewers,
             teamReviewers,
-            options
+            options,
         )
     }
 
     /**
-     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
-     * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-     * information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."
      */
     suspend fun rerequestReviewers(
         owner: String,
@@ -884,7 +929,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return dev.octri.showcase.github.methods.Pulls.pullsRerequestReviewers(
             clientConfig,
@@ -893,16 +938,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             reviewers,
             teamReviewers,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text
+     * only representation of the…
      */
     suspend fun listReviews(
         owner: String,
@@ -910,7 +956,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestReview> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviews(
             clientConfig,
@@ -919,16 +965,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text
+     * only representation of the…
      */
     fun listReviewsPaginated(
         owner: String,
@@ -936,7 +983,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestReview> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewsPaginated(
             clientConfig,
@@ -945,16 +992,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+     * Lists all reviews for a specified pull request. The list of reviews returns in chronological
+     * order. This endpoint supports the following custom media types. For more information, see
+     * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text
+     * only representation of the…
      */
     fun listReviewsPages(
         owner: String,
@@ -962,7 +1010,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestReview>, PullRequestReview>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListReviewsPages(
             clientConfig,
@@ -971,16 +1019,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a review on a specified pull request. This endpoint triggers notifications. Creating content too quickly
-     * using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API"
-     * and "Best practices for using the REST API." Pull request reviews created in the `PENDING` state are not
-     * submitted and therefore do not include the `submitted_at` property in the response. To create a pending review
-     * for a pull request, leave the `event`…
+     * Creates a review on a specified pull request. This endpoint triggers notifications. Creating
+     * content too quickly using this endpoint may result in secondary rate limiting. For more
+     * information, see "Rate limits for the API" and "Best practices for using the REST API." Pull
+     * request reviews created in the `PENDING` state are not submitted and therefore do not include
+     * the `submitted_at` property in the response. To create a pending review for a pull request,
+     * leave the `event`…
      */
     suspend fun createReview(
         owner: String,
@@ -989,8 +1038,9 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         commitId: String? = null,
         body: String? = null,
         event: PullsCreateReviewEventEnum? = null,
-        comments: List<dev.octri.showcase.github.methods.Pulls.PullsCreateReviewCommentsItem>? = null,
-        options: RequestOptions? = null
+        comments: List<dev.octri.showcase.github.methods.Pulls.PullsCreateReviewCommentsItem>? =
+            null,
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsCreateReview(
             clientConfig,
@@ -1001,23 +1051,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             body,
             event,
             comments,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-     * body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Retrieves a pull request review by its ID. This endpoint supports the following custom media
+     * types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun getReview(
         owner: String,
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsGetReview(
             clientConfig,
@@ -1025,16 +1076,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             pullNumber,
             reviewId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the contents of a specified review summary comment. This endpoint supports the following custom media
-     * types. For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns
-     * the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
-     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-     * body. Response will include…
+     * Updates the contents of a specified review summary comment. This endpoint supports the
+     * following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include…
      */
     suspend fun updateReview(
         owner: String,
@@ -1042,7 +1094,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullNumber: Long,
         reviewId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsUpdateReview(
             clientConfig,
@@ -1051,23 +1103,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber,
             reviewId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+     * Deletes a pull request review that has not been submitted. Submitted reviews cannot be
+     * deleted. This endpoint supports the following custom media types. For more information, see
+     * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+     * markdown body. Response will include `body`. This is the default if you do not pass any
+     * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text
+     * only representation of the…
      */
     suspend fun deletePendingReview(
         owner: String,
         repo: String,
         pullNumber: Long,
         reviewId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsDeletePendingReview(
             clientConfig,
@@ -1075,16 +1128,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             pullNumber,
             reviewId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun listCommentsForReview(
         owner: String,
@@ -1093,7 +1147,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommentsForReview(
             clientConfig,
@@ -1103,16 +1157,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     fun listCommentsForReviewPaginated(
         owner: String,
@@ -1121,7 +1176,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReviewComment> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommentsForReviewPaginated(
             clientConfig,
@@ -1131,16 +1186,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists comments for a specific pull request review. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     fun listCommentsForReviewPages(
         owner: String,
@@ -1149,7 +1205,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         reviewId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<ReviewComment>, ReviewComment>> {
         return dev.octri.showcase.github.methods.Pulls.pullsListCommentsForReviewPages(
             clientConfig,
@@ -1159,21 +1215,22 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
-     * `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or
-     * be included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed
-     * review.
+     * Submits a dismissal for a specified review on a pull request in a repository. Provide the
+     * required `message`; `event` can only be `DISMISS` and is optional. For protected branches,
+     * you must be a repository administrator or be included in the people or teams allowed to
+     * dismiss reviews; a successful response returns the dismissed review.
      *
-     * Dismisses a specified review on a pull request. > !NOTE] > To dismiss a pull request review on a \[protected
-     * branch, you must be a repository administrator or be included in the list of people or teams who can dismiss pull
-     * request reviews. This endpoint supports the following custom media types. For more information, see "Media
-     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will
-     * include `body`. This is the default if you…
+     * Dismisses a specified review on a pull request. > !NOTE] > To dismiss a pull request review
+     * on a \[protected branch, you must be a repository administrator or be included in the list of
+     * people or teams who can dismiss pull request reviews. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you…
      */
     suspend fun dismissReview(
         owner: String,
@@ -1182,7 +1239,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         reviewId: Long,
         message: String,
         event: PullsDismissReviewEventEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsDismissReview(
             clientConfig,
@@ -1192,15 +1249,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId,
             message,
             event,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a pending review for a pull request. For more information about creating a pending review for a pull
-     * request, see "Create a review for a pull request." This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -…
+     * Submits a pending review for a pull request. For more information about creating a pending
+     * review for a pull request, see "Create a review for a pull request." This endpoint supports
+     * the following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -…
      */
     suspend fun submitReview(
         owner: String,
@@ -1209,7 +1267,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         reviewId: Long,
         event: PullsSubmitReviewEventEnum,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReview {
         return dev.octri.showcase.github.methods.Pulls.pullsSubmitReview(
             clientConfig,
@@ -1219,21 +1277,21 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId,
             event,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the
-     * pull request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write
-     * the contents of the head repository.
+     * Updates the pull request branch with the latest upstream changes by merging HEAD from the
+     * base branch into the pull request branch. Note: If making a request on behalf of a GitHub App
+     * you must also have permissions to write the contents of the head repository.
      */
     suspend fun updateBranch(
         owner: String,
         repo: String,
         pullNumber: Long,
         expectedHeadSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Pulls.PullsUpdateBranchResponse {
         return dev.octri.showcase.github.methods.Pulls.pullsUpdateBranch(
             clientConfig,
@@ -1241,13 +1299,13 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             pullNumber,
             expectedHeadSha,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      *
      * Lists pull request stacks in a repository.
      */
@@ -1257,7 +1315,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestStackMinimal> {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksList(
             clientConfig,
@@ -1266,13 +1324,13 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullRequest,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      *
      * Lists pull request stacks in a repository.
      */
@@ -1282,7 +1340,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestStackMinimal> {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksListPaginated(
             clientConfig,
@@ -1291,13 +1349,13 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullRequest,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      *
      * Lists pull request stacks in a repository.
      */
@@ -1307,7 +1365,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestStackMinimal>, PullRequestStackMinimal>> {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksListPages(
             clientConfig,
@@ -1316,58 +1374,57 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullRequest,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
-     * the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
+     * Creates a stack from an ordered list of pull request numbers. Provide the pull request
+     * numbers from the bottom of the stack to the top. Each pull request's base ref must match the
+     * previous pull request's head ref.
      */
     suspend fun requestStacksCreate(
         owner: String,
         repo: String,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Pulls.PullRequestStacksCreateResponse {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksCreate(
             clientConfig,
             owner,
             repo,
             pullRequests,
-            options
+            options,
         )
     }
 
-    /**
-     * Gets a pull request stack by providing its stack number.
-     */
+    /** Gets a pull request stack by providing its stack number. */
     suspend fun requestStacksGet(
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Pulls.PullRequestStacksGetResponse {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksGet(
             clientConfig,
             owner,
             repo,
             stackNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
-     * you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
-     * current top pull request's head ref.
+     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide
+     * only the pull requests you want to add, from the current top of the stack upward. The first
+     * new pull request's base ref must match the current top pull request's head ref.
      */
     suspend fun requestStacksAdd(
         owner: String,
         repo: String,
         stackNumber: Long,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Pulls.PullRequestStacksAddResponse {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksAdd(
             clientConfig,
@@ -1375,41 +1432,48 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             repo,
             stackNumber,
             pullRequests,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that
-     * are queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned
-     * with a `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
+     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for
+     * example, those that are queued for merge) are left in place. When pull requests remain in the
+     * stack, the updated stack is returned with a `200`. When no pull requests remain, the stack is
+     * dissolved and a `204` is returned.
      */
     suspend fun requestStacksUnstack(
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Pulls.PullRequestStacksUnstackResponse {
         return dev.octri.showcase.github.methods.Pulls.pullRequestStacksUnstack(
             clientConfig,
             owner,
             repo,
             stackNumber,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [PullsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [PullsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-         * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in
-         * public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see
-         * GitHub's products in the GitHub Help documentation. This endpoint supports the following custom media types.
-         * For more information, see "Media types." -…
+         * Lists pull requests in a specified repository. Draft pull requests are available in
+         * public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and
+         * legacy per-repository billing plans, and in public and private repositories with GitHub
+         * Team and GitHub Enterprise Cloud. For more information, see GitHub's products in the
+         * GitHub Help documentation. This endpoint supports the following custom media types. For
+         * more information, see "Media types." -…
          */
         suspend fun list(
             owner: String,
@@ -1421,7 +1485,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             direction: PullsListDirection? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestSimple>> {
             return dev.octri.showcase.github.methods.Pulls.pullsListWithRawResponse(
                 clientConfig,
@@ -1434,16 +1498,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 direction,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team
-         * and GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To
-         * open or update a pull request in a public repository, you must have write access to the head or the source
-         * branch. For organization-owned repositories,…
+         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and
+         * private repositories with GitHub Team and GitHub Enterprise Cloud. For more information,
+         * see GitHub's products in the GitHub Help documentation. To open or update a pull request
+         * in a public repository, you must have write access to the head or the source branch. For
+         * organization-owned repositories,…
          */
         suspend fun create(
             owner: String,
@@ -1456,7 +1521,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             maintainerCanModify: Boolean? = null,
             draft: Boolean? = null,
             issue: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequest> {
             return dev.octri.showcase.github.methods.Pulls.pullsCreateWithRawResponse(
                 clientConfig,
@@ -1470,21 +1535,22 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 maintainerCanModify,
                 draft,
                 issue,
-                options
+                options,
             )
         }
 
         /**
-         * Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default.
-         * Use `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the
-         * comment body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate
-         * the results.
+         * Lists review comments across all pull requests in a repository, ordered by ID in
+         * ascending order by default. Use `sort`, `direction`, and `since` to control the results,
+         * and select a custom media type to receive the comment body as raw Markdown, plain text,
+         * rendered HTML, or all three. Use `page` and `per_page` to paginate the results.
          *
-         * Lists review comments for all pull requests in a repository. By default, review comments are in ascending
-         * order by ID. This endpoint supports the following custom media types. For more information, see "Media
-         * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will
-         * include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+         * Lists review comments for all pull requests in a repository. By default, review comments
+         * are in ascending order by ID. This endpoint supports the following custom media types.
+         * For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
          */
         suspend fun listReviewCommentsForRepo(
             owner: String,
@@ -1494,56 +1560,59 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestReviewComment>> {
-            return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                sort,
-                direction,
-                since,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Pulls
+                .pullsListReviewCommentsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    sort,
+                    direction,
+                    since,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Provides details for a specified review comment. This endpoint supports the following custom media types. For
-         * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-         * body. Response will include `body_text`. -…
+         * Provides details for a specified review comment. This endpoint supports the following
+         * custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun getReviewComment(
             owner: String,
             repo: String,
             commentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReviewComment> {
             return dev.octri.showcase.github.methods.Pulls.pullsGetReviewCommentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * Edits the content of a specified review comment. This endpoint supports the following custom media types. For
-         * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-         * body. Response will include `body_text`. -…
+         * Edits the content of a specified review comment. This endpoint supports the following
+         * custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun updateReviewComment(
             owner: String,
             repo: String,
             commentId: Long,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReviewComment> {
             return dev.octri.showcase.github.methods.Pulls.pullsUpdateReviewCommentWithRawResponse(
                 clientConfig,
@@ -1551,14 +1620,14 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 commentId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
-         * repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a
-         * response body.
+         * Deletes a review comment from a pull request in a repository. Supply `owner` and `repo`
+         * to identify the repository and `comment_id` to select the comment. A 204 response
+         * confirms deletion without returning a response body.
          *
          * Deletes a review comment.
          */
@@ -1566,45 +1635,47 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             commentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Pulls.pullsDeleteReviewCommentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team
-         * and GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation.
-         * Lists details of a pull request by providing its number. When you get, create, or edit a pull request, GitHub
-         * creates a merge commit to test whether the…
+         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and
+         * private repositories with GitHub Team and GitHub Enterprise Cloud. For more information,
+         * see GitHub's products in the GitHub Help documentation. Lists details of a pull request
+         * by providing its number. When you get, create, or edit a pull request, GitHub creates a
+         * merge commit to test whether the…
          */
         suspend fun get(
             owner: String,
             repo: String,
             pullNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequest> {
             return dev.octri.showcase.github.methods.Pulls.pullsGetWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 pullNumber,
-                options
+                options,
             )
         }
 
         /**
-         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team
-         * and GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To
-         * open or update a pull request in a public repository, you must have write access to the head or the source
-         * branch. For organization-owned repositories,…
+         * Draft pull requests are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and
+         * private repositories with GitHub Team and GitHub Enterprise Cloud. For more information,
+         * see GitHub's products in the GitHub Help documentation. To open or update a pull request
+         * in a public repository, you must have write access to the head or the source branch. For
+         * organization-owned repositories,…
          */
         suspend fun update(
             owner: String,
@@ -1615,7 +1686,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             state: PullsUpdateStateEnum? = null,
             base: String? = null,
             maintainerCanModify: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequest> {
             return dev.octri.showcase.github.methods.Pulls.pullsUpdateWithRawResponse(
                 clientConfig,
@@ -1627,16 +1698,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 state,
                 base,
                 maintainerCanModify,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all review comments for a specified pull request. By default, review comments are in ascending order by
-         * ID. This endpoint supports the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-         * `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
+         * Lists all review comments for a specified pull request. By default, review comments are
+         * in ascending order by ID. This endpoint supports the following custom media types. For
+         * more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only…
          */
         suspend fun listReviewComments(
             owner: String,
@@ -1647,7 +1719,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestReviewComment>> {
             return dev.octri.showcase.github.methods.Pulls.pullsListReviewCommentsWithRawResponse(
                 clientConfig,
@@ -1659,16 +1731,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a review comment on the diff of a specified pull request. To add a regular comment to a pull request
-         * timeline, see "Create an issue comment." If your comment applies to more than one line in the pull request
-         * diff, you should use the parameters `line`, `side`, and optionally `start_line` and `start_side` in your
-         * request. The `position` parameter is closing down. If you use `position`, the `line`, `side`, `start_line`,
-         * and `start_side` parameters are not required. This…
+         * Creates a review comment on the diff of a specified pull request. To add a regular
+         * comment to a pull request timeline, see "Create an issue comment." If your comment
+         * applies to more than one line in the pull request diff, you should use the parameters
+         * `line`, `side`, and optionally `start_line` and `start_side` in your request. The
+         * `position` parameter is closing down. If you use `position`, the `line`, `side`,
+         * `start_line`, and `start_side` parameters are not required. This…
          */
         suspend fun createReviewComment(
             owner: String,
@@ -1684,7 +1757,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             startSide: PullsCreateReviewCommentStartSideEnum? = null,
             inReplyTo: Long? = null,
             subjectType: PullsCreateReviewCommentSubjectTypeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReviewComment> {
             return dev.octri.showcase.github.methods.Pulls.pullsCreateReviewCommentWithRawResponse(
                 clientConfig,
@@ -1701,16 +1774,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 startSide,
                 inReplyTo,
                 subjectType,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
-         * comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that
-         * comment. Replies to replies are not supported. This endpoint triggers notifications. Creating content too
-         * quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for
-         * the API" and "Best practices for using the REST API."…
+         * Creates a reply to a review comment for a pull request. For the `comment_id`, provide the
+         * ID of the review comment you are replying to. This must be the ID of a _top-level review
+         * comment_, not a reply to that comment. Replies to replies are not supported. This
+         * endpoint triggers notifications. Creating content too quickly using this endpoint may
+         * result in secondary rate limiting. For more information, see "Rate limits for the API"
+         * and "Best practices for using the REST API."…
          */
         suspend fun createReplyForReviewComment(
             owner: String,
@@ -1718,24 +1792,26 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             commentId: Long,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReviewComment> {
-            return dev.octri.showcase.github.methods.Pulls.pullsCreateReplyForReviewCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pullNumber,
-                commentId,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Pulls
+                .pullsCreateReplyForReviewCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    commentId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with
-         * more than 250 commits, use the List commits endpoint. This endpoint supports the following custom media
-         * types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+         * Lists a maximum of 250 commits for a pull request. To receive a complete commit list for
+         * pull requests with more than 250 commits, use the List commits endpoint. This endpoint
+         * supports the following custom media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will
+         * include `body`. This is the default if you do not pass any specific media type. -
          * **`application/vnd.github.text+json`**: Returns a…
          */
         suspend fun listCommits(
@@ -1744,7 +1820,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Commit>> {
             return dev.octri.showcase.github.methods.Pulls.pullsListCommitsWithRawResponse(
                 clientConfig,
@@ -1753,15 +1829,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of 3000 files. The
-         * paginated response returns 30 files per page by default. This endpoint supports the following custom media
-         * types. For more information, see "\[Media types." - **`application/vnd.github.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+         * Lists the files in a specified pull request. > !NOTE] > Responses include a maximum of
+         * 3000 files. The paginated response returns 30 files per page by default. This endpoint
+         * supports the following custom media types. For more information, see "\[Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will
+         * include `body`. This is the default if you do not pass any specific media type. -
          * **`application/vnd.github.text+json`**: Returns a…
          */
         suspend fun listFiles(
@@ -1770,7 +1847,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DiffEntry>> {
             return dev.octri.showcase.github.methods.Pulls.pullsListFilesWithRawResponse(
                 clientConfig,
@@ -1779,34 +1856,36 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates
-         * whether or not the pull request has been merged; the response body is empty.
+         * Checks if a pull request has been merged into the base branch. The HTTP status of the
+         * response indicates whether or not the pull request has been merged; the response body is
+         * empty.
          */
         suspend fun checkIfMerged(
             owner: String,
             repo: String,
             pullNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Pulls.pullsCheckIfMergedWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 pullNumber,
-                options
+                options,
             )
         }
 
         /**
-         * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does not support stacked
-         * pull requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint
-         * triggers notifications. Creating content too quickly using this endpoint may result in secondary rate
-         * limiting. For more information, see "Rate limits for the API" and "Best practices for using the REST API."
+         * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does
+         * > not support stacked pull requests or merging with a merge queue. Merges a pull request
+         * > into the base branch. This endpoint triggers notifications. Creating content too
+         * > quickly using this endpoint may result in secondary rate limiting. For more
+         * > information, see "Rate limits for the API" and "Best practices for using the REST API."
          */
         suspend fun merge(
             owner: String,
@@ -1816,7 +1895,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             commitMessage: String? = null,
             sha: String? = null,
             mergeMethod: PullsMergeMergeMethodEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestMergeResult> {
             return dev.octri.showcase.github.methods.Pulls.pullsMergeWithRawResponse(
                 clientConfig,
@@ -1827,16 +1906,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 commitMessage,
                 sha,
                 mergeMethod,
-                options
+                options,
             )
         }
 
         /**
-         * Merges a pull request into the base branch in the background or adds it to a merge queue. Background
-         * processing allows certain types of errors to be retried and reduces the risk of timeouts for complex merges.
-         * This is the required API for merging stacked pull requests. For a stacked pull request, the operation
-         * includes all open downstack pull requests. A new asynchronous merge request returns a `202` response with a
-         * UUID that can be used to fetch the result of the merge. If…
+         * Merges a pull request into the base branch in the background or adds it to a merge queue.
+         * Background processing allows certain types of errors to be retried and reduces the risk
+         * of timeouts for complex merges. This is the required API for merging stacked pull
+         * requests. For a stacked pull request, the operation includes all open downstack pull
+         * requests. A new asynchronous merge request returns a `202` response with a UUID that can
+         * be used to fetch the result of the merge. If…
          */
         suspend fun mergeAsync(
             owner: String,
@@ -1848,7 +1928,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
             mergeAction: PullsMergeAsyncMergeActionEnum? = null,
             bypassRules: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestMergeAsyncResult> {
             return dev.octri.showcase.github.methods.Pulls.pullsMergeAsyncWithRawResponse(
                 clientConfig,
@@ -1861,23 +1941,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 mergeMethod,
                 mergeAction,
                 bypassRules,
-                options
+                options,
             )
         }
 
         /**
-         * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when
-         * the merge was requested. While the request's status is `pending`, the response includes the UUID, merge
-         * method, merge action, and expected head SHA of the request. Once the asynchronous request completes, its
-         * status is one of: - `merged`: The pull request was merged into the base branch. The response includes the
-         * merge commit OID. - `enqueued`: The pull request was…
+         * Fetches the current result of an asynchronous merge request, identified by the UUID that
+         * was returned when the merge was requested. While the request's status is `pending`, the
+         * response includes the UUID, merge method, merge action, and expected head SHA of the
+         * request. Once the asynchronous request completes, its status is one of: - `merged`: The
+         * pull request was merged into the base branch. The response includes the merge commit
+         * OID. - `enqueued`: The pull request was…
          */
         suspend fun getMergeAsyncResult(
             owner: String,
             repo: String,
             pullNumber: Long,
             uuid: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestMergeAsyncResult> {
             return dev.octri.showcase.github.methods.Pulls.pullsGetMergeAsyncResultWithRawResponse(
                 clientConfig,
@@ -1885,34 +1966,36 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 pullNumber,
                 uuid,
-                options
+                options,
             )
         }
 
         /**
-         * Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a
-         * review, they are no longer considered a requested reviewer. Their review will instead be returned by the List
-         * reviews for a pull request operation.
+         * Gets the users or teams whose review is requested for a pull request. Once a requested
+         * reviewer submits a review, they are no longer considered a requested reviewer. Their
+         * review will instead be returned by the List reviews for a pull request operation.
          */
         suspend fun listRequestedReviewers(
             owner: String,
             repo: String,
             pullNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReviewRequest> {
-            return dev.octri.showcase.github.methods.Pulls.pullsListRequestedReviewersWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pullNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.Pulls
+                .pullsListRequestedReviewersWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    options,
+                )
         }
 
         /**
-         * Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
-         * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For
-         * more information, see "Rate limits for the API" and "Best practices for using the REST API."
+         * Requests reviews for a pull request from a given set of users and/or teams. This endpoint
+         * triggers notifications. Creating content too quickly using this endpoint may result in
+         * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+         * practices for using the REST API."
          */
         suspend fun requestReviewers(
             owner: String,
@@ -1920,7 +2003,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             reviewers: List<String>? = null,
             teamReviewers: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestSimple> {
             return dev.octri.showcase.github.methods.Pulls.pullsRequestReviewersWithRawResponse(
                 clientConfig,
@@ -1929,36 +2012,36 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 reviewers,
                 teamReviewers,
-                options
+                options,
             )
         }
 
-        /**
-         * Removes review requests from a pull request for a given set of users and/or teams.
-         */
+        /** Removes review requests from a pull request for a given set of users and/or teams. */
         suspend fun removeRequestedReviewers(
             owner: String,
             repo: String,
             pullNumber: Long,
             reviewers: List<String>,
             teamReviewers: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestSimple> {
-            return dev.octri.showcase.github.methods.Pulls.pullsRemoveRequestedReviewersWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pullNumber,
-                reviewers,
-                teamReviewers,
-                options
-            )
+            return dev.octri.showcase.github.methods.Pulls
+                .pullsRemoveRequestedReviewersWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    reviewers,
+                    teamReviewers,
+                    options,
+                )
         }
 
         /**
-         * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
-         * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For
-         * more information, see "Rate limits for the API" and "Best practices for using the REST API."
+         * Rerequests reviews for a pull request from a given set of users and/or teams. This
+         * endpoint triggers notifications. Creating content too quickly using this endpoint may
+         * result in secondary rate limiting. For more information, see "Rate limits for the API"
+         * and "Best practices for using the REST API."
          */
         suspend fun rerequestReviewers(
             owner: String,
@@ -1966,7 +2049,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             reviewers: List<String>? = null,
             teamReviewers: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestSimple> {
             return dev.octri.showcase.github.methods.Pulls.pullsRerequestReviewersWithRawResponse(
                 clientConfig,
@@ -1975,16 +2058,18 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 reviewers,
                 teamReviewers,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This
-         * endpoint supports the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-         * `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+         * Lists all reviews for a specified pull request. The list of reviews returns in
+         * chronological order. This endpoint supports the following custom media types. For more
+         * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+         * Returns the raw markdown body. Response will include `body`. This is the default if you
+         * do not pass any specific media type. -
+         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation
+         * of the…
          */
         suspend fun listReviews(
             owner: String,
@@ -1992,7 +2077,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestReview>> {
             return dev.octri.showcase.github.methods.Pulls.pullsListReviewsWithRawResponse(
                 clientConfig,
@@ -2001,15 +2086,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a review on a specified pull request. This endpoint triggers notifications. Creating content too
-         * quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for
-         * the API" and "Best practices for using the REST API." Pull request reviews created in the `PENDING` state are
-         * not submitted and therefore do not include the `submitted_at` property in the response. To create a pending
+         * Creates a review on a specified pull request. This endpoint triggers notifications.
+         * Creating content too quickly using this endpoint may result in secondary rate limiting.
+         * For more information, see "Rate limits for the API" and "Best practices for using the
+         * REST API." Pull request reviews created in the `PENDING` state are not submitted and
+         * therefore do not include the `submitted_at` property in the response. To create a pending
          * review for a pull request, leave the `event`…
          */
         suspend fun createReview(
@@ -2019,8 +2105,9 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             commitId: String? = null,
             body: String? = null,
             event: PullsCreateReviewEventEnum? = null,
-            comments: List<dev.octri.showcase.github.methods.Pulls.PullsCreateReviewCommentsItem>? = null,
-            options: RequestOptions? = null
+            comments: List<dev.octri.showcase.github.methods.Pulls.PullsCreateReviewCommentsItem>? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsCreateReviewWithRawResponse(
                 clientConfig,
@@ -2031,23 +2118,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 body,
                 event,
                 comments,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-         * body. Response will include `body_text`. -…
+         * Retrieves a pull request review by its ID. This endpoint supports the following custom
+         * media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun getReview(
             owner: String,
             repo: String,
             pullNumber: Long,
             reviewId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsGetReviewWithRawResponse(
                 clientConfig,
@@ -2055,15 +2143,16 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 pullNumber,
                 reviewId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the contents of a specified review summary comment. This endpoint supports the following custom media
-         * types. For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
-         * Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any
-         * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * Updates the contents of a specified review summary comment. This endpoint supports the
+         * following custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
          * representation of the markdown body. Response will include…
          */
         suspend fun updateReview(
@@ -2072,7 +2161,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullNumber: Long,
             reviewId: Long,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsUpdateReviewWithRawResponse(
                 clientConfig,
@@ -2081,23 +2170,24 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullNumber,
                 reviewId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
-         * supports the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-         * `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the…
+         * Deletes a pull request review that has not been submitted. Submitted reviews cannot be
+         * deleted. This endpoint supports the following custom media types. For more information,
+         * see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+         * markdown body. Response will include `body`. This is the default if you do not pass any
+         * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a
+         * text only representation of the…
          */
         suspend fun deletePendingReview(
             owner: String,
             repo: String,
             pullNumber: Long,
             reviewId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsDeletePendingReviewWithRawResponse(
                 clientConfig,
@@ -2105,16 +2195,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 pullNumber,
                 reviewId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists comments for a specific pull request review. This endpoint supports the following custom media types.
-         * For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the
-         * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
-         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the
-         * markdown body. Response will include `body_text`. -…
+         * Lists comments for a specific pull request review. This endpoint supports the following
+         * custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun listCommentsForReview(
             owner: String,
@@ -2123,31 +2214,33 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ReviewComment>> {
-            return dev.octri.showcase.github.methods.Pulls.pullsListCommentsForReviewWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pullNumber,
-                reviewId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Pulls
+                .pullsListCommentsForReviewWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    reviewId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
-         * `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator
-         * or be included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed
-         * review.
+         * Submits a dismissal for a specified review on a pull request in a repository. Provide the
+         * required `message`; `event` can only be `DISMISS` and is optional. For protected
+         * branches, you must be a repository administrator or be included in the people or teams
+         * allowed to dismiss reviews; a successful response returns the dismissed review.
          *
-         * Dismisses a specified review on a pull request. > !NOTE] > To dismiss a pull request review on a \[protected
-         * branch, you must be a repository administrator or be included in the list of people or teams who can dismiss
-         * pull request reviews. This endpoint supports the following custom media types. For more information, see
-         * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
-         * will include `body`. This is the default if you…
+         * Dismisses a specified review on a pull request. > !NOTE] > To dismiss a pull request
+         * review on a \[protected branch, you must be a repository administrator or be included in
+         * the list of people or teams who can dismiss pull request reviews. This endpoint supports
+         * the following custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you…
          */
         suspend fun dismissReview(
             owner: String,
@@ -2156,7 +2249,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId: Long,
             message: String,
             event: PullsDismissReviewEventEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsDismissReviewWithRawResponse(
                 clientConfig,
@@ -2166,16 +2259,17 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 reviewId,
                 message,
                 event,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a pending review for a pull request. For more information about creating a pending review for a pull
-         * request, see "Create a review for a pull request." This endpoint supports the following custom media types.
-         * For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the
-         * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
-         * type. -…
+         * Submits a pending review for a pull request. For more information about creating a
+         * pending review for a pull request, see "Create a review for a pull request." This
+         * endpoint supports the following custom media types. For more information, see "Media
+         * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+         * body. Response will include `body`. This is the default if you do not pass any specific
+         * media type. -…
          */
         suspend fun submitReview(
             owner: String,
@@ -2184,7 +2278,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             reviewId: Long,
             event: PullsSubmitReviewEventEnum,
             body: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PullRequestReview> {
             return dev.octri.showcase.github.methods.Pulls.pullsSubmitReviewWithRawResponse(
                 clientConfig,
@@ -2194,21 +2288,21 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 reviewId,
                 event,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into
-         * the pull request branch. Note: If making a request on behalf of a GitHub App you must also have permissions
-         * to write the contents of the head repository.
+         * Updates the pull request branch with the latest upstream changes by merging HEAD from the
+         * base branch into the pull request branch. Note: If making a request on behalf of a GitHub
+         * App you must also have permissions to write the contents of the head repository.
          */
         suspend fun updateBranch(
             owner: String,
             repo: String,
             pullNumber: Long,
             expectedHeadSha: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Pulls.PullsUpdateBranchResponse> {
             return dev.octri.showcase.github.methods.Pulls.pullsUpdateBranchWithRawResponse(
                 clientConfig,
@@ -2216,13 +2310,14 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 pullNumber,
                 expectedHeadSha,
-                options
+                options,
             )
         }
 
         /**
-         * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific
-         * pull request, and use `page` and `per_page` to paginate the results.
+         * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+         * containing a specific pull request, and use `page` and `per_page` to paginate the
+         * results.
          *
          * Lists pull request stacks in a repository.
          */
@@ -2232,7 +2327,7 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
             pullRequest: Long? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestStackMinimal>> {
             return dev.octri.showcase.github.methods.Pulls.pullRequestStacksListWithRawResponse(
                 clientConfig,
@@ -2241,58 +2336,57 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 pullRequest,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the
-         * bottom of the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
+         * Creates a stack from an ordered list of pull request numbers. Provide the pull request
+         * numbers from the bottom of the stack to the top. Each pull request's base ref must match
+         * the previous pull request's head ref.
          */
         suspend fun requestStacksCreate(
             owner: String,
             repo: String,
             pullRequests: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Pulls.PullRequestStacksCreateResponse> {
             return dev.octri.showcase.github.methods.Pulls.pullRequestStacksCreateWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 pullRequests,
-                options
+                options,
             )
         }
 
-        /**
-         * Gets a pull request stack by providing its stack number.
-         */
+        /** Gets a pull request stack by providing its stack number. */
         suspend fun requestStacksGet(
             owner: String,
             repo: String,
             stackNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Pulls.PullRequestStacksGetResponse> {
             return dev.octri.showcase.github.methods.Pulls.pullRequestStacksGetWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 stackNumber,
-                options
+                options,
             )
         }
 
         /**
-         * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull
-         * requests you want to add, from the current top of the stack upward. The first new pull request's base ref
-         * must match the current top pull request's head ref.
+         * Appends an ordered list of pull request numbers onto the top of an existing stack.
+         * Provide only the pull requests you want to add, from the current top of the stack upward.
+         * The first new pull request's base ref must match the current top pull request's head ref.
          */
         suspend fun requestStacksAdd(
             owner: String,
             repo: String,
             stackNumber: Long,
             pullRequests: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Pulls.PullRequestStacksAddResponse> {
             return dev.octri.showcase.github.methods.Pulls.pullRequestStacksAddWithRawResponse(
                 clientConfig,
@@ -2300,29 +2394,29 @@ class PullsNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 stackNumber,
                 pullRequests,
-                options
+                options,
             )
         }
 
         /**
-         * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those
-         * that are queued for merge) are left in place. When pull requests remain in the stack, the updated stack is
-         * returned with a `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
+         * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked
+         * (for example, those that are queued for merge) are left in place. When pull requests
+         * remain in the stack, the updated stack is returned with a `200`. When no pull requests
+         * remain, the stack is dissolved and a `204` is returned.
          */
         suspend fun requestStacksUnstack(
             owner: String,
             repo: String,
             stackNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Pulls.PullRequestStacksUnstackResponse> {
             return dev.octri.showcase.github.methods.Pulls.pullRequestStacksUnstackWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 stackNumber,
-                options
+                options,
             )
         }
-
     }
 }

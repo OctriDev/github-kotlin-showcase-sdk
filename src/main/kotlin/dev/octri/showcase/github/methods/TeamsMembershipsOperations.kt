@@ -15,11 +15,12 @@ import kotlin.Deprecated
 
 internal object TeamsGetMembershipForUserInOrgOperation {
     /**
-     * Team members will include the members of child teams. To get a user's membership with a team, the team must be
-     * visible to the authenticated user. > !NOTE] > You can also specify a team by `org_id` and `team_id` using the
-     * route `GET /organizations/{org_id}/team/{team_id}/memberships/{username}`. > \[!NOTE\] > The response contains
-     * the `state` of the membership and the member's `role`. The `role` for organization owners is set to `maintainer`.
-     * For more information about…
+     * Team members will include the members of child teams. To get a user's membership with a team,
+     * the team must be visible to the authenticated user. > !NOTE] > You can also specify a team by
+     * `org_id` and `team_id` using the route `GET
+     * /organizations/{org_id}/team/{team_id}/memberships/{username}`. > \[!NOTE\] > The response
+     * contains the `state` of the membership and the member's `role`. The `role` for organization
+     * owners is set to `maintainer`. For more information about…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -30,21 +31,28 @@ internal object TeamsGetMembershipForUserInOrgOperation {
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership {
-        return teamsGetMembershipForUserInOrgWithRawResponse(clientConfig, org, teamSlug, username, options).data
+        return teamsGetMembershipForUserInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsGetMembershipForUserInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsGetMembershipForUserInOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun teamsGetMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> {
         return SdkClient.request<TeamMembership>(
             SdkClient.RequestSpec(
@@ -54,7 +62,7 @@ internal object TeamsGetMembershipForUserInOrgOperation {
                     "/${SdkClient.encodePathSegment(username, name = "username")}",
                 config = clientConfig,
                 operationId = "teamsGetMembershipForUserInOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -62,11 +70,12 @@ internal object TeamsGetMembershipForUserInOrgOperation {
 
 internal object TeamsAddOrUpdateMembershipForUserInOrgOperation {
     /**
-     * Adds an organization member to a team. An authenticated organization owner or team maintainer can add
-     * organization members to a team. Team synchronization is available for organizations using GitHub Enterprise
-     * Cloud. For more information, see GitHub's products in the GitHub Help documentation. > !NOTE] > When you have
-     * team synchronization set up for a team with your organization's identity provider (IdP), you will see an error if
-     * you attempt to use the API for making changes…
+     * Adds an organization member to a team. An authenticated organization owner or team maintainer
+     * can add organization members to a team. Team synchronization is available for organizations
+     * using GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. > !NOTE] > When you have team synchronization set up for a team with your
+     * organization's identity provider (IdP), you will see an error if you attempt to use the API
+     * for making changes…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -79,21 +88,22 @@ internal object TeamsAddOrUpdateMembershipForUserInOrgOperation {
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership {
         return teamsAddOrUpdateMembershipForUserInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            role,
-            options
-        ).data
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsAddOrUpdateMembershipForUserInOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [teamsAddOrUpdateMembershipForUserInOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun teamsAddOrUpdateMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -101,7 +111,7 @@ internal object TeamsAddOrUpdateMembershipForUserInOrgOperation {
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> {
         return SdkClient.request<TeamMembership>(
             SdkClient.RequestSpec(
@@ -112,7 +122,7 @@ internal object TeamsAddOrUpdateMembershipForUserInOrgOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("role" to SdkClient.omitIfNull(role)),
                 operationId = "teamsAddOrUpdateMembershipForUserInOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -120,11 +130,12 @@ internal object TeamsAddOrUpdateMembershipForUserInOrgOperation {
 
 internal object TeamsRemoveMembershipForUserInOrgOperation {
     /**
-     * To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
-     * team or be an owner of the organization that the team is associated with. Removing team membership does not
-     * delete the user, it just removes their membership from the team. Team synchronization is available for
-     * organizations using GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
-     * documentation. > !NOTE] > When you have team…
+     * To remove a membership between a user and a team, the authenticated user must have 'admin'
+     * permissions to the team or be an owner of the organization that the team is associated with.
+     * Removing team membership does not delete the user, it just removes their membership from the
+     * team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For
+     * more information, see GitHub's products in the GitHub Help documentation. > !NOTE] > When you
+     * have team…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -135,21 +146,28 @@ internal object TeamsRemoveMembershipForUserInOrgOperation {
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return teamsRemoveMembershipForUserInOrgWithRawResponse(clientConfig, org, teamSlug, username, options).data
+        return teamsRemoveMembershipForUserInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsRemoveMembershipForUserInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsRemoveMembershipForUserInOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun teamsRemoveMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -160,7 +178,7 @@ internal object TeamsRemoveMembershipForUserInOrgOperation {
                 config = clientConfig,
                 operationId = "teamsRemoveMembershipForUserInOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -168,16 +186,16 @@ internal object TeamsRemoveMembershipForUserInOrgOperation {
 
 internal object TeamsGetMembershipForUserLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[Get team membership for a user endpoint.
-     * Team members will include the members of child teams. To get a user's membership with a team, the team must be
-     * visible to the authenticated user. **Note:** The response contains the `state` of the membership and the member's
-     * `role`. The `role` for…
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[Get team membership for a user endpoint. Team members will include the members of child
+     * > teams. To get a user's membership with a team, the team must be visible to the
+     * > authenticated user. **Note:** The response contains the `state` of the membership and the
+     * > member's `role`. The `role` for…
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -185,21 +203,27 @@ internal object TeamsGetMembershipForUserLegacyOperation {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership {
-        return teamsGetMembershipForUserLegacyWithRawResponse(clientConfig, teamId, username, options).data
+        return teamsGetMembershipForUserLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsGetMembershipForUserLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsGetMembershipForUserLegacy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsGetMembershipForUserLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> {
         return SdkClient.request<TeamMembership>(
             SdkClient.RequestSpec(
@@ -209,7 +233,7 @@ internal object TeamsGetMembershipForUserLegacyOperation {
                 config = clientConfig,
                 operationId = "teamsGetMembershipForUserLegacy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -217,17 +241,17 @@ internal object TeamsGetMembershipForUserLegacyOperation {
 
 internal object TeamsAddOrUpdateMembershipForUserLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[Add or update team membership for a user
-     * endpoint. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
-     * information, see GitHub's products in the GitHub Help documentation. If the user is already a member of the
-     * team's organization, this endpoint will add…
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[Add or update team membership for a user endpoint. Team synchronization is available for
+     * > organizations using GitHub Enterprise Cloud. For more information, see GitHub's products in
+     * > the GitHub Help documentation. If the user is already a member of the team's organization,
+     * > this endpoint will add…
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
      * @param role The role that this user should have in the team.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -236,20 +260,21 @@ internal object TeamsAddOrUpdateMembershipForUserLegacyOperation {
         teamId: Long,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership {
         return teamsAddOrUpdateMembershipForUserLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            role,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                username,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsAddOrUpdateMembershipForUserLegacy], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [teamsAddOrUpdateMembershipForUserLegacy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsAddOrUpdateMembershipForUserLegacyWithRawResponse(
@@ -257,7 +282,7 @@ internal object TeamsAddOrUpdateMembershipForUserLegacyOperation {
         teamId: Long,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> {
         return SdkClient.request<TeamMembership>(
             SdkClient.RequestSpec(
@@ -268,7 +293,7 @@ internal object TeamsAddOrUpdateMembershipForUserLegacyOperation {
                 body = SdkClient.bodyMap("role" to SdkClient.omitIfNull(role)),
                 operationId = "teamsAddOrUpdateMembershipForUserLegacy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -276,16 +301,16 @@ internal object TeamsAddOrUpdateMembershipForUserLegacyOperation {
 
 internal object TeamsRemoveMembershipForUserLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[Remove team membership for a user endpoint.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * GitHub's products in the GitHub Help documentation. To remove a membership between a user and a team, the
-     * authenticated user must have 'admin'…
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[Remove team membership for a user endpoint. Team synchronization is available for
+     * > organizations using GitHub Enterprise Cloud. For more information, see GitHub's products in
+     * > the GitHub Help documentation. To remove a membership between a user and a team, the
+     * > authenticated user must have 'admin'…
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -293,21 +318,27 @@ internal object TeamsRemoveMembershipForUserLegacyOperation {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return teamsRemoveMembershipForUserLegacyWithRawResponse(clientConfig, teamId, username, options).data
+        return teamsRemoveMembershipForUserLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsRemoveMembershipForUserLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsRemoveMembershipForUserLegacy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsRemoveMembershipForUserLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -317,7 +348,7 @@ internal object TeamsRemoveMembershipForUserLegacyOperation {
                 config = clientConfig,
                 operationId = "teamsRemoveMembershipForUserLegacy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

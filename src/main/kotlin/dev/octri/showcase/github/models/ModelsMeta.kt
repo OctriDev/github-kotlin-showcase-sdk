@@ -10,17 +10,17 @@ data class ApiOverviewSshKeyFingerprints(
     @JsonProperty("SHA256_RSA") val sha256Rsa: String? = null,
     @JsonProperty("SHA256_DSA") val sha256Dsa: String? = null,
     @JsonProperty("SHA256_ECDSA") val sha256Ecdsa: String? = null,
-    @JsonProperty("SHA256_ED25519") val sha256Ed25519: String? = null
+    @JsonProperty("SHA256_ED25519") val sha256Ed25519: String? = null,
 ) : SdkResource()
 
 data class ApiOverviewDomainsActionsInbound(
     @JsonProperty("full_domains") val fullDomains: List<String>? = null,
-    @JsonProperty("wildcard_domains") val wildcardDomains: List<String>? = null
+    @JsonProperty("wildcard_domains") val wildcardDomains: List<String>? = null,
 ) : SdkResource()
 
 data class ApiOverviewDomainsArtifactAttestations(
     @JsonProperty("trust_domain") val trustDomain: String? = null,
-    val services: List<String>? = null
+    val services: List<String>? = null,
 ) : SdkResource()
 
 data class ApiOverviewDomains(
@@ -31,15 +31,16 @@ data class ApiOverviewDomains(
     val storage: List<String>? = null,
     val actions: List<String>? = null,
     @JsonProperty("actions_inbound") val actionsInbound: ApiOverviewDomainsActionsInbound? = null,
-    @JsonProperty("artifact_attestations") val artifactAttestations: ApiOverviewDomainsArtifactAttestations? = null
+    @JsonProperty("artifact_attestations")
+    val artifactAttestations: ApiOverviewDomainsArtifactAttestations? = null,
 ) : SdkResource()
 
-/**
- * Api Overview
- */
+/** Api Overview */
 data class ApiOverview(
-    @JsonProperty("verifiable_password_authentication") val verifiablePasswordAuthentication: Boolean,
-    @JsonProperty("ssh_key_fingerprints") val sshKeyFingerprints: ApiOverviewSshKeyFingerprints? = null,
+    @JsonProperty("verifiable_password_authentication")
+    val verifiablePasswordAuthentication: Boolean,
+    @JsonProperty("ssh_key_fingerprints")
+    val sshKeyFingerprints: ApiOverviewSshKeyFingerprints? = null,
     @JsonProperty("ssh_keys") val sshKeys: List<String>? = null,
     val hooks: List<String>? = null,
     @JsonProperty("github_enterprise_importer") val githubEnterpriseImporter: List<String>? = null,
@@ -55,12 +56,13 @@ data class ApiOverview(
     val dependabot: List<String>? = null,
     val copilot: List<String>? = null,
     @JsonProperty("commit_signing_keys") val commitSigningKeys: List<String>? = null,
-    val domains: ApiOverviewDomains? = null
+    val domains: ApiOverviewDomains? = null,
 ) : SdkResource()
 
 class Root(
     @JsonProperty("current_user_url") val currentUserUrl: String,
-    @JsonProperty("current_user_authorizations_html_url") val currentUserAuthorizationsHtmlUrl: String,
+    @JsonProperty("current_user_authorizations_html_url")
+    val currentUserAuthorizationsHtmlUrl: String,
     @JsonProperty("authorizations_url") val authorizationsUrl: String,
     @JsonProperty("code_search_url") val codeSearchUrl: String,
     @JsonProperty("commit_search_url") val commitSearchUrl: String,
@@ -91,5 +93,5 @@ class Root(
     @JsonProperty("user_repositories_url") val userRepositoriesUrl: String,
     @JsonProperty("user_search_url") val userSearchUrl: String,
     @JsonProperty("hub_url") val hubUrl: String? = null,
-    @JsonProperty("topic_search_url") val topicSearchUrl: String? = null
+    @JsonProperty("topic_search_url") val topicSearchUrl: String? = null,
 ) : SdkResource()

@@ -11,28 +11,21 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class CodeScanningAutofix(
-    /**
-     * The status of an autofix.
-     */
+    /** The status of an autofix. */
     val status: CodeScanningAutofixStatus,
-    /**
-     * The description of an autofix.
-     */
+    /** The description of an autofix. */
     @get:JsonInclude val description: CodeScanningAutofixDescription?,
-    /**
-     * The start time of an autofix in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
-    @JsonProperty("started_at") val startedAt: CodeScanningAutofixStartedAt
+    /** The start time of an autofix in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+    @JsonProperty("started_at") val startedAt: CodeScanningAutofixStartedAt,
 ) : SdkResource()
 
-/**
- * The status of an autofix.
- */
-class CodeScanningAutofixStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAutofixStatus && value == other.value
+/** The status of an autofix. */
+class CodeScanningAutofixStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAutofixStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,35 +36,30 @@ class CodeScanningAutofixStatus private constructor(
         @JvmField val OUTDATED = CodeScanningAutofixStatus("outdated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAutofixStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAutofixStatus(value)
     }
 }
 
-/**
- * Commit an autofix for a code scanning alert
- */
+/** Commit an autofix for a code scanning alert */
 data class CodeScanningAutofixCommits(
     /**
-     * The Git reference of target branch for the commit. Branch needs to already exist. For more information, see "Git
-     * References" in the Git documentation.
+     * The Git reference of target branch for the commit. Branch needs to already exist. For more
+     * information, see "Git References" in the Git documentation.
      */
     @JsonProperty("target_ref") val targetRef: String? = null,
-    /**
-     * Commit message to be used.
-     */
-    val message: String? = null
+    /** Commit message to be used. */
+    val message: String? = null,
 ) : SdkResource()
 
 data class CodeScanningAutofixCommitsResponse(
     /**
-     * The Git reference of target branch for the commit. For more information, see "Git References" in the Git
-     * documentation.
+     * The Git reference of target branch for the commit. For more information, see "Git References"
+     * in the Git documentation.
      */
     @JsonProperty("target_ref") val targetRef: String? = null,
-    /**
-     * SHA of commit with autofix.
-     */
-    val sha: String? = null
+    /** SHA of commit with autofix. */
+    val sha: String? = null,
 ) : SdkResource()
 
 typealias CodeScanningAutofixDescription = String

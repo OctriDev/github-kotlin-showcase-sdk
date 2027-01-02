@@ -11,22 +11,25 @@ import dev.octri.showcase.github.SdkResource
 
 data class SecretScanningLocation(
     /**
-     * The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull
-     * requests, discussions), this field identifies the type of resource where the secret was found.
+     * The location type. Because secrets may be found in different types of resources (ie. code,
+     * comments, issues, pull requests, discussions), this field identifies the type of resource
+     * where the secret was found.
      */
     val type: SecretScanningLocationTypeEnum? = null,
-    val details: SecretScanningLocationDetails? = null
+    val details: SecretScanningLocationDetails? = null,
 ) : SdkResource()
 
 /**
- * The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull
- * requests, discussions), this field identifies the type of resource where the secret was found.
+ * The location type. Because secrets may be found in different types of resources (ie. code,
+ * comments, issues, pull requests, discussions), this field identifies the type of resource where
+ * the secret was found.
  */
-class SecretScanningLocationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SecretScanningLocationTypeEnum && value == other.value
+class SecretScanningLocationTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SecretScanningLocationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,10 +46,13 @@ class SecretScanningLocationTypeEnum private constructor(
         @JvmField val PULL_REQUEST_BODY = SecretScanningLocationTypeEnum("pull_request_body")
         @JvmField val PULL_REQUEST_COMMENT = SecretScanningLocationTypeEnum("pull_request_comment")
         @JvmField val PULL_REQUEST_REVIEW = SecretScanningLocationTypeEnum("pull_request_review")
-        @JvmField val PULL_REQUEST_REVIEW_COMMENT = SecretScanningLocationTypeEnum("pull_request_review_comment")
+        @JvmField
+        val PULL_REQUEST_REVIEW_COMMENT =
+            SecretScanningLocationTypeEnum("pull_request_review_comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecretScanningLocationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecretScanningLocationTypeEnum(value)
     }
 }
 
@@ -64,6 +70,6 @@ class SecretScanningLocationTypeEnum private constructor(
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestBody::class),
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestComment::class),
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestReview::class),
-    JsonSubTypes.Type(value = SecretScanningLocationPullRequestReviewComment::class)
+    JsonSubTypes.Type(value = SecretScanningLocationPullRequestReviewComment::class),
 )
 sealed interface SecretScanningLocationDetails

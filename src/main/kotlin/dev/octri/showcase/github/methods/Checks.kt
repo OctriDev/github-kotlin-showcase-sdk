@@ -26,90 +26,74 @@ import kotlinx.coroutines.flow.Flow
 
 object Checks {
     data class ChecksCreateOutputAnnotationsItem(
-        /**
-         * The path of the file to add an annotation to. For example, `assets/css/main.css`.
-         */
+        /** The path of the file to add an annotation to. For example, `assets/css/main.css`. */
         val path: String,
-        /**
-         * The start line of the annotation. Line numbers start at 1.
-         */
+        /** The start line of the annotation. Line numbers start at 1. */
         @JsonProperty("start_line") val startLine: Long,
-        /**
-         * The end line of the annotation.
-         */
+        /** The end line of the annotation. */
         @JsonProperty("end_line") val endLine: Long,
-        /**
-         * The level of the annotation.
-         */
-        @JsonProperty("annotation_level") val annotationLevel: ChecksCreateOutputAnnotationsItemAnnotationLevelEnum,
+        /** The level of the annotation. */
+        @JsonProperty("annotation_level")
+        val annotationLevel: ChecksCreateOutputAnnotationsItemAnnotationLevelEnum,
         /**
          * A short description of the feedback for these lines of code. The maximum size is 64 KB.
          */
         val message: String,
         /**
-         * The start column of the annotation. Annotations only support `start_column` and `end_column` on the same
-         * line. Omit this parameter if `start_line` and `end_line` have different values. Column numbers start at 1.
+         * The start column of the annotation. Annotations only support `start_column` and
+         * `end_column` on the same line. Omit this parameter if `start_line` and `end_line` have
+         * different values. Column numbers start at 1.
          */
         @JsonProperty("start_column") val startColumn: Long? = null,
         /**
-         * The end column of the annotation. Annotations only support `start_column` and `end_column` on the same line.
-         * Omit this parameter if `start_line` and `end_line` have different values.
+         * The end column of the annotation. Annotations only support `start_column` and
+         * `end_column` on the same line. Omit this parameter if `start_line` and `end_line` have
+         * different values.
          */
         @JsonProperty("end_column") val endColumn: Long? = null,
-        /**
-         * The title that represents the annotation. The maximum size is 255 characters.
-         */
+        /** The title that represents the annotation. The maximum size is 255 characters. */
         val title: String? = null,
-        /**
-         * Details about this annotation. The maximum size is 64 KB.
-         */
-        @JsonProperty("raw_details") val rawDetails: String? = null
+        /** Details about this annotation. The maximum size is 64 KB. */
+        @JsonProperty("raw_details") val rawDetails: String? = null,
     ) : SdkResource()
 
     data class ChecksCreateOutputImagesItem(
-        /**
-         * The alternative text for the image.
-         */
+        /** The alternative text for the image. */
         val alt: String,
-        /**
-         * The full URL of the image.
-         */
+        /** The full URL of the image. */
         @JsonProperty("image_url") val imageUrl: String,
-        /**
-         * A short image description.
-         */
-        val caption: String? = null
+        /** A short image description. */
+        val caption: String? = null,
     ) : SdkResource()
 
     /**
-     * Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
-     * optionally provide descriptive details about the run.
+     * Check runs can accept a variety of data in the `output` object, including a `title` and
+     * `summary` and can optionally provide descriptive details about the run.
      */
     data class ChecksCreateOutput(
-        /**
-         * The title of the check run.
-         */
+        /** The title of the check run. */
         val title: String,
         /**
-         * The summary of the check run. This parameter supports Markdown. **Maximum length**: 65535 characters.
+         * The summary of the check run. This parameter supports Markdown. **Maximum length**: 65535
+         * characters.
          */
         val summary: String,
         /**
-         * The details of the check run. This parameter supports Markdown. **Maximum length**: 65535 characters.
+         * The details of the check run. This parameter supports Markdown. **Maximum length**: 65535
+         * characters.
          */
         val text: String? = null,
         /**
-         * Adds information from your analysis to specific lines of code. Annotations are visible on GitHub in the
-         * **Checks** and **Files changed** tab of the pull request. The Checks API limits the number of annotations to
-         * a maximum of 50 per API request. To create more than 50 annotations, you have to make multiple requests to
-         * the Update a check run endpoint. Each time you update the check run, annotations are appended to the list of
-         * annotations that already exist for the check run.…
+         * Adds information from your analysis to specific lines of code. Annotations are visible on
+         * GitHub in the **Checks** and **Files changed** tab of the pull request. The Checks API
+         * limits the number of annotations to a maximum of 50 per API request. To create more than
+         * 50 annotations, you have to make multiple requests to the Update a check run endpoint.
+         * Each time you update the check run, annotations are appended to the list of annotations
+         * that already exist for the check run.…
          */
         val annotations: List<ChecksCreateOutputAnnotationsItem>? = null,
-        /**
-         * Adds images to the output displayed in the GitHub pull request UI.
-         */
-        val images: List<ChecksCreateOutputImagesItem>? = null
+        /** Adds images to the output displayed in the GitHub pull request UI. */
+        val images: List<ChecksCreateOutputImagesItem>? = null,
     ) : SdkResource()
 
     data class ChecksCreateActionsItem(
@@ -117,52 +101,48 @@ object Checks {
          * The text to be displayed on a button in the web UI. The maximum size is 20 characters.
          */
         val label: String,
-        /**
-         * A short explanation of what this action would do. The maximum size is 40 characters.
-         */
+        /** A short explanation of what this action would do. The maximum size is 40 characters. */
         val description: String,
         /**
          * A reference for the action on the integrator's system. The maximum size is 20 characters.
          */
-        val identifier: String
+        val identifier: String,
     ) : SdkResource()
 
     data class ChecksSetSuitesPreferencesAutoTriggerChecksItem(
-        /**
-         * The `id` of the GitHub App.
-         */
+        /** The `id` of the GitHub App. */
         @JsonProperty("app_id") val appId: Long,
         /**
-         * Set to `true` to enable automatic creation of CheckSuite events upon pushes to the repository, or `false` to
-         * disable them.
+         * Set to `true` to enable automatic creation of CheckSuite events upon pushes to the
+         * repository, or `false` to disable them.
          */
-        val setting: Boolean
+        val setting: Boolean,
     ) : SdkResource()
 
     data class ChecksListForSuiteResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("check_runs") val checkRuns: List<CheckRun>
+        @JsonProperty("check_runs") val checkRuns: List<CheckRun>,
     ) : SdkResource()
 
     data class ChecksListForRefResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("check_runs") val checkRuns: List<CheckRun>
+        @JsonProperty("check_runs") val checkRuns: List<CheckRun>,
     ) : SdkResource()
 
     data class ChecksListSuitesForRefResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("check_suites") val checkSuites: List<CheckSuite>
+        @JsonProperty("check_suites") val checkSuites: List<CheckSuite>,
     ) : SdkResource()
 
     /**
-     * Creates a new check run for a specific commit in a repository.
-     * To create a check run, you must use a GitHub App. OAuth apps and authenticated users are not able to create a
-     * check suite.
-     * In a check suite, GitHub limits the number of check runs with the same name to 1000. Once these check runs exceed
-     * 1000, GitHub will start to automatically delete older check runs.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array.
+     * Creates a new check run for a specific commit in a repository. To create a check run, you
+     * must use a GitHub App. OAuth apps and authenticated users are not able to create a check
+     * suite. In a check suite, GitHub limits the number of check runs with the same name to 1000.
+     * Once these check runs exceed 1000, GitHub will start to automatically delete older check
+     * runs.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array.
      */
     suspend fun checksCreate(
         clientConfig: ClientConfig,
@@ -178,7 +158,7 @@ object Checks {
         completedAt: OffsetDateTime? = null,
         output: ChecksCreateOutput? = null,
         actions: List<ChecksCreateActionsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckRun =
         dev.octri.showcase.github.methods.ChecksCreateOperation.checksCreate(
             clientConfig,
@@ -198,14 +178,14 @@ object Checks {
         )
 
     /**
-     * Creates a new check run for a specific commit in a repository.
-     * To create a check run, you must use a GitHub App. OAuth apps and authenticated users are not able to create a
-     * check suite.
-     * In a check suite, GitHub limits the number of check runs with the same name to 1000. Once these check runs exceed
-     * 1000, GitHub will start to automatically delete older check runs.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array.
+     * Creates a new check run for a specific commit in a repository. To create a check run, you
+     * must use a GitHub App. OAuth apps and authenticated users are not able to create a check
+     * suite. In a check suite, GitHub limits the number of check runs with the same name to 1000.
+     * Once these check runs exceed 1000, GitHub will start to automatically delete older check
+     * runs.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array.
      */
     suspend fun checksCreateWithRawResponse(
         clientConfig: ClientConfig,
@@ -221,7 +201,7 @@ object Checks {
         completedAt: OffsetDateTime? = null,
         output: ChecksCreateOutput? = null,
         actions: List<ChecksCreateActionsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckRun> =
         dev.octri.showcase.github.methods.ChecksCreateOperation.checksCreateWithRawResponse(
             clientConfig,
@@ -242,18 +222,17 @@ object Checks {
 
     /**
      * Gets a single check run using its `id`.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array. OAuth app tokens and personal access tokens
+     * > (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksGet(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkRunId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckRun =
         dev.octri.showcase.github.methods.ChecksGetOperation.checksGet(
             clientConfig,
@@ -265,18 +244,17 @@ object Checks {
 
     /**
      * Gets a single check run using its `id`.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array. OAuth app tokens and personal access tokens
+     * > (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkRunId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckRun> =
         dev.octri.showcase.github.methods.ChecksGetOperation.checksGetWithRawResponse(
             clientConfig,
@@ -288,10 +266,10 @@ object Checks {
 
     /**
      * Updates a check run for a specific commit in a repository.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth apps and personal access tokens (classic) cannot use this endpoint.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth apps and personal access tokens
+     * > (classic) cannot use this endpoint.
      */
     suspend fun checksUpdate(
         clientConfig: ClientConfig,
@@ -299,7 +277,7 @@ object Checks {
         repo: String,
         checkRunId: Long,
         body: ChecksUpdateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckRun =
         dev.octri.showcase.github.methods.ChecksUpdateOperation.checksUpdate(
             clientConfig,
@@ -312,10 +290,10 @@ object Checks {
 
     /**
      * Updates a check run for a specific commit in a repository.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth apps and personal access tokens (classic) cannot use this endpoint.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth apps and personal access tokens
+     * > (classic) cannot use this endpoint.
      */
     suspend fun checksUpdateWithRawResponse(
         clientConfig: ClientConfig,
@@ -323,7 +301,7 @@ object Checks {
         repo: String,
         checkRunId: Long,
         body: ChecksUpdateBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckRun> =
         dev.octri.showcase.github.methods.ChecksUpdateOperation.checksUpdateWithRawResponse(
             clientConfig,
@@ -335,9 +313,8 @@ object Checks {
         )
 
     /**
-     * Lists annotations for a check run using the annotation `id`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksListAnnotations(
         clientConfig: ClientConfig,
@@ -346,7 +323,7 @@ object Checks {
         checkRunId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CheckAnnotation> =
         dev.octri.showcase.github.methods.ChecksListAnnotationsOperation.checksListAnnotations(
             clientConfig,
@@ -359,9 +336,8 @@ object Checks {
         )
 
     /**
-     * Lists annotations for a check run using the annotation `id`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksListAnnotationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -370,22 +346,23 @@ object Checks {
         checkRunId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CheckAnnotation>> =
-        dev.octri.showcase.github.methods.ChecksListAnnotationsOperation.checksListAnnotationsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            checkRunId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListAnnotationsOperation
+            .checksListAnnotationsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                checkRunId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists annotations for a check run using the annotation `id`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint on a private repository.
      */
     fun checksListAnnotationsPaginated(
         clientConfig: ClientConfig,
@@ -394,22 +371,22 @@ object Checks {
         checkRunId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CheckAnnotation> =
-        dev.octri.showcase.github.methods.ChecksListAnnotationsOperation.checksListAnnotationsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            checkRunId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListAnnotationsOperation
+            .checksListAnnotationsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                checkRunId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists annotations for a check run using the annotation `id`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     fun checksListAnnotationsPages(
         clientConfig: ClientConfig,
@@ -418,7 +395,7 @@ object Checks {
         checkRunId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CheckAnnotation>, CheckAnnotation>> =
         dev.octri.showcase.github.methods.ChecksListAnnotationsOperation.checksListAnnotationsPages(
             clientConfig,
@@ -431,14 +408,18 @@ object Checks {
         )
 
     /**
-     * Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
-     * trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the
-     * action `rerequested`. When a check run is `rerequested`, the `status` of the check suite it belongs to is reset
-     * to `queued` and the `conclusion` is cleared. The check run itself is not updated. GitHub apps recieving the
-     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the `rerequested` action
-     * should then decide if the check run should be reset or updated and call the [update `check_run`
-     * endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to update the check_run if desired.
-     * For more information about how to re-run GitHub Actions jobs, see "[Re-run a job from a workflow
+     * Triggers GitHub to rerequest an existing check run, without pushing new code to a repository.
+     * This endpoint will trigger the
+     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with
+     * the action `rerequested`. When a check run is `rerequested`, the `status` of the check suite
+     * it belongs to is reset to `queued` and the `conclusion` is cleared. The check run itself is
+     * not updated. GitHub apps recieving the
+     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the
+     * `rerequested` action should then decide if the check run should be reset or updated and call
+     * the
+     * [update `check_run` endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to
+     * update the check_run if desired. For more information about how to re-run GitHub Actions
+     * jobs, see "[Re-run a job from a workflow
      * run](https://docs.github.com/rest/actions/workflow-runs#re-run-a-job-from-a-workflow-run)".
      */
     suspend fun checksRerequestRun(
@@ -446,7 +427,7 @@ object Checks {
         owner: String,
         repo: String,
         checkRunId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject =
         dev.octri.showcase.github.methods.ChecksRerequestRunOperation.checksRerequestRun(
             clientConfig,
@@ -457,14 +438,18 @@ object Checks {
         )
 
     /**
-     * Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
-     * trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the
-     * action `rerequested`. When a check run is `rerequested`, the `status` of the check suite it belongs to is reset
-     * to `queued` and the `conclusion` is cleared. The check run itself is not updated. GitHub apps recieving the
-     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the `rerequested` action
-     * should then decide if the check run should be reset or updated and call the [update `check_run`
-     * endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to update the check_run if desired.
-     * For more information about how to re-run GitHub Actions jobs, see "[Re-run a job from a workflow
+     * Triggers GitHub to rerequest an existing check run, without pushing new code to a repository.
+     * This endpoint will trigger the
+     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with
+     * the action `rerequested`. When a check run is `rerequested`, the `status` of the check suite
+     * it belongs to is reset to `queued` and the `conclusion` is cleared. The check run itself is
+     * not updated. GitHub apps recieving the
+     * [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the
+     * `rerequested` action should then decide if the check run should be reset or updated and call
+     * the
+     * [update `check_run` endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to
+     * update the check_run if desired. For more information about how to re-run GitHub Actions
+     * jobs, see "[Re-run a job from a workflow
      * run](https://docs.github.com/rest/actions/workflow-runs#re-run-a-job-from-a-workflow-run)".
      */
     suspend fun checksRerequestRunWithRawResponse(
@@ -472,33 +457,34 @@ object Checks {
         owner: String,
         repo: String,
         checkRunId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> =
-        dev.octri.showcase.github.methods.ChecksRerequestRunOperation.checksRerequestRunWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            checkRunId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksRerequestRunOperation
+            .checksRerequestRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                checkRunId,
+                options,
+            )
 
     /**
-     * Creates a check suite manually. By default, check suites are automatically created when you create a [check
-     * run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
-     * suites when you've disabled automatic creation using "[Update repository preferences for check
+     * Creates a check suite manually. By default, check suites are automatically created when you
+     * create a [check run](https://docs.github.com/rest/checks/runs). You only need to use this
+     * endpoint for manually creating check suites when you've disabled automatic creation using
+     * "[Update repository preferences for check
      * suites](https://docs.github.com/rest/checks/suites#update-repository-preferences-for-check-suites)".
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
-     * for `head_branch`.
-     * OAuth apps and personal access tokens (classic) cannot use this endpoint.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth apps and
+     * > personal access tokens (classic) cannot use this endpoint.
      */
     suspend fun checksCreateSuite(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         headSha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckSuite =
         dev.octri.showcase.github.methods.ChecksCreateSuiteOperation.checksCreateSuite(
             clientConfig,
@@ -509,88 +495,92 @@ object Checks {
         )
 
     /**
-     * Creates a check suite manually. By default, check suites are automatically created when you create a [check
-     * run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
-     * suites when you've disabled automatic creation using "[Update repository preferences for check
+     * Creates a check suite manually. By default, check suites are automatically created when you
+     * create a [check run](https://docs.github.com/rest/checks/runs). You only need to use this
+     * endpoint for manually creating check suites when you've disabled automatic creation using
+     * "[Update repository preferences for check
      * suites](https://docs.github.com/rest/checks/suites#update-repository-preferences-for-check-suites)".
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
-     * for `head_branch`.
-     * OAuth apps and personal access tokens (classic) cannot use this endpoint.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth apps and
+     * > personal access tokens (classic) cannot use this endpoint.
      */
     suspend fun checksCreateSuiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         headSha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckSuite> =
-        dev.octri.showcase.github.methods.ChecksCreateSuiteOperation.checksCreateSuiteWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            headSha,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksCreateSuiteOperation
+            .checksCreateSuiteWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                headSha,
+                options,
+            )
 
     /**
-     * Changes the default automatic flow when creating check suites. By default, a check suite is automatically created
-     * each time code is pushed to a repository. When you disable the automatic creation of check suites, you can
-     * manually [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite).
-     * You must have admin permissions in the repository to set preferences for check suites.
+     * Changes the default automatic flow when creating check suites. By default, a check suite is
+     * automatically created each time code is pushed to a repository. When you disable the
+     * automatic creation of check suites, you can manually
+     * [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite). You
+     * must have admin permissions in the repository to set preferences for check suites.
      */
     suspend fun checksSetSuitesPreferences(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         autoTriggerChecks: List<ChecksSetSuitesPreferencesAutoTriggerChecksItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckSuitePreference =
-        dev.octri.showcase.github.methods.ChecksSetSuitesPreferencesOperation.checksSetSuitesPreferences(
-            clientConfig,
-            owner,
-            repo,
-            autoTriggerChecks,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksSetSuitesPreferencesOperation
+            .checksSetSuitesPreferences(
+                clientConfig,
+                owner,
+                repo,
+                autoTriggerChecks,
+                options,
+            )
 
     /**
-     * Changes the default automatic flow when creating check suites. By default, a check suite is automatically created
-     * each time code is pushed to a repository. When you disable the automatic creation of check suites, you can
-     * manually [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite).
-     * You must have admin permissions in the repository to set preferences for check suites.
+     * Changes the default automatic flow when creating check suites. By default, a check suite is
+     * automatically created each time code is pushed to a repository. When you disable the
+     * automatic creation of check suites, you can manually
+     * [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite). You
+     * must have admin permissions in the repository to set preferences for check suites.
      */
     suspend fun checksSetSuitesPreferencesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         autoTriggerChecks: List<ChecksSetSuitesPreferencesAutoTriggerChecksItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckSuitePreference> =
-        dev.octri.showcase.github.methods.ChecksSetSuitesPreferencesOperation.checksSetSuitesPreferencesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            autoTriggerChecks,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksSetSuitesPreferencesOperation
+            .checksSetSuitesPreferencesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                autoTriggerChecks,
+                options,
+            )
 
     /**
      * Gets a single check suite using its `id`.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
-     * for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth app
+     * > tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a
+     * > private repository.
      */
     suspend fun checksGetSuite(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkSuiteId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckSuite =
         dev.octri.showcase.github.methods.ChecksGetSuiteOperation.checksGetSuite(
             clientConfig,
@@ -602,19 +592,18 @@ object Checks {
 
     /**
      * Gets a single check suite using its `id`.
-     * > [!NOTE]
-     * > The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
-     * to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
-     * for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The Checks API only looks for pushes in the repository where the check suite or
+     * > check run were created. Pushes to a branch in a forked repository are not detected and
+     * > return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth app
+     * > tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a
+     * > private repository.
      */
     suspend fun checksGetSuiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkSuiteId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckSuite> =
         dev.octri.showcase.github.methods.ChecksGetSuiteOperation.checksGetSuiteWithRawResponse(
             clientConfig,
@@ -626,11 +615,10 @@ object Checks {
 
     /**
      * Lists check runs for a check suite using its `id`.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+     * > tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksListForSuite(
         clientConfig: ClientConfig,
@@ -642,7 +630,7 @@ object Checks {
         filter: ChecksListForSuiteFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChecksListForSuiteResponse =
         dev.octri.showcase.github.methods.ChecksListForSuiteOperation.checksListForSuite(
             clientConfig,
@@ -659,11 +647,10 @@ object Checks {
 
     /**
      * Lists check runs for a check suite using its `id`.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+     * > tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     suspend fun checksListForSuiteWithRawResponse(
         clientConfig: ClientConfig,
@@ -675,28 +662,28 @@ object Checks {
         filter: ChecksListForSuiteFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChecksListForSuiteResponse> =
-        dev.octri.showcase.github.methods.ChecksListForSuiteOperation.checksListForSuiteWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            checkSuiteId,
-            checkName,
-            status,
-            filter,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListForSuiteOperation
+            .checksListForSuiteWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                checkSuiteId,
+                checkName,
+                status,
+                filter,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists check runs for a check suite using its `id`.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+     * > tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     fun checksListForSuitePaginated(
         clientConfig: ClientConfig,
@@ -708,7 +695,7 @@ object Checks {
         filter: ChecksListForSuiteFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CheckRun> =
         dev.octri.showcase.github.methods.ChecksListForSuiteOperation.checksListForSuitePaginated(
             clientConfig,
@@ -725,11 +712,10 @@ object Checks {
 
     /**
      * Lists check runs for a check suite using its `id`.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+     * > tokens (classic) need the `repo` scope to use this endpoint on a private repository.
      */
     fun checksListForSuitePages(
         clientConfig: ClientConfig,
@@ -741,7 +727,7 @@ object Checks {
         filter: ChecksListForSuiteFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ChecksListForSuiteResponse, CheckRun>> =
         dev.octri.showcase.github.methods.ChecksListForSuiteOperation.checksListForSuitePages(
             clientConfig,
@@ -757,17 +743,18 @@ object Checks {
         )
 
     /**
-     * Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint
-     * will trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event with
-     * the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the
-     * `conclusion` is cleared.
+     * Triggers GitHub to rerequest an existing check suite, without pushing new code to a
+     * repository. This endpoint will trigger the
+     * [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
+     * with the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to
+     * `queued` and the `conclusion` is cleared.
      */
     suspend fun checksRerequestSuite(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkSuiteId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject =
         dev.octri.showcase.github.methods.ChecksRerequestSuiteOperation.checksRerequestSuite(
             clientConfig,
@@ -778,31 +765,34 @@ object Checks {
         )
 
     /**
-     * Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint
-     * will trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event with
-     * the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the
-     * `conclusion` is cleared.
+     * Triggers GitHub to rerequest an existing check suite, without pushing new code to a
+     * repository. This endpoint will trigger the
+     * [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
+     * with the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to
+     * `queued` and the `conclusion` is cleared.
      */
     suspend fun checksRerequestSuiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         checkSuiteId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> =
-        dev.octri.showcase.github.methods.ChecksRerequestSuiteOperation.checksRerequestSuiteWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            checkSuiteId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksRerequestSuiteOperation
+            .checksRerequestSuiteWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                checkSuiteId,
+                options,
+            )
 
     /**
-     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
-     * use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
-     * the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
-     * suites; use the check-suite endpoints to retrieve additional runs.
+     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name,
+     * or tag name, and use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use
+     * `page` and `per_page` to paginate the results. If the reference has more than 1,000 check
+     * suites, results are limited to the 1,000 most recent suites; use the check-suite endpoints to
+     * retrieve additional runs.
      */
     suspend fun checksListForRef(
         clientConfig: ClientConfig,
@@ -815,7 +805,7 @@ object Checks {
         perPage: Long? = null,
         page: Long? = null,
         appId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChecksListForRefResponse =
         dev.octri.showcase.github.methods.ChecksListForRefOperation.checksListForRef(
             clientConfig,
@@ -832,10 +822,11 @@ object Checks {
         )
 
     /**
-     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
-     * use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
-     * the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
-     * suites; use the check-suite endpoints to retrieve additional runs.
+     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name,
+     * or tag name, and use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use
+     * `page` and `per_page` to paginate the results. If the reference has more than 1,000 check
+     * suites, results are limited to the 1,000 most recent suites; use the check-suite endpoints to
+     * retrieve additional runs.
      */
     suspend fun checksListForRefWithRawResponse(
         clientConfig: ClientConfig,
@@ -848,7 +839,7 @@ object Checks {
         perPage: Long? = null,
         page: Long? = null,
         appId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChecksListForRefResponse> =
         dev.octri.showcase.github.methods.ChecksListForRefOperation.checksListForRefWithRawResponse(
             clientConfig,
@@ -865,10 +856,11 @@ object Checks {
         )
 
     /**
-     * Iterates through all pages: Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA,
-     * branch name, or tag name, and use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page`
-     * and `per_page` to paginate the results. If the reference has more than 1,000 check suites, results are limited to
-     * the 1,000 most recent suites; use the check-suite endpoints to retrieve additional runs.
+     * Iterates through all pages: Lists check runs for a Git reference in a repository. Set `ref`
+     * to a commit SHA, branch name, or tag name, and use `check_name`, `status`, `filter`, or
+     * `app_id` to narrow the results; use `page` and `per_page` to paginate the results. If the
+     * reference has more than 1,000 check suites, results are limited to the 1,000 most recent
+     * suites; use the check-suite endpoints to retrieve additional runs.
      */
     fun checksListForRefPaginated(
         clientConfig: ClientConfig,
@@ -881,7 +873,7 @@ object Checks {
         perPage: Long? = null,
         page: Long? = null,
         appId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CheckRun> =
         dev.octri.showcase.github.methods.ChecksListForRefOperation.checksListForRefPaginated(
             clientConfig,
@@ -898,10 +890,11 @@ object Checks {
         )
 
     /**
-     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
-     * use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
-     * the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
-     * suites; use the check-suite endpoints to retrieve additional runs.
+     * Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name,
+     * or tag name, and use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use
+     * `page` and `per_page` to paginate the results. If the reference has more than 1,000 check
+     * suites, results are limited to the 1,000 most recent suites; use the check-suite endpoints to
+     * retrieve additional runs.
      */
     fun checksListForRefPages(
         clientConfig: ClientConfig,
@@ -914,7 +907,7 @@ object Checks {
         perPage: Long? = null,
         page: Long? = null,
         appId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ChecksListForRefResponse, CheckRun>> =
         dev.octri.showcase.github.methods.ChecksListForRefOperation.checksListForRefPages(
             clientConfig,
@@ -932,12 +925,11 @@ object Checks {
 
     /**
      * Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and
-     * a `null` value for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+     * > OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * > endpoint on a private repository.
      */
     suspend fun checksListSuitesForRef(
         clientConfig: ClientConfig,
@@ -948,7 +940,7 @@ object Checks {
         checkName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ChecksListSuitesForRefResponse =
         dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation.checksListSuitesForRef(
             clientConfig,
@@ -964,12 +956,11 @@ object Checks {
 
     /**
      * Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and
-     * a `null` value for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+     * > OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * > endpoint on a private repository.
      */
     suspend fun checksListSuitesForRefWithRawResponse(
         clientConfig: ClientConfig,
@@ -980,29 +971,29 @@ object Checks {
         checkName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ChecksListSuitesForRefResponse> =
-        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation.checksListSuitesForRefWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            appId,
-            checkName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation
+            .checksListSuitesForRefWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                appId,
+                checkName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag
-     * name.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and
-     * a `null` value for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * Iterates through all pages: Lists check suites for a commit `ref`. The `ref` can be a SHA,
+     * branch name, or a tag name.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+     * > OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * > endpoint on a private repository.
      */
     fun checksListSuitesForRefPaginated(
         clientConfig: ClientConfig,
@@ -1013,28 +1004,28 @@ object Checks {
         checkName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CheckSuite> =
-        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation.checksListSuitesForRefPaginated(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            appId,
-            checkName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation
+            .checksListSuitesForRefPaginated(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                appId,
+                checkName,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name.
-     * > [!NOTE]
-     * > The endpoints to manage checks only look for pushes in the repository where the check suite or check run were
-     * created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array and
-     * a `null` value for `head_branch`.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a private
-     * repository.
+     * > [!NOTE] The endpoints to manage checks only look for pushes in the repository where the
+     * > check suite or check run were created. Pushes to a branch in a forked repository are not
+     * > detected and return an empty `pull_requests` array and a `null` value for `head_branch`.
+     * > OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * > endpoint on a private repository.
      */
     fun checksListSuitesForRefPages(
         clientConfig: ClientConfig,
@@ -1045,17 +1036,18 @@ object Checks {
         checkName: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ChecksListSuitesForRefResponse, CheckSuite>> =
-        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation.checksListSuitesForRefPages(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            appId,
-            checkName,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ChecksListSuitesForRefOperation
+            .checksListSuitesForRefPages(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                appId,
+                checkName,
+                perPage,
+                page,
+                options,
+            )
 }

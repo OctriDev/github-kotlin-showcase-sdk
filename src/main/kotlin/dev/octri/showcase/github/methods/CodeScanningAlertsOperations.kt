@@ -37,39 +37,35 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CodeScanningListAlertsForOrgOperation {
     /**
-     * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-     * repositories are repositories that are owned by organizations that you own or for which you are a security
-     * manager. For more information, see "Managing security managers in your organization." The authenticated user must
-     * be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the…
+     * Lists code scanning alerts for the default branch for all eligible repositories in an
+     * organization. Eligible repositories are repositories that are owned by organizations that you
+     * own or for which you are a security manager. For more information, see "Managing security
+     * managers in your organization." The authenticated user must be an owner or security manager
+     * for the organization to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      * @param direction The direction to sort the results by.
-     * @param state If specified, only code scanning alerts with this state will be
-     *   returned.
+     * @param state If specified, only code scanning alerts with this state will be returned.
      * @param sort The property by which to sort the results.
-     * @param severity If specified, only code scanning alerts with this severity
-     *   will be returned.
-     * @param assignees Filter alerts by assignees. Provide a comma-separated list of
-     *   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with
-     *   at least one assignee or `none` to list alerts with no assignees.
+     * @param severity If specified, only code scanning alerts with this severity will be returned.
+     * @param assignees Filter alerts by assignees. Provide a comma-separated list of user handles
+     *   (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with at least one assignee or
+     *   `none` to list alerts with no assignees.
      */
     suspend fun codeScanningListAlertsForOrg(
         clientConfig: ClientConfig,
@@ -85,29 +81,30 @@ internal object CodeScanningListAlertsForOrgOperation {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningOrganizationAlertItems> {
         return codeScanningListAlertsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            toolName,
-            toolGuid,
-            before,
-            after,
-            page,
-            perPage,
-            direction,
-            state,
-            sort,
-            severity,
-            assignees,
-            options
-        ).data
+                clientConfig,
+                org,
+                toolName,
+                toolGuid,
+                before,
+                after,
+                page,
+                perPage,
+                direction,
+                state,
+                sort,
+                severity,
+                assignees,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningListAlertsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningListAlertsForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningListAlertsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -123,67 +120,65 @@ internal object CodeScanningListAlertsForOrgOperation {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeScanningOrganizationAlertItems>> {
         return SdkClient.request<List<CodeScanningOrganizationAlertItems>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/code-scanning/alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "tool_name" to SdkClient.queryValue(toolName),
-                    "tool_guid" to SdkClient.queryValue(toolGuid),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "state" to SdkClient.queryValue(state),
-                    "sort" to SdkClient.queryValue(sort),
-                    "severity" to SdkClient.queryValue(severity),
-                    "assignees" to SdkClient.queryValue(assignees)
-                ),
+                query =
+                    mapOf(
+                        "tool_name" to SdkClient.queryValue(toolName),
+                        "tool_guid" to SdkClient.queryValue(toolGuid),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "state" to SdkClient.queryValue(state),
+                        "sort" to SdkClient.queryValue(sort),
+                        "severity" to SdkClient.queryValue(severity),
+                        "assignees" to SdkClient.queryValue(assignees),
+                    ),
                 operationId = "codeScanningListAlertsForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
 
     /**
-     * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-     * repositories are repositories that are owned by organizations that you own or for which you are a security
-     * manager. For more information, see "Managing security managers in your organization." The authenticated user must
-     * be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the…
+     * Lists code scanning alerts for the default branch for all eligible repositories in an
+     * organization. Eligible repositories are repositories that are owned by organizations that you
+     * own or for which you are a security manager. For more information, see "Managing security
+     * managers in your organization." The authenticated user must be an owner or security manager
+     * for the organization to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      * @param direction The direction to sort the results by.
-     * @param state If specified, only code scanning alerts with this state will be
-     *   returned.
+     * @param state If specified, only code scanning alerts with this state will be returned.
      * @param sort The property by which to sort the results.
-     * @param severity If specified, only code scanning alerts with this severity
-     *   will be returned.
-     * @param assignees Filter alerts by assignees. Provide a comma-separated list of
-     *   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with
-     *   at least one assignee or `none` to list alerts with no assignees.
+     * @param severity If specified, only code scanning alerts with this severity will be returned.
+     * @param assignees Filter alerts by assignees. Provide a comma-separated list of user handles
+     *   (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with at least one assignee or
+     *   `none` to list alerts with no assignees.
      */
     fun codeScanningListAlertsForOrgPaginated(
         clientConfig: ClientConfig,
@@ -199,7 +194,7 @@ internal object CodeScanningListAlertsForOrgOperation {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningOrganizationAlertItems> =
         sdkItems(
             codeScanningListAlertsForOrgPages(
@@ -216,7 +211,7 @@ internal object CodeScanningListAlertsForOrgOperation {
                 sort,
                 severity,
                 assignees,
-                options
+                options,
             )
         )
 
@@ -235,74 +230,70 @@ internal object CodeScanningListAlertsForOrgOperation {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CodeScanningOrganizationAlertItems>, CodeScanningOrganizationAlertItems>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = codeScanningListAlertsForOrg(
-            clientConfig,
-            org,
-            toolName,
-            toolGuid,
-            before,
-            after,
-            count,
-            perPage,
-            direction,
-            state,
-            sort,
-            severity,
-            assignees,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+            val count = position ?: 1L
+            val found =
+                codeScanningListAlertsForOrg(
+                    clientConfig,
+                    org,
+                    toolName,
+                    toolGuid,
+                    before,
+                    after,
+                    count,
+                    perPage,
+                    direction,
+                    state,
+                    sort,
+                    severity,
+                    assignees,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object CodeScanningListAlertsForRepoOperation {
     /**
-     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
-     * most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
-     * in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-     * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-     * public repositories.
+     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+     * provides details of the most recent instance of this alert for the default branch (or for the
+     * specified Git reference if you used `ref` in the request). OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param ref The Git reference for the results you want to list. The `ref` for a
-     *   branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The Git reference for the results you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param pr The number of the pull request for the results you want to list.
      * @param direction The direction to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      * @param sort The property by which to sort the results.
-     * @param state If specified, only code scanning alerts with this state will be
-     *   returned.
-     * @param severity If specified, only code scanning alerts with this severity
-     *   will be returned.
-     * @param assignees Filter alerts by assignees. Provide a comma-separated list of
-     *   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with
-     *   at least one assignee or `none` to list alerts with no assignees.
+     * @param state If specified, only code scanning alerts with this state will be returned.
+     * @param severity If specified, only code scanning alerts with this severity will be returned.
+     * @param assignees Filter alerts by assignees. Provide a comma-separated list of user handles
+     *   (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with at least one assignee or
+     *   `none` to list alerts with no assignees.
      */
     suspend fun codeScanningListAlertsForRepo(
         clientConfig: ClientConfig,
@@ -321,32 +312,33 @@ internal object CodeScanningListAlertsForRepoOperation {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAlertItems> {
         return codeScanningListAlertsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            page,
-            perPage,
-            ref,
-            pr,
-            direction,
-            before,
-            after,
-            sort,
-            state,
-            severity,
-            assignees,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                toolName,
+                toolGuid,
+                page,
+                perPage,
+                ref,
+                pr,
+                direction,
+                before,
+                after,
+                sort,
+                state,
+                severity,
+                assignees,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningListAlertsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningListAlertsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningListAlertsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -365,7 +357,7 @@ internal object CodeScanningListAlertsForRepoOperation {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeScanningAlertItems>> {
         return SdkClient.request<List<CodeScanningAlertItems>>(
             SdkClient.RequestSpec(
@@ -373,73 +365,70 @@ internal object CodeScanningListAlertsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "tool_name" to SdkClient.queryValue(toolName),
-                    "tool_guid" to SdkClient.queryValue(toolGuid),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "ref" to SdkClient.queryValue(ref),
-                    "pr" to SdkClient.queryValue(pr),
-                    "direction" to SdkClient.queryValue(direction),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "sort" to SdkClient.queryValue(sort),
-                    "state" to SdkClient.queryValue(state),
-                    "severity" to SdkClient.queryValue(severity),
-                    "assignees" to SdkClient.queryValue(assignees)
-                ),
+                query =
+                    mapOf(
+                        "tool_name" to SdkClient.queryValue(toolName),
+                        "tool_guid" to SdkClient.queryValue(toolGuid),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "ref" to SdkClient.queryValue(ref),
+                        "pr" to SdkClient.queryValue(pr),
+                        "direction" to SdkClient.queryValue(direction),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "sort" to SdkClient.queryValue(sort),
+                        "state" to SdkClient.queryValue(state),
+                        "severity" to SdkClient.queryValue(severity),
+                        "assignees" to SdkClient.queryValue(assignees),
+                    ),
                 operationId = "codeScanningListAlertsForRepo",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
-     * most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
-     * in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-     * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-     * public repositories.
+     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+     * provides details of the most recent instance of this alert for the default branch (or for the
+     * specified Git reference if you used `ref` in the request). OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param ref The Git reference for the results you want to list. The `ref` for a
-     *   branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The Git reference for the results you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param pr The number of the pull request for the results you want to list.
      * @param direction The direction to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      * @param sort The property by which to sort the results.
-     * @param state If specified, only code scanning alerts with this state will be
-     *   returned.
-     * @param severity If specified, only code scanning alerts with this severity
-     *   will be returned.
-     * @param assignees Filter alerts by assignees. Provide a comma-separated list of
-     *   user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with
-     *   at least one assignee or `none` to list alerts with no assignees.
+     * @param state If specified, only code scanning alerts with this state will be returned.
+     * @param severity If specified, only code scanning alerts with this severity will be returned.
+     * @param assignees Filter alerts by assignees. Provide a comma-separated list of user handles
+     *   (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts with at least one assignee or
+     *   `none` to list alerts with no assignees.
      */
     fun codeScanningListAlertsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -458,7 +447,7 @@ internal object CodeScanningListAlertsForRepoOperation {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAlertItems> =
         sdkItems(
             codeScanningListAlertsForRepoPages(
@@ -478,7 +467,7 @@ internal object CodeScanningListAlertsForRepoOperation {
                 state,
                 severity,
                 assignees,
-                options
+                options,
             )
         )
 
@@ -500,66 +489,70 @@ internal object CodeScanningListAlertsForRepoOperation {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<CodeScanningAlertItems>, CodeScanningAlertItems>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = codeScanningListAlertsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            count,
-            perPage,
-            ref,
-            pr,
-            direction,
-            before,
-            after,
-            sort,
-            state,
-            severity,
-            assignees,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<CodeScanningAlertItems>, CodeScanningAlertItems>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                codeScanningListAlertsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    toolName,
+                    toolGuid,
+                    count,
+                    perPage,
+                    ref,
+                    pr,
+                    direction,
+                    before,
+                    after,
+                    sort,
+                    state,
+                    severity,
+                    assignees,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object CodeScanningGetAlertOperation {
     /**
-     * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
+     * the `security_events` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
      */
     suspend fun codeScanningGetAlert(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAlert {
-        return codeScanningGetAlertWithRawResponse(clientConfig, owner, repo, alertNumber, options).data
+        return codeScanningGetAlertWithRawResponse(clientConfig, owner, repo, alertNumber, options)
+            .data
     }
 
-    /** [codeScanningGetAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codeScanningGetAlert], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun codeScanningGetAlertWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAlert> {
         return SdkClient.request<CodeScanningAlert>(
             SdkClient.RequestSpec(
@@ -570,11 +563,12 @@ internal object CodeScanningGetAlertOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetAlert",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -582,27 +576,24 @@ internal object CodeScanningGetAlertOperation {
 
 internal object CodeScanningUpdateAlertOperation {
     /**
-     * Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
-     * the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
-     * to use this endpoint with only public repositories.
+     * Updates the status of a single code scanning alert. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param state Sets the state of the code scanning alert. You must provide
-     *   `dismissed_reason` when you set the state to `dismissed`.
-     * @param dismissedReason **Required when the state is dismissed.** The reason
-     *   for dismissing or closing the alert.
-     * @param dismissedComment The dismissal comment associated with the dismissal of
-     *   the alert.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param state Sets the state of the code scanning alert. You must provide `dismissed_reason`
+     *   when you set the state to `dismissed`.
+     * @param dismissedReason **Required when the state is dismissed.** The reason for dismissing or
+     *   closing the alert.
+     * @param dismissedComment The dismissal comment associated with the dismissal of the alert.
      * @param createRequest If `true`, attempt to create an alert dismissal request.
-     * @param assignees The list of users to assign to the code scanning alert. An
-     *   empty array unassigns all previous assignees from the alert.
+     * @param assignees The list of users to assign to the code scanning alert. An empty array
+     *   unassigns all previous assignees from the alert.
      */
     suspend fun codeScanningUpdateAlert(
         clientConfig: ClientConfig,
@@ -614,24 +605,26 @@ internal object CodeScanningUpdateAlertOperation {
         dismissedComment: CodeScanningAlertDismissedComment? = null,
         createRequest: CodeScanningAlertCreateRequest? = null,
         assignees: CodeScanningAlertAssignees? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAlert {
         return codeScanningUpdateAlertWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            state,
-            dismissedReason,
-            dismissedComment,
-            createRequest,
-            assignees,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                state,
+                dismissedReason,
+                dismissedComment,
+                createRequest,
+                assignees,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningUpdateAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codeScanningUpdateAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningUpdateAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -643,10 +636,14 @@ internal object CodeScanningUpdateAlertOperation {
         dismissedComment: CodeScanningAlertDismissedComment? = null,
         createRequest: CodeScanningAlertCreateRequest? = null,
         assignees: CodeScanningAlertAssignees? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAlert> {
         if (dismissedComment != null) {
-            Validation.validateLength("dismissed_comment", dismissedComment, Validation.LengthOpts(max = 280))
+            Validation.validateLength(
+                "dismissed_comment",
+                dismissedComment,
+                Validation.LengthOpts(max = 280),
+            )
         }
 
         return SdkClient.request<CodeScanningAlert>(
@@ -656,21 +653,23 @@ internal object CodeScanningUpdateAlertOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/alerts" +
                     "/${SdkClient.encodePathSegment(alertNumber, name = "alert_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "state" to SdkClient.omitIfNull(state),
-                    "dismissed_reason" to SdkClient.omitIfNull(dismissedReason),
-                    "dismissed_comment" to
-                            SdkClient.omitIfNull(dismissedComment),
-                            "create_request" to SdkClient.omitIfNull(createRequest),
-                            "assignees" to SdkClient.omitIfNull(assignees)),
+                body =
+                    SdkClient.bodyMap(
+                        "state" to SdkClient.omitIfNull(state),
+                        "dismissed_reason" to SdkClient.omitIfNull(dismissedReason),
+                        "dismissed_comment" to SdkClient.omitIfNull(dismissedComment),
+                        "create_request" to SdkClient.omitIfNull(createRequest),
+                        "assignees" to SdkClient.omitIfNull(assignees),
+                    ),
                 operationId = "codeScanningUpdateAlert",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -678,36 +677,45 @@ internal object CodeScanningUpdateAlertOperation {
 
 internal object CodeScanningGetAutofixOperation {
     /**
-     * Gets the status and description of an autofix for a code scanning alert on the repository's default branch. OAuth
-     * app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
-     * private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+     * Gets the status and description of an autofix for a code scanning alert on the repository's
+     * default branch. OAuth app tokens and personal access tokens (classic) need the
+     * `security_events` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
      */
     suspend fun codeScanningGetAutofix(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofix {
-        return codeScanningGetAutofixWithRawResponse(clientConfig, owner, repo, alertNumber, options).data
+        return codeScanningGetAutofixWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                options,
+            )
+            .data
     }
 
-    /** [codeScanningGetAutofix], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codeScanningGetAutofix], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun codeScanningGetAutofixWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAutofix> {
         return SdkClient.request<CodeScanningAutofix>(
             SdkClient.RequestSpec(
@@ -718,12 +726,13 @@ internal object CodeScanningGetAutofixOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetAutofix",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -731,45 +740,53 @@ internal object CodeScanningGetAutofixOperation {
 
 internal object CodeScanningCreateAutofixOperation {
     /**
-     * Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already exists,
-     * the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app
-     * tokens and personal access tokens (classic) require the `security_events` scope for public or private
-     * repositories, or the `public_repo` scope for public repositories only.
+     * Creates an autofix for a code scanning alert using the repository's default branch. If an
+     * autofix already exists, the response returns it; if one is being generated, the response
+     * confirms the request was accepted. OAuth app tokens and personal access tokens (classic)
+     * require the `security_events` scope for public or private repositories, or the `public_repo`
+     * scope for public repositories only.
      *
-     * Creates an autofix for a code scanning alert from the repository's default branch. If a new autofix is to be
-     * created as a result of this request or is currently being generated, then this endpoint will return a 202
-     * Accepted response. If an autofix already exists for a given alert, then this endpoint will return a 200 OK
-     * response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
-     * endpoint with private or public repositories, or…
+     * Creates an autofix for a code scanning alert from the repository's default branch. If a new
+     * autofix is to be created as a result of this request or is currently being generated, then
+     * this endpoint will return a 202 Accepted response. If an autofix already exists for a given
+     * alert, then this endpoint will return a 200 OK response. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
      */
     suspend fun codeScanningCreateAutofix(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofix {
-        return codeScanningCreateAutofixWithRawResponse(clientConfig, owner, repo, alertNumber, options).data
+        return codeScanningCreateAutofixWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningCreateAutofix], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codeScanningCreateAutofix], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningCreateAutofixWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAutofix> {
         return SdkClient.request<CodeScanningAutofix>(
             SdkClient.RequestSpec(
@@ -780,12 +797,13 @@ internal object CodeScanningCreateAutofixOperation {
                 config = clientConfig,
                 operationId = "codeScanningCreateAutofix",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -793,22 +811,20 @@ internal object CodeScanningCreateAutofixOperation {
 
 internal object CodeScanningCommitAutofixOperation {
     /**
-     * Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as
-     * a result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
-     * `public_repo` scope to use this endpoint with only public repositories.
+     * Commits an autofix for a code scanning alert from the repository's default branch. If an
+     * autofix is committed as a result of this request, then this endpoint will return a 201
+     * Created response. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint with private or public repositories, or the `public_repo` scope to use
+     * this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param targetRef The Git reference of target branch for the commit. Branch
-     *   needs to already exist. For more information, see "Git References" in the Git
-     *   documentation.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param targetRef The Git reference of target branch for the commit. Branch needs to already
+     *   exist. For more information, see "Git References" in the Git documentation.
      * @param message Commit message to be used.
      */
     suspend fun codeScanningCommitAutofix(
@@ -818,21 +834,23 @@ internal object CodeScanningCommitAutofixOperation {
         alertNumber: AlertNumber,
         targetRef: String? = null,
         message: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofixCommitsResponse {
         return codeScanningCommitAutofixWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            targetRef,
-            message,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                targetRef,
+                message,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningCommitAutofix], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codeScanningCommitAutofix], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningCommitAutofixWithRawResponse(
         clientConfig: ClientConfig,
@@ -841,7 +859,7 @@ internal object CodeScanningCommitAutofixOperation {
         alertNumber: AlertNumber,
         targetRef: String? = null,
         message: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAutofixCommitsResponse> {
         return SdkClient.request<CodeScanningAutofixCommitsResponse>(
             SdkClient.RequestSpec(
@@ -851,18 +869,20 @@ internal object CodeScanningCommitAutofixOperation {
                     "/${SdkClient.encodePathSegment(alertNumber, name = "alert_number")}/autofix" +
                     "/commits",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "target_ref" to SdkClient.omitIfNull(targetRef),
-                    "message" to SdkClient.omitIfNull(message)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "target_ref" to SdkClient.omitIfNull(targetRef),
+                        "message" to SdkClient.omitIfNull(message),
+                    ),
                 operationId = "codeScanningCommitAutofix",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -870,25 +890,24 @@ internal object CodeScanningCommitAutofixOperation {
 
 internal object CodeScanningListAlertInstancesOperation {
     /**
-     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
-     * need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param ref The Git reference for the results you want to list. The `ref` for a
-     *   branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The Git reference for the results you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param pr The number of the pull request for the results you want to list.
      */
     suspend fun codeScanningListAlertInstances(
@@ -900,24 +919,25 @@ internal object CodeScanningListAlertInstancesOperation {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAlertInstanceList> {
         return codeScanningListAlertInstancesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            page,
-            perPage,
-            ref,
-            pr,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                ref,
+                pr,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningListAlertInstances], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningListAlertInstances], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningListAlertInstancesWithRawResponse(
         clientConfig: ClientConfig,
@@ -928,7 +948,7 @@ internal object CodeScanningListAlertInstancesOperation {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeScanningAlertInstanceList>> {
         return SdkClient.request<List<CodeScanningAlertInstanceList>>(
             SdkClient.RequestSpec(
@@ -937,43 +957,44 @@ internal object CodeScanningListAlertInstancesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/alerts" +
                     "/${SdkClient.encodePathSegment(alertNumber, name = "alert_number")}/instances",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "ref" to SdkClient.queryValue(ref),
-                    "pr" to SdkClient.queryValue(pr)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "ref" to SdkClient.queryValue(ref),
+                        "pr" to SdkClient.queryValue(pr),
+                    ),
                 operationId = "codeScanningListAlertInstances",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
-     * need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param ref The Git reference for the results you want to list. The `ref` for a
-     *   branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param ref The Git reference for the results you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param pr The number of the pull request for the results you want to list.
      */
     fun codeScanningListAlertInstancesPaginated(
@@ -985,10 +1006,20 @@ internal object CodeScanningListAlertInstancesOperation {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAlertInstanceList> =
         sdkItems(
-            codeScanningListAlertInstancesPages(clientConfig, owner, repo, alertNumber, page, perPage, ref, pr, options)
+            codeScanningListAlertInstancesPages(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                ref,
+                pr,
+                options,
+            )
         )
 
     /** The pages of [codeScanningListAlertInstancesPaginated], each with the answer it came in. */
@@ -1001,22 +1032,24 @@ internal object CodeScanningListAlertInstancesOperation {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<CodeScanningAlertInstanceList>, CodeScanningAlertInstanceList>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = codeScanningListAlertInstances(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            count,
-            perPage,
-            ref,
-            pr,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<CodeScanningAlertInstanceList>, CodeScanningAlertInstanceList>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                codeScanningListAlertInstances(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    count,
+                    perPage,
+                    ref,
+                    pr,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

@@ -17,15 +17,12 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
 data class ActionsGetDefaultWorkflowPermissions(
-    /**
-     * The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
-     */
-    @JsonProperty("default_workflow_permissions") val defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions,
-    /**
-     * Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.
-     */
+    /** The default workflow permissions granted to the GITHUB_TOKEN when running workflows. */
+    @JsonProperty("default_workflow_permissions")
+    val defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions,
+    /** Whether GitHub Actions can approve pull requests. Enabling this can be a security risk. */
     @JsonProperty("can_approve_pull_request_reviews")
-    val canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews
+    val canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews,
 ) : SdkResource()
 
 @JsonDeserialize(using = ActionsGetWorkflowWorkflowId.Deserializer::class)
@@ -39,24 +36,31 @@ sealed interface ActionsGetWorkflowWorkflowId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActionsGetWorkflowWorkflowId::class.java,
-                    "no ActionsGetWorkflowWorkflowId branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActionsGetWorkflowWorkflowId::class.java,
+                        "no ActionsGetWorkflowWorkflowId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : ActionsGetWorkflowWorkflowId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ActionsGetWorkflowWorkflowId
 
     companion object {
         fun of(value: Long): ActionsGetWorkflowWorkflowId = LongValue(value)
+
         fun of(value: String): ActionsGetWorkflowWorkflowId = StringValue(value)
     }
 }

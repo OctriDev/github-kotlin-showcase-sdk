@@ -11,30 +11,25 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * Reactions to conversations provide a way to help people express their feelings more simply and effectively.
+ * Reactions to conversations provide a way to help people express their feelings more simply and
+ * effectively.
  */
 data class Reaction(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
-    /**
-     * The reaction to use
-     */
+    /** The reaction to use */
     val content: ReactionContentEnum,
-    @JsonProperty("created_at") val createdAt: OffsetDateTime
+    @JsonProperty("created_at") val createdAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * The reaction to use
- */
-class ReactionContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reaction to use */
+class ReactionContentEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ReactionContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,6 +44,7 @@ class ReactionContentEnum private constructor(
         @JvmField val EYES = ReactionContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionContentEnum(value)
     }
 }

@@ -20,70 +20,82 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CodespacesListInOrganizationOperation {
     /**
-     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListInOrganization(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListInOrganizationResponse {
-        return codespacesListInOrganizationWithRawResponse(clientConfig, org, perPage, page, options).data
+        return codespacesListInOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListInOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesListInOrganization], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesListInOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListInOrganizationResponse> {
         return SdkClient.request<Codespaces.CodespacesListInOrganizationResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/codespaces",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListInOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListInOrganizationPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> =
         sdkItems(codespacesListInOrganizationPages(clientConfig, org, perPage, page, options))
 
@@ -93,28 +105,30 @@ internal object CodespacesListInOrganizationOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListInOrganizationResponse, Codespace>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListInOrganization(clientConfig, org, perPage, count, options)
-        val found = answer.codespaces.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Codespaces.CodespacesListInOrganizationResponse, Codespace>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = codespacesListInOrganization(clientConfig, org, perPage, count, options)
+            val found = answer.codespaces.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesGetCodespacesForUserInOrgOperation {
     /**
-     * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces that a member of an organization has for repositories in that
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesGetCodespacesForUserInOrg(
         clientConfig: ClientConfig,
@@ -122,21 +136,22 @@ internal object CodespacesGetCodespacesForUserInOrgOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesGetCodespacesForUserInOrgResponse {
         return codespacesGetCodespacesForUserInOrgWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesGetCodespacesForUserInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesGetCodespacesForUserInOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesGetCodespacesForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -144,7 +159,7 @@ internal object CodespacesGetCodespacesForUserInOrgOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesGetCodespacesForUserInOrgResponse> {
         return SdkClient.request<Codespaces.CodespacesGetCodespacesForUserInOrgResponse>(
             SdkClient.RequestSpec(
@@ -152,29 +167,35 @@ internal object CodespacesGetCodespacesForUserInOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/members" +
                     "/${SdkClient.encodePathSegment(username, name = "username")}/codespaces",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesGetCodespacesForUserInOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces that a member of an organization has for repositories in that
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesGetCodespacesForUserInOrgPaginated(
         clientConfig: ClientConfig,
@@ -182,32 +203,52 @@ internal object CodespacesGetCodespacesForUserInOrgOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> =
-        sdkItems(codespacesGetCodespacesForUserInOrgPages(clientConfig, org, username, perPage, page, options))
+        sdkItems(
+            codespacesGetCodespacesForUserInOrgPages(
+                clientConfig,
+                org,
+                username,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [codespacesGetCodespacesForUserInOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [codespacesGetCodespacesForUserInOrgPaginated], each with the answer it came in.
+     */
     fun codespacesGetCodespacesForUserInOrgPages(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesGetCodespacesForUserInOrgResponse, Codespace>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesGetCodespacesForUserInOrg(clientConfig, org, username, perPage, count, options)
-        val found = answer.codespaces.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Codespaces.CodespacesGetCodespacesForUserInOrgResponse, Codespace>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                codespacesGetCodespacesForUserInOrg(
+                    clientConfig,
+                    org,
+                    username,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.codespaces.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesDeleteFromOrganizationOperation {
     /**
-     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint.
+     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -218,21 +259,28 @@ internal object CodespacesDeleteFromOrganizationOperation {
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return codespacesDeleteFromOrganizationWithRawResponse(clientConfig, org, username, codespaceName, options).data
+        return codespacesDeleteFromOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesDeleteFromOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesDeleteFromOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesDeleteFromOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -243,12 +291,13 @@ internal object CodespacesDeleteFromOrganizationOperation {
                 config = clientConfig,
                 operationId = "codespacesDeleteFromOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -256,17 +305,17 @@ internal object CodespacesDeleteFromOrganizationOperation {
 
 internal object CodespacesListInRepositoryForAuthenticatedUserOperation {
     /**
-     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListInRepositoryForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -274,21 +323,22 @@ internal object CodespacesListInRepositoryForAuthenticatedUserOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse {
         return codespacesListInRepositoryForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListInRepositoryForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesListInRepositoryForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesListInRepositoryForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -296,7 +346,7 @@ internal object CodespacesListInRepositoryForAuthenticatedUserOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse> {
         return SdkClient.request<Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
@@ -304,31 +354,36 @@ internal object CodespacesListInRepositoryForAuthenticatedUserOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListInRepositoryForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListInRepositoryForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -336,56 +391,72 @@ internal object CodespacesListInRepositoryForAuthenticatedUserOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> =
-        sdkItems(codespacesListInRepositoryForAuthenticatedUserPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            codespacesListInRepositoryForAuthenticatedUserPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [codespacesListInRepositoryForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [codespacesListInRepositoryForAuthenticatedUserPaginated], each with the answer
+     * it came in.
+     */
     fun codespacesListInRepositoryForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse, Codespace>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListInRepositoryForAuthenticatedUser(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.codespaces.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                codespacesListInRepositoryForAuthenticatedUser(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.codespaces.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesCreateWithRepoForAuthenticatedUserOperation {
     /**
-     * Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Creates a codespace owned by the authenticated user in the specified repository. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param ref Git ref (typically a branch name) for this codespace
-     * @param location The requested location for a new codespace. Best efforts are
-     *   made to respect this upon creation. Assigned by IP if not provided.
-     * @param geo The geographic area for this codespace. If not specified, the value
-     *   is assigned by IP. This property replaces `location`, which is closing down.
+     * @param location The requested location for a new codespace. Best efforts are made to respect
+     *   this upon creation. Assigned by IP if not provided.
+     * @param geo The geographic area for this codespace. If not specified, the value is assigned by
+     *   IP. This property replaces `location`, which is closing down.
      * @param clientIp IP for location auto-detection when proxying a request
      * @param machine Machine type to use for this codespace
-     * @param devcontainerPath Path to devcontainer.json config to use for this
-     *   codespace
-     * @param multiRepoPermissionsOptOut Whether to authorize requested permissions
-     *   from devcontainer.json
+     * @param devcontainerPath Path to devcontainer.json config to use for this codespace
+     * @param multiRepoPermissionsOptOut Whether to authorize requested permissions from
+     *   devcontainer.json
      * @param workingDirectory Working directory for this codespace
-     * @param idleTimeoutMinutes Time in minutes before codespace stops from
-     *   inactivity
+     * @param idleTimeoutMinutes Time in minutes before codespace stops from inactivity
      * @param displayName Display name for this codespace
-     * @param retentionPeriodMinutes Duration in minutes after codespace has gone
-     *   idle in which it will be deleted. Must be integer minutes between 0 and 43200
-     *   (30 days).
+     * @param retentionPeriodMinutes Duration in minutes after codespace has gone idle in which it
+     *   will be deleted. Must be integer minutes between 0 and 43200 (30 days).
      */
     suspend fun codespacesCreateWithRepoForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -402,30 +473,31 @@ internal object CodespacesCreateWithRepoForAuthenticatedUserOperation {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return codespacesCreateWithRepoForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            location,
-            geo,
-            clientIp,
-            machine,
-            devcontainerPath,
-            multiRepoPermissionsOptOut,
-            workingDirectory,
-            idleTimeoutMinutes,
-            displayName,
-            retentionPeriodMinutes,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                location,
+                geo,
+                clientIp,
+                machine,
+                devcontainerPath,
+                multiRepoPermissionsOptOut,
+                workingDirectory,
+                idleTimeoutMinutes,
+                displayName,
+                retentionPeriodMinutes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCreateWithRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesCreateWithRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesCreateWithRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -442,7 +514,7 @@ internal object CodespacesCreateWithRepoForAuthenticatedUserOperation {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -450,29 +522,31 @@ internal object CodespacesCreateWithRepoForAuthenticatedUserOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "ref" to SdkClient.omitIfNull(ref),
-                    "location" to SdkClient.omitIfNull(location),
-                    "geo" to SdkClient.omitIfNull(geo),
-                    "client_ip" to SdkClient.omitIfNull(clientIp),
-                    "machine" to SdkClient.omitIfNull(machine),
-                    "devcontainer_path" to
-                            SdkClient.omitIfNull(devcontainerPath), "multi_repo_permissions_opt_out" to
-                            SdkClient.omitIfNull(multiRepoPermissionsOptOut), "working_directory" to
-                            SdkClient.omitIfNull(workingDirectory), "idle_timeout_minutes" to
-                            SdkClient.omitIfNull(idleTimeoutMinutes),
-                            "display_name" to SdkClient.omitIfNull(displayName),
-                            "retention_period_minutes" to
-                            SdkClient.omitIfNull(retentionPeriodMinutes)),
+                body =
+                    SdkClient.bodyMap(
+                        "ref" to SdkClient.omitIfNull(ref),
+                        "location" to SdkClient.omitIfNull(location),
+                        "geo" to SdkClient.omitIfNull(geo),
+                        "client_ip" to SdkClient.omitIfNull(clientIp),
+                        "machine" to SdkClient.omitIfNull(machine),
+                        "devcontainer_path" to SdkClient.omitIfNull(devcontainerPath),
+                        "multi_repo_permissions_opt_out" to
+                            SdkClient.omitIfNull(multiRepoPermissionsOptOut),
+                        "working_directory" to SdkClient.omitIfNull(workingDirectory),
+                        "idle_timeout_minutes" to SdkClient.omitIfNull(idleTimeoutMinutes),
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "retention_period_minutes" to SdkClient.omitIfNull(retentionPeriodMinutes),
+                    ),
                 operationId = "codespacesCreateWithRepoForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -480,31 +554,27 @@ internal object CodespacesCreateWithRepoForAuthenticatedUserOperation {
 
 internal object CodespacesCreateWithPrForAuthenticatedUserOperation {
     /**
-     * Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Creates a codespace owned by the authenticated user for the specified pull request. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param location The requested location for a new codespace. Best efforts are
-     *   made to respect this upon creation. Assigned by IP if not provided.
-     * @param geo The geographic area for this codespace. If not specified, the value
-     *   is assigned by IP. This property replaces `location`, which is closing down.
+     * @param location The requested location for a new codespace. Best efforts are made to respect
+     *   this upon creation. Assigned by IP if not provided.
+     * @param geo The geographic area for this codespace. If not specified, the value is assigned by
+     *   IP. This property replaces `location`, which is closing down.
      * @param clientIp IP for location auto-detection when proxying a request
      * @param machine Machine type to use for this codespace
-     * @param devcontainerPath Path to devcontainer.json config to use for this
-     *   codespace
-     * @param multiRepoPermissionsOptOut Whether to authorize requested permissions
-     *   from devcontainer.json
+     * @param devcontainerPath Path to devcontainer.json config to use for this codespace
+     * @param multiRepoPermissionsOptOut Whether to authorize requested permissions from
+     *   devcontainer.json
      * @param workingDirectory Working directory for this codespace
-     * @param idleTimeoutMinutes Time in minutes before codespace stops from
-     *   inactivity
+     * @param idleTimeoutMinutes Time in minutes before codespace stops from inactivity
      * @param displayName Display name for this codespace
-     * @param retentionPeriodMinutes Duration in minutes after codespace has gone
-     *   idle in which it will be deleted. Must be integer minutes between 0 and 43200
-     *   (30 days).
+     * @param retentionPeriodMinutes Duration in minutes after codespace has gone idle in which it
+     *   will be deleted. Must be integer minutes between 0 and 43200 (30 days).
      */
     suspend fun codespacesCreateWithPrForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -521,30 +591,31 @@ internal object CodespacesCreateWithPrForAuthenticatedUserOperation {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return codespacesCreateWithPrForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            location,
-            geo,
-            clientIp,
-            machine,
-            devcontainerPath,
-            multiRepoPermissionsOptOut,
-            workingDirectory,
-            idleTimeoutMinutes,
-            displayName,
-            retentionPeriodMinutes,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                location,
+                geo,
+                clientIp,
+                machine,
+                devcontainerPath,
+                multiRepoPermissionsOptOut,
+                workingDirectory,
+                idleTimeoutMinutes,
+                displayName,
+                retentionPeriodMinutes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCreateWithPrForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesCreateWithPrForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesCreateWithPrForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -561,7 +632,7 @@ internal object CodespacesCreateWithPrForAuthenticatedUserOperation {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -570,27 +641,29 @@ internal object CodespacesCreateWithPrForAuthenticatedUserOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/codespaces",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "location" to SdkClient.omitIfNull(location),
-                    "geo" to SdkClient.omitIfNull(geo),
-                    "client_ip" to SdkClient.omitIfNull(clientIp),
-                    "machine" to SdkClient.omitIfNull(machine),
-                    "devcontainer_path" to
-                            SdkClient.omitIfNull(devcontainerPath), "multi_repo_permissions_opt_out" to
-                            SdkClient.omitIfNull(multiRepoPermissionsOptOut), "working_directory" to
-                            SdkClient.omitIfNull(workingDirectory), "idle_timeout_minutes" to
-                            SdkClient.omitIfNull(idleTimeoutMinutes),
-                            "display_name" to SdkClient.omitIfNull(displayName),
-                            "retention_period_minutes" to
-                            SdkClient.omitIfNull(retentionPeriodMinutes)),
+                body =
+                    SdkClient.bodyMap(
+                        "location" to SdkClient.omitIfNull(location),
+                        "geo" to SdkClient.omitIfNull(geo),
+                        "client_ip" to SdkClient.omitIfNull(clientIp),
+                        "machine" to SdkClient.omitIfNull(machine),
+                        "devcontainer_path" to SdkClient.omitIfNull(devcontainerPath),
+                        "multi_repo_permissions_opt_out" to
+                            SdkClient.omitIfNull(multiRepoPermissionsOptOut),
+                        "working_directory" to SdkClient.omitIfNull(workingDirectory),
+                        "idle_timeout_minutes" to SdkClient.omitIfNull(idleTimeoutMinutes),
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "retention_period_minutes" to SdkClient.omitIfNull(retentionPeriodMinutes),
+                    ),
                 operationId = "codespacesCreateWithPrForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -598,13 +671,13 @@ internal object CodespacesCreateWithPrForAuthenticatedUserOperation {
 
 internal object CodespacesListForAuthenticatedUserOperation {
     /**
-     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param repositoryId ID of the Repository to filter on
      */
     suspend fun codespacesListForAuthenticatedUser(
@@ -612,58 +685,61 @@ internal object CodespacesListForAuthenticatedUserOperation {
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListForAuthenticatedUserResponse {
         return codespacesListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                page,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesListForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListForAuthenticatedUserResponse> {
         return SdkClient.request<Codespaces.CodespacesListForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/codespaces",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "repository_id" to SdkClient.queryValue(repositoryId)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "repository_id" to SdkClient.queryValue(repositoryId),
+                    ),
                 operationId = "codespacesListForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param repositoryId ID of the Repository to filter on
      */
     fun codespacesListForAuthenticatedUserPaginated(
@@ -671,53 +747,72 @@ internal object CodespacesListForAuthenticatedUserOperation {
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> =
-        sdkItems(codespacesListForAuthenticatedUserPages(clientConfig, perPage, page, repositoryId, options))
+        sdkItems(
+            codespacesListForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                repositoryId,
+                options,
+            )
+        )
 
-    /** The pages of [codespacesListForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [codespacesListForAuthenticatedUserPaginated], each with the answer it came in.
+     */
     fun codespacesListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListForAuthenticatedUserResponse, Codespace>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListForAuthenticatedUser(clientConfig, perPage, count, repositoryId, options)
-        val found = answer.codespaces.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Codespaces.CodespacesListForAuthenticatedUserResponse, Codespace>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                codespacesListForAuthenticatedUser(
+                    clientConfig,
+                    perPage,
+                    count,
+                    repositoryId,
+                    options,
+                )
+            val found = answer.codespaces.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesCreateForAuthenticatedUserOperation {
     /**
-     * Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
-     * `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
-     * indicates that creation partially failed and is being retried in the background.
+     * Creates a codespace owned by the authenticated user for a repository or pull request. Provide
+     * either `repository_id` or `pull_request`, but not both, and use `geo` to select a region when
+     * needed. A 202 response indicates that creation partially failed and is being retried in the
+     * background.
      *
-     * Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
-     * `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Creates a new codespace, owned by the authenticated user. This endpoint requires either a
+     * `repository_id` OR a `pull_request` but not both. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun codespacesCreateForAuthenticatedUser(
         clientConfig: ClientConfig,
         body: CodespacesCreateForAuthenticatedUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return codespacesCreateForAuthenticatedUserWithRawResponse(clientConfig, body, options).data
     }
 
     /**
-     * [codespacesCreateForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesCreateForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesCreateForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         body: CodespacesCreateForAuthenticatedUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -727,12 +822,13 @@ internal object CodespacesCreateForAuthenticatedUserOperation {
                 body = body,
                 operationId = "codespacesCreateForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -740,27 +836,32 @@ internal object CodespacesCreateForAuthenticatedUserOperation {
 
 internal object CodespacesGetForAuthenticatedUserOperation {
     /**
-     * Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Gets information about a user's codespace. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesGetForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return codespacesGetForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesGetForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesGetForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesGetForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesGetForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -770,12 +871,13 @@ internal object CodespacesGetForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesGetForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -783,17 +885,16 @@ internal object CodespacesGetForAuthenticatedUserOperation {
 
 internal object CodespacesUpdateForAuthenticatedUserOperation {
     /**
-     * Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent
-     * folders can be modified using this endpoint. If you specify a new machine type it will be applied the next time
-     * your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Updates a codespace owned by the authenticated user. Currently only the codespace's machine
+     * type and recent folders can be modified using this endpoint. If you specify a new machine
+     * type it will be applied the next time your codespace is started. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      * @param machine A valid machine to transition this codespace to.
      * @param displayName Display name for this codespace
-     * @param recentFolders Recently opened folders inside the codespace. It is
-     *   currently used by the clients to determine the folder path to load the
-     *   codespace in.
+     * @param recentFolders Recently opened folders inside the codespace. It is currently used by
+     *   the clients to determine the folder path to load the codespace in.
      */
     suspend fun codespacesUpdateForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -801,21 +902,22 @@ internal object CodespacesUpdateForAuthenticatedUserOperation {
         machine: String? = null,
         displayName: String? = null,
         recentFolders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return codespacesUpdateForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            codespaceName,
-            machine,
-            displayName,
-            recentFolders,
-            options
-        ).data
+                clientConfig,
+                codespaceName,
+                machine,
+                displayName,
+                recentFolders,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesUpdateForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesUpdateForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesUpdateForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -823,7 +925,7 @@ internal object CodespacesUpdateForAuthenticatedUserOperation {
         machine: String? = null,
         displayName: String? = null,
         recentFolders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -831,18 +933,20 @@ internal object CodespacesUpdateForAuthenticatedUserOperation {
                 "/user/codespaces" +
                     "/${SdkClient.encodePathSegment(codespaceName, name = "codespace_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "machine" to SdkClient.omitIfNull(machine),
-                    "display_name" to SdkClient.omitIfNull(displayName),
-                    "recent_folders" to SdkClient.omitIfNull(recentFolders)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "machine" to SdkClient.omitIfNull(machine),
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "recent_folders" to SdkClient.omitIfNull(recentFolders),
+                    ),
                 operationId = "codespacesUpdateForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -850,27 +954,32 @@ internal object CodespacesUpdateForAuthenticatedUserOperation {
 
 internal object CodespacesDeleteForAuthenticatedUserOperation {
     /**
-     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesDeleteForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return codespacesDeleteForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesDeleteForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesDeleteForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesDeleteForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesDeleteForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -880,12 +989,13 @@ internal object CodespacesDeleteForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesDeleteForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

@@ -25,22 +25,31 @@ sealed interface WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(
-        @get:JsonValue val value: OffsetDateTime
-    ) : WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt
 
     companion object {
-        fun of(value: Long): WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt = LongValue(value)
-        fun of(value: OffsetDateTime): WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt = DateTimeValue(value)
+        fun of(value: Long): WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt =
+            LongValue(value)
+
+        fun of(value: OffsetDateTime): WebhookPullRequestLabeledPullRequestBaseRepoCreatedAt =
+            DateTimeValue(value)
     }
 }

@@ -11,36 +11,35 @@ import dev.octri.showcase.github.SdkResource
 data class WebhookProjectsV2ItemEdited(
     val action: WebhookProjectsV2ItemEditedActionEnum,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * An item belonging to a project
-     */
+    /** An item belonging to a project */
     @JsonProperty("projects_v2_item") val projectsV2Item: ProjectsV2Item,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * The changes made to the item may involve modifications in the item's fields and draft issue body. It includes
-     * altered values for text, number, date, single select, and iteration fields, along with the GraphQL node ID of the
-     * changed field.
+     * The changes made to the item may involve modifications in the item's fields and draft issue
+     * body. It includes altered values for text, number, date, single select, and iteration fields,
+     * along with the GraphQL node ID of the changed field.
      */
     val changes: WebhookProjectsV2ItemEditedChanges? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
-    val installation: SimpleInstallation? = null
+    val installation: SimpleInstallation? = null,
 ) : SdkResource()
 
-class WebhookProjectsV2ItemEditedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookProjectsV2ItemEditedActionEnum && value == other.value
+class WebhookProjectsV2ItemEditedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookProjectsV2ItemEditedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,6 +47,7 @@ class WebhookProjectsV2ItemEditedActionEnum private constructor(
         @JvmField val EDITED = WebhookProjectsV2ItemEditedActionEnum("edited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectsV2ItemEditedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectsV2ItemEditedActionEnum(value)
     }
 }

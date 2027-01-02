@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * State of this Pull Request. Either `open` or `closed`.
- */
-class PullsUpdateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsUpdateStateEnum && value == other.value
+/** State of this Pull Request. Either `open` or `closed`. */
+class PullsUpdateStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsUpdateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,22 +21,24 @@ class PullsUpdateStateEnum private constructor(
         @JvmField val CLOSED = PullsUpdateStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsUpdateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsUpdateStateEnum(value)
     }
 }
 
 /**
- * In a split diff view, the side of the diff that the pull request's changes appear on. Can be `LEFT` or `RIGHT`. Use
- * `LEFT` for deletions that appear in red. Use `RIGHT` for additions that appear in green or unchanged lines that
- * appear in white and are shown for context. For a multi-line comment, side represents whether the last line of the
- * comment range is a deletion or addition. For more information, see "Diff view options" in the GitHub Help
- * documentation.
+ * In a split diff view, the side of the diff that the pull request's changes appear on. Can be
+ * `LEFT` or `RIGHT`. Use `LEFT` for deletions that appear in red. Use `RIGHT` for additions that
+ * appear in green or unchanged lines that appear in white and are shown for context. For a
+ * multi-line comment, side represents whether the last line of the comment range is a deletion or
+ * addition. For more information, see "Diff view options" in the GitHub Help documentation.
  */
-class PullsCreateReviewCommentSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsCreateReviewCommentSideEnum && value == other.value
+class PullsCreateReviewCommentSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsCreateReviewCommentSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,20 +47,23 @@ class PullsCreateReviewCommentSideEnum private constructor(
         @JvmField val RIGHT = PullsCreateReviewCommentSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsCreateReviewCommentSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsCreateReviewCommentSideEnum(value)
     }
 }
 
 /**
- * **Required when using multi-line comments unless using `in_reply_to`**. The `start_side` is the starting side of the
- * diff that the comment applies to. Can be `LEFT` or `RIGHT`. To learn more about multi-line comments, see "Commenting
- * on a pull request" in the GitHub Help documentation. See `side` in this table for additional context.
+ * **Required when using multi-line comments unless using `in_reply_to`**. The `start_side` is the
+ * starting side of the diff that the comment applies to. Can be `LEFT` or `RIGHT`. To learn more
+ * about multi-line comments, see "Commenting on a pull request" in the GitHub Help documentation.
+ * See `side` in this table for additional context.
  */
-class PullsCreateReviewCommentStartSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsCreateReviewCommentStartSideEnum && value == other.value
+class PullsCreateReviewCommentStartSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsCreateReviewCommentStartSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,18 +73,19 @@ class PullsCreateReviewCommentStartSideEnum private constructor(
         @JvmField val SIDE = PullsCreateReviewCommentStartSideEnum("side")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsCreateReviewCommentStartSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsCreateReviewCommentStartSideEnum(value)
     }
 }
 
-/**
- * The level at which the comment is targeted.
- */
-class PullsCreateReviewCommentSubjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsCreateReviewCommentSubjectTypeEnum && value == other.value
+/** The level at which the comment is targeted. */
+class PullsCreateReviewCommentSubjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsCreateReviewCommentSubjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,20 +94,23 @@ class PullsCreateReviewCommentSubjectTypeEnum private constructor(
         @JvmField val FILE = PullsCreateReviewCommentSubjectTypeEnum("file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsCreateReviewCommentSubjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsCreateReviewCommentSubjectTypeEnum(value)
     }
 }
 
 /**
- * The action that will be taken to merge the pull request. `direct_merge` merges the pull request directly without
- * using a merge queue; `merge_queue` adds the pull request to a merge queue; `default` uses a merge queue if one is
- * configured for the target branch, or merges directly otherwise. If omitted, defaults to `default`.
+ * The action that will be taken to merge the pull request. `direct_merge` merges the pull request
+ * directly without using a merge queue; `merge_queue` adds the pull request to a merge queue;
+ * `default` uses a merge queue if one is configured for the target branch, or merges directly
+ * otherwise. If omitted, defaults to `default`.
  */
-class PullsMergeAsyncMergeActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsMergeAsyncMergeActionEnum && value == other.value
+class PullsMergeAsyncMergeActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsMergeAsyncMergeActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,18 +120,18 @@ class PullsMergeAsyncMergeActionEnum private constructor(
         @JvmField val MERGE_QUEUE = PullsMergeAsyncMergeActionEnum("merge_queue")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsMergeAsyncMergeActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsMergeAsyncMergeActionEnum(value)
     }
 }
 
-/**
- * The merge method to use for a direct merge. Only supported for direct merges.
- */
-class PullsMergeAsyncMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsMergeAsyncMergeMethodEnum && value == other.value
+/** The merge method to use for a direct merge. Only supported for direct merges. */
+class PullsMergeAsyncMergeMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsMergeAsyncMergeMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,18 +141,18 @@ class PullsMergeAsyncMergeMethodEnum private constructor(
         @JvmField val REBASE = PullsMergeAsyncMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsMergeAsyncMergeMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsMergeAsyncMergeMethodEnum(value)
     }
 }
 
-/**
- * The merge method to use.
- */
-class PullsMergeMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsMergeMergeMethodEnum && value == other.value
+/** The merge method to use. */
+class PullsMergeMergeMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsMergeMergeMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,20 +162,22 @@ class PullsMergeMergeMethodEnum private constructor(
         @JvmField val REBASE = PullsMergeMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsMergeMergeMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsMergeMergeMethodEnum(value)
     }
 }
 
 /**
- * The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. By
- * leaving this blank, you set the review action state to `PENDING`, which means you will need to submit the pull
- * request review when you are ready.
+ * The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`,
+ * or `COMMENT`. By leaving this blank, you set the review action state to `PENDING`, which means
+ * you will need to submit the pull request review when you are ready.
  */
-class PullsCreateReviewEventEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsCreateReviewEventEnum && value == other.value
+class PullsCreateReviewEventEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsCreateReviewEventEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -177,15 +187,17 @@ class PullsCreateReviewEventEnum private constructor(
         @JvmField val COMMENT = PullsCreateReviewEventEnum("COMMENT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsCreateReviewEventEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsCreateReviewEventEnum(value)
     }
 }
 
-class PullsDismissReviewEventEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsDismissReviewEventEnum && value == other.value
+class PullsDismissReviewEventEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsDismissReviewEventEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,20 +205,23 @@ class PullsDismissReviewEventEnum private constructor(
         @JvmField val DISMISS = PullsDismissReviewEventEnum("DISMISS")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsDismissReviewEventEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsDismissReviewEventEnum(value)
     }
 }
 
 /**
- * The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. When
- * you leave this blank, the API returns _HTTP 422 (Unrecognizable entity)_ and sets the review action state to
- * `PENDING`, which means you will need to re-submit the pull request review using a review action.
+ * The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`,
+ * or `COMMENT`. When you leave this blank, the API returns _HTTP 422 (Unrecognizable entity)_ and
+ * sets the review action state to `PENDING`, which means you will need to re-submit the pull
+ * request review using a review action.
  */
-class PullsSubmitReviewEventEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullsSubmitReviewEventEnum && value == other.value
+class PullsSubmitReviewEventEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullsSubmitReviewEventEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,6 +231,7 @@ class PullsSubmitReviewEventEnum private constructor(
         @JvmField val COMMENT = PullsSubmitReviewEventEnum("COMMENT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullsSubmitReviewEventEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullsSubmitReviewEventEnum(value)
     }
 }

@@ -26,29 +26,31 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposGetPagesOperation {
     /**
-     * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Page {
         return reposGetPagesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposGetPages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetPages], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetPagesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Page> {
         return SdkClient.request<Page>(
             SdkClient.RequestSpec(
@@ -58,7 +60,7 @@ internal object ReposGetPagesOperation {
                 config = clientConfig,
                 operationId = "reposGetPages",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -66,16 +68,16 @@ internal object ReposGetPagesOperation {
 
 internal object ReposCreatePagesSiteOperation {
     /**
-     * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must be a
-     * repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The
+     * authenticated user must be a repository administrator, maintainer, or have the 'manage GitHub
+     * Pages settings' permission. OAuth app tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param buildType The process in which the Page will be built. Possible values
-     *   are `"legacy"` and `"workflow"`.
+     * @param buildType The process in which the Page will be built. Possible values are `"legacy"`
+     *   and `"workflow"`.
      * @param source The source branch and directory used to publish your Pages site.
      */
     suspend fun reposCreatePagesSite(
@@ -84,19 +86,30 @@ internal object ReposCreatePagesSiteOperation {
         repo: String,
         buildType: ReposCreatePagesSiteBuildTypeEnum? = null,
         source: Repos.ReposCreatePagesSiteSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Page {
-        return reposCreatePagesSiteWithRawResponse(clientConfig, owner, repo, buildType, source, options).data
+        return reposCreatePagesSiteWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                buildType,
+                source,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreatePagesSite], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreatePagesSite], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCreatePagesSiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         buildType: ReposCreatePagesSiteBuildTypeEnum? = null,
         source: Repos.ReposCreatePagesSiteSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Page> {
         return SdkClient.request<Page>(
             SdkClient.RequestSpec(
@@ -104,13 +117,15 @@ internal object ReposCreatePagesSiteOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "build_type" to SdkClient.omitIfNull(buildType),
-                    "source" to SdkClient.omitIfNull(source)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "build_type" to SdkClient.omitIfNull(buildType),
+                        "source" to SdkClient.omitIfNull(source),
+                    ),
                 operationId = "reposCreatePagesSite",
                 options = options,
-                errors = mapOf("409" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("409" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -118,28 +133,27 @@ internal object ReposCreatePagesSiteOperation {
 
 internal object ReposUpdateInformationAboutPagesSiteOperation {
     /**
-     * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`, `source`, or `cname`;
-     * `build_type` accepts `legacy` or `workflow`, and `source` accepts a branch name with an optional `/docs` path or
-     * an object containing `branch` and `path`. The authenticated user must be a repository administrator, maintainer,
-     * or have the `manage GitHub Pages settings` permission.
+     * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`,
+     * `source`, or `cname`; `build_type` accepts `legacy` or `workflow`, and `source` accepts a
+     * branch name with an optional `/docs` path or an object containing `branch` and `path`. The
+     * authenticated user must be a repository administrator, maintainer, or have the `manage GitHub
+     * Pages settings` permission.
      *
-     * Updates information for a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
-     * user must be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates information for a GitHub Pages site. For more information, see "About GitHub Pages.
+     * The authenticated user must be a repository administrator, maintainer, or have the 'manage
+     * GitHub Pages settings' permission. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param cname Specify a custom domain for the repository. Sending a `null`
-     *   value will remove the custom domain. For more about custom domains, see "Using
-     *   a custom domain with GitHub Pages."
-     * @param httpsEnforced Specify whether HTTPS should be enforced for the
-     *   repository.
-     * @param buildType The process by which the GitHub Pages site will be built.
-     *   `workflow` means that the site is built by a custom GitHub Actions workflow.
-     *   `legacy` means that the site is built by GitHub when changes are pushed to a
-     *   specific branch.
+     * @param cname Specify a custom domain for the repository. Sending a `null` value will remove
+     *   the custom domain. For more about custom domains, see "Using a custom domain with GitHub
+     *   Pages."
+     * @param httpsEnforced Specify whether HTTPS should be enforced for the repository.
+     * @param buildType The process by which the GitHub Pages site will be built. `workflow` means
+     *   that the site is built by a custom GitHub Actions workflow. `legacy` means that the site is
+     *   built by GitHub when changes are pushed to a specific branch.
      */
     suspend fun reposUpdateInformationAboutPagesSite(
         clientConfig: ClientConfig,
@@ -149,23 +163,24 @@ internal object ReposUpdateInformationAboutPagesSiteOperation {
         httpsEnforced: Boolean? = null,
         buildType: ReposUpdateInformationAboutPagesSiteBuildTypeEnum? = null,
         source: ReposUpdateInformationAboutPagesSiteRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposUpdateInformationAboutPagesSiteWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            cname,
-            httpsEnforced,
-            buildType,
-            source,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                cname,
+                httpsEnforced,
+                buildType,
+                source,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateInformationAboutPagesSite], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposUpdateInformationAboutPagesSite], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposUpdateInformationAboutPagesSiteWithRawResponse(
         clientConfig: ClientConfig,
@@ -175,7 +190,7 @@ internal object ReposUpdateInformationAboutPagesSiteOperation {
         httpsEnforced: Boolean? = null,
         buildType: ReposUpdateInformationAboutPagesSiteBuildTypeEnum? = null,
         source: ReposUpdateInformationAboutPagesSiteRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -183,20 +198,22 @@ internal object ReposUpdateInformationAboutPagesSiteOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "cname" to SdkClient.omitIfNull(cname),
-                    "https_enforced" to SdkClient.omitIfNull(httpsEnforced),
-                    "build_type" to SdkClient.omitIfNull(buildType),
-                    "source" to SdkClient.omitIfNull(source)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "cname" to SdkClient.omitIfNull(cname),
+                        "https_enforced" to SdkClient.omitIfNull(httpsEnforced),
+                        "build_type" to SdkClient.omitIfNull(buildType),
+                        "source" to SdkClient.omitIfNull(source),
+                    ),
                 operationId = "reposUpdateInformationAboutPagesSite",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -204,30 +221,33 @@ internal object ReposUpdateInformationAboutPagesSiteOperation {
 
 internal object ReposDeletePagesSiteOperation {
     /**
-     * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
-     * repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
+     * user must be a repository administrator, maintainer, or have the 'manage GitHub Pages
+     * settings' permission. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposDeletePagesSite(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeletePagesSiteWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposDeletePagesSite], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeletePagesSite], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposDeletePagesSiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -238,11 +258,12 @@ internal object ReposDeletePagesSiteOperation {
                 operationId = "reposDeletePagesSite",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -250,17 +271,16 @@ internal object ReposDeletePagesSiteOperation {
 
 internal object ReposListPagesBuildsOperation {
     /**
-     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListPagesBuilds(
         clientConfig: ClientConfig,
@@ -268,19 +288,30 @@ internal object ReposListPagesBuildsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PageBuild> {
-        return reposListPagesBuildsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListPagesBuildsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListPagesBuilds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListPagesBuilds], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposListPagesBuildsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PageBuild>> {
         return SdkClient.request<List<PageBuild>>(
             SdkClient.RequestSpec(
@@ -288,25 +319,28 @@ internal object ReposListPagesBuildsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages/builds",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListPagesBuilds",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListPagesBuildsPaginated(
         clientConfig: ClientConfig,
@@ -314,7 +348,7 @@ internal object ReposListPagesBuildsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PageBuild> =
         sdkItems(reposListPagesBuildsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -325,44 +359,48 @@ internal object ReposListPagesBuildsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PageBuild>, PageBuild>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListPagesBuilds(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PageBuild>, PageBuild>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListPagesBuilds(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposRequestPagesBuildOperation {
     /**
-     * You can request that your site be built from the latest revision on the default branch. This has the same effect
-     * as pushing a commit to your default branch, but does not require an additional commit. Manually triggering page
-     * builds can be helpful when diagnosing build warnings and failures. Build requests are limited to one concurrent
-     * build per repository and one concurrent build per requester. If you request a build while another is still in
+     * You can request that your site be built from the latest revision on the default branch. This
+     * has the same effect as pushing a commit to your default branch, but does not require an
+     * additional commit. Manually triggering page builds can be helpful when diagnosing build
+     * warnings and failures. Build requests are limited to one concurrent build per repository and
+     * one concurrent build per requester. If you request a build while another is still in
      * progress, the second request…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposRequestPagesBuild(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PageBuildStatus {
         return reposRequestPagesBuildWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposRequestPagesBuild], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposRequestPagesBuild], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposRequestPagesBuildWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PageBuildStatus> {
         return SdkClient.request<PageBuildStatus>(
             SdkClient.RequestSpec(
@@ -371,7 +409,7 @@ internal object ReposRequestPagesBuildOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages/builds",
                 config = clientConfig,
                 operationId = "reposRequestPagesBuild",
-                options = options
+                options = options,
             )
         )
     }
@@ -379,31 +417,31 @@ internal object ReposRequestPagesBuildOperation {
 
 internal object ReposGetLatestPagesBuildOperation {
     /**
-     * Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetLatestPagesBuild(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PageBuild {
         return reposGetLatestPagesBuildWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetLatestPagesBuild], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetLatestPagesBuild], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetLatestPagesBuildWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PageBuild> {
         return SdkClient.request<PageBuild>(
             SdkClient.RequestSpec(
@@ -412,7 +450,7 @@ internal object ReposGetLatestPagesBuildOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages/builds/latest",
                 config = clientConfig,
                 operationId = "reposGetLatestPagesBuild",
-                options = options
+                options = options,
             )
         )
     }
@@ -420,35 +458,37 @@ internal object ReposGetLatestPagesBuildOperation {
 
 internal object ReposGetPagesBuildOperation {
     /**
-     * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to identify
-     * the repository and build; the response includes the build status, commit, duration, timestamps, error details,
-     * and pusher.
+     * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and
+     * `build_id` to identify the repository and build; the response includes the build status,
+     * commit, duration, timestamps, error details, and pusher.
      *
-     * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetPagesBuild(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         buildId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PageBuild {
         return reposGetPagesBuildWithRawResponse(clientConfig, owner, repo, buildId, options).data
     }
 
-    /** [reposGetPagesBuild], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetPagesBuild], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetPagesBuildWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         buildId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PageBuild> {
         return SdkClient.request<PageBuild>(
             SdkClient.RequestSpec(
@@ -458,7 +498,7 @@ internal object ReposGetPagesBuildOperation {
                     "/${SdkClient.encodePathSegment(buildId, name = "build_id")}",
                 config = clientConfig,
                 operationId = "reposGetPagesBuild",
-                options = options
+                options = options,
             )
         )
     }
@@ -466,23 +506,22 @@ internal object ReposGetPagesBuildOperation {
 
 internal object ReposCreatePagesDeploymentOperation {
     /**
-     * Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
-     * repository.
+     * Create a GitHub Pages deployment for a repository. The authenticated user must have write
+     * permission to the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pagesBuildVersion A unique string that represents the version of the
-     *   build for this deployment.
-     * @param oidcToken The OIDC token issued by GitHub Actions certifying the origin
-     *   of the deployment.
-     * @param artifactId The ID of an artifact that contains the .zip or .tar of
-     *   static assets to deploy. The artifact belongs to the repository. Either
-     *   `artifact_id` or `artifact_url` are required.
-     * @param artifactUrl The URL of an artifact that contains the .zip or .tar of
-     *   static assets to deploy. The artifact belongs to the repository. Either
-     *   `artifact_id` or `artifact_url` are required.
+     * @param pagesBuildVersion A unique string that represents the version of the build for this
+     *   deployment.
+     * @param oidcToken The OIDC token issued by GitHub Actions certifying the origin of the
+     *   deployment.
+     * @param artifactId The ID of an artifact that contains the .zip or .tar of static assets to
+     *   deploy. The artifact belongs to the repository. Either `artifact_id` or `artifact_url` are
+     *   required.
+     * @param artifactUrl The URL of an artifact that contains the .zip or .tar of static assets to
+     *   deploy. The artifact belongs to the repository. Either `artifact_id` or `artifact_url` are
+     *   required.
      * @param environment The target environment for this GitHub Pages deployment.
      */
     suspend fun reposCreatePagesDeployment(
@@ -494,23 +533,25 @@ internal object ReposCreatePagesDeploymentOperation {
         artifactId: Double? = null,
         artifactUrl: String? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PageDeployment {
         return reposCreatePagesDeploymentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pagesBuildVersion,
-            oidcToken,
-            artifactId,
-            artifactUrl,
-            environment,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pagesBuildVersion,
+                oidcToken,
+                artifactId,
+                artifactUrl,
+                environment,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreatePagesDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposCreatePagesDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCreatePagesDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -521,7 +562,7 @@ internal object ReposCreatePagesDeploymentOperation {
         artifactId: Double? = null,
         artifactUrl: String? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PageDeployment> {
         return SdkClient.request<PageDeployment>(
             SdkClient.RequestSpec(
@@ -529,20 +570,22 @@ internal object ReposCreatePagesDeploymentOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pages/deployments",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "pages_build_version" to pagesBuildVersion,
-                    "oidc_token" to oidcToken,
-                    "artifact_id" to SdkClient.omitIfNull(artifactId),
-                    "artifact_url" to SdkClient.omitIfNull(artifactUrl),
-                    "environment" to SdkClient.omitIfNull(environment)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "pages_build_version" to pagesBuildVersion,
+                        "oidc_token" to oidcToken,
+                        "artifact_id" to SdkClient.omitIfNull(artifactId),
+                        "artifact_url" to SdkClient.omitIfNull(artifactUrl),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 operationId = "reposCreatePagesDeployment",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -550,35 +593,42 @@ internal object ReposCreatePagesDeploymentOperation {
 
 internal object ReposGetPagesDeploymentOperation {
     /**
-     * Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for the
-     * GitHub Pages site.
+     * Gets the current status of a GitHub Pages deployment. The authenticated user must have read
+     * permission for the GitHub Pages site.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pagesDeploymentId The ID of the Pages deployment. You can also give the
-     *   commit SHA of the deployment.
+     * @param pagesDeploymentId The ID of the Pages deployment. You can also give the commit SHA of
+     *   the deployment.
      */
     suspend fun reposGetPagesDeployment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PagesDeploymentStatus {
-        return reposGetPagesDeploymentWithRawResponse(clientConfig, owner, repo, pagesDeploymentId, options).data
+        return reposGetPagesDeploymentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pagesDeploymentId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetPagesDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetPagesDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetPagesDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PagesDeploymentStatus> {
         return SdkClient.request<PagesDeploymentStatus>(
             SdkClient.RequestSpec(
@@ -589,7 +639,7 @@ internal object ReposGetPagesDeploymentOperation {
                 config = clientConfig,
                 operationId = "reposGetPagesDeployment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -597,34 +647,42 @@ internal object ReposGetPagesDeploymentOperation {
 
 internal object ReposCancelPagesDeploymentOperation {
     /**
-     * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the GitHub Pages site.
+     * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the
+     * GitHub Pages site.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pagesDeploymentId The ID of the Pages deployment. You can also give the
-     *   commit SHA of the deployment.
+     * @param pagesDeploymentId The ID of the Pages deployment. You can also give the commit SHA of
+     *   the deployment.
      */
     suspend fun reposCancelPagesDeployment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposCancelPagesDeploymentWithRawResponse(clientConfig, owner, repo, pagesDeploymentId, options).data
+        return reposCancelPagesDeploymentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pagesDeploymentId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCancelPagesDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposCancelPagesDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCancelPagesDeploymentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -637,7 +695,7 @@ internal object ReposCancelPagesDeploymentOperation {
                 operationId = "reposCancelPagesDeployment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -645,34 +703,35 @@ internal object ReposCancelPagesDeploymentOperation {
 
 internal object ReposGetPagesHealthCheckOperation {
     /**
-     * Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages. The
-     * first request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task to get
-     * the results for the domain. After the background task completes, subsequent requests to this endpoint return a
-     * `200 OK` status with the health check results in the response. The authenticated user must be a repository
-     * administrator, maintainer, or have…
+     * Gets a health check of the DNS settings for the `CNAME` record configured for a repository's
+     * GitHub Pages. The first request to this endpoint returns a `202 Accepted` status and starts
+     * an asynchronous background task to get the results for the domain. After the background task
+     * completes, subsequent requests to this endpoint return a `200 OK` status with the health
+     * check results in the response. The authenticated user must be a repository administrator,
+     * maintainer, or have…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetPagesHealthCheck(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PagesHealthCheck {
         return reposGetPagesHealthCheckWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetPagesHealthCheck], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetPagesHealthCheck], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetPagesHealthCheckWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PagesHealthCheck> {
         return SdkClient.request<PagesHealthCheck>(
             SdkClient.RequestSpec(
@@ -682,7 +741,7 @@ internal object ReposGetPagesHealthCheckOperation {
                 config = clientConfig,
                 operationId = "reposGetPagesHealthCheck",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

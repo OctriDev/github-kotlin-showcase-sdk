@@ -12,32 +12,32 @@ import dev.octri.showcase.github.models.Installation
 
 internal object AppsGetRepoInstallationOperation {
     /**
-     * Enables an authenticated GitHub App to find the repository's installation information. The installation's account
-     * type will be either an organization or a user account, depending which account the repository belongs to. You
-     * must use a JWT to access this endpoint.
+     * Enables an authenticated GitHub App to find the repository's installation information. The
+     * installation's account type will be either an organization or a user account, depending which
+     * account the repository belongs to. You must use a JWT to access this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun appsGetRepoInstallation(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation {
         return appsGetRepoInstallationWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [appsGetRepoInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsGetRepoInstallation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetRepoInstallationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> {
         return SdkClient.request<Installation>(
             SdkClient.RequestSpec(
@@ -47,7 +47,7 @@ internal object AppsGetRepoInstallationOperation {
                 config = clientConfig,
                 operationId = "appsGetRepoInstallation",
                 options = options,
-                errors = mapOf("301" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("301" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

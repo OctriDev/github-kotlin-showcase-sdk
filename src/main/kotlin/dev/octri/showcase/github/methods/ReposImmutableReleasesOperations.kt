@@ -12,32 +12,32 @@ import dev.octri.showcase.github.models.CheckImmutableReleases
 
 internal object ReposCheckImmutableReleasesOperation {
     /**
-     * Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being enforced
-     * by the repository owner. The authenticated user must have admin read access to the repository.
+     * Shows whether immutable releases are enabled or disabled. Also identifies whether
+     * immutability is being enforced by the repository owner. The authenticated user must have
+     * admin read access to the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposCheckImmutableReleases(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckImmutableReleases {
         return reposCheckImmutableReleasesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposCheckImmutableReleases], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposCheckImmutableReleases], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCheckImmutableReleasesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CheckImmutableReleases> {
         return SdkClient.request<CheckImmutableReleases>(
             SdkClient.RequestSpec(
@@ -46,7 +46,7 @@ internal object ReposCheckImmutableReleasesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/immutable-releases",
                 config = clientConfig,
                 operationId = "reposCheckImmutableReleases",
-                options = options
+                options = options,
             )
         )
     }
@@ -54,31 +54,31 @@ internal object ReposCheckImmutableReleasesOperation {
 
 internal object ReposEnableImmutableReleasesOperation {
     /**
-     * Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
+     * Enables immutable releases for a repository. The authenticated user must have admin access to
+     * the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposEnableImmutableReleases(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposEnableImmutableReleasesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposEnableImmutableReleases], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposEnableImmutableReleases], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposEnableImmutableReleasesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -89,7 +89,7 @@ internal object ReposEnableImmutableReleasesOperation {
                 operationId = "reposEnableImmutableReleases",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("409" to BasicError::class.java)
+                errors = mapOf("409" to BasicError::class.java),
             )
         )
     }
@@ -97,31 +97,31 @@ internal object ReposEnableImmutableReleasesOperation {
 
 internal object ReposDisableImmutableReleasesOperation {
     /**
-     * Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
+     * Disables immutable releases for a repository. The authenticated user must have admin access
+     * to the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposDisableImmutableReleases(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDisableImmutableReleasesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposDisableImmutableReleases], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDisableImmutableReleases], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDisableImmutableReleasesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -132,7 +132,7 @@ internal object ReposDisableImmutableReleasesOperation {
                 operationId = "reposDisableImmutableReleases",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("409" to BasicError::class.java)
+                errors = mapOf("409" to BasicError::class.java),
             )
         )
     }

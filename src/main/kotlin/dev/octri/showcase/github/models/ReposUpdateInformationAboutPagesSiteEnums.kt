@@ -7,15 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The process by which the GitHub Pages site will be built. `workflow` means that the site is built by a custom GitHub
- * Actions workflow. `legacy` means that the site is built by GitHub when changes are pushed to a specific branch.
+ * The process by which the GitHub Pages site will be built. `workflow` means that the site is built
+ * by a custom GitHub Actions workflow. `legacy` means that the site is built by GitHub when changes
+ * are pushed to a specific branch.
  */
-class ReposUpdateInformationAboutPagesSiteBuildTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposUpdateInformationAboutPagesSiteBuildTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposUpdateInformationAboutPagesSiteBuildTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,6 +26,7 @@ class ReposUpdateInformationAboutPagesSiteBuildTypeEnum private constructor(
         @JvmField val WORKFLOW = ReposUpdateInformationAboutPagesSiteBuildTypeEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateInformationAboutPagesSiteBuildTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateInformationAboutPagesSiteBuildTypeEnum(value)
     }
 }

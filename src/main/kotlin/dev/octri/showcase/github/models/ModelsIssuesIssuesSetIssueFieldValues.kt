@@ -15,14 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * The value to set for the field. The type depends on the field's data type: - For text fields: provide a string value -
- * For single_select fields: provide the option name as a string (must match an existing option) - For number fields:
- * provide a numeric value - For date fields: provide an ISO 8601 date string
+ * The value to set for the field. The type depends on the field's data type: - For text fields:
+ * provide a string value - For single_select fields: provide the option name as a string (must
+ * match an existing option) - For number fields: provide a numeric value - For date fields: provide
+ * an ISO 8601 date string
  */
 @JsonDeserialize(using = IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue.Deserializer::class)
 sealed interface IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue>() {
+    class Deserializer :
+        JsonDeserializer<IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -30,24 +32,35 @@ sealed interface IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue::class.java,
-                    "no IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue::class.java,
+                        "no IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
 
     companion object {
-        fun of(value: String): IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue = StringValue(value)
-        fun of(value: Double): IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue = DoubleValue(value)
+        fun of(value: String): IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue =
+            StringValue(value)
+
+        fun of(value: Double): IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue =
+            DoubleValue(value)
     }
 }

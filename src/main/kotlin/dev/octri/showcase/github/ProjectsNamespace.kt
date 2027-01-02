@@ -24,16 +24,14 @@ import dev.octri.showcase.github.models.ProjectsV2ItemWithContent
 import dev.octri.showcase.github.models.ProjectsV2View
 
 class ProjectsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * List all projects owned by a specific organization accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific organization accessible by the authenticated user. */
     suspend fun listForOrg(
         org: String,
         q: String? = null,
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> {
         return dev.octri.showcase.github.methods.Projects.projectsListForOrg(
             clientConfig,
@@ -42,29 +40,37 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
-     * organization and project. The response includes project details such as its title, owner, visibility, and state.
+     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to
+     * identify the organization and project. The response includes project details such as its
+     * title, owner, visibility, and state.
      *
      * Get a specific organization-owned project.
      */
-    suspend fun getForOrg(projectNumber: Long, org: String, options: RequestOptions? = null): ProjectsV2 {
-        return dev.octri.showcase.github.methods.Projects.projectsGetForOrg(clientConfig, projectNumber, org, options)
+    suspend fun getForOrg(
+        projectNumber: Long,
+        org: String,
+        options: RequestOptions? = null,
+    ): ProjectsV2 {
+        return dev.octri.showcase.github.methods.Projects.projectsGetForOrg(
+            clientConfig,
+            projectNumber,
+            org,
+            options,
+        )
     }
 
-    /**
-     * Create draft issue item for the specified organization owned project.
-     */
+    /** Create draft issue item for the specified organization owned project. */
     suspend fun createDraftItemForOrg(
         org: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return dev.octri.showcase.github.methods.Projects.projectsCreateDraftItemForOrg(
             clientConfig,
@@ -72,20 +78,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectNumber,
             title,
             body,
-            options
+            options,
         )
     }
 
-    /**
-     * List all fields for a specific organization-owned project.
-     */
+    /** List all fields for a specific organization-owned project. */
     suspend fun listFieldsForOrg(
         projectNumber: Long,
         org: String,
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> {
         return dev.octri.showcase.github.methods.Projects.projectsListFieldsForOrg(
             clientConfig,
@@ -94,14 +98,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             before,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-     * such as an issue field reference or a named field with its data type. A single-select field configuration
-     * includes its available options.
+     * Creates a field in an organization-owned project. Supply a request body matching a supported
+     * field configuration, such as an issue field reference or a named field with its data type. A
+     * single-select field configuration includes its available options.
      *
      * Add a field to an organization-owned project.
      */
@@ -109,37 +113,36 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectNumber: Long,
         org: String,
         body: ProjectsAddFieldForOrgBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
         return dev.octri.showcase.github.methods.Projects.projectsAddFieldForOrg(
             clientConfig,
             projectNumber,
             org,
             body,
-            options
+            options,
         )
     }
 
-    /**
-     * Get a specific field for an organization-owned project.
-     */
+    /** Get a specific field for an organization-owned project. */
     suspend fun getFieldForOrg(
         projectNumber: Long,
         fieldId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
         return dev.octri.showcase.github.methods.Projects.projectsGetFieldForOrg(
             clientConfig,
             projectNumber,
             fieldId,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * List all items for a specific organization-owned project accessible by the authenticated user.
+     * List all items for a specific organization-owned project accessible by the authenticated
+     * user.
      */
     suspend fun listItemsForOrg(
         projectNumber: Long,
@@ -149,7 +152,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return dev.octri.showcase.github.methods.Projects.projectsListItemsForOrg(
             clientConfig,
@@ -160,13 +163,11 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
-    /**
-     * Add an issue or pull request item to the specified organization owned project.
-     */
+    /** Add an issue or pull request item to the specified organization owned project. */
     suspend fun addItemForOrg(
         org: String,
         projectNumber: Long,
@@ -175,7 +176,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return dev.octri.showcase.github.methods.Projects.projectsAddItemForOrg(
             clientConfig,
@@ -186,19 +187,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             owner,
             repo,
             number,
-            options
+            options,
         )
     }
 
-    /**
-     * Get a specific item from an organization-owned project.
-     */
+    /** Get a specific item from an organization-owned project. */
     suspend fun getOrgItem(
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: ProjectsGetOrgItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
         return dev.octri.showcase.github.methods.Projects.projectsGetOrgItem(
             clientConfig,
@@ -206,19 +205,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             org,
             itemId,
             fields,
-            options
+            options,
         )
     }
 
-    /**
-     * Update a specific item in an organization-owned project.
-     */
+    /** Update a specific item in an organization-owned project. */
     suspend fun updateItemForOrg(
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForOrgFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
         return dev.octri.showcase.github.methods.Projects.projectsUpdateItemForOrg(
             clientConfig,
@@ -226,31 +223,29 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             org,
             itemId,
             fields,
-            options
+            options,
         )
     }
 
-    /**
-     * Delete a specific item from an organization-owned project.
-     */
+    /** Delete a specific item from an organization-owned project. */
     suspend fun deleteItemForOrg(
         projectNumber: Long,
         org: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Projects.projectsDeleteItemForOrg(
             clientConfig,
             projectNumber,
             org,
             itemId,
-            options
+            options,
         )
     }
 
     /**
-     * Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-     * displayed and filtered.
+     * Create a new view in an organization-owned project. Views allow you to customize how items in
+     * a project are displayed and filtered.
      */
     suspend fun createViewForOrg(
         org: String,
@@ -262,7 +257,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View {
         return dev.octri.showcase.github.methods.Projects.projectsCreateViewForOrg(
             clientConfig,
@@ -275,13 +270,11 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             sortBy,
             groupBy,
             verticalGroupBy,
-            options
+            options,
         )
     }
 
-    /**
-     * List items in an organization project with the saved view's filter applied.
-     */
+    /** List items in an organization project with the saved view's filter applied. */
     suspend fun listViewItemsForOrg(
         projectNumber: Long,
         org: String,
@@ -290,7 +283,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return dev.octri.showcase.github.methods.Projects.projectsListViewItemsForOrg(
             clientConfig,
@@ -301,33 +294,32 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
-    /**
-     * Create draft issue item for the specified user owned project.
-     */
+    /** Create draft issue item for the specified user owned project. */
     suspend fun createDraftItemForAuthenticatedUser(
         userId: String,
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
-        return dev.octri.showcase.github.methods.Projects.projectsCreateDraftItemForAuthenticatedUser(
-            clientConfig,
-            userId,
-            projectNumber,
-            title,
-            body,
-            options
-        )
+        return dev.octri.showcase.github.methods.Projects
+            .projectsCreateDraftItemForAuthenticatedUser(
+                clientConfig,
+                userId,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
     }
 
     /**
-     * Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-     * filtered.
+     * Create a new view in a user-owned project. Views allow you to customize how items in a
+     * project are displayed and filtered.
      */
     suspend fun createViewForUser(
         userId: String,
@@ -339,7 +331,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View {
         return dev.octri.showcase.github.methods.Projects.projectsCreateViewForUser(
             clientConfig,
@@ -352,20 +344,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             sortBy,
             groupBy,
             verticalGroupBy,
-            options
+            options,
         )
     }
 
-    /**
-     * List all projects owned by a specific user accessible by the authenticated user.
-     */
+    /** List all projects owned by a specific user accessible by the authenticated user. */
     suspend fun listForUser(
         username: String,
         q: String? = null,
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> {
         return dev.octri.showcase.github.methods.Projects.projectsListForUser(
             clientConfig,
@@ -374,35 +364,38 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-     * the user and project; the response includes project metadata and ownership details.
+     * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and
+     * `project_number` to identify the user and project; the response includes project metadata and
+     * ownership details.
      *
      * Get a specific user-owned project.
      */
-    suspend fun getForUser(projectNumber: Long, username: String, options: RequestOptions? = null): ProjectsV2 {
+    suspend fun getForUser(
+        projectNumber: Long,
+        username: String,
+        options: RequestOptions? = null,
+    ): ProjectsV2 {
         return dev.octri.showcase.github.methods.Projects.projectsGetForUser(
             clientConfig,
             projectNumber,
             username,
-            options
+            options,
         )
     }
 
-    /**
-     * List all fields for a specific user-owned project.
-     */
+    /** List all fields for a specific user-owned project. */
     suspend fun listFieldsForUser(
         projectNumber: Long,
         username: String,
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> {
         return dev.octri.showcase.github.methods.Projects.projectsListFieldsForUser(
             clientConfig,
@@ -411,14 +404,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             before,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
-     * single_select, or iteration and provide the configuration required for that type. A 201 response returns the
-     * created field, including its identifier and project URL.
+     * Creates a field in a project owned by the specified user. Choose a `data_type` of text,
+     * number, date, single_select, or iteration and provide the configuration required for that
+     * type. A 201 response returns the created field, including its identifier and project URL.
      *
      * Add a field to a specified user owned project.
      */
@@ -426,21 +419,21 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         username: String,
         projectNumber: Long,
         body: ProjectsAddFieldForUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
         return dev.octri.showcase.github.methods.Projects.projectsAddFieldForUser(
             clientConfig,
             username,
             projectNumber,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific field from a project owned by the specified user. Use the project number and field
-     * identifier to select the field to inspect. The response includes the field's name, data type, project URL, and
-     * any field configuration.
+     * Retrieves a specific field from a project owned by the specified user. Use the project number
+     * and field identifier to select the field to inspect. The response includes the field's name,
+     * data type, project URL, and any field configuration.
      *
      * Get a specific field for a user-owned project.
      */
@@ -448,20 +441,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectNumber: Long,
         fieldId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
         return dev.octri.showcase.github.methods.Projects.projectsGetFieldForUser(
             clientConfig,
             projectNumber,
             fieldId,
             username,
-            options
+            options,
         )
     }
 
-    /**
-     * List all items for a specific user-owned project accessible by the authenticated user.
-     */
+    /** List all items for a specific user-owned project accessible by the authenticated user. */
     suspend fun listItemsForUser(
         projectNumber: Long,
         username: String,
@@ -470,7 +461,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         q: String? = null,
         fields: ProjectsListItemsForUserFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return dev.octri.showcase.github.methods.Projects.projectsListItemsForUser(
             clientConfig,
@@ -481,13 +472,11 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             q,
             fields,
-            options
+            options,
         )
     }
 
-    /**
-     * Add an issue or pull request item to the specified user owned project.
-     */
+    /** Add an issue or pull request item to the specified user owned project. */
     suspend fun addItemForUser(
         username: String,
         projectNumber: Long,
@@ -496,7 +485,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return dev.octri.showcase.github.methods.Projects.projectsAddItemForUser(
             clientConfig,
@@ -507,14 +496,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             owner,
             repo,
             number,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-     * values; when omitted, the response includes the title field. The item response also identifies its content type
-     * and includes item and project details.
+     * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit
+     * the returned field values; when omitted, the response includes the title field. The item
+     * response also identifies its content type and includes item and project details.
      *
      * Get a specific item from a user-owned project.
      */
@@ -523,7 +512,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         username: String,
         itemId: Long,
         fields: ProjectsGetUserItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
         return dev.octri.showcase.github.methods.Projects.projectsGetUserItem(
             clientConfig,
@@ -531,14 +520,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             username,
             itemId,
             fields,
-            options
+            options,
         )
     }
 
     /**
-     * Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-     * values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-     * returns the updated project item.
+     * Updates field values on a specific item in a project owned by the specified user. Supply the
+     * field IDs and new values in `fields`; only text, number, date, single-select, and iteration
+     * fields are supported. A 200 response returns the updated project item.
      *
      * Update a specific item in a user-owned project.
      */
@@ -546,8 +535,9 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectNumber: Long,
         username: String,
         itemId: Long,
-        fields: List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForUserFieldsItem>,
-        options: RequestOptions? = null
+        fields:
+            List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForUserFieldsItem>,
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
         return dev.octri.showcase.github.methods.Projects.projectsUpdateItemForUser(
             clientConfig,
@@ -555,13 +545,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             username,
             itemId,
             fields,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-     * item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+     * Deletes a specific item from a project owned by the specified user. Provide the project
+     * number, user handle, and item identifier to select the item to remove. A 204 response
+     * confirms the deletion and contains no response body.
      *
      * Delete a specific item from a user-owned project.
      */
@@ -569,20 +560,18 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         projectNumber: Long,
         username: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Projects.projectsDeleteItemForUser(
             clientConfig,
             projectNumber,
             username,
             itemId,
-            options
+            options,
         )
     }
 
-    /**
-     * List items in a user project with the saved view's filter applied.
-     */
+    /** List items in a user project with the saved view's filter applied. */
     suspend fun listViewItemsForUser(
         projectNumber: Long,
         username: String,
@@ -591,7 +580,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return dev.octri.showcase.github.methods.Projects.projectsListViewItemsForUser(
             clientConfig,
@@ -602,14 +591,20 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ProjectsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * List all projects owned by a specific organization accessible by the authenticated user.
@@ -620,7 +615,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2>> {
             return dev.octri.showcase.github.methods.Projects.projectsListForOrgWithRawResponse(
                 clientConfig,
@@ -629,76 +624,74 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 before,
                 after,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
-         * organization and project. The response includes project details such as its title, owner, visibility, and
-         * state.
+         * Retrieves a specific project owned by an organization. Use `org` and `project_number` to
+         * identify the organization and project. The response includes project details such as its
+         * title, owner, visibility, and state.
          *
          * Get a specific organization-owned project.
          */
         suspend fun getForOrg(
             projectNumber: Long,
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2> {
             return dev.octri.showcase.github.methods.Projects.projectsGetForOrgWithRawResponse(
                 clientConfig,
                 projectNumber,
                 org,
-                options
+                options,
             )
         }
 
-        /**
-         * Create draft issue item for the specified organization owned project.
-         */
+        /** Create draft issue item for the specified organization owned project. */
         suspend fun createDraftItemForOrg(
             org: String,
             projectNumber: Long,
             title: String,
             body: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemSimple> {
-            return dev.octri.showcase.github.methods.Projects.projectsCreateDraftItemForOrgWithRawResponse(
-                clientConfig,
-                org,
-                projectNumber,
-                title,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsCreateDraftItemForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    projectNumber,
+                    title,
+                    body,
+                    options,
+                )
         }
 
-        /**
-         * List all fields for a specific organization-owned project.
-         */
+        /** List all fields for a specific organization-owned project. */
         suspend fun listFieldsForOrg(
             projectNumber: Long,
             org: String,
             perPage: Long? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2Field>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListFieldsForOrgWithRawResponse(
-                clientConfig,
-                projectNumber,
-                org,
-                perPage,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListFieldsForOrgWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    org,
+                    perPage,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates a field in an organization-owned project. Supply a request body matching a supported field
-         * configuration, such as an issue field reference or a named field with its data type. A single-select field
-         * configuration includes its available options.
+         * Creates a field in an organization-owned project. Supply a request body matching a
+         * supported field configuration, such as an issue field reference or a named field with its
+         * data type. A single-select field configuration includes its available options.
          *
          * Add a field to an organization-owned project.
          */
@@ -706,37 +699,36 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectNumber: Long,
             org: String,
             body: ProjectsAddFieldForOrgBody,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2Field> {
             return dev.octri.showcase.github.methods.Projects.projectsAddFieldForOrgWithRawResponse(
                 clientConfig,
                 projectNumber,
                 org,
                 body,
-                options
+                options,
             )
         }
 
-        /**
-         * Get a specific field for an organization-owned project.
-         */
+        /** Get a specific field for an organization-owned project. */
         suspend fun getFieldForOrg(
             projectNumber: Long,
             fieldId: Long,
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2Field> {
             return dev.octri.showcase.github.methods.Projects.projectsGetFieldForOrgWithRawResponse(
                 clientConfig,
                 projectNumber,
                 fieldId,
                 org,
-                options
+                options,
             )
         }
 
         /**
-         * List all items for a specific organization-owned project accessible by the authenticated user.
+         * List all items for a specific organization-owned project accessible by the authenticated
+         * user.
          */
         suspend fun listItemsForOrg(
             projectNumber: Long,
@@ -746,24 +738,23 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2ItemWithContent>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListItemsForOrgWithRawResponse(
-                clientConfig,
-                projectNumber,
-                org,
-                q,
-                fields,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListItemsForOrgWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    org,
+                    q,
+                    fields,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
 
-        /**
-         * Add an issue or pull request item to the specified organization owned project.
-         */
+        /** Add an issue or pull request item to the specified organization owned project. */
         suspend fun addItemForOrg(
             org: String,
             projectNumber: Long,
@@ -772,7 +763,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             owner: String? = null,
             repo: String? = null,
             number: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemSimple> {
             return dev.octri.showcase.github.methods.Projects.projectsAddItemForOrgWithRawResponse(
                 clientConfig,
@@ -783,19 +774,17 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 owner,
                 repo,
                 number,
-                options
+                options,
             )
         }
 
-        /**
-         * Get a specific item from an organization-owned project.
-         */
+        /** Get a specific item from an organization-owned project. */
         suspend fun getOrgItem(
             projectNumber: Long,
             org: String,
             itemId: Long,
             fields: ProjectsGetOrgItemFields? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemWithContent> {
             return dev.octri.showcase.github.methods.Projects.projectsGetOrgItemWithRawResponse(
                 clientConfig,
@@ -803,51 +792,50 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 org,
                 itemId,
                 fields,
-                options
+                options,
             )
         }
 
-        /**
-         * Update a specific item in an organization-owned project.
-         */
+        /** Update a specific item in an organization-owned project. */
         suspend fun updateItemForOrg(
             projectNumber: Long,
             org: String,
             itemId: Long,
-            fields: List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForOrgFieldsItem>,
-            options: RequestOptions? = null
+            fields:
+                List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForOrgFieldsItem>,
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemWithContent> {
-            return dev.octri.showcase.github.methods.Projects.projectsUpdateItemForOrgWithRawResponse(
-                clientConfig,
-                projectNumber,
-                org,
-                itemId,
-                fields,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsUpdateItemForOrgWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    org,
+                    itemId,
+                    fields,
+                    options,
+                )
         }
 
-        /**
-         * Delete a specific item from an organization-owned project.
-         */
+        /** Delete a specific item from an organization-owned project. */
         suspend fun deleteItemForOrg(
             projectNumber: Long,
             org: String,
             itemId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Projects.projectsDeleteItemForOrgWithRawResponse(
-                clientConfig,
-                projectNumber,
-                org,
-                itemId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsDeleteItemForOrgWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    org,
+                    itemId,
+                    options,
+                )
         }
 
         /**
-         * Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-         * displayed and filtered.
+         * Create a new view in an organization-owned project. Views allow you to customize how
+         * items in a project are displayed and filtered.
          */
         suspend fun createViewForOrg(
             org: String,
@@ -859,26 +847,25 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
             groupBy: List<Long>? = null,
             verticalGroupBy: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2View> {
-            return dev.octri.showcase.github.methods.Projects.projectsCreateViewForOrgWithRawResponse(
-                clientConfig,
-                org,
-                projectNumber,
-                name,
-                layout,
-                filter,
-                visibleFields,
-                sortBy,
-                groupBy,
-                verticalGroupBy,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsCreateViewForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    projectNumber,
+                    name,
+                    layout,
+                    filter,
+                    visibleFields,
+                    sortBy,
+                    groupBy,
+                    verticalGroupBy,
+                    options,
+                )
         }
 
-        /**
-         * List items in an organization project with the saved view's filter applied.
-         */
+        /** List items in an organization project with the saved view's filter applied. */
         suspend fun listViewItemsForOrg(
             projectNumber: Long,
             org: String,
@@ -887,44 +874,44 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2ItemWithContent>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListViewItemsForOrgWithRawResponse(
-                clientConfig,
-                projectNumber,
-                org,
-                viewNumber,
-                fields,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListViewItemsForOrgWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    org,
+                    viewNumber,
+                    fields,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
 
-        /**
-         * Create draft issue item for the specified user owned project.
-         */
+        /** Create draft issue item for the specified user owned project. */
         suspend fun createDraftItemForAuthenticatedUser(
             userId: String,
             projectNumber: Long,
             title: String,
             body: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemSimple> {
-            return dev.octri.showcase.github.methods.Projects.projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                userId,
-                projectNumber,
-                title,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    userId,
+                    projectNumber,
+                    title,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed
-         * and filtered.
+         * Create a new view in a user-owned project. Views allow you to customize how items in a
+         * project are displayed and filtered.
          */
         suspend fun createViewForUser(
             userId: String,
@@ -936,33 +923,32 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             sortBy: List<List<ProjectsCreateViewForUserBodySortByItemItem>>? = null,
             groupBy: List<Long>? = null,
             verticalGroupBy: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2View> {
-            return dev.octri.showcase.github.methods.Projects.projectsCreateViewForUserWithRawResponse(
-                clientConfig,
-                userId,
-                projectNumber,
-                name,
-                layout,
-                filter,
-                visibleFields,
-                sortBy,
-                groupBy,
-                verticalGroupBy,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsCreateViewForUserWithRawResponse(
+                    clientConfig,
+                    userId,
+                    projectNumber,
+                    name,
+                    layout,
+                    filter,
+                    visibleFields,
+                    sortBy,
+                    groupBy,
+                    verticalGroupBy,
+                    options,
+                )
         }
 
-        /**
-         * List all projects owned by a specific user accessible by the authenticated user.
-         */
+        /** List all projects owned by a specific user accessible by the authenticated user. */
         suspend fun listForUser(
             username: String,
             q: String? = null,
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2>> {
             return dev.octri.showcase.github.methods.Projects.projectsListForUserWithRawResponse(
                 clientConfig,
@@ -971,55 +957,55 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 before,
                 after,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to
-         * identify the user and project; the response includes project metadata and ownership details.
+         * Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and
+         * `project_number` to identify the user and project; the response includes project metadata
+         * and ownership details.
          *
          * Get a specific user-owned project.
          */
         suspend fun getForUser(
             projectNumber: Long,
             username: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2> {
             return dev.octri.showcase.github.methods.Projects.projectsGetForUserWithRawResponse(
                 clientConfig,
                 projectNumber,
                 username,
-                options
+                options,
             )
         }
 
-        /**
-         * List all fields for a specific user-owned project.
-         */
+        /** List all fields for a specific user-owned project. */
         suspend fun listFieldsForUser(
             projectNumber: Long,
             username: String,
             perPage: Long? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2Field>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListFieldsForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                username,
-                perPage,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListFieldsForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    username,
+                    perPage,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
-         * single_select, or iteration and provide the configuration required for that type. A 201 response returns the
-         * created field, including its identifier and project URL.
+         * Creates a field in a project owned by the specified user. Choose a `data_type` of text,
+         * number, date, single_select, or iteration and provide the configuration required for that
+         * type. A 201 response returns the created field, including its identifier and project URL.
          *
          * Add a field to a specified user owned project.
          */
@@ -1027,21 +1013,22 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             username: String,
             projectNumber: Long,
             body: ProjectsAddFieldForUserBody,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2Field> {
-            return dev.octri.showcase.github.methods.Projects.projectsAddFieldForUserWithRawResponse(
-                clientConfig,
-                username,
-                projectNumber,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsAddFieldForUserWithRawResponse(
+                    clientConfig,
+                    username,
+                    projectNumber,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific field from a project owned by the specified user. Use the project number and field
-         * identifier to select the field to inspect. The response includes the field's name, data type, project URL,
-         * and any field configuration.
+         * Retrieves a specific field from a project owned by the specified user. Use the project
+         * number and field identifier to select the field to inspect. The response includes the
+         * field's name, data type, project URL, and any field configuration.
          *
          * Get a specific field for a user-owned project.
          */
@@ -1049,15 +1036,16 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectNumber: Long,
             fieldId: Long,
             username: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2Field> {
-            return dev.octri.showcase.github.methods.Projects.projectsGetFieldForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                fieldId,
-                username,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsGetFieldForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    fieldId,
+                    username,
+                    options,
+                )
         }
 
         /**
@@ -1071,24 +1059,23 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             q: String? = null,
             fields: ProjectsListItemsForUserFields? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2ItemWithContent>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListItemsForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                username,
-                before,
-                after,
-                perPage,
-                q,
-                fields,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListItemsForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    username,
+                    before,
+                    after,
+                    perPage,
+                    q,
+                    fields,
+                    options,
+                )
         }
 
-        /**
-         * Add an issue or pull request item to the specified user owned project.
-         */
+        /** Add an issue or pull request item to the specified user owned project. */
         suspend fun addItemForUser(
             username: String,
             projectNumber: Long,
@@ -1097,7 +1084,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             owner: String? = null,
             repo: String? = null,
             number: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemSimple> {
             return dev.octri.showcase.github.methods.Projects.projectsAddItemForUserWithRawResponse(
                 clientConfig,
@@ -1108,14 +1095,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 owner,
                 repo,
                 number,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned
-         * field values; when omitted, the response includes the title field. The item response also identifies its
-         * content type and includes item and project details.
+         * Retrieves a specific item from a project owned by the specified user. Use `fields` to
+         * limit the returned field values; when omitted, the response includes the title field. The
+         * item response also identifies its content type and includes item and project details.
          *
          * Get a specific item from a user-owned project.
          */
@@ -1124,7 +1111,7 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             username: String,
             itemId: Long,
             fields: ProjectsGetUserItemFields? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemWithContent> {
             return dev.octri.showcase.github.methods.Projects.projectsGetUserItemWithRawResponse(
                 clientConfig,
@@ -1132,14 +1119,14 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
                 username,
                 itemId,
                 fields,
-                options
+                options,
             )
         }
 
         /**
-         * Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and
-         * new values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200
-         * response returns the updated project item.
+         * Updates field values on a specific item in a project owned by the specified user. Supply
+         * the field IDs and new values in `fields`; only text, number, date, single-select, and
+         * iteration fields are supported. A 200 response returns the updated project item.
          *
          * Update a specific item in a user-owned project.
          */
@@ -1147,23 +1134,27 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectNumber: Long,
             username: String,
             itemId: Long,
-            fields: List<dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForUserFieldsItem>,
-            options: RequestOptions? = null
+            fields:
+                List<
+                    dev.octri.showcase.github.methods.Projects.ProjectsUpdateItemForUserFieldsItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectsV2ItemWithContent> {
-            return dev.octri.showcase.github.methods.Projects.projectsUpdateItemForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                username,
-                itemId,
-                fields,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsUpdateItemForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    username,
+                    itemId,
+                    fields,
+                    options,
+                )
         }
 
         /**
-         * Deletes a specific item from a project owned by the specified user. Provide the project number, user handle,
-         * and item identifier to select the item to remove. A 204 response confirms the deletion and contains no
-         * response body.
+         * Deletes a specific item from a project owned by the specified user. Provide the project
+         * number, user handle, and item identifier to select the item to remove. A 204 response
+         * confirms the deletion and contains no response body.
          *
          * Delete a specific item from a user-owned project.
          */
@@ -1171,20 +1162,19 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             projectNumber: Long,
             username: String,
             itemId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Projects.projectsDeleteItemForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                username,
-                itemId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsDeleteItemForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    username,
+                    itemId,
+                    options,
+                )
         }
 
-        /**
-         * List items in a user project with the saved view's filter applied.
-         */
+        /** List items in a user project with the saved view's filter applied. */
         suspend fun listViewItemsForUser(
             projectNumber: Long,
             username: String,
@@ -1193,20 +1183,20 @@ class ProjectsNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ProjectsV2ItemWithContent>> {
-            return dev.octri.showcase.github.methods.Projects.projectsListViewItemsForUserWithRawResponse(
-                clientConfig,
-                projectNumber,
-                username,
-                viewNumber,
-                fields,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Projects
+                .projectsListViewItemsForUserWithRawResponse(
+                    clientConfig,
+                    projectNumber,
+                    username,
+                    viewNumber,
+                    fields,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
-
     }
 }

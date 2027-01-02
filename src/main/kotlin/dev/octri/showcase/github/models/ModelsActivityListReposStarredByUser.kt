@@ -26,32 +26,47 @@ sealed interface ActivityListReposStarredByUserResponse {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<StarredRepository>>() {}))
+                    return ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<StarredRepository>>() {},
+                        )
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> RepositoryListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Repository>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActivityListReposStarredByUserResponse::class.java,
-                    "no ActivityListReposStarredByUserResponse branch accepts this payload")
+                node.isArray ->
+                    RepositoryListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Repository>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActivityListReposStarredByUserResponse::class.java,
+                        "no ActivityListReposStarredByUserResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<StarredRepository>) : ActivityListReposStarredByUserResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<StarredRepository>) :
+        ActivityListReposStarredByUserResponse
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class RepositoryListValue(@get:JsonValue val value: List<Repository>) : ActivityListReposStarredByUserResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class RepositoryListValue(@get:JsonValue val value: List<Repository>) :
+        ActivityListReposStarredByUserResponse
 
     companion object {
-        fun of(value: List<StarredRepository>): ActivityListReposStarredByUserResponse = ListValue(value)
+        fun of(value: List<StarredRepository>): ActivityListReposStarredByUserResponse =
+            ListValue(value)
+
         @JvmName("ofRepositoryListValue")
-        fun of(value: List<Repository>): ActivityListReposStarredByUserResponse = RepositoryListValue(value)
+        fun of(value: List<Repository>): ActivityListReposStarredByUserResponse =
+            RepositoryListValue(value)
     }
 }

@@ -7,14 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The state of the status. When you set a transient deployment to `inactive`, the deployment will be shown as
- * `destroyed` in GitHub.
+ * The state of the status. When you set a transient deployment to `inactive`, the deployment will
+ * be shown as `destroyed` in GitHub.
  */
-class ReposCreateDeploymentStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposCreateDeploymentStatusStateEnum && value == other.value
+class ReposCreateDeploymentStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposCreateDeploymentStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,6 +29,7 @@ class ReposCreateDeploymentStatusStateEnum private constructor(
         @JvmField val SUCCESS = ReposCreateDeploymentStatusStateEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateDeploymentStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreateDeploymentStatusStateEnum(value)
     }
 }

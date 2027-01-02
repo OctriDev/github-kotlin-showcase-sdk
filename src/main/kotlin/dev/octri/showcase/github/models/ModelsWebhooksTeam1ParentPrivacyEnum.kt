@@ -8,11 +8,12 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-class WebhooksTeam1ParentPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksTeam1ParentPrivacyEnum && value == other.value
+class WebhooksTeam1ParentPrivacyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksTeam1ParentPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,39 +23,43 @@ class WebhooksTeam1ParentPrivacyEnum private constructor(
         @JvmField val SECRET = WebhooksTeam1ParentPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1ParentPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1ParentPrivacyEnum(value)
     }
 }
 
-/**
- * Whether team members will receive notifications when their team is @mentioned
- */
-class WebhooksTeam1ParentNotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether team members will receive notifications when their team is @mentioned */
+class WebhooksTeam1ParentNotificationSettingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksTeam1ParentNotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = WebhooksTeam1ParentNotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = WebhooksTeam1ParentNotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED =
+            WebhooksTeam1ParentNotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED =
+            WebhooksTeam1ParentNotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1ParentNotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1ParentNotificationSettingEnum(value)
     }
 }
 
-/**
- * The ownership type of the team
- */
-class WebhooksTeam1ParentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksTeam1ParentTypeEnum && value == other.value
+/** The ownership type of the team */
+class WebhooksTeam1ParentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksTeam1ParentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,65 +68,48 @@ class WebhooksTeam1ParentTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksTeam1ParentTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1ParentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1ParentTypeEnum(value)
     }
 }
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class WebhooksTeam1(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val deleted: Boolean? = null,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     val description: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     val parent: WebhooksTeam1Parent? = null,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String? = null,
     val privacy: WebhooksTeam1PrivacyEnum? = null,
-    /**
-     * Whether team members will receive notifications when their team is @mentioned
-     */
-    @JsonProperty("notification_setting") val notificationSetting: WebhooksTeam1NotificationSettingEnum? = null,
+    /** Whether team members will receive notifications when their team is @mentioned */
+    @JsonProperty("notification_setting")
+    val notificationSetting: WebhooksTeam1NotificationSettingEnum? = null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     val slug: String? = null,
-    /**
-     * URL for the team
-     */
+    /** URL for the team */
     val url: String? = null,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: WebhooksTeam1TypeEnum? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
 ) : SdkResource()
 
-class WebhooksTeam1PrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksTeam1PrivacyEnum && value == other.value
+class WebhooksTeam1PrivacyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksTeam1PrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,38 +119,40 @@ class WebhooksTeam1PrivacyEnum private constructor(
         @JvmField val SECRET = WebhooksTeam1PrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1PrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1PrivacyEnum(value)
     }
 }
 
-/**
- * Whether team members will receive notifications when their team is @mentioned
- */
-class WebhooksTeam1NotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksTeam1NotificationSettingEnum && value == other.value
+/** Whether team members will receive notifications when their team is @mentioned */
+class WebhooksTeam1NotificationSettingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksTeam1NotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = WebhooksTeam1NotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = WebhooksTeam1NotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED = WebhooksTeam1NotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED = WebhooksTeam1NotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1NotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1NotificationSettingEnum(value)
     }
 }
 
-/**
- * The ownership type of the team
- */
-class WebhooksTeam1TypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksTeam1TypeEnum && value == other.value
+/** The ownership type of the team */
+class WebhooksTeam1TypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksTeam1TypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,6 +161,7 @@ class WebhooksTeam1TypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksTeam1TypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksTeam1TypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksTeam1TypeEnum(value)
     }
 }

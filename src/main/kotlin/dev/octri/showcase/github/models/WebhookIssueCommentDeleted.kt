@@ -32,15 +32,16 @@ data class WebhookIssueCommentDeletedIssueAssignee(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookIssueCommentDeletedIssueAssigneeTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookIssueCommentDeletedIssueAssigneeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssueCommentDeletedIssueAssigneeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssueCommentDeletedIssueAssigneeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,27 +52,22 @@ class WebhookIssueCommentDeletedIssueAssigneeTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhookIssueCommentDeletedIssueAssigneeTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentDeletedIssueAssigneeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentDeletedIssueAssigneeTypeEnum(value)
     }
 }
 
 data class WebhookIssueCommentDeletedIssueLabelsItem(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()
 
 data class WebhookIssueCommentDeletedIssueReactions(
@@ -84,7 +80,7 @@ data class WebhookIssueCommentDeletedIssueReactions(
     val laugh: Long? = null,
     val rocket: Long? = null,
     @JsonProperty("total_count") val totalCount: Long? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 data class WebhookIssueCommentDeletedIssueUser(
@@ -106,7 +102,7 @@ data class WebhookIssueCommentDeletedIssueUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: String? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhookIssueCommentDeletedIssuePullRequest(
@@ -114,12 +110,10 @@ data class WebhookIssueCommentDeletedIssuePullRequest(
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
     @JsonProperty("patch_url") val patchUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The issue the comment belongs to.
- */
+/** The issue the comment belongs to. */
 class WebhookIssueCommentDeletedIssue(
     @get:JsonInclude @JsonProperty("active_lock_reason") val activeLockReason: String?,
     @get:JsonInclude val assignee: WebhookIssueCommentDeletedIssueAssignee?,
@@ -141,9 +135,7 @@ class WebhookIssueCommentDeletedIssue(
     val number: Long,
     val reactions: WebhookIssueCommentDeletedIssueReactions,
     @JsonProperty("repository_url") val repositoryUrl: String,
-    /**
-     * State of the issue; either 'open' or 'closed'
-     */
+    /** State of the issue; either 'open' or 'closed' */
     val state: WebhookIssueCommentDeletedIssueStateEnum,
     val title: String,
     @JsonProperty("updated_at") val updatedAt: String,
@@ -151,26 +143,28 @@ class WebhookIssueCommentDeletedIssue(
     val user: WebhookIssueCommentDeletedIssueUser,
     val draft: Boolean? = null,
     @JsonProperty("performed_via_github_app") val performedViaGithubApp: Map<String, Any>? = null,
-    @JsonProperty("pull_request") val pullRequest: WebhookIssueCommentDeletedIssuePullRequest? = null,
+    @JsonProperty("pull_request")
+    val pullRequest: WebhookIssueCommentDeletedIssuePullRequest? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
     @JsonProperty("state_reason") val stateReason: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
-    val type: IssueType? = null
+    val type: IssueType? = null,
 ) : SdkResource()
 
-/**
- * State of the issue; either 'open' or 'closed'
- */
-class WebhookIssueCommentDeletedIssueStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of the issue; either 'open' or 'closed' */
+class WebhookIssueCommentDeletedIssueStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssueCommentDeletedIssueStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,52 +173,50 @@ class WebhookIssueCommentDeletedIssueStateEnum private constructor(
         @JvmField val CLOSED = WebhookIssueCommentDeletedIssueStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentDeletedIssueStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentDeletedIssueStateEnum(value)
     }
 }
 
 data class WebhookIssueCommentDeleted(
     val action: WebhookIssueCommentDeletedActionEnum,
-    /**
-     * The comment itself.
-     */
+    /** The comment itself. */
     val comment: WebhooksIssueComment,
-    /**
-     * The issue the comment belongs to.
-     */
+    /** The issue the comment belongs to. */
     val issue: WebhookIssueCommentDeletedIssue,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookIssueCommentDeletedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssueCommentDeletedActionEnum && value == other.value
+class WebhookIssueCommentDeletedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssueCommentDeletedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,6 +224,7 @@ class WebhookIssueCommentDeletedActionEnum private constructor(
         @JvmField val DELETED = WebhookIssueCommentDeletedActionEnum("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentDeletedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentDeletedActionEnum(value)
     }
 }

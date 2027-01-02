@@ -19,175 +19,128 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Metadata specific to the resource type.
- */
+/** Metadata specific to the resource type. */
 data class CopilotSpaceResourcesAttributesItemMetadata(
-    /**
-     * Repository ID for repository or file resources.
-     */
+    /** Repository ID for repository or file resources. */
     @JsonProperty("repository_id") val repositoryId: Long? = null,
-    /**
-     * File path for file resources.
-     */
+    /** File path for file resources. */
     @JsonProperty("file_path") val filePath: String? = null,
-    /**
-     * Text content for free text resources.
-     */
+    /** Text content for free text resources. */
     val text: String? = null,
-    /**
-     * Name for the resource.
-     */
+    /** Name for the resource. */
     val name: String? = null,
-    /**
-     * Issue or PR number.
-     */
+    /** Issue or PR number. */
     val number: Long? = null,
-    /**
-     * Chat attachment ID for uploaded files or media.
-     */
+    /** Chat attachment ID for uploaded files or media. */
     @JsonProperty("copilot_chat_attachment_id") val copilotChatAttachmentId: Long? = null,
-    /**
-     * Media type for media content resources.
-     */
+    /** Media type for media content resources. */
     @JsonProperty("media_type") val mediaType: String? = null,
-    /**
-     * URL for media content resources.
-     */
+    /** URL for media content resources. */
     val url: String? = null,
-    /**
-     * Height for media content resources.
-     */
+    /** Height for media content resources. */
     val height: Long? = null,
-    /**
-     * Width for media content resources.
-     */
-    val width: Long? = null
+    /** Width for media content resources. */
+    val width: Long? = null,
 ) : SdkResource()
 
 data class CopilotSpaceResourcesAttributesItem(
-    /**
-     * The unique identifier of the resource.
-     */
+    /** The unique identifier of the resource. */
     val id: Long? = null,
-    /**
-     * The type of resource.
-     */
-    @JsonProperty("resource_type") val resourceType: CopilotSpaceResourcesAttributesItemResourceTypeEnum? = null,
-    /**
-     * The unique identifier of the chat attachment for uploaded files or media content.
-     */
+    /** The type of resource. */
+    @JsonProperty("resource_type")
+    val resourceType: CopilotSpaceResourcesAttributesItemResourceTypeEnum? = null,
+    /** The unique identifier of the chat attachment for uploaded files or media content. */
     @JsonProperty("copilot_chat_attachment_id") val copilotChatAttachmentId: Long? = null,
-    /**
-     * The date and time the resource was created.
-     */
+    /** The date and time the resource was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The date and time the resource was last updated.
-     */
+    /** The date and time the resource was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Metadata specific to the resource type.
-     */
-    val metadata: CopilotSpaceResourcesAttributesItemMetadata? = null
+    /** Metadata specific to the resource type. */
+    val metadata: CopilotSpaceResourcesAttributesItemMetadata? = null,
 ) : SdkResource()
 
-/**
- * The type of resource.
- */
-class CopilotSpaceResourcesAttributesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource. */
+class CopilotSpaceResourcesAttributesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpaceResourcesAttributesItemResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REPOSITORY = CopilotSpaceResourcesAttributesItemResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_file")
+        @JvmField
+        val GITHUB_FILE = CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_file")
         @JvmField val FREE_TEXT = CopilotSpaceResourcesAttributesItemResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_issue")
-        @JvmField val GITHUB_PULL_REQUEST = CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_pull_request")
-        @JvmField val MEDIA_CONTENT = CopilotSpaceResourcesAttributesItemResourceTypeEnum("media_content")
-        @JvmField val UPLOADED_TEXT_FILE = CopilotSpaceResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
+        @JvmField
+        val GITHUB_ISSUE = CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpaceResourcesAttributesItemResourceTypeEnum("github_pull_request")
+        @JvmField
+        val MEDIA_CONTENT = CopilotSpaceResourcesAttributesItemResourceTypeEnum("media_content")
+        @JvmField
+        val UPLOADED_TEXT_FILE =
+            CopilotSpaceResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceResourcesAttributesItemResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceResourcesAttributesItemResourceTypeEnum(value)
     }
 }
 
 /**
- * A GitHub Copilot Space represents an interactive AI workspace where users can ask questions and get assistance.
+ * A GitHub Copilot Space represents an interactive AI workspace where users can ask questions and
+ * get assistance.
  */
 data class CopilotSpace(
-    /**
-     * The unique identifier of the space.
-     */
+    /** The unique identifier of the space. */
     val id: Long,
-    /**
-     * The number that identifies the space within its owner.
-     */
+    /** The number that identifies the space within its owner. */
     val number: Long,
-    /**
-     * The display name of the space.
-     */
+    /** The display name of the space. */
     val name: String,
     /**
-     * The base role that determines default permissions. - `no_access`: No default access - `reader`: Default read
-     * permissions - `writer`: Default write permissions (organization spaces only) - `admin`: Default admin permissions
-     * (organization spaces only)
+     * The base role that determines default permissions. - `no_access`: No default access -
+     * `reader`: Default read permissions - `writer`: Default write permissions (organization spaces
+     * only) - `admin`: Default admin permissions (organization spaces only)
      */
     @JsonProperty("base_role") val baseRole: CopilotSpaceBaseRoleEnum,
-    /**
-     * The user or organization that owns this space.
-     */
+    /** The user or organization that owns this space. */
     val owner: CopilotSpaceOwner,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser,
-    /**
-     * The date and time the space was created.
-     */
+    /** The date and time the space was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The date and time the space was last updated.
-     */
+    /** The date and time the space was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The HTML URL of the space.
-     */
+    /** The HTML URL of the space. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The API URL of the space.
-     */
+    /** The API URL of the space. */
     @JsonProperty("api_url") val apiUrl: String,
-    /**
-     * A description of the space.
-     */
+    /** A description of the space. */
     val description: String? = null,
-    /**
-     * General instructions for the Copilot Space.
-     */
+    /** General instructions for the Copilot Space. */
     @JsonProperty("general_instructions") val generalInstructions: String? = null,
-    /**
-     * Resources attached to the space.
-     */
-    @JsonProperty("resources_attributes") val resourcesAttributes: List<CopilotSpaceResourcesAttributesItem>? = null
+    /** Resources attached to the space. */
+    @JsonProperty("resources_attributes")
+    val resourcesAttributes: List<CopilotSpaceResourcesAttributesItem>? = null,
 ) : SdkResource()
 
 /**
- * The base role that determines default permissions. - `no_access`: No default access - `reader`: Default read
- * permissions - `writer`: Default write permissions (organization spaces only) - `admin`: Default admin permissions
- * (organization spaces only)
+ * The base role that determines default permissions. - `no_access`: No default access - `reader`:
+ * Default read permissions - `writer`: Default write permissions (organization spaces only) -
+ * `admin`: Default admin permissions (organization spaces only)
  */
-class CopilotSpaceBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpaceBaseRoleEnum && value == other.value
+class CopilotSpaceBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpaceBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -198,11 +151,13 @@ class CopilotSpaceBaseRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpaceBaseRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceBaseRoleEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CopilotSpaceCollaboratorUser(
     val login: String,
     val id: Long,
@@ -222,23 +177,17 @@ data class CopilotSpaceCollaboratorUser(
     @JsonProperty("received_events_url") val receivedEventsUrl: String,
     val type: String,
     @JsonProperty("site_admin") val siteAdmin: Boolean,
-    /**
-     * The collaborator actor type.
-     */
+    /** The collaborator actor type. */
     @JsonProperty("actor_type") val actorType: CopilotSpaceCollaboratorUserActorTypeEnum,
-    /**
-     * The role granted to the collaborator
-     */
+    /** The role granted to the collaborator */
     val role: CopilotSpaceCollaboratorUserRoleEnum,
     val name: String? = null,
     val email: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource(), CopilotSpaceCollaborator
 
-/**
- * The collaborator actor type.
- */
+/** The collaborator actor type. */
 enum class CopilotSpaceCollaboratorUserActorTypeEnum(@JsonValue val value: String) {
     USER("User");
 
@@ -247,19 +196,19 @@ enum class CopilotSpaceCollaboratorUserActorTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role granted to the collaborator
- */
-class CopilotSpaceCollaboratorUserRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpaceCollaboratorUserRoleEnum && value == other.value
+/** The role granted to the collaborator */
+class CopilotSpaceCollaboratorUserRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpaceCollaboratorUserRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -269,19 +218,17 @@ class CopilotSpaceCollaboratorUserRoleEnum private constructor(
         @JvmField val ADMIN = CopilotSpaceCollaboratorUserRoleEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceCollaboratorUserRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceCollaboratorUserRoleEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CopilotSpaceCollaboratorTeam(
-    /**
-     * The collaborator actor type.
-     */
+    /** The collaborator actor type. */
     @JsonProperty("actor_type") val actorType: CopilotSpaceCollaboratorTeamActorTypeEnum,
-    /**
-     * The role granted to the collaborator
-     */
+    /** The role granted to the collaborator */
     val role: CopilotSpaceCollaboratorTeamRoleEnum,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
@@ -296,12 +243,10 @@ data class CopilotSpaceCollaboratorTeam(
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    val parent: Any? = null
+    val parent: Any? = null,
 ) : SdkResource(), CopilotSpaceCollaborator
 
-/**
- * The collaborator actor type.
- */
+/** The collaborator actor type. */
 enum class CopilotSpaceCollaboratorTeamActorTypeEnum(@JsonValue val value: String) {
     TEAM("Team");
 
@@ -310,19 +255,19 @@ enum class CopilotSpaceCollaboratorTeamActorTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The role granted to the collaborator
- */
-class CopilotSpaceCollaboratorTeamRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpaceCollaboratorTeamRoleEnum && value == other.value
+/** The role granted to the collaborator */
+class CopilotSpaceCollaboratorTeamRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpaceCollaboratorTeamRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -332,15 +277,17 @@ class CopilotSpaceCollaboratorTeamRoleEnum private constructor(
         @JvmField val ADMIN = CopilotSpaceCollaboratorTeamRoleEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceCollaboratorTeamRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceCollaboratorTeamRoleEnum(value)
     }
 }
 
-class CopilotSpaceCollaboratorTeamTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpaceCollaboratorTeamTypeEnum && value == other.value
+class CopilotSpaceCollaboratorTeamTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpaceCollaboratorTeamTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -348,23 +295,20 @@ class CopilotSpaceCollaboratorTeamTypeEnum private constructor(
         @JvmField val TEAM = CopilotSpaceCollaboratorTeamTypeEnum("Team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceCollaboratorTeamTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceCollaboratorTeamTypeEnum(value)
     }
 }
 
-/**
- * A collaborator (user or team) of a Copilot Space
- */
+/** A collaborator (user or team) of a Copilot Space */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "actor_type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = CopilotSpaceCollaboratorUser::class, name = "User"),
-    JsonSubTypes.Type(value = CopilotSpaceCollaboratorTeam::class, name = "Team")
+    JsonSubTypes.Type(value = CopilotSpaceCollaboratorTeam::class, name = "Team"),
 )
 sealed interface CopilotSpaceCollaborator
 
-/**
- * The user or organization that owns this space.
- */
+/** The user or organization that owns this space. */
 @JsonDeserialize(using = CopilotSpaceOwner.Deserializer::class)
 sealed interface CopilotSpaceOwner {
     /** Chooses the branch this payload is shaped like. */
@@ -375,89 +319,85 @@ sealed interface CopilotSpaceOwner {
         ): CopilotSpaceOwner {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CopilotSpaceOwnerOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CopilotSpaceOwner>> = listOf(
-                SimpleUser::class.java,
-                OrganizationSimple::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CopilotSpaceOwnerOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out CopilotSpaceOwner>> =
+                listOf(
+                    SimpleUser::class.java,
+                    OrganizationSimple::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, CopilotSpaceOwner::class.java, "no CopilotSpaceOwner branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CopilotSpaceOwner::class.java,
+                        "no CopilotSpaceOwner branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CopilotSpaceOwnerOwnedTypes: List<Pair<List<String>, Class<out CopilotSpaceOwner>>> = listOf(
+internal val CopilotSpaceOwnerOwnedTypes: List<Pair<List<String>, Class<out CopilotSpaceOwner>>> =
     listOf(
-        "name",
-        "email",
-        "gravatar_id",
-        "html_url",
-        "followers_url",
-        "following_url",
-        "gists_url",
-        "starred_url",
-        "subscriptions_url",
-        "organizations_url",
-        "received_events_url",
-        "type",
-        "site_admin",
-        "starred_at",
-        "user_view_type"
-    ) to SimpleUser::class.java,
-    listOf(
-        "hooks_url",
-        "issues_url",
-        "members_url",
-        "public_members_url",
-        "description"
-    ) to OrganizationSimple::class.java,
-)
+        listOf(
+            "name",
+            "email",
+            "gravatar_id",
+            "html_url",
+            "followers_url",
+            "following_url",
+            "gists_url",
+            "starred_url",
+            "subscriptions_url",
+            "organizations_url",
+            "received_events_url",
+            "type",
+            "site_admin",
+            "starred_at",
+            "user_view_type",
+        ) to SimpleUser::class.java,
+        listOf(
+            "hooks_url",
+            "issues_url",
+            "members_url",
+            "public_members_url",
+            "description",
+        ) to OrganizationSimple::class.java,
+    )
 
-/**
- * A resource attached to a Copilot Space.
- */
+/** A resource attached to a Copilot Space. */
 data class CopilotSpaceResource(
-    /**
-     * The unique identifier of the resource.
-     */
+    /** The unique identifier of the resource. */
     val id: Long,
-    /**
-     * The type of the resource.
-     */
+    /** The type of the resource. */
     @JsonProperty("resource_type") val resourceType: CopilotSpaceResourceResourceTypeEnum,
-    /**
-     * Resource-specific metadata. The keys and values depend on the resource type.
-     */
+    /** Resource-specific metadata. The keys and values depend on the resource type. */
     val metadata: Map<String, Any>,
-    /**
-     * The date and time the resource was created.
-     */
+    /** The date and time the resource was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The date and time the resource was last updated.
-     */
+    /** The date and time the resource was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The ID of the associated chat attachment, if any.
-     */
-    @JsonProperty("copilot_chat_attachment_id") val copilotChatAttachmentId: Long? = null
+    /** The ID of the associated chat attachment, if any. */
+    @JsonProperty("copilot_chat_attachment_id") val copilotChatAttachmentId: Long? = null,
 ) : SdkResource()
 
-/**
- * The type of the resource.
- */
-class CopilotSpaceResourceResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpaceResourceResourceTypeEnum && value == other.value
+/** The type of the resource. */
+class CopilotSpaceResourceResourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpaceResourceResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -466,19 +406,21 @@ class CopilotSpaceResourceResourceTypeEnum private constructor(
         @JvmField val GITHUB_FILE = CopilotSpaceResourceResourceTypeEnum("github_file")
         @JvmField val FREE_TEXT = CopilotSpaceResourceResourceTypeEnum("free_text")
         @JvmField val GITHUB_ISSUE = CopilotSpaceResourceResourceTypeEnum("github_issue")
-        @JvmField val GITHUB_PULL_REQUEST = CopilotSpaceResourceResourceTypeEnum("github_pull_request")
+        @JvmField
+        val GITHUB_PULL_REQUEST = CopilotSpaceResourceResourceTypeEnum("github_pull_request")
         @JvmField val MEDIA_CONTENT = CopilotSpaceResourceResourceTypeEnum("media_content")
-        @JvmField val UPLOADED_TEXT_FILE = CopilotSpaceResourceResourceTypeEnum("uploaded_text_file")
+        @JvmField
+        val UPLOADED_TEXT_FILE = CopilotSpaceResourceResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpaceResourceResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpaceResourceResourceTypeEnum(value)
     }
 }
 
-/**
- * A GitHub organization.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A GitHub organization. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrganizationSimple(
     val login: String,
     val id: Long,
@@ -491,5 +433,5 @@ data class OrganizationSimple(
     @JsonProperty("members_url") val membersUrl: String,
     @JsonProperty("public_members_url") val publicMembersUrl: String,
     @JsonProperty("avatar_url") val avatarUrl: String,
-    @get:JsonInclude val description: String?
+    @get:JsonInclude val description: String?,
 ) : SdkResource(), CopilotSpaceOwner

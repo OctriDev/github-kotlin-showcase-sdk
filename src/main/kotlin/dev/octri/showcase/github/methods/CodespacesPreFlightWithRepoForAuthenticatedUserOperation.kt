@@ -11,17 +11,16 @@ import dev.octri.showcase.github.models.BasicError
 
 internal object CodespacesPreFlightWithRepoForAuthenticatedUserOperation {
     /**
-     * Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Gets the default attributes for codespaces created by the user with the repository. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ref The branch or commit to check for a default devcontainer path. If
-     *   not specified, the default branch will be checked.
-     * @param clientIp An alternative IP for default location auto-detection, such as
-     *   when proxying a request.
+     * @param ref The branch or commit to check for a default devcontainer path. If not specified,
+     *   the default branch will be checked.
+     * @param clientIp An alternative IP for default location auto-detection, such as when proxying
+     *   a request.
      */
     suspend fun codespacesPreFlightWithRepoForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -29,21 +28,22 @@ internal object CodespacesPreFlightWithRepoForAuthenticatedUserOperation {
         repo: String,
         ref: String? = null,
         clientIp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
         return codespacesPreFlightWithRepoForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            clientIp,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                clientIp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesPreFlightWithRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesPreFlightWithRepoForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesPreFlightWithRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,22 +51,29 @@ internal object CodespacesPreFlightWithRepoForAuthenticatedUserOperation {
         repo: String,
         ref: String? = null,
         clientIp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse> {
-        return SdkClient.request<Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse>(
+        return SdkClient.request<
+            Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces/new",
                 config = clientConfig,
-                query = mapOf("ref" to SdkClient.queryValue(ref), "client_ip" to SdkClient.queryValue(clientIp)),
+                query =
+                    mapOf(
+                        "ref" to SdkClient.queryValue(ref),
+                        "client_ip" to SdkClient.queryValue(clientIp),
+                    ),
                 operationId = "codespacesPreFlightWithRepoForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

@@ -10,74 +10,106 @@ import com.fasterxml.jackson.annotation.JsonValue
  * The policy state for Copilot cloud agent in the enterprise. Can be one of `enabled_for_all_orgs`,
  * `disabled_for_all_orgs`, `enabled_for_selected_orgs`, or `configured_by_org_admins`.
  */
-class CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ENABLED_FOR_ALL_ORGS = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("enabled_for_all_orgs")
+        val ENABLED_FOR_ALL_ORGS =
+            CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("enabled_for_all_orgs")
         @JvmField
-        val DISABLED_FOR_ALL_ORGS = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("disabled_for_all_orgs")
+        val DISABLED_FOR_ALL_ORGS =
+            CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("disabled_for_all_orgs")
         @JvmField
-        val ENABLED_FOR_SELECTED_ORGS = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("enabled_for_selected_orgs")
+        val ENABLED_FOR_SELECTED_ORGS =
+            CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("enabled_for_selected_orgs")
         @JvmField
-        val CONFIGURED_BY_ORG_ADMINS = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("configured_by_org_admins")
+        val CONFIGURED_BY_ORG_ADMINS =
+            CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum("configured_by_org_admins")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSetEnterpriseCodingAgentPolicyPolicyStateEnum(value)
     }
 }
 
 /**
- * The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`.
+ * The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`,
+ * or `none`.
  */
-class CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum &&
+        other is
+            CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum("all")
         @JvmField
-        val SELECTED = CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum("selected")
-        @JvmField val NONE = CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum("none")
+        val ALL =
+            CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum(
+                "all"
+            )
+        @JvmField
+        val SELECTED =
+            CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum(
+                "selected"
+            )
+        @JvmField
+        val NONE =
+            CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum(
+                "none"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum(value)
+        fun fromValue(value: String) =
+            CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositoriesEnum(
+                value
+            )
     }
 }
 
 /**
- * The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`.
+ * The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`,
+ * or `none`.
  */
-class CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum && value == other.value
+        other is CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("all")
-        @JvmField val SELECTED = CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("selected")
-        @JvmField val NONE = CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("none")
+        @JvmField
+        val ALL = CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("all")
+        @JvmField
+        val SELECTED =
+            CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("selected")
+        @JvmField
+        val NONE =
+            CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum(value)
+        fun fromValue(value: String) =
+            CopilotSetCopilotCodingAgentPermissionsOrganizationEnabledRepositoriesEnum(value)
     }
 }

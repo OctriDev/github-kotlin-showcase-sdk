@@ -22,37 +22,38 @@ typealias ActionsEnabled = Boolean
 
 data class ActionsOrganizationPermissions(
     /**
-     * The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
+     * The policy that controls the repositories in the organization that are allowed to run GitHub
+     * Actions.
      */
     @JsonProperty("enabled_repositories") val enabledRepositories: EnabledRepositories,
     /**
-     * The API URL to use to get or set the selected repositories that are allowed to run GitHub Actions, when
-     * `enabled_repositories` is set to `selected`.
+     * The API URL to use to get or set the selected repositories that are allowed to run GitHub
+     * Actions, when `enabled_repositories` is set to `selected`.
      */
     @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
     /**
-     * The permissions policy that controls the actions and reusable workflows that are allowed to run.
+     * The permissions policy that controls the actions and reusable workflows that are allowed to
+     * run.
      */
     @JsonProperty("allowed_actions") val allowedActions: AllowedActions? = null,
     /**
-     * The API URL to use to get or set the actions and reusable workflows that are allowed to run, when
-     * `allowed_actions` is set to `selected`.
+     * The API URL to use to get or set the actions and reusable workflows that are allowed to run,
+     * when `allowed_actions` is set to `selected`.
      */
     @JsonProperty("selected_actions_url") val selectedActionsUrl: SelectedActionsUrl? = null,
-    /**
-     * Whether actions must be pinned to a full-length commit SHA.
-     */
-    @JsonProperty("sha_pinning_required") val shaPinningRequired: ShaPinningRequired? = null
+    /** Whether actions must be pinned to a full-length commit SHA. */
+    @JsonProperty("sha_pinning_required") val shaPinningRequired: ShaPinningRequired? = null,
 ) : SdkResource()
 
 /**
- * The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
+ * The policy that controls the repositories in the organization that are allowed to run GitHub
+ * Actions.
  */
-class EnabledRepositories private constructor(
-    @get:JsonValue val value: String,
-) {
+class EnabledRepositories private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is EnabledRepositories && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,18 +63,19 @@ class EnabledRepositories private constructor(
         @JvmField val SELECTED = EnabledRepositories("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnabledRepositories(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnabledRepositories(value)
     }
 }
 
 /**
  * The permissions policy that controls the actions and reusable workflows that are allowed to run.
  */
-class AllowedActions private constructor(
-    @get:JsonValue val value: String,
-) {
+class AllowedActions private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AllowedActions && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,28 +85,26 @@ class AllowedActions private constructor(
         @JvmField val SELECTED = AllowedActions("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AllowedActions(value)
+        @JvmStatic
+        fun fromValue(value: String) = AllowedActions(value)
     }
 }
 
 data class ActionsRepositoryPermissions(
-    /**
-     * Whether GitHub Actions is enabled on the repository.
-     */
+    /** Whether GitHub Actions is enabled on the repository. */
     val enabled: ActionsEnabled,
     /**
-     * The permissions policy that controls the actions and reusable workflows that are allowed to run.
+     * The permissions policy that controls the actions and reusable workflows that are allowed to
+     * run.
      */
     @JsonProperty("allowed_actions") val allowedActions: AllowedActions? = null,
     /**
-     * The API URL to use to get or set the actions and reusable workflows that are allowed to run, when
-     * `allowed_actions` is set to `selected`.
+     * The API URL to use to get or set the actions and reusable workflows that are allowed to run,
+     * when `allowed_actions` is set to `selected`.
      */
     @JsonProperty("selected_actions_url") val selectedActionsUrl: SelectedActionsUrl? = null,
-    /**
-     * Whether actions must be pinned to a full-length commit SHA.
-     */
-    @JsonProperty("sha_pinning_required") val shaPinningRequired: ShaPinningRequired? = null
+    /** Whether actions must be pinned to a full-length commit SHA. */
+    @JsonProperty("sha_pinning_required") val shaPinningRequired: ShaPinningRequired? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = ActionsReviewCustomGatesForRunBody.Deserializer::class)
@@ -117,54 +117,57 @@ sealed interface ActionsReviewCustomGatesForRunBody {
         ): ActionsReviewCustomGatesForRunBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ActionsReviewCustomGatesForRunBodyOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ActionsReviewCustomGatesForRunBody>> = listOf(
-                ReviewCustomGatesCommentRequired::class.java,
-                ReviewCustomGatesStateRequired::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ActionsReviewCustomGatesForRunBodyOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ActionsReviewCustomGatesForRunBody>> =
+                listOf(
+                    ReviewCustomGatesCommentRequired::class.java,
+                    ReviewCustomGatesStateRequired::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActionsReviewCustomGatesForRunBody::class.java,
-                    "no ActionsReviewCustomGatesForRunBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActionsReviewCustomGatesForRunBody::class.java,
+                        "no ActionsReviewCustomGatesForRunBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ActionsReviewCustomGatesForRunBodyOwnedTypes: List<Pair<List<String>, Class<out ActionsReviewCustomGatesForRunBody>>> =
-    listOf(
-    listOf("state") to ReviewCustomGatesStateRequired::class.java,
-)
+internal val ActionsReviewCustomGatesForRunBodyOwnedTypes:
+    List<Pair<List<String>, Class<out ActionsReviewCustomGatesForRunBody>>> =
+    listOf(listOf("state") to ReviewCustomGatesStateRequired::class.java)
 
 data class ActionsSetDefaultWorkflowPermissions(
-    /**
-     * The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
-     */
+    /** The default workflow permissions granted to the GITHUB_TOKEN when running workflows. */
     @JsonProperty("default_workflow_permissions")
     val defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
-    /**
-     * Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.
-     */
+    /** Whether GitHub Actions can approve pull requests. Enabling this can be a security risk. */
     @JsonProperty("can_approve_pull_request_reviews")
-    val canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null
+    val canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
 ) : SdkResource()
 
-/**
- * The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
- */
-class ActionsDefaultWorkflowPermissions private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsDefaultWorkflowPermissions && value == other.value
+/** The default workflow permissions granted to the GITHUB_TOKEN when running workflows. */
+class ActionsDefaultWorkflowPermissions private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsDefaultWorkflowPermissions && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,81 +176,80 @@ class ActionsDefaultWorkflowPermissions private constructor(
         @JvmField val WRITE = ActionsDefaultWorkflowPermissions("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsDefaultWorkflowPermissions(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsDefaultWorkflowPermissions(value)
     }
 }
 
 data class ActionsWorkflowAccessToRepository(
     /**
-     * Defines the level of access that workflows outside of the repository have to actions and reusable workflows
-     * within the repository. `none` means the access is only possible from workflows in this repository. `user` level
-     * access allows sharing across user owned private repositories only. `organization` level access allows sharing
-     * across the organization.
+     * Defines the level of access that workflows outside of the repository have to actions and
+     * reusable workflows within the repository. `none` means the access is only possible from
+     * workflows in this repository. `user` level access allows sharing across user owned private
+     * repositories only. `organization` level access allows sharing across the organization.
      */
     @JsonProperty("access_level") val accessLevel: ActionsWorkflowAccessToRepositoryAccessLevelEnum
 ) : SdkResource()
 
 /**
- * Defines the level of access that workflows outside of the repository have to actions and reusable workflows within
- * the repository. `none` means the access is only possible from workflows in this repository. `user` level access
- * allows sharing across user owned private repositories only. `organization` level access allows sharing across the
- * organization.
+ * Defines the level of access that workflows outside of the repository have to actions and reusable
+ * workflows within the repository. `none` means the access is only possible from workflows in this
+ * repository. `user` level access allows sharing across user owned private repositories only.
+ * `organization` level access allows sharing across the organization.
  */
-class ActionsWorkflowAccessToRepositoryAccessLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsWorkflowAccessToRepositoryAccessLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsWorkflowAccessToRepositoryAccessLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NONE = ActionsWorkflowAccessToRepositoryAccessLevelEnum("none")
         @JvmField val USER = ActionsWorkflowAccessToRepositoryAccessLevelEnum("user")
-        @JvmField val ORGANIZATION = ActionsWorkflowAccessToRepositoryAccessLevelEnum("organization")
+        @JvmField
+        val ORGANIZATION = ActionsWorkflowAccessToRepositoryAccessLevelEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsWorkflowAccessToRepositoryAccessLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsWorkflowAccessToRepositoryAccessLevelEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReviewCustomGatesCommentRequired(
-    /**
-     * The name of the environment to approve or reject.
-     */
+    /** The name of the environment to approve or reject. */
     @JsonProperty("environment_name") val environmentName: String,
     /**
-     * Comment associated with the pending deployment protection rule. **Required when state is not provided.**
+     * Comment associated with the pending deployment protection rule. **Required when state is not
+     * provided.**
      */
-    val comment: String
+    val comment: String,
 ) : SdkResource(), ActionsReviewCustomGatesForRunBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReviewCustomGatesStateRequired(
-    /**
-     * The name of the environment to approve or reject.
-     */
+    /** The name of the environment to approve or reject. */
     @JsonProperty("environment_name") val environmentName: String,
-    /**
-     * Whether to approve or reject deployment to the specified environments.
-     */
+    /** Whether to approve or reject deployment to the specified environments. */
     val state: ReviewCustomGatesStateRequiredStateEnum,
-    /**
-     * Optional comment to include with the review.
-     */
-    val comment: String? = null
+    /** Optional comment to include with the review. */
+    val comment: String? = null,
 ) : SdkResource(), ActionsReviewCustomGatesForRunBody
 
-/**
- * Whether to approve or reject deployment to the specified environments.
- */
-class ReviewCustomGatesStateRequiredStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReviewCustomGatesStateRequiredStateEnum && value == other.value
+/** Whether to approve or reject deployment to the specified environments. */
+class ReviewCustomGatesStateRequiredStateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReviewCustomGatesStateRequiredStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -256,6 +258,7 @@ class ReviewCustomGatesStateRequiredStateEnum private constructor(
         @JvmField val REJECTED = ReviewCustomGatesStateRequiredStateEnum("rejected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReviewCustomGatesStateRequiredStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReviewCustomGatesStateRequiredStateEnum(value)
     }
 }

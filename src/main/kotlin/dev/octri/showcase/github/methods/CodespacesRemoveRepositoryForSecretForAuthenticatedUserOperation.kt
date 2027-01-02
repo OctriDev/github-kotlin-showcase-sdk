@@ -11,14 +11,15 @@ import dev.octri.showcase.github.models.BasicError
 
 internal object CodespacesRemoveRepositoryForSecretForAuthenticatedUserOperation {
     /**
-     * Removes a repository from the selected repositories for an authenticated user's Codespaces secret. Use this
-     * operation to revoke the secret's access to a specific repository. The authenticated user must have Codespaces
-     * access, and OAuth app tokens and personal access tokens (classic) must include the `codespace` or
-     * `codespace:secrets` scope.
+     * Removes a repository from the selected repositories for an authenticated user's Codespaces
+     * secret. Use this operation to revoke the secret's access to a specific repository. The
+     * authenticated user must have Codespaces access, and OAuth app tokens and personal access
+     * tokens (classic) must include the `codespace` or `codespace:secrets` scope.
      *
-     * Removes a repository from the selected repositories for a user's development environment secret. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Removes a repository from the selected repositories for a user's development environment
+     * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets` scope
+     * to use this endpoint.
      *
      * @param secretName The name of the secret.
      */
@@ -26,25 +27,26 @@ internal object CodespacesRemoveRepositoryForSecretForAuthenticatedUserOperation
         clientConfig: ClientConfig,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesRemoveRepositoryForSecretForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesRemoveRepositoryForSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codespacesRemoveRepositoryForSecretForAuthenticatedUser], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun codespacesRemoveRepositoryForSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -56,12 +58,13 @@ internal object CodespacesRemoveRepositoryForSecretForAuthenticatedUserOperation
                 operationId = "codespacesRemoveRepositoryForSecretForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

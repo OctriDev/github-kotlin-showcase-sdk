@@ -11,26 +11,27 @@ import dev.octri.showcase.github.models.Installation
 
 internal object AppsGetUserInstallationOperation {
     /**
-     * Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access
-     * this endpoint.
+     * Enables an authenticated GitHub App to find the user’s installation information. You must use
+     * a JWT to access this endpoint.
      *
      * @param username The handle for the GitHub user account.
      */
     suspend fun appsGetUserInstallation(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Installation {
         return appsGetUserInstallationWithRawResponse(clientConfig, username, options).data
     }
 
     /**
-     * [appsGetUserInstallation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsGetUserInstallation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsGetUserInstallationWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Installation> {
         return SdkClient.request<Installation>(
             SdkClient.RequestSpec(
@@ -38,7 +39,7 @@ internal object AppsGetUserInstallationOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/installation",
                 config = clientConfig,
                 operationId = "appsGetUserInstallation",
-                options = options
+                options = options,
             )
         )
     }

@@ -6,15 +6,14 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Default permission level members have for organization repositories.
- */
-class OrgsUpdateDefaultRepositoryPermissionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Default permission level members have for organization repositories. */
+class OrgsUpdateDefaultRepositoryPermissionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsUpdateDefaultRepositoryPermissionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,23 +24,26 @@ class OrgsUpdateDefaultRepositoryPermissionEnum private constructor(
         @JvmField val NONE = OrgsUpdateDefaultRepositoryPermissionEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsUpdateDefaultRepositoryPermissionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsUpdateDefaultRepositoryPermissionEnum(value)
     }
 }
 
 /**
- * Specifies which types of repositories non-admin organization members can create. `private` is only available to
- * repositories that are part of an organization on GitHub Enterprise Cloud. **Note:** This parameter is closing down
- * and will be removed in the future. Its return value ignores internal repositories. Using this parameter overrides
- * values set in `members_can_create_repositories`. See the parameter deprecation notice in the operation description
- * for details.
+ * Specifies which types of repositories non-admin organization members can create. `private` is
+ * only available to repositories that are part of an organization on GitHub Enterprise Cloud.
+ * **Note:** This parameter is closing down and will be removed in the future. Its return value
+ * ignores internal repositories. Using this parameter overrides values set in
+ * `members_can_create_repositories`. See the parameter deprecation notice in the operation
+ * description for details.
  */
-class OrgsUpdateMembersAllowedRepositoryCreationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrgsUpdateMembersAllowedRepositoryCreationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsUpdateMembersAllowedRepositoryCreationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,199 +53,249 @@ class OrgsUpdateMembersAllowedRepositoryCreationTypeEnum private constructor(
         @JvmField val NONE = OrgsUpdateMembersAllowedRepositoryCreationTypeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsUpdateMembersAllowedRepositoryCreationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsUpdateMembersAllowedRepositoryCreationTypeEnum(value)
     }
 }
 
 /**
- * CodeQL query suite to be used. If you specify the `query_suite` parameter, the default setup will be configured with
- * this query suite only on all repositories that didn't have default setup already configured. It will not change the
- * query suite on repositories that already have default setup configured. If you don't specify any `query_suite` in
- * your request, the preferred query suite of the organization will be applied.
+ * CodeQL query suite to be used. If you specify the `query_suite` parameter, the default setup will
+ * be configured with this query suite only on all repositories that didn't have default setup
+ * already configured. It will not change the query suite on repositories that already have default
+ * setup configured. If you don't specify any `query_suite` in your request, the preferred query
+ * suite of the organization will be applied.
  */
-class OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum && value == other.value
+        other is OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEFAULT = OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum("default")
-        @JvmField val EXTENDED = OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum("extended")
+        @JvmField
+        val DEFAULT = OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum("default")
+        @JvmField
+        val EXTENDED = OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum("extended")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum(value)
     }
 }
 
-class OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CRITICAL_RESOURCE = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("critical-resource")
-        @JvmField val INTERNET_EXPOSED = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("internet-exposed")
-        @JvmField val LATERAL_MOVEMENT = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("lateral-movement")
-        @JvmField val SENSITIVE_DATA = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("sensitive-data")
+        @JvmField
+        val CRITICAL_RESOURCE =
+            OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("critical-resource")
+        @JvmField
+        val INTERNET_EXPOSED =
+            OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("internet-exposed")
+        @JvmField
+        val LATERAL_MOVEMENT =
+            OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("lateral-movement")
+        @JvmField
+        val SENSITIVE_DATA =
+            OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum("sensitive-data")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum(value)
     }
 }
 
-/**
- * The status of the artifact. Can be either deployed or decommissioned.
- */
-class OrgsCreateArtifactDeploymentRecordStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the artifact. Can be either deployed or decommissioned. */
+class OrgsCreateArtifactDeploymentRecordStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsCreateArtifactDeploymentRecordStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DEPLOYED = OrgsCreateArtifactDeploymentRecordStatusEnum("deployed")
-        @JvmField val DECOMMISSIONED = OrgsCreateArtifactDeploymentRecordStatusEnum("decommissioned")
+        @JvmField
+        val DECOMMISSIONED = OrgsCreateArtifactDeploymentRecordStatusEnum("decommissioned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsCreateArtifactDeploymentRecordStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsCreateArtifactDeploymentRecordStatusEnum(value)
     }
 }
 
-class OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum && value == other.value
+        other is OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CRITICAL_RESOURCE = OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("critical-resource")
+        val CRITICAL_RESOURCE =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("critical-resource")
         @JvmField
-        val INTERNET_EXPOSED = OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("internet-exposed")
+        val INTERNET_EXPOSED =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("internet-exposed")
         @JvmField
-        val LATERAL_MOVEMENT = OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("lateral-movement")
+        val LATERAL_MOVEMENT =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("lateral-movement")
         @JvmField
-        val SENSITIVE_DATA = OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("sensitive-data")
+        val SENSITIVE_DATA =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum("sensitive-data")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum(value)
+        fun fromValue(value: String) =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum(value)
     }
 }
 
-/**
- * The deployment status of the artifact.
- */
-class OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The deployment status of the artifact. */
+class OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
 
-    companion object {
-
-        @JvmField val DEPLOYED = OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum("deployed")
-        @JvmField val DECOMMISSIONED = OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum("decommissioned")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum(value)
-    }
-}
-
-class OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CRITICAL_RESOURCE = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum("critical-resource")
+        val DEPLOYED = OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum("deployed")
         @JvmField
-        val INTERNET_EXPOSED = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum("internet-exposed")
-        @JvmField
-        val LATERAL_MOVEMENT = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum("lateral-movement")
-        @JvmField
-        val SENSITIVE_DATA = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum("sensitive-data")
+        val DECOMMISSIONED =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum("decommissioned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(value)
+        fun fromValue(value: String) =
+            OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum(value)
     }
 }
 
-/**
- * The deployment status of the artifact.
- */
-class OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum && value == other.value
+        other is OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEPLOYED = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum("deployed")
-        @JvmField val DECOMMISSIONED = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum("decommissioned")
+        @JvmField
+        val CRITICAL_RESOURCE =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(
+                "critical-resource"
+            )
+        @JvmField
+        val INTERNET_EXPOSED =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(
+                "internet-exposed"
+            )
+        @JvmField
+        val LATERAL_MOVEMENT =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(
+                "lateral-movement"
+            )
+        @JvmField
+        val SENSITIVE_DATA =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(
+                "sensitive-data"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum(value)
     }
 }
 
-/**
- * The current status of the job.
- */
-class OrgsGetClusterDeploymentRecordsJobResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The deployment status of the artifact. */
+class OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val DEPLOYED = OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum("deployed")
+        @JvmField
+        val DECOMMISSIONED =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum("decommissioned")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum(value)
+    }
+}
+
+/** The current status of the job. */
+class OrgsGetClusterDeploymentRecordsJobResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsGetClusterDeploymentRecordsJobResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PENDING = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum("pending")
-        @JvmField val PROCESSING = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum("processing")
+        @JvmField
+        val PROCESSING = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum("processing")
         @JvmField val COMPLETED = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum("completed")
         @JvmField val FAILED = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsGetClusterDeploymentRecordsJobResponseStatusEnum(value)
     }
 }
 
-/**
- * The status of the artifact (e.g., active, inactive).
- */
-class OrgsCreateArtifactStorageRecordStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the artifact (e.g., active, inactive). */
+class OrgsCreateArtifactStorageRecordStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsCreateArtifactStorageRecordStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,22 +305,24 @@ class OrgsCreateArtifactStorageRecordStatusEnum private constructor(
         @JvmField val DELETED = OrgsCreateArtifactStorageRecordStatusEnum("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsCreateArtifactStorageRecordStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsCreateArtifactStorageRecordStatusEnum(value)
     }
 }
 
 /**
- * The role for the new member. * `admin` - Organization owners with full administrative rights to the organization and
- * complete access to all repositories and teams. * `direct_member` - Non-owner organization members with ability to see
- * other members and join teams by invitation. * `billing_manager` - Non-owner organization members with ability to
- * manage the billing settings of your organization. * `reinstate` - The previous role assigned to the invitee before
- * they were…
+ * The role for the new member. * `admin` - Organization owners with full administrative rights to
+ * the organization and complete access to all repositories and teams. * `direct_member` - Non-owner
+ * organization members with ability to see other members and join teams by invitation. *
+ * `billing_manager` - Non-owner organization members with ability to manage the billing settings of
+ * your organization. * `reinstate` - The previous role assigned to the invitee before they were…
  */
-class OrgsCreateInvitationRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgsCreateInvitationRoleEnum && value == other.value
+class OrgsCreateInvitationRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsCreateInvitationRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -279,19 +333,22 @@ class OrgsCreateInvitationRoleEnum private constructor(
         @JvmField val REINSTATE = OrgsCreateInvitationRoleEnum("reinstate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsCreateInvitationRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsCreateInvitationRoleEnum(value)
     }
 }
 
 /**
- * The role to give the user in the organization. Can be one of: * `admin` - The user will become an owner of the
- * organization. * `member` - The user will become a non-owner member of the organization.
+ * The role to give the user in the organization. Can be one of: * `admin` - The user will become an
+ * owner of the organization. * `member` - The user will become a non-owner member of the
+ * organization.
  */
-class OrgsSetMembershipForUserRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgsSetMembershipForUserRoleEnum && value == other.value
+class OrgsSetMembershipForUserRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsSetMembershipForUserRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,19 +357,19 @@ class OrgsSetMembershipForUserRoleEnum private constructor(
         @JvmField val MEMBER = OrgsSetMembershipForUserRoleEnum("member")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsSetMembershipForUserRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsSetMembershipForUserRoleEnum(value)
     }
 }
 
-/**
- * Action to apply to the requests.
- */
-class OrgsReviewPatGrantRequestsInBulkActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Action to apply to the requests. */
+class OrgsReviewPatGrantRequestsInBulkActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsReviewPatGrantRequestsInBulkActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -321,18 +378,18 @@ class OrgsReviewPatGrantRequestsInBulkActionEnum private constructor(
         @JvmField val DENY = OrgsReviewPatGrantRequestsInBulkActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsReviewPatGrantRequestsInBulkActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsReviewPatGrantRequestsInBulkActionEnum(value)
     }
 }
 
-/**
- * Action to apply to the request.
- */
-class OrgsReviewPatGrantRequestActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgsReviewPatGrantRequestActionEnum && value == other.value
+/** Action to apply to the request. */
+class OrgsReviewPatGrantRequestActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsReviewPatGrantRequestActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -341,18 +398,18 @@ class OrgsReviewPatGrantRequestActionEnum private constructor(
         @JvmField val DENY = OrgsReviewPatGrantRequestActionEnum("deny")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsReviewPatGrantRequestActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsReviewPatGrantRequestActionEnum(value)
     }
 }
 
-/**
- * Action to apply to the fine-grained personal access token.
- */
-class OrgsUpdatePatAccessesActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgsUpdatePatAccessesActionEnum && value == other.value
+/** Action to apply to the fine-grained personal access token. */
+class OrgsUpdatePatAccessesActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsUpdatePatAccessesActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -360,18 +417,18 @@ class OrgsUpdatePatAccessesActionEnum private constructor(
         @JvmField val REVOKE = OrgsUpdatePatAccessesActionEnum("revoke")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsUpdatePatAccessesActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsUpdatePatAccessesActionEnum(value)
     }
 }
 
-/**
- * Action to apply to the fine-grained personal access token.
- */
-class OrgsUpdatePatAccessActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgsUpdatePatAccessActionEnum && value == other.value
+/** Action to apply to the fine-grained personal access token. */
+class OrgsUpdatePatAccessActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgsUpdatePatAccessActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -379,41 +436,43 @@ class OrgsUpdatePatAccessActionEnum private constructor(
         @JvmField val REVOKE = OrgsUpdatePatAccessActionEnum("revoke")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsUpdatePatAccessActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsUpdatePatAccessActionEnum(value)
     }
 }
 
-/**
- * The policy that controls how immutable releases are enforced in the organization.
- */
-class OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy that controls how immutable releases are enforced in the organization. */
+class OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum("all")
         @JvmField val NONE = OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum("none")
-        @JvmField val SELECTED = OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum("selected")
+        @JvmField
+        val SELECTED = OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum(value)
     }
 }
 
-/**
- * The state that the membership should be in. Only `"active"` will be accepted.
- */
-class OrgsUpdateMembershipForAuthenticatedUserStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The state that the membership should be in. Only `"active"` will be accepted. */
+class OrgsUpdateMembershipForAuthenticatedUserStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrgsUpdateMembershipForAuthenticatedUserStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -421,6 +480,7 @@ class OrgsUpdateMembershipForAuthenticatedUserStateEnum private constructor(
         @JvmField val ACTIVE = OrgsUpdateMembershipForAuthenticatedUserStateEnum("active")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgsUpdateMembershipForAuthenticatedUserStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgsUpdateMembershipForAuthenticatedUserStateEnum(value)
     }
 }

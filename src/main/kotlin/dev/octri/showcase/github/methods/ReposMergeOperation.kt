@@ -13,18 +13,17 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposMergeOperation {
     /**
-     * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
-     * optional and defaults to a generated message when omitted. If the changes are already merged, the endpoint
-     * returns 204 without a merge commit body.
+     * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`;
+     * `commit_message` is optional and defaults to a generated message when omitted. If the changes
+     * are already merged, the endpoint returns 204 without a merge commit body.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param base The name of the base branch that the head will be merged into.
      * @param head The head to merge. This can be a branch name or a commit SHA1.
-     * @param commitMessage Commit message to use for the merge commit. If omitted, a
-     *   default message will be used.
+     * @param commitMessage Commit message to use for the merge commit. If omitted, a default
+     *   message will be used.
      */
     suspend fun reposMerge(
         clientConfig: ClientConfig,
@@ -33,12 +32,24 @@ internal object ReposMergeOperation {
         base: String,
         head: String,
         commitMessage: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Commit {
-        return reposMergeWithRawResponse(clientConfig, owner, repo, base, head, commitMessage, options).data
+        return reposMergeWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                base,
+                head,
+                commitMessage,
+                options,
+            )
+            .data
     }
 
-    /** [reposMerge], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposMerge], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposMergeWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -46,7 +57,7 @@ internal object ReposMergeOperation {
         base: String,
         head: String,
         commitMessage: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Commit> {
         return SdkClient.request<Commit>(
             SdkClient.RequestSpec(
@@ -54,14 +65,16 @@ internal object ReposMergeOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/merges",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "base" to base,
-                    "head" to head,
-                    "commit_message" to SdkClient.omitIfNull(commitMessage)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "base" to base,
+                        "head" to head,
+                        "commit_message" to SdkClient.omitIfNull(commitMessage),
+                    ),
                 operationId = "reposMerge",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }

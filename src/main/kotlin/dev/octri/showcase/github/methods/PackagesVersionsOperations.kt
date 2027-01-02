@@ -19,22 +19,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
     /**
-     * Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-     * GitHub Packages."
+     * Lists package versions for a package owned by an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more
+     * information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param state The state of the package, either active or deleted.
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByOrg(
@@ -45,23 +44,24 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> {
         return packagesGetAllPackageVersionsForPackageOwnedByOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            page,
-            perPage,
-            state,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                page,
+                perPage,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetAllPackageVersionsForPackageOwnedByOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [packagesGetAllPackageVersionsForPackageOwnedByOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -71,7 +71,7 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> {
         return SdkClient.request<List<PackageVersion>>(
             SdkClient.RequestSpec(
@@ -80,39 +80,40 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
                     "/${SdkClient.encodePathSegment(packageType, name = "package_type")}" +
                     "/${SdkClient.encodePathSegment(packageName, name = "package_name")}/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "state" to SdkClient.queryValue(state)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "state" to SdkClient.queryValue(state),
+                    ),
                 operationId = "packagesGetAllPackageVersionsForPackageOwnedByOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-     * GitHub Packages."
+     * Lists package versions for a package owned by an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more
+     * information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param state The state of the package, either active or deleted.
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
@@ -123,7 +124,7 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PackageVersion> =
         sdkItems(
             packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
@@ -134,11 +135,14 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
                 page,
                 perPage,
                 state,
-                options
+                options,
             )
         )
 
-    /** The pages of [packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated], each with the
+     * answer it came in.
+     */
     fun packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
@@ -147,36 +151,37 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = packagesGetAllPackageVersionsForPackageOwnedByOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            count,
-            perPage,
-            state,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                packagesGetAllPackageVersionsForPackageOwnedByOrg(
+                    clientConfig,
+                    packageType,
+                    packageName,
+                    org,
+                    count,
+                    perPage,
+                    state,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PackagesGetPackageVersionForOrganizationOperation {
     /**
-     * Gets a specific package version in an organization. OAuth app tokens and personal access tokens (classic) need
-     * the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
-     * Packages."
+     * Gets a specific package version in an organization. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -188,21 +193,22 @@ internal object PackagesGetPackageVersionForOrganizationOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion {
         return packagesGetPackageVersionForOrganizationWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageVersionForOrganization], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [packagesGetPackageVersionForOrganization], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun packagesGetPackageVersionForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -210,7 +216,7 @@ internal object PackagesGetPackageVersionForOrganizationOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> {
         return SdkClient.request<PackageVersion>(
             SdkClient.RequestSpec(
@@ -221,7 +227,7 @@ internal object PackagesGetPackageVersionForOrganizationOperation {
                     "/${SdkClient.encodePathSegment(packageVersionId, name = "package_version_id")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageVersionForOrganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -229,17 +235,17 @@ internal object PackagesGetPackageVersionForOrganizationOperation {
 
 internal object PackagesDeletePackageVersionForOrgOperation {
     /**
-     * Deletes a specific package version in an organization. If the package is public and the package version has more
-     * than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance. The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin…
+     * Deletes a specific package version in an organization. If the package is public and the
+     * package version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. The authenticated user must have
+     * admin permissions in the organization to use this endpoint. If the `package_type` belongs to
+     * a GitHub Packages registry that supports granular permissions, the authenticated user must
+     * also have admin…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -251,21 +257,22 @@ internal object PackagesDeletePackageVersionForOrgOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesDeletePackageVersionForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageVersionForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesDeletePackageVersionForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesDeletePackageVersionForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -273,7 +280,7 @@ internal object PackagesDeletePackageVersionForOrgOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -286,11 +293,12 @@ internal object PackagesDeletePackageVersionForOrgOperation {
                 operationId = "packagesDeletePackageVersionForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -298,17 +306,17 @@ internal object PackagesDeletePackageVersionForOrgOperation {
 
 internal object PackagesRestorePackageVersionForOrgOperation {
     /**
-     * Restores a specific package version in an organization. You can restore a deleted package under the following
-     * conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
-     * available and not reused for a new package. If the same package namespace is not available, you will not be able
-     * to restore your package. In this scenario, to restore the deleted package, you must delete the new package that
-     * uses the deleted package's…
+     * Restores a specific package version in an organization. You can restore a deleted package
+     * under the following conditions: - The package was deleted within the last 30 days. - The same
+     * package namespace and version is still available and not reused for a new package. If the
+     * same package namespace is not available, you will not be able to restore your package. In
+     * this scenario, to restore the deleted package, you must delete the new package that uses the
+     * deleted package's…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -320,21 +328,22 @@ internal object PackagesRestorePackageVersionForOrgOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageVersionForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageVersionForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesRestorePackageVersionForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesRestorePackageVersionForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -342,7 +351,7 @@ internal object PackagesRestorePackageVersionForOrgOperation {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -356,11 +365,12 @@ internal object PackagesRestorePackageVersionForOrgOperation {
                 operationId = "packagesRestorePackageVersionForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -368,21 +378,20 @@ internal object PackagesRestorePackageVersionForOrgOperation {
 
 internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation {
     /**
-     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access tokens
-     * (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-     * GitHub Packages."
+     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param state The state of the package, either active or deleted.
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
@@ -392,22 +401,23 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> {
         return packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            page,
-            perPage,
-            state,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                page,
+                perPage,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -416,7 +426,7 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> {
         return SdkClient.request<List<PackageVersion>>(
             SdkClient.RequestSpec(
@@ -425,38 +435,39 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
                     "/${SdkClient.encodePathSegment(packageType, name = "package_type")}" +
                     "/${SdkClient.encodePathSegment(packageName, name = "package_name")}/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "state" to SdkClient.queryValue(state)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "state" to SdkClient.queryValue(state),
+                    ),
                 operationId = "packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access tokens
-     * (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-     * GitHub Packages."
+     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param state The state of the package, either active or deleted.
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated(
@@ -466,7 +477,7 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PackageVersion> =
         sdkItems(
             packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPages(
@@ -476,13 +487,13 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
                 page,
                 perPage,
                 state,
-                options
+                options,
             )
         )
 
     /**
-     * The pages of [packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated], each with the answer it
-     * came in.
+     * The pages of [packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated], each
+     * with the answer it came in.
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPages(
         clientConfig: ClientConfig,
@@ -491,35 +502,36 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserO
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            count,
-            perPage,
-            state,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+                    clientConfig,
+                    packageType,
+                    packageName,
+                    count,
+                    perPage,
+                    state,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PackagesGetPackageVersionForAuthenticatedUserOperation {
     /**
-     * Gets a specific package version for a package owned by the authenticated user. OAuth app tokens and personal
-     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Gets a specific package version for a package owned by the authenticated user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param packageVersionId Unique identifier of the package version.
@@ -529,27 +541,28 @@ internal object PackagesGetPackageVersionForAuthenticatedUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion {
         return packagesGetPackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [packagesGetPackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun packagesGetPackageVersionForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> {
         return SdkClient.request<PackageVersion>(
             SdkClient.RequestSpec(
@@ -560,7 +573,7 @@ internal object PackagesGetPackageVersionForAuthenticatedUserOperation {
                     "/${SdkClient.encodePathSegment(packageVersionId, name = "package_version_id")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageVersionForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -568,17 +581,17 @@ internal object PackagesGetPackageVersionForAuthenticatedUserOperation {
 
 internal object PackagesDeletePackageVersionForAuthenticatedUserOperation {
     /**
-     * Deletes a specific package version for a package owned by the authenticated user. If the package is public and
-     * the package version has more than 5,000 downloads, you cannot delete the package version. In this scenario,
-     * contact GitHub support for further assistance. The authenticated user must have admin permissions in the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `read:packages`
-     * and `delete:packages` scopes to use this…
+     * Deletes a specific package version for a package owned by the authenticated user. If the
+     * package is public and the package version has more than 5,000 downloads, you cannot delete
+     * the package version. In this scenario, contact GitHub support for further assistance. The
+     * authenticated user must have admin permissions in the organization to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param packageVersionId Unique identifier of the package version.
@@ -588,27 +601,28 @@ internal object PackagesDeletePackageVersionForAuthenticatedUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesDeletePackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [packagesDeletePackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun packagesDeletePackageVersionForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -621,11 +635,12 @@ internal object PackagesDeletePackageVersionForAuthenticatedUserOperation {
                 operationId = "packagesDeletePackageVersionForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -633,17 +648,17 @@ internal object PackagesDeletePackageVersionForAuthenticatedUserOperation {
 
 internal object PackagesRestorePackageVersionForAuthenticatedUserOperation {
     /**
-     * Restores a package version owned by the authenticated user. You can restore a deleted package version under the
-     * following conditions: - The package was deleted within the last 30 days. - The same package namespace and version
-     * is still available and not reused for a new package. If the same package namespace is not available, you will not
-     * be able to restore your package. In this scenario, to restore the deleted package, you must delete the new
-     * package that uses the deleted…
+     * Restores a package version owned by the authenticated user. You can restore a deleted package
+     * version under the following conditions: - The package was deleted within the last 30 days. -
+     * The same package namespace and version is still available and not reused for a new package.
+     * If the same package namespace is not available, you will not be able to restore your package.
+     * In this scenario, to restore the deleted package, you must delete the new package that uses
+     * the deleted…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param packageVersionId Unique identifier of the package version.
@@ -653,27 +668,28 @@ internal object PackagesRestorePackageVersionForAuthenticatedUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [packagesRestorePackageVersionForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun packagesRestorePackageVersionForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -687,11 +703,12 @@ internal object PackagesRestorePackageVersionForAuthenticatedUserOperation {
                 operationId = "packagesRestorePackageVersionForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -699,15 +716,14 @@ internal object PackagesRestorePackageVersionForAuthenticatedUserOperation {
 
 internal object PackagesGetAllPackageVersionsForPackageOwnedByUserOperation {
     /**
-     * Lists package versions for a public package owned by a specified user. OAuth app tokens and personal access
-     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Lists package versions for a public package owned by a specified user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -717,27 +733,28 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> {
         return packagesGetAllPackageVersionsForPackageOwnedByUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetAllPackageVersionsForPackageOwnedByUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [packagesGetAllPackageVersionsForPackageOwnedByUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> {
         return SdkClient.request<List<PackageVersion>>(
             SdkClient.RequestSpec(
@@ -748,11 +765,12 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByUserOperation {
                 config = clientConfig,
                 operationId = "packagesGetAllPackageVersionsForPackageOwnedByUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -760,15 +778,14 @@ internal object PackagesGetAllPackageVersionsForPackageOwnedByUserOperation {
 
 internal object PackagesGetPackageVersionForUserOperation {
     /**
-     * Gets a specific package version for a public package owned by a specified user. OAuth app tokens and personal
-     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Gets a specific package version for a public package owned by a specified user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param packageVersionId Unique identifier of the package version.
@@ -780,21 +797,22 @@ internal object PackagesGetPackageVersionForUserOperation {
         packageName: String,
         packageVersionId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion {
         return packagesGetPackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            username,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageVersionForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesGetPackageVersionForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesGetPackageVersionForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -802,7 +820,7 @@ internal object PackagesGetPackageVersionForUserOperation {
         packageName: String,
         packageVersionId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> {
         return SdkClient.request<PackageVersion>(
             SdkClient.RequestSpec(
@@ -813,7 +831,7 @@ internal object PackagesGetPackageVersionForUserOperation {
                     "/${SdkClient.encodePathSegment(packageVersionId, name = "package_version_id")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageVersionForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -821,17 +839,17 @@ internal object PackagesGetPackageVersionForUserOperation {
 
 internal object PackagesDeletePackageVersionForUserOperation {
     /**
-     * Deletes a specific package version for a user. If the package is public and the package version has more than
-     * 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance. If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the
-     * authenticated user must have admin permissions to the package. For the list of these registries, see "About
-     * permissions for GitHub Packages." OAuth…
+     * Deletes a specific package version for a user. If the package is public and the package
+     * version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. If the `package_type` belongs to a
+     * GitHub Packages registry that supports granular permissions, the authenticated user must have
+     * admin permissions to the package. For the list of these registries, see "About permissions
+     * for GitHub Packages." OAuth…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -843,21 +861,22 @@ internal object PackagesDeletePackageVersionForUserOperation {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesDeletePackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageVersionForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesDeletePackageVersionForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesDeletePackageVersionForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -865,7 +884,7 @@ internal object PackagesDeletePackageVersionForUserOperation {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -878,11 +897,12 @@ internal object PackagesDeletePackageVersionForUserOperation {
                 operationId = "packagesDeletePackageVersionForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -890,17 +910,17 @@ internal object PackagesDeletePackageVersionForUserOperation {
 
 internal object PackagesRestorePackageVersionForUserOperation {
     /**
-     * Restores a specific package version for a user. You can restore a deleted package under the following conditions: -
-     * The package was deleted within the last 30 days. - The same package namespace and version is still available and
-     * not reused for a new package. If the same package namespace is not available, you will not be able to restore
-     * your package. In this scenario, to restore the deleted package, you must delete the new package that uses the
+     * Restores a specific package version for a user. You can restore a deleted package under the
+     * following conditions: - The package was deleted within the last 30 days. - The same package
+     * namespace and version is still available and not reused for a new package. If the same
+     * package namespace is not available, you will not be able to restore your package. In this
+     * scenario, to restore the deleted package, you must delete the new package that uses the
      * deleted package's namespace…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -912,21 +932,22 @@ internal object PackagesRestorePackageVersionForUserOperation {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageVersionForUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [packagesRestorePackageVersionForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesRestorePackageVersionForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -934,7 +955,7 @@ internal object PackagesRestorePackageVersionForUserOperation {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -948,11 +969,12 @@ internal object PackagesRestorePackageVersionForUserOperation {
                 operationId = "packagesRestorePackageVersionForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

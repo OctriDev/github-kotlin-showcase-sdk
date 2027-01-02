@@ -16,19 +16,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListArtifactsForRepoOperation {
     /**
-     * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists all artifacts for a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param name The name field of an artifact. When specified, only artifacts with
-     *   this name will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param name The name field of an artifact. When specified, only artifacts with this name will
+     *   be returned.
      */
     suspend fun actionsListArtifactsForRepo(
         clientConfig: ClientConfig,
@@ -37,14 +37,23 @@ internal object ActionsListArtifactsForRepoOperation {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListArtifactsForRepoResponse {
-        return actionsListArtifactsForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, name, options).data
+        return actionsListArtifactsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListArtifactsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListArtifactsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListArtifactsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -53,7 +62,7 @@ internal object ActionsListArtifactsForRepoOperation {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListArtifactsForRepoResponse> {
         return SdkClient.request<Actions.ActionsListArtifactsForRepoResponse>(
             SdkClient.RequestSpec(
@@ -61,31 +70,32 @@ internal object ActionsListArtifactsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/artifacts",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "name" to SdkClient.queryValue(name)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "name" to SdkClient.queryValue(name),
+                    ),
                 operationId = "actionsListArtifactsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists all artifacts for a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param name The name field of an artifact. When specified, only artifacts with
-     *   this name will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param name The name field of an artifact. When specified, only artifacts with this name will
+     *   be returned.
      */
     fun actionsListArtifactsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -94,9 +104,19 @@ internal object ActionsListArtifactsForRepoOperation {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Artifact> =
-        sdkItems(actionsListArtifactsForRepoPages(clientConfig, owner, repo, perPage, page, name, options))
+        sdkItems(
+            actionsListArtifactsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                name,
+                options,
+            )
+        )
 
     /** The pages of [actionsListArtifactsForRepoPaginated], each with the answer it came in. */
     fun actionsListArtifactsForRepoPages(
@@ -106,27 +126,36 @@ internal object ActionsListArtifactsForRepoOperation {
         perPage: Long? = null,
         page: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListArtifactsForRepoResponse, Artifact>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListArtifactsForRepo(clientConfig, owner, repo, perPage, count, name, options)
-        val found = answer.artifacts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListArtifactsForRepoResponse, Artifact>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListArtifactsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    name,
+                    options,
+                )
+            val found = answer.artifacts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetArtifactOperation {
     /**
-     * Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If
-     * the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific artifact for a workflow run. Anyone with read access to the repository can
+     * use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param artifactId The unique identifier of the artifact.
      */
     suspend fun actionsGetArtifact(
@@ -134,18 +163,22 @@ internal object ActionsGetArtifactOperation {
         owner: String,
         repo: String,
         artifactId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Artifact {
-        return actionsGetArtifactWithRawResponse(clientConfig, owner, repo, artifactId, options).data
+        return actionsGetArtifactWithRawResponse(clientConfig, owner, repo, artifactId, options)
+            .data
     }
 
-    /** [actionsGetArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetArtifact], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun actionsGetArtifactWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         artifactId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Artifact> {
         return SdkClient.request<Artifact>(
             SdkClient.RequestSpec(
@@ -155,7 +188,7 @@ internal object ActionsGetArtifactOperation {
                     "/${SdkClient.encodePathSegment(artifactId, name = "artifact_id")}",
                 config = clientConfig,
                 operationId = "actionsGetArtifact",
-                options = options
+                options = options,
             )
         )
     }
@@ -163,13 +196,12 @@ internal object ActionsGetArtifactOperation {
 
 internal object ActionsDeleteArtifactOperation {
     /**
-     * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param artifactId The unique identifier of the artifact.
      */
     suspend fun actionsDeleteArtifact(
@@ -177,18 +209,22 @@ internal object ActionsDeleteArtifactOperation {
         owner: String,
         repo: String,
         artifactId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteArtifactWithRawResponse(clientConfig, owner, repo, artifactId, options).data
+        return actionsDeleteArtifactWithRawResponse(clientConfig, owner, repo, artifactId, options)
+            .data
     }
 
-    /** [actionsDeleteArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsDeleteArtifact], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsDeleteArtifactWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         artifactId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -199,7 +235,7 @@ internal object ActionsDeleteArtifactOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteArtifact",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -207,18 +243,19 @@ internal object ActionsDeleteArtifactOperation {
 
 internal object ActionsDownloadArtifactOperation {
     /**
-     * Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`,
-     * and `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
-     * `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo` scope.
+     * Retrieves a short-lived redirect URL for downloading an artifact archive from a repository.
+     * Use `owner`, `repo`, and `artifact_id` to identify the repository and artifact; the download
+     * URL expires after one minute. Send `archive_format` as `zip`, and use an OAuth token or
+     * personal access token (classic) with the `repo` scope.
      *
-     * Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute. Look for
-     * `Location:` in the response header to find the URL for the download. The `:archive_format` must be `zip`. OAuth
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute.
+     * Look for `Location:` in the response header to find the URL for the download. The
+     * `:archive_format` must be `zip`. OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param artifactId The unique identifier of the artifact.
      */
     suspend fun actionsDownloadArtifact(
@@ -227,20 +264,22 @@ internal object ActionsDownloadArtifactOperation {
         repo: String,
         artifactId: Long,
         archiveFormat: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return actionsDownloadArtifactWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            artifactId,
-            archiveFormat,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                artifactId,
+                archiveFormat,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDownloadArtifact], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsDownloadArtifact], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDownloadArtifactWithRawResponse(
         clientConfig: ClientConfig,
@@ -248,7 +287,7 @@ internal object ActionsDownloadArtifactOperation {
         repo: String,
         artifactId: Long,
         archiveFormat: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -261,7 +300,7 @@ internal object ActionsDownloadArtifactOperation {
                 operationId = "actionsDownloadArtifact",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }

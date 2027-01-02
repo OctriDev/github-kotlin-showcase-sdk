@@ -6,44 +6,50 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The hosted compute service to use for the network configuration.
- */
-class HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The hosted compute service to use for the network configuration. */
+class HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum && value == other.value
+        other is HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NONE = HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum("none")
-        @JvmField val ACTIONS = HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum("actions")
+        @JvmField
+        val ACTIONS = HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum("actions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            HostedComputeCreateNetworkConfigurationForOrgComputeServiceEnum(value)
     }
 }
 
-/**
- * The hosted compute service to use for the network configuration.
- */
-class HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The hosted compute service to use for the network configuration. */
+class HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum && value == other.value
+        other is HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NONE = HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum("none")
-        @JvmField val ACTIONS = HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum("actions")
+        @JvmField
+        val ACTIONS = HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum("actions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            HostedComputeUpdateNetworkConfigurationForOrgComputeServiceEnum(value)
     }
 }

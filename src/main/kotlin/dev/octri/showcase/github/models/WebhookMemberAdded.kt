@@ -10,20 +10,21 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
 /**
- * This field is included for legacy purposes; use the `role_name` field instead. The `maintain` role is mapped to
- * `write` and the `triage` role is mapped to `read`. To determine the role assigned to the collaborator, use the
- * `role_name` field instead, which will provide the full role name, including custom roles.
+ * This field is included for legacy purposes; use the `role_name` field instead. The `maintain`
+ * role is mapped to `write` and the `triage` role is mapped to `read`. To determine the role
+ * assigned to the collaborator, use the `role_name` field instead, which will provide the full role
+ * name, including custom roles.
  */
-data class WebhookMemberAddedChangesPermission(
-    val to: WebhookMemberAddedChangesPermissionToEnum
-) : SdkResource()
+data class WebhookMemberAddedChangesPermission(val to: WebhookMemberAddedChangesPermissionToEnum) :
+    SdkResource()
 
-class WebhookMemberAddedChangesPermissionToEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookMemberAddedChangesPermissionToEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookMemberAddedChangesPermissionToEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -33,66 +34,63 @@ class WebhookMemberAddedChangesPermissionToEnum private constructor(
         @JvmField val READ = WebhookMemberAddedChangesPermissionToEnum("read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMemberAddedChangesPermissionToEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMemberAddedChangesPermissionToEnum(value)
     }
 }
 
-/**
- * The role assigned to the collaborator.
- */
-data class WebhookMemberAddedChangesRoleName(
-    val to: String
-) : SdkResource()
+/** The role assigned to the collaborator. */
+data class WebhookMemberAddedChangesRoleName(val to: String) : SdkResource()
 
 data class WebhookMemberAddedChanges(
     /**
-     * This field is included for legacy purposes; use the `role_name` field instead. The `maintain` role is mapped to
-     * `write` and the `triage` role is mapped to `read`. To determine the role assigned to the collaborator, use the
-     * `role_name` field instead, which will provide the full role name, including custom roles.
+     * This field is included for legacy purposes; use the `role_name` field instead. The `maintain`
+     * role is mapped to `write` and the `triage` role is mapped to `read`. To determine the role
+     * assigned to the collaborator, use the `role_name` field instead, which will provide the full
+     * role name, including custom roles.
      */
     val permission: WebhookMemberAddedChangesPermission? = null,
-    /**
-     * The role assigned to the collaborator.
-     */
-    @JsonProperty("role_name") val roleName: WebhookMemberAddedChangesRoleName? = null
+    /** The role assigned to the collaborator. */
+    @JsonProperty("role_name") val roleName: WebhookMemberAddedChangesRoleName? = null,
 ) : SdkResource()
 
 data class WebhookMemberAdded(
     val action: WebhookMemberAddedActionEnum,
     @get:JsonInclude val member: WebhooksUser?,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     val changes: WebhookMemberAddedChanges? = null,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookMemberAddedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMemberAddedActionEnum && value == other.value
+class WebhookMemberAddedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMemberAddedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,6 +98,7 @@ class WebhookMemberAddedActionEnum private constructor(
         @JvmField val ADDED = WebhookMemberAddedActionEnum("added")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMemberAddedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMemberAddedActionEnum(value)
     }
 }

@@ -15,18 +15,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AgentsListRepoOrganizationVariablesOperation {
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun agentsListRepoOrganizationVariables(
         clientConfig: ClientConfig,
@@ -34,21 +33,22 @@ internal object AgentsListRepoOrganizationVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Agents.AgentsListRepoOrganizationVariablesResponse {
         return agentsListRepoOrganizationVariablesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [agentsListRepoOrganizationVariables], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [agentsListRepoOrganizationVariables], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun agentsListRepoOrganizationVariablesWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,7 +56,7 @@ internal object AgentsListRepoOrganizationVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Agents.AgentsListRepoOrganizationVariablesResponse> {
         return SdkClient.request<Agents.AgentsListRepoOrganizationVariablesResponse>(
             SdkClient.RequestSpec(
@@ -65,26 +65,29 @@ internal object AgentsListRepoOrganizationVariablesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/agents" +
                     "/organization-variables",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "agentsListRepoOrganizationVariables",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists all organization variables shared with a repository. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun agentsListRepoOrganizationVariablesPaginated(
         clientConfig: ClientConfig,
@@ -92,24 +95,44 @@ internal object AgentsListRepoOrganizationVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> =
-        sdkItems(agentsListRepoOrganizationVariablesPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            agentsListRepoOrganizationVariablesPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [agentsListRepoOrganizationVariablesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [agentsListRepoOrganizationVariablesPaginated], each with the answer it came in.
+     */
     fun agentsListRepoOrganizationVariablesPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Agents.AgentsListRepoOrganizationVariablesResponse, ActionsVariable>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = agentsListRepoOrganizationVariables(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.variables.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Agents.AgentsListRepoOrganizationVariablesResponse, ActionsVariable>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                agentsListRepoOrganizationVariables(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.variables.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

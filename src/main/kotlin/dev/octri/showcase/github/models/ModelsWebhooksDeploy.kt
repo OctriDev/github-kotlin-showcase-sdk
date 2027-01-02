@@ -6,9 +6,7 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The `deploy key` resource.
- */
+/** The `deploy key` resource. */
 data class WebhooksDeployKey(
     @JsonProperty("created_at") val createdAt: String,
     val id: Long,
@@ -19,7 +17,7 @@ data class WebhooksDeployKey(
     val verified: Boolean,
     @JsonProperty("added_by") val addedBy: String? = null,
     @JsonProperty("last_used") val lastUsed: String? = null,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
 typealias WebhooksDeployPusherType = String

@@ -12,26 +12,30 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object AppsCreateFromManifestOperation {
     /**
-     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to
-     * retrieve the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
+     * Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the
+     * temporary `code` to retrieve the app details and credentials, including its `id`, `pem`, and
+     * `webhook_secret`.
      *
-     * Use this endpoint to complete the handshake necessary when implementing the GitHub App Manifest flow. When you
-     * create a GitHub App with the manifest flow, you receive a temporary `code` used to retrieve the GitHub App's
-     * `id`, `pem` (private key), and `webhook_secret`.
+     * Use this endpoint to complete the handshake necessary when implementing the GitHub App
+     * Manifest flow. When you create a GitHub App with the manifest flow, you receive a temporary
+     * `code` used to retrieve the GitHub App's `id`, `pem` (private key), and `webhook_secret`.
      */
     suspend fun appsCreateFromManifest(
         clientConfig: ClientConfig,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Apps.AppsCreateFromManifestResponse {
         return appsCreateFromManifestWithRawResponse(clientConfig, code, options).data
     }
 
-    /** [appsCreateFromManifest], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsCreateFromManifest], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsCreateFromManifestWithRawResponse(
         clientConfig: ClientConfig,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Apps.AppsCreateFromManifestResponse> {
         return SdkClient.request<Apps.AppsCreateFromManifestResponse>(
             SdkClient.RequestSpec(
@@ -40,7 +44,11 @@ internal object AppsCreateFromManifestOperation {
                 config = clientConfig,
                 operationId = "appsCreateFromManifest",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

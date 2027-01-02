@@ -8,67 +8,62 @@ import dev.octri.showcase.github.SdkResource
 
 data class EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
     /**
-     * The organization IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
+     * The organization IDs that the ruleset applies to. One of these IDs must match for the
+     * condition to pass.
      */
     @JsonProperty("organization_ids") val organizationIds: List<Long>? = null
 ) : SdkResource()
 
-/**
- * Parameters for an organization ID condition
- */
+/** Parameters for an organization ID condition */
 data class EnterpriseRulesetConditionsOrganizationIdTarget(
-    @JsonProperty("organization_id") val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
+    @JsonProperty("organization_id")
+    val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
 ) : SdkResource()
 
 data class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
     /**
-     * Array of organization names or patterns to include. One of these patterns must match for the condition to pass.
-     * Also accepts `~ALL` to include all organizations and ~EMUS to target all enterprise managed user accounts.
+     * Array of organization names or patterns to include. One of these patterns must match for the
+     * condition to pass. Also accepts `~ALL` to include all organizations and ~EMUS to target all
+     * enterprise managed user accounts.
      */
     val include: List<String>? = null,
     /**
-     * Array of organization names or patterns to exclude. The condition will not pass if any of these patterns match.
+     * Array of organization names or patterns to exclude. The condition will not pass if any of
+     * these patterns match.
      */
-    val exclude: List<String>? = null
+    val exclude: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Parameters for an organization name condition
- */
+/** Parameters for an organization name condition */
 data class EnterpriseRulesetConditionsOrganizationNameTarget(
     @JsonProperty("organization_name")
     val organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
 ) : SdkResource()
 
-/**
- * Parameters for a targeting a organization property
- */
+/** Parameters for a targeting a organization property */
 data class EnterpriseRulesetConditionsOrganizationPropertySpec(
-    /**
-     * The name of the organization property to target
-     */
+    /** The name of the organization property to target */
     val name: String,
-    /**
-     * The values to match for the organization property
-     */
-    @JsonProperty("property_values") val propertyValues: List<String>
+    /** The values to match for the organization property */
+    @JsonProperty("property_values") val propertyValues: List<String>,
 ) : SdkResource()
 
 data class EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
     /**
-     * The organization properties and values to include. All of these properties must match for the condition to pass.
+     * The organization properties and values to include. All of these properties must match for the
+     * condition to pass.
      */
     val include: List<EnterpriseRulesetConditionsOrganizationPropertySpec>? = null,
     /**
-     * The organization properties and values to exclude. The condition will not pass if any of these properties match.
+     * The organization properties and values to exclude. The condition will not pass if any of
+     * these properties match.
      */
-    val exclude: List<EnterpriseRulesetConditionsOrganizationPropertySpec>? = null
+    val exclude: List<EnterpriseRulesetConditionsOrganizationPropertySpec>? = null,
 ) : SdkResource()
 
-/**
- * Parameters for a organization property condition
- */
+/** Parameters for a organization property condition */
 data class EnterpriseRulesetConditionsOrganizationPropertyTarget(
     @JsonProperty("organization_property")
-    val organizationProperty: EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+    val organizationProperty:
+        EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
 ) : SdkResource()

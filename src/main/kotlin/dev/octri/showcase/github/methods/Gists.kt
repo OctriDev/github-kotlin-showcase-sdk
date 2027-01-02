@@ -25,32 +25,36 @@ import kotlinx.coroutines.flow.Flow
 object Gists {
 
     /**
-     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+     * public gists:
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsList(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
         return gistsListWithRawResponse(clientConfig, since, perPage, page, options).data
     }
 
-    /** [gistsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsListWithRawResponse(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<BaseGist>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -61,36 +65,37 @@ object Gists {
                 "GET",
                 "/gists",
                 config = clientConfig,
-                query = mapOf(
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsList",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+     * public gists:
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListPaginated(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<BaseGist> =
-        sdkItems(gistsListPages(clientConfig, since, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<BaseGist> = sdkItems(gistsListPages(clientConfig, since, perPage, page, options))
 
     /** The pages of [gistsListPaginated], each with the answer it came in. */
     fun gistsListPages(
@@ -98,21 +103,24 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<BaseGist>, BaseGist>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsList(clientConfig, since, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<BaseGist>, BaseGist>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsList(clientConfig, since, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
-     * defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
+     * Creates a new gist containing one or more files. Supply file names and their `content` in
+     * `files`; `public` defaults to false when omitted. Avoid names that match Gist’s automatic
+     * `gistfile` numbering pattern.
      *
-     * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files "gistfile" with a
-     * numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
+     * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files
+     * "gistfile" with a numerical suffix. This is the format of the automatic naming scheme that
+     * Gist uses internally.
      *
      * @param files Names and content for the files that make up the gist
      * @param description Description of the gist
@@ -122,69 +130,77 @@ object Gists {
         files: Map<String, Map<String, Any>>,
         description: String? = null,
         public: GistsCreateBodyPublic? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistSimple {
         return gistsCreateWithRawResponse(clientConfig, files, description, public, options).data
     }
 
-    /** [gistsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsCreateWithRawResponse(
         clientConfig: ClientConfig,
         files: Map<String, Map<String, Any>>,
         description: String? = null,
         public: GistsCreateBodyPublic? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistSimple> {
         return SdkClient.request<GistSimple>(
             SdkClient.RequestSpec(
                 "POST",
                 "/gists",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "files" to files,
-                    "description" to SdkClient.omitIfNull(description),
-                    "public" to SdkClient.omitIfNull(public)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "files" to files,
+                        "description" to SdkClient.omitIfNull(description),
+                        "public" to SdkClient.omitIfNull(public),
+                    ),
                 operationId = "gistsCreate",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can fetch
-     * up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per
-     * page.
+     * List public gists sorted by most recently updated to least recently updated. Note: With
+     * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+     * gists per page or 30 pages with 100 gists per page.
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListPublic(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
         return gistsListPublicWithRawResponse(clientConfig, since, perPage, page, options).data
     }
 
-    /** [gistsListPublic], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListPublic], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsListPublicWithRawResponse(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<BaseGist>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -195,38 +211,39 @@ object Gists {
                 "GET",
                 "/gists/public",
                 config = clientConfig,
-                query = mapOf(
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListPublic",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can fetch
-     * up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per
-     * page.
+     * List public gists sorted by most recently updated to least recently updated. Note: With
+     * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+     * gists per page or 30 pages with 100 gists per page.
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListPublicPaginated(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<BaseGist> =
-        sdkItems(gistsListPublicPages(clientConfig, since, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<BaseGist> = sdkItems(gistsListPublicPages(clientConfig, since, perPage, page, options))
 
     /** The pages of [gistsListPublicPaginated], each with the answer it came in. */
     fun gistsListPublicPages(
@@ -234,45 +251,49 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<BaseGist>, BaseGist>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListPublic(clientConfig, since, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<BaseGist>, BaseGist>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListPublic(clientConfig, since, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-     * with `per_page` to paginate the results.
+     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+     * timestamp and `page` with `per_page` to paginate the results.
      *
      * List the authenticated user's starred gists:
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListStarred(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
         return gistsListStarredWithRawResponse(clientConfig, since, perPage, page, options).data
     }
 
-    /** [gistsListStarred], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListStarred], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsListStarredWithRawResponse(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<BaseGist>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -283,39 +304,39 @@ object Gists {
                 "GET",
                 "/gists/starred",
                 config = clientConfig,
-                query = mapOf(
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListStarred",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-     * with `per_page` to paginate the results.
+     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+     * timestamp and `page` with `per_page` to paginate the results.
      *
      * List the authenticated user's starred gists:
      *
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListStarredPaginated(
         clientConfig: ClientConfig,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<BaseGist> =
-        sdkItems(gistsListStarredPages(clientConfig, since, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<BaseGist> = sdkItems(gistsListStarredPages(clientConfig, since, perPage, page, options))
 
     /** The pages of [gistsListStarredPaginated], each with the answer it came in. */
     fun gistsListStarredPages(
@@ -323,31 +344,39 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<BaseGist>, BaseGist>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListStarred(clientConfig, since, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<BaseGist>, BaseGist>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListStarred(clientConfig, since, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Gets a specified gist. This endpoint supports the following custom media types. For more information, see "Media
-     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-     * any specific media type.
+     * Gets a specified gist. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsGet(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): GistSimple {
+    suspend fun gistsGet(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): GistSimple {
         return gistsGetWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsGetWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistSimple> {
         return SdkClient.request<GistSimple>(
             SdkClient.RequestSpec(
@@ -356,75 +385,88 @@ object Gists {
                 config = clientConfig,
                 operationId = "gistsGet",
                 options = options,
-                errors = mapOf("403" to ForbiddenGist::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to ForbiddenGist::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
-     * version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description` or
-     * `files` is required. This endpoint supports the following custom media types. For more information, see "Media
-     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-     * any specific media type.
+     * Allows you to update a gist's description and to update, delete, or rename gist files. Files
+     * from the previous version of the gist that aren't explicitly changed during an edit are
+     * unchanged. At least one of `description` or `files` is required. This endpoint supports the
+     * following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
+     * do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      * @param description The description of the gist.
-     * @param files The gist files to be updated, renamed, or deleted. Each `key`
-     *   must match the current filename (including extension) of the targeted gist
-     *   file. For example: `hello.py`. To delete a file, set the whole file to null.
-     *   For example: `hello.py : null`. The file will also be deleted if the specified
-     *   object does not contain at least one of `content` or `filename`.
+     * @param files The gist files to be updated, renamed, or deleted. Each `key` must match the
+     *   current filename (including extension) of the targeted gist file. For example: `hello.py`.
+     *   To delete a file, set the whole file to null. For example: `hello.py : null`. The file will
+     *   also be deleted if the specified object does not contain at least one of `content` or
+     *   `filename`.
      */
     suspend fun gistsUpdate(
         clientConfig: ClientConfig,
         gistId: String,
         description: String? = null,
         files: Map<String, Map<String, Any>?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistSimple {
         return gistsUpdateWithRawResponse(clientConfig, gistId, description, files, options).data
     }
 
-    /** [gistsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         description: String? = null,
         files: Map<String, Map<String, Any>?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistSimple> {
         return SdkClient.request<GistSimple>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/gists/${SdkClient.encodePathSegment(gistId, name = "gist_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "description" to SdkClient.omitIfNull(description),
-                    "files" to SdkClient.omitIfNull(files)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "files" to SdkClient.omitIfNull(files),
+                    ),
                 operationId = "gistsUpdate",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no response
-     * body when deletion completes.
+     * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation
+     * returns no response body when deletion completes.
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsDelete(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): Unit {
+    suspend fun gistsDelete(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return gistsDeleteWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsDelete], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -434,70 +476,77 @@ object Gists {
                 operationId = "gistsDelete",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Lists the comments on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListComments(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistComment> {
         return gistsListCommentsWithRawResponse(clientConfig, gistId, perPage, page, options).data
     }
 
-    /** [gistsListComments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListComments], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsListCommentsWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GistComment>> {
         return SdkClient.request<List<GistComment>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/gists/${SdkClient.encodePathSegment(gistId, name = "gist_id")}/comments",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListComments",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Lists the comments on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListCommentsPaginated(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistComment> =
         sdkItems(gistsListCommentsPages(clientConfig, gistId, perPage, page, options))
 
@@ -507,19 +556,20 @@ object Gists {
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<GistComment>, GistComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListComments(clientConfig, gistId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<GistComment>, GistComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListComments(clientConfig, gistId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Creates a comment on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      * @param body The comment text.
@@ -528,17 +578,20 @@ object Gists {
         clientConfig: ClientConfig,
         gistId: String,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistComment {
         return gistsCreateCommentWithRawResponse(clientConfig, gistId, body, options).data
     }
 
-    /** [gistsCreateComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsCreateComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsCreateCommentWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistComment> {
         Validation.validateLength("body", body, Validation.LengthOpts(max = 65535))
 
@@ -550,15 +603,15 @@ object Gists {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "gistsCreateComment",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Gets a comment on a gist. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      * @param commentId The unique identifier of the comment.
@@ -567,17 +620,20 @@ object Gists {
         clientConfig: ClientConfig,
         gistId: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistComment {
         return gistsGetCommentWithRawResponse(clientConfig, gistId, commentId, options).data
     }
 
-    /** [gistsGetComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsGetComment], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsGetCommentWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistComment> {
         return SdkClient.request<GistComment>(
             SdkClient.RequestSpec(
@@ -587,15 +643,15 @@ object Gists {
                 config = clientConfig,
                 operationId = "gistsGetComment",
                 options = options,
-                errors = mapOf("403" to ForbiddenGist::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to ForbiddenGist::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Updates a comment on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      * @param commentId The unique identifier of the comment.
@@ -606,18 +662,22 @@ object Gists {
         gistId: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistComment {
-        return gistsUpdateCommentWithRawResponse(clientConfig, gistId, commentId, body, options).data
+        return gistsUpdateCommentWithRawResponse(clientConfig, gistId, commentId, body, options)
+            .data
     }
 
-    /** [gistsUpdateComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsUpdateComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsUpdateCommentWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistComment> {
         Validation.validateLength("body", body, Validation.LengthOpts(max = 65535))
 
@@ -630,14 +690,14 @@ object Gists {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "gistsUpdateComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
-     * operation returns no content when the comment is deleted.
+     * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the
+     * gist-comment pair; the operation returns no content when the comment is deleted.
      *
      * @param gistId The unique identifier of the gist.
      * @param commentId The unique identifier of the comment.
@@ -646,17 +706,20 @@ object Gists {
         clientConfig: ClientConfig,
         gistId: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return gistsDeleteCommentWithRawResponse(clientConfig, gistId, commentId, options).data
     }
 
-    /** [gistsDeleteComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsDeleteComment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsDeleteCommentWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -667,68 +730,75 @@ object Gists {
                 operationId = "gistsDeleteComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists commits in a gist, including each commit's version, author, timestamp, and change
+     * counts. Use `page` and `per_page` to paginate the results.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListCommits(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistCommit> {
         return gistsListCommitsWithRawResponse(clientConfig, gistId, perPage, page, options).data
     }
 
-    /** [gistsListCommits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListCommits], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsListCommitsWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GistCommit>> {
         return SdkClient.request<List<GistCommit>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/gists/${SdkClient.encodePathSegment(gistId, name = "gist_id")}/commits",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListCommits",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists commits in a gist, including each commit's version, author, timestamp, and change
+     * counts. Use `page` and `per_page` to paginate the results.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListCommitsPaginated(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistCommit> =
         sdkItems(gistsListCommitsPages(clientConfig, gistId, perPage, page, options))
 
@@ -738,70 +808,80 @@ object Gists {
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<GistCommit>, GistCommit>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListCommits(clientConfig, gistId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<GistCommit>, GistCommit>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListCommits(clientConfig, gistId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+     * paginate the results.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListForks(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistSimple> {
         return gistsListForksWithRawResponse(clientConfig, gistId, perPage, page, options).data
     }
 
-    /** [gistsListForks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListForks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsListForksWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GistSimple>> {
         return SdkClient.request<List<GistSimple>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/gists/${SdkClient.encodePathSegment(gistId, name = "gist_id")}/forks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListForks",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+     * paginate the results.
      *
      * @param gistId The unique identifier of the gist.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListForksPaginated(
         clientConfig: ClientConfig,
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistSimple> =
         sdkItems(gistsListForksPages(clientConfig, gistId, perPage, page, options))
 
@@ -811,30 +891,38 @@ object Gists {
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<GistSimple>, GistSimple>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListForks(clientConfig, gistId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<GistSimple>, GistSimple>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListForks(clientConfig, gistId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
-     * response contains the created fork.
+     * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the
+     * gist to fork; the response contains the created fork.
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsFork(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): BaseGist {
+    suspend fun gistsFork(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): BaseGist {
         return gistsForkWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsFork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsFork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsForkWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BaseGist> {
         return SdkClient.request<BaseGist>(
             SdkClient.RequestSpec(
@@ -843,30 +931,38 @@ object Gists {
                 config = clientConfig,
                 operationId = "gistsFork",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
-     * indicates that it is starred.
+     * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist;
+     * a 204 response indicates that it is starred.
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsCheckIsStarred(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): Unit {
+    suspend fun gistsCheckIsStarred(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return gistsCheckIsStarredWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsCheckIsStarred], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsCheckIsStarred], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsCheckIsStarredWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -876,26 +972,33 @@ object Gists {
                 operationId = "gistsCheckIsStarred",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "HTTP method."
+     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For
+     * more information, see "HTTP method."
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsStar(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): Unit {
+    suspend fun gistsStar(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return gistsStarWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsStar], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsStar], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsStarWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -905,26 +1008,33 @@ object Gists {
                 operationId = "gistsStar",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
-     * remove; the operation returns no content.
+     * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist
+     * whose star you want to remove; the operation returns no content.
      *
      * @param gistId The unique identifier of the gist.
      */
-    suspend fun gistsUnstar(clientConfig: ClientConfig, gistId: String, options: RequestOptions? = null): Unit {
+    suspend fun gistsUnstar(
+        clientConfig: ClientConfig,
+        gistId: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return gistsUnstarWithRawResponse(clientConfig, gistId, options).data
     }
 
-    /** [gistsUnstar], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsUnstar], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun gistsUnstarWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -934,19 +1044,19 @@ object Gists {
                 operationId = "gistsUnstar",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
-     * `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify
-     * a media type.
+     * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and
+     * revision; the `application/vnd.github.raw+json` media type returns the raw Markdown and is
+     * the default when you do not specify a media type.
      *
-     * Gets a specified gist revision. This endpoint supports the following custom media types. For more information,
-     * see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
-     * do not pass any specific media type.
+     * Gets a specified gist revision. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      *
      * @param gistId The unique identifier of the gist.
      */
@@ -954,17 +1064,20 @@ object Gists {
         clientConfig: ClientConfig,
         gistId: String,
         sha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistSimple {
         return gistsGetRevisionWithRawResponse(clientConfig, gistId, sha, options).data
     }
 
-    /** [gistsGetRevision], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsGetRevision], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsGetRevisionWithRawResponse(
         clientConfig: ClientConfig,
         gistId: String,
         sha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GistSimple> {
         return SdkClient.request<GistSimple>(
             SdkClient.RequestSpec(
@@ -974,28 +1087,30 @@ object Gists {
                 config = clientConfig,
                 operationId = "gistsGetRevision",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-     * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and
+     * use `page` and `per_page` to paginate the results. `per_page` accepts up to 100 results per
+     * page.
      *
      * Lists public gists for the specified user:
      *
      * @param username The handle for the GitHub user account.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun gistsListForUser(
         clientConfig: ClientConfig,
@@ -1003,19 +1118,30 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
-        return gistsListForUserWithRawResponse(clientConfig, username, since, perPage, page, options).data
+        return gistsListForUserWithRawResponse(
+                clientConfig,
+                username,
+                since,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [gistsListForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gistsListForUser], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun gistsListForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<BaseGist>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -1026,31 +1152,33 @@ object Gists {
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/gists",
                 config = clientConfig,
-                query = mapOf(
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "gistsListForUser",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-     * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and
+     * use `page` and `per_page` to paginate the results. `per_page` accepts up to 100 results per
+     * page.
      *
      * Lists public gists for the specified user:
      *
      * @param username The handle for the GitHub user account.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param since Only show results that were last updated after the given time. This is a
+     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun gistsListForUserPaginated(
         clientConfig: ClientConfig,
@@ -1058,7 +1186,7 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BaseGist> =
         sdkItems(gistsListForUserPages(clientConfig, username, since, perPage, page, options))
 
@@ -1069,13 +1197,13 @@ object Gists {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<BaseGist>, BaseGist>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = gistsListForUser(clientConfig, username, since, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<BaseGist>, BaseGist>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = gistsListForUser(clientConfig, username, since, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

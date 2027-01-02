@@ -32,39 +32,46 @@ data class WebhookDeploymentReviewRequestedReviewersItemReviewer(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum && value == other.value
+        other is WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum("Bot")
         @JvmField val USER = WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION =
+            WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookDeploymentReviewRequestedReviewersItemReviewerTypeEnum(value)
     }
 }
 
 data class WebhookDeploymentReviewRequestedReviewersItem(
     val reviewer: WebhookDeploymentReviewRequestedReviewersItemReviewer? = null,
-    val type: WebhookDeploymentReviewRequestedReviewersItemTypeEnum? = null
+    val type: WebhookDeploymentReviewRequestedReviewersItemTypeEnum? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedReviewersItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedReviewersItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookDeploymentReviewRequestedReviewersItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,7 +80,8 @@ class WebhookDeploymentReviewRequestedReviewersItemTypeEnum private constructor(
         @JvmField val TEAM = WebhookDeploymentReviewRequestedReviewersItemTypeEnum("Team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedReviewersItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDeploymentReviewRequestedReviewersItemTypeEnum(value)
     }
 }
 
@@ -85,7 +93,7 @@ data class WebhookDeploymentReviewRequestedWorkflowJobRun(
     val id: Long,
     @get:JsonInclude val name: String?,
     val status: String,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunActor(
@@ -110,50 +118,54 @@ data class WebhookDeploymentReviewRequestedWorkflowRunActor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum("Bot")
         @JvmField val USER = WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookDeploymentReviewRequestedWorkflowRunActorTypeEnum(value)
     }
 }
 
 data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBaseRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBase(
     val ref: String,
     val repo: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBaseRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHead(
     val ref: String,
     val repo: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem(
@@ -161,7 +173,7 @@ data class WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem(
     val head: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHead,
     val id: Long,
     val number: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor(
@@ -186,26 +198,33 @@ data class WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum && value == other.value
+        other is WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("Bot")
-        @JvmField val USER = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("Organization")
+        @JvmField
+        val BOT = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookDeploymentReviewRequestedWorkflowRunTriggeringActorTypeEnum(value)
     }
 }
 
@@ -228,7 +247,7 @@ data class WebhookDeploymentReviewRequestedWorkflowRunHeadRepositoryOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: String? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 class WebhookDeploymentReviewRequestedWorkflowRunHeadRepository(
@@ -277,13 +296,13 @@ class WebhookDeploymentReviewRequestedWorkflowRunHeadRepository(
     @JsonProperty("tags_url") val tagsUrl: String? = null,
     @JsonProperty("teams_url") val teamsUrl: String? = null,
     @JsonProperty("trees_url") val treesUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem(
     val path: String,
     val sha: String,
-    val ref: String? = null
+    val ref: String? = null,
 ) : SdkResource()
 
 data class WebhookDeploymentReviewRequestedWorkflowRunRepositoryOwner(
@@ -305,7 +324,7 @@ data class WebhookDeploymentReviewRequestedWorkflowRunRepositoryOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: String? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 class WebhookDeploymentReviewRequestedWorkflowRunRepository(
@@ -354,7 +373,7 @@ class WebhookDeploymentReviewRequestedWorkflowRunRepository(
     @JsonProperty("tags_url") val tagsUrl: String? = null,
     @JsonProperty("teams_url") val teamsUrl: String? = null,
     @JsonProperty("trees_url") val treesUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 class WebhookDeploymentReviewRequestedWorkflowRun(
@@ -371,13 +390,15 @@ class WebhookDeploymentReviewRequestedWorkflowRun(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     val path: String,
-    @JsonProperty("pull_requests") val pullRequests: List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>,
+    @JsonProperty("pull_requests")
+    val pullRequests: List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>,
     @JsonProperty("run_attempt") val runAttempt: Long,
     @JsonProperty("run_number") val runNumber: Long,
     @JsonProperty("run_started_at") val runStartedAt: OffsetDateTime,
     val status: WebhookDeploymentReviewRequestedWorkflowRunStatusEnum,
     @get:JsonInclude
-    @JsonProperty("triggering_actor") val triggeringActor: WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?,
+    @JsonProperty("triggering_actor")
+    val triggeringActor: WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
     @JsonProperty("workflow_id") val workflowId: Long,
@@ -392,18 +413,21 @@ class WebhookDeploymentReviewRequestedWorkflowRun(
     @JsonProperty("logs_url") val logsUrl: String? = null,
     @JsonProperty("previous_attempt_url") val previousAttemptUrl: String? = null,
     @JsonProperty("referenced_workflows")
-    val referencedWorkflows: List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>? = null,
+    val referencedWorkflows:
+        List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>? =
+        null,
     val repository: WebhookDeploymentReviewRequestedWorkflowRunRepository? = null,
     @JsonProperty("rerun_url") val rerunUrl: String? = null,
-    @JsonProperty("workflow_url") val workflowUrl: String? = null
+    @JsonProperty("workflow_url") val workflowUrl: String? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -411,35 +435,44 @@ class WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum private construc
         @JvmField val SUCCESS = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("success")
         @JvmField val FAILURE = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("failure")
         @JvmField val NEUTRAL = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("neutral")
-        @JvmField val CANCELLED = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("cancelled")
-        @JvmField val TIMED_OUT = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("timed_out")
-        @JvmField val ACTION_REQUIRED = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("action_required")
+        @JvmField
+        val CANCELLED = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("cancelled")
+        @JvmField
+        val TIMED_OUT = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("timed_out")
+        @JvmField
+        val ACTION_REQUIRED =
+            WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("action_required")
         @JvmField val STALE = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum("stale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookDeploymentReviewRequestedWorkflowRunConclusionEnum(value)
     }
 }
 
-class WebhookDeploymentReviewRequestedWorkflowRunStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedWorkflowRunStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookDeploymentReviewRequestedWorkflowRunStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REQUESTED = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("requested")
-        @JvmField val IN_PROGRESS = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("in_progress")
+        @JvmField
+        val IN_PROGRESS = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("in_progress")
         @JvmField val COMPLETED = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("completed")
         @JvmField val QUEUED = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("queued")
         @JvmField val WAITING = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("waiting")
         @JvmField val PENDING = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDeploymentReviewRequestedWorkflowRunStatusEnum(value)
     }
 }
 
@@ -447,43 +480,47 @@ data class WebhookDeploymentReviewRequested(
     val action: WebhookDeploymentReviewRequestedActionEnum,
     val environment: String,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
     @get:JsonInclude val requestor: WebhooksUser?,
     val reviewers: List<WebhookDeploymentReviewRequestedReviewersItem>,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     val since: String,
-    @JsonProperty("workflow_job_run") val workflowJobRun: WebhookDeploymentReviewRequestedWorkflowJobRun,
-    @get:JsonInclude @JsonProperty("workflow_run") val workflowRun: WebhookDeploymentReviewRequestedWorkflowRun?,
+    @JsonProperty("workflow_job_run")
+    val workflowJobRun: WebhookDeploymentReviewRequestedWorkflowJobRun,
+    @get:JsonInclude
+    @JsonProperty("workflow_run")
+    val workflowRun: WebhookDeploymentReviewRequestedWorkflowRun?,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
-    val installation: SimpleInstallation? = null
+    val installation: SimpleInstallation? = null,
 ) : SdkResource()
 
-class WebhookDeploymentReviewRequestedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookDeploymentReviewRequestedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookDeploymentReviewRequestedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -491,6 +528,7 @@ class WebhookDeploymentReviewRequestedActionEnum private constructor(
         @JvmField val REQUESTED = WebhookDeploymentReviewRequestedActionEnum("requested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookDeploymentReviewRequestedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookDeploymentReviewRequestedActionEnum(value)
     }
 }

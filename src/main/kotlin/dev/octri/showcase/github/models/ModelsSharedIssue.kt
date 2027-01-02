@@ -19,133 +19,91 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Comments provide a way for people to collaborate on an issue.
- */
+/** Comments provide a way for people to collaborate on an issue. */
 data class IssueComment(
-    /**
-     * Unique identifier of the issue comment
-     */
+    /** Unique identifier of the issue comment */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the issue comment
-     */
+    /** URL for the issue comment */
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @JsonProperty("issue_url") val issueUrl: String,
-    /**
-     * Contents of the issue comment
-     */
+    /** Contents of the issue comment */
     val body: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
     val reactions: ReactionRollup? = null,
-    /**
-     * Context around who pinned an issue comment and when it was pinned.
-     */
+    /** Context around who pinned an issue comment and when it was pinned. */
     val pin: NullablePinnedIssueComment? = null,
-    /**
-     * Details about why an issue comment was minimized.
-     */
-    val minimized: NullableIssueCommentMinimized? = null
+    /** Details about why an issue comment was minimized. */
+    val minimized: NullableIssueCommentMinimized? = null,
 ) : SdkResource()
 
 data class IssueDependenciesSummary(
     @JsonProperty("blocked_by") val blockedBy: Long,
     val blocking: Long,
     @JsonProperty("total_blocked_by") val totalBlockedBy: Long,
-    @JsonProperty("total_blocking") val totalBlocking: Long
+    @JsonProperty("total_blocking") val totalBlocking: Long,
 ) : SdkResource()
 
-/**
- * Details about the selected option (only present for single_select fields)
- */
+/** Details about the selected option (only present for single_select fields) */
 data class IssueFieldValueSingleSelectOption(
-    /**
-     * Unique identifier for the option.
-     */
+    /** Unique identifier for the option. */
     val id: Long,
-    /**
-     * The name of the option
-     */
+    /** The name of the option */
     val name: String,
-    /**
-     * The color of the option
-     */
-    val color: String
+    /** The color of the option */
+    val color: String,
 ) : SdkResource()
 
 data class IssueFieldValueMultiSelectOptionsItem(
-    /**
-     * Unique identifier for the option.
-     */
+    /** Unique identifier for the option. */
     val id: Long,
-    /**
-     * The name of the option
-     */
+    /** The name of the option */
     val name: String,
-    /**
-     * The color of the option
-     */
-    val color: String
+    /** The color of the option */
+    val color: String,
 ) : SdkResource()
 
-/**
- * A value assigned to an issue field
- */
+/** A value assigned to an issue field */
 data class IssueFieldValue(
-    /**
-     * Unique identifier for the issue field.
-     */
+    /** Unique identifier for the issue field. */
     @JsonProperty("issue_field_id") val issueFieldId: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The data type of the issue field
-     */
+    /** The data type of the issue field */
     @JsonProperty("data_type") val dataType: IssueFieldValueDataTypeEnum,
-    /**
-     * The value of the issue field
-     */
+    /** The value of the issue field */
     @get:JsonInclude val value: IssueFieldValueValue?,
-    /**
-     * The human-readable name of the issue field.
-     */
+    /** The human-readable name of the issue field. */
     @JsonProperty("issue_field_name") val issueFieldName: String? = null,
-    /**
-     * Details about the selected option (only present for single_select fields)
-     */
-    @JsonProperty("single_select_option") val singleSelectOption: IssueFieldValueSingleSelectOption? = null,
-    /**
-     * Details about the selected options
-     */
-    @JsonProperty("multi_select_options") val multiSelectOptions: List<IssueFieldValueMultiSelectOptionsItem>? = null
+    /** Details about the selected option (only present for single_select fields) */
+    @JsonProperty("single_select_option")
+    val singleSelectOption: IssueFieldValueSingleSelectOption? = null,
+    /** Details about the selected options */
+    @JsonProperty("multi_select_options")
+    val multiSelectOptions: List<IssueFieldValueMultiSelectOptionsItem>? = null,
 ) : SdkResource()
 
-/**
- * The data type of the issue field
- */
-class IssueFieldValueDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssueFieldValueDataTypeEnum && value == other.value
+/** The data type of the issue field */
+class IssueFieldValueDataTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssueFieldValueDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,13 +115,12 @@ class IssueFieldValueDataTypeEnum private constructor(
         @JvmField val DATE = IssueFieldValueDataTypeEnum("date")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueFieldValueDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueFieldValueDataTypeEnum(value)
     }
 }
 
-/**
- * The value of the issue field
- */
+/** The value of the issue field */
 @JsonDeserialize(using = IssueFieldValueValue.Deserializer::class)
 sealed interface IssueFieldValueValue {
     /** Chooses the branch this payload is shaped like. */
@@ -175,32 +132,45 @@ sealed interface IssueFieldValueValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, IssueFieldValueValue::class.java, "no IssueFieldValueValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssueFieldValueValue::class.java,
+                        "no IssueFieldValueValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssueFieldValueValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : IssueFieldValueValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : IssueFieldValueValue
 
     companion object {
         fun of(value: String): IssueFieldValueValue = StringValue(value)
+
         fun of(value: Double): IssueFieldValueValue = DoubleValue(value)
+
         fun of(value: Long): IssueFieldValueValue = LongValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssueLabelsItemObject(
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
@@ -209,10 +179,8 @@ data class IssueLabelsItemObject(
     val description: String? = null,
     val color: String? = null,
     val default: Boolean? = null,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @JsonProperty("archived_by") val archivedBy: SimpleUser? = null,
 ) : SdkResource(), IssueLabelsItem
 
 @JsonDeserialize(using = IssueLabelsItem.Deserializer::class)
@@ -225,7 +193,8 @@ sealed interface IssueLabelsItem {
         ): IssueLabelsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out IssueLabelsItem>> = listOf(IssueLabelsItemObject::class.java)
+            val objectTypes: List<Class<out IssueLabelsItem>> =
+                listOf(IssueLabelsItemObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -234,14 +203,20 @@ sealed interface IssueLabelsItem {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, IssueLabelsItem::class.java, "no IssueLabelsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssueLabelsItem::class.java,
+                        "no IssueLabelsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssueLabelsItem
 
     companion object {
@@ -250,51 +225,34 @@ sealed interface IssueLabelsItem {
 }
 
 /**
- * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+ * The type assigned to the issue. This is only present for issues in repositories where issue types
+ * are supported.
  */
 data class IssueType(
-    /**
-     * The unique identifier of the issue type.
-     */
+    /** The unique identifier of the issue type. */
     val id: Long,
-    /**
-     * The node identifier of the issue type.
-     */
+    /** The node identifier of the issue type. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the issue type.
-     */
+    /** The name of the issue type. */
     val name: String,
-    /**
-     * The description of the issue type.
-     */
+    /** The description of the issue type. */
     @get:JsonInclude val description: String?,
-    /**
-     * The color of the issue type.
-     */
+    /** The color of the issue type. */
     val color: IssueTypeColorEnum? = null,
-    /**
-     * The time the issue type created.
-     */
+    /** The time the issue type created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the issue type last updated.
-     */
+    /** The time the issue type last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The enabled state of the issue type.
-     */
-    @JsonProperty("is_enabled") val isEnabled: Boolean? = null
+    /** The enabled state of the issue type. */
+    @JsonProperty("is_enabled") val isEnabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The color of the issue type.
- */
-class IssueTypeColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The color of the issue type. */
+class IssueTypeColorEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is IssueTypeColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -309,6 +267,7 @@ class IssueTypeColorEnum private constructor(
         @JvmField val PURPLE = IssueTypeColorEnum("purple")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueTypeColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueTypeColorEnum(value)
     }
 }

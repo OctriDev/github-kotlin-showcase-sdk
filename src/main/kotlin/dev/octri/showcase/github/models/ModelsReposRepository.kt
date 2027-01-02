@@ -10,37 +10,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Repository Collaborator Permission
- */
+/** Repository Collaborator Permission */
 data class RepositoryCollaboratorPermission(
     val permission: String,
     @JsonProperty("role_name") val roleName: String,
-    /**
-     * Collaborator
-     */
-    @get:JsonInclude val user: NullableCollaborator?
+    /** Collaborator */
+    @get:JsonInclude val user: NullableCollaborator?,
 ) : SdkResource()
 
-/**
- * Repository hash algorithm
- */
+/** Repository hash algorithm */
 data class RepositoryHashAlgorithm(
-    /**
-     * The Git hash algorithm used by this repository.
-     */
+    /** The Git hash algorithm used by this repository. */
     @JsonProperty("hash_algorithm") val hashAlgorithm: RepositoryHashAlgorithmHashAlgorithmEnum
 ) : SdkResource()
 
-/**
- * The Git hash algorithm used by this repository.
- */
-class RepositoryHashAlgorithmHashAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The Git hash algorithm used by this repository. */
+class RepositoryHashAlgorithmHashAlgorithmEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryHashAlgorithmHashAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,55 +40,39 @@ class RepositoryHashAlgorithmHashAlgorithmEnum private constructor(
         @JvmField val SHA256 = RepositoryHashAlgorithmHashAlgorithmEnum("sha256")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryHashAlgorithmHashAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryHashAlgorithmHashAlgorithmEnum(value)
     }
 }
 
-/**
- * Repository invitations let you manage who you collaborate with.
- */
+/** Repository invitations let you manage who you collaborate with. */
 data class RepositoryInvitation(
-    /**
-     * Unique identifier of the repository invitation.
-     */
+    /** Unique identifier of the repository invitation. */
     val id: Long,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val invitee: NullableSimpleUser?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val inviter: NullableSimpleUser?,
-    /**
-     * The permission associated with the invitation.
-     */
+    /** The permission associated with the invitation. */
     val permissions: RepositoryInvitationPermissionsEnum,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * URL for the repository invitation
-     */
+    /** URL for the repository invitation */
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether or not the invitation has expired
-     */
-    val expired: Boolean? = null
+    /** Whether or not the invitation has expired */
+    val expired: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The permission associated with the invitation.
- */
-class RepositoryInvitationPermissionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryInvitationPermissionsEnum && value == other.value
+/** The permission associated with the invitation. */
+class RepositoryInvitationPermissionsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryInvitationPermissionsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,6 +85,7 @@ class RepositoryInvitationPermissionsEnum private constructor(
         @JvmField val MAINTAIN = RepositoryInvitationPermissionsEnum("maintain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryInvitationPermissionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryInvitationPermissionsEnum(value)
     }
 }

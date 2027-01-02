@@ -11,18 +11,16 @@ import dev.octri.showcase.github.models.BasicError
 
 internal object CodespacesRepoMachinesForAuthenticatedUserOperation {
     /**
-     * List the machine types available for a given repository based on its configuration. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * List the machine types available for a given repository based on its configuration. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param location The location to check for available machines. Assigned by IP
-     *   if not provided.
+     * @param location The location to check for available machines. Assigned by IP if not provided.
      * @param clientIp IP for location auto-detection when proxying a request
-     * @param ref The branch or commit to check for prebuild availability and
-     *   devcontainer restrictions.
+     * @param ref The branch or commit to check for prebuild availability and devcontainer
+     *   restrictions.
      */
     suspend fun codespacesRepoMachinesForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -31,22 +29,23 @@ internal object CodespacesRepoMachinesForAuthenticatedUserOperation {
         location: String? = null,
         clientIp: String? = null,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse {
         return codespacesRepoMachinesForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            location,
-            clientIp,
-            ref,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                location,
+                clientIp,
+                ref,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesRepoMachinesForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesRepoMachinesForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesRepoMachinesForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,7 +54,7 @@ internal object CodespacesRepoMachinesForAuthenticatedUserOperation {
         location: String? = null,
         clientIp: String? = null,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse> {
         return SdkClient.request<Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
@@ -63,19 +62,21 @@ internal object CodespacesRepoMachinesForAuthenticatedUserOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces/machines",
                 config = clientConfig,
-                query = mapOf(
-                    "location" to SdkClient.queryValue(location),
-                    "client_ip" to SdkClient.queryValue(clientIp),
-                    "ref" to SdkClient.queryValue(ref)
-                ),
+                query =
+                    mapOf(
+                        "location" to SdkClient.queryValue(location),
+                        "client_ip" to SdkClient.queryValue(clientIp),
+                        "ref" to SdkClient.queryValue(ref),
+                    ),
                 operationId = "codespacesRepoMachinesForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -83,29 +84,36 @@ internal object CodespacesRepoMachinesForAuthenticatedUserOperation {
 
 internal object CodespacesCodespaceMachinesForAuthenticatedUserOperation {
     /**
-     * List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens (classic)
-     * need the `codespace` scope to use this endpoint.
+     * List the machine types a codespace can transition to use. OAuth app tokens and personal
+     * access tokens (classic) need the `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesCodespaceMachinesForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse {
-        return codespacesCodespaceMachinesForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesCodespaceMachinesForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCodespaceMachinesForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesCodespaceMachinesForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesCodespaceMachinesForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse> {
-        return SdkClient.request<Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse>(
+        return SdkClient.request<
+            Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/codespaces" +
@@ -113,12 +121,13 @@ internal object CodespacesCodespaceMachinesForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesCodespaceMachinesForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

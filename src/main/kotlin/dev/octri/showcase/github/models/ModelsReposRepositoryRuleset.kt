@@ -22,95 +22,83 @@ import dev.octri.showcase.github.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrgRulesetConditionsRepositoryNameAndRefName(
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null,
 ) : SdkResource(), OrgRulesetConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrgRulesetConditionsRepositoryIdAndRefName(
-    @JsonProperty("repository_id") val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
-    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null
+    @JsonProperty("repository_id")
+    val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
+    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null,
 ) : SdkResource(), OrgRulesetConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrgRulesetConditionsRepositoryPropertyAndRefName(
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null
+    @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null,
 ) : SdkResource(), OrgRulesetConditions
 
 /**
- * Conditions for an organization ruleset. The branch and tag rulesets conditions object should contain both
- * `repository_name` and `ref_name` properties, or both `repository_id` and `ref_name` properties, or both
- * `repository_property` and `ref_name` properties. The push rulesets conditions object does not require the `ref_name`
- * property. For repository policy rulesets, the conditions object should only contain the `repository_name`, the
- * `repository_id`, or the…
+ * Conditions for an organization ruleset. The branch and tag rulesets conditions object should
+ * contain both `repository_name` and `ref_name` properties, or both `repository_id` and `ref_name`
+ * properties, or both `repository_property` and `ref_name` properties. The push rulesets conditions
+ * object does not require the `ref_name` property. For repository policy rulesets, the conditions
+ * object should only contain the `repository_name`, the `repository_id`, or the…
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = OrgRulesetConditionsRepositoryNameAndRefName::class),
     JsonSubTypes.Type(value = OrgRulesetConditionsRepositoryIdAndRefName::class),
-    JsonSubTypes.Type(value = OrgRulesetConditionsRepositoryPropertyAndRefName::class)
+    JsonSubTypes.Type(value = OrgRulesetConditionsRepositoryPropertyAndRefName::class),
 )
 sealed interface OrgRulesetConditions : RepositoryRulesetConditionsValue
 
 data class RepositoryRulesetLinksSelf(
-    /**
-     * The URL of the ruleset
-     */
+    /** The URL of the ruleset */
     val href: String? = null
 ) : SdkResource()
 
 data class RepositoryRulesetLinksHtml(
-    /**
-     * The html URL of the ruleset
-     */
+    /** The html URL of the ruleset */
     val href: String? = null
 ) : SdkResource()
 
 data class RepositoryRulesetLinks(
     val self: RepositoryRulesetLinksSelf? = null,
-    val html: RepositoryRulesetLinksHtml? = null
+    val html: RepositoryRulesetLinksHtml? = null,
 ) : SdkResource()
 
-/**
- * A set of rules to apply when specified conditions are met.
- */
+/** A set of rules to apply when specified conditions are met. */
 data class RepositoryRuleset(
-    /**
-     * The ID of the ruleset
-     */
+    /** The ID of the ruleset */
     val id: Long,
-    /**
-     * The name of the ruleset
-     */
+    /** The name of the ruleset */
     val name: String,
-    /**
-     * The name of the source
-     */
+    /** The name of the source */
     val source: String,
     /**
-     * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
-     * view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing
+     * them. Admins can view insights on the Rule Insights page (`evaluate` is only available with
+     * GitHub Enterprise).
      */
     val enforcement: RepositoryRuleEnforcement,
-    /**
-     * The target of the ruleset
-     */
+    /** The target of the ruleset */
     val target: RepositoryRulesetTargetEnum? = null,
-    /**
-     * The type of the source of the ruleset
-     */
+    /** The type of the source of the ruleset */
     @JsonProperty("source_type") val sourceType: RepositoryRulesetSourceTypeEnum? = null,
-    /**
-     * The actors that can bypass the rules in this ruleset
-     */
+    /** The actors that can bypass the rules in this ruleset */
     @JsonProperty("bypass_actors") val bypassActors: List<RepositoryRulesetBypassActor>? = null,
     /**
-     * The bypass type of the user making the API request for this ruleset. This field is only returned when querying
-     * the repository-level endpoint.
+     * The bypass type of the user making the API request for this ruleset. This field is only
+     * returned when querying the repository-level endpoint.
      */
     @JsonProperty("current_user_can_bypass")
     val currentUserCanBypass: RepositoryRulesetCurrentUserCanBypassEnum? = null,
@@ -119,17 +107,16 @@ data class RepositoryRuleset(
     val conditions: RepositoryRulesetConditionsValue? = null,
     val rules: List<RepositoryRule>? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The target of the ruleset
- */
-class RepositoryRulesetTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryRulesetTargetEnum && value == other.value
+/** The target of the ruleset */
+class RepositoryRulesetTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryRulesetTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,18 +127,18 @@ class RepositoryRulesetTargetEnum private constructor(
         @JvmField val REPOSITORY = RepositoryRulesetTargetEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRulesetTargetEnum(value)
     }
 }
 
-/**
- * The type of the source of the ruleset
- */
-class RepositoryRulesetSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryRulesetSourceTypeEnum && value == other.value
+/** The type of the source of the ruleset */
+class RepositoryRulesetSourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryRulesetSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -161,100 +148,104 @@ class RepositoryRulesetSourceTypeEnum private constructor(
         @JvmField val ENTERPRISE = RepositoryRulesetSourceTypeEnum("Enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRulesetSourceTypeEnum(value)
     }
 }
 
 /**
- * The bypass type of the user making the API request for this ruleset. This field is only returned when querying the
- * repository-level endpoint.
+ * The bypass type of the user making the API request for this ruleset. This field is only returned
+ * when querying the repository-level endpoint.
  */
-class RepositoryRulesetCurrentUserCanBypassEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryRulesetCurrentUserCanBypassEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRulesetCurrentUserCanBypassEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALWAYS = RepositoryRulesetCurrentUserCanBypassEnum("always")
-        @JvmField val PULL_REQUESTS_ONLY = RepositoryRulesetCurrentUserCanBypassEnum("pull_requests_only")
+        @JvmField
+        val PULL_REQUESTS_ONLY = RepositoryRulesetCurrentUserCanBypassEnum("pull_requests_only")
         @JvmField val NEVER = RepositoryRulesetCurrentUserCanBypassEnum("never")
         @JvmField val EXEMPT = RepositoryRulesetCurrentUserCanBypassEnum("exempt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetCurrentUserCanBypassEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRulesetCurrentUserCanBypassEnum(value)
     }
 }
 
-/**
- * An actor that can bypass rules in a ruleset
- */
+/** An actor that can bypass rules in a ruleset */
 data class RepositoryRulesetBypassActor(
-    /**
-     * The type of actor that can bypass a ruleset.
-     */
+    /** The type of actor that can bypass a ruleset. */
     @JsonProperty("actor_type") val actorType: RepositoryRulesetBypassActorActorTypeEnum,
     /**
-     * The ID of the actor that can bypass a ruleset. Required for `Integration`, `RepositoryRole`, `Team`, and `User`
-     * actor types. If `actor_type` is `OrganizationAdmin`, `actor_id` is ignored. If `actor_type` is `DeployKey`, this
-     * should be null. `OrganizationAdmin` is not applicable for personal repositories.
+     * The ID of the actor that can bypass a ruleset. Required for `Integration`, `RepositoryRole`,
+     * `Team`, and `User` actor types. If `actor_type` is `OrganizationAdmin`, `actor_id` is
+     * ignored. If `actor_type` is `DeployKey`, this should be null. `OrganizationAdmin` is not
+     * applicable for personal repositories.
      */
     @JsonProperty("actor_id") val actorId: Long? = null,
     /**
-     * When the specified actor can bypass the ruleset. `pull_request` means that an actor can only bypass rules on pull
-     * requests. `pull_request` is not applicable for the `DeployKey` actor type. Also, `pull_request` is only
-     * applicable to branch rulesets. When `bypass_mode` is `exempt`, rules will not be run for that actor and a bypass
-     * audit entry will not be created.
+     * When the specified actor can bypass the ruleset. `pull_request` means that an actor can only
+     * bypass rules on pull requests. `pull_request` is not applicable for the `DeployKey` actor
+     * type. Also, `pull_request` is only applicable to branch rulesets. When `bypass_mode` is
+     * `exempt`, rules will not be run for that actor and a bypass audit entry will not be created.
      */
     @JsonProperty("bypass_mode") val bypassMode: RepositoryRulesetBypassActorBypassModeEnum? = null,
-    /** The fields to send as null, such as `RepositoryRulesetBypassActor::actorId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RepositoryRulesetBypassActor, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `RepositoryRulesetBypassActor::actorId`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RepositoryRulesetBypassActor, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of actor that can bypass a ruleset.
- */
-class RepositoryRulesetBypassActorActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of actor that can bypass a ruleset. */
+class RepositoryRulesetBypassActorActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRulesetBypassActorActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val INTEGRATION = RepositoryRulesetBypassActorActorTypeEnum("Integration")
-        @JvmField val ORGANIZATIONADMIN = RepositoryRulesetBypassActorActorTypeEnum("OrganizationAdmin")
+        @JvmField
+        val ORGANIZATIONADMIN = RepositoryRulesetBypassActorActorTypeEnum("OrganizationAdmin")
         @JvmField val REPOSITORYROLE = RepositoryRulesetBypassActorActorTypeEnum("RepositoryRole")
         @JvmField val TEAM = RepositoryRulesetBypassActorActorTypeEnum("Team")
         @JvmField val DEPLOYKEY = RepositoryRulesetBypassActorActorTypeEnum("DeployKey")
         @JvmField val USER = RepositoryRulesetBypassActorActorTypeEnum("User")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetBypassActorActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRulesetBypassActorActorTypeEnum(value)
     }
 }
 
 /**
- * When the specified actor can bypass the ruleset. `pull_request` means that an actor can only bypass rules on pull
- * requests. `pull_request` is not applicable for the `DeployKey` actor type. Also, `pull_request` is only applicable to
- * branch rulesets. When `bypass_mode` is `exempt`, rules will not be run for that actor and a bypass audit entry will
- * not be created.
+ * When the specified actor can bypass the ruleset. `pull_request` means that an actor can only
+ * bypass rules on pull requests. `pull_request` is not applicable for the `DeployKey` actor type.
+ * Also, `pull_request` is only applicable to branch rulesets. When `bypass_mode` is `exempt`, rules
+ * will not be run for that actor and a bypass audit entry will not be created.
  */
-class RepositoryRulesetBypassActorBypassModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RepositoryRulesetBypassActorBypassModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRulesetBypassActorBypassModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,26 +255,28 @@ class RepositoryRulesetBypassActorBypassModeEnum private constructor(
         @JvmField val EXEMPT = RepositoryRulesetBypassActorBypassModeEnum("exempt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetBypassActorBypassModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRulesetBypassActorBypassModeEnum(value)
     }
 }
 
 data class RepositoryRulesetConditionsRefName(
     /**
-     * Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also
-     * accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include all branches.
+     * Array of ref names or patterns to include. One of these patterns must match for the condition
+     * to pass. Also accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include
+     * all branches.
      */
     val include: List<String>? = null,
     /**
-     * Array of ref names or patterns to exclude. The condition will not pass if any of these patterns match.
+     * Array of ref names or patterns to exclude. The condition will not pass if any of these
+     * patterns match.
      */
-    val exclude: List<String>? = null
+    val exclude: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Parameters for a repository ruleset ref name condition
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for a repository ruleset ref name condition */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRulesetConditions(
     @JsonProperty("ref_name") val refName: RepositoryRulesetConditionsRefName? = null
 ) : SdkResource(), RepositoryRulesetConditionsValue
@@ -298,29 +291,37 @@ sealed interface RepositoryRulesetConditionsValue {
         ): RepositoryRulesetConditionsValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = RepositoryRulesetConditionsValueOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out RepositoryRulesetConditionsValue>> = listOf(
-                RepositoryRulesetConditions::class.java,
-                OrgRulesetConditions::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                RepositoryRulesetConditionsValueOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out RepositoryRulesetConditionsValue>> =
+                listOf(
+                    RepositoryRulesetConditions::class.java,
+                    OrgRulesetConditions::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RepositoryRulesetConditionsValue::class.java,
-                    "no RepositoryRulesetConditionsValue branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RepositoryRulesetConditionsValue::class.java,
+                        "no RepositoryRulesetConditionsValue branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val RepositoryRulesetConditionsValueOwnedTypes: List<Pair<List<String>, Class<out RepositoryRulesetConditionsValue>>> =
-    listOf(
-    listOf("ref_name") to RepositoryRulesetConditions::class.java,
-)
+internal val RepositoryRulesetConditionsValueOwnedTypes:
+    List<Pair<List<String>, Class<out RepositoryRulesetConditionsValue>>> =
+    listOf(listOf("ref_name") to RepositoryRulesetConditions::class.java)

@@ -23,10 +23,11 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CopilotSpacesListCollaboratorsForOrgOperation {
     /**
-     * Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to view collaborators. Each collaborator entry specifies which user or team has access to
-     * the space and at what level (reader, writer, or admin). The space owner (organization) is excluded from this
-     * list. **Note:** Team collaborators listed here are teams that are defined in the organization. OAuth app tokens
+     * Lists all collaborators for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view collaborators. Each collaborator
+     * entry specifies which user or team has access to the space and at what level (reader, writer,
+     * or admin). The space owner (organization) is excluded from this list. **Note:** Team
+     * collaborators listed here are teams that are defined in the organization. OAuth app tokens
      * and personal access tokens…
      *
      * @param org The organization name. The name is not case sensitive.
@@ -36,20 +37,26 @@ internal object CopilotSpacesListCollaboratorsForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaces.CopilotSpacesListCollaboratorsForOrgResponse {
-        return copilotSpacesListCollaboratorsForOrgWithRawResponse(clientConfig, org, spaceNumber, options).data
+        return copilotSpacesListCollaboratorsForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesListCollaboratorsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesListCollaboratorsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesListCollaboratorsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaces.CopilotSpacesListCollaboratorsForOrgResponse> {
         return SdkClient.request<CopilotSpaces.CopilotSpacesListCollaboratorsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -60,7 +67,7 @@ internal object CopilotSpacesListCollaboratorsForOrgOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesListCollaboratorsForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -68,17 +75,18 @@ internal object CopilotSpacesListCollaboratorsForOrgOperation {
 
 internal object CopilotSpacesAddCollaboratorForOrgOperation {
     /**
-     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators. **Note:** When adding users as collaborators, they
-     * must already be members of the organization. When adding teams as collaborators, they must be defined in the
-     * organization. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this
-     * endpoint. Fine-grained tokens and GitHub…
+     * Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. **Note:** When
+     * adding users as collaborators, they must already be members of the organization. When adding
+     * teams as collaborators, they must be defined in the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
      * @param actorType The type of actor (user or team).
-     * @param actorIdentifier The username (for users) or team slug (for teams). The
-     *   numeric ID of a user or team is also accepted.
+     * @param actorIdentifier The username (for users) or team slug (for teams). The numeric ID of a
+     *   user or team is also accepted.
      * @param role The role to grant to the collaborator.
      */
     suspend fun copilotSpacesAddCollaboratorForOrg(
@@ -88,22 +96,23 @@ internal object CopilotSpacesAddCollaboratorForOrgOperation {
         actorType: CopilotSpacesAddCollaboratorForOrgActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator {
         return copilotSpacesAddCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesAddCollaboratorForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesAddCollaboratorForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesAddCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -112,7 +121,7 @@ internal object CopilotSpacesAddCollaboratorForOrgOperation {
         actorType: CopilotSpacesAddCollaboratorForOrgActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> {
         return SdkClient.request<CopilotSpaceCollaborator>(
             SdkClient.RequestSpec(
@@ -121,18 +130,20 @@ internal object CopilotSpacesAddCollaboratorForOrgOperation {
                     "/${SdkClient.encodePathSegment(spaceNumber, name = "space_number")}" +
                     "/collaborators",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "actor_type" to actorType,
-                    "actor_identifier" to actorIdentifier,
-                    "role" to role
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "actor_type" to actorType,
+                        "actor_identifier" to actorIdentifier,
+                        "role" to role,
+                    ),
                 operationId = "copilotSpacesAddCollaboratorForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -140,19 +151,20 @@ internal object CopilotSpacesAddCollaboratorForOrgOperation {
 
 internal object CopilotSpacesUpdateCollaboratorForOrgOperation {
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
-     * must have appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic)
-     * need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have
-     * been granted access to the organization that owns the space. They must also have been granted access to every
-     * repository referenced by…
+     * Updates the role of a collaborator for a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
      * @param actorType The type of actor (user or team).
-     * @param actorIdentifier The username (for users) or team slug (for teams). The
-     *   numeric ID of a user or team is also accepted.
-     * @param role The new role to grant to the collaborator. Use `no_access` to
-     *   remove the collaborator.
+     * @param actorIdentifier The username (for users) or team slug (for teams). The numeric ID of a
+     *   user or team is also accepted.
+     * @param role The new role to grant to the collaborator. Use `no_access` to remove the
+     *   collaborator.
      */
     suspend fun copilotSpacesUpdateCollaboratorForOrg(
         clientConfig: ClientConfig,
@@ -161,22 +173,23 @@ internal object CopilotSpacesUpdateCollaboratorForOrgOperation {
         actorType: CopilotSpacesUpdateCollaboratorForOrgActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator {
         return copilotSpacesUpdateCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesUpdateCollaboratorForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesUpdateCollaboratorForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesUpdateCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -185,7 +198,7 @@ internal object CopilotSpacesUpdateCollaboratorForOrgOperation {
         actorType: CopilotSpacesUpdateCollaboratorForOrgActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForOrgRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> {
         return SdkClient.request<CopilotSpaceCollaborator>(
             SdkClient.RequestSpec(
@@ -198,11 +211,12 @@ internal object CopilotSpacesUpdateCollaboratorForOrgOperation {
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "copilotSpacesUpdateCollaboratorForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -210,17 +224,18 @@ internal object CopilotSpacesUpdateCollaboratorForOrgOperation {
 
 internal object CopilotSpacesRemoveCollaboratorForOrgOperation {
     /**
-     * Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
-     * granted access to the organization that owns the space. They must also have been granted access to every
-     * repository referenced by resources in the…
+     * Removes a collaborator from a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to manage collaborators. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+     * organization that owns the space. They must also have been granted access to every repository
+     * referenced by resources in the…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
      * @param actorType The type of actor (user or team).
-     * @param actorIdentifier The username (for users) or team slug (for teams). The
-     *   numeric ID of a user or team is also accepted.
+     * @param actorIdentifier The username (for users) or team slug (for teams). The numeric ID of a
+     *   user or team is also accepted.
      */
     suspend fun copilotSpacesRemoveCollaboratorForOrg(
         clientConfig: ClientConfig,
@@ -228,21 +243,22 @@ internal object CopilotSpacesRemoveCollaboratorForOrgOperation {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForOrgActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSpacesRemoveCollaboratorForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesRemoveCollaboratorForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesRemoveCollaboratorForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesRemoveCollaboratorForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -250,7 +266,7 @@ internal object CopilotSpacesRemoveCollaboratorForOrgOperation {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForOrgActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -263,7 +279,7 @@ internal object CopilotSpacesRemoveCollaboratorForOrgOperation {
                 operationId = "copilotSpacesRemoveCollaboratorForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -271,10 +287,11 @@ internal object CopilotSpacesRemoveCollaboratorForOrgOperation {
 
 internal object CopilotSpacesListCollaboratorsForUserOperation {
     /**
-     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space. Each collaborator entry specifies which user has access to the space
-     * and at what level (reader, writer, or admin). The space owner is excluded from this list. Team collaborators are
-     * not supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
+     * Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. Each collaborator entry
+     * specifies which user has access to the space and at what level (reader, writer, or admin).
+     * The space owner is excluded from this list. Team collaborators are not supported for
+     * user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
      * `user` scope to use this…
      *
      * @param username The handle for the GitHub user account.
@@ -284,20 +301,26 @@ internal object CopilotSpacesListCollaboratorsForUserOperation {
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaces.CopilotSpacesListCollaboratorsForUserResponse {
-        return copilotSpacesListCollaboratorsForUserWithRawResponse(clientConfig, username, spaceNumber, options).data
+        return copilotSpacesListCollaboratorsForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesListCollaboratorsForUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesListCollaboratorsForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesListCollaboratorsForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaces.CopilotSpacesListCollaboratorsForUserResponse> {
         return SdkClient.request<CopilotSpaces.CopilotSpacesListCollaboratorsForUserResponse>(
             SdkClient.RequestSpec(
@@ -309,7 +332,7 @@ internal object CopilotSpacesListCollaboratorsForUserOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesListCollaboratorsForUser",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -317,16 +340,17 @@ internal object CopilotSpacesListCollaboratorsForUserOperation {
 
 internal object CopilotSpacesAddCollaboratorForUserOperation {
     /**
-     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
-     * space or have admin access to the space. Team collaborators are not supported for user-owned Copilot Spaces.
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must
+     * be the owner of the space or have admin access to the space. Team collaborators are not
+     * supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens
+     * (classic) need the `user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
-     * @param actorType The type of actor (must be `User` for user-owned spaces;
-     *   `Team` will be rejected).
-     * @param actorIdentifier The username of the collaborator. The numeric user ID
-     *   is also accepted.
+     * @param actorType The type of actor (must be `User` for user-owned spaces; `Team` will be
+     *   rejected).
+     * @param actorIdentifier The username of the collaborator. The numeric user ID is also
+     *   accepted.
      * @param role The role to grant to the collaborator.
      */
     suspend fun copilotSpacesAddCollaboratorForUser(
@@ -336,22 +360,23 @@ internal object CopilotSpacesAddCollaboratorForUserOperation {
         actorType: CopilotSpacesAddCollaboratorForUserActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator {
         return copilotSpacesAddCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesAddCollaboratorForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesAddCollaboratorForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesAddCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -360,7 +385,7 @@ internal object CopilotSpacesAddCollaboratorForUserOperation {
         actorType: CopilotSpacesAddCollaboratorForUserActorTypeEnum,
         actorIdentifier: String,
         role: CopilotSpacesAddCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> {
         return SdkClient.request<CopilotSpaceCollaborator>(
             SdkClient.RequestSpec(
@@ -370,18 +395,20 @@ internal object CopilotSpacesAddCollaboratorForUserOperation {
                     "/${SdkClient.encodePathSegment(spaceNumber, name = "space_number")}" +
                     "/collaborators",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "actor_type" to actorType,
-                    "actor_identifier" to actorIdentifier,
-                    "role" to role
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "actor_type" to actorType,
+                        "actor_identifier" to actorIdentifier,
+                        "role" to role,
+                    ),
                 operationId = "copilotSpacesAddCollaboratorForUser",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -389,18 +416,18 @@ internal object CopilotSpacesAddCollaboratorForUserOperation {
 
 internal object CopilotSpacesUpdateCollaboratorForUserOperation {
     /**
-     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be
-     * the owner of the space or have admin access to the space. OAuth app tokens and personal access tokens (classic)
-     * need the `user` scope to use this endpoint.
+     * Updates the role of a collaborator for a specific Copilot Space owned by a user. The
+     * authenticated user must be the owner of the space or have admin access to the space. OAuth
+     * app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
-     * @param actorType The type of actor (must be `User` for user-owned spaces;
-     *   `Team` will be rejected).
-     * @param actorIdentifier The username of the collaborator. The numeric user ID
-     *   is also accepted.
-     * @param role The new role to grant to the collaborator. Use `no_access` to
-     *   remove the collaborator.
+     * @param actorType The type of actor (must be `User` for user-owned spaces; `Team` will be
+     *   rejected).
+     * @param actorIdentifier The username of the collaborator. The numeric user ID is also
+     *   accepted.
+     * @param role The new role to grant to the collaborator. Use `no_access` to remove the
+     *   collaborator.
      */
     suspend fun copilotSpacesUpdateCollaboratorForUser(
         clientConfig: ClientConfig,
@@ -409,22 +436,23 @@ internal object CopilotSpacesUpdateCollaboratorForUserOperation {
         actorType: CopilotSpacesUpdateCollaboratorForUserActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceCollaborator {
         return copilotSpacesUpdateCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            role,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesUpdateCollaboratorForUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesUpdateCollaboratorForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesUpdateCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -433,7 +461,7 @@ internal object CopilotSpacesUpdateCollaboratorForUserOperation {
         actorType: CopilotSpacesUpdateCollaboratorForUserActorType,
         actorIdentifier: String,
         role: CopilotSpacesUpdateCollaboratorForUserRoleEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceCollaborator> {
         return SdkClient.request<CopilotSpaceCollaborator>(
             SdkClient.RequestSpec(
@@ -447,11 +475,12 @@ internal object CopilotSpacesUpdateCollaboratorForUserOperation {
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "copilotSpacesUpdateCollaboratorForUser",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -459,16 +488,16 @@ internal object CopilotSpacesUpdateCollaboratorForUserOperation {
 
 internal object CopilotSpacesRemoveCollaboratorForUserOperation {
     /**
-     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner of
-     * the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the
-     * `user` scope to use this endpoint.
+     * Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user
+     * must be the owner of the space or have admin access to the space. OAuth app tokens and
+     * personal access tokens (classic) need the `user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
-     * @param actorType The type of actor (must be `User` for user-owned spaces;
-     *   `Team` will be rejected).
-     * @param actorIdentifier The username of the collaborator. The numeric user ID
-     *   is also accepted.
+     * @param actorType The type of actor (must be `User` for user-owned spaces; `Team` will be
+     *   rejected).
+     * @param actorIdentifier The username of the collaborator. The numeric user ID is also
+     *   accepted.
      */
     suspend fun copilotSpacesRemoveCollaboratorForUser(
         clientConfig: ClientConfig,
@@ -476,21 +505,22 @@ internal object CopilotSpacesRemoveCollaboratorForUserOperation {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForUserActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSpacesRemoveCollaboratorForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            actorType,
-            actorIdentifier,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                actorType,
+                actorIdentifier,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesRemoveCollaboratorForUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotSpacesRemoveCollaboratorForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesRemoveCollaboratorForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -498,7 +528,7 @@ internal object CopilotSpacesRemoveCollaboratorForUserOperation {
         spaceNumber: Long,
         actorType: CopilotSpacesRemoveCollaboratorForUserActorType,
         actorIdentifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -512,7 +542,7 @@ internal object CopilotSpacesRemoveCollaboratorForUserOperation {
                 operationId = "copilotSpacesRemoveCollaboratorForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The value of the field. Present for text, date, and number field types.
- */
+/** The value of the field. Present for text, date, and number field types. */
 @JsonDeserialize(using = WebhookIssuesFieldRemovedIssueFieldValueValue.Deserializer::class)
 sealed interface WebhookIssuesFieldRemovedIssueFieldValueValue {
     /** Chooses the branch this payload is shaped like. */
@@ -28,29 +26,42 @@ sealed interface WebhookIssuesFieldRemovedIssueFieldValueValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookIssuesFieldRemovedIssueFieldValueValue::class.java,
-                    "no WebhookIssuesFieldRemovedIssueFieldValueValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookIssuesFieldRemovedIssueFieldValueValue::class.java,
+                        "no WebhookIssuesFieldRemovedIssueFieldValueValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookIssuesFieldRemovedIssueFieldValueValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookIssuesFieldRemovedIssueFieldValueValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : WebhookIssuesFieldRemovedIssueFieldValueValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        WebhookIssuesFieldRemovedIssueFieldValueValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookIssuesFieldRemovedIssueFieldValueValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookIssuesFieldRemovedIssueFieldValueValue
 
     companion object {
         fun of(value: String): WebhookIssuesFieldRemovedIssueFieldValueValue = StringValue(value)
+
         fun of(value: Double): WebhookIssuesFieldRemovedIssueFieldValueValue = DoubleValue(value)
+
         fun of(value: Long): WebhookIssuesFieldRemovedIssueFieldValueValue = LongValue(value)
     }
 }

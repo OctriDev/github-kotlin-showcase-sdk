@@ -17,17 +17,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListDeployKeysOperation {
     /**
-     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-     * contains key details and its access mode.
+     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the
+     * results; each entry contains key details and its access mode.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListDeployKeys(
         clientConfig: ClientConfig,
@@ -35,19 +34,23 @@ internal object ReposListDeployKeysOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DeployKey> {
-        return reposListDeployKeysWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListDeployKeysWithRawResponse(clientConfig, owner, repo, perPage, page, options)
+            .data
     }
 
-    /** [reposListDeployKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListDeployKeys], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListDeployKeysWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<DeployKey>> {
         return SdkClient.request<List<DeployKey>>(
             SdkClient.RequestSpec(
@@ -55,25 +58,28 @@ internal object ReposListDeployKeysOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListDeployKeys",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-     * contains key details and its access mode.
+     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the
+     * results; each entry contains key details and its access mode.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListDeployKeysPaginated(
         clientConfig: ClientConfig,
@@ -81,7 +87,7 @@ internal object ReposListDeployKeysOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeployKey> =
         sdkItems(reposListDeployKeysPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -92,35 +98,35 @@ internal object ReposListDeployKeysOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<DeployKey>, DeployKey>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListDeployKeys(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<DeployKey>, DeployKey>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListDeployKeys(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateDeployKeyOperation {
     /**
-     * Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
-     * `title` and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
+     * Creates a deploy key that grants access to a repository. Provide the public key in `key` and
+     * optionally set `title` and `read_only` to name the key and control its access. A 201 response
+     * returns the created deploy key.
      *
      * You can create a read-only deploy key.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param key The contents of the key.
      * @param title A name for the key.
-     * @param readOnly If `true`, the key will only be able to read repository
-     *   contents. Otherwise, the key will be able to read and write. Deploy keys with
-     *   write access can perform the same actions as an organization member with admin
-     *   access, or a collaborator on a personal repository. For more information, see
-     *   "Repository permission levels for an organization" and "Permission levels for
-     *   a user account repository."
+     * @param readOnly If `true`, the key will only be able to read repository contents. Otherwise,
+     *   the key will be able to read and write. Deploy keys with write access can perform the same
+     *   actions as an organization member with admin access, or a collaborator on a personal
+     *   repository. For more information, see "Repository permission levels for an organization"
+     *   and "Permission levels for a user account repository."
      */
     suspend fun reposCreateDeployKey(
         clientConfig: ClientConfig,
@@ -129,12 +135,24 @@ internal object ReposCreateDeployKeyOperation {
         key: String,
         title: String? = null,
         readOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeployKey {
-        return reposCreateDeployKeyWithRawResponse(clientConfig, owner, repo, key, title, readOnly, options).data
+        return reposCreateDeployKeyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                key,
+                title,
+                readOnly,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateDeployKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateDeployKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCreateDeployKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -142,7 +160,7 @@ internal object ReposCreateDeployKeyOperation {
         key: String,
         title: String? = null,
         readOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeployKey> {
         return SdkClient.request<DeployKey>(
             SdkClient.RequestSpec(
@@ -150,14 +168,15 @@ internal object ReposCreateDeployKeyOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "key" to key,
-                    "title" to SdkClient.omitIfNull(title),
-                    "read_only" to SdkClient.omitIfNull(readOnly)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "key" to key,
+                        "title" to SdkClient.omitIfNull(title),
+                        "read_only" to SdkClient.omitIfNull(readOnly),
+                    ),
                 operationId = "reposCreateDeployKey",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -165,13 +184,12 @@ internal object ReposCreateDeployKeyOperation {
 
 internal object ReposGetDeployKeyOperation {
     /**
-     * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
-     * need.
+     * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the
+     * key whose details you need.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param keyId The unique identifier of the key.
      */
     suspend fun reposGetDeployKey(
@@ -179,18 +197,21 @@ internal object ReposGetDeployKeyOperation {
         owner: String,
         repo: String,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeployKey {
         return reposGetDeployKeyWithRawResponse(clientConfig, owner, repo, keyId, options).data
     }
 
-    /** [reposGetDeployKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetDeployKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetDeployKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeployKey> {
         return SdkClient.request<DeployKey>(
             SdkClient.RequestSpec(
@@ -201,7 +222,7 @@ internal object ReposGetDeployKeyOperation {
                 config = clientConfig,
                 operationId = "reposGetDeployKey",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -209,12 +230,12 @@ internal object ReposGetDeployKeyOperation {
 
 internal object ReposDeleteDeployKeyOperation {
     /**
-     * Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
+     * Deploy keys are immutable. If you need to update a key, remove the key and create a new one
+     * instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param keyId The unique identifier of the key.
      */
     suspend fun reposDeleteDeployKey(
@@ -222,18 +243,21 @@ internal object ReposDeleteDeployKeyOperation {
         owner: String,
         repo: String,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeleteDeployKeyWithRawResponse(clientConfig, owner, repo, keyId, options).data
     }
 
-    /** [reposDeleteDeployKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteDeployKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposDeleteDeployKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -244,7 +268,7 @@ internal object ReposDeleteDeployKeyOperation {
                 config = clientConfig,
                 operationId = "reposDeleteDeployKey",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

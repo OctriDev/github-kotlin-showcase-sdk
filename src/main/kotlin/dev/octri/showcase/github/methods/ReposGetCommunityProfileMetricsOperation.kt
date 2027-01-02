@@ -11,35 +11,36 @@ import dev.octri.showcase.github.models.CommunityProfile
 
 internal object ReposGetCommunityProfileMetricsOperation {
     /**
-     * Returns all community profile metrics for a repository. The repository cannot be a fork. The returned metrics
-     * include an overall health score, the repository description, the presence of documentation, the detected code of
-     * conduct, the detected license, and the presence of ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and
-     * CONTRIBUTING files. The `health_percentage` score is defined as a percentage of how many of the recommended
-     * community health files are present. For…
+     * Returns all community profile metrics for a repository. The repository cannot be a fork. The
+     * returned metrics include an overall health score, the repository description, the presence of
+     * documentation, the detected code of conduct, the detected license, and the presence of
+     * ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and CONTRIBUTING files. The
+     * `health_percentage` score is defined as a percentage of how many of the recommended community
+     * health files are present. For…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetCommunityProfileMetrics(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommunityProfile {
-        return reposGetCommunityProfileMetricsWithRawResponse(clientConfig, owner, repo, options).data
+        return reposGetCommunityProfileMetricsWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [reposGetCommunityProfileMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetCommunityProfileMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetCommunityProfileMetricsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommunityProfile> {
         return SdkClient.request<CommunityProfile>(
             SdkClient.RequestSpec(
@@ -48,7 +49,7 @@ internal object ReposGetCommunityProfileMetricsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/community/profile",
                 config = clientConfig,
                 operationId = "reposGetCommunityProfileMetrics",
-                options = options
+                options = options,
             )
         )
     }

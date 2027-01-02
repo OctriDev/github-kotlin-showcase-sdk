@@ -11,31 +11,30 @@ import dev.octri.showcase.github.SdkResource
 data class WebhookProjectsV2StatusUpdateCreated(
     val action: WebhookProjectsV2StatusUpdateCreatedActionEnum,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * An status update belonging to a project
-     */
+    /** An status update belonging to a project */
     @JsonProperty("projects_v2_status_update") val projectsV2StatusUpdate: ProjectsV2StatusUpdate,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
-    val installation: SimpleInstallation? = null
+    val installation: SimpleInstallation? = null,
 ) : SdkResource()
 
-class WebhookProjectsV2StatusUpdateCreatedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookProjectsV2StatusUpdateCreatedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookProjectsV2StatusUpdateCreatedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,6 +42,7 @@ class WebhookProjectsV2StatusUpdateCreatedActionEnum private constructor(
         @JvmField val CREATED = WebhookProjectsV2StatusUpdateCreatedActionEnum("created")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectsV2StatusUpdateCreatedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectsV2StatusUpdateCreatedActionEnum(value)
     }
 }

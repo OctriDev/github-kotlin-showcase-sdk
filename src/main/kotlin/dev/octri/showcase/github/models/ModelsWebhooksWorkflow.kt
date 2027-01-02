@@ -18,7 +18,7 @@ data class WebhooksWorkflow(
     val path: String,
     val state: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksWorkflowJobRun(
@@ -29,5 +29,5 @@ data class WebhooksWorkflowJobRun(
     val id: Long,
     @get:JsonInclude val name: Any?,
     val status: String,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()

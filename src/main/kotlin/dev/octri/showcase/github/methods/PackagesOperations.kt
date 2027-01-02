@@ -21,27 +21,25 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PackagesListPackagesForOrganizationOperation {
     /**
-     * Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
-     * need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
-     * Packages."
+     * Lists packages in an organization readable by the user. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "About permissions for GitHub Packages."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun packagesListPackagesForOrganization(
         clientConfig: ClientConfig,
@@ -50,22 +48,23 @@ internal object PackagesListPackagesForOrganizationOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListPackagesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListPackagesForOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesListPackagesForOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesListPackagesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -74,48 +73,47 @@ internal object PackagesListPackagesForOrganizationOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/packages",
                 config = clientConfig,
-                query = mapOf(
-                    "package_type" to SdkClient.queryValue(packageType),
-                    "visibility" to SdkClient.queryValue(visibility),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "package_type" to SdkClient.queryValue(packageType),
+                        "visibility" to SdkClient.queryValue(visibility),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "packagesListPackagesForOrganization",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
-     * need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
-     * Packages."
+     * Lists packages in an organization readable by the user. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "About permissions for GitHub Packages."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun packagesListPackagesForOrganizationPaginated(
         clientConfig: ClientConfig,
@@ -124,13 +122,23 @@ internal object PackagesListPackagesForOrganizationOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
         sdkItems(
-            packagesListPackagesForOrganizationPages(clientConfig, org, packageType, visibility, page, perPage, options)
+            packagesListPackagesForOrganizationPages(
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
         )
 
-    /** The pages of [packagesListPackagesForOrganizationPaginated], each with the answer it came in. */
+    /**
+     * The pages of [packagesListPackagesForOrganizationPaginated], each with the answer it came in.
+     */
     fun packagesListPackagesForOrganizationPages(
         clientConfig: ClientConfig,
         org: String,
@@ -138,34 +146,36 @@ internal object PackagesListPackagesForOrganizationOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Package>, Package>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = packagesListPackagesForOrganization(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            count,
-            perPage,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Package>, Package>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                packagesListPackagesForOrganization(
+                    clientConfig,
+                    org,
+                    packageType,
+                    visibility,
+                    count,
+                    perPage,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PackagesGetPackageForOrganizationOperation {
     /**
-     * Gets a specific package in an organization. OAuth app tokens and personal access tokens (classic) need the
-     * `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
+     * Gets a specific package in an organization. OAuth app tokens and personal access tokens
+     * (classic) need the `read:packages` scope to use this endpoint. For more information, see
+     * "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -175,27 +185,28 @@ internal object PackagesGetPackageForOrganizationOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package {
         return packagesGetPackageForOrganizationWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageForOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesGetPackageForOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesGetPackageForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> {
         return SdkClient.request<Package>(
             SdkClient.RequestSpec(
@@ -205,7 +216,7 @@ internal object PackagesGetPackageForOrganizationOperation {
                     "/${SdkClient.encodePathSegment(packageName, name = "package_name")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageForOrganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -213,17 +224,17 @@ internal object PackagesGetPackageForOrganizationOperation {
 
 internal object PackagesDeletePackageForOrgOperation {
     /**
-     * Deletes an entire package in an organization. You cannot delete a public package if any version of the package
-     * has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. The authenticated
-     * user must have admin permissions in the organization to use this endpoint. If the `package_type` belongs to a
-     * GitHub Packages registry that supports granular permissions, the authenticated user must also have admin
+     * Deletes an entire package in an organization. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. The authenticated user must have admin permissions in the
+     * organization to use this endpoint. If the `package_type` belongs to a GitHub Packages
+     * registry that supports granular permissions, the authenticated user must also have admin
      * permissions to the package. For the…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -233,21 +244,28 @@ internal object PackagesDeletePackageForOrgOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return packagesDeletePackageForOrgWithRawResponse(clientConfig, packageType, packageName, org, options).data
+        return packagesDeletePackageForOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesDeletePackageForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesDeletePackageForOrgWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -259,11 +277,12 @@ internal object PackagesDeletePackageForOrgOperation {
                 operationId = "packagesDeletePackageForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -271,26 +290,24 @@ internal object PackagesDeletePackageForOrgOperation {
 
 internal object PackagesListPackagesForAuthenticatedUserOperation {
     /**
-     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
-     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens
+     * and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun packagesListPackagesForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -298,21 +315,22 @@ internal object PackagesListPackagesForAuthenticatedUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListPackagesForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListPackagesForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [packagesListPackagesForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun packagesListPackagesForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -320,46 +338,45 @@ internal object PackagesListPackagesForAuthenticatedUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/packages",
                 config = clientConfig,
-                query = mapOf(
-                    "package_type" to SdkClient.queryValue(packageType),
-                    "visibility" to SdkClient.queryValue(visibility),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "package_type" to SdkClient.queryValue(packageType),
+                        "visibility" to SdkClient.queryValue(visibility),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "packagesListPackagesForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
-     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens
+     * and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun packagesListPackagesForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -367,47 +384,58 @@ internal object PackagesListPackagesForAuthenticatedUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
         sdkItems(
-            packagesListPackagesForAuthenticatedUserPages(clientConfig, packageType, visibility, page, perPage, options)
+            packagesListPackagesForAuthenticatedUserPages(
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
         )
 
-    /** The pages of [packagesListPackagesForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [packagesListPackagesForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun packagesListPackagesForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Package>, Package>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = packagesListPackagesForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            visibility,
-            count,
-            perPage,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Package>, Package>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                packagesListPackagesForAuthenticatedUser(
+                    clientConfig,
+                    packageType,
+                    visibility,
+                    count,
+                    perPage,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PackagesGetPackageForAuthenticatedUserOperation {
     /**
-     * Gets a specific package for a package owned by the authenticated user. OAuth app tokens and personal access
-     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Gets a specific package for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      */
@@ -415,25 +443,26 @@ internal object PackagesGetPackageForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package {
         return packagesGetPackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [packagesGetPackageForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun packagesGetPackageForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> {
         return SdkClient.request<Package>(
             SdkClient.RequestSpec(
@@ -443,7 +472,7 @@ internal object PackagesGetPackageForAuthenticatedUserOperation {
                     "/${SdkClient.encodePathSegment(packageName, name = "package_name")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -451,16 +480,16 @@ internal object PackagesGetPackageForAuthenticatedUserOperation {
 
 internal object PackagesDeletePackageForAuthenticatedUserOperation {
     /**
-     * Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the
-     * package has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. OAuth app
-     * tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use this
-     * endpoint. For more information, see "About permissions for GitHub Packages."
+     * Deletes a package owned by the authenticated user. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. OAuth app tokens and personal access tokens (classic) need
+     * the `read:packages` and `delete:packages` scopes to use this endpoint. For more information,
+     * see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      */
@@ -468,25 +497,26 @@ internal object PackagesDeletePackageForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesDeletePackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [packagesDeletePackageForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun packagesDeletePackageForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -498,11 +528,12 @@ internal object PackagesDeletePackageForAuthenticatedUserOperation {
                 operationId = "packagesDeletePackageForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -510,27 +541,25 @@ internal object PackagesDeletePackageForAuthenticatedUserOperation {
 
 internal object PackagesListPackagesForUserOperation {
     /**
-     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
-     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "About permissions for GitHub Packages."
      *
      * @param username The handle for the GitHub user account.
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun packagesListPackagesForUser(
         clientConfig: ClientConfig,
@@ -539,22 +568,23 @@ internal object PackagesListPackagesForUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListPackagesForUserWithRawResponse(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListPackagesForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesListPackagesForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesListPackagesForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -563,48 +593,47 @@ internal object PackagesListPackagesForUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/packages",
                 config = clientConfig,
-                query = mapOf(
-                    "package_type" to SdkClient.queryValue(packageType),
-                    "visibility" to SdkClient.queryValue(visibility),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "package_type" to SdkClient.queryValue(packageType),
+                        "visibility" to SdkClient.queryValue(visibility),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "packagesListPackagesForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
-     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "About permissions for GitHub Packages."
      *
      * @param username The handle for the GitHub user account.
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
-     * @param visibility The selected visibility of the packages. This parameter is
-     *   optional and only filters an existing result set. The `internal` visibility is
-     *   only supported for GitHub Packages registries that allow for granular
-     *   permissions. For other ecosystems `internal` is synonymous with `private`. For
-     *   the list of GitHub Packages registries that support granular permissions, see
-     *   "About permissions for GitHub Packages."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param visibility The selected visibility of the packages. This parameter is optional and
+     *   only filters an existing result set. The `internal` visibility is only supported for GitHub
+     *   Packages registries that allow for granular permissions. For other ecosystems `internal` is
+     *   synonymous with `private`. For the list of GitHub Packages registries that support granular
+     *   permissions, see "About permissions for GitHub Packages."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun packagesListPackagesForUserPaginated(
         clientConfig: ClientConfig,
@@ -613,10 +642,18 @@ internal object PackagesListPackagesForUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
         sdkItems(
-            packagesListPackagesForUserPages(clientConfig, username, packageType, visibility, page, perPage, options)
+            packagesListPackagesForUserPages(
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
         )
 
     /** The pages of [packagesListPackagesForUserPaginated], each with the answer it came in. */
@@ -627,35 +664,36 @@ internal object PackagesListPackagesForUserOperation {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Package>, Package>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = packagesListPackagesForUser(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            count,
-            perPage,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Package>, Package>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                packagesListPackagesForUser(
+                    clientConfig,
+                    username,
+                    packageType,
+                    visibility,
+                    count,
+                    perPage,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PackagesGetPackageForUserOperation {
     /**
-     * Gets a specific package metadata for a public package owned by a user. OAuth app tokens and personal access
-     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-     * permissions for GitHub Packages."
+     * Gets a specific package metadata for a public package owned by a user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * more information, see "About permissions for GitHub Packages."
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -665,20 +703,28 @@ internal object PackagesGetPackageForUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package {
-        return packagesGetPackageForUserWithRawResponse(clientConfig, packageType, packageName, username, options).data
+        return packagesGetPackageForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesGetPackageForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [packagesGetPackageForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesGetPackageForUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> {
         return SdkClient.request<Package>(
             SdkClient.RequestSpec(
@@ -688,7 +734,7 @@ internal object PackagesGetPackageForUserOperation {
                     "/${SdkClient.encodePathSegment(packageName, name = "package_name")}",
                 config = clientConfig,
                 operationId = "packagesGetPackageForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -696,17 +742,17 @@ internal object PackagesGetPackageForUserOperation {
 
 internal object PackagesDeletePackageForUserOperation {
     /**
-     * Deletes an entire package for a user. You cannot delete a public package if any version of the package has more
-     * than 5,000 downloads. In this scenario, contact GitHub support for further assistance. If the `package_type`
-     * belongs to a GitHub Packages registry that supports granular permissions, the authenticated user must have admin
-     * permissions to the package. For the list of these registries, see "About permissions for GitHub Packages." OAuth
-     * app tokens and personal access…
+     * Deletes an entire package for a user. You cannot delete a public package if any version of
+     * the package has more than 5,000 downloads. In this scenario, contact GitHub support for
+     * further assistance. If the `package_type` belongs to a GitHub Packages registry that supports
+     * granular permissions, the authenticated user must have admin permissions to the package. For
+     * the list of these registries, see "About permissions for GitHub Packages." OAuth app tokens
+     * and personal access…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -716,27 +762,28 @@ internal object PackagesDeletePackageForUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesDeletePackageForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesDeletePackageForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesDeletePackageForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesDeletePackageForUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -748,11 +795,12 @@ internal object PackagesDeletePackageForUserOperation {
                 operationId = "packagesDeletePackageForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

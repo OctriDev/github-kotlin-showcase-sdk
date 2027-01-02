@@ -48,234 +48,183 @@ import kotlin.reflect.KProperty1
 
 object SecurityAdvisories {
 
-    /**
-     * The name of the package affected by the vulnerability.
-     */
+    /** The name of the package affected by the vulnerability. */
     data class RepositoryAdvisoryCreateVulnerabilitiesItemPackage(
-        /**
-         * The package's language or package management ecosystem.
-         */
+        /** The package's language or package management ecosystem. */
         val ecosystem: SecurityAdvisoryEcosystems,
-        /**
-         * The unique package name within its ecosystem.
-         */
+        /** The unique package name within its ecosystem. */
         val name: String? = null,
         /**
-         * The fields to send as null, such as `RepositoryAdvisoryCreateVulnerabilitiesItemPackage::name`. Any other
-         * null is left out.
+         * The fields to send as null, such as
+         * `RepositoryAdvisoryCreateVulnerabilitiesItemPackage::name`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<RepositoryAdvisoryCreateVulnerabilitiesItemPackage, Any?>> = emptySet()
+        val clear: Set<KProperty1<RepositoryAdvisoryCreateVulnerabilitiesItemPackage, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class RepositoryAdvisoryCreateVulnerabilitiesItem(
-        /**
-         * The name of the package affected by the vulnerability.
-         */
+        /** The name of the package affected by the vulnerability. */
         @JsonProperty("package") val `package`: RepositoryAdvisoryCreateVulnerabilitiesItemPackage,
-        /**
-         * The range of the package versions affected by the vulnerability.
-         */
+        /** The range of the package versions affected by the vulnerability. */
         @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String? = null,
-        /**
-         * The package version(s) that resolve the vulnerability.
-         */
+        /** The package version(s) that resolve the vulnerability. */
         @JsonProperty("patched_versions") val patchedVersions: String? = null,
-        /**
-         * The functions in the package that are affected.
-         */
-        @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>? = null,
-        /**
-         * The fields to send as null, such as `RepositoryAdvisoryCreateVulnerabilitiesItem::vulnerableVersionRange`.
-         * Any other null is left out.
-         */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<RepositoryAdvisoryCreateVulnerabilitiesItem, Any?>> = emptySet()
-    ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
-    }
-
-    data class RepositoryAdvisoryCreateCreditsItem(
-        /**
-         * The username of the user credited.
-         */
-        val login: String,
-        /**
-         * The type of credit the user is receiving.
-         */
-        val type: SecurityAdvisoryCreditTypes
-    ) : SdkResource()
-
-    /**
-     * The name of the package affected by the vulnerability.
-     */
-    data class PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage(
-        /**
-         * The package's language or package management ecosystem.
-         */
-        val ecosystem: SecurityAdvisoryEcosystems,
-        /**
-         * The unique package name within its ecosystem.
-         */
-        val name: String? = null,
-        /**
-         * The fields to send as null, such as `PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage::name`. Any
-         * other null is left out.
-         */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage, Any?>> = emptySet()
-    ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
-    }
-
-    data class PrivateVulnerabilityReportCreateVulnerabilitiesItem(
-        /**
-         * The name of the package affected by the vulnerability.
-         */
-        @JsonProperty("package") val `package`: PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage,
-        /**
-         * The range of the package versions affected by the vulnerability.
-         */
-        @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String? = null,
-        /**
-         * The package version(s) that resolve the vulnerability.
-         */
-        @JsonProperty("patched_versions") val patchedVersions: String? = null,
-        /**
-         * The functions in the package that are affected.
-         */
+        /** The functions in the package that are affected. */
         @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>? = null,
         /**
          * The fields to send as null, such as
-         * `PrivateVulnerabilityReportCreateVulnerabilitiesItem::vulnerableVersionRange`. Any other null is left out.
+         * `RepositoryAdvisoryCreateVulnerabilitiesItem::vulnerableVersionRange`. Any other null is
+         * left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<PrivateVulnerabilityReportCreateVulnerabilitiesItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<RepositoryAdvisoryCreateVulnerabilitiesItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    /**
-     * The name of the package affected by the vulnerability.
-     */
-    data class RepositoryAdvisoryUpdateVulnerabilitiesItemPackage(
-        /**
-         * The package's language or package management ecosystem.
-         */
+    data class RepositoryAdvisoryCreateCreditsItem(
+        /** The username of the user credited. */
+        val login: String,
+        /** The type of credit the user is receiving. */
+        val type: SecurityAdvisoryCreditTypes,
+    ) : SdkResource()
+
+    /** The name of the package affected by the vulnerability. */
+    data class PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage(
+        /** The package's language or package management ecosystem. */
         val ecosystem: SecurityAdvisoryEcosystems,
-        /**
-         * The unique package name within its ecosystem.
-         */
+        /** The unique package name within its ecosystem. */
         val name: String? = null,
         /**
-         * The fields to send as null, such as `RepositoryAdvisoryUpdateVulnerabilitiesItemPackage::name`. Any other
+         * The fields to send as null, such as
+         * `PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage::name`. Any other null is
+         * left out.
+         */
+        @get:JsonIgnore
+        val clear:
+            Set<KProperty1<PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage, Any?>> =
+            emptySet(),
+    ) : SdkResource() {
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    }
+
+    data class PrivateVulnerabilityReportCreateVulnerabilitiesItem(
+        /** The name of the package affected by the vulnerability. */
+        @JsonProperty("package")
+        val `package`: PrivateVulnerabilityReportCreateVulnerabilitiesItemPackage,
+        /** The range of the package versions affected by the vulnerability. */
+        @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String? = null,
+        /** The package version(s) that resolve the vulnerability. */
+        @JsonProperty("patched_versions") val patchedVersions: String? = null,
+        /** The functions in the package that are affected. */
+        @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>? = null,
+        /**
+         * The fields to send as null, such as
+         * `PrivateVulnerabilityReportCreateVulnerabilitiesItem::vulnerableVersionRange`. Any other
          * null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<RepositoryAdvisoryUpdateVulnerabilitiesItemPackage, Any?>> = emptySet()
+        val clear: Set<KProperty1<PrivateVulnerabilityReportCreateVulnerabilitiesItem, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    }
+
+    /** The name of the package affected by the vulnerability. */
+    data class RepositoryAdvisoryUpdateVulnerabilitiesItemPackage(
+        /** The package's language or package management ecosystem. */
+        val ecosystem: SecurityAdvisoryEcosystems,
+        /** The unique package name within its ecosystem. */
+        val name: String? = null,
+        /**
+         * The fields to send as null, such as
+         * `RepositoryAdvisoryUpdateVulnerabilitiesItemPackage::name`. Any other null is left out.
+         */
+        @get:JsonIgnore
+        val clear: Set<KProperty1<RepositoryAdvisoryUpdateVulnerabilitiesItemPackage, Any?>> =
+            emptySet(),
+    ) : SdkResource() {
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class RepositoryAdvisoryUpdateVulnerabilitiesItem(
-        /**
-         * The name of the package affected by the vulnerability.
-         */
+        /** The name of the package affected by the vulnerability. */
         @JsonProperty("package") val `package`: RepositoryAdvisoryUpdateVulnerabilitiesItemPackage,
-        /**
-         * The range of the package versions affected by the vulnerability.
-         */
+        /** The range of the package versions affected by the vulnerability. */
         @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String? = null,
-        /**
-         * The package version(s) that resolve the vulnerability.
-         */
+        /** The package version(s) that resolve the vulnerability. */
         @JsonProperty("patched_versions") val patchedVersions: String? = null,
-        /**
-         * The functions in the package that are affected.
-         */
+        /** The functions in the package that are affected. */
         @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>? = null,
         /**
-         * The fields to send as null, such as `RepositoryAdvisoryUpdateVulnerabilitiesItem::vulnerableVersionRange`.
-         * Any other null is left out.
+         * The fields to send as null, such as
+         * `RepositoryAdvisoryUpdateVulnerabilitiesItem::vulnerableVersionRange`. Any other null is
+         * left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<RepositoryAdvisoryUpdateVulnerabilitiesItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<RepositoryAdvisoryUpdateVulnerabilitiesItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class RepositoryAdvisoryUpdateCreditsItem(
-        /**
-         * The username of the user credited.
-         */
+        /** The username of the user credited. */
         val login: String,
-        /**
-         * The type of credit the user is receiving.
-         */
-        val type: SecurityAdvisoryCreditTypes
+        /** The type of credit the user is receiving. */
+        val type: SecurityAdvisoryCreditTypes,
     ) : SdkResource()
 
     /**
-     * Lists all global security advisories that match the specified parameters. If no other parameters are defined, the
-     * request will return only GitHub-reviewed advisories that are not malware. By default, all responses will exclude
-     * advisories for malware, because malware are not standard vulnerabilities. To list advisories for malware, you
-     * must include the `type` parameter in your request, with the value `malware`. For more information about the
-     * different types of security…
+     * Lists all global security advisories that match the specified parameters. If no other
+     * parameters are defined, the request will return only GitHub-reviewed advisories that are not
+     * malware. By default, all responses will exclude advisories for malware, because malware are
+     * not standard vulnerabilities. To list advisories for malware, you must include the `type`
+     * parameter in your request, with the value `malware`. For more information about the different
+     * types of security…
      *
-     * @param ghsaId If specified, only advisories with this GHSA (GitHub Security
-     *   Advisory) identifier will be returned.
-     * @param type If specified, only advisories of this type will be returned. By
-     *   default, a request with no other parameters defined will only return reviewed
-     *   advisories that are not malware.
-     * @param cveId If specified, only advisories with this CVE (Common
-     *   Vulnerabilities and Exposures) identifier will be returned.
-     * @param ecosystem If specified, only advisories for these ecosystems will be
-     *   returned.
-     * @param severity If specified, only advisories with these severities will be
-     *   returned.
-     * @param cwes If specified, only advisories with these Common Weakness
-     *   Enumerations (CWEs) will be returned. Example: `cwes=79,284,22` or
-     *   `cwes[]=79&cwes[]=284&cwes[]=22`
+     * @param ghsaId If specified, only advisories with this GHSA (GitHub Security Advisory)
+     *   identifier will be returned.
+     * @param type If specified, only advisories of this type will be returned. By default, a
+     *   request with no other parameters defined will only return reviewed advisories that are not
+     *   malware.
+     * @param cveId If specified, only advisories with this CVE (Common Vulnerabilities and
+     *   Exposures) identifier will be returned.
+     * @param ecosystem If specified, only advisories for these ecosystems will be returned.
+     * @param severity If specified, only advisories with these severities will be returned.
+     * @param cwes If specified, only advisories with these Common Weakness Enumerations (CWEs) will
+     *   be returned. Example: `cwes=79,284,22` or `cwes[]=79&cwes[]=284&cwes[]=22`
      * @param isWithdrawn Whether to only return advisories that have been withdrawn.
-     * @param affects If specified, only return advisories that affect any of
-     *   `package` or `package@version`. A maximum of 1000 packages can be specified.
-     *   If the query parameter causes the URL to exceed the maximum URL length
-     *   supported by your client, you must specify fewer packages. Example:
-     *   `affects=package1,package2@1.0.0,package3@2.0.0` or
+     * @param affects If specified, only return advisories that affect any of `package` or
+     *   `package@version`. A maximum of 1000 packages can be specified. If the query parameter
+     *   causes the URL to exceed the maximum URL length supported by your client, you must specify
+     *   fewer packages. Example: `affects=package1,package2@1.0.0,package3@2.0.0` or
      *   `affects[]=package1&affects[]=package2@1.0.0`
-     * @param published If specified, only return advisories that were published on a
-     *   date or date range. For more information on the syntax of the date range, see
-     *   "Understanding the search syntax."
-     * @param updated If specified, only return advisories that were updated on a
-     *   date or date range. For more information on the syntax of the date range, see
-     *   "Understanding the search syntax."
-     * @param modified If specified, only show advisories that were updated or
-     *   published on a date or date range. For more information on the syntax of the
-     *   date range, see "Understanding the search syntax."
-     * @param epssPercentage If specified, only return advisories that have an EPSS
-     *   percentage score that matches the provided value. The EPSS percentage
-     *   represents the likelihood of a CVE being exploited.
-     * @param epssPercentile If specified, only return advisories that have an EPSS
-     *   percentile score that matches the provided value. The EPSS percentile
-     *   represents the relative rank of the CVE's likelihood of being exploited
-     *   compared to other CVEs.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param published If specified, only return advisories that were published on a date or date
+     *   range. For more information on the syntax of the date range, see "Understanding the search
+     *   syntax."
+     * @param updated If specified, only return advisories that were updated on a date or date
+     *   range. For more information on the syntax of the date range, see "Understanding the search
+     *   syntax."
+     * @param modified If specified, only show advisories that were updated or published on a date
+     *   or date range. For more information on the syntax of the date range, see "Understanding the
+     *   search syntax."
+     * @param epssPercentage If specified, only return advisories that have an EPSS percentage score
+     *   that matches the provided value. The EPSS percentage represents the likelihood of a CVE
+     *   being exploited.
+     * @param epssPercentile If specified, only return advisories that have an EPSS percentile score
+     *   that matches the provided value. The EPSS percentile represents the relative rank of the
+     *   CVE's likelihood of being exploited compared to other CVEs.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      * @param direction The direction to sort the results by.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param sort The property to sort the results by.
      */
     suspend fun securityAdvisoriesListGlobalAdvisories(
@@ -298,35 +247,36 @@ object SecurityAdvisories {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         sort: SecurityAdvisoriesListGlobalAdvisoriesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GlobalAdvisory> {
         return securityAdvisoriesListGlobalAdvisoriesWithRawResponse(
-            clientConfig,
-            ghsaId,
-            type,
-            cveId,
-            ecosystem,
-            severity,
-            cwes,
-            isWithdrawn,
-            affects,
-            published,
-            updated,
-            modified,
-            epssPercentage,
-            epssPercentile,
-            before,
-            after,
-            direction,
-            perPage,
-            sort,
-            options
-        ).data
+                clientConfig,
+                ghsaId,
+                type,
+                cveId,
+                ecosystem,
+                severity,
+                cwes,
+                isWithdrawn,
+                affects,
+                published,
+                updated,
+                modified,
+                epssPercentage,
+                epssPercentile,
+                before,
+                after,
+                direction,
+                perPage,
+                sort,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesListGlobalAdvisories], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [securityAdvisoriesListGlobalAdvisories], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun securityAdvisoriesListGlobalAdvisoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -348,10 +298,14 @@ object SecurityAdvisories {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         sort: SecurityAdvisoriesListGlobalAdvisoriesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GlobalAdvisory>> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<List<GlobalAdvisory>>(
@@ -359,29 +313,34 @@ object SecurityAdvisories {
                 "GET",
                 "/advisories",
                 config = clientConfig,
-                query = mapOf(
-                    "ghsa_id" to SdkClient.queryValue(ghsaId),
-                    "type" to SdkClient.queryValue(type),
-                    "cve_id" to SdkClient.queryValue(cveId),
-                    "ecosystem" to SdkClient.queryValue(ecosystem),
-                    "severity" to SdkClient.queryValue(severity),
-                    "cwes" to SdkClient.queryValue(cwes),
-                    "is_withdrawn" to SdkClient.queryValue(isWithdrawn),
-                    "affects" to SdkClient.queryValue(affects),
-                    "published" to SdkClient.queryValue(published),
-                    "updated" to SdkClient.queryValue(updated),
-                    "modified" to SdkClient.queryValue(modified),
-                    "epss_percentage" to SdkClient.queryValue(epssPercentage),
-                    "epss_percentile" to SdkClient.queryValue(epssPercentile),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "sort" to SdkClient.queryValue(sort)
-                ),
+                query =
+                    mapOf(
+                        "ghsa_id" to SdkClient.queryValue(ghsaId),
+                        "type" to SdkClient.queryValue(type),
+                        "cve_id" to SdkClient.queryValue(cveId),
+                        "ecosystem" to SdkClient.queryValue(ecosystem),
+                        "severity" to SdkClient.queryValue(severity),
+                        "cwes" to SdkClient.queryValue(cwes),
+                        "is_withdrawn" to SdkClient.queryValue(isWithdrawn),
+                        "affects" to SdkClient.queryValue(affects),
+                        "published" to SdkClient.queryValue(published),
+                        "updated" to SdkClient.queryValue(updated),
+                        "modified" to SdkClient.queryValue(modified),
+                        "epss_percentage" to SdkClient.queryValue(epssPercentage),
+                        "epss_percentile" to SdkClient.queryValue(epssPercentile),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "sort" to SdkClient.queryValue(sort),
+                    ),
                 operationId = "securityAdvisoriesListGlobalAdvisories",
                 options = options,
-                errors = mapOf("422" to ValidationErrorSimple::class.java, "429" to BasicError::class.java)
+                errors =
+                    mapOf(
+                        "422" to ValidationErrorSimple::class.java,
+                        "429" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -394,19 +353,20 @@ object SecurityAdvisories {
     suspend fun securityAdvisoriesGetGlobalAdvisory(
         clientConfig: ClientConfig,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GlobalAdvisory {
-        return securityAdvisoriesGetGlobalAdvisoryWithRawResponse(clientConfig, ghsaId, options).data
+        return securityAdvisoriesGetGlobalAdvisoryWithRawResponse(clientConfig, ghsaId, options)
+            .data
     }
 
     /**
-     * [securityAdvisoriesGetGlobalAdvisory], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [securityAdvisoriesGetGlobalAdvisory], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun securityAdvisoriesGetGlobalAdvisoryWithRawResponse(
         clientConfig: ClientConfig,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GlobalAdvisory> {
         return SdkClient.request<GlobalAdvisory>(
             SdkClient.RequestSpec(
@@ -415,29 +375,29 @@ object SecurityAdvisories {
                 config = clientConfig,
                 operationId = "securityAdvisoriesGetGlobalAdvisory",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists repository security advisories for an organization. The authenticated user must be an owner or security
-     * manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` or `repository_advisories:write` scope to use this endpoint.
+     * Lists repository security advisories for an organization. The authenticated user must be an
+     * owner or security manager for the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` or `repository_advisories:write` scope to
+     * use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of advisories to return per page. For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of advisories to return per page. For more
-     *   information, see "Using pagination in the REST API."
-     * @param state Filter by the state of the repository advisories. Only advisories
-     *   of this state will be returned.
+     * @param state Filter by the state of the repository advisories. Only advisories of this state
+     *   will be returned.
      */
     suspend fun securityAdvisoriesListOrgRepositoryAdvisories(
         clientConfig: ClientConfig,
@@ -448,24 +408,25 @@ object SecurityAdvisories {
         after: String? = null,
         perPage: Long? = null,
         state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryAdvisory> {
         return securityAdvisoriesListOrgRepositoryAdvisoriesWithRawResponse(
-            clientConfig,
-            org,
-            direction,
-            sort,
-            before,
-            after,
-            perPage,
-            state,
-            options
-        ).data
+                clientConfig,
+                org,
+                direction,
+                sort,
+                before,
+                after,
+                perPage,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesListOrgRepositoryAdvisories], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [securityAdvisoriesListOrgRepositoryAdvisories], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesListOrgRepositoryAdvisoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -476,10 +437,14 @@ object SecurityAdvisories {
         after: String? = null,
         perPage: Long? = null,
         state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryAdvisory>> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<List<RepositoryAdvisory>>(
@@ -487,44 +452,44 @@ object SecurityAdvisories {
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/security-advisories",
                 config = clientConfig,
-                query = mapOf(
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "state" to SdkClient.queryValue(state)
-                ),
+                query =
+                    mapOf(
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "state" to SdkClient.queryValue(state),
+                    ),
                 operationId = "securityAdvisoriesListOrgRepositoryAdvisories",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("400" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists security advisories in a repository. The authenticated user can access unpublished security advisories from
-     * a repository if they are a security manager or administrator of that repository, or if they are a collaborator on
-     * any security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
-     * `repository_advisories:read` scope to to get a published security advisory in a private repository, or any
-     * unpublished security advisory that the…
+     * Lists security advisories in a repository. The authenticated user can access unpublished
+     * security advisories from a repository if they are a security manager or administrator of that
+     * repository, or if they are a collaborator on any security advisory. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` or `repository_advisories:read` scope to to
+     * get a published security advisory in a private repository, or any unpublished security
+     * advisory that the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of advisories to return per page. For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of advisories to return per page. For more
-     *   information, see "Using pagination in the REST API."
-     * @param state Filter by state of the repository advisories. Only advisories of
-     *   this state will be returned.
+     * @param state Filter by state of the repository advisories. Only advisories of this state will
+     *   be returned.
      */
     suspend fun securityAdvisoriesListRepositoryAdvisories(
         clientConfig: ClientConfig,
@@ -536,25 +501,26 @@ object SecurityAdvisories {
         after: String? = null,
         perPage: Long? = null,
         state: SecurityAdvisoriesListRepositoryAdvisoriesState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryAdvisory> {
         return securityAdvisoriesListRepositoryAdvisoriesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            direction,
-            sort,
-            before,
-            after,
-            perPage,
-            state,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                direction,
+                sort,
+                before,
+                after,
+                perPage,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesListRepositoryAdvisories], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [securityAdvisoriesListRepositoryAdvisories], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesListRepositoryAdvisoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -566,10 +532,14 @@ object SecurityAdvisories {
         after: String? = null,
         perPage: Long? = null,
         state: SecurityAdvisoriesListRepositoryAdvisoriesState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryAdvisory>> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 100.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 100.0),
+            )
         }
 
         return SdkClient.request<List<RepositoryAdvisory>>(
@@ -578,44 +548,45 @@ object SecurityAdvisories {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/security-advisories",
                 config = clientConfig,
-                query = mapOf(
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "state" to SdkClient.queryValue(state)
-                ),
+                query =
+                    mapOf(
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "state" to SdkClient.queryValue(state),
+                    ),
                 operationId = "securityAdvisoriesListRepositoryAdvisories",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("400" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Creates a new repository security advisory. In order to create a draft repository security advisory, the
-     * authenticated user must be a security manager or administrator of that repository. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` or `repository_advisories:write` scope to use this endpoint.
+     * Creates a new repository security advisory. In order to create a draft repository security
+     * advisory, the authenticated user must be a security manager or administrator of that
+     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` or
+     * `repository_advisories:write` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param summary A short summary of the advisory.
      * @param description A detailed description of what the advisory impacts.
-     * @param vulnerabilities A product affected by the vulnerability detailed in a
-     *   repository security advisory.
+     * @param vulnerabilities A product affected by the vulnerability detailed in a repository
+     *   security advisory.
      * @param cveId The Common Vulnerabilities and Exposures (CVE) ID.
      * @param cweIds A list of Common Weakness Enumeration (CWE) IDs.
-     * @param credits A list of users receiving credit for their participation in the
-     *   security advisory.
-     * @param severity The severity of the advisory. You must choose between setting
-     *   this field or `cvss_vector_string`.
-     * @param cvssVectorString The CVSS vector that calculates the severity of the
-     *   advisory. You must choose between setting this field or `severity`.
-     * @param startPrivateFork Whether to create a temporary private fork of the
-     *   repository to collaborate on a fix.
+     * @param credits A list of users receiving credit for their participation in the security
+     *   advisory.
+     * @param severity The severity of the advisory. You must choose between setting this field or
+     *   `cvss_vector_string`.
+     * @param cvssVectorString The CVSS vector that calculates the severity of the advisory. You
+     *   must choose between setting this field or `severity`.
+     * @param startPrivateFork Whether to create a temporary private fork of the repository to
+     *   collaborate on a fix.
      */
     suspend fun securityAdvisoriesCreateRepositoryAdvisory(
         clientConfig: ClientConfig,
@@ -630,28 +601,29 @@ object SecurityAdvisories {
         severity: RepositoryAdvisoryCreateSeverityEnum? = null,
         cvssVectorString: String? = null,
         startPrivateFork: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryAdvisory {
         return securityAdvisoriesCreateRepositoryAdvisoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            summary,
-            description,
-            vulnerabilities,
-            cveId,
-            cweIds,
-            credits,
-            severity,
-            cvssVectorString,
-            startPrivateFork,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                summary,
+                description,
+                vulnerabilities,
+                cveId,
+                cweIds,
+                credits,
+                severity,
+                cvssVectorString,
+                startPrivateFork,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesCreateRepositoryAdvisory], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [securityAdvisoriesCreateRepositoryAdvisory], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesCreateRepositoryAdvisoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -666,7 +638,7 @@ object SecurityAdvisories {
         severity: RepositoryAdvisoryCreateSeverityEnum? = null,
         cvssVectorString: String? = null,
         startPrivateFork: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryAdvisory> {
         Validation.validateLength("summary", summary, Validation.LengthOpts(max = 1024))
 
@@ -678,49 +650,50 @@ object SecurityAdvisories {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/security-advisories",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "summary" to summary,
-                    "description" to description,
-                    "vulnerabilities" to vulnerabilities,
-                    "cve_id" to SdkClient.omitIfNull(cveId),
-                    "cwe_ids" to SdkClient.omitIfNull(cweIds),
-                    "credits" to SdkClient.omitIfNull(credits),
-                    "severity" to SdkClient.omitIfNull(severity),
-                    "cvss_vector_string" to
-                            SdkClient.omitIfNull(cvssVectorString), "start_private_fork" to
-                            SdkClient.omitIfNull(startPrivateFork)),
+                body =
+                    SdkClient.bodyMap(
+                        "summary" to summary,
+                        "description" to description,
+                        "vulnerabilities" to vulnerabilities,
+                        "cve_id" to SdkClient.omitIfNull(cveId),
+                        "cwe_ids" to SdkClient.omitIfNull(cweIds),
+                        "credits" to SdkClient.omitIfNull(credits),
+                        "severity" to SdkClient.omitIfNull(severity),
+                        "cvss_vector_string" to SdkClient.omitIfNull(cvssVectorString),
+                        "start_private_fork" to SdkClient.omitIfNull(startPrivateFork),
+                    ),
                 operationId = "securityAdvisoriesCreateRepositoryAdvisory",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to RepositoryAdvisoryDescriptionValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to RepositoryAdvisoryDescriptionValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Report a security vulnerability to the maintainers of the repository. See "Privately reporting a security
-     * vulnerability" for more information about private vulnerability reporting.
+     * Report a security vulnerability to the maintainers of the repository. See "Privately
+     * reporting a security vulnerability" for more information about private vulnerability
+     * reporting.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param summary A short summary of the advisory.
      * @param description A detailed description of what the advisory impacts.
-     * @param vulnerabilities An array of products affected by the vulnerability
-     *   detailed in a repository security advisory.
+     * @param vulnerabilities An array of products affected by the vulnerability detailed in a
+     *   repository security advisory.
      * @param cweIds A list of Common Weakness Enumeration (CWE) IDs.
-     * @param severity The severity of the advisory. You must choose between setting
-     *   this field or `cvss_vector_string`.
-     * @param cvssVectorString The CVSS vector that calculates the severity of the
-     *   advisory. You must choose between setting this field or `severity`.
-     * @param startPrivateFork Whether to create a temporary private fork of the
-     *   repository to collaborate on a fix. The fork is created only if you are
-     *   permitted to create one; otherwise, this parameter is ignored and the report
-     *   is still created.
+     * @param severity The severity of the advisory. You must choose between setting this field or
+     *   `cvss_vector_string`.
+     * @param cvssVectorString The CVSS vector that calculates the severity of the advisory. You
+     *   must choose between setting this field or `severity`.
+     * @param startPrivateFork Whether to create a temporary private fork of the repository to
+     *   collaborate on a fix. The fork is created only if you are permitted to create one;
+     *   otherwise, this parameter is ignored and the report is still created.
      */
     suspend fun securityAdvisoriesCreatePrivateVulnerabilityReport(
         clientConfig: ClientConfig,
@@ -733,26 +706,27 @@ object SecurityAdvisories {
         severity: PrivateVulnerabilityReportCreateSeverityEnum? = null,
         cvssVectorString: String? = null,
         startPrivateFork: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryAdvisory {
         return securityAdvisoriesCreatePrivateVulnerabilityReportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            summary,
-            description,
-            vulnerabilities,
-            cweIds,
-            severity,
-            cvssVectorString,
-            startPrivateFork,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                summary,
+                description,
+                vulnerabilities,
+                cweIds,
+                severity,
+                cvssVectorString,
+                startPrivateFork,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesCreatePrivateVulnerabilityReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [securityAdvisoriesCreatePrivateVulnerabilityReport], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesCreatePrivateVulnerabilityReportWithRawResponse(
         clientConfig: ClientConfig,
@@ -765,7 +739,7 @@ object SecurityAdvisories {
         severity: PrivateVulnerabilityReportCreateSeverityEnum? = null,
         cvssVectorString: String? = null,
         startPrivateFork: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryAdvisory> {
         Validation.validateLength("summary", summary, Validation.LengthOpts(max = 1024))
 
@@ -777,37 +751,39 @@ object SecurityAdvisories {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/security-advisories/reports",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "summary" to summary,
-                    "description" to description,
-                    "vulnerabilities" to SdkClient.omitIfNull(vulnerabilities),
-                    "cwe_ids" to SdkClient.omitIfNull(cweIds),
-                    "severity" to SdkClient.omitIfNull(severity),
-                    "cvss_vector_string" to
-                            SdkClient.omitIfNull(cvssVectorString), "start_private_fork" to
-                            SdkClient.omitIfNull(startPrivateFork)),
+                body =
+                    SdkClient.bodyMap(
+                        "summary" to summary,
+                        "description" to description,
+                        "vulnerabilities" to SdkClient.omitIfNull(vulnerabilities),
+                        "cwe_ids" to SdkClient.omitIfNull(cweIds),
+                        "severity" to SdkClient.omitIfNull(severity),
+                        "cvss_vector_string" to SdkClient.omitIfNull(cvssVectorString),
+                        "start_private_fork" to SdkClient.omitIfNull(startPrivateFork),
+                    ),
                 operationId = "securityAdvisoriesCreatePrivateVulnerabilityReport",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to RepositoryAdvisoryDescriptionValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to RepositoryAdvisoryDescriptionValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier. Anyone can access any
-     * published security advisory on a public repository. The authenticated user can access an unpublished security
-     * advisory from a repository if they are a security manager or administrator of that repository, or if they are a
-     * collaborator on the security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
+     * Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier.
+     * Anyone can access any published security advisory on a public repository. The authenticated
+     * user can access an unpublished security advisory from a repository if they are a security
+     * manager or administrator of that repository, or if they are a collaborator on the security
+     * advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
      * `repository_advisories:read` scope…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param ghsaId The GHSA (GitHub Security Advisory) identifier of the advisory.
      */
     suspend fun securityAdvisoriesGetRepositoryAdvisory(
@@ -815,21 +791,28 @@ object SecurityAdvisories {
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryAdvisory {
-        return securityAdvisoriesGetRepositoryAdvisoryWithRawResponse(clientConfig, owner, repo, ghsaId, options).data
+        return securityAdvisoriesGetRepositoryAdvisoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                ghsaId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesGetRepositoryAdvisory], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [securityAdvisoriesGetRepositoryAdvisory], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun securityAdvisoriesGetRepositoryAdvisoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryAdvisory> {
         return SdkClient.request<RepositoryAdvisory>(
             SdkClient.RequestSpec(
@@ -840,39 +823,39 @@ object SecurityAdvisories {
                 config = clientConfig,
                 operationId = "securityAdvisoriesGetRepositoryAdvisory",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Update a repository security advisory using its GitHub Security Advisory (GHSA) identifier. In order to update
-     * any security advisory, the authenticated user must be a security manager or administrator of that repository, or
-     * a collaborator on the repository security advisory. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` or `repository_advisories:write` scope to use this endpoint.
+     * Update a repository security advisory using its GitHub Security Advisory (GHSA) identifier.
+     * In order to update any security advisory, the authenticated user must be a security manager
+     * or administrator of that repository, or a collaborator on the repository security advisory.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` or
+     * `repository_advisories:write` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param ghsaId The GHSA (GitHub Security Advisory) identifier of the advisory.
      * @param summary A short summary of the advisory.
      * @param description A detailed description of what the advisory impacts.
      * @param cveId The Common Vulnerabilities and Exposures (CVE) ID.
-     * @param vulnerabilities A product affected by the vulnerability detailed in a
-     *   repository security advisory.
-     * @param cweIds A list of Common Weakness Enumeration (CWE) IDs.
-     * @param credits A list of users receiving credit for their participation in the
+     * @param vulnerabilities A product affected by the vulnerability detailed in a repository
      *   security advisory.
-     * @param severity The severity of the advisory. You must choose between setting
-     *   this field or `cvss_vector_string`.
-     * @param cvssVectorString The CVSS vector that calculates the severity of the
-     *   advisory. You must choose between setting this field or `severity`.
+     * @param cweIds A list of Common Weakness Enumeration (CWE) IDs.
+     * @param credits A list of users receiving credit for their participation in the security
+     *   advisory.
+     * @param severity The severity of the advisory. You must choose between setting this field or
+     *   `cvss_vector_string`.
+     * @param cvssVectorString The CVSS vector that calculates the severity of the advisory. You
+     *   must choose between setting this field or `severity`.
      * @param state The state of the advisory.
-     * @param collaboratingUsers A list of usernames who have been granted write
-     *   access to the advisory.
-     * @param collaboratingTeams A list of team slugs which have been granted write
-     *   access to the advisory.
+     * @param collaboratingUsers A list of usernames who have been granted write access to the
+     *   advisory.
+     * @param collaboratingTeams A list of team slugs which have been granted write access to the
+     *   advisory.
      */
     suspend fun securityAdvisoriesUpdateRepositoryAdvisory(
         clientConfig: ClientConfig,
@@ -890,31 +873,32 @@ object SecurityAdvisories {
         state: RepositoryAdvisoryUpdateStateEnum? = null,
         collaboratingUsers: List<String>? = null,
         collaboratingTeams: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryAdvisory {
         return securityAdvisoriesUpdateRepositoryAdvisoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ghsaId,
-            summary,
-            description,
-            cveId,
-            vulnerabilities,
-            cweIds,
-            credits,
-            severity,
-            cvssVectorString,
-            state,
-            collaboratingUsers,
-            collaboratingTeams,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ghsaId,
+                summary,
+                description,
+                cveId,
+                vulnerabilities,
+                cweIds,
+                credits,
+                severity,
+                cvssVectorString,
+                state,
+                collaboratingUsers,
+                collaboratingTeams,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesUpdateRepositoryAdvisory], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [securityAdvisoriesUpdateRepositoryAdvisory], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesUpdateRepositoryAdvisoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -932,14 +916,18 @@ object SecurityAdvisories {
         state: RepositoryAdvisoryUpdateStateEnum? = null,
         collaboratingUsers: List<String>? = null,
         collaboratingTeams: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryAdvisory> {
         if (summary != null) {
             Validation.validateLength("summary", summary, Validation.LengthOpts(max = 1024))
         }
 
         if (description != null) {
-            Validation.validateLength("description", description, Validation.LengthOpts(max = 65535))
+            Validation.validateLength(
+                "description",
+                description,
+                Validation.LengthOpts(max = 65535),
+            )
         }
 
         return SdkClient.request<RepositoryAdvisory>(
@@ -949,42 +937,43 @@ object SecurityAdvisories {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/security-advisories" +
                     "/${SdkClient.encodePathSegment(ghsaId, name = "ghsa_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "summary" to SdkClient.omitIfNull(summary),
-                    "description" to SdkClient.omitIfNull(description),
-                    "cve_id" to SdkClient.omitIfNull(cveId),
-                    "vulnerabilities" to SdkClient.omitIfNull(vulnerabilities),
-                    "cwe_ids" to SdkClient.omitIfNull(cweIds),
-                    "credits" to SdkClient.omitIfNull(credits),
-                    "severity" to SdkClient.omitIfNull(severity),
-                    "cvss_vector_string" to
-                            SdkClient.omitIfNull(cvssVectorString),
-                            "state" to SdkClient.omitIfNull(state),
-                            "collaborating_users" to
-                            SdkClient.omitIfNull(collaboratingUsers), "collaborating_teams" to
-                            SdkClient.omitIfNull(collaboratingTeams)),
+                body =
+                    SdkClient.bodyMap(
+                        "summary" to SdkClient.omitIfNull(summary),
+                        "description" to SdkClient.omitIfNull(description),
+                        "cve_id" to SdkClient.omitIfNull(cveId),
+                        "vulnerabilities" to SdkClient.omitIfNull(vulnerabilities),
+                        "cwe_ids" to SdkClient.omitIfNull(cweIds),
+                        "credits" to SdkClient.omitIfNull(credits),
+                        "severity" to SdkClient.omitIfNull(severity),
+                        "cvss_vector_string" to SdkClient.omitIfNull(cvssVectorString),
+                        "state" to SdkClient.omitIfNull(state),
+                        "collaborating_users" to SdkClient.omitIfNull(collaboratingUsers),
+                        "collaborating_teams" to SdkClient.omitIfNull(collaboratingTeams),
+                    ),
                 operationId = "securityAdvisoriesUpdateRepositoryAdvisory",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * If you want a CVE identification number for the security vulnerability in your project, and don't already have
-     * one, you can request a CVE identification number from GitHub. For more information see "Requesting a CVE
-     * identification number." You may request a CVE for public repositories, but cannot do so for private repositories.
-     * In order to request a CVE for a repository security advisory, the authenticated user must be a security manager
-     * or administrator of that repository.…
+     * If you want a CVE identification number for the security vulnerability in your project, and
+     * don't already have one, you can request a CVE identification number from GitHub. For more
+     * information see "Requesting a CVE identification number." You may request a CVE for public
+     * repositories, but cannot do so for private repositories. In order to request a CVE for a
+     * repository security advisory, the authenticated user must be a security manager or
+     * administrator of that repository.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param ghsaId The GHSA (GitHub Security Advisory) identifier of the advisory.
      */
     suspend fun securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
@@ -992,27 +981,28 @@ object SecurityAdvisories {
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return securityAdvisoriesCreateRepositoryAdvisoryCveRequestWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ghsaId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ghsaId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesCreateRepositoryAdvisoryCveRequest], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [securityAdvisoriesCreateRepositoryAdvisoryCveRequest], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun securityAdvisoriesCreateRepositoryAdvisoryCveRequestWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -1023,27 +1013,28 @@ object SecurityAdvisories {
                 config = clientConfig,
                 operationId = "securityAdvisoriesCreateRepositoryAdvisoryCveRequest",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Create a temporary private fork to collaborate on fixing a security vulnerability in a repository. Repository
-     * administrators, organization owners, and security managers can create a temporary private fork. The original
-     * reporter of a privately reported vulnerability can also create one while they remain a collaborator on the
-     * security advisory. > \[!NOTE\] > Forking a repository happens asynchronously. You may have to wait up to 5
-     * minutes before you can access the fork.
+     * Create a temporary private fork to collaborate on fixing a security vulnerability in a
+     * repository. Repository administrators, organization owners, and security managers can create
+     * a temporary private fork. The original reporter of a privately reported vulnerability can
+     * also create one while they remain a collaborator on the security advisory. > \[!NOTE\] >
+     * Forking a repository happens asynchronously. You may have to wait up to 5 minutes before you
+     * can access the fork.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param ghsaId The GHSA (GitHub Security Advisory) identifier of the advisory.
      */
     suspend fun securityAdvisoriesCreateFork(
@@ -1051,21 +1042,28 @@ object SecurityAdvisories {
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
-        return securityAdvisoriesCreateForkWithRawResponse(clientConfig, owner, repo, ghsaId, options).data
+        return securityAdvisoriesCreateForkWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                ghsaId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [securityAdvisoriesCreateFork], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [securityAdvisoriesCreateFork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun securityAdvisoriesCreateForkWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ghsaId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FullRepository> {
         return SdkClient.request<FullRepository>(
             SdkClient.RequestSpec(
@@ -1076,14 +1074,14 @@ object SecurityAdvisories {
                 config = clientConfig,
                 operationId = "securityAdvisoriesCreateFork",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
-
 }

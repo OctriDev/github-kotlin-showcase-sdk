@@ -10,46 +10,31 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Activity
- */
+/** Activity */
 data class Activity(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The SHA of the commit before the activity.
-     */
+    /** The SHA of the commit before the activity. */
     val before: String,
-    /**
-     * The SHA of the commit after the activity.
-     */
+    /** The SHA of the commit after the activity. */
     val after: String,
-    /**
-     * The full Git reference, formatted as `refs/heads/<branch name>`.
-     */
+    /** The full Git reference, formatted as `refs/heads/<branch name>`. */
     val ref: String,
-    /**
-     * The time when the activity occurred.
-     */
+    /** The time when the activity occurred. */
     val timestamp: OffsetDateTime,
-    /**
-     * The type of the activity that was performed.
-     */
+    /** The type of the activity that was performed. */
     @JsonProperty("activity_type") val activityType: ActivityActivityTypeEnum,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val actor: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val actor: NullableSimpleUser?,
 ) : SdkResource()
 
-/**
- * The type of the activity that was performed.
- */
-class ActivityActivityTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActivityActivityTypeEnum && value == other.value
+/** The type of the activity that was performed. */
+class ActivityActivityTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActivityActivityTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,92 +47,70 @@ class ActivityActivityTypeEnum private constructor(
         @JvmField val MERGE_QUEUE_MERGE = ActivityActivityTypeEnum("merge_queue_merge")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActivityActivityTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActivityActivityTypeEnum(value)
     }
 }
 
-/**
- * An autolink reference.
- */
+/** An autolink reference. */
 data class Autolink(
     val id: Long,
-    /**
-     * The prefix of a key that is linkified.
-     */
+    /** The prefix of a key that is linkified. */
     @JsonProperty("key_prefix") val keyPrefix: String,
-    /**
-     * A template for the target URL that is generated if a key was found.
-     */
+    /** A template for the target URL that is generated if a key was found. */
     @JsonProperty("url_template") val urlTemplate: String,
     /**
-     * Whether this autolink reference matches alphanumeric characters. If false, this autolink reference only matches
-     * numeric characters.
+     * Whether this autolink reference matches alphanumeric characters. If false, this autolink
+     * reference only matches numeric characters.
      */
     @JsonProperty("is_alphanumeric") val isAlphanumeric: Boolean,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Clone Traffic
- */
+/** Clone Traffic */
 data class CloneTraffic(
     val count: Long,
     val uniques: Long,
-    val clones: List<Traffic>
+    val clones: List<Traffic>,
 ) : SdkResource()
 
 typealias CodeFrequencyStat = List<Long>
 
 data class CodeownersErrorsErrorsItem(
-    /**
-     * The line number where this errors occurs.
-     */
+    /** The line number where this errors occurs. */
     val line: Long,
-    /**
-     * The column number where this errors occurs.
-     */
+    /** The column number where this errors occurs. */
     val column: Long,
-    /**
-     * The type of error.
-     */
+    /** The type of error. */
     val kind: String,
     /**
-     * A human-readable description of the error, combining information from multiple fields, laid out for display in a
-     * monospaced typeface (for example, a command-line setting).
+     * A human-readable description of the error, combining information from multiple fields, laid
+     * out for display in a monospaced typeface (for example, a command-line setting).
      */
     val message: String,
-    /**
-     * The path of the file where the error occured.
-     */
+    /** The path of the file where the error occured. */
     val path: String,
-    /**
-     * The contents of the line where the error occurs.
-     */
+    /** The contents of the line where the error occurs. */
     val source: String? = null,
     /**
-     * Suggested action to fix the error. This will usually be `null`, but is provided for some common errors.
+     * Suggested action to fix the error. This will usually be `null`, but is provided for some
+     * common errors.
      */
-    val suggestion: String? = null
+    val suggestion: String? = null,
 ) : SdkResource()
 
-/**
- * A list of errors found in a repo's CODEOWNERS file
- */
-data class CodeownersErrors(
-    val errors: List<CodeownersErrorsErrorsItem>
-) : SdkResource()
+/** A list of errors found in a repo's CODEOWNERS file */
+data class CodeownersErrors(val errors: List<CodeownersErrorsErrorsItem>) : SdkResource()
 
 data class CollaboratorPermissions(
     val pull: Boolean,
     val push: Boolean,
     val admin: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Collaborator
- */
+/** Collaborator */
 data class Collaborator(
     val login: String,
     val id: Long,
@@ -171,78 +134,64 @@ data class Collaborator(
     val email: String? = null,
     val name: String? = null,
     val permissions: CollaboratorPermissions? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-/**
- * Combined Commit Status
- */
+/** Combined Commit Status */
 data class CombinedCommitStatus(
     val state: String,
     val statuses: List<SimpleCommitStatus>,
     val sha: String,
     @JsonProperty("total_count") val totalCount: Long,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
     @JsonProperty("commit_url") val commitUrl: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class CommunityProfileFiles(
-    /**
-     * Code of Conduct Simple
-     */
-    @get:JsonInclude @JsonProperty("code_of_conduct") val codeOfConduct: NullableCodeOfConductSimple?,
-    @get:JsonInclude @JsonProperty("code_of_conduct_file") val codeOfConductFile: NullableCommunityHealthFile?,
-    /**
-     * License Simple
-     */
+    /** Code of Conduct Simple */
+    @get:JsonInclude
+    @JsonProperty("code_of_conduct")
+    val codeOfConduct: NullableCodeOfConductSimple?,
+    @get:JsonInclude
+    @JsonProperty("code_of_conduct_file")
+    val codeOfConductFile: NullableCommunityHealthFile?,
+    /** License Simple */
     @get:JsonInclude val license: NullableLicenseSimple?,
     @get:JsonInclude val contributing: NullableCommunityHealthFile?,
     @get:JsonInclude val readme: NullableCommunityHealthFile?,
-    @get:JsonInclude @JsonProperty("issue_template") val issueTemplate: NullableCommunityHealthFile?,
-    @get:JsonInclude @JsonProperty("pull_request_template") val pullRequestTemplate: NullableCommunityHealthFile?
+    @get:JsonInclude
+    @JsonProperty("issue_template")
+    val issueTemplate: NullableCommunityHealthFile?,
+    @get:JsonInclude
+    @JsonProperty("pull_request_template")
+    val pullRequestTemplate: NullableCommunityHealthFile?,
 ) : SdkResource()
 
-/**
- * Community Profile
- */
+/** Community Profile */
 data class CommunityProfile(
     @JsonProperty("health_percentage") val healthPercentage: Long,
     @get:JsonInclude val description: String?,
     @get:JsonInclude val documentation: String?,
     val files: CommunityProfileFiles,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
-    @JsonProperty("content_reports_enabled") val contentReportsEnabled: Boolean? = null
+    @JsonProperty("content_reports_enabled") val contentReportsEnabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A GitHub App that is providing a custom deployment protection rule.
- */
+/** A GitHub App that is providing a custom deployment protection rule. */
 data class CustomDeploymentRuleApp(
-    /**
-     * The unique identifier of the deployment protection rule integration.
-     */
+    /** The unique identifier of the deployment protection rule integration. */
     val id: Long,
-    /**
-     * The slugified name of the deployment protection rule integration.
-     */
+    /** The slugified name of the deployment protection rule integration. */
     val slug: String,
-    /**
-     * The URL for the endpoint to get details about the app.
-     */
+    /** The URL for the endpoint to get details about the app. */
     @JsonProperty("integration_url") val integrationUrl: String,
-    /**
-     * The node ID for the deployment protection rule integration.
-     */
-    @JsonProperty("node_id") val nodeId: String
+    /** The node ID for the deployment protection rule integration. */
+    @JsonProperty("node_id") val nodeId: String,
 ) : SdkResource()
 
-/**
- * An SSH key granting access to a single repository.
- */
+/** An SSH key granting access to a single repository. */
 data class DeployKey(
     val id: Long,
     val key: String,
@@ -253,13 +202,13 @@ data class DeployKey(
     @JsonProperty("read_only") val readOnly: Boolean,
     @JsonProperty("added_by") val addedBy: String? = null,
     @JsonProperty("last_used") val lastUsed: OffsetDateTime? = null,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
 data class FileCommitContentLinks(
     val self: String? = null,
     val git: String? = null,
-    val html: String? = null
+    val html: String? = null,
 ) : SdkResource()
 
 data class FileCommitContent(
@@ -272,30 +221,30 @@ data class FileCommitContent(
     @JsonProperty("git_url") val gitUrl: String? = null,
     @JsonProperty("download_url") val downloadUrl: String? = null,
     val type: String? = null,
-    @JsonProperty("_links") val links: FileCommitContentLinks? = null
+    @JsonProperty("_links") val links: FileCommitContentLinks? = null,
 ) : SdkResource()
 
 data class FileCommitCommitAuthor(
     val date: String? = null,
     val name: String? = null,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource()
 
 data class FileCommitCommitCommitter(
     val date: String? = null,
     val name: String? = null,
-    val email: String? = null
+    val email: String? = null,
 ) : SdkResource()
 
 data class FileCommitCommitTree(
     val url: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource()
 
 data class FileCommitCommitParentsItem(
     val url: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
-    val sha: String? = null
+    val sha: String? = null,
 ) : SdkResource()
 
 data class FileCommitCommitVerification(
@@ -303,7 +252,7 @@ data class FileCommitCommitVerification(
     val reason: String? = null,
     val signature: String? = null,
     val payload: String? = null,
-    @JsonProperty("verified_at") val verifiedAt: String? = null
+    @JsonProperty("verified_at") val verifiedAt: String? = null,
 ) : SdkResource()
 
 data class FileCommitCommit(
@@ -316,33 +265,30 @@ data class FileCommitCommit(
     val message: String? = null,
     val tree: FileCommitCommitTree? = null,
     val parents: List<FileCommitCommitParentsItem>? = null,
-    val verification: FileCommitCommitVerification? = null
+    val verification: FileCommitCommitVerification? = null,
 ) : SdkResource()
 
-/**
- * File Commit
- */
+/** File Commit */
 data class FileCommit(
     @get:JsonInclude val content: FileCommitContent?,
-    val commit: FileCommitCommit
+    val commit: FileCommitCommit,
 ) : SdkResource()
 
 typealias Language = Map<String, Long>
 
-/**
- * Results of a successful merge upstream request
- */
+/** Results of a successful merge upstream request */
 data class MergedUpstream(
     val message: String? = null,
     @JsonProperty("merge_type") val mergeType: MergedUpstreamMergeTypeEnum? = null,
-    @JsonProperty("base_branch") val baseBranch: String? = null
+    @JsonProperty("base_branch") val baseBranch: String? = null,
 ) : SdkResource()
 
-class MergedUpstreamMergeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MergedUpstreamMergeTypeEnum && value == other.value
+class MergedUpstreamMergeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MergedUpstreamMergeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -352,43 +298,38 @@ class MergedUpstreamMergeTypeEnum private constructor(
         @JvmField val NONE = MergedUpstreamMergeTypeEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MergedUpstreamMergeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MergedUpstreamMergeTypeEnum(value)
     }
 }
 
 data class ParticipationStats(
     val all: List<Long>,
-    val owner: List<Long>
+    val owner: List<Long>,
 ) : SdkResource()
 
 typealias PreventSelfReview = Boolean
 
-/**
- * Referrer Traffic
- */
+/** Referrer Traffic */
 data class ReferrerTraffic(
     val referrer: String,
     val count: Long,
-    val uniques: Long
+    val uniques: Long,
 ) : SdkResource()
 
 data class ShortBranchCommit(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Short Branch
- */
+/** Short Branch */
 data class ShortBranch(
     val name: String,
     val commit: ShortBranchCommit,
     val protected: Boolean,
-    /**
-     * Branch Protection
-     */
+    /** Branch Protection */
     val protection: BranchProtection? = null,
-    @JsonProperty("protection_url") val protectionUrl: String? = null
+    @JsonProperty("protection_url") val protectionUrl: String? = null,
 ) : SdkResource()
 
 data class SimpleCommitStatus(
@@ -402,45 +343,37 @@ data class SimpleCommitStatus(
     val url: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    val required: Boolean? = null
+    val required: Boolean? = null,
 ) : SdkResource()
 
 data class TagCommit(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Tag
- */
+/** Tag */
 data class Tag(
     val name: String,
     val commit: TagCommit,
     @JsonProperty("zipball_url") val zipballUrl: String,
     @JsonProperty("tarball_url") val tarballUrl: String,
-    @JsonProperty("node_id") val nodeId: String
+    @JsonProperty("node_id") val nodeId: String,
 ) : SdkResource()
 
-/**
- * A topic aggregates entities that are related to a subject.
- */
-data class Topic(
-    val names: List<String>
-) : SdkResource()
+/** A topic aggregates entities that are related to a subject. */
+data class Topic(val names: List<String>) : SdkResource()
 
 data class Traffic(
     val timestamp: OffsetDateTime,
     val uniques: Long,
-    val count: Long
+    val count: Long,
 ) : SdkResource()
 
-/**
- * View Traffic
- */
+/** View Traffic */
 data class ViewTraffic(
     val count: Long,
     val uniques: Long,
-    val views: List<Traffic>
+    val views: List<Traffic>,
 ) : SdkResource()
 
 typealias WaitTimer = Long

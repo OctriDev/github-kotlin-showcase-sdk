@@ -20,24 +20,19 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class GlobalAdvisoryIdentifiersItem(
-    /**
-     * The type of identifier.
-     */
+    /** The type of identifier. */
     val type: GlobalAdvisoryIdentifiersItemTypeEnum,
-    /**
-     * The identifier value.
-     */
-    val value: String
+    /** The identifier value. */
+    val value: String,
 ) : SdkResource()
 
-/**
- * The type of identifier.
- */
-class GlobalAdvisoryIdentifiersItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GlobalAdvisoryIdentifiersItemTypeEnum && value == other.value
+/** The type of identifier. */
+class GlobalAdvisoryIdentifiersItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GlobalAdvisoryIdentifiersItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,51 +41,39 @@ class GlobalAdvisoryIdentifiersItemTypeEnum private constructor(
         @JvmField val GHSA = GlobalAdvisoryIdentifiersItemTypeEnum("GHSA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GlobalAdvisoryIdentifiersItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GlobalAdvisoryIdentifiersItemTypeEnum(value)
     }
 }
 
 data class GlobalAdvisoryCvss(
-    /**
-     * The CVSS vector.
-     */
+    /** The CVSS vector. */
     @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
-    /**
-     * The CVSS score.
-     */
-    @get:JsonInclude val score: Double?
+    /** The CVSS score. */
+    @get:JsonInclude val score: Double?,
 ) : SdkResource()
 
 data class GlobalAdvisoryCwesItem(
-    /**
-     * The Common Weakness Enumeration (CWE) identifier.
-     */
+    /** The Common Weakness Enumeration (CWE) identifier. */
     @JsonProperty("cwe_id") val cweId: String,
-    /**
-     * The name of the CWE.
-     */
-    val name: String
+    /** The name of the CWE. */
+    val name: String,
 ) : SdkResource()
 
 data class GlobalAdvisoryCreditsItem(
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: SimpleUser,
-    /**
-     * The type of credit the user is receiving.
-     */
-    val type: SecurityAdvisoryCreditTypes
+    /** The type of credit the user is receiving. */
+    val type: SecurityAdvisoryCreditTypes,
 ) : SdkResource()
 
-/**
- * The type of credit the user is receiving.
- */
-class SecurityAdvisoryCreditTypes private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SecurityAdvisoryCreditTypes && value == other.value
+/** The type of credit the user is receiving. */
+class SecurityAdvisoryCreditTypes private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SecurityAdvisoryCreditTypes && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -107,102 +90,67 @@ class SecurityAdvisoryCreditTypes private constructor(
         @JvmField val OTHER = SecurityAdvisoryCreditTypes("other")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAdvisoryCreditTypes(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAdvisoryCreditTypes(value)
     }
 }
 
-/**
- * A GitHub Security Advisory.
- */
+/** A GitHub Security Advisory. */
 data class GlobalAdvisory(
-    /**
-     * The GitHub Security Advisory ID.
-     */
+    /** The GitHub Security Advisory ID. */
     @JsonProperty("ghsa_id") val ghsaId: String,
-    /**
-     * The Common Vulnerabilities and Exposures (CVE) ID.
-     */
+    /** The Common Vulnerabilities and Exposures (CVE) ID. */
     @get:JsonInclude @JsonProperty("cve_id") val cveId: String?,
-    /**
-     * The API URL for the advisory.
-     */
+    /** The API URL for the advisory. */
     val url: String,
-    /**
-     * The URL for the advisory.
-     */
+    /** The URL for the advisory. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The API URL for the repository advisory.
-     */
+    /** The API URL for the repository advisory. */
     @get:JsonInclude @JsonProperty("repository_advisory_url") val repositoryAdvisoryUrl: String?,
-    /**
-     * A short summary of the advisory.
-     */
+    /** A short summary of the advisory. */
     val summary: String,
-    /**
-     * A detailed description of what the advisory entails.
-     */
+    /** A detailed description of what the advisory entails. */
     @get:JsonInclude val description: String?,
-    /**
-     * The type of advisory.
-     */
+    /** The type of advisory. */
     val type: GlobalAdvisoryTypeEnum,
-    /**
-     * The severity of the advisory.
-     */
+    /** The severity of the advisory. */
     val severity: GlobalAdvisorySeverityEnum,
-    /**
-     * The URL of the advisory's source code.
-     */
+    /** The URL of the advisory's source code. */
     @get:JsonInclude @JsonProperty("source_code_location") val sourceCodeLocation: String?,
     @get:JsonInclude val identifiers: List<GlobalAdvisoryIdentifiersItem>?,
     @get:JsonInclude val references: List<String>?,
-    /**
-     * The date and time of when the advisory was published, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was published, in ISO 8601 format. */
     @JsonProperty("published_at") val publishedAt: OffsetDateTime,
-    /**
-     * The date and time of when the advisory was last updated, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was last updated, in ISO 8601 format. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The date and time of when the advisory was reviewed by GitHub, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was reviewed by GitHub, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("github_reviewed_at") val githubReviewedAt: OffsetDateTime?,
     /**
-     * The date and time when the advisory was published in the National Vulnerability Database, in ISO 8601 format.
-     * This field is only populated when the advisory is imported from the National Vulnerability Database.
+     * The date and time when the advisory was published in the National Vulnerability Database, in
+     * ISO 8601 format. This field is only populated when the advisory is imported from the National
+     * Vulnerability Database.
      */
     @get:JsonInclude @JsonProperty("nvd_published_at") val nvdPublishedAt: OffsetDateTime?,
-    /**
-     * The date and time of when the advisory was withdrawn, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was withdrawn, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("withdrawn_at") val withdrawnAt: OffsetDateTime?,
-    /**
-     * The products and respective version ranges affected by the advisory.
-     */
+    /** The products and respective version ranges affected by the advisory. */
     @get:JsonInclude val vulnerabilities: List<Vulnerability>?,
     @get:JsonInclude val cvss: GlobalAdvisoryCvss?,
     @get:JsonInclude val cwes: List<GlobalAdvisoryCwesItem>?,
-    /**
-     * The users who contributed to the advisory.
-     */
+    /** The users who contributed to the advisory. */
     @get:JsonInclude val credits: List<GlobalAdvisoryCreditsItem>?,
     @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null,
-    /**
-     * The EPSS scores as calculated by the Exploit Prediction Scoring System.
-     */
-    val epss: SecurityAdvisoryEpss? = null
+    /** The EPSS scores as calculated by the Exploit Prediction Scoring System. */
+    val epss: SecurityAdvisoryEpss? = null,
 ) : SdkResource()
 
-/**
- * The type of advisory.
- */
-class GlobalAdvisoryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GlobalAdvisoryTypeEnum && value == other.value
+/** The type of advisory. */
+class GlobalAdvisoryTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GlobalAdvisoryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,18 +160,18 @@ class GlobalAdvisoryTypeEnum private constructor(
         @JvmField val MALWARE = GlobalAdvisoryTypeEnum("malware")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GlobalAdvisoryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GlobalAdvisoryTypeEnum(value)
     }
 }
 
-/**
- * The severity of the advisory.
- */
-class GlobalAdvisorySeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GlobalAdvisorySeverityEnum && value == other.value
+/** The severity of the advisory. */
+class GlobalAdvisorySeverityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GlobalAdvisorySeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -235,30 +183,26 @@ class GlobalAdvisorySeverityEnum private constructor(
         @JvmField val UNKNOWN = GlobalAdvisorySeverityEnum("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GlobalAdvisorySeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GlobalAdvisorySeverityEnum(value)
     }
 }
 
 data class RepositoryAdvisoryIdentifiersItem(
-    /**
-     * The type of identifier.
-     */
+    /** The type of identifier. */
     val type: RepositoryAdvisoryIdentifiersItemTypeEnum,
-    /**
-     * The identifier value.
-     */
-    val value: String
+    /** The identifier value. */
+    val value: String,
 ) : SdkResource()
 
-/**
- * The type of identifier.
- */
-class RepositoryAdvisoryIdentifiersItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of identifier. */
+class RepositoryAdvisoryIdentifiersItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryAdvisoryIdentifiersItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -267,148 +211,96 @@ class RepositoryAdvisoryIdentifiersItemTypeEnum private constructor(
         @JvmField val GHSA = RepositoryAdvisoryIdentifiersItemTypeEnum("GHSA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryAdvisoryIdentifiersItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryAdvisoryIdentifiersItemTypeEnum(value)
     }
 }
 
 data class RepositoryAdvisorySubmission(
-    /**
-     * Whether a private vulnerability report was accepted by the repository's administrators.
-     */
+    /** Whether a private vulnerability report was accepted by the repository's administrators. */
     val accepted: Boolean
 ) : SdkResource()
 
 data class RepositoryAdvisoryCvss(
-    /**
-     * The CVSS vector.
-     */
+    /** The CVSS vector. */
     @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
-    /**
-     * The CVSS score.
-     */
-    @get:JsonInclude val score: Double?
+    /** The CVSS score. */
+    @get:JsonInclude val score: Double?,
 ) : SdkResource()
 
 data class RepositoryAdvisoryCwesItem(
-    /**
-     * The Common Weakness Enumeration (CWE) identifier.
-     */
+    /** The Common Weakness Enumeration (CWE) identifier. */
     @JsonProperty("cwe_id") val cweId: String,
-    /**
-     * The name of the CWE.
-     */
-    val name: String
+    /** The name of the CWE. */
+    val name: String,
 ) : SdkResource()
 
 data class RepositoryAdvisoryCreditsItem(
-    /**
-     * The username of the user credited.
-     */
+    /** The username of the user credited. */
     val login: String? = null,
-    /**
-     * The type of credit the user is receiving.
-     */
-    val type: SecurityAdvisoryCreditTypes? = null
+    /** The type of credit the user is receiving. */
+    val type: SecurityAdvisoryCreditTypes? = null,
 ) : SdkResource()
 
-/**
- * A repository security advisory.
- */
+/** A repository security advisory. */
 data class RepositoryAdvisory(
-    /**
-     * The GitHub Security Advisory ID.
-     */
+    /** The GitHub Security Advisory ID. */
     @JsonProperty("ghsa_id") val ghsaId: String,
-    /**
-     * The Common Vulnerabilities and Exposures (CVE) ID.
-     */
+    /** The Common Vulnerabilities and Exposures (CVE) ID. */
     @get:JsonInclude @JsonProperty("cve_id") val cveId: String?,
-    /**
-     * The API URL for the advisory.
-     */
+    /** The API URL for the advisory. */
     val url: String,
-    /**
-     * The URL for the advisory.
-     */
+    /** The URL for the advisory. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * A short summary of the advisory.
-     */
+    /** A short summary of the advisory. */
     val summary: String,
-    /**
-     * A detailed description of what the advisory entails.
-     */
+    /** A detailed description of what the advisory entails. */
     @get:JsonInclude val description: String?,
-    /**
-     * The severity of the advisory.
-     */
+    /** The severity of the advisory. */
     @get:JsonInclude val severity: RepositoryAdvisorySeverityEnum?,
-    /**
-     * The author of the advisory.
-     */
+    /** The author of the advisory. */
     @get:JsonInclude val author: SimpleUser?,
-    /**
-     * The publisher of the advisory.
-     */
+    /** The publisher of the advisory. */
     @get:JsonInclude val publisher: SimpleUser?,
     val identifiers: List<RepositoryAdvisoryIdentifiersItem>,
-    /**
-     * The state of the advisory.
-     */
+    /** The state of the advisory. */
     val state: RepositoryAdvisoryStateEnum,
-    /**
-     * The date and time of when the advisory was created, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was created, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
-    /**
-     * The date and time of when the advisory was last updated, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was last updated, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
-    /**
-     * The date and time of when the advisory was published, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was published, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("published_at") val publishedAt: OffsetDateTime?,
-    /**
-     * The date and time of when the advisory was closed, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was closed, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
-    /**
-     * The date and time of when the advisory was withdrawn, in ISO 8601 format.
-     */
+    /** The date and time of when the advisory was withdrawn, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("withdrawn_at") val withdrawnAt: OffsetDateTime?,
     @get:JsonInclude val submission: RepositoryAdvisorySubmission?,
     @get:JsonInclude val vulnerabilities: List<RepositoryAdvisoryVulnerability>?,
     @get:JsonInclude val cvss: RepositoryAdvisoryCvss?,
     @get:JsonInclude val cwes: List<RepositoryAdvisoryCwesItem>?,
-    /**
-     * A list of only the CWE IDs.
-     */
+    /** A list of only the CWE IDs. */
     @get:JsonInclude @JsonProperty("cwe_ids") val cweIds: List<String>?,
     @get:JsonInclude val credits: List<RepositoryAdvisoryCreditsItem>?,
-    @get:JsonInclude @JsonProperty("credits_detailed") val creditsDetailed: List<RepositoryAdvisoryCredit>?,
-    /**
-     * A list of users that collaborate on the advisory.
-     */
+    @get:JsonInclude
+    @JsonProperty("credits_detailed")
+    val creditsDetailed: List<RepositoryAdvisoryCredit>?,
+    /** A list of users that collaborate on the advisory. */
     @get:JsonInclude @JsonProperty("collaborating_users") val collaboratingUsers: List<SimpleUser>?,
-    /**
-     * A list of teams that collaborate on the advisory.
-     */
+    /** A list of teams that collaborate on the advisory. */
     @get:JsonInclude @JsonProperty("collaborating_teams") val collaboratingTeams: List<Team>?,
-    /**
-     * A temporary private fork of the advisory's repository for collaborating on a fix.
-     */
+    /** A temporary private fork of the advisory's repository for collaborating on a fix. */
     @get:JsonInclude @JsonProperty("private_fork") val privateFork: SimpleRepository?,
-    @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null
+    @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null,
 ) : SdkResource()
 
-/**
- * The severity of the advisory.
- */
-class RepositoryAdvisorySeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryAdvisorySeverityEnum && value == other.value
+/** The severity of the advisory. */
+class RepositoryAdvisorySeverityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryAdvisorySeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -419,18 +311,18 @@ class RepositoryAdvisorySeverityEnum private constructor(
         @JvmField val LOW = RepositoryAdvisorySeverityEnum("low")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryAdvisorySeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryAdvisorySeverityEnum(value)
     }
 }
 
-/**
- * The state of the advisory.
- */
-class RepositoryAdvisoryStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryAdvisoryStateEnum && value == other.value
+/** The state of the advisory. */
+class RepositoryAdvisoryStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryAdvisoryStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -442,36 +334,28 @@ class RepositoryAdvisoryStateEnum private constructor(
         @JvmField val TRIAGE = RepositoryAdvisoryStateEnum("triage")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryAdvisoryStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryAdvisoryStateEnum(value)
     }
 }
 
-/**
- * A credit given to a user for a repository security advisory.
- */
+/** A credit given to a user for a repository security advisory. */
 data class RepositoryAdvisoryCredit(
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: SimpleUser,
-    /**
-     * The type of credit the user is receiving.
-     */
+    /** The type of credit the user is receiving. */
     val type: SecurityAdvisoryCreditTypes,
-    /**
-     * The state of the user's acceptance of the credit.
-     */
-    val state: RepositoryAdvisoryCreditStateEnum
+    /** The state of the user's acceptance of the credit. */
+    val state: RepositoryAdvisoryCreditStateEnum,
 ) : SdkResource()
 
-/**
- * The state of the user's acceptance of the credit.
- */
-class RepositoryAdvisoryCreditStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryAdvisoryCreditStateEnum && value == other.value
+/** The state of the user's acceptance of the credit. */
+class RepositoryAdvisoryCreditStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryAdvisoryCreditStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -481,15 +365,17 @@ class RepositoryAdvisoryCreditStateEnum private constructor(
         @JvmField val PENDING = RepositoryAdvisoryCreditStateEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryAdvisoryCreditStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryAdvisoryCreditStateEnum(value)
     }
 }
 
 data class RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
     /**
-     * A machine-readable identifier for the problem. `missing_section`, `empty_section`, `unchecked_required_option`,
-     * and `sections_out_of_order` come from validating the description against the repository's report template; other
-     * codes are shared with other validation failures on this endpoint.
+     * A machine-readable identifier for the problem. `missing_section`, `empty_section`,
+     * `unchecked_required_option`, and `sections_out_of_order` come from validating the description
+     * against the repository's report template; other codes are shared with other validation
+     * failures on this endpoint.
      */
     val code: String,
     val resource: String? = null,
@@ -497,29 +383,28 @@ data class RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
     val message: String? = null,
     val index: Long? = null,
     val value: RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue? = null,
-    /**
-     * The report template section the violation concerns.
-     */
+    /** The report template section the violation concerns. */
     val section: String? = null,
     /**
      * The checkbox option left unticked. Only present when `code` is `unchecked_required_option`.
      */
-    val option: String? = null
+    val option: String? = null,
 ) : SdkResource()
 
-/**
- * The description does not answer the repository's report template.
- */
+/** The description does not answer the repository's report template. */
 data class RepositoryAdvisoryDescriptionValidationError(
     val message: String,
     @JsonProperty("documentation_url") val documentationUrl: String,
-    val errors: List<RepositoryAdvisoryDescriptionValidationErrorErrorsItem>? = null
+    val errors: List<RepositoryAdvisoryDescriptionValidationErrorErrorsItem>? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-@JsonDeserialize(using = RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.Deserializer::class)
+@JsonDeserialize(
+    using = RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.Deserializer::class
+)
 sealed interface RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -527,101 +412,90 @@ sealed interface RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue::class.java,
-                    "no RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue::class.java,
+                        "no RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
 
     companion object {
-        fun of(value: String): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue = StringValue(value)
-        fun of(value: Long): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue = LongValue(value)
-        fun of(value: List<String>): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue = ListValue(value)
+        fun of(value: String): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue =
+            StringValue(value)
+
+        fun of(value: Long): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue =
+            LongValue(value)
+
+        fun of(value: List<String>): RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue =
+            ListValue(value)
     }
 }
 
-/**
- * The name of the package affected by the vulnerability.
- */
+/** The name of the package affected by the vulnerability. */
 data class RepositoryAdvisoryVulnerabilityPackage(
-    /**
-     * The package's language or package management ecosystem.
-     */
+    /** The package's language or package management ecosystem. */
     val ecosystem: SecurityAdvisoryEcosystems,
-    /**
-     * The unique package name within its ecosystem.
-     */
-    @get:JsonInclude val name: String?
+    /** The unique package name within its ecosystem. */
+    @get:JsonInclude val name: String?,
 ) : SdkResource()
 
-/**
- * A product affected by the vulnerability detailed in a repository security advisory.
- */
+/** A product affected by the vulnerability detailed in a repository security advisory. */
 data class RepositoryAdvisoryVulnerability(
-    /**
-     * The name of the package affected by the vulnerability.
-     */
-    @get:JsonInclude @JsonProperty("package") val `package`: RepositoryAdvisoryVulnerabilityPackage?,
-    /**
-     * The range of the package versions affected by the vulnerability.
-     */
+    /** The name of the package affected by the vulnerability. */
+    @get:JsonInclude
+    @JsonProperty("package")
+    val `package`: RepositoryAdvisoryVulnerabilityPackage?,
+    /** The range of the package versions affected by the vulnerability. */
     @get:JsonInclude @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String?,
-    /**
-     * The package version(s) that resolve the vulnerability.
-     */
+    /** The package version(s) that resolve the vulnerability. */
     @get:JsonInclude @JsonProperty("patched_versions") val patchedVersions: String?,
-    /**
-     * The functions in the package that are affected.
-     */
-    @get:JsonInclude @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>?
+    /** The functions in the package that are affected. */
+    @get:JsonInclude @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>?,
 ) : SdkResource()
 
-/**
- * The name of the package affected by the vulnerability.
- */
+/** The name of the package affected by the vulnerability. */
 data class VulnerabilityPackage(
-    /**
-     * The package's language or package management ecosystem.
-     */
+    /** The package's language or package management ecosystem. */
     val ecosystem: SecurityAdvisoryEcosystems,
-    /**
-     * The unique package name within its ecosystem.
-     */
-    @get:JsonInclude val name: String?
+    /** The unique package name within its ecosystem. */
+    @get:JsonInclude val name: String?,
 ) : SdkResource()
 
 /**
- * A vulnerability describing the product and its affected versions within a GitHub Security Advisory.
+ * A vulnerability describing the product and its affected versions within a GitHub Security
+ * Advisory.
  */
 data class Vulnerability(
-    /**
-     * The name of the package affected by the vulnerability.
-     */
+    /** The name of the package affected by the vulnerability. */
     @get:JsonInclude @JsonProperty("package") val `package`: VulnerabilityPackage?,
-    /**
-     * The range of the package versions affected by the vulnerability.
-     */
+    /** The range of the package versions affected by the vulnerability. */
     @get:JsonInclude @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String?,
-    /**
-     * The package version that resolves the vulnerability.
-     */
+    /** The package version that resolves the vulnerability. */
     @get:JsonInclude @JsonProperty("first_patched_version") val firstPatchedVersion: String?,
-    /**
-     * The functions in the package that are affected by the vulnerability.
-     */
-    @get:JsonInclude @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>?
+    /** The functions in the package that are affected by the vulnerability. */
+    @get:JsonInclude @JsonProperty("vulnerable_functions") val vulnerableFunctions: List<String>?,
 ) : SdkResource()

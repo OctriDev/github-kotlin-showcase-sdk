@@ -21,14 +21,14 @@ internal object OrgsListOutsideCollaboratorsOperation {
      * List all users who are outside collaborators of an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Filter the list of outside collaborators. `2fa_disabled` means
-     *   that only outside collaborators without two-factor authentication enabled will
-     *   be returned. `2fa_insecure` means that only outside collaborators with
-     *   insecure 2FA methods will be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param filter Filter the list of outside collaborators. `2fa_disabled` means that only
+     *   outside collaborators without two-factor authentication enabled will be returned.
+     *   `2fa_insecure` means that only outside collaborators with insecure 2FA methods will be
+     *   returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListOutsideCollaborators(
         clientConfig: ClientConfig,
@@ -36,14 +36,22 @@ internal object OrgsListOutsideCollaboratorsOperation {
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return orgsListOutsideCollaboratorsWithRawResponse(clientConfig, org, filter, perPage, page, options).data
+        return orgsListOutsideCollaboratorsWithRawResponse(
+                clientConfig,
+                org,
+                filter,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListOutsideCollaborators], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListOutsideCollaborators], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListOutsideCollaboratorsWithRawResponse(
         clientConfig: ClientConfig,
@@ -51,20 +59,21 @@ internal object OrgsListOutsideCollaboratorsOperation {
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/outside_collaborators",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListOutsideCollaborators",
-                options = options
+                options = options,
             )
         )
     }
@@ -73,14 +82,14 @@ internal object OrgsListOutsideCollaboratorsOperation {
      * List all users who are outside collaborators of an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param filter Filter the list of outside collaborators. `2fa_disabled` means
-     *   that only outside collaborators without two-factor authentication enabled will
-     *   be returned. `2fa_insecure` means that only outside collaborators with
-     *   insecure 2FA methods will be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param filter Filter the list of outside collaborators. `2fa_disabled` means that only
+     *   outside collaborators without two-factor authentication enabled will be returned.
+     *   `2fa_insecure` means that only outside collaborators with insecure 2FA methods will be
+     *   returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListOutsideCollaboratorsPaginated(
         clientConfig: ClientConfig,
@@ -88,9 +97,11 @@ internal object OrgsListOutsideCollaboratorsOperation {
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
-        sdkItems(orgsListOutsideCollaboratorsPages(clientConfig, org, filter, perPage, page, options))
+        sdkItems(
+            orgsListOutsideCollaboratorsPages(clientConfig, org, filter, perPage, page, options)
+        )
 
     /** The pages of [orgsListOutsideCollaboratorsPaginated], each with the answer it came in. */
     fun orgsListOutsideCollaboratorsPages(
@@ -99,49 +110,59 @@ internal object OrgsListOutsideCollaboratorsOperation {
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListOutsideCollaborators(clientConfig, org, filter, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsListOutsideCollaborators(clientConfig, org, filter, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsConvertMemberToOutsideCollaboratorOperation {
     /**
-     * When an organization member is converted to an outside collaborator, they'll only have access to the repositories
-     * that their current team membership allows. The user will no longer be a member of the organization. For more
-     * information, see "Converting an organization member to an outside collaborator". Converting an organization
-     * member to an outside collaborator may be restricted by enterprise administrators. For more information, see
-     * "Enforcing repository management…
+     * When an organization member is converted to an outside collaborator, they'll only have access
+     * to the repositories that their current team membership allows. The user will no longer be a
+     * member of the organization. For more information, see "Converting an organization member to
+     * an outside collaborator". Converting an organization member to an outside collaborator may be
+     * restricted by enterprise administrators. For more information, see "Enforcing repository
+     * management…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
-     * @param async When set to `true`, the request will be performed asynchronously.
-     *   Returns a 202 status code when the job is successfully queued.
+     * @param async When set to `true`, the request will be performed asynchronously. Returns a 202
+     *   status code when the job is successfully queued.
      */
     suspend fun orgsConvertMemberToOutsideCollaborator(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         async: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
-        return orgsConvertMemberToOutsideCollaboratorWithRawResponse(clientConfig, org, username, async, options).data
+        return orgsConvertMemberToOutsideCollaboratorWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                async,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsConvertMemberToOutsideCollaborator], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [orgsConvertMemberToOutsideCollaborator], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsConvertMemberToOutsideCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         async: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -152,7 +173,7 @@ internal object OrgsConvertMemberToOutsideCollaboratorOperation {
                 body = SdkClient.bodyMap("async" to SdkClient.omitIfNull(async)),
                 operationId = "orgsConvertMemberToOutsideCollaborator",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -169,20 +190,21 @@ internal object OrgsRemoveOutsideCollaboratorOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsRemoveOutsideCollaboratorWithRawResponse(clientConfig, org, username, options).data
+        return orgsRemoveOutsideCollaboratorWithRawResponse(clientConfig, org, username, options)
+            .data
     }
 
     /**
-     * [orgsRemoveOutsideCollaborator], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsRemoveOutsideCollaborator], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsRemoveOutsideCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -193,7 +215,10 @@ internal object OrgsRemoveOutsideCollaboratorOperation {
                 operationId = "orgsRemoveOutsideCollaborator",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to OrgsRemoveOutsideCollaboratorUnprocessableEntityError::class.java)
+                errors =
+                    mapOf(
+                        "422" to OrgsRemoveOutsideCollaboratorUnprocessableEntityError::class.java
+                    ),
             )
         )
     }

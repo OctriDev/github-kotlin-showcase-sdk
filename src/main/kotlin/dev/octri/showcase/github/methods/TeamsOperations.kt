@@ -32,12 +32,12 @@ internal object TeamsListOperation {
      * Lists all teams in an organization that are visible to the authenticated user.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param teamType Filter team results by their type. For more information, see
-     *   "What kind of team should I use?"
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param teamType Filter team results by their type. For more information, see "What kind of
+     *   team should I use?"
      */
     suspend fun teamsList(
         clientConfig: ClientConfig,
@@ -45,33 +45,37 @@ internal object TeamsListOperation {
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return teamsListWithRawResponse(clientConfig, org, perPage, page, teamType, options).data
     }
 
-    /** [teamsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun teamsListWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "team_type" to SdkClient.queryValue(teamType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "team_type" to SdkClient.queryValue(teamType),
+                    ),
                 operationId = "teamsList",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -80,12 +84,12 @@ internal object TeamsListOperation {
      * Lists all teams in an organization that are visible to the authenticated user.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param teamType Filter team results by their type. For more information, see
-     *   "What kind of team should I use?"
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param teamType Filter team results by their type. For more information, see "What kind of
+     *   team should I use?"
      */
     fun teamsListPaginated(
         clientConfig: ClientConfig,
@@ -93,9 +97,8 @@ internal object TeamsListOperation {
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
-    ): Flow<Team> =
-        sdkItems(teamsListPages(clientConfig, org, perPage, page, teamType, options))
+        options: RequestOptions? = null,
+    ): Flow<Team> = sdkItems(teamsListPages(clientConfig, org, perPage, page, teamType, options))
 
     /** The pages of [teamsListPaginated], each with the answer it came in. */
     fun teamsListPages(
@@ -104,45 +107,45 @@ internal object TeamsListOperation {
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Team>, Team>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsList(clientConfig, org, perPage, count, teamType, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Team>, Team>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = teamsList(clientConfig, org, perPage, count, teamType, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsCreateOperation {
     /**
-     * To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members
-     * can create teams. Organization owners can limit team creation to organization owners. For more information, see
-     * "Setting team creation permissions." When you create a new team, you automatically become a team maintainer
-     * without explicitly adding yourself to the optional array of `maintainers`. For more information, see "About
-     * teams".
+     * To create a team, the authenticated user must be a member or owner of `{org}`. By default,
+     * organization members can create teams. Organization owners can limit team creation to
+     * organization owners. For more information, see "Setting team creation permissions." When you
+     * create a new team, you automatically become a team maintainer without explicitly adding
+     * yourself to the optional array of `maintainers`. For more information, see "About teams".
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the team.
      * @param description The description of the team.
-     * @param maintainers List GitHub usernames for organization members who will
-     *   become team maintainers.
-     * @param repoNames The full name (e.g., "organization-name/repository-name") of
-     *   repositories to add the team to.
-     * @param privacy The level of privacy this team should have. The options are:
-     *   **For a non-nested team:** * `secret` - only visible to organization owners
-     *   and members of this team. * `closed` - visible to all members of this
-     *   organization. Default: `secret` **For a parent or child team:** * `closed` -
-     *   visible to all members of this organization. Default for child team: `closed`
-     * @param notificationSetting The notification setting the team has chosen. The
-     *   options are: * `notifications_enabled` - team members receive notifications
-     *   when the team is @mentioned. * `notifications_disabled` - no one receives
-     *   notifications. Default: `notifications_enabled`
-     * @param permission **Closing down notice**. The permission that new
-     *   repositories will be added to the team with when none is specified.
+     * @param maintainers List GitHub usernames for organization members who will become team
+     *   maintainers.
+     * @param repoNames The full name (e.g., "organization-name/repository-name") of repositories to
+     *   add the team to.
+     * @param privacy The level of privacy this team should have. The options are: **For a
+     *   non-nested team:** * `secret` - only visible to organization owners and members of this
+     *   team. * `closed` - visible to all members of this organization. Default: `secret` **For a
+     *   parent or child team:** * `closed` - visible to all members of this organization. Default
+     *   for child team: `closed`
+     * @param notificationSetting The notification setting the team has chosen. The options are: *
+     *   `notifications_enabled` - team members receive notifications when the team is @mentioned. *
+     *   `notifications_disabled` - no one receives notifications. Default: `notifications_enabled`
+     * @param permission **Closing down notice**. The permission that new repositories will be added
+     *   to the team with when none is specified.
      * @param parentTeamId The ID of a team to set as the parent team.
-     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored
-     *   when `parent_team_id` is also provided.
+     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored when
+     *   `parent_team_id` is also provided.
      */
     suspend fun teamsCreate(
         clientConfig: ClientConfig,
@@ -156,25 +159,29 @@ internal object TeamsCreateOperation {
         permission: TeamsCreatePermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull {
         return teamsCreateWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            description,
-            maintainers,
-            repoNames,
-            privacy,
-            notificationSetting,
-            permission,
-            parentTeamId,
-            parentTeamSlug,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                description,
+                maintainers,
+                repoNames,
+                privacy,
+                notificationSetting,
+                permission,
+                parentTeamId,
+                parentTeamSlug,
+                options,
+            )
+            .data
     }
 
-    /** [teamsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun teamsCreateWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -187,27 +194,29 @@ internal object TeamsCreateOperation {
         permission: TeamsCreatePermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> {
         return SdkClient.request<TeamFull>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "maintainers" to SdkClient.omitIfNull(maintainers),
-                    "repo_names" to SdkClient.omitIfNull(repoNames),
-                    "privacy" to SdkClient.omitIfNull(privacy),
-                    "notification_setting" to
-                            SdkClient.omitIfNull(notificationSetting),
-                            "permission" to SdkClient.omitIfNull(permission),
-                            "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
-                            "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "maintainers" to SdkClient.omitIfNull(maintainers),
+                        "repo_names" to SdkClient.omitIfNull(repoNames),
+                        "privacy" to SdkClient.omitIfNull(privacy),
+                        "notification_setting" to SdkClient.omitIfNull(notificationSetting),
+                        "permission" to SdkClient.omitIfNull(permission),
+                        "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
+                        "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug),
+                    ),
                 operationId = "teamsCreate",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -215,10 +224,11 @@ internal object TeamsCreateOperation {
 
 internal object TeamsGetByNameOperation {
     /**
-     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
-     * string, changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"`
-     * would become `my-team-name`. > \[!NOTE\] > You can also specify a team by `org_id` and `team_id` using the route
-     * `GET /organizations/{org_id}/team/{team_id}`.
+     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters
+     * in the `name` string, changes all words to lowercase, and replaces spaces with a `-`
+     * separator. For example, `"My TEam Näme"` would become `my-team-name`. > \[!NOTE\] > You can
+     * also specify a team by `org_id` and `team_id` using the route `GET
+     * /organizations/{org_id}/team/{team_id}`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -227,17 +237,20 @@ internal object TeamsGetByNameOperation {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull {
         return teamsGetByNameWithRawResponse(clientConfig, org, teamSlug, options).data
     }
 
-    /** [teamsGetByName], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsGetByName], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun teamsGetByNameWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> {
         return SdkClient.request<TeamFull>(
             SdkClient.RequestSpec(
@@ -247,7 +260,7 @@ internal object TeamsGetByNameOperation {
                 config = clientConfig,
                 operationId = "teamsGetByName",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -255,31 +268,29 @@ internal object TeamsGetByNameOperation {
 
 internal object TeamsUpdateInOrgOperation {
     /**
-     * To edit a team, the authenticated user must either be an organization owner or a team maintainer. > \[!NOTE\] >
-     * You can also specify a team by `org_id` and `team_id` using the route `PATCH
-     * /organizations/{org_id}/team/{team_id}`.
+     * To edit a team, the authenticated user must either be an organization owner or a team
+     * maintainer. > \[!NOTE\] > You can also specify a team by `org_id` and `team_id` using the
+     * route `PATCH /organizations/{org_id}/team/{team_id}`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
      * @param name The name of the team.
      * @param description The description of the team.
-     * @param privacy The level of privacy this team should have. Editing teams
-     *   without specifying this parameter leaves `privacy` intact. When a team is
-     *   nested, the `privacy` for parent teams cannot be `secret`. The options are:
-     *   **For a non-nested team:** * `secret` - only visible to organization owners
-     *   and members of this team. * `closed` - visible to all members of this
-     *   organization. **For a parent or child team:** * `closed` - visible to all
+     * @param privacy The level of privacy this team should have. Editing teams without specifying
+     *   this parameter leaves `privacy` intact. When a team is nested, the `privacy` for parent
+     *   teams cannot be `secret`. The options are: **For a non-nested team:** * `secret` - only
+     *   visible to organization owners and members of this team. * `closed` - visible to all
+     *   members of this organization. **For a parent or child team:** * `closed` - visible to all
      *   members of this organization.
-     * @param notificationSetting The notification setting the team has chosen.
-     *   Editing teams without specifying this parameter leaves `notification_setting`
-     *   intact. The options are: * `notifications_enabled` - team members receive
-     *   notifications when the team is @mentioned. * `notifications_disabled` - no one
-     *   receives notifications.
-     * @param permission **Closing down notice**. The permission that new
-     *   repositories will be added to the team with when none is specified.
+     * @param notificationSetting The notification setting the team has chosen. Editing teams
+     *   without specifying this parameter leaves `notification_setting` intact. The options are: *
+     *   `notifications_enabled` - team members receive notifications when the team is @mentioned. *
+     *   `notifications_disabled` - no one receives notifications.
+     * @param permission **Closing down notice**. The permission that new repositories will be added
+     *   to the team with when none is specified.
      * @param parentTeamId The ID of a team to set as the parent team.
-     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored
-     *   when `parent_team_id` is also provided.
+     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored when
+     *   `parent_team_id` is also provided.
      */
     suspend fun teamsUpdateInOrg(
         clientConfig: ClientConfig,
@@ -292,24 +303,28 @@ internal object TeamsUpdateInOrgOperation {
         permission: TeamsUpdateInOrgPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull {
         return teamsUpdateInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            name,
-            description,
-            privacy,
-            notificationSetting,
-            permission,
-            parentTeamId,
-            parentTeamSlug,
-            options
-        ).data
+                clientConfig,
+                org,
+                teamSlug,
+                name,
+                description,
+                privacy,
+                notificationSetting,
+                permission,
+                parentTeamId,
+                parentTeamSlug,
+                options,
+            )
+            .data
     }
 
-    /** [teamsUpdateInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsUpdateInOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun teamsUpdateInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -321,7 +336,7 @@ internal object TeamsUpdateInOrgOperation {
         permission: TeamsUpdateInOrgPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> {
         return SdkClient.request<TeamFull>(
             SdkClient.RequestSpec(
@@ -329,22 +344,24 @@ internal object TeamsUpdateInOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams" +
                     "/${SdkClient.encodePathSegment(teamSlug, name = "team_slug")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "privacy" to SdkClient.omitIfNull(privacy),
-                    "notification_setting" to
-                            SdkClient.omitIfNull(notificationSetting),
-                            "permission" to SdkClient.omitIfNull(permission),
-                            "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
-                            "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "privacy" to SdkClient.omitIfNull(privacy),
+                        "notification_setting" to SdkClient.omitIfNull(notificationSetting),
+                        "permission" to SdkClient.omitIfNull(permission),
+                        "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
+                        "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug),
+                    ),
                 operationId = "teamsUpdateInOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -352,9 +369,10 @@ internal object TeamsUpdateInOrgOperation {
 
 internal object TeamsDeleteInOrgOperation {
     /**
-     * To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
-     * organization owner, deleting a parent team will delete all of its child teams as well. > \[!NOTE\] > You can also
-     * specify a team by `org_id` and `team_id` using the route `DELETE /organizations/{org_id}/team/{team_id}`.
+     * To delete a team, the authenticated user must be an organization owner or team maintainer. If
+     * you are an organization owner, deleting a parent team will delete all of its child teams as
+     * well. > \[!NOTE\] > You can also specify a team by `org_id` and `team_id` using the route
+     * `DELETE /organizations/{org_id}/team/{team_id}`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
@@ -363,17 +381,20 @@ internal object TeamsDeleteInOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return teamsDeleteInOrgWithRawResponse(clientConfig, org, teamSlug, options).data
     }
 
-    /** [teamsDeleteInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsDeleteInOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun teamsDeleteInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -383,7 +404,7 @@ internal object TeamsDeleteInOrgOperation {
                 config = clientConfig,
                 operationId = "teamsDeleteInOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -391,15 +412,16 @@ internal object TeamsDeleteInOrgOperation {
 
 internal object TeamsListChildInOrgOperation {
     /**
-     * Lists the child teams of the team specified by `{team_slug}`. > \[!NOTE\] > You can also specify a team by
-     * `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
+     * Lists the child teams of the team specified by `{team_slug}`. > \[!NOTE\] > You can also
+     * specify a team by `org_id` and `team_id` using the route `GET
+     * /organizations/{org_id}/team/{team_id}/teams`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun teamsListChildInOrg(
         clientConfig: ClientConfig,
@@ -407,19 +429,30 @@ internal object TeamsListChildInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return teamsListChildInOrgWithRawResponse(clientConfig, org, teamSlug, perPage, page, options).data
+        return teamsListChildInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [teamsListChildInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsListChildInOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun teamsListChildInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -427,23 +460,28 @@ internal object TeamsListChildInOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams" +
                     "/${SdkClient.encodePathSegment(teamSlug, name = "team_slug")}/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListChildInOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the child teams of the team specified by `{team_slug}`. > \[!NOTE\] > You can also specify a team by
-     * `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
+     * Lists the child teams of the team specified by `{team_slug}`. > \[!NOTE\] > You can also
+     * specify a team by `org_id` and `team_id` using the route `GET
+     * /organizations/{org_id}/team/{team_id}/teams`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun teamsListChildInOrgPaginated(
         clientConfig: ClientConfig,
@@ -451,7 +489,7 @@ internal object TeamsListChildInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
         sdkItems(teamsListChildInOrgPages(clientConfig, org, teamSlug, perPage, page, options))
 
@@ -462,37 +500,45 @@ internal object TeamsListChildInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Team>, Team>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListChildInOrg(clientConfig, org, teamSlug, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Team>, Team>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = teamsListChildInOrg(clientConfig, org, teamSlug, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsGetLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the \[Get a team by name endpoint.
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the \[Get a
+     * > team by name endpoint.
      *
      * @param teamId The unique identifier of the team.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun teamsGetLegacy(clientConfig: ClientConfig, teamId: Long, options: RequestOptions? = null): TeamFull {
+    suspend fun teamsGetLegacy(
+        clientConfig: ClientConfig,
+        teamId: Long,
+        options: RequestOptions? = null,
+    ): TeamFull {
         return teamsGetLegacyWithRawResponse(clientConfig, teamId, options).data
     }
 
-    /** [teamsGetLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsGetLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsGetLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> {
         return SdkClient.request<TeamFull>(
             SdkClient.RequestSpec(
@@ -501,7 +547,7 @@ internal object TeamsGetLegacyOperation {
                 config = clientConfig,
                 operationId = "teamsGetLegacy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -509,32 +555,30 @@ internal object TeamsGetLegacyOperation {
 
 internal object TeamsUpdateLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[Update a team endpoint. To edit a team, the
-     * authenticated user must either be an organization owner or a team maintainer. > \[!NOTE\] > With nested teams,
-     * the `privacy` for parent teams cannot be `secret`.
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[Update a team endpoint. To edit a team, the authenticated user must either be an
+     * > organization owner or a team maintainer. > \[!NOTE\] > With nested teams, the `privacy` for
+     * > parent teams cannot be `secret`.
      *
      * @param teamId The unique identifier of the team.
      * @param name The name of the team.
      * @param description The description of the team.
-     * @param privacy The level of privacy this team should have. Editing teams
-     *   without specifying this parameter leaves `privacy` intact. The options are:
-     *   **For a non-nested team:** * `secret` - only visible to organization owners
-     *   and members of this team. * `closed` - visible to all members of this
-     *   organization. **For a parent or child team:** * `closed` - visible to all
-     *   members of this organization.
-     * @param notificationSetting The notification setting the team has chosen.
-     *   Editing teams without specifying this parameter leaves `notification_setting`
-     *   intact. The options are: * `notifications_enabled` - team members receive
-     *   notifications when the team is @mentioned. * `notifications_disabled` - no one
-     *   receives notifications.
-     * @param permission **Closing down notice**. The permission that new
-     *   repositories will be added to the team with when none is specified.
+     * @param privacy The level of privacy this team should have. Editing teams without specifying
+     *   this parameter leaves `privacy` intact. The options are: **For a non-nested team:** *
+     *   `secret` - only visible to organization owners and members of this team. * `closed` -
+     *   visible to all members of this organization. **For a parent or child team:** * `closed` -
+     *   visible to all members of this organization.
+     * @param notificationSetting The notification setting the team has chosen. Editing teams
+     *   without specifying this parameter leaves `notification_setting` intact. The options are: *
+     *   `notifications_enabled` - team members receive notifications when the team is @mentioned. *
+     *   `notifications_disabled` - no one receives notifications.
+     * @param permission **Closing down notice**. The permission that new repositories will be added
+     *   to the team with when none is specified.
      * @param parentTeamId The ID of a team to set as the parent team.
-     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored
-     *   when `parent_team_id` is also provided.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param parentTeamSlug The slug of a team to set as the parent team. Ignored when
+     *   `parent_team_id` is also provided.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -548,23 +592,27 @@ internal object TeamsUpdateLegacyOperation {
         permission: TeamsUpdateLegacyPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull {
         return teamsUpdateLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            name,
-            description,
-            privacy,
-            notificationSetting,
-            permission,
-            parentTeamId,
-            parentTeamSlug,
-            options
-        ).data
+                clientConfig,
+                teamId,
+                name,
+                description,
+                privacy,
+                notificationSetting,
+                permission,
+                parentTeamId,
+                parentTeamSlug,
+                options,
+            )
+            .data
     }
 
-    /** [teamsUpdateLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsUpdateLegacy], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsUpdateLegacyWithRawResponse(
         clientConfig: ClientConfig,
@@ -576,29 +624,31 @@ internal object TeamsUpdateLegacyOperation {
         permission: TeamsUpdateLegacyPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> {
         return SdkClient.request<TeamFull>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/teams/${SdkClient.encodePathSegment(teamId, name = "team_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "privacy" to SdkClient.omitIfNull(privacy),
-                    "notification_setting" to
-                            SdkClient.omitIfNull(notificationSetting),
-                            "permission" to SdkClient.omitIfNull(permission),
-                            "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
-                            "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "privacy" to SdkClient.omitIfNull(privacy),
+                        "notification_setting" to SdkClient.omitIfNull(notificationSetting),
+                        "permission" to SdkClient.omitIfNull(permission),
+                        "parent_team_id" to SdkClient.omitIfNull(parentTeamId),
+                        "parent_team_slug" to SdkClient.omitIfNull(parentTeamSlug),
+                    ),
                 operationId = "teamsUpdateLegacy",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -606,27 +656,34 @@ internal object TeamsUpdateLegacyOperation {
 
 internal object TeamsDeleteLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[Delete a team endpoint. To delete a team,
-     * the authenticated user must be an organization owner or team maintainer. If you are an organization owner,
-     * deleting a parent team will delete all of its child teams as well.
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[Delete a team endpoint. To delete a team, the authenticated user must be an organization
+     * > owner or team maintainer. If you are an organization owner, deleting a parent team will
+     * > delete all of its child teams as well.
      *
      * @param teamId The unique identifier of the team.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun teamsDeleteLegacy(clientConfig: ClientConfig, teamId: Long, options: RequestOptions? = null): Unit {
+    suspend fun teamsDeleteLegacy(
+        clientConfig: ClientConfig,
+        teamId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return teamsDeleteLegacyWithRawResponse(clientConfig, teamId, options).data
     }
 
-    /** [teamsDeleteLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsDeleteLegacy], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsDeleteLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -636,7 +693,8 @@ internal object TeamsDeleteLegacyOperation {
                 operationId = "teamsDeleteLegacy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -644,16 +702,16 @@ internal object TeamsDeleteLegacyOperation {
 
 internal object TeamsListChildLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List child teams` endpoint.
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List child teams` endpoint.
      *
      * @param teamId The unique identifier of the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -662,48 +720,57 @@ internal object TeamsListChildLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return teamsListChildLegacyWithRawResponse(clientConfig, teamId, perPage, page, options).data
+        return teamsListChildLegacyWithRawResponse(clientConfig, teamId, perPage, page, options)
+            .data
     }
 
-    /** [teamsListChildLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsListChildLegacy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsListChildLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/teams/${SdkClient.encodePathSegment(teamId, name = "team_id")}/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListChildLegacy",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List child teams` endpoint.
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List child teams` endpoint.
      *
      * @param teamId The unique identifier of the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -712,7 +779,7 @@ internal object TeamsListChildLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
         sdkItems(teamsListChildLegacyPages(clientConfig, teamId, perPage, page, options))
 
@@ -724,76 +791,84 @@ internal object TeamsListChildLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Team>, Team>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListChildLegacy(clientConfig, teamId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Team>, Team>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = teamsListChildLegacy(clientConfig, teamId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsListForAuthenticatedUserOperation {
     /**
-     * List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
-     * and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
-     * using a fine-grained personal access token, the resource owner of the token must be a single organization, and
-     * the response will only include the teams from that organization.
+     * List all of the teams across all of the organizations to which the authenticated user
+     * belongs. OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or
+     * `read:org` scope to use this endpoint. When using a fine-grained personal access token, the
+     * resource owner of the token must be a single organization, and the response will only include
+     * the teams from that organization.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun teamsListForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamFull> {
-        return teamsListForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return teamsListForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options)
+            .data
     }
 
     /**
-     * [teamsListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun teamsListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamFull>> {
         return SdkClient.request<List<TeamFull>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListForAuthenticatedUser",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
-     * and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
-     * using a fine-grained personal access token, the resource owner of the token must be a single organization, and
-     * the response will only include the teams from that organization.
+     * List all of the teams across all of the organizations to which the authenticated user
+     * belongs. OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or
+     * `read:org` scope to use this endpoint. When using a fine-grained personal access token, the
+     * resource owner of the token must be a single organization, and the response will only include
+     * the teams from that organization.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun teamsListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamFull> =
         sdkItems(teamsListForAuthenticatedUserPages(clientConfig, perPage, page, options))
 
@@ -802,12 +877,13 @@ internal object TeamsListForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<TeamFull>, TeamFull>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<TeamFull>, TeamFull>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = teamsListForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

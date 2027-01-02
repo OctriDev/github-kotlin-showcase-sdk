@@ -10,22 +10,26 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-class WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum("Bot")
         @JvmField val USER = WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesTransferredChangesNewRepositoryOwnerTypeEnum(value)
     }
 }
 
@@ -34,17 +38,13 @@ data class WebhookIssuesTransferredChangesNewRepositoryPermissions(
     val pull: Boolean,
     val push: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A git repository
- */
+/** A git repository */
 class WebhookIssuesTransferredChangesNewRepository(
     @JsonProperty("archive_url") val archiveUrl: String,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
     @JsonProperty("assignees_url") val assigneesUrl: String,
     @JsonProperty("blobs_url") val blobsUrl: String,
@@ -56,10 +56,9 @@ class WebhookIssuesTransferredChangesNewRepository(
     @JsonProperty("compare_url") val compareUrl: String,
     @JsonProperty("contents_url") val contentsUrl: String,
     @JsonProperty("contributors_url") val contributorsUrl: String,
-    @JsonProperty("created_at") val createdAt: WebhookIssuesTransferredChangesNewRepositoryCreatedAt,
-    /**
-     * The default branch of the repository.
-     */
+    @JsonProperty("created_at")
+    val createdAt: WebhookIssuesTransferredChangesNewRepositoryCreatedAt,
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("deployments_url") val deploymentsUrl: String,
     @get:JsonInclude val description: String?,
@@ -74,33 +73,21 @@ class WebhookIssuesTransferredChangesNewRepository(
     @JsonProperty("git_refs_url") val gitRefsUrl: String,
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("git_url") val gitUrl: String,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean,
     @get:JsonInclude val homepage: String?,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -113,21 +100,19 @@ class WebhookIssuesTransferredChangesNewRepository(
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
     @get:JsonInclude @JsonProperty("mirror_url") val mirrorUrl: String?,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
     @get:JsonInclude val owner: WebhookIssuesTransferredChangesNewRepositoryOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
-    @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: WebhookIssuesTransferredChangesNewRepositoryPushedAt?,
+    @get:JsonInclude
+    @JsonProperty("pushed_at")
+    val pushedAt: WebhookIssuesTransferredChangesNewRepositoryPushedAt?,
     @JsonProperty("releases_url") val releasesUrl: String,
     val size: Long,
     @JsonProperty("ssh_url") val sshUrl: String,
@@ -146,49 +131,33 @@ class WebhookIssuesTransferredChangesNewRepository(
     val visibility: WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum,
     val watchers: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
-    /**
-     * Whether to allow auto-merge for pull requests.
-     */
+    /** Whether to allow auto-merge for pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to allow private forks
-     */
+    /** Whether to allow private forks */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
     /**
-     * The custom properties that were defined for the repository. The keys are the custom property names, and the
-     * values are the corresponding custom property values.
+     * The custom properties that were defined for the repository. The keys are the custom property
+     * names, and the values are the corresponding custom property values.
      */
     @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
-    /**
-     * Returns whether or not this repository is disabled.
-     */
+    /** Returns whether or not this repository is disabled. */
     val disabled: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
-    val pullRequestCreationPolicy: WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum? = null,
+    val pullRequestCreationPolicy:
+        WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum? =
+        null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     val organization: String? = null,
@@ -196,104 +165,107 @@ class WebhookIssuesTransferredChangesNewRepository(
     val public: Boolean? = null,
     @JsonProperty("role_name") val roleName: String? = null,
     val stargazers: Long? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    /** Whether to require contributors to sign off on web-based commits */
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
-class WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PUBLIC = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum("public")
-        @JvmField val PRIVATE = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum("private")
-        @JvmField val INTERNAL = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum("internal")
+        @JvmField
+        val PRIVATE = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum("private")
+        @JvmField
+        val INTERNAL = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookIssuesTransferredChangesNewRepositoryVisibilityEnum(value)
     }
 }
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum && value == other.value
+        other is WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum("all")
         @JvmField
-        val COLLABORATORS_ONLY = WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        val ALL = WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum("all")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum(
+                "collaborators_only"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum(value)
+        fun fromValue(value: String) =
+            WebhookIssuesTransferredChangesNewRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
 data class WebhookIssuesTransferredChanges(
-    /**
-     * The issue itself.
-     */
+    /** The issue itself. */
     @JsonProperty("new_issue") val newIssue: WebhookIssuesTransferredChangesNewIssue,
-    /**
-     * A git repository
-     */
-    @JsonProperty("new_repository") val newRepository: WebhookIssuesTransferredChangesNewRepository
+    /** A git repository */
+    @JsonProperty("new_repository") val newRepository: WebhookIssuesTransferredChangesNewRepository,
 ) : SdkResource()
 
 data class WebhookIssuesTransferred(
     val action: WebhookIssuesTransferredActionEnum,
     val changes: WebhookIssuesTransferredChanges,
-    /**
-     * The issue itself.
-     */
+    /** The issue itself. */
     val issue: WebhooksIssue2,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookIssuesTransferredActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssuesTransferredActionEnum && value == other.value
+class WebhookIssuesTransferredActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesTransferredActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -301,6 +273,7 @@ class WebhookIssuesTransferredActionEnum private constructor(
         @JvmField val TRANSFERRED = WebhookIssuesTransferredActionEnum("transferred")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesTransferredActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesTransferredActionEnum(value)
     }
 }

@@ -14,40 +14,34 @@ import java.time.OffsetDateTime
 
 data class CommitCommitTree(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class CommitCommit(
     val url: String,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     @get:JsonInclude val author: NullableGitUser?,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     @get:JsonInclude val committer: NullableGitUser?,
     val message: String,
     @JsonProperty("comment_count") val commentCount: Long,
     val tree: CommitCommitTree,
-    val verification: Verification? = null
+    val verification: Verification? = null,
 ) : SdkResource()
 
 data class CommitParentsItem(
     val sha: String,
     val url: String,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
 data class CommitStats(
     val additions: Long? = null,
     val deletions: Long? = null,
-    val total: Long? = null
+    val total: Long? = null,
 ) : SdkResource()
 
-/**
- * Commit
- */
+/** Commit */
 data class Commit(
     val url: String,
     val sha: String,
@@ -59,19 +53,17 @@ data class Commit(
     @get:JsonInclude val committer: CommitCommitter?,
     val parents: List<CommitParentsItem>,
     val stats: CommitStats? = null,
-    val files: List<DiffEntry>? = null
+    val files: List<DiffEntry>? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = SimpleUser::class),
-    JsonSubTypes.Type(value = EmptyObject::class)
+    JsonSubTypes.Type(value = EmptyObject::class),
 )
 sealed interface CommitAuthor
 
-/**
- * Commit Comment
- */
+/** Commit Comment */
 data class CommitComment(
     @JsonProperty("html_url") val htmlUrl: String,
     val url: String,
@@ -82,28 +74,23 @@ data class CommitComment(
     @get:JsonInclude val position: Long?,
     @get:JsonInclude val line: Long?,
     @JsonProperty("commit_id") val commitId: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
-    val reactions: ReactionRollup? = null
+    val reactions: ReactionRollup? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = SimpleUser::class),
-    JsonSubTypes.Type(value = EmptyObject::class)
+    JsonSubTypes.Type(value = EmptyObject::class),
 )
 sealed interface CommitCommitter
 
-/**
- * An object without any properties.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An object without any properties. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class EmptyObject : SdkResource(), CommitAuthor, CommitCommitter

@@ -13,25 +13,25 @@ import dev.octri.showcase.github.models.CodeOfConduct
 object CodesOfConduct {
 
     /**
-     * Lists all codes of conduct available on GitHub. Use the response's `key`, `name`, and URL fields to identify a
-     * code and retrieve its details.
+     * Lists all codes of conduct available on GitHub. Use the response's `key`, `name`, and URL
+     * fields to identify a code and retrieve its details.
      *
      * Returns array of all GitHub's codes of conduct.
      */
     suspend fun codesOfConductGetAllCodesOfConduct(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeOfConduct> {
         return codesOfConductGetAllCodesOfConductWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [codesOfConductGetAllCodesOfConduct], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codesOfConductGetAllCodesOfConduct], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codesOfConductGetAllCodesOfConductWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeOfConduct>> {
         return SdkClient.request<List<CodeOfConduct>>(
             SdkClient.RequestSpec(
@@ -39,33 +39,33 @@ object CodesOfConduct {
                 "/codes_of_conduct",
                 config = clientConfig,
                 operationId = "codesOfConductGetAllCodesOfConduct",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves information about a specific code of conduct. Supply the code's `key` to select the code whose details
-     * you need.
+     * Retrieves information about a specific code of conduct. Supply the code's `key` to select the
+     * code whose details you need.
      *
      * Returns information about the specified GitHub code of conduct.
      */
     suspend fun codesOfConductGetConductCode(
         clientConfig: ClientConfig,
         key: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeOfConduct {
         return codesOfConductGetConductCodeWithRawResponse(clientConfig, key, options).data
     }
 
     /**
-     * [codesOfConductGetConductCode], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codesOfConductGetConductCode], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codesOfConductGetConductCodeWithRawResponse(
         clientConfig: ClientConfig,
         key: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeOfConduct> {
         return SdkClient.request<CodeOfConduct>(
             SdkClient.RequestSpec(
@@ -74,9 +74,8 @@ object CodesOfConduct {
                 config = clientConfig,
                 operationId = "codesOfConductGetConductCode",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
-
 }

@@ -12,17 +12,17 @@ import dev.octri.showcase.github.models.PackagesGetPackageForOrganizationPackage
 
 internal object PackagesRestorePackageForOrgOperation {
     /**
-     * Restores an entire package in an organization. You can restore a deleted package under the following conditions: -
-     * The package was deleted within the last 30 days. - The same package namespace and version is still available and
-     * not reused for a new package. If the same package namespace is not available, you will not be able to restore
-     * your package. In this scenario, to restore the deleted package, you must delete the new package that uses the
+     * Restores an entire package in an organization. You can restore a deleted package under the
+     * following conditions: - The package was deleted within the last 30 days. - The same package
+     * namespace and version is still available and not reused for a new package. If the same
+     * package namespace is not available, you will not be able to restore your package. In this
+     * scenario, to restore the deleted package, you must delete the new package that uses the
      * deleted package's namespace…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param org The organization name. The name is not case sensitive.
@@ -34,21 +34,22 @@ internal object PackagesRestorePackageForOrgOperation {
         packageName: String,
         org: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            token,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                token,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesRestorePackageForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesRestorePackageForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,7 +57,7 @@ internal object PackagesRestorePackageForOrgOperation {
         packageName: String,
         org: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -69,11 +70,12 @@ internal object PackagesRestorePackageForOrgOperation {
                 operationId = "packagesRestorePackageForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -81,17 +83,17 @@ internal object PackagesRestorePackageForOrgOperation {
 
 internal object PackagesRestorePackageForAuthenticatedUserOperation {
     /**
-     * Restores a package owned by the authenticated user. You can restore a deleted package under the following
-     * conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
-     * available and not reused for a new package. If the same package namespace is not available, you will not be able
-     * to restore your package. In this scenario, to restore the deleted package, you must delete the new package that
-     * uses the deleted package's…
+     * Restores a package owned by the authenticated user. You can restore a deleted package under
+     * the following conditions: - The package was deleted within the last 30 days. - The same
+     * package namespace and version is still available and not reused for a new package. If the
+     * same package namespace is not available, you will not be able to restore your package. In
+     * this scenario, to restore the deleted package, you must delete the new package that uses the
+     * deleted package's…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param token package token
@@ -101,27 +103,28 @@ internal object PackagesRestorePackageForAuthenticatedUserOperation {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            token,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                token,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [packagesRestorePackageForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun packagesRestorePackageForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -134,11 +137,12 @@ internal object PackagesRestorePackageForAuthenticatedUserOperation {
                 operationId = "packagesRestorePackageForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -146,17 +150,17 @@ internal object PackagesRestorePackageForAuthenticatedUserOperation {
 
 internal object PackagesRestorePackageForUserOperation {
     /**
-     * Restores an entire package for a user. You can restore a deleted package under the following conditions: - The
-     * package was deleted within the last 30 days. - The same package namespace and version is still available and not
-     * reused for a new package. If the same package namespace is not available, you will not be able to restore your
-     * package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
+     * Restores an entire package for a user. You can restore a deleted package under the following
+     * conditions: - The package was deleted within the last 30 days. - The same package namespace
+     * and version is still available and not reused for a new package. If the same package
+     * namespace is not available, you will not be able to restore your package. In this scenario,
+     * to restore the deleted package, you must delete the new package that uses the deleted
      * package's namespace first. If…
      *
-     * @param packageType The type of supported package. Packages in GitHub's Gradle
-     *   registry have the type `maven`. Docker images pushed to GitHub's Container
-     *   registry (`ghcr.io`) have the type `container`. You can use the type `docker`
-     *   to find images that were pushed to GitHub's Docker registry
-     *   (`docker.pkg.github.com`), even if these have now been migrated to the
+     * @param packageType The type of supported package. Packages in GitHub's Gradle registry have
+     *   the type `maven`. Docker images pushed to GitHub's Container registry (`ghcr.io`) have the
+     *   type `container`. You can use the type `docker` to find images that were pushed to GitHub's
+     *   Docker registry (`docker.pkg.github.com`), even if these have now been migrated to the
      *   Container registry.
      * @param packageName The name of the package.
      * @param username The handle for the GitHub user account.
@@ -168,21 +172,22 @@ internal object PackagesRestorePackageForUserOperation {
         packageName: String,
         username: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return packagesRestorePackageForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            token,
-            options
-        ).data
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                token,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesRestorePackageForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [packagesRestorePackageForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun packagesRestorePackageForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -190,7 +195,7 @@ internal object PackagesRestorePackageForUserOperation {
         packageName: String,
         username: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -203,11 +208,12 @@ internal object PackagesRestorePackageForUserOperation {
                 operationId = "packagesRestorePackageForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

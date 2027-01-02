@@ -6,59 +6,67 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The default repository access level for Dependabot updates.
- */
-class DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The default repository access level for Dependabot updates. */
+class DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum && value == other.value
+        other is DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PUBLIC = DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum("public")
-        @JvmField val INTERNAL = DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum("internal")
+        @JvmField
+        val PUBLIC =
+            DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum("public")
+        @JvmField
+        val INTERNAL =
+            DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum(value)
+        fun fromValue(value: String) =
+            DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum(value)
     }
 }
 
-/**
- * The default repository access level for Dependabot updates.
- */
-class DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The default repository access level for Dependabot updates. */
+class DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PUBLIC = DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum("public")
-        @JvmField val INTERNAL = DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum("internal")
+        @JvmField
+        val INTERNAL = DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum(value)
     }
 }
 
 /**
- * Which type of organization repositories have access to the organization secret. `selected` means only the
- * repositories specified by `selected_repository_ids` can access the secret.
+ * Which type of organization repositories have access to the organization secret. `selected` means
+ * only the repositories specified by `selected_repository_ids` can access the secret.
  */
-class DependabotCreateOrUpdateOrgSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DependabotCreateOrUpdateOrgSecretVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotCreateOrUpdateOrgSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,19 +76,19 @@ class DependabotCreateOrUpdateOrgSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = DependabotCreateOrUpdateOrgSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotCreateOrUpdateOrgSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotCreateOrUpdateOrgSecretVisibilityEnum(value)
     }
 }
 
-/**
- * **Required when `state` is `dismissed`.** A reason for dismissing the alert.
- */
-class DependabotUpdateAlertDismissedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** **Required when `state` is `dismissed`.** A reason for dismissing the alert. */
+class DependabotUpdateAlertDismissedReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotUpdateAlertDismissedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,18 +100,21 @@ class DependabotUpdateAlertDismissedReasonEnum private constructor(
         @JvmField val TOLERABLE_RISK = DependabotUpdateAlertDismissedReasonEnum("tolerable_risk")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotUpdateAlertDismissedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotUpdateAlertDismissedReasonEnum(value)
     }
 }
 
 /**
- * The state of the Dependabot alert. A `dismissed_reason` must be provided when setting the state to `dismissed`.
+ * The state of the Dependabot alert. A `dismissed_reason` must be provided when setting the state
+ * to `dismissed`.
  */
-class DependabotUpdateAlertStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependabotUpdateAlertStateEnum && value == other.value
+class DependabotUpdateAlertStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependabotUpdateAlertStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,6 +123,7 @@ class DependabotUpdateAlertStateEnum private constructor(
         @JvmField val OPEN = DependabotUpdateAlertStateEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotUpdateAlertStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotUpdateAlertStateEnum(value)
     }
 }

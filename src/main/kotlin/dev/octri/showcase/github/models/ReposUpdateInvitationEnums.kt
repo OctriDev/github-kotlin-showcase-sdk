@@ -7,14 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The permissions that the associated user will have on the repository. Valid values are `read`, `write`, `maintain`,
- * `triage`, and `admin`.
+ * The permissions that the associated user will have on the repository. Valid values are `read`,
+ * `write`, `maintain`, `triage`, and `admin`.
  */
-class ReposUpdateInvitationPermissionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateInvitationPermissionsEnum && value == other.value
+class ReposUpdateInvitationPermissionsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateInvitationPermissionsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -26,6 +27,7 @@ class ReposUpdateInvitationPermissionsEnum private constructor(
         @JvmField val ADMIN = ReposUpdateInvitationPermissionsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateInvitationPermissionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateInvitationPermissionsEnum(value)
     }
 }

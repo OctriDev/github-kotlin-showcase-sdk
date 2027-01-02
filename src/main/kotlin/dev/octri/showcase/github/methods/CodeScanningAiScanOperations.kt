@@ -16,30 +16,31 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CodeScanningGetAiScanEnablementForOrgOperation {
     /**
-     * Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
-     * Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
-     * `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
-     * managers need `write:org`.
+     * Gets the AI Scan setting stored on an organization. The response reports the value stored on
+     * the organization. Organization respects enterprise policy. The authenticated user must be an
+     * owner or security manager for the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org`, `repo`, or `write:org` scope to use
+     * this endpoint. Organization owners can use `admin:org` or `repo`; security managers need
+     * `write:org`.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun codeScanningGetAiScanEnablementForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanOrgSettings {
         return codeScanningGetAiScanEnablementForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [codeScanningGetAiScanEnablementForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codeScanningGetAiScanEnablementForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningGetAiScanEnablementForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAiScanOrgSettings> {
         return SdkClient.request<CodeScanningAiScanOrgSettings>(
             SdkClient.RequestSpec(
@@ -48,7 +49,7 @@ internal object CodeScanningGetAiScanEnablementForOrgOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetAiScanEnablementForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -56,35 +57,42 @@ internal object CodeScanningGetAiScanEnablementForOrgOperation {
 
 internal object CodeScanningUpdateAiScanEnablementForOrgOperation {
     /**
-     * Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so
-     * enabling is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org`
-     * or `repo`; security managers need `write:org`.
+     * Updates the AI Scan setting stored on an organization. The organization respects the
+     * enterprise policy, so enabling is rejected when the enterprise disallows AI Scan. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org`, `repo`, or `write:org`
+     * scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
+     * managers need `write:org`.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param prScan Whether AI Scan is enabled for the organization. Organization
-     *   respects enterprise policy. Disabled organizations prevent repositories from
-     *   enabling AI Scan. Enabled organizations enable AI Scan for their repositories,
-     *   but individual repositories can opt out.
+     * @param prScan Whether AI Scan is enabled for the organization. Organization respects
+     *   enterprise policy. Disabled organizations prevent repositories from enabling AI Scan.
+     *   Enabled organizations enable AI Scan for their repositories, but individual repositories
+     *   can opt out.
      */
     suspend fun codeScanningUpdateAiScanEnablementForOrg(
         clientConfig: ClientConfig,
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanOrgSettings {
-        return codeScanningUpdateAiScanEnablementForOrgWithRawResponse(clientConfig, org, prScan, options).data
+        return codeScanningUpdateAiScanEnablementForOrgWithRawResponse(
+                clientConfig,
+                org,
+                prScan,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningUpdateAiScanEnablementForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codeScanningUpdateAiScanEnablementForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeScanningUpdateAiScanEnablementForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAiScanOrgSettings> {
         return SdkClient.request<CodeScanningAiScanOrgSettings>(
             SdkClient.RequestSpec(
@@ -94,11 +102,12 @@ internal object CodeScanningUpdateAiScanEnablementForOrgOperation {
                 body = SdkClient.bodyMap("pr_scan" to SdkClient.omitIfNull(prScan)),
                 operationId = "codeScanningUpdateAiScanEnablementForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -106,33 +115,33 @@ internal object CodeScanningUpdateAiScanEnablementForOrgOperation {
 
 internal object CodeScanningGetAiScanEnablementOperation {
     /**
-     * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens
+     * (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codeScanningGetAiScanEnablement(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanEnablement {
-        return codeScanningGetAiScanEnablementWithRawResponse(clientConfig, owner, repo, options).data
+        return codeScanningGetAiScanEnablementWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [codeScanningGetAiScanEnablement], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningGetAiScanEnablement], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningGetAiScanEnablementWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAiScanEnablement> {
         return SdkClient.request<CodeScanningAiScanEnablement>(
             SdkClient.RequestSpec(
@@ -142,7 +151,7 @@ internal object CodeScanningGetAiScanEnablementOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetAiScanEnablement",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -150,14 +159,13 @@ internal object CodeScanningGetAiScanEnablementOperation {
 
 internal object CodeScanningUpdateAiScanEnablementOperation {
     /**
-     * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param prScan Whether to enable or disable AI Scan for the repository.
      */
     suspend fun codeScanningUpdateAiScanEnablement(
@@ -165,21 +173,28 @@ internal object CodeScanningUpdateAiScanEnablementOperation {
         owner: String,
         repo: String,
         prScan: CodeScanningAiScanEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanEnablement {
-        return codeScanningUpdateAiScanEnablementWithRawResponse(clientConfig, owner, repo, prScan, options).data
+        return codeScanningUpdateAiScanEnablementWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                prScan,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningUpdateAiScanEnablement], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningUpdateAiScanEnablement], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningUpdateAiScanEnablementWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         prScan: CodeScanningAiScanEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAiScanEnablement> {
         return SdkClient.request<CodeScanningAiScanEnablement>(
             SdkClient.RequestSpec(
@@ -190,11 +205,12 @@ internal object CodeScanningUpdateAiScanEnablementOperation {
                 body = SdkClient.bodyMap("pr_scan" to SdkClient.omitIfNull(prScan)),
                 operationId = "codeScanningUpdateAiScanEnablement",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

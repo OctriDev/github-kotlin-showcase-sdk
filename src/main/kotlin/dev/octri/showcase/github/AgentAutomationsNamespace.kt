@@ -16,123 +16,152 @@ import kotlinx.coroutines.flow.Flow
 
 class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can read.
-     * This includes both user-owned and repository-owned automations created by the caller but excludes
-     * repository-owned automations created by someone else even if the caller has write access to the repository. Use
-     * the repository-scoped list operation for those automations. The `owner_type` filter only narrows this
-     * creator-scoped collection. **Fine-grained access…
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access…
      */
     suspend fun listAutomations(
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem> {
+        options: RequestOptions? = null,
+    ): List<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem
+    > {
         return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomations(
             clientConfig,
             page,
             perPage,
             ownerType,
-            options
+            options,
         )
     }
 
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can read.
-     * This includes both user-owned and repository-owned automations created by the caller but excludes
-     * repository-owned automations created by someone else even if the caller has write access to the repository. Use
-     * the repository-scoped list operation for those automations. The `owner_type` filter only narrows this
-     * creator-scoped collection. **Fine-grained access…
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access…
      */
     fun listAutomationsPaginated(
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAutomationsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
     }
 
     /**
-     * Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can read.
-     * This includes both user-owned and repository-owned automations created by the caller but excludes
-     * repository-owned automations created by someone else even if the caller has write access to the repository. Use
-     * the repository-scoped list operation for those automations. The `owner_type` filter only narrows this
-     * creator-scoped collection. **Fine-grained access…
+     * Returns automations whose `created_by` user is the authenticated caller, across repositories
+     * the caller can read. This includes both user-owned and repository-owned automations created
+     * by the caller but excludes repository-owned automations created by someone else even if the
+     * caller has write access to the repository. Use the repository-scoped list operation for those
+     * automations. The `owner_type` filter only narrows this creator-scoped collection.
+     * **Fine-grained access…
      */
     fun listAutomationsPages(
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListAutomationsOwnerType? = null,
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            List<
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem
+            >,
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem,
+        >
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAutomationsPages(
+                clientConfig,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
+    }
+
+    /**
+     * Returns the tools available to the authenticated caller for use when creating or updating an
+     * automation. **Fine-grained access tokens for "List available automation tools"** This
+     * endpoint works with the following fine-grained token types: * GitHub App user access tokens *
+     * Fine-grained personal access tokens This endpoint does not require repository permissions.
+     * GitHub App installation access tokens are not supported for this endpoint.
+     */
+    suspend fun listAvailableAutomationTools(
         options: RequestOptions? = null
-    ): Flow<SdkPage<List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem>, dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem>> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationsPages(
-            clientConfig,
-            page,
-            perPage,
-            ownerType,
-            options
-        )
+    ): List<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationToolsResponseItem
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAvailableAutomationTools(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Returns the tools available to the authenticated caller for use when creating or updating an automation.
-     * **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
-     * fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens This endpoint
-     * does not require repository permissions. GitHub App installation access tokens are not supported for this
-     * endpoint.
+     * Returns the triggers available to the authenticated caller, including machine-readable
+     * schemas for their configurable fields. **Fine-grained access tokens for "List available
+     * automation triggers"** This endpoint works with the following fine-grained token types: *
+     * GitHub App user access tokens * Fine-grained personal access tokens This endpoint does not
+     * require repository permissions. GitHub App installation access tokens are not supported for
+     * this endpoint.
      */
-    suspend fun listAvailableAutomationTools(options: RequestOptions? = null): List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationToolsResponseItem> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAvailableAutomationTools(
-            clientConfig,
-            options
-        )
+    suspend fun listAvailableAutomationTriggers(
+        options: RequestOptions? = null
+    ): List<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationTriggersResponseItem
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAvailableAutomationTriggers(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Returns the triggers available to the authenticated caller, including machine-readable schemas for their
-     * configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
-     * with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access
-     * tokens This endpoint does not require repository permissions. GitHub App installation access tokens are not
-     * supported for this endpoint.
-     */
-    suspend fun listAvailableAutomationTriggers(options: RequestOptions? = null): List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationTriggersResponseItem> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAvailableAutomationTriggers(
-            clientConfig,
-            options
-        )
-    }
-
-    /**
-     * Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
-     * caller and the caller can read its repository. This includes both user-owned and repository-owned automations
-     * created by the caller but excludes repository-owned automations created by someone else even if the caller has
-     * write access to the repository. Use the repository-scoped get operation for those automations. The response
+     * Returns an automation by ID without requiring repository context when its `created_by` user
+     * is the authenticated caller and the caller can read its repository. This includes both
+     * user-owned and repository-owned automations created by the caller but excludes
+     * repository-owned automations created by someone else even if the caller has write access to
+     * the repository. Use the repository-scoped get operation for those automations. The response
      * includes repository identity so…
      */
     suspend fun getAutomation(
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetAutomationResponse {
         return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsGetAutomation(
             clientConfig,
             automationId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
-     * its creator, while repository-owned automation history is available to anyone with read access to the repository.
-     * Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the caller
-     * created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for
-     * an automation"** This…
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This…
      */
     suspend fun listAutomationTasks(
         automationId: String,
@@ -142,27 +171,29 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponse {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationTasks(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options
-        )
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAutomationTasks(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
     }
 
     /**
-     * Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
-     * its creator, while repository-owned automation history is available to anyone with read access to the repository.
-     * Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the caller
-     * created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for
-     * an automation"** This…
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This…
      */
     fun listAutomationTasksPaginated(
         automationId: String,
@@ -172,27 +203,31 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponseTasksItem> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationTasksPaginated(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponseTasksItem
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAutomationTasksPaginated(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
     }
 
     /**
-     * Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
-     * its creator, while repository-owned automation history is available to anyone with read access to the repository.
-     * Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the caller
-     * created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for
-     * an automation"** This…
+     * Returns a list of tasks triggered by the specified automation. User-owned automation history
+     * is available only to its creator, while repository-owned automation history is available to
+     * anyone with read access to the repository. Deleted and unlisted tasks are excluded. Tasks
+     * produced by private-session agents are excluded unless the caller created the task, is a task
+     * collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
+     * automation"** This…
      */
     fun listAutomationTasksPages(
         automationId: String,
@@ -202,27 +237,34 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         direction: AgentAutomationsListAutomationTasksDirection? = null,
         state: String? = null,
         isArchived: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponse, dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponseTasksItem>> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationTasksPages(
-            clientConfig,
-            automationId,
-            perPage,
-            page,
-            sort,
-            direction,
-            state,
-            isArchived,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponse,
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponseTasksItem,
+        >
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListAutomationTasksPages(
+                clientConfig,
+                automationId,
+                perPage,
+                page,
+                sort,
+                direction,
+                state,
+                isArchived,
+                options,
+            )
     }
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository, together with every
-     * repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
-     * supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
-     * repository, so the results are not limited to automations the caller created. Use the `owner_type` field on each
-     * automation to tell the two apart.…
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart.…
      */
     suspend fun listRepoAutomations(
         owner: String,
@@ -230,25 +272,27 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponse {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListRepoAutomations(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options
-        )
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListRepoAutomations(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
     }
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository, together with every
-     * repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
-     * supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
-     * repository, so the results are not limited to automations the caller created. Use the `owner_type` field on each
-     * automation to tell the two apart.…
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart.…
      */
     fun listRepoAutomationsPaginated(
         owner: String,
@@ -256,25 +300,29 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponseAutomationsItem> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListRepoAutomationsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponseAutomationsItem
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListRepoAutomationsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
     }
 
     /**
-     * Returns a paginated list of the authenticated user's automations for a repository, together with every
-     * repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
-     * supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
-     * repository, so the results are not limited to automations the caller created. Use the `owner_type` field on each
-     * automation to tell the two apart.…
+     * Returns a paginated list of the authenticated user's automations for a repository, together
+     * with every repository-owned automation in it. `total_count` is the number of caller-visible
+     * automations matching the supplied filters across all pages. Repository-owned automations are
+     * visible to anyone with read access to the repository, so the results are not limited to
+     * automations the caller created. Use the `owner_type` field on each automation to tell the two
+     * apart.…
      */
     fun listRepoAutomationsPages(
         owner: String,
@@ -282,32 +330,40 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponse, dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponseAutomationsItem>> {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListRepoAutomationsPages(
-            clientConfig,
-            owner,
-            repo,
-            page,
-            perPage,
-            ownerType,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponse,
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponseAutomationsItem,
+        >
+    > {
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsListRepoAutomationsPages(
+                clientConfig,
+                owner,
+                repo,
+                page,
+                perPage,
+                ownerType,
+                options,
+            )
     }
 
     /**
-     * Creates a new automation in a repository. User-owned automations remain private to their creator.
-     * Repository-owned automations are visible to anyone with read access to the repository and manageable by anyone
-     * with write access to the repository. **Fine-grained access tokens for "Create an automation for a repository"**
-     * This endpoint works with the following fine-grained token types: * GitHub App user access tokens * Fine-grained
-     * personal access tokens The fine-grained token…
+     * Creates a new automation in a repository. User-owned automations remain private to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository and manageable by anyone with write access to the repository. **Fine-grained
+     * access tokens for "Create an automation for a repository"** This endpoint works with the
+     * following fine-grained token types: * GitHub App user access tokens * Fine-grained personal
+     * access tokens The fine-grained token…
      */
     suspend fun createRepoAutomation(
         owner: String,
         repo: String,
         name: String,
         prompt: String,
-        triggers: dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationTriggers? =
+        triggers:
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationTriggers? =
             null,
         model: String? = null,
         reasoningEffort: AgentAutomationsCreateRepoAutomationReasoningEffortEnum? = null,
@@ -317,55 +373,58 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         ownerType: AgentAutomationsCreateRepoAutomationOwnerTypeEnum? = null,
         writeScope: AgentAutomationsCreateRepoAutomationWriteScopeEnum? = null,
         requireActorWritePermission: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationResponse {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsCreateRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            prompt,
-            triggers,
-            model,
-            reasoningEffort,
-            tools,
-            allowedCustomAgents,
-            enabled,
-            ownerType,
-            writeScope,
-            requireActorWritePermission,
-            options
-        )
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsCreateRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                prompt,
+                triggers,
+                model,
+                reasoningEffort,
+                tools,
+                allowedCustomAgents,
+                enabled,
+                ownerType,
+                writeScope,
+                requireActorWritePermission,
+                options,
+            )
     }
 
     /**
-     * Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
-     * Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
-     * identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for "Get
-     * an automation for a repository"** This endpoint works with the following fine-grained token types: * GitHub App
+     * Returns an automation by ID in a repository. User-owned automations are visible only to their
+     * creator. Repository-owned automations are visible to anyone with read access to the
+     * repository. The `created_by` field identifies the creator and is distinct from the
+     * automation's `owner_type`. **Fine-grained access tokens for "Get an automation for a
+     * repository"** This endpoint works with the following fine-grained token types: * GitHub App
      * user access tokens * Fine-grained…
      */
     suspend fun getRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetRepoAutomationResponse {
         return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsGetRepoAutomation(
             clientConfig,
             owner,
             repo,
             automationId,
-            options
+            options,
         )
     }
 
     /**
-     * Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
-     * automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens for
-     * "Edit an automation for a repository"** This endpoint works with the following fine-grained token types: * GitHub
-     * App user access tokens * Fine-grained personal access tokens The fine-grained token must have one of the
-     * following permission sets for each…
+     * Edits specified fields on an existing automation in a repository. Omitted fields are left
+     * unchanged. The automation's `owner_type` is immutable and cannot be changed by this
+     * operation. **Fine-grained access tokens for "Edit an automation for a repository"** This
+     * endpoint works with the following fine-grained token types: * GitHub App user access tokens *
+     * Fine-grained personal access tokens The fine-grained token must have one of the following
+     * permission sets for each…
      */
     suspend fun editRepoAutomation(
         owner: String,
@@ -377,132 +436,169 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
         requireActorWritePermission: Boolean? = null,
         model: String? = null,
         reasoningEffort: AgentAutomationsEditRepoAutomationReasoningEffortEnum? = null,
-        triggers: dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationTriggers? = null,
+        triggers:
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationTriggers? =
+            null,
         prompt: String? = null,
         tools: List<String>? = null,
         allowedCustomAgents: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationResponse {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsEditRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            name,
-            enabled,
-            writeScope,
-            requireActorWritePermission,
-            model,
-            reasoningEffort,
-            triggers,
-            prompt,
-            tools,
-            allowedCustomAgents,
-            options
-        )
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsEditRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                name,
+                enabled,
+                writeScope,
+                requireActorWritePermission,
+                model,
+                reasoningEffort,
+                triggers,
+                prompt,
+                tools,
+                allowedCustomAgents,
+                options,
+            )
     }
 
     /**
-     * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a repository"**
-     * This endpoint works with the following fine-grained token types: * GitHub App user access tokens * Fine-grained
-     * personal access tokens The fine-grained token must have one of the following permission sets for each repository
-     * accessed by this request: * "Agent tasks" repository permissions (read and write) * "Contents" repository
-     * permissions (read and write) The…
+     * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation
+     * for a repository"** This endpoint works with the following fine-grained token types: * GitHub
+     * App user access tokens * Fine-grained personal access tokens The fine-grained token must have
+     * one of the following permission sets for each repository accessed by this request: * "Agent
+     * tasks" repository permissions (read and write) * "Contents" repository permissions (read and
+     * write) The…
      */
     suspend fun deleteRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsDeleteRepoAutomation(
-            clientConfig,
-            owner,
-            repo,
-            automationId,
-            options
-        )
+        return dev.octri.showcase.github.methods.AgentAutomations
+            .agentAutomationsDeleteRepoAutomation(
+                clientConfig,
+                owner,
+                repo,
+                automationId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AgentAutomationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AgentAutomationsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can
-         * read. This includes both user-owned and repository-owned automations created by the caller but excludes
-         * repository-owned automations created by someone else even if the caller has write access to the repository.
-         * Use the repository-scoped list operation for those automations. The `owner_type` filter only narrows this
-         * creator-scoped collection. **Fine-grained access…
+         * Returns automations whose `created_by` user is the authenticated caller, across
+         * repositories the caller can read. This includes both user-owned and repository-owned
+         * automations created by the caller but excludes repository-owned automations created by
+         * someone else even if the caller has write access to the repository. Use the
+         * repository-scoped list operation for those automations. The `owner_type` filter only
+         * narrows this creator-scoped collection. **Fine-grained access…
          */
         suspend fun listAutomations(
             page: Long? = null,
             perPage: Long? = null,
             ownerType: AgentAutomationsListAutomationsOwnerType? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            List<
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem
+            >
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsListAutomationsWithRawResponse(
+                    clientConfig,
+                    page,
+                    perPage,
+                    ownerType,
+                    options,
+                )
+        }
+
+        /**
+         * Returns the tools available to the authenticated caller for use when creating or updating
+         * an automation. **Fine-grained access tokens for "List available automation tools"** This
+         * endpoint works with the following fine-grained token types: * GitHub App user access
+         * tokens * Fine-grained personal access tokens This endpoint does not require repository
+         * permissions. GitHub App installation access tokens are not supported for this endpoint.
+         */
+        suspend fun listAvailableAutomationTools(
             options: RequestOptions? = null
-        ): SdkResponse<List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationsResponseItem>> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationsWithRawResponse(
-                clientConfig,
-                page,
-                perPage,
-                ownerType,
-                options
-            )
+        ): SdkResponse<
+            List<
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationToolsResponseItem
+            >
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsListAvailableAutomationToolsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Returns the tools available to the authenticated caller for use when creating or updating an automation.
-         * **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
-         * fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens This endpoint
-         * does not require repository permissions. GitHub App installation access tokens are not supported for this
-         * endpoint.
+         * Returns the triggers available to the authenticated caller, including machine-readable
+         * schemas for their configurable fields. **Fine-grained access tokens for "List available
+         * automation triggers"** This endpoint works with the following fine-grained token types: *
+         * GitHub App user access tokens * Fine-grained personal access tokens This endpoint does
+         * not require repository permissions. GitHub App installation access tokens are not
+         * supported for this endpoint.
          */
-        suspend fun listAvailableAutomationTools(options: RequestOptions? = null): SdkResponse<List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationToolsResponseItem>> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAvailableAutomationToolsWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun listAvailableAutomationTriggers(
+            options: RequestOptions? = null
+        ): SdkResponse<
+            List<
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationTriggersResponseItem
+            >
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsListAvailableAutomationTriggersWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Returns the triggers available to the authenticated caller, including machine-readable schemas for their
-         * configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint
-         * works with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal
-         * access tokens This endpoint does not require repository permissions. GitHub App installation access tokens
-         * are not supported for this endpoint.
-         */
-        suspend fun listAvailableAutomationTriggers(options: RequestOptions? = null): SdkResponse<List<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAvailableAutomationTriggersResponseItem>> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAvailableAutomationTriggersWithRawResponse(
-                clientConfig,
-                options
-            )
-        }
-
-        /**
-         * Returns an automation by ID without requiring repository context when its `created_by` user is the
-         * authenticated caller and the caller can read its repository. This includes both user-owned and
-         * repository-owned automations created by the caller but excludes repository-owned automations created by
-         * someone else even if the caller has write access to the repository. Use the repository-scoped get operation
-         * for those automations. The response includes repository identity so…
+         * Returns an automation by ID without requiring repository context when its `created_by`
+         * user is the authenticated caller and the caller can read its repository. This includes
+         * both user-owned and repository-owned automations created by the caller but excludes
+         * repository-owned automations created by someone else even if the caller has write access
+         * to the repository. Use the repository-scoped get operation for those automations. The
+         * response includes repository identity so…
          */
         suspend fun getAutomation(
             automationId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetAutomationResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsGetAutomationWithRawResponse(
-                clientConfig,
-                automationId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetAutomationResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsGetAutomationWithRawResponse(
+                    clientConfig,
+                    automationId,
+                    options,
+                )
         }
 
         /**
-         * Returns a list of tasks triggered by the specified automation. User-owned automation history is available
-         * only to its creator, while repository-owned automation history is available to anyone with read access to the
-         * repository. Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded
-         * unless the caller created the task, is a task collaborator, or the task is shared. **Fine-grained access
-         * tokens for "List tasks for an automation"** This…
+         * Returns a list of tasks triggered by the specified automation. User-owned automation
+         * history is available only to its creator, while repository-owned automation history is
+         * available to anyone with read access to the repository. Deleted and unlisted tasks are
+         * excluded. Tasks produced by private-session agents are excluded unless the caller created
+         * the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for
+         * "List tasks for an automation"** This…
          */
         suspend fun listAutomationTasks(
             automationId: String,
@@ -512,27 +608,31 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
             direction: AgentAutomationsListAutomationTasksDirection? = null,
             state: String? = null,
             isArchived: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListAutomationTasksWithRawResponse(
-                clientConfig,
-                automationId,
-                perPage,
-                page,
-                sort,
-                direction,
-                state,
-                isArchived,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListAutomationTasksResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsListAutomationTasksWithRawResponse(
+                    clientConfig,
+                    automationId,
+                    perPage,
+                    page,
+                    sort,
+                    direction,
+                    state,
+                    isArchived,
+                    options,
+                )
         }
 
         /**
-         * Returns a paginated list of the authenticated user's automations for a repository, together with every
-         * repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
-         * supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
-         * repository, so the results are not limited to automations the caller created. Use the `owner_type` field on
-         * each automation to tell the two apart.…
+         * Returns a paginated list of the authenticated user's automations for a repository,
+         * together with every repository-owned automation in it. `total_count` is the number of
+         * caller-visible automations matching the supplied filters across all pages.
+         * Repository-owned automations are visible to anyone with read access to the repository, so
+         * the results are not limited to automations the caller created. Use the `owner_type` field
+         * on each automation to tell the two apart.…
          */
         suspend fun listRepoAutomations(
             owner: String,
@@ -540,32 +640,37 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             ownerType: AgentAutomationsListRepoAutomationsOwnerType? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsListRepoAutomationsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                page,
-                perPage,
-                ownerType,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsListRepoAutomationsResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsListRepoAutomationsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    page,
+                    perPage,
+                    ownerType,
+                    options,
+                )
         }
 
         /**
-         * Creates a new automation in a repository. User-owned automations remain private to their creator.
-         * Repository-owned automations are visible to anyone with read access to the repository and manageable by
-         * anyone with write access to the repository. **Fine-grained access tokens for "Create an automation for a
-         * repository"** This endpoint works with the following fine-grained token types: * GitHub App user access
-         * tokens * Fine-grained personal access tokens The fine-grained token…
+         * Creates a new automation in a repository. User-owned automations remain private to their
+         * creator. Repository-owned automations are visible to anyone with read access to the
+         * repository and manageable by anyone with write access to the repository. **Fine-grained
+         * access tokens for "Create an automation for a repository"** This endpoint works with the
+         * following fine-grained token types: * GitHub App user access tokens * Fine-grained
+         * personal access tokens The fine-grained token…
          */
         suspend fun createRepoAutomation(
             owner: String,
             repo: String,
             name: String,
             prompt: String,
-            triggers: dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationTriggers? =
+            triggers:
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationTriggers? =
                 null,
             model: String? = null,
             reasoningEffort: AgentAutomationsCreateRepoAutomationReasoningEffortEnum? = null,
@@ -575,55 +680,63 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
             ownerType: AgentAutomationsCreateRepoAutomationOwnerTypeEnum? = null,
             writeScope: AgentAutomationsCreateRepoAutomationWriteScopeEnum? = null,
             requireActorWritePermission: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsCreateRepoAutomationWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                name,
-                prompt,
-                triggers,
-                model,
-                reasoningEffort,
-                tools,
-                allowedCustomAgents,
-                enabled,
-                ownerType,
-                writeScope,
-                requireActorWritePermission,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsCreateRepoAutomationResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsCreateRepoAutomationWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    prompt,
+                    triggers,
+                    model,
+                    reasoningEffort,
+                    tools,
+                    allowedCustomAgents,
+                    enabled,
+                    ownerType,
+                    writeScope,
+                    requireActorWritePermission,
+                    options,
+                )
         }
 
         /**
-         * Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
-         * Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
-         * identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for
-         * "Get an automation for a repository"** This endpoint works with the following fine-grained token types: *
-         * GitHub App user access tokens * Fine-grained…
+         * Returns an automation by ID in a repository. User-owned automations are visible only to
+         * their creator. Repository-owned automations are visible to anyone with read access to the
+         * repository. The `created_by` field identifies the creator and is distinct from the
+         * automation's `owner_type`. **Fine-grained access tokens for "Get an automation for a
+         * repository"** This endpoint works with the following fine-grained token types: * GitHub
+         * App user access tokens * Fine-grained…
          */
         suspend fun getRepoAutomation(
             owner: String,
             repo: String,
             automationId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetRepoAutomationResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsGetRepoAutomationWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                automationId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsGetRepoAutomationResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsGetRepoAutomationWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    automationId,
+                    options,
+                )
         }
 
         /**
-         * Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
-         * automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens
-         * for "Edit an automation for a repository"** This endpoint works with the following fine-grained token types: *
-         * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must have one of
-         * the following permission sets for each…
+         * Edits specified fields on an existing automation in a repository. Omitted fields are left
+         * unchanged. The automation's `owner_type` is immutable and cannot be changed by this
+         * operation. **Fine-grained access tokens for "Edit an automation for a repository"** This
+         * endpoint works with the following fine-grained token types: * GitHub App user access
+         * tokens * Fine-grained personal access tokens The fine-grained token must have one of the
+         * following permission sets for each…
          */
         suspend fun editRepoAutomation(
             owner: String,
@@ -635,53 +748,58 @@ class AgentAutomationsNamespace(private val clientConfig: ClientConfig) {
             requireActorWritePermission: Boolean? = null,
             model: String? = null,
             reasoningEffort: AgentAutomationsEditRepoAutomationReasoningEffortEnum? = null,
-            triggers: dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationTriggers? =
+            triggers:
+                dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationTriggers? =
                 null,
             prompt: String? = null,
             tools: List<String>? = null,
             allowedCustomAgents: List<String>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationResponse> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsEditRepoAutomationWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                automationId,
-                name,
-                enabled,
-                writeScope,
-                requireActorWritePermission,
-                model,
-                reasoningEffort,
-                triggers,
-                prompt,
-                tools,
-                allowedCustomAgents,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.AgentAutomations.AgentAutomationsEditRepoAutomationResponse
+        > {
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsEditRepoAutomationWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    automationId,
+                    name,
+                    enabled,
+                    writeScope,
+                    requireActorWritePermission,
+                    model,
+                    reasoningEffort,
+                    triggers,
+                    prompt,
+                    tools,
+                    allowedCustomAgents,
+                    options,
+                )
         }
 
         /**
-         * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a
-         * repository"** This endpoint works with the following fine-grained token types: * GitHub App user access
-         * tokens * Fine-grained personal access tokens The fine-grained token must have one of the following permission
-         * sets for each repository accessed by this request: * "Agent tasks" repository permissions (read and write) *
+         * Deletes an automation in a repository. **Fine-grained access tokens for "Delete an
+         * automation for a repository"** This endpoint works with the following fine-grained token
+         * types: * GitHub App user access tokens * Fine-grained personal access tokens The
+         * fine-grained token must have one of the following permission sets for each repository
+         * accessed by this request: * "Agent tasks" repository permissions (read and write) *
          * "Contents" repository permissions (read and write) The…
          */
         suspend fun deleteRepoAutomation(
             owner: String,
             repo: String,
             automationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.AgentAutomations.agentAutomationsDeleteRepoAutomationWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                automationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.AgentAutomations
+                .agentAutomationsDeleteRepoAutomationWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    automationId,
+                    options,
+                )
         }
-
     }
 }

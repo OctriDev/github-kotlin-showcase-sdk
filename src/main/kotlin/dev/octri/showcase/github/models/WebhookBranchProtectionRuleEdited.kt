@@ -13,9 +13,8 @@ data class WebhookBranchProtectionRuleEditedChangesAdminEnforced(
     @get:JsonInclude val from: Boolean?
 ) : SdkResource()
 
-data class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
-    val from: List<String>
-) : SdkResource()
+data class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(val from: List<String>) :
+    SdkResource()
 
 data class WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
     @get:JsonInclude val from: Boolean?
@@ -26,30 +25,45 @@ data class WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly
 ) : SdkResource()
 
 data class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
-    val from: WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum
+    val from:
+        WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum
 ) : SdkResource()
 
-class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum &&
+        other is
+            WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val OFF = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum("off")
+        val OFF =
+            WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum(
+                "off"
+            )
         @JvmField
-        val NON_ADMINS = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum("non_admins")
+        val NON_ADMINS =
+            WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum(
+                "non_admins"
+            )
         @JvmField
-        val EVERYONE = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum("everyone")
+        val EVERYONE =
+            WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum(
+                "everyone"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum(value)
+        fun fromValue(value: String) =
+            WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFromEnum(
+                value
+            )
     }
 }
 
@@ -57,24 +71,31 @@ data class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
     val from: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum
 ) : SdkResource()
 
-class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum && value == other.value
+        other is WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OFF = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("off")
         @JvmField
-        val NON_ADMINS = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("non_admins")
-        @JvmField val EVERYONE = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("everyone")
+        val OFF = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("off")
+        @JvmField
+        val NON_ADMINS =
+            WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("non_admins")
+        @JvmField
+        val EVERYONE =
+            WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum("everyone")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum(value)
+        fun fromValue(value: String) =
+            WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFromEnum(value)
     }
 }
 
@@ -86,26 +107,41 @@ data class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcement
     val from: WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum
 ) : SdkResource()
 
-class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum &&
+        other is
+            WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OFF = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum("off")
         @JvmField
-        val NON_ADMINS = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum("non_admins")
+        val OFF =
+            WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum(
+                "off"
+            )
         @JvmField
-        val EVERYONE = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum("everyone")
+        val NON_ADMINS =
+            WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum(
+                "non_admins"
+            )
+        @JvmField
+        val EVERYONE =
+            WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum(
+                "everyone"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum(value)
+        fun fromValue(value: String) =
+            WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFromEnum(
+                value
+            )
     }
 }
 
@@ -113,112 +149,132 @@ data class WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
     @get:JsonInclude val from: Boolean?
 ) : SdkResource()
 
-data class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
-    val from: List<String>
-) : SdkResource()
+data class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(val from: List<String>) :
+    SdkResource()
 
 data class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
     val from: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum
 ) : SdkResource()
 
-class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum &&
+        other is
+            WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OFF = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum("off")
         @JvmField
-        val NON_ADMINS = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum("non_admins")
+        val OFF =
+            WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum(
+                "off"
+            )
         @JvmField
-        val EVERYONE = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum("everyone")
+        val NON_ADMINS =
+            WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum(
+                "non_admins"
+            )
+        @JvmField
+        val EVERYONE =
+            WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum(
+                "everyone"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum(value)
+        fun fromValue(value: String) =
+            WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFromEnum(
+                value
+            )
     }
 }
 
-/**
- * If the action was `edited`, the changes to the rule.
- */
+/** If the action was `edited`, the changes to the rule. */
 data class WebhookBranchProtectionRuleEditedChanges(
-    @JsonProperty("admin_enforced") val adminEnforced: WebhookBranchProtectionRuleEditedChangesAdminEnforced? = null,
+    @JsonProperty("admin_enforced")
+    val adminEnforced: WebhookBranchProtectionRuleEditedChangesAdminEnforced? = null,
     @JsonProperty("authorized_actor_names")
     val authorizedActorNames: WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames? = null,
     @JsonProperty("authorized_actors_only")
     val authorizedActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly? = null,
     @JsonProperty("authorized_dismissal_actors_only")
-    val authorizedDismissalActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? = null,
+    val authorizedDismissalActorsOnly:
+        WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? =
+        null,
     @JsonProperty("linear_history_requirement_enforcement_level")
-    val linearHistoryRequirementEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? =
+    val linearHistoryRequirementEnforcementLevel:
+        WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? =
         null,
     @JsonProperty("lock_branch_enforcement_level")
-    val lockBranchEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? = null,
+    val lockBranchEnforcementLevel:
+        WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? =
+        null,
     @JsonProperty("lock_allows_fork_sync")
     val lockAllowsForkSync: WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? = null,
     @JsonProperty("pull_request_reviews_enforcement_level")
-    val pullRequestReviewsEnforcementLevel: WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? =
+    val pullRequestReviewsEnforcementLevel:
+        WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? =
         null,
     @JsonProperty("require_last_push_approval")
-    val requireLastPushApproval: WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? = null,
+    val requireLastPushApproval: WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? =
+        null,
     @JsonProperty("required_status_checks")
     val requiredStatusChecks: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? = null,
     @JsonProperty("required_status_checks_enforcement_level")
-    val requiredStatusChecksEnforcementLevel: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? =
-        null
+    val requiredStatusChecksEnforcementLevel:
+        WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? =
+        null,
 ) : SdkResource()
 
 data class WebhookBranchProtectionRuleEdited(
     val action: WebhookBranchProtectionRuleEditedActionEnum,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
     /**
-     * The branch protection rule. Includes a `name` and all the branch protection settings applied to branches that
-     * match the name. Binary settings are boolean. Multi-level configurations are one of `off`, `non_admins`, or
-     * `everyone`. Actor and build lists are arrays of strings.
+     * The branch protection rule. Includes a `name` and all the branch protection settings applied
+     * to branches that match the name. Binary settings are boolean. Multi-level configurations are
+     * one of `off`, `non_admins`, or `everyone`. Actor and build lists are arrays of strings.
      */
     val rule: WebhooksRule,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
-    /**
-     * If the action was `edited`, the changes to the rule.
-     */
+    /** If the action was `edited`, the changes to the rule. */
     val changes: WebhookBranchProtectionRuleEditedChanges? = null,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookBranchProtectionRuleEditedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookBranchProtectionRuleEditedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookBranchProtectionRuleEditedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,6 +282,7 @@ class WebhookBranchProtectionRuleEditedActionEnum private constructor(
         @JvmField val EDITED = WebhookBranchProtectionRuleEditedActionEnum("edited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookBranchProtectionRuleEditedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookBranchProtectionRuleEditedActionEnum(value)
     }
 }

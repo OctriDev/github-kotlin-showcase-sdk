@@ -10,12 +10,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-class WebhookPullRequestReviewThreadResolvedPullRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadResolvedPullRequestStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewThreadResolvedPullRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,27 +25,27 @@ class WebhookPullRequestReviewThreadResolvedPullRequestStateEnum private constru
         @JvmField val CLOSED = WebhookPullRequestReviewThreadResolvedPullRequestStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedPullRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedPullRequestStateEnum(value)
     }
 }
 
-data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml(val href: String) :
+    SdkResource()
 
 data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest(
     val href: String
 ) : SdkResource()
 
-data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf(val href: String) :
+    SdkResource()
 
 data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks(
     val html: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksHtml,
     @JsonProperty("pull_request")
     val pullRequest: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksPullRequest,
-    val self: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf
+    val self: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinksSelf,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
@@ -57,7 +58,7 @@ data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemUser(
@@ -82,275 +83,280 @@ data class WebhookPullRequestReviewThreadResolvedThreadCommentsItemUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Organization")
-        @JvmField val MANNEQUIN = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Mannequin")
+        val BOT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Organization")
+        @JvmField
+        val MANNEQUIN =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemUserTypeEnum(value)
     }
 }
 
-/**
- * The comment itself.
- */
+/** The comment itself. */
 data class WebhookPullRequestReviewThreadResolvedThreadCommentsItem(
-    @JsonProperty("_links") val links: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks,
-    /**
-     * How the author is associated with the repository.
-     */
+    @JsonProperty("_links")
+    val links: WebhookPullRequestReviewThreadResolvedThreadCommentsItemLinks,
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association")
-    val authorAssociation: WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum,
-    /**
-     * The text of the comment.
-     */
+    val authorAssociation:
+        WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum,
+    /** The text of the comment. */
     val body: String,
-    /**
-     * The SHA of the commit to which the comment applies.
-     */
+    /** The SHA of the commit to which the comment applies. */
     @JsonProperty("commit_id") val commitId: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The diff of the line that the comment refers to.
-     */
+    /** The diff of the line that the comment refers to. */
     @JsonProperty("diff_hunk") val diffHunk: String,
-    /**
-     * HTML URL for the pull request review comment.
-     */
+    /** HTML URL for the pull request review comment. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The ID of the pull request review comment.
-     */
+    /** The ID of the pull request review comment. */
     val id: Long,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     @get:JsonInclude val line: Long?,
-    /**
-     * The node ID of the pull request review comment.
-     */
+    /** The node ID of the pull request review comment. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The SHA of the original commit to which the comment applies.
-     */
+    /** The SHA of the original commit to which the comment applies. */
     @JsonProperty("original_commit_id") val originalCommitId: String,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     @get:JsonInclude @JsonProperty("original_line") val originalLine: Long?,
-    /**
-     * The index of the original line in the diff to which the comment applies.
-     */
+    /** The index of the original line in the diff to which the comment applies. */
     @JsonProperty("original_position") val originalPosition: Long,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @get:JsonInclude @JsonProperty("original_start_line") val originalStartLine: Long?,
-    /**
-     * The relative path of the file to which the comment applies.
-     */
+    /** The relative path of the file to which the comment applies. */
     val path: String,
-    /**
-     * The line index in the diff to which the comment applies.
-     */
+    /** The line index in the diff to which the comment applies. */
     @get:JsonInclude val position: Long?,
-    /**
-     * The ID of the pull request review to which the comment belongs.
-     */
+    /** The ID of the pull request review to which the comment belongs. */
     @get:JsonInclude @JsonProperty("pull_request_review_id") val pullRequestReviewId: Long?,
-    /**
-     * URL for the pull request that the review comment belongs to.
-     */
+    /** URL for the pull request that the review comment belongs to. */
     @JsonProperty("pull_request_url") val pullRequestUrl: String,
     val reactions: WebhookPullRequestReviewThreadResolvedThreadCommentsItemReactions,
-    /**
-     * The side of the first line of the range for a multi-line comment.
-     */
+    /** The side of the first line of the range for a multi-line comment. */
     val side: WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
-    /**
-     * The side of the first line of the range for a multi-line comment.
-     */
+    /** The side of the first line of the range for a multi-line comment. */
     @get:JsonInclude
-    @JsonProperty("start_side") val startSide: WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum?,
+    @JsonProperty("start_side")
+    val startSide: WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum?,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * URL for the pull request review comment
-     */
+    /** URL for the pull request review comment */
     val url: String,
     @get:JsonInclude val user: WebhookPullRequestReviewThreadResolvedThreadCommentsItemUser?,
-    /**
-     * The comment ID to reply to.
-     */
+    /** The comment ID to reply to. */
     @JsonProperty("in_reply_to_id") val inReplyToId: Long? = null,
-    /**
-     * The level at which the comment is targeted, can be a diff line or a file.
-     */
+    /** The level at which the comment is targeted, can be a diff line or a file. */
     @JsonProperty("subject_type")
-    val subjectType: WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum? = null
+    val subjectType: WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum? =
+        null,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum && value == other.value
+        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val COLLABORATOR = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("COLLABORATOR")
+        val COLLABORATOR =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(
+                "COLLABORATOR"
+            )
         @JvmField
-        val CONTRIBUTOR = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("CONTRIBUTOR")
+        val CONTRIBUTOR =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(
+                "CONTRIBUTOR"
+            )
         @JvmField
-        val FIRST_TIMER = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("FIRST_TIMER")
+        val FIRST_TIMER =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(
+                "FIRST_TIMER"
+            )
         @JvmField
-        val FIRST_TIME_CONTRIBUTOR = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(
+                "FIRST_TIME_CONTRIBUTOR"
+            )
         @JvmField
-        val MANNEQUIN = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("MANNEQUIN")
-        @JvmField val MEMBER = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("MEMBER")
-        @JvmField val NONE = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("NONE")
-        @JvmField val OWNER = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("OWNER")
+        val MANNEQUIN =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(
+                "MANNEQUIN"
+            )
+        @JvmField
+        val MEMBER =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("MEMBER")
+        @JvmField
+        val NONE =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("NONE")
+        @JvmField
+        val OWNER =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemAuthorAssociationEnum(value)
     }
 }
 
-/**
- * The side of the first line of the range for a multi-line comment.
- */
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The side of the first line of the range for a multi-line comment. */
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum && value == other.value
+        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LEFT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum("LEFT")
-        @JvmField val RIGHT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum("RIGHT")
+        @JvmField
+        val LEFT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum("LEFT")
+        @JvmField
+        val RIGHT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemSideEnum(value)
     }
 }
 
-/**
- * The side of the first line of the range for a multi-line comment.
- */
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The side of the first line of the range for a multi-line comment. */
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum && value == other.value
+        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LEFT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum("LEFT")
-        @JvmField val RIGHT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum("RIGHT")
+        @JvmField
+        val LEFT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum("LEFT")
+        @JvmField
+        val RIGHT = WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemStartSideEnum(value)
     }
 }
 
-/**
- * The level at which the comment is targeted, can be a diff line or a file.
- */
-class WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level at which the comment is targeted, can be a diff line or a file. */
+class WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val LINE = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum("line")
-        @JvmField val FILE = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum("file")
+        @JvmField
+        val LINE = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum("line")
+        @JvmField
+        val FILE = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum("file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadResolvedThreadCommentsItemSubjectTypeEnum(value)
     }
 }
 
 data class WebhookPullRequestReviewThreadResolvedThread(
     val comments: List<WebhookPullRequestReviewThreadResolvedThreadCommentsItem>,
-    @JsonProperty("node_id") val nodeId: String
+    @JsonProperty("node_id") val nodeId: String,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadResolved(
     val action: WebhookPullRequestReviewThreadResolvedActionEnum,
-    @JsonProperty("pull_request") val pullRequest: WebhookPullRequestReviewThreadResolvedPullRequest,
+    @JsonProperty("pull_request")
+    val pullRequest: WebhookPullRequestReviewThreadResolvedPullRequest,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
     val thread: WebhookPullRequestReviewThreadResolvedThread,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadResolvedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadResolvedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewThreadResolvedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -358,6 +364,7 @@ class WebhookPullRequestReviewThreadResolvedActionEnum private constructor(
         @JvmField val RESOLVED = WebhookPullRequestReviewThreadResolvedActionEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPullRequestReviewThreadResolvedActionEnum(value)
     }
 }

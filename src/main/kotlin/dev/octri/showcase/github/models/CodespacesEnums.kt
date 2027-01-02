@@ -7,41 +7,45 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Which users can access codespaces in the organization. `disabled` means that no users can access codespaces in the
- * organization.
+ * Which users can access codespaces in the organization. `disabled` means that no users can access
+ * codespaces in the organization.
  */
-class CodespacesSetCodespacesAccessVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesSetCodespacesAccessVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodespacesSetCodespacesAccessVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DISABLED = CodespacesSetCodespacesAccessVisibilityEnum("disabled")
-        @JvmField val SELECTED_MEMBERS = CodespacesSetCodespacesAccessVisibilityEnum("selected_members")
+        @JvmField
+        val SELECTED_MEMBERS = CodespacesSetCodespacesAccessVisibilityEnum("selected_members")
         @JvmField val ALL_MEMBERS = CodespacesSetCodespacesAccessVisibilityEnum("all_members")
         @JvmField
         val ALL_MEMBERS_AND_OUTSIDE_COLLABORATORS =
             CodespacesSetCodespacesAccessVisibilityEnum("all_members_and_outside_collaborators")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesSetCodespacesAccessVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesSetCodespacesAccessVisibilityEnum(value)
     }
 }
 
 /**
- * Which type of organization repositories have access to the organization secret. `selected` means only the
- * repositories specified by `selected_repository_ids` can access the secret.
+ * Which type of organization repositories have access to the organization secret. `selected` means
+ * only the repositories specified by `selected_repository_ids` can access the secret.
  */
-class CodespacesCreateOrUpdateOrgSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesCreateOrUpdateOrgSecretVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodespacesCreateOrUpdateOrgSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,54 +55,61 @@ class CodespacesCreateOrUpdateOrgSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = CodespacesCreateOrUpdateOrgSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesCreateOrUpdateOrgSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesCreateOrUpdateOrgSecretVisibilityEnum(value)
     }
 }
 
 /**
- * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
- * `location`, which is closing down.
+ * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+ * property replaces `location`, which is closing down.
  */
-class CodespacesCreateWithRepoForAuthenticatedUserGeoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesCreateWithRepoForAuthenticatedUserGeoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodespacesCreateWithRepoForAuthenticatedUserGeoEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EUROPEWEST = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum("EuropeWest")
-        @JvmField val SOUTHEASTASIA = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum("SoutheastAsia")
+        @JvmField
+        val SOUTHEASTASIA = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum("SoutheastAsia")
         @JvmField val USEAST = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum("UsEast")
         @JvmField val USWEST = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum("UsWest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesCreateWithRepoForAuthenticatedUserGeoEnum(value)
     }
 }
 
 /**
- * The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
- * `location`, which is closing down.
+ * The geographic area for this codespace. If not specified, the value is assigned by IP. This
+ * property replaces `location`, which is closing down.
  */
-class CodespacesCreateWithPrForAuthenticatedUserGeoEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespacesCreateWithPrForAuthenticatedUserGeoEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodespacesCreateWithPrForAuthenticatedUserGeoEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EUROPEWEST = CodespacesCreateWithPrForAuthenticatedUserGeoEnum("EuropeWest")
-        @JvmField val SOUTHEASTASIA = CodespacesCreateWithPrForAuthenticatedUserGeoEnum("SoutheastAsia")
+        @JvmField
+        val SOUTHEASTASIA = CodespacesCreateWithPrForAuthenticatedUserGeoEnum("SoutheastAsia")
         @JvmField val USEAST = CodespacesCreateWithPrForAuthenticatedUserGeoEnum("UsEast")
         @JvmField val USWEST = CodespacesCreateWithPrForAuthenticatedUserGeoEnum("UsWest")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesCreateWithPrForAuthenticatedUserGeoEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesCreateWithPrForAuthenticatedUserGeoEnum(value)
     }
 }

@@ -15,65 +15,79 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersListFollowingForUserOperation {
     /**
-     * Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
-     * returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
-     * user returns the list even if the token has no OAuth scopes.
+     * Lists the people who the specified user follows. If the specified user has a private profile,
+     * this endpoint returns an empty list unless the request is authenticated as that user. A
+     * request authenticated as the specified user returns the list even if the token has no OAuth
+     * scopes.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListFollowingForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return usersListFollowingForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListFollowingForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListFollowingForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersListFollowingForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListFollowingForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/following",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListFollowingForUser",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
-     * returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
-     * user returns the list even if the token has no OAuth scopes.
+     * Lists the people who the specified user follows. If the specified user has a private profile,
+     * this endpoint returns an empty list unless the request is authenticated as that user. A
+     * request authenticated as the specified user returns the list even if the token has no OAuth
+     * scopes.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListFollowingForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(usersListFollowingForUserPages(clientConfig, username, perPage, page, options))
 
@@ -83,20 +97,21 @@ internal object UsersListFollowingForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListFollowingForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListFollowingForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCheckFollowingForUserOperation {
     /**
-     * Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower
-     * and the account being checked.
+     * Checks whether one GitHub user follows another user. Use `username` and `target_user` to
+     * identify the follower and the account being checked.
      *
      * @param username The handle for the GitHub user account.
      */
@@ -104,19 +119,26 @@ internal object UsersCheckFollowingForUserOperation {
         clientConfig: ClientConfig,
         username: String,
         targetUser: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersCheckFollowingForUserWithRawResponse(clientConfig, username, targetUser, options).data
+        return usersCheckFollowingForUserWithRawResponse(
+                clientConfig,
+                username,
+                targetUser,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersCheckFollowingForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersCheckFollowingForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersCheckFollowingForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         targetUser: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -126,7 +148,7 @@ internal object UsersCheckFollowingForUserOperation {
                 config = clientConfig,
                 operationId = "usersCheckFollowingForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

@@ -18,19 +18,18 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListEventsForRepoOperation {
     /**
-     * Lists issue events for a repository, including event details and associated issue information. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists issue events for a repository, including event details and associated issue
+     * information. Use `page` and `per_page` to paginate the results.
      *
      * Lists events for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListEventsForRepo(
         clientConfig: ClientConfig,
@@ -38,13 +37,22 @@ internal object IssuesListEventsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueEvent> {
-        return issuesListEventsForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return issuesListEventsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListEventsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesListEventsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListEventsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -52,7 +60,7 @@ internal object IssuesListEventsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueEvent>> {
         return SdkClient.request<List<IssueEvent>>(
             SdkClient.RequestSpec(
@@ -60,28 +68,31 @@ internal object IssuesListEventsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues/events",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListEventsForRepo",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists issue events for a repository, including event details and associated issue information. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists issue events for a repository, including event details and associated issue
+     * information. Use `page` and `per_page` to paginate the results.
      *
      * Lists events for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListEventsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -89,7 +100,7 @@ internal object IssuesListEventsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueEvent> =
         sdkItems(issuesListEventsForRepoPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -100,45 +111,48 @@ internal object IssuesListEventsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueEvent>, IssueEvent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListEventsForRepo(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueEvent>, IssueEvent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = issuesListEventsForRepo(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesGetEventOperation {
     /**
-     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
-     * `owner` and `repo` to identify the repository.
+     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to
+     * select the event and `owner` and `repo` to identify the repository.
      *
      * Gets a single event by the event id.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun issuesGetEvent(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         eventId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueEvent {
         return issuesGetEventWithRawResponse(clientConfig, owner, repo, eventId, options).data
     }
 
-    /** [issuesGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGetEvent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesGetEventWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         eventId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueEvent> {
         return SdkClient.request<IssueEvent>(
             SdkClient.RequestSpec(
@@ -149,11 +163,12 @@ internal object IssuesGetEventOperation {
                 config = clientConfig,
                 operationId = "issuesGetEvent",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -161,20 +176,19 @@ internal object IssuesGetEventOperation {
 
 internal object IssuesListEventsOperation {
     /**
-     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all events for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListEvents(
         clientConfig: ClientConfig,
@@ -183,12 +197,24 @@ internal object IssuesListEventsOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueEventForIssue> {
-        return issuesListEventsWithRawResponse(clientConfig, owner, repo, issueNumber, perPage, page, options).data
+        return issuesListEventsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListEvents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListEventsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -196,7 +222,7 @@ internal object IssuesListEventsOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueEventForIssue>> {
         return SdkClient.request<List<IssueEventForIssue>>(
             SdkClient.RequestSpec(
@@ -205,29 +231,32 @@ internal object IssuesListEventsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/events",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListEvents",
                 options = options,
-                errors = mapOf("410" to BasicError::class.java)
+                errors = mapOf("410" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all events for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListEventsPaginated(
         clientConfig: ClientConfig,
@@ -236,9 +265,11 @@ internal object IssuesListEventsOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueEventForIssue> =
-        sdkItems(issuesListEventsPages(clientConfig, owner, repo, issueNumber, perPage, page, options))
+        sdkItems(
+            issuesListEventsPages(clientConfig, owner, repo, issueNumber, perPage, page, options)
+        )
 
     /** The pages of [issuesListEventsPaginated], each with the answer it came in. */
     fun issuesListEventsPages(
@@ -248,12 +279,14 @@ internal object IssuesListEventsOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueEventForIssue>, IssueEventForIssue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListEvents(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueEventForIssue>, IssueEventForIssue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListEvents(clientConfig, owner, repo, issueNumber, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

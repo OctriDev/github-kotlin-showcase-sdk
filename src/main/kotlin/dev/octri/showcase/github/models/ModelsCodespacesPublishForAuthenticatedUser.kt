@@ -10,164 +10,111 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Details about the codespace's git repository.
- */
+/** Details about the codespace's git repository. */
 data class CodespaceWithFullRepositoryGitStatus(
-    /**
-     * The number of commits the local repository is ahead of the remote.
-     */
+    /** The number of commits the local repository is ahead of the remote. */
     val ahead: Long? = null,
-    /**
-     * The number of commits the local repository is behind the remote.
-     */
+    /** The number of commits the local repository is behind the remote. */
     val behind: Long? = null,
-    /**
-     * Whether the local repository has unpushed changes.
-     */
+    /** Whether the local repository has unpushed changes. */
     @JsonProperty("has_unpushed_changes") val hasUnpushedChanges: Boolean? = null,
-    /**
-     * Whether the local repository has uncommitted changes.
-     */
+    /** Whether the local repository has uncommitted changes. */
     @JsonProperty("has_uncommitted_changes") val hasUncommittedChanges: Boolean? = null,
-    /**
-     * The current branch (or SHA if in detached HEAD state) of the local repository.
-     */
-    val ref: String? = null
+    /** The current branch (or SHA if in detached HEAD state) of the local repository. */
+    val ref: String? = null,
 ) : SdkResource()
 
 data class CodespaceWithFullRepositoryRuntimeConstraints(
-    /**
-     * The privacy settings a user can select from when forwarding a port.
-     */
-    @JsonProperty("allowed_port_privacy_settings") val allowedPortPrivacySettings: List<String>? = null
+    /** The privacy settings a user can select from when forwarding a port. */
+    @JsonProperty("allowed_port_privacy_settings")
+    val allowedPortPrivacySettings: List<String>? = null
 ) : SdkResource()
 
-/**
- * A codespace.
- */
+/** A codespace. */
 data class CodespaceWithFullRepository(
     val id: Long,
-    /**
-     * Automatically generated name of this codespace.
-     */
+    /** Automatically generated name of this codespace. */
     val name: String,
-    /**
-     * UUID identifying this codespace's environment.
-     */
+    /** UUID identifying this codespace's environment. */
     @get:JsonInclude @JsonProperty("environment_id") val environmentId: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("billable_owner") val billableOwner: SimpleUser,
-    /**
-     * Full Repository
-     */
+    /** Full Repository */
     val repository: FullRepository,
-    /**
-     * A description of the machine powering a codespace.
-     */
+    /** A description of the machine powering a codespace. */
     @get:JsonInclude val machine: NullableCodespaceMachine?,
-    /**
-     * Whether the codespace was created from a prebuild.
-     */
+    /** Whether the codespace was created from a prebuild. */
     @get:JsonInclude val prebuild: Boolean?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Last known time this codespace was started.
-     */
+    /** Last known time this codespace was started. */
     @JsonProperty("last_used_at") val lastUsedAt: OffsetDateTime,
-    /**
-     * State of this codespace.
-     */
+    /** State of this codespace. */
     val state: CodespaceWithFullRepositoryStateEnum,
-    /**
-     * API URL for this codespace.
-     */
+    /** API URL for this codespace. */
     val url: String,
-    /**
-     * Details about the codespace's git repository.
-     */
+    /** Details about the codespace's git repository. */
     @JsonProperty("git_status") val gitStatus: CodespaceWithFullRepositoryGitStatus,
-    /**
-     * The initally assigned location of a new codespace.
-     */
+    /** The initally assigned location of a new codespace. */
     val location: CodespaceWithFullRepositoryLocationEnum,
     /**
      * The number of minutes of inactivity after which this codespace will be automatically stopped.
      */
     @get:JsonInclude @JsonProperty("idle_timeout_minutes") val idleTimeoutMinutes: Long?,
-    /**
-     * URL to access this codespace on the web.
-     */
+    /** URL to access this codespace on the web. */
     @JsonProperty("web_url") val webUrl: String,
-    /**
-     * API URL to access available alternate machine types for this codespace.
-     */
+    /** API URL to access available alternate machine types for this codespace. */
     @JsonProperty("machines_url") val machinesUrl: String,
-    /**
-     * API URL to start this codespace.
-     */
+    /** API URL to start this codespace. */
     @JsonProperty("start_url") val startUrl: String,
-    /**
-     * API URL to stop this codespace.
-     */
+    /** API URL to stop this codespace. */
     @JsonProperty("stop_url") val stopUrl: String,
-    /**
-     * API URL for the Pull Request associated with this codespace, if any.
-     */
+    /** API URL for the Pull Request associated with this codespace, if any. */
     @get:JsonInclude @JsonProperty("pulls_url") val pullsUrl: String?,
     @JsonProperty("recent_folders") val recentFolders: List<String>,
-    /**
-     * Display name for this codespace.
-     */
+    /** Display name for this codespace. */
     @JsonProperty("display_name") val displayName: String? = null,
-    /**
-     * Path to devcontainer.json from repo root used to create Codespace.
-     */
+    /** Path to devcontainer.json from repo root used to create Codespace. */
     @JsonProperty("devcontainer_path") val devcontainerPath: String? = null,
-    /**
-     * API URL to publish this codespace to a new repository.
-     */
+    /** API URL to publish this codespace to a new repository. */
     @JsonProperty("publish_url") val publishUrl: String? = null,
-    @JsonProperty("runtime_constraints") val runtimeConstraints: CodespaceWithFullRepositoryRuntimeConstraints? = null,
+    @JsonProperty("runtime_constraints")
+    val runtimeConstraints: CodespaceWithFullRepositoryRuntimeConstraints? = null,
     /**
-     * Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
-     * unavailable. The only thing that you can do with a codespace in this state is delete it.
+     * Whether or not a codespace has a pending async operation. This would mean that the codespace
+     * is temporarily unavailable. The only thing that you can do with a codespace in this state is
+     * delete it.
      */
     @JsonProperty("pending_operation") val pendingOperation: Boolean? = null,
+    /** Text to show user when codespace is disabled by a pending operation */
+    @JsonProperty("pending_operation_disabled_reason")
+    val pendingOperationDisabledReason: String? = null,
     /**
-     * Text to show user when codespace is disabled by a pending operation
-     */
-    @JsonProperty("pending_operation_disabled_reason") val pendingOperationDisabledReason: String? = null,
-    /**
-     * Text to show user when codespace idle timeout minutes has been overriden by an organization policy
+     * Text to show user when codespace idle timeout minutes has been overriden by an organization
+     * policy
      */
     @JsonProperty("idle_timeout_notice") val idleTimeoutNotice: String? = null,
     /**
-     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
-     * and 43200 (30 days).
+     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be
+     * integer minutes between 0 and 43200 (30 days).
      */
     @JsonProperty("retention_period_minutes") val retentionPeriodMinutes: Long? = null,
     /**
-     * When a codespace will be auto-deleted based on the "retention_period_minutes" and "last_used_at"
+     * When a codespace will be auto-deleted based on the "retention_period_minutes" and
+     * "last_used_at"
      */
-    @JsonProperty("retention_expires_at") val retentionExpiresAt: OffsetDateTime? = null
+    @JsonProperty("retention_expires_at") val retentionExpiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * State of this codespace.
- */
-class CodespaceWithFullRepositoryStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodespaceWithFullRepositoryStateEnum && value == other.value
+/** State of this codespace. */
+class CodespaceWithFullRepositoryStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodespaceWithFullRepositoryStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -191,18 +138,19 @@ class CodespaceWithFullRepositoryStateEnum private constructor(
         @JvmField val REBUILDING = CodespaceWithFullRepositoryStateEnum("Rebuilding")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespaceWithFullRepositoryStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespaceWithFullRepositoryStateEnum(value)
     }
 }
 
-/**
- * The initally assigned location of a new codespace.
- */
-class CodespaceWithFullRepositoryLocationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodespaceWithFullRepositoryLocationEnum && value == other.value
+/** The initally assigned location of a new codespace. */
+class CodespaceWithFullRepositoryLocationEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodespaceWithFullRepositoryLocationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -213,6 +161,7 @@ class CodespaceWithFullRepositoryLocationEnum private constructor(
         @JvmField val WESTUS2 = CodespaceWithFullRepositoryLocationEnum("WestUs2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespaceWithFullRepositoryLocationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespaceWithFullRepositoryLocationEnum(value)
     }
 }

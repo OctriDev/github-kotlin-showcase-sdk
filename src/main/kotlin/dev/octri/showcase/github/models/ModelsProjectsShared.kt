@@ -19,119 +19,92 @@ data class IssuePullRequest(
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("patch_url") val patchUrl: String?,
     @get:JsonInclude val url: String?,
-    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null
+    @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class Issue(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the issue
-     */
+    /** URL for the issue */
     val url: String,
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("labels_url") val labelsUrl: String,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("events_url") val eventsUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Number uniquely identifying the issue within its repository
-     */
+    /** Number uniquely identifying the issue within its repository */
     val number: Long,
-    /**
-     * State of the issue; either 'open' or 'closed'
-     */
+    /** State of the issue; either 'open' or 'closed' */
     val state: String,
-    /**
-     * Title of the issue
-     */
+    /** Title of the issue */
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     /**
-     * Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue;
-     * send an empty array to clear all labels from the issue; note that the labels are silently dropped for users
-     * without push access to the repository
+     * Labels to associate with this issue; pass one or more label names to replace the set of
+     * labels on this issue; send an empty array to clear all labels from the issue; note that the
+     * labels are silently dropped for users without push access to the repository
      */
     val labels: List<IssueLabelsItem>,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     val locked: Boolean,
     val comments: Long,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The reason for the current state
-     */
+    /** The reason for the current state */
     @JsonProperty("state_reason") val stateReason: IssueStateReasonEnum? = null,
-    /**
-     * Contents of the issue
-     */
+    /** Contents of the issue */
     val body: String? = null,
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("active_lock_reason") val activeLockReason: String? = null,
     @JsonProperty("pull_request") val pullRequest: IssuePullRequest? = null,
     val draft: Boolean? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("closed_by") val closedBy: NullableSimpleUser? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
     val type: IssueType? = null,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repository: Repository? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
-    /**
-     * How the author is associated with the repository.
-     */
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation? = null,
     val reactions: ReactionRollup? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    /**
-     * URL to get the parent issue of this issue, if it is a sub-issue
-     */
+    /** URL to get the parent issue of this issue, if it is a sub-issue */
     @JsonProperty("parent_issue_url") val parentIssueUrl: String? = null,
-    /**
-     * Comments provide a way for people to collaborate on an issue.
-     */
+    /** Comments provide a way for people to collaborate on an issue. */
     @JsonProperty("pinned_comment") val pinnedComment: NullableIssueComment? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
-    @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null,
 ) : SdkResource(), ProjectsV2ItemSimpleContent
 
-/**
- * The reason for the current state
- */
-class IssueStateReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssueStateReasonEnum && value == other.value
+/** The reason for the current state */
+class IssueStateReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssueStateReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -142,65 +115,43 @@ class IssueStateReasonEnum private constructor(
         @JvmField val DUPLICATE = IssueStateReasonEnum("duplicate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssueStateReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssueStateReasonEnum(value)
     }
 }
 
-/**
- * An status update belonging to a project
- */
+/** An status update belonging to a project */
 data class NullableProjectsV2StatusUpdate(
-    /**
-     * The unique identifier of the status update.
-     */
+    /** The unique identifier of the status update. */
     val id: Double,
-    /**
-     * The node ID of the status update.
-     */
+    /** The node ID of the status update. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The time when the status update was created.
-     */
+    /** The time when the status update was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the status update was last updated.
-     */
+    /** The time when the status update was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The node ID of the project that this status update belongs to.
-     */
+    /** The node ID of the project that this status update belongs to. */
     @JsonProperty("project_node_id") val projectNodeId: String? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser? = null,
-    /**
-     * The current status.
-     */
+    /** The current status. */
     val status: NullableProjectsV2StatusUpdateStatusEnum? = null,
-    /**
-     * The start date of the period covered by the update.
-     */
+    /** The start date of the period covered by the update. */
     @JsonProperty("start_date") val startDate: LocalDate? = null,
-    /**
-     * The target date associated with the update.
-     */
+    /** The target date associated with the update. */
     @JsonProperty("target_date") val targetDate: LocalDate? = null,
-    /**
-     * Body of the status update
-     */
-    val body: String? = null
+    /** Body of the status update */
+    val body: String? = null,
 ) : SdkResource()
 
-/**
- * The current status.
- */
-class NullableProjectsV2StatusUpdateStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status. */
+class NullableProjectsV2StatusUpdateStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableProjectsV2StatusUpdateStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,92 +163,56 @@ class NullableProjectsV2StatusUpdateStatusEnum private constructor(
         @JvmField val COMPLETE = NullableProjectsV2StatusUpdateStatusEnum("COMPLETE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableProjectsV2StatusUpdateStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableProjectsV2StatusUpdateStatusEnum(value)
     }
 }
 
-/**
- * A projects v2 project
- */
+/** A projects v2 project */
 data class ProjectsV2(
-    /**
-     * The unique identifier of the project.
-     */
+    /** The unique identifier of the project. */
     val id: Double,
-    /**
-     * The node ID of the project.
-     */
+    /** The node ID of the project. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser,
-    /**
-     * The project title.
-     */
+    /** The project title. */
     val title: String,
-    /**
-     * A short description of the project.
-     */
+    /** A short description of the project. */
     @get:JsonInclude val description: String?,
-    /**
-     * Whether the project is visible to anyone with access to the owner.
-     */
+    /** Whether the project is visible to anyone with access to the owner. */
     val public: Boolean,
-    /**
-     * The time when the project was closed.
-     */
+    /** The time when the project was closed. */
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
-    /**
-     * The time when the project was created.
-     */
+    /** The time when the project was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the project was last updated.
-     */
+    /** The time when the project was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The project number.
-     */
+    /** The project number. */
     val number: Long,
-    /**
-     * A concise summary of the project.
-     */
+    /** A concise summary of the project. */
     @get:JsonInclude @JsonProperty("short_description") val shortDescription: String?,
-    /**
-     * The time when the project was deleted.
-     */
+    /** The time when the project was deleted. */
     @get:JsonInclude @JsonProperty("deleted_at") val deletedAt: OffsetDateTime?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("deleted_by") val deletedBy: NullableSimpleUser?,
-    /**
-     * The current state of the project.
-     */
+    /** The current state of the project. */
     val state: ProjectsV2StateEnum? = null,
-    /**
-     * An status update belonging to a project
-     */
-    @JsonProperty("latest_status_update") val latestStatusUpdate: NullableProjectsV2StatusUpdate? = null,
-    /**
-     * Whether this project is a template
-     */
-    @JsonProperty("is_template") val isTemplate: Boolean? = null
+    /** An status update belonging to a project */
+    @JsonProperty("latest_status_update")
+    val latestStatusUpdate: NullableProjectsV2StatusUpdate? = null,
+    /** Whether this project is a template */
+    @JsonProperty("is_template") val isTemplate: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The current state of the project.
- */
-class ProjectsV2StateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current state of the project. */
+class ProjectsV2StateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ProjectsV2StateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -306,114 +221,71 @@ class ProjectsV2StateEnum private constructor(
         @JvmField val CLOSED = ProjectsV2StateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2StateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2StateEnum(value)
     }
 }
 
-/**
- * A draft issue in a project
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A draft issue in a project */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsV2DraftIssue(
-    /**
-     * The ID of the draft issue
-     */
+    /** The ID of the draft issue */
     val id: Double,
-    /**
-     * The node ID of the draft issue
-     */
+    /** The node ID of the draft issue */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The title of the draft issue
-     */
+    /** The title of the draft issue */
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
-    /**
-     * The time the draft issue was created
-     */
+    /** The time the draft issue was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time the draft issue was last updated
-     */
+    /** The time the draft issue was last updated */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The body content of the draft issue
-     */
-    val body: String? = null
+    /** The body content of the draft issue */
+    val body: String? = null,
 ) : SdkResource(), ProjectsV2ItemSimpleContent
 
-/**
- * Configuration for iteration fields.
- */
+/** Configuration for iteration fields. */
 data class ProjectsV2FieldConfiguration(
-    /**
-     * The day of the week when the iteration starts.
-     */
+    /** The day of the week when the iteration starts. */
     @JsonProperty("start_day") val startDay: Long? = null,
-    /**
-     * The duration of the iteration in days.
-     */
+    /** The duration of the iteration in days. */
     val duration: Long? = null,
-    val iterations: List<ProjectsV2IterationSettings>? = null
+    val iterations: List<ProjectsV2IterationSettings>? = null,
 ) : SdkResource()
 
-/**
- * A field inside a projects v2 project
- */
+/** A field inside a projects v2 project */
 data class ProjectsV2Field(
-    /**
-     * The unique identifier of the field.
-     */
+    /** The unique identifier of the field. */
     val id: Long,
-    /**
-     * The API URL of the project that contains the field.
-     */
+    /** The API URL of the project that contains the field. */
     @JsonProperty("project_url") val projectUrl: String,
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
+    /** The field's data type. */
     @JsonProperty("data_type") val dataType: ProjectsV2FieldDataTypeEnum,
-    /**
-     * The time when the field was created.
-     */
+    /** The time when the field was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the field was last updated.
-     */
+    /** The time when the field was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The ID of the issue field.
-     */
+    /** The ID of the issue field. */
     @JsonProperty("issue_field_id") val issueFieldId: Long? = null,
-    /**
-     * The node ID of the field.
-     */
+    /** The node ID of the field. */
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The options available for single select fields.
-     */
+    /** The options available for single select fields. */
     val options: List<ProjectsV2SingleSelectOptions>? = null,
-    /**
-     * Configuration for iteration fields.
-     */
-    val configuration: ProjectsV2FieldConfiguration? = null
+    /** Configuration for iteration fields. */
+    val configuration: ProjectsV2FieldConfiguration? = null,
 ) : SdkResource()
 
-/**
- * The field's data type.
- */
-class ProjectsV2FieldDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsV2FieldDataTypeEnum && value == other.value
+/** The field's data type. */
+class ProjectsV2FieldDataTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsV2FieldDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -435,67 +307,49 @@ class ProjectsV2FieldDataTypeEnum private constructor(
         @JvmField val SUB_ISSUES_PROGRESS = ProjectsV2FieldDataTypeEnum("sub_issues_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2FieldDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2FieldDataTypeEnum(value)
     }
 }
 
 data class ProjectsV2FieldIterationConfigurationIterationsItem(
-    /**
-     * The title of the iteration.
-     */
+    /** The title of the iteration. */
     val title: String,
-    /**
-     * The start date of the iteration.
-     */
+    /** The start date of the iteration. */
     @JsonProperty("start_date") val startDate: LocalDate,
-    /**
-     * The duration of the iteration in days.
-     */
-    val duration: Long
+    /** The duration of the iteration in days. */
+    val duration: Long,
 ) : SdkResource()
 
-/**
- * The configuration for iteration fields.
- */
+/** The configuration for iteration fields. */
 data class ProjectsV2FieldIterationConfiguration(
-    /**
-     * The start date of the first iteration.
-     */
+    /** The start date of the first iteration. */
     @JsonProperty("start_date") val startDate: LocalDate,
     /**
      * The default duration for iterations in days. Individual iterations can override this value.
      */
     val duration: Long,
-    /**
-     * Zero or more iterations for the field.
-     */
-    val iterations: List<ProjectsV2FieldIterationConfigurationIterationsItem>? = null
+    /** Zero or more iterations for the field. */
+    val iterations: List<ProjectsV2FieldIterationConfigurationIterationsItem>? = null,
 ) : SdkResource()
 
 data class ProjectsV2FieldSingleSelectOption(
-    /**
-     * The display name of the option.
-     */
+    /** The display name of the option. */
     val name: String? = null,
-    /**
-     * The color associated with the option.
-     */
+    /** The color associated with the option. */
     val color: ProjectsV2FieldSingleSelectOptionColorEnum? = null,
-    /**
-     * The description of the option.
-     */
-    val description: String? = null
+    /** The description of the option. */
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * The color associated with the option.
- */
-class ProjectsV2FieldSingleSelectOptionColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The color associated with the option. */
+class ProjectsV2FieldSingleSelectOptionColorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsV2FieldSingleSelectOptionColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -510,60 +364,40 @@ class ProjectsV2FieldSingleSelectOptionColorEnum private constructor(
         @JvmField val YELLOW = ProjectsV2FieldSingleSelectOptionColorEnum("YELLOW")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2FieldSingleSelectOptionColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2FieldSingleSelectOptionColorEnum(value)
     }
 }
 
-/**
- * An item belonging to a project
- */
+/** An item belonging to a project */
 data class ProjectsV2Item(
-    /**
-     * The unique identifier of the project item.
-     */
+    /** The unique identifier of the project item. */
     val id: Double,
-    /**
-     * The node ID of the content represented by this item.
-     */
+    /** The node ID of the content represented by this item. */
     @JsonProperty("content_node_id") val contentNodeId: String,
-    /**
-     * The type of content tracked in a project item
-     */
+    /** The type of content tracked in a project item */
     @JsonProperty("content_type") val contentType: ProjectsV2ItemContentType,
-    /**
-     * The time when the item was created.
-     */
+    /** The time when the item was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the item was last updated.
-     */
+    /** The time when the item was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The time when the item was archived.
-     */
+    /** The time when the item was archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The node ID of the project item.
-     */
+    /** The node ID of the project item. */
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The node ID of the project that contains this item.
-     */
+    /** The node ID of the project that contains this item. */
     @JsonProperty("project_node_id") val projectNodeId: String? = null,
-    /**
-     * A GitHub user.
-     */
-    val creator: SimpleUser? = null
+    /** A GitHub user. */
+    val creator: SimpleUser? = null,
 ) : SdkResource()
 
-/**
- * The type of content tracked in a project item
- */
-class ProjectsV2ItemContentType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsV2ItemContentType && value == other.value
+/** The type of content tracked in a project item */
+class ProjectsV2ItemContentType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsV2ItemContentType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -573,52 +407,31 @@ class ProjectsV2ItemContentType private constructor(
         @JvmField val DRAFTISSUE = ProjectsV2ItemContentType("DraftIssue")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2ItemContentType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2ItemContentType(value)
     }
 }
 
-/**
- * An item belonging to a project
- */
+/** An item belonging to a project */
 data class ProjectsV2ItemSimple(
-    /**
-     * The unique identifier of the project item.
-     */
+    /** The unique identifier of the project item. */
     val id: Double,
-    /**
-     * The type of content tracked in a project item
-     */
+    /** The type of content tracked in a project item */
     @JsonProperty("content_type") val contentType: ProjectsV2ItemContentType,
-    /**
-     * The time when the item was created.
-     */
+    /** The time when the item was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the item was last updated.
-     */
+    /** The time when the item was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The time when the item was archived.
-     */
+    /** The time when the item was archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The node ID of the project item.
-     */
+    /** The node ID of the project item. */
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The content represented by the item.
-     */
+    /** The content represented by the item. */
     val content: ProjectsV2ItemSimpleContent? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser? = null,
-    /**
-     * The URL of the project this item belongs to.
-     */
+    /** The URL of the project this item belongs to. */
     @JsonProperty("project_url") val projectUrl: String? = null,
-    /**
-     * The URL of the item in the project.
-     */
-    @JsonProperty("item_url") val itemUrl: String? = null
+    /** The URL of the item in the project. */
+    @JsonProperty("item_url") val itemUrl: String? = null,
 ) : SdkResource()

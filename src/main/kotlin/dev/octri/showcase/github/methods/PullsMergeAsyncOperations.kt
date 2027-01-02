@@ -15,34 +15,31 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object PullsMergeAsyncOperation {
     /**
-     * Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
-     * allows certain types of errors to be retried and reduces the risk of timeouts for complex merges. This is the
-     * required API for merging stacked pull requests. For a stacked pull request, the operation includes all open
-     * downstack pull requests. A new asynchronous merge request returns a `202` response with a UUID that can be used
-     * to fetch the result of the merge. If…
+     * Merges a pull request into the base branch in the background or adds it to a merge queue.
+     * Background processing allows certain types of errors to be retried and reduces the risk of
+     * timeouts for complex merges. This is the required API for merging stacked pull requests. For
+     * a stacked pull request, the operation includes all open downstack pull requests. A new
+     * asynchronous merge request returns a `202` response with a UUID that can be used to fetch the
+     * result of the merge. If…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param commitTitle Title for the automatic commit message. Only supported for
+     * @param commitTitle Title for the automatic commit message. Only supported for direct merges.
+     * @param commitMessage Extra detail to append to automatic commit message. Only supported for
      *   direct merges.
-     * @param commitMessage Extra detail to append to automatic commit message. Only
-     *   supported for direct merges.
-     * @param sha SHA that pull request head must match to allow merge. If not
-     *   provided, the current head of the PR at the time of the request will be used;
-     *   if the PR is pushed in between the merge being requested and being executed,
-     *   the merge will be cancelled.
-     * @param mergeMethod The merge method to use for a direct merge. Only supported
-     *   for direct merges.
-     * @param mergeAction The action that will be taken to merge the pull request.
-     *   `direct_merge` merges the pull request directly without using a merge queue;
-     *   `merge_queue` adds the pull request to a merge queue; `default` uses a merge
-     *   queue if one is configured for the target branch, or merges directly
-     *   otherwise. If omitted, defaults to `default`.
-     * @param bypassRules Whether to bypass repository rules that the authenticated
-     *   actor is permitted to bypass.
+     * @param sha SHA that pull request head must match to allow merge. If not provided, the current
+     *   head of the PR at the time of the request will be used; if the PR is pushed in between the
+     *   merge being requested and being executed, the merge will be cancelled.
+     * @param mergeMethod The merge method to use for a direct merge. Only supported for direct
+     *   merges.
+     * @param mergeAction The action that will be taken to merge the pull request. `direct_merge`
+     *   merges the pull request directly without using a merge queue; `merge_queue` adds the pull
+     *   request to a merge queue; `default` uses a merge queue if one is configured for the target
+     *   branch, or merges directly otherwise. If omitted, defaults to `default`.
+     * @param bypassRules Whether to bypass repository rules that the authenticated actor is
+     *   permitted to bypass.
      */
     suspend fun pullsMergeAsync(
         clientConfig: ClientConfig,
@@ -55,24 +52,28 @@ internal object PullsMergeAsyncOperation {
         mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
         mergeAction: PullsMergeAsyncMergeActionEnum? = null,
         bypassRules: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult {
         return pullsMergeAsyncWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commitTitle,
-            commitMessage,
-            sha,
-            mergeMethod,
-            mergeAction,
-            bypassRules,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commitTitle,
+                commitMessage,
+                sha,
+                mergeMethod,
+                mergeAction,
+                bypassRules,
+                options,
+            )
+            .data
     }
 
-    /** [pullsMergeAsync], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsMergeAsync], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsMergeAsyncWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -84,7 +85,7 @@ internal object PullsMergeAsyncOperation {
         mergeMethod: PullsMergeAsyncMergeMethodEnum? = null,
         mergeAction: PullsMergeAsyncMergeActionEnum? = null,
         bypassRules: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeAsyncResult> {
         return SdkClient.request<PullRequestMergeAsyncResult>(
             SdkClient.RequestSpec(
@@ -93,23 +94,25 @@ internal object PullsMergeAsyncOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/merge-async",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "commit_title" to SdkClient.omitIfNull(commitTitle),
-                    "commit_message" to SdkClient.omitIfNull(commitMessage),
-                    "sha" to SdkClient.omitIfNull(sha),
-                    "merge_method" to SdkClient.omitIfNull(mergeMethod),
-                    "merge_action" to SdkClient.omitIfNull(mergeAction),
-                    "bypass_rules" to SdkClient.omitIfNull(bypassRules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "commit_title" to SdkClient.omitIfNull(commitTitle),
+                        "commit_message" to SdkClient.omitIfNull(commitMessage),
+                        "sha" to SdkClient.omitIfNull(sha),
+                        "merge_method" to SdkClient.omitIfNull(mergeMethod),
+                        "merge_action" to SdkClient.omitIfNull(mergeAction),
+                        "bypass_rules" to SdkClient.omitIfNull(bypassRules),
+                    ),
                 operationId = "pullsMergeAsync",
                 options = options,
-                errors = mapOf(
-                    "400" to PullRequestMergeAsyncResult::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to PullRequestMergeAsyncResult::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to PullRequestMergeAsyncResult::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to PullRequestMergeAsyncResult::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -117,19 +120,19 @@ internal object PullsMergeAsyncOperation {
 
 internal object PullsGetMergeAsyncResultOperation {
     /**
-     * Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
-     * merge was requested. While the request's status is `pending`, the response includes the UUID, merge method, merge
-     * action, and expected head SHA of the request. Once the asynchronous request completes, its status is one of: -
-     * `merged`: The pull request was merged into the base branch. The response includes the merge commit OID. -
-     * `enqueued`: The pull request was…
+     * Fetches the current result of an asynchronous merge request, identified by the UUID that was
+     * returned when the merge was requested. While the request's status is `pending`, the response
+     * includes the UUID, merge method, merge action, and expected head SHA of the request. Once the
+     * asynchronous request completes, its status is one of: - `merged`: The pull request was merged
+     * into the base branch. The response includes the merge commit OID. - `enqueued`: The pull
+     * request was…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
-     * @param uuid The UUID of the asynchronous merge request, as returned when the
-     *   merge was requested.
+     * @param uuid The UUID of the asynchronous merge request, as returned when the merge was
+     *   requested.
      */
     suspend fun pullsGetMergeAsyncResult(
         clientConfig: ClientConfig,
@@ -137,13 +140,22 @@ internal object PullsGetMergeAsyncResultOperation {
         repo: String,
         pullNumber: Long,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeAsyncResult {
-        return pullsGetMergeAsyncResultWithRawResponse(clientConfig, owner, repo, pullNumber, uuid, options).data
+        return pullsGetMergeAsyncResultWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                uuid,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsGetMergeAsyncResult], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsGetMergeAsyncResult], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsGetMergeAsyncResultWithRawResponse(
         clientConfig: ClientConfig,
@@ -151,7 +163,7 @@ internal object PullsGetMergeAsyncResultOperation {
         repo: String,
         pullNumber: Long,
         uuid: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeAsyncResult> {
         return SdkClient.request<PullRequestMergeAsyncResult>(
             SdkClient.RequestSpec(
@@ -163,7 +175,7 @@ internal object PullsGetMergeAsyncResultOperation {
                 config = clientConfig,
                 operationId = "pullsGetMergeAsyncResult",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

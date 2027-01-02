@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Contributor
- */
+/** Contributor */
 data class Contributor(
     val type: String,
     val contributions: Long,
@@ -32,24 +30,20 @@ data class Contributor(
     @JsonProperty("site_admin") val siteAdmin: Boolean? = null,
     val email: String? = null,
     val name: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class ContributorActivityWeeksItem(
     val w: Long? = null,
     val a: Long? = null,
     val d: Long? = null,
-    val c: Long? = null
+    val c: Long? = null,
 ) : SdkResource()
 
-/**
- * Contributor Activity
- */
+/** Contributor Activity */
 data class ContributorActivity(
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val author: NullableSimpleUser?,
     val total: Long,
-    val weeks: List<ContributorActivityWeeksItem>
+    val weeks: List<ContributorActivityWeeksItem>,
 ) : SdkResource()

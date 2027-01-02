@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The state of the status.
- */
-class ReposCreateCommitStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposCreateCommitStatusStateEnum && value == other.value
+/** The state of the status. */
+class ReposCreateCommitStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposCreateCommitStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,6 +23,7 @@ class ReposCreateCommitStatusStateEnum private constructor(
         @JvmField val SUCCESS = ReposCreateCommitStatusStateEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateCommitStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreateCommitStatusStateEnum(value)
     }
 }

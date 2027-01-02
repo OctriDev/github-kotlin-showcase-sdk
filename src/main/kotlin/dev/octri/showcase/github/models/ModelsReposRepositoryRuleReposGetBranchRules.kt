@@ -12,32 +12,27 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCreation(
     val type: RepositoryRuleCreationTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-/**
- * The type of source for the ruleset that includes this rule.
- */
-class RepositoryRuleRulesetInfoRulesetSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of source for the ruleset that includes this rule. */
+class RepositoryRuleRulesetInfoRulesetSourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRuleRulesetInfoRulesetSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,78 +41,63 @@ class RepositoryRuleRulesetInfoRulesetSourceTypeEnum private constructor(
         @JvmField val ORGANIZATION = RepositoryRuleRulesetInfoRulesetSourceTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRuleRulesetInfoRulesetSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRuleRulesetInfoRulesetSourceTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedUpdate(
     val type: RepositoryRuleUpdateTypeEnum,
     val parameters: RepositoryRuleUpdateParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedDeletion(
     val type: RepositoryRuleDeletionTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedRequiredLinearHistory(
     val type: RepositoryRuleRequiredLinearHistoryTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedMergeQueue(
     val type: RepositoryRuleMergeQueueTypeEnum,
     val parameters: RepositoryRuleMergeQueueParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
 enum class RepositoryRuleMergeQueueTypeEnum(@JsonValue val value: String) {
@@ -128,294 +108,231 @@ enum class RepositoryRuleMergeQueueTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedRequiredDeployments(
     val type: RepositoryRuleRequiredDeploymentsTypeEnum,
     val parameters: RepositoryRuleRequiredDeploymentsParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedRequiredSignatures(
     val type: RepositoryRuleRequiredSignaturesTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedPullRequest(
     val type: RepositoryRulePullRequestTypeEnum,
     val parameters: RepositoryRulePullRequestParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedRequiredStatusChecks(
     val type: RepositoryRuleRequiredStatusChecksTypeEnum,
     val parameters: RepositoryRuleRequiredStatusChecksParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedNonFastForward(
     val type: RepositoryRuleNonFastForwardTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCommitMessagePattern(
     val type: RepositoryRuleCommitMessagePatternTypeEnum,
     val parameters: RepositoryRuleCommitMessagePatternParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCommitAuthorEmailPattern(
     val type: RepositoryRuleCommitAuthorEmailPatternTypeEnum,
     val parameters: RepositoryRuleCommitAuthorEmailPatternParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCommitterEmailPattern(
     val type: RepositoryRuleCommitterEmailPatternTypeEnum,
     val parameters: RepositoryRuleCommitterEmailPatternParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedBranchNamePattern(
     val type: RepositoryRuleBranchNamePatternTypeEnum,
     val parameters: RepositoryRuleBranchNamePatternParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedTagNamePattern(
     val type: RepositoryRuleTagNamePatternTypeEnum,
     val parameters: RepositoryRuleTagNamePatternParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedWorkflows(
     val type: RepositoryRuleWorkflowsTypeEnum,
     val parameters: RepositoryRuleWorkflowsParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCodeScanning(
     val type: RepositoryRuleCodeScanningTypeEnum,
     val parameters: RepositoryRuleCodeScanningParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCodeQuality(
     val type: RepositoryRuleCodeQualityTypeEnum,
     val parameters: RepositoryRuleCodeQualityParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCodeCoverage(
     val type: RepositoryRuleCodeCoverageTypeEnum,
     val parameters: RepositoryRuleCodeCoverageParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedCopilotCodeReview(
     val type: RepositoryRuleCopilotCodeReviewTypeEnum,
     val parameters: RepositoryRuleCopilotCodeReviewParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedLicenseComplianceScanning(
     val type: RepositoryRuleLicenseComplianceScanningTypeEnum,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
 enum class RepositoryRuleLicenseComplianceScanningTypeEnum(@JsonValue val value: String) {
@@ -426,122 +343,141 @@ enum class RepositoryRuleLicenseComplianceScanningTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedFilePathRestriction(
     val type: RepositoryRuleFilePathRestrictionTypeEnum,
     val parameters: RepositoryRuleFilePathRestrictionParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedMaxFilePathLength(
     val type: RepositoryRuleMaxFilePathLengthTypeEnum,
     val parameters: RepositoryRuleMaxFilePathLengthParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedFileExtensionRestriction(
     val type: RepositoryRuleFileExtensionRestrictionTypeEnum,
     val parameters: RepositoryRuleFileExtensionRestrictionParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleDetailedMaxFileSize(
     val type: RepositoryRuleMaxFileSizeTypeEnum,
     val parameters: RepositoryRuleMaxFileSizeParameters? = null,
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource(), RepositoryRuleDetailed
 
-/**
- * A repository rule with ruleset details.
- */
+/** A repository rule with ruleset details. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(value = RepositoryRuleDetailedCreation::class, name = "creation"),
     JsonSubTypes.Type(value = RepositoryRuleDetailedUpdate::class, name = "update"),
     JsonSubTypes.Type(value = RepositoryRuleDetailedDeletion::class, name = "deletion"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedRequiredLinearHistory::class, name = "required_linear_history"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedRequiredLinearHistory::class,
+        name = "required_linear_history",
+    ),
     JsonSubTypes.Type(value = RepositoryRuleDetailedMergeQueue::class, name = "merge_queue"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedRequiredDeployments::class, name = "required_deployments"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedRequiredSignatures::class, name = "required_signatures"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedRequiredDeployments::class,
+        name = "required_deployments",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedRequiredSignatures::class,
+        name = "required_signatures",
+    ),
     JsonSubTypes.Type(value = RepositoryRuleDetailedPullRequest::class, name = "pull_request"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedRequiredStatusChecks::class, name = "required_status_checks"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedNonFastForward::class, name = "non_fast_forward"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedCommitMessagePattern::class, name = "commit_message_pattern"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedRequiredStatusChecks::class,
+        name = "required_status_checks",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedNonFastForward::class,
+        name = "non_fast_forward",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedCommitMessagePattern::class,
+        name = "commit_message_pattern",
+    ),
     JsonSubTypes.Type(
         value = RepositoryRuleDetailedCommitAuthorEmailPattern::class,
-        name = "commit_author_email_pattern"
+        name = "commit_author_email_pattern",
     ),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedCommitterEmailPattern::class, name = "committer_email_pattern"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedBranchNamePattern::class, name = "branch_name_pattern"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedTagNamePattern::class, name = "tag_name_pattern"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedCommitterEmailPattern::class,
+        name = "committer_email_pattern",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedBranchNamePattern::class,
+        name = "branch_name_pattern",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedTagNamePattern::class,
+        name = "tag_name_pattern",
+    ),
     JsonSubTypes.Type(value = RepositoryRuleDetailedWorkflows::class, name = "workflows"),
     JsonSubTypes.Type(value = RepositoryRuleDetailedCodeScanning::class, name = "code_scanning"),
     JsonSubTypes.Type(value = RepositoryRuleDetailedCodeQuality::class, name = "code_quality"),
     JsonSubTypes.Type(value = RepositoryRuleDetailedCodeCoverage::class, name = "code_coverage"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedCopilotCodeReview::class, name = "copilot_code_review"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedCopilotCodeReview::class,
+        name = "copilot_code_review",
+    ),
     JsonSubTypes.Type(
         value = RepositoryRuleDetailedLicenseComplianceScanning::class,
-        name = "license_compliance_scanning"
+        name = "license_compliance_scanning",
     ),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedFilePathRestriction::class, name = "file_path_restriction"),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedMaxFilePathLength::class, name = "max_file_path_length"),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedFilePathRestriction::class,
+        name = "file_path_restriction",
+    ),
+    JsonSubTypes.Type(
+        value = RepositoryRuleDetailedMaxFilePathLength::class,
+        name = "max_file_path_length",
+    ),
     JsonSubTypes.Type(
         value = RepositoryRuleDetailedFileExtensionRestriction::class,
-        name = "file_extension_restriction"
+        name = "file_extension_restriction",
     ),
-    JsonSubTypes.Type(value = RepositoryRuleDetailedMaxFileSize::class, name = "max_file_size")
+    JsonSubTypes.Type(value = RepositoryRuleDetailedMaxFileSize::class, name = "max_file_size"),
 )
 sealed interface RepositoryRuleDetailed
 
@@ -549,16 +485,11 @@ sealed interface RepositoryRuleDetailed
  * User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
  */
 data class RepositoryRuleRulesetInfo(
-    /**
-     * The type of source for the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_source_type") val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
-    /**
-     * The name of the source of the ruleset that includes this rule.
-     */
+    /** The type of source for the ruleset that includes this rule. */
+    @JsonProperty("ruleset_source_type")
+    val rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceTypeEnum? = null,
+    /** The name of the source of the ruleset that includes this rule. */
     @JsonProperty("ruleset_source") val rulesetSource: String? = null,
-    /**
-     * The ID of the ruleset that includes this rule.
-     */
-    @JsonProperty("ruleset_id") val rulesetId: Long? = null
+    /** The ID of the ruleset that includes this rule. */
+    @JsonProperty("ruleset_id") val rulesetId: Long? = null,
 ) : SdkResource()

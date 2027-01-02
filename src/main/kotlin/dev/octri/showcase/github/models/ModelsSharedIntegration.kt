@@ -12,15 +12,13 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The set of permissions for the GitHub app
- */
+/** The set of permissions for the GitHub app */
 data class IntegrationPermissions(
     val issues: String? = null,
     val checks: String? = null,
     val metadata: String? = null,
     val contents: String? = null,
-    val deployments: String? = null
+    val deployments: String? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -28,50 +26,43 @@ data class IntegrationPermissions(
 }
 
 /**
- * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
- * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
- * first class actors within GitHub.
+ * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+ * user accounts and granted access to specific repositories. They come with granular permissions
+ * and built-in webhooks. GitHub apps are first class actors within GitHub.
  */
 data class Integration(
-    /**
-     * Unique identifier of the GitHub app
-     */
+    /** Unique identifier of the GitHub app */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val owner: IntegrationOwner,
-    /**
-     * The name of the GitHub app
-     */
+    /** The name of the GitHub app */
     val name: String,
     @get:JsonInclude val description: String?,
     @JsonProperty("external_url") val externalUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The set of permissions for the GitHub app
-     */
+    /** The set of permissions for the GitHub app */
     val permissions: IntegrationPermissions,
     /**
-     * The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta`
-     * events are not included because they are global events and not specific to an installation.
+     * The list of events for the GitHub app. Note that the `installation_target`,
+     * `security_advisory`, and `meta` events are not included because they are global events and
+     * not specific to an installation.
      */
     val events: List<String>,
-    /**
-     * The slug name of the GitHub app
-     */
+    /** The slug name of the GitHub app */
     val slug: String? = null,
     @JsonProperty("client_id") val clientId: String? = null,
     /**
-     * The number of installations associated with the GitHub app. Only returned when the integration is requesting
-     * details about itself.
+     * The number of installations associated with the GitHub app. Only returned when the
+     * integration is requesting details about itself.
      */
-    @JsonProperty("installations_count") val installationsCount: Long? = null
+    @JsonProperty("installations_count") val installationsCount: Long? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = SimpleUser::class),
-    JsonSubTypes.Type(value = Enterprise::class)
+    JsonSubTypes.Type(value = Enterprise::class),
 )
 sealed interface IntegrationOwner

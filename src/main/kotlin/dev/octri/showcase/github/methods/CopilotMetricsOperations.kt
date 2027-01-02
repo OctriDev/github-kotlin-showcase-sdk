@@ -15,11 +15,12 @@ import java.time.LocalDate
 
 internal object CopilotCopilotEnterpriseOneDayUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot enterprise usage metrics report for a specific day.
-     * The report provides comprehensive usage data for Copilot features across the enterprise. The report contains
-     * aggregated metrics for the specified day, including usage statistics for various Copilot features, user
-     * engagement data, and feature adoption metrics. Reports are generated daily and made available for download
-     * through signed URLs with a limited expiration…
+     * Use this endpoint to retrieve download links for the Copilot enterprise usage metrics report
+     * for a specific day. The report provides comprehensive usage data for Copilot features across
+     * the enterprise. The report contains aggregated metrics for the specified day, including usage
+     * statistics for various Copilot features, user engagement data, and feature adoption metrics.
+     * Reports are generated daily and made available for download through signed URLs with a
+     * limited expiration…
      *
      * @param enterprise The slug version of the enterprise name.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -28,20 +29,26 @@ internal object CopilotCopilotEnterpriseOneDayUsageMetricsOperation {
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotEnterpriseOneDayUsageMetricsWithRawResponse(clientConfig, enterprise, day, options).data
+        return copilotCopilotEnterpriseOneDayUsageMetricsWithRawResponse(
+                clientConfig,
+                enterprise,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotEnterpriseOneDayUsageMetrics], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [copilotCopilotEnterpriseOneDayUsageMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotEnterpriseOneDayUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -54,11 +61,12 @@ internal object CopilotCopilotEnterpriseOneDayUsageMetricsOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotEnterpriseOneDayUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -66,30 +74,36 @@ internal object CopilotCopilotEnterpriseOneDayUsageMetricsOperation {
 
 internal object CopilotCopilotEnterpriseUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the latest 28-day enterprise Copilot usage metrics report. The
-     * report provides comprehensive usage data for Copilot features across the enterprise. The report contains
-     * aggregated metrics for the previous 28 days, including usage statistics for various Copilot features, user
-     * engagement data, and feature adoption metrics. Reports are generated daily and made available for download
-     * through signed URLs with a limited expiration…
+     * Use this endpoint to retrieve download links for the latest 28-day enterprise Copilot usage
+     * metrics report. The report provides comprehensive usage data for Copilot features across the
+     * enterprise. The report contains aggregated metrics for the previous 28 days, including usage
+     * statistics for various Copilot features, user engagement data, and feature adoption metrics.
+     * Reports are generated daily and made available for download through signed URLs with a
+     * limited expiration…
      *
      * @param enterprise The slug version of the enterprise name.
      */
     suspend fun copilotCopilotEnterpriseUsageMetrics(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics28DayReport {
-        return copilotCopilotEnterpriseUsageMetricsWithRawResponse(clientConfig, enterprise, options).data
+        return copilotCopilotEnterpriseUsageMetricsWithRawResponse(
+                clientConfig,
+                enterprise,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotEnterpriseUsageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotCopilotEnterpriseUsageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotCopilotEnterpriseUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics28DayReport> {
         return SdkClient.request<CopilotUsageMetrics28DayReport>(
             SdkClient.RequestSpec(
@@ -99,11 +113,12 @@ internal object CopilotCopilotEnterpriseUsageMetricsOperation {
                 config = clientConfig,
                 operationId = "copilotCopilotEnterpriseUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -111,11 +126,12 @@ internal object CopilotCopilotEnterpriseUsageMetricsOperation {
 
 internal object CopilotCopilotEnterpriseReposOneDayReportOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot enterprise repository report for a specific day. The
-     * report provides per-repository pull request metrics for Copilot across the enterprise, with one entry per
-     * repository. The report contains repository-level pull request activity for the specified day, including the
-     * Copilot Coding Agent (CCA) and Copilot Code Review (CCR) breakdowns. Only repositories that had activity on the
-     * specified day are included. Reports are…
+     * Use this endpoint to retrieve download links for the Copilot enterprise repository report for
+     * a specific day. The report provides per-repository pull request metrics for Copilot across
+     * the enterprise, with one entry per repository. The report contains repository-level pull
+     * request activity for the specified day, including the Copilot Coding Agent (CCA) and Copilot
+     * Code Review (CCR) breakdowns. Only repositories that had activity on the specified day are
+     * included. Reports are…
      *
      * @param enterprise The slug version of the enterprise name.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -124,20 +140,26 @@ internal object CopilotCopilotEnterpriseReposOneDayReportOperation {
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotEnterpriseReposOneDayReportWithRawResponse(clientConfig, enterprise, day, options).data
+        return copilotCopilotEnterpriseReposOneDayReportWithRawResponse(
+                clientConfig,
+                enterprise,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotEnterpriseReposOneDayReport], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [copilotCopilotEnterpriseReposOneDayReport], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotEnterpriseReposOneDayReportWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -150,11 +172,12 @@ internal object CopilotCopilotEnterpriseReposOneDayReportOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotEnterpriseReposOneDayReport",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -162,11 +185,12 @@ internal object CopilotCopilotEnterpriseReposOneDayReportOperation {
 
 internal object CopilotCopilotEnterpriseUserTeamsOneDayReportOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot enterprise user-teams report for a specific day. The
-     * report provides user-team join data for Copilot across the enterprise, with one entry per user-team pair. The
-     * report contains user-team membership data for the specified day, enabling consumers to join with the existing
-     * enterprise user reports to compute team-level usage metrics. Reports are generated daily and made available for
-     * download through signed URLs with…
+     * Use this endpoint to retrieve download links for the Copilot enterprise user-teams report for
+     * a specific day. The report provides user-team join data for Copilot across the enterprise,
+     * with one entry per user-team pair. The report contains user-team membership data for the
+     * specified day, enabling consumers to join with the existing enterprise user reports to
+     * compute team-level usage metrics. Reports are generated daily and made available for download
+     * through signed URLs with…
      *
      * @param enterprise The slug version of the enterprise name.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -175,20 +199,26 @@ internal object CopilotCopilotEnterpriseUserTeamsOneDayReportOperation {
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotEnterpriseUserTeamsOneDayReportWithRawResponse(clientConfig, enterprise, day, options).data
+        return copilotCopilotEnterpriseUserTeamsOneDayReportWithRawResponse(
+                clientConfig,
+                enterprise,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotEnterpriseUserTeamsOneDayReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotEnterpriseUserTeamsOneDayReport], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotEnterpriseUserTeamsOneDayReportWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -201,11 +231,12 @@ internal object CopilotCopilotEnterpriseUserTeamsOneDayReportOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotEnterpriseUserTeamsOneDayReport",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -213,11 +244,12 @@ internal object CopilotCopilotEnterpriseUserTeamsOneDayReportOperation {
 
 internal object CopilotCopilotUsersOneDayUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot user usage metrics report for a specific day. The
-     * report provides detailed user-level usage data and engagement metrics for Copilot features across the enterprise.
-     * The report contains user-specific metrics for the specified day, including individual user engagement statistics,
-     * feature usage patterns, and adoption metrics broken down by user. This report allows authorized users to analyze
-     * Copilot usage at the user…
+     * Use this endpoint to retrieve download links for the Copilot user usage metrics report for a
+     * specific day. The report provides detailed user-level usage data and engagement metrics for
+     * Copilot features across the enterprise. The report contains user-specific metrics for the
+     * specified day, including individual user engagement statistics, feature usage patterns, and
+     * adoption metrics broken down by user. This report allows authorized users to analyze Copilot
+     * usage at the user…
      *
      * @param enterprise The slug version of the enterprise name.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -226,20 +258,26 @@ internal object CopilotCopilotUsersOneDayUsageMetricsOperation {
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotUsersOneDayUsageMetricsWithRawResponse(clientConfig, enterprise, day, options).data
+        return copilotCopilotUsersOneDayUsageMetricsWithRawResponse(
+                clientConfig,
+                enterprise,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotUsersOneDayUsageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotCopilotUsersOneDayUsageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotCopilotUsersOneDayUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -252,11 +290,12 @@ internal object CopilotCopilotUsersOneDayUsageMetricsOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotUsersOneDayUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -264,30 +303,32 @@ internal object CopilotCopilotUsersOneDayUsageMetricsOperation {
 
 internal object CopilotCopilotUsersUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the latest 28-day enterprise users Copilot usage metrics report.
-     * The report provides detailed user-level usage data and engagement metrics for Copilot features across the
-     * enterprise. The report contains user-specific metrics for the previous 28 days, including individual user
-     * engagement statistics, feature usage patterns, and adoption metrics broken down by user. This report allows
-     * authorized users to analyze Copilot usage at…
+     * Use this endpoint to retrieve download links for the latest 28-day enterprise users Copilot
+     * usage metrics report. The report provides detailed user-level usage data and engagement
+     * metrics for Copilot features across the enterprise. The report contains user-specific metrics
+     * for the previous 28 days, including individual user engagement statistics, feature usage
+     * patterns, and adoption metrics broken down by user. This report allows authorized users to
+     * analyze Copilot usage at…
      *
      * @param enterprise The slug version of the enterprise name.
      */
     suspend fun copilotCopilotUsersUsageMetrics(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics28DayReport {
-        return copilotCopilotUsersUsageMetricsWithRawResponse(clientConfig, enterprise, options).data
+        return copilotCopilotUsersUsageMetricsWithRawResponse(clientConfig, enterprise, options)
+            .data
     }
 
     /**
-     * [copilotCopilotUsersUsageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotCopilotUsersUsageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotCopilotUsersUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics28DayReport> {
         return SdkClient.request<CopilotUsageMetrics28DayReport>(
             SdkClient.RequestSpec(
@@ -297,11 +338,12 @@ internal object CopilotCopilotUsersUsageMetricsOperation {
                 config = clientConfig,
                 operationId = "copilotCopilotUsersUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -309,11 +351,12 @@ internal object CopilotCopilotUsersUsageMetricsOperation {
 
 internal object CopilotCopilotOrganizationOneDayUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot organization usage metrics report for a specific
-     * day. The report provides comprehensive usage data for Copilot features across the organization. The report
-     * contains aggregated metrics for the specified day, including usage statistics for various Copilot features, user
-     * engagement data, and feature adoption metrics. Reports are generated daily and made available for download
-     * through signed URLs with a limited…
+     * Use this endpoint to retrieve download links for the Copilot organization usage metrics
+     * report for a specific day. The report provides comprehensive usage data for Copilot features
+     * across the organization. The report contains aggregated metrics for the specified day,
+     * including usage statistics for various Copilot features, user engagement data, and feature
+     * adoption metrics. Reports are generated daily and made available for download through signed
+     * URLs with a limited…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -322,20 +365,26 @@ internal object CopilotCopilotOrganizationOneDayUsageMetricsOperation {
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotOrganizationOneDayUsageMetricsWithRawResponse(clientConfig, org, day, options).data
+        return copilotCopilotOrganizationOneDayUsageMetricsWithRawResponse(
+                clientConfig,
+                org,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationOneDayUsageMetrics], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotOrganizationOneDayUsageMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationOneDayUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -348,11 +397,12 @@ internal object CopilotCopilotOrganizationOneDayUsageMetricsOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotOrganizationOneDayUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -360,30 +410,32 @@ internal object CopilotCopilotOrganizationOneDayUsageMetricsOperation {
 
 internal object CopilotCopilotOrganizationUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the latest 28-day organization Copilot usage metrics report. The
-     * report provides comprehensive usage data for Copilot features across the organization. The report contains
-     * aggregated metrics for the previous 28 days, including usage statistics for various Copilot features, user
-     * engagement data, and feature adoption metrics. Reports are generated daily and made available for download
-     * through signed URLs with a limited…
+     * Use this endpoint to retrieve download links for the latest 28-day organization Copilot usage
+     * metrics report. The report provides comprehensive usage data for Copilot features across the
+     * organization. The report contains aggregated metrics for the previous 28 days, including
+     * usage statistics for various Copilot features, user engagement data, and feature adoption
+     * metrics. Reports are generated daily and made available for download through signed URLs with
+     * a limited…
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun copilotCopilotOrganizationUsageMetrics(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics28DayReport {
-        return copilotCopilotOrganizationUsageMetricsWithRawResponse(clientConfig, org, options).data
+        return copilotCopilotOrganizationUsageMetricsWithRawResponse(clientConfig, org, options)
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationUsageMetrics], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [copilotCopilotOrganizationUsageMetrics], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics28DayReport> {
         return SdkClient.request<CopilotUsageMetrics28DayReport>(
             SdkClient.RequestSpec(
@@ -393,11 +445,12 @@ internal object CopilotCopilotOrganizationUsageMetricsOperation {
                 config = clientConfig,
                 operationId = "copilotCopilotOrganizationUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -405,11 +458,12 @@ internal object CopilotCopilotOrganizationUsageMetricsOperation {
 
 internal object CopilotCopilotOrganizationReposOneDayReportOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot organization repository report for a specific day.
-     * The report provides per-repository pull request metrics for Copilot across the organization, with one entry per
-     * repository. The report contains repository-level pull request activity for the specified day, including the
-     * Copilot Coding Agent (CCA) and Copilot Code Review (CCR) breakdowns. Only repositories that had activity on the
-     * specified day are included. Reports…
+     * Use this endpoint to retrieve download links for the Copilot organization repository report
+     * for a specific day. The report provides per-repository pull request metrics for Copilot
+     * across the organization, with one entry per repository. The report contains repository-level
+     * pull request activity for the specified day, including the Copilot Coding Agent (CCA) and
+     * Copilot Code Review (CCR) breakdowns. Only repositories that had activity on the specified
+     * day are included. Reports…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -418,20 +472,26 @@ internal object CopilotCopilotOrganizationReposOneDayReportOperation {
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotOrganizationReposOneDayReportWithRawResponse(clientConfig, org, day, options).data
+        return copilotCopilotOrganizationReposOneDayReportWithRawResponse(
+                clientConfig,
+                org,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationReposOneDayReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotOrganizationReposOneDayReport], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationReposOneDayReportWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -444,11 +504,12 @@ internal object CopilotCopilotOrganizationReposOneDayReportOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotOrganizationReposOneDayReport",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -456,11 +517,12 @@ internal object CopilotCopilotOrganizationReposOneDayReportOperation {
 
 internal object CopilotCopilotOrganizationUserTeamsOneDayReportOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot organization user-teams report for a specific day.
-     * The report provides user-team join data for Copilot across the organization, with one entry per user-team pair.
-     * The report contains user-team membership data for the specified day, enabling consumers to join with the existing
-     * organization user reports to compute team-level usage metrics. Reports are generated daily and made available for
-     * download through signed…
+     * Use this endpoint to retrieve download links for the Copilot organization user-teams report
+     * for a specific day. The report provides user-team join data for Copilot across the
+     * organization, with one entry per user-team pair. The report contains user-team membership
+     * data for the specified day, enabling consumers to join with the existing organization user
+     * reports to compute team-level usage metrics. Reports are generated daily and made available
+     * for download through signed…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -469,20 +531,26 @@ internal object CopilotCopilotOrganizationUserTeamsOneDayReportOperation {
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotOrganizationUserTeamsOneDayReportWithRawResponse(clientConfig, org, day, options).data
+        return copilotCopilotOrganizationUserTeamsOneDayReportWithRawResponse(
+                clientConfig,
+                org,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationUserTeamsOneDayReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotOrganizationUserTeamsOneDayReport], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationUserTeamsOneDayReportWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -495,11 +563,12 @@ internal object CopilotCopilotOrganizationUserTeamsOneDayReportOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotOrganizationUserTeamsOneDayReport",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -507,11 +576,12 @@ internal object CopilotCopilotOrganizationUserTeamsOneDayReportOperation {
 
 internal object CopilotCopilotOrganizationUsersOneDayUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the Copilot organization user usage metrics report for a
-     * specific day. The report provides detailed user-level usage data and engagement metrics for Copilot features
-     * across the organization. The report contains user-specific metrics for the specified day, including individual
-     * user engagement statistics, feature usage patterns, and adoption metrics broken down by user. This report allows
-     * authorized users to analyze Copilot…
+     * Use this endpoint to retrieve download links for the Copilot organization user usage metrics
+     * report for a specific day. The report provides detailed user-level usage data and engagement
+     * metrics for Copilot features across the organization. The report contains user-specific
+     * metrics for the specified day, including individual user engagement statistics, feature usage
+     * patterns, and adoption metrics broken down by user. This report allows authorized users to
+     * analyze Copilot…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param day The day to request data for, in `YYYY-MM-DD` format.
@@ -520,20 +590,26 @@ internal object CopilotCopilotOrganizationUsersOneDayUsageMetricsOperation {
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics1DayReport {
-        return copilotCopilotOrganizationUsersOneDayUsageMetricsWithRawResponse(clientConfig, org, day, options).data
+        return copilotCopilotOrganizationUsersOneDayUsageMetricsWithRawResponse(
+                clientConfig,
+                org,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationUsersOneDayUsageMetrics], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotOrganizationUsersOneDayUsageMetrics], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationUsersOneDayUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         day: LocalDate,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics1DayReport> {
         Validation.validateDate("day", day)
 
@@ -546,11 +622,12 @@ internal object CopilotCopilotOrganizationUsersOneDayUsageMetricsOperation {
                 query = mapOf("day" to SdkClient.queryValue(day, format = "date")),
                 operationId = "copilotCopilotOrganizationUsersOneDayUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -558,30 +635,36 @@ internal object CopilotCopilotOrganizationUsersOneDayUsageMetricsOperation {
 
 internal object CopilotCopilotOrganizationUsersUsageMetricsOperation {
     /**
-     * Use this endpoint to retrieve download links for the latest 28-day organization users Copilot usage metrics
-     * report. The report provides detailed user-level usage data and engagement metrics for Copilot features across the
-     * organization. The report contains user-specific metrics for the previous 28 days, including individual user
-     * engagement statistics, feature usage patterns, and adoption metrics broken down by user. This report allows
-     * authorized users to analyze Copilot usage…
+     * Use this endpoint to retrieve download links for the latest 28-day organization users Copilot
+     * usage metrics report. The report provides detailed user-level usage data and engagement
+     * metrics for Copilot features across the organization. The report contains user-specific
+     * metrics for the previous 28 days, including individual user engagement statistics, feature
+     * usage patterns, and adoption metrics broken down by user. This report allows authorized users
+     * to analyze Copilot usage…
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun copilotCopilotOrganizationUsersUsageMetrics(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotUsageMetrics28DayReport {
-        return copilotCopilotOrganizationUsersUsageMetricsWithRawResponse(clientConfig, org, options).data
+        return copilotCopilotOrganizationUsersUsageMetricsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotCopilotOrganizationUsersUsageMetrics], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [copilotCopilotOrganizationUsersUsageMetrics], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun copilotCopilotOrganizationUsersUsageMetricsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotUsageMetrics28DayReport> {
         return SdkClient.request<CopilotUsageMetrics28DayReport>(
             SdkClient.RequestSpec(
@@ -591,11 +674,12 @@ internal object CopilotCopilotOrganizationUsersUsageMetricsOperation {
                 config = clientConfig,
                 operationId = "copilotCopilotOrganizationUsersUsageMetrics",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

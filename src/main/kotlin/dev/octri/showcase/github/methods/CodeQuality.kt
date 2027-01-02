@@ -22,25 +22,22 @@ import dev.octri.showcase.github.models.ServiceUnavailable
 object CodeQuality {
 
     /**
-     * Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Lists code quality findings for a repository. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param state If specified, only code quality findings with this state will be
-     *   returned.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param state If specified, only code quality findings with this state will be returned.
      */
     suspend fun codeQualityListFindingsForRepo(
         clientConfig: ClientConfig,
@@ -51,24 +48,25 @@ object CodeQuality {
         before: String? = null,
         after: String? = null,
         state: CodeQualityListFindingsForRepoState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeQualityFinding> {
         return codeQualityListFindingsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            direction,
-            before,
-            after,
-            state,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                direction,
+                before,
+                after,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeQualityListFindingsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeQualityListFindingsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeQualityListFindingsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -79,7 +77,7 @@ object CodeQuality {
         before: String? = null,
         after: String? = null,
         state: CodeQualityListFindingsForRepoState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeQualityFinding>> {
         return SdkClient.request<List<CodeQualityFinding>>(
             SdkClient.RequestSpec(
@@ -87,33 +85,34 @@ object CodeQuality {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-quality/findings",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "state" to SdkClient.queryValue(state)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "state" to SdkClient.queryValue(state),
+                    ),
                 operationId = "codeQualityListFindingsForRepo",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-     * only public repositories.
+     * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param findingNumber The number that identifies a finding.
      */
     suspend fun codeQualityGetFinding(
@@ -121,18 +120,28 @@ object CodeQuality {
         owner: String,
         repo: String,
         findingNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeQualityFinding {
-        return codeQualityGetFindingWithRawResponse(clientConfig, owner, repo, findingNumber, options).data
+        return codeQualityGetFindingWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                findingNumber,
+                options,
+            )
+            .data
     }
 
-    /** [codeQualityGetFinding], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codeQualityGetFinding], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun codeQualityGetFindingWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         findingNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeQualityFinding> {
         return SdkClient.request<CodeQualityFinding>(
             SdkClient.RequestSpec(
@@ -143,40 +152,43 @@ object CodeQuality {
                 config = clientConfig,
                 operationId = "codeQualityGetFinding",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
-     * with only public repositories.
+     * Gets a code quality setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codeQualityGetSetup(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeQualitySetup {
         return codeQualityGetSetupWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [codeQualityGetSetup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codeQualityGetSetup], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun codeQualityGetSetupWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeQualitySetup> {
         return SdkClient.request<CodeQualitySetup>(
             SdkClient.RequestSpec(
@@ -186,30 +198,29 @@ object CodeQuality {
                 config = clientConfig,
                 operationId = "codeQualityGetSetup",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
-     * with only public repositories.
+     * Updates a code quality setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state The desired state of code quality setup.
      * @param runnerType Runner type to be used.
      * @param runnerLabel Runner label to be used if the runner type is labeled.
      * @param languages Languages to be analyzed.
-     * @param aiFindingsOption Whether AI findings run for Code Quality on this
-     *   repository.
+     * @param aiFindingsOption Whether AI findings run for Code Quality on this repository.
      */
     suspend fun codeQualityUpdateSetup(
         clientConfig: ClientConfig,
@@ -220,22 +231,26 @@ object CodeQuality {
         runnerLabel: String? = null,
         languages: List<CodeQualitySetupUpdateLanguagesItemEnum>? = null,
         aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return codeQualityUpdateSetupWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            runnerType,
-            runnerLabel,
-            languages,
-            aiFindingsOption,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                runnerType,
+                runnerLabel,
+                languages,
+                aiFindingsOption,
+                options,
+            )
+            .data
     }
 
-    /** [codeQualityUpdateSetup], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codeQualityUpdateSetup], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun codeQualityUpdateSetupWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -245,7 +260,7 @@ object CodeQuality {
         runnerLabel: String? = null,
         languages: List<CodeQualitySetupUpdateLanguagesItemEnum>? = null,
         aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -253,24 +268,25 @@ object CodeQuality {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-quality/setup",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "state" to SdkClient.omitIfNull(state),
-                    "runner_type" to SdkClient.omitIfNull(runnerType),
-                    "runner_label" to SdkClient.omitIfNull(runnerLabel),
-                    "languages" to SdkClient.omitIfNull(languages),
-                    "ai_findings_option" to
-                            SdkClient.omitIfNull(aiFindingsOption)),
+                body =
+                    SdkClient.bodyMap(
+                        "state" to SdkClient.omitIfNull(state),
+                        "runner_type" to SdkClient.omitIfNull(runnerType),
+                        "runner_label" to SdkClient.omitIfNull(runnerLabel),
+                        "languages" to SdkClient.omitIfNull(languages),
+                        "ai_findings_option" to SdkClient.omitIfNull(aiFindingsOption),
+                    ),
                 operationId = "codeQualityUpdateSetup",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
-
 }

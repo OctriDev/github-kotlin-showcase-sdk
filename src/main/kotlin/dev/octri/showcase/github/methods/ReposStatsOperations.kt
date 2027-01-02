@@ -15,32 +15,32 @@ import dev.octri.showcase.github.models.ParticipationStats
 
 internal object ReposGetCodeFrequencyStatsOperation {
     /**
-     * Returns a weekly aggregate of the number of additions and deletions pushed to a repository. > \[!NOTE\] > This
-     * endpoint can only be used for repositories with fewer than 10,000 commits. If the repository contains 10,000 or
-     * more commits, a 422 status code will be returned.
+     * Returns a weekly aggregate of the number of additions and deletions pushed to a repository. >
+     * \[!NOTE\] > This endpoint can only be used for repositories with fewer than 10,000 commits.
+     * If the repository contains 10,000 or more commits, a 422 status code will be returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetCodeFrequencyStats(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeFrequencyStat> {
         return reposGetCodeFrequencyStatsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetCodeFrequencyStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetCodeFrequencyStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetCodeFrequencyStatsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeFrequencyStat>> {
         return SdkClient.request<List<CodeFrequencyStat>>(
             SdkClient.RequestSpec(
@@ -49,7 +49,7 @@ internal object ReposGetCodeFrequencyStatsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stats/code_frequency",
                 config = clientConfig,
                 operationId = "reposGetCodeFrequencyStats",
-                options = options
+                options = options,
             )
         )
     }
@@ -57,32 +57,31 @@ internal object ReposGetCodeFrequencyStatsOperation {
 
 internal object ReposGetCommitActivityStatsOperation {
     /**
-     * Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day,
-     * starting on `Sunday`.
+     * Returns the last year of commit activity grouped by week. The `days` array is a group of
+     * commits per day, starting on `Sunday`.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetCommitActivityStats(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CommitActivity> {
         return reposGetCommitActivityStatsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetCommitActivityStats], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetCommitActivityStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetCommitActivityStatsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CommitActivity>> {
         return SdkClient.request<List<CommitActivity>>(
             SdkClient.RequestSpec(
@@ -91,7 +90,7 @@ internal object ReposGetCommitActivityStatsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stats/commit_activity",
                 config = clientConfig,
                 operationId = "reposGetCommitActivityStats",
-                options = options
+                options = options,
             )
         )
     }
@@ -99,33 +98,34 @@ internal object ReposGetCommitActivityStatsOperation {
 
 internal object ReposGetContributorsStatsOperation {
     /**
-     * Returns the `total` number of commits authored by the contributor. In addition, the response includes a Weekly
-     * Hash (`weeks` array) with the following information: * `w` - Start of the week, given as a Unix timestamp. * `a` -
-     * Number of additions * `d` - Number of deletions * `c` - Number of commits > \[!NOTE\] > This endpoint will return
-     * `0` values for all addition and deletion counts in repositories with 10,000 or more commits.
+     * Returns the `total` number of commits authored by the contributor. In addition, the response
+     * includes a Weekly Hash (`weeks` array) with the following information: * `w` - Start of the
+     * week, given as a Unix timestamp. * `a` - Number of additions * `d` - Number of deletions *
+     * `c` - Number of commits > \[!NOTE\] > This endpoint will return `0` values for all addition
+     * and deletion counts in repositories with 10,000 or more commits.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetContributorsStats(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ContributorActivity> {
         return reposGetContributorsStatsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetContributorsStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetContributorsStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetContributorsStatsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ContributorActivity>> {
         return SdkClient.request<List<ContributorActivity>>(
             SdkClient.RequestSpec(
@@ -134,7 +134,7 @@ internal object ReposGetContributorsStatsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stats/contributors",
                 config = clientConfig,
                 operationId = "reposGetContributorsStats",
-                options = options
+                options = options,
             )
         )
     }
@@ -142,33 +142,34 @@ internal object ReposGetContributorsStatsOperation {
 
 internal object ReposGetParticipationStatsOperation {
     /**
-     * Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is everyone combined,
-     * including the `owner` in the last 52 weeks. If you'd like to get the commit counts for non-owners, you can
-     * subtract `owner` from `all`. The array order is oldest week (index 0) to most recent week. The most recent week
-     * is seven days ago at UTC midnight to today at UTC midnight.
+     * Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is
+     * everyone combined, including the `owner` in the last 52 weeks. If you'd like to get the
+     * commit counts for non-owners, you can subtract `owner` from `all`. The array order is oldest
+     * week (index 0) to most recent week. The most recent week is seven days ago at UTC midnight to
+     * today at UTC midnight.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetParticipationStats(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ParticipationStats {
         return reposGetParticipationStatsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [reposGetParticipationStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetParticipationStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetParticipationStatsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ParticipationStats> {
         return SdkClient.request<ParticipationStats>(
             SdkClient.RequestSpec(
@@ -178,7 +179,7 @@ internal object ReposGetParticipationStatsOperation {
                 config = clientConfig,
                 operationId = "reposGetParticipationStats",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -186,30 +187,33 @@ internal object ReposGetParticipationStatsOperation {
 
 internal object ReposGetPunchCardStatsOperation {
     /**
-     * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday - Saturday * `0-23`: Hour
-     * of day * Number of commits For example, `[2, 14, 25]` indicates that there were 25 total commits, during the
-     * 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
+     * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday -
+     * Saturday * `0-23`: Hour of day * Number of commits For example, `[2, 14, 25]` indicates that
+     * there were 25 total commits, during the 2:00pm hour on Tuesdays. All times are based on the
+     * time zone of individual commits.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetPunchCardStats(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeFrequencyStat> {
         return reposGetPunchCardStatsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposGetPunchCardStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetPunchCardStats], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetPunchCardStatsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeFrequencyStat>> {
         return SdkClient.request<List<CodeFrequencyStat>>(
             SdkClient.RequestSpec(
@@ -218,7 +222,7 @@ internal object ReposGetPunchCardStatsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stats/punch_card",
                 config = clientConfig,
                 operationId = "reposGetPunchCardStats",
-                options = options
+                options = options,
             )
         )
     }

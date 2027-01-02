@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.Flow
 
 object Reactions {
     /**
-     * List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * List the reactions to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     suspend fun reactionsListForCommitComment(
         clientConfig: ClientConfig,
@@ -32,21 +33,23 @@ object Reactions {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation.reactionsListForCommitComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation
+            .reactionsListForCommitComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * List the reactions to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     suspend fun reactionsListForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,22 +59,23 @@ object Reactions {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation.reactionsListForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation
+            .reactionsListForCommitCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List the reactions to a [commit
-     * comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * Iterates through all pages: List the reactions to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     fun reactionsListForCommitCommentPaginated(
         clientConfig: ClientConfig,
@@ -81,21 +85,23 @@ object Reactions {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation.reactionsListForCommitCommentPaginated(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation
+            .reactionsListForCommitCommentPaginated(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * List the reactions to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     fun reactionsListForCommitCommentPages(
         clientConfig: ClientConfig,
@@ -105,22 +111,25 @@ object Reactions {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation.reactionsListForCommitCommentPages(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForCommitCommentOperation
+            .reactionsListForCommitCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Create a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
-     * response with an HTTP `200` status means that you already added the reaction type to this commit comment.
+     * Create a reaction to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * commit comment.
      */
     suspend fun reactionsCreateForCommitComment(
         clientConfig: ClientConfig,
@@ -128,20 +137,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForCommitCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction =
-        dev.octri.showcase.github.methods.ReactionsCreateForCommitCommentOperation.reactionsCreateForCommitComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForCommitCommentOperation
+            .reactionsCreateForCommitComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * Create a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
-     * response with an HTTP `200` status means that you already added the reaction type to this commit comment.
+     * Create a reaction to a
+     * [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * commit comment.
      */
     suspend fun reactionsCreateForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -149,22 +161,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForCommitCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsCreateForCommitCommentOperation.reactionsCreateForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForCommitCommentOperation
+            .reactionsCreateForCommitCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`.
-     * Delete a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to a
+     * > [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     suspend fun reactionsDeleteForCommitComment(
         clientConfig: ClientConfig,
@@ -172,22 +185,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ReactionsDeleteForCommitCommentOperation.reactionsDeleteForCommitComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForCommitCommentOperation
+            .reactionsDeleteForCommitComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`.
-     * Delete a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to a
+     * > [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
      */
     suspend fun reactionsDeleteForCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -195,19 +209,21 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ReactionsDeleteForCommitCommentOperation.reactionsDeleteForCommitCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForCommitCommentOperation
+            .reactionsDeleteForCommitCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * List the reactions to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     suspend fun reactionsListForIssueComment(
         clientConfig: ClientConfig,
@@ -217,21 +233,23 @@ object Reactions {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation.reactionsListForIssueComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation
+            .reactionsListForIssueComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * List the reactions to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     suspend fun reactionsListForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -241,22 +259,23 @@ object Reactions {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation.reactionsListForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation
+            .reactionsListForIssueCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List the reactions to an [issue
-     * comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * Iterates through all pages: List the reactions to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     fun reactionsListForIssueCommentPaginated(
         clientConfig: ClientConfig,
@@ -266,21 +285,23 @@ object Reactions {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation.reactionsListForIssueCommentPaginated(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation
+            .reactionsListForIssueCommentPaginated(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * List the reactions to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     fun reactionsListForIssueCommentPages(
         clientConfig: ClientConfig,
@@ -290,22 +311,25 @@ object Reactions {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation.reactionsListForIssueCommentPages(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueCommentOperation
+            .reactionsListForIssueCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Create a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
-     * response with an HTTP `200` status means that you already added the reaction type to this issue comment.
+     * Create a reaction to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * issue comment.
      */
     suspend fun reactionsCreateForIssueComment(
         clientConfig: ClientConfig,
@@ -313,20 +337,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForIssueCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction =
-        dev.octri.showcase.github.methods.ReactionsCreateForIssueCommentOperation.reactionsCreateForIssueComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForIssueCommentOperation
+            .reactionsCreateForIssueComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * Create a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
-     * response with an HTTP `200` status means that you already added the reaction type to this issue comment.
+     * Create a reaction to an
+     * [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * issue comment.
      */
     suspend fun reactionsCreateForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -334,22 +361,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForIssueCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsCreateForIssueCommentOperation.reactionsCreateForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForIssueCommentOperation
+            .reactionsCreateForIssueCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`.
-     * Delete a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE delete
+     * > /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to an
+     * > [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     suspend fun reactionsDeleteForIssueComment(
         clientConfig: ClientConfig,
@@ -357,22 +385,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ReactionsDeleteForIssueCommentOperation.reactionsDeleteForIssueComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForIssueCommentOperation
+            .reactionsDeleteForIssueComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`.
-     * Delete a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE delete
+     * > /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to an
+     * > [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
      */
     suspend fun reactionsDeleteForIssueCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -380,20 +409,22 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ReactionsDeleteForIssueCommentOperation.reactionsDeleteForIssueCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForIssueCommentOperation
+            .reactionsDeleteForIssueCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      */
     suspend fun reactionsListForIssue(
         clientConfig: ClientConfig,
@@ -403,7 +434,7 @@ object Reactions {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> =
         dev.octri.showcase.github.methods.ReactionsListForIssueOperation.reactionsListForIssue(
             clientConfig,
@@ -417,8 +448,9 @@ object Reactions {
         )
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      */
     suspend fun reactionsListForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -428,22 +460,24 @@ object Reactions {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueOperation.reactionsListForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueOperation
+            .reactionsListForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists reactions to an issue in a repository. Use `content` to filter the results to
-     * one reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists reactions to an issue in a repository. Use `content` to
+     * filter the results to one reaction type, or omit it to list all reactions; use `page` and
+     * `per_page` to paginate the results.
      */
     fun reactionsListForIssuePaginated(
         clientConfig: ClientConfig,
@@ -453,22 +487,24 @@ object Reactions {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForIssueOperation.reactionsListForIssuePaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForIssueOperation
+            .reactionsListForIssuePaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      */
     fun reactionsListForIssuePages(
         clientConfig: ClientConfig,
@@ -478,7 +514,7 @@ object Reactions {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> =
         dev.octri.showcase.github.methods.ReactionsListForIssueOperation.reactionsListForIssuePages(
             clientConfig,
@@ -492,8 +528,9 @@ object Reactions {
         )
 
     /**
-     * Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an HTTP
-     * `200` status means that you already added the reaction type to this issue.
+     * Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * issue.
      */
     suspend fun reactionsCreateForIssue(
         clientConfig: ClientConfig,
@@ -501,7 +538,7 @@ object Reactions {
         repo: String,
         issueNumber: Long,
         content: ReactionsCreateForIssueContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction =
         dev.octri.showcase.github.methods.ReactionsCreateForIssueOperation.reactionsCreateForIssue(
             clientConfig,
@@ -513,8 +550,9 @@ object Reactions {
         )
 
     /**
-     * Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an HTTP
-     * `200` status means that you already added the reaction type to this issue.
+     * Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A
+     * response with an HTTP `200` status means that you already added the reaction type to this
+     * issue.
      */
     suspend fun reactionsCreateForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -522,22 +560,22 @@ object Reactions {
         repo: String,
         issueNumber: Long,
         content: ReactionsCreateForIssueContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsCreateForIssueOperation.reactionsCreateForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForIssueOperation
+            .reactionsCreateForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                content,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`.
-     * Delete a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a
+     * > reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
      */
     suspend fun reactionsDeleteForIssue(
         clientConfig: ClientConfig,
@@ -545,7 +583,7 @@ object Reactions {
         repo: String,
         issueNumber: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.ReactionsDeleteForIssueOperation.reactionsDeleteForIssue(
             clientConfig,
@@ -557,10 +595,9 @@ object Reactions {
         )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`.
-     * Delete a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a
+     * > reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
      */
     suspend fun reactionsDeleteForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -568,20 +605,21 @@ object Reactions {
         repo: String,
         issueNumber: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ReactionsDeleteForIssueOperation.reactionsDeleteForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForIssueOperation
+            .reactionsDeleteForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                reactionId,
+                options,
+            )
 
     /**
-     * List the reactions to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * List the reactions to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     suspend fun reactionsListForPullRequestReviewComment(
         clientConfig: ClientConfig,
@@ -591,22 +629,23 @@ object Reactions {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation.reactionsListForPullRequestReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation
+            .reactionsListForPullRequestReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * List the reactions to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     suspend fun reactionsListForPullRequestReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -616,22 +655,23 @@ object Reactions {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation.reactionsListForPullRequestReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation
+            .reactionsListForPullRequestReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List the reactions to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * Iterates through all pages: List the reactions to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     fun reactionsListForPullRequestReviewCommentPaginated(
         clientConfig: ClientConfig,
@@ -641,22 +681,23 @@ object Reactions {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation.reactionsListForPullRequestReviewCommentPaginated(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation
+            .reactionsListForPullRequestReviewCommentPaginated(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * List the reactions to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     fun reactionsListForPullRequestReviewCommentPages(
         clientConfig: ClientConfig,
@@ -666,23 +707,25 @@ object Reactions {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation.reactionsListForPullRequestReviewCommentPages(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForPullRequestReviewCommentOperation
+            .reactionsListForPullRequestReviewCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Create a reaction to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request). A response with an
-     * HTTP `200` status means that you already added the reaction type to this pull request review comment.
+     * Create a reaction to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * A response with an HTTP `200` status means that you already added the reaction type to this
+     * pull request review comment.
      */
     suspend fun reactionsCreateForPullRequestReviewComment(
         clientConfig: ClientConfig,
@@ -690,21 +733,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction =
-        dev.octri.showcase.github.methods.ReactionsCreateForPullRequestReviewCommentOperation.reactionsCreateForPullRequestReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForPullRequestReviewCommentOperation
+            .reactionsCreateForPullRequestReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * Create a reaction to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request). A response with an
-     * HTTP `200` status means that you already added the reaction type to this pull request review comment.
+     * Create a reaction to a
+     * [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * A response with an HTTP `200` status means that you already added the reaction type to this
+     * pull request review comment.
      */
     suspend fun reactionsCreateForPullRequestReviewCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -712,23 +757,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsCreateForPullRequestReviewCommentOperation.reactionsCreateForPullRequestReviewCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForPullRequestReviewCommentOperation
+            .reactionsCreateForPullRequestReviewCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.`
-     * Delete a reaction to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a
+     * > reaction to a
+     * > [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     suspend fun reactionsDeleteForPullRequestComment(
         clientConfig: ClientConfig,
@@ -736,23 +781,23 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ReactionsDeleteForPullRequestCommentOperation.reactionsDeleteForPullRequestComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForPullRequestCommentOperation
+            .reactionsDeleteForPullRequestComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.`
-     * Delete a reaction to a [pull request review
-     * comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE
+     * > /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a
+     * > reaction to a
+     * > [pull request review comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request).
      */
     suspend fun reactionsDeleteForPullRequestCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -760,19 +805,21 @@ object Reactions {
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ReactionsDeleteForPullRequestCommentOperation.reactionsDeleteForPullRequestCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForPullRequestCommentOperation
+            .reactionsDeleteForPullRequestCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                reactionId,
+                options,
+            )
 
     /**
-     * List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+     * List the reactions to a
+     * [release](https://docs.github.com/rest/releases/releases#get-a-release).
      */
     suspend fun reactionsListForRelease(
         clientConfig: ClientConfig,
@@ -782,7 +829,7 @@ object Reactions {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> =
         dev.octri.showcase.github.methods.ReactionsListForReleaseOperation.reactionsListForRelease(
             clientConfig,
@@ -796,7 +843,8 @@ object Reactions {
         )
 
     /**
-     * List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+     * List the reactions to a
+     * [release](https://docs.github.com/rest/releases/releases#get-a-release).
      */
     suspend fun reactionsListForReleaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -806,18 +854,19 @@ object Reactions {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation.reactionsListForReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation
+            .reactionsListForReleaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: List the reactions to a
@@ -831,21 +880,23 @@ object Reactions {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation.reactionsListForReleasePaginated(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation
+            .reactionsListForReleasePaginated(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+     * List the reactions to a
+     * [release](https://docs.github.com/rest/releases/releases#get-a-release).
      */
     fun reactionsListForReleasePages(
         clientConfig: ClientConfig,
@@ -855,21 +906,23 @@ object Reactions {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> =
-        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation.reactionsListForReleasePages(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsListForReleaseOperation
+            .reactionsListForReleasePages(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
+     * Create a reaction to a
+     * [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
      * `Status: 200 OK` means that you already added the reaction type to this release.
      */
     suspend fun reactionsCreateForRelease(
@@ -878,19 +931,21 @@ object Reactions {
         repo: String,
         releaseId: Long,
         content: ReactionsCreateForReleaseContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction =
-        dev.octri.showcase.github.methods.ReactionsCreateForReleaseOperation.reactionsCreateForRelease(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForReleaseOperation
+            .reactionsCreateForRelease(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                options,
+            )
 
     /**
-     * Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
+     * Create a reaction to a
+     * [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
      * `Status: 200 OK` means that you already added the reaction type to this release.
      */
     suspend fun reactionsCreateForReleaseWithRawResponse(
@@ -899,22 +954,22 @@ object Reactions {
         repo: String,
         releaseId: Long,
         content: ReactionsCreateForReleaseContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Reaction> =
-        dev.octri.showcase.github.methods.ReactionsCreateForReleaseOperation.reactionsCreateForReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            content,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsCreateForReleaseOperation
+            .reactionsCreateForReleaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                content,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`.
-     * Delete a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE delete
+     * > /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a
+     * > reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
      */
     suspend fun reactionsDeleteForRelease(
         clientConfig: ClientConfig,
@@ -922,22 +977,22 @@ object Reactions {
         repo: String,
         releaseId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.ReactionsDeleteForReleaseOperation.reactionsDeleteForRelease(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForReleaseOperation
+            .reactionsDeleteForRelease(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                reactionId,
+                options,
+            )
 
     /**
-     * > [!NOTE]
-     * > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`.
-     * Delete a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+     * > [!NOTE] You can also specify a repository by `repository_id` using the route `DELETE delete
+     * > /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a
+     * > reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
      */
     suspend fun reactionsDeleteForReleaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -945,14 +1000,15 @@ object Reactions {
         repo: String,
         releaseId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.ReactionsDeleteForReleaseOperation.reactionsDeleteForReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            reactionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.ReactionsDeleteForReleaseOperation
+            .reactionsDeleteForReleaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                reactionId,
+                options,
+            )
 }

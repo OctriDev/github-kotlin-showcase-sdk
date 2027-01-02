@@ -22,17 +22,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListRepoWorkflowsOperation {
     /**
-     * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists the workflows in a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListRepoWorkflows(
         clientConfig: ClientConfig,
@@ -40,13 +40,22 @@ internal object ActionsListRepoWorkflowsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListRepoWorkflowsResponse {
-        return actionsListRepoWorkflowsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return actionsListRepoWorkflowsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListRepoWorkflows], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsListRepoWorkflows], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListRepoWorkflowsWithRawResponse(
         clientConfig: ClientConfig,
@@ -54,7 +63,7 @@ internal object ActionsListRepoWorkflowsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListRepoWorkflowsResponse> {
         return SdkClient.request<Actions.ActionsListRepoWorkflowsResponse>(
             SdkClient.RequestSpec(
@@ -62,25 +71,29 @@ internal object ActionsListRepoWorkflowsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/workflows",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListRepoWorkflows",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists the workflows in a repository. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListRepoWorkflowsPaginated(
         clientConfig: ClientConfig,
@@ -88,7 +101,7 @@ internal object ActionsListRepoWorkflowsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Workflow> =
         sdkItems(actionsListRepoWorkflowsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -99,47 +112,53 @@ internal object ActionsListRepoWorkflowsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListRepoWorkflowsResponse, Workflow>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListRepoWorkflows(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.workflows.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListRepoWorkflowsResponse, Workflow>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListRepoWorkflows(clientConfig, owner, repo, perPage, count, options)
+            val found = answer.workflows.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetWorkflowOperation {
     /**
-     * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
-     * `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For
+     * example, you could use `main.yaml`. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
      */
     suspend fun actionsGetWorkflow(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Workflow {
-        return actionsGetWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options).data
+        return actionsGetWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options)
+            .data
     }
 
-    /** [actionsGetWorkflow], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetWorkflow], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun actionsGetWorkflowWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Workflow> {
         return SdkClient.request<Workflow>(
             SdkClient.RequestSpec(
@@ -149,7 +168,7 @@ internal object ActionsGetWorkflowOperation {
                     "/${SdkClient.encodePathSegment(workflowId, name = "workflow_id")}",
                 config = clientConfig,
                 operationId = "actionsGetWorkflow",
-                options = options
+                options = options,
             )
         )
     }
@@ -157,34 +176,37 @@ internal object ActionsGetWorkflowOperation {
 
 internal object ActionsDisableWorkflowOperation {
     /**
-     * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace `workflow_id`
-     * with the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can
+     * replace `workflow_id` with the workflow file name. For example, you could use `main.yaml`.
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
      */
     suspend fun actionsDisableWorkflow(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDisableWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options).data
+        return actionsDisableWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options)
+            .data
     }
 
-    /** [actionsDisableWorkflow], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsDisableWorkflow], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsDisableWorkflowWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -195,7 +217,7 @@ internal object ActionsDisableWorkflowOperation {
                 config = clientConfig,
                 operationId = "actionsDisableWorkflow",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -203,25 +225,23 @@ internal object ActionsDisableWorkflowOperation {
 
 internal object ActionsCreateWorkflowDispatchOperation {
     /**
-     * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with
-     * the workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow
-     * to run when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow file. For
-     * more information about how to configure the `workflow_dispatch` event in the workflow file, see "Events that
-     * trigger workflows." OAuth tokens…
+     * You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace
+     * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. You must
+     * configure your GitHub Actions workflow to run when the `workflow_dispatch` webhook event
+     * occurs. The `inputs` are configured in the workflow file. For more information about how to
+     * configure the `workflow_dispatch` event in the workflow file, see "Events that trigger
+     * workflows." OAuth tokens…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
-     * @param ref The git reference for the workflow. The reference can be a branch
-     *   or tag name.
-     * @param inputs Input keys and values configured in the workflow file. The
-     *   maximum number of properties is 25. Any default properties configured in the
-     *   workflow file will be used when `inputs` are omitted.
-     * @param returnRunDetails Whether the response should include the workflow run
-     *   ID and URLs.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
+     * @param ref The git reference for the workflow. The reference can be a branch or tag name.
+     * @param inputs Input keys and values configured in the workflow file. The maximum number of
+     *   properties is 25. Any default properties configured in the workflow file will be used when
+     *   `inputs` are omitted.
+     * @param returnRunDetails Whether the response should include the workflow run ID and URLs.
      */
     suspend fun actionsCreateWorkflowDispatch(
         clientConfig: ClientConfig,
@@ -231,23 +251,24 @@ internal object ActionsCreateWorkflowDispatchOperation {
         ref: String,
         inputs: Map<String, Any>? = null,
         returnRunDetails: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowDispatchResponse {
         return actionsCreateWorkflowDispatchWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            workflowId,
-            ref,
-            inputs,
-            returnRunDetails,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                workflowId,
+                ref,
+                inputs,
+                returnRunDetails,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateWorkflowDispatch], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateWorkflowDispatch], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateWorkflowDispatchWithRawResponse(
         clientConfig: ClientConfig,
@@ -257,7 +278,7 @@ internal object ActionsCreateWorkflowDispatchOperation {
         ref: String,
         inputs: Map<String, Any>? = null,
         returnRunDetails: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkflowDispatchResponse> {
         return SdkClient.request<WorkflowDispatchResponse>(
             SdkClient.RequestSpec(
@@ -266,10 +287,14 @@ internal object ActionsCreateWorkflowDispatchOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/workflows" +
                     "/${SdkClient.encodePathSegment(workflowId, name = "workflow_id")}/dispatches",
                 config = clientConfig,
-                body = SdkClient.bodyMap("ref" to ref, "inputs" to SdkClient.omitIfNull(inputs), "return_run_details" to
-                        SdkClient.omitIfNull(returnRunDetails)),
+                body =
+                    SdkClient.bodyMap(
+                        "ref" to ref,
+                        "inputs" to SdkClient.omitIfNull(inputs),
+                        "return_run_details" to SdkClient.omitIfNull(returnRunDetails),
+                    ),
                 operationId = "actionsCreateWorkflowDispatch",
-                options = options
+                options = options,
             )
         )
     }
@@ -277,34 +302,37 @@ internal object ActionsCreateWorkflowDispatchOperation {
 
 internal object ActionsEnableWorkflowOperation {
     /**
-     * Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the
-     * workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Enables a workflow and sets the `state` of the workflow to `active`. You can replace
+     * `workflow_id` with the workflow file name. For example, you could use `main.yaml`. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
      */
     suspend fun actionsEnableWorkflow(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsEnableWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options).data
+        return actionsEnableWorkflowWithRawResponse(clientConfig, owner, repo, workflowId, options)
+            .data
     }
 
-    /** [actionsEnableWorkflow], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsEnableWorkflow], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsEnableWorkflowWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -315,7 +343,7 @@ internal object ActionsEnableWorkflowOperation {
                 config = clientConfig,
                 operationId = "actionsEnableWorkflow",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -323,41 +351,37 @@ internal object ActionsEnableWorkflowOperation {
 
 internal object ActionsListWorkflowRunsOperation {
     /**
-     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
-     * you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-     * parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This
-     * endpoint will return up to 1,000…
+     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file
+     * name. For example, you could use `main.yaml`. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with a private repository. This endpoint will
+     * return up to 1,000…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
-     * @param actor Returns someone's workflow runs. Use the login for the user who
-     *   created the `push` associated with the check suite or workflow run.
-     * @param branch Returns workflow runs associated with a branch. Use the name of
-     *   the branch of the `push`.
-     * @param event Returns workflow run triggered by the event you specify. For
-     *   example, `push`, `pull_request` or `issue`. For more information, see "Events
-     *   that trigger workflows."
-     * @param status Returns workflow runs with the check run `status` or
-     *   `conclusion` that you specify. For example, a conclusion can be `success` or a
-     *   status can be `in_progress`. Only GitHub Actions can set a status of
-     *   `waiting`, `pending`, or `requested`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param created Returns workflow runs created within the given date-time range.
-     *   For more information on the syntax, see "Understanding the search syntax."
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
-     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you
-     *   specify.
-     * @param headSha Only returns workflow runs that are associated with the
-     *   specified `head_sha`.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
+     * @param actor Returns someone's workflow runs. Use the login for the user who created the
+     *   `push` associated with the check suite or workflow run.
+     * @param branch Returns workflow runs associated with a branch. Use the name of the branch of
+     *   the `push`.
+     * @param event Returns workflow run triggered by the event you specify. For example, `push`,
+     *   `pull_request` or `issue`. For more information, see "Events that trigger workflows."
+     * @param status Returns workflow runs with the check run `status` or `conclusion` that you
+     *   specify. For example, a conclusion can be `success` or a status can be `in_progress`. Only
+     *   GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param created Returns workflow runs created within the given date-time range. For more
+     *   information on the syntax, see "Understanding the search syntax."
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
+     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you specify.
+     * @param headSha Only returns workflow runs that are associated with the specified `head_sha`.
      */
     suspend fun actionsListWorkflowRuns(
         clientConfig: ClientConfig,
@@ -374,29 +398,31 @@ internal object ActionsListWorkflowRunsOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListWorkflowRunsResponse {
         return actionsListWorkflowRunsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            workflowId,
-            actor,
-            branch,
-            event,
-            status,
-            perPage,
-            page,
-            created,
-            excludePullRequests,
-            checkSuiteId,
-            headSha,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                workflowId,
+                actor,
+                branch,
+                event,
+                status,
+                perPage,
+                page,
+                created,
+                excludePullRequests,
+                checkSuiteId,
+                headSha,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListWorkflowRuns], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsListWorkflowRuns], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListWorkflowRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -413,7 +439,7 @@ internal object ActionsListWorkflowRunsOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListWorkflowRunsResponse> {
         if (created != null) {
             Validation.validateDateTime("created", created)
@@ -426,60 +452,57 @@ internal object ActionsListWorkflowRunsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/workflows" +
                     "/${SdkClient.encodePathSegment(workflowId, name = "workflow_id")}/runs",
                 config = clientConfig,
-                query = mapOf(
-                    "actor" to SdkClient.queryValue(actor),
-                    "branch" to SdkClient.queryValue(branch),
-                    "event" to SdkClient.queryValue(event),
-                    "status" to SdkClient.queryValue(status),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "created" to
-                            SdkClient.queryValue(created, format = "date-time"), "exclude_pull_requests" to
-                            SdkClient.queryValue(excludePullRequests),
-                            "check_suite_id" to SdkClient.queryValue(checkSuiteId),
-                            "head_sha" to SdkClient.queryValue(headSha)),
+                query =
+                    mapOf(
+                        "actor" to SdkClient.queryValue(actor),
+                        "branch" to SdkClient.queryValue(branch),
+                        "event" to SdkClient.queryValue(event),
+                        "status" to SdkClient.queryValue(status),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "created" to SdkClient.queryValue(created, format = "date-time"),
+                        "exclude_pull_requests" to SdkClient.queryValue(excludePullRequests),
+                        "check_suite_id" to SdkClient.queryValue(checkSuiteId),
+                        "head_sha" to SdkClient.queryValue(headSha),
+                    ),
                 operationId = "actionsListWorkflowRuns",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
-     * you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-     * parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This
-     * endpoint will return up to 1,000…
+     * List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file
+     * name. For example, you could use `main.yaml`. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with a private repository. This endpoint will
+     * return up to 1,000…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
-     * @param actor Returns someone's workflow runs. Use the login for the user who
-     *   created the `push` associated with the check suite or workflow run.
-     * @param branch Returns workflow runs associated with a branch. Use the name of
-     *   the branch of the `push`.
-     * @param event Returns workflow run triggered by the event you specify. For
-     *   example, `push`, `pull_request` or `issue`. For more information, see "Events
-     *   that trigger workflows."
-     * @param status Returns workflow runs with the check run `status` or
-     *   `conclusion` that you specify. For example, a conclusion can be `success` or a
-     *   status can be `in_progress`. Only GitHub Actions can set a status of
-     *   `waiting`, `pending`, or `requested`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param created Returns workflow runs created within the given date-time range.
-     *   For more information on the syntax, see "Understanding the search syntax."
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
-     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you
-     *   specify.
-     * @param headSha Only returns workflow runs that are associated with the
-     *   specified `head_sha`.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
+     * @param actor Returns someone's workflow runs. Use the login for the user who created the
+     *   `push` associated with the check suite or workflow run.
+     * @param branch Returns workflow runs associated with a branch. Use the name of the branch of
+     *   the `push`.
+     * @param event Returns workflow run triggered by the event you specify. For example, `push`,
+     *   `pull_request` or `issue`. For more information, see "Events that trigger workflows."
+     * @param status Returns workflow runs with the check run `status` or `conclusion` that you
+     *   specify. For example, a conclusion can be `success` or a status can be `in_progress`. Only
+     *   GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param created Returns workflow runs created within the given date-time range. For more
+     *   information on the syntax, see "Understanding the search syntax."
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
+     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you specify.
+     * @param headSha Only returns workflow runs that are associated with the specified `head_sha`.
      */
     fun actionsListWorkflowRunsPaginated(
         clientConfig: ClientConfig,
@@ -496,7 +519,7 @@ internal object ActionsListWorkflowRunsOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WorkflowRun> =
         sdkItems(
             actionsListWorkflowRunsPages(
@@ -514,7 +537,7 @@ internal object ActionsListWorkflowRunsOperation {
                 excludePullRequests,
                 checkSuiteId,
                 headSha,
-                options
+                options,
             )
         )
 
@@ -534,67 +557,77 @@ internal object ActionsListWorkflowRunsOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListWorkflowRunsResponse, WorkflowRun>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListWorkflowRuns(
-            clientConfig,
-            owner,
-            repo,
-            workflowId,
-            actor,
-            branch,
-            event,
-            status,
-            perPage,
-            count,
-            created,
-            excludePullRequests,
-            checkSuiteId,
-            headSha,
-            options
-        )
-        val found = answer.workflowRuns.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListWorkflowRunsResponse, WorkflowRun>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListWorkflowRuns(
+                    clientConfig,
+                    owner,
+                    repo,
+                    workflowId,
+                    actor,
+                    branch,
+                    event,
+                    status,
+                    perPage,
+                    count,
+                    created,
+                    excludePullRequests,
+                    checkSuiteId,
+                    headSha,
+                    options,
+                )
+            val found = answer.workflowRuns.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetWorkflowUsageOperation {
     /**
-     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get workflow usage and Get
-     * workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
-     * specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
-     * repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
-     * milliseconds. Any job re-runs are also…
+     * > !WARNING] > This endpoint is in the process of closing down. Refer to "\[Actions Get
+     * > workflow usage and Get workflow run usage endpoints closing down" for more information.
+     * > Gets the number of billable minutes used by a specific workflow during the current billing
+     * > cycle. Billable minutes only apply to workflows in private repositories that use
+     * > GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
+     * > milliseconds. Any job re-runs are also…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param workflowId The ID of the workflow. You can also pass the workflow file
-     *   name as a string.
+     * @param workflowId The ID of the workflow. You can also pass the workflow file name as a
+     *   string.
      */
     suspend fun actionsGetWorkflowUsage(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowUsage {
-        return actionsGetWorkflowUsageWithRawResponse(clientConfig, owner, repo, workflowId, options).data
+        return actionsGetWorkflowUsageWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                workflowId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetWorkflowUsage], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsGetWorkflowUsage], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetWorkflowUsageWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkflowUsage> {
         return SdkClient.request<WorkflowUsage>(
             SdkClient.RequestSpec(
@@ -604,7 +637,7 @@ internal object ActionsGetWorkflowUsageOperation {
                     "/${SdkClient.encodePathSegment(workflowId, name = "workflow_id")}/timing",
                 config = clientConfig,
                 operationId = "actionsGetWorkflowUsage",
-                options = options
+                options = options,
             )
         )
     }

@@ -30,37 +30,41 @@ data class WebhookCheckSuiteCompletedCheckSuiteAppOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum("Bot")
         @JvmField val USER = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppOwnerTypeEnum(value)
     }
 }
 
-/**
- * The set of permissions for the GitHub app
- */
+/** The set of permissions for the GitHub app */
 class WebhookCheckSuiteCompletedCheckSuiteAppPermissions(
     val actions: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum? = null,
-    val administration: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum? = null,
+    val administration: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum? =
+        null,
     val checks: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum? = null,
     @JsonProperty("content_references")
-    val contentReferences: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum? = null,
+    val contentReferences:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum? =
+        null,
     val contents: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum? = null,
     val deployments: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum? = null,
     val discussions: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum? = null,
@@ -71,53 +75,77 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissions(
     val members: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum? = null,
     val metadata: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum? = null,
     @JsonProperty("organization_administration")
-    val organizationAdministration: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum? =
+    val organizationAdministration:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum? =
         null,
     @JsonProperty("organization_hooks")
-    val organizationHooks: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum? = null,
+    val organizationHooks:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum? =
+        null,
     @JsonProperty("organization_packages")
-    val organizationPackages: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum? = null,
+    val organizationPackages:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum? =
+        null,
     @JsonProperty("organization_plan")
-    val organizationPlan: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum? = null,
+    val organizationPlan: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum? =
+        null,
     @JsonProperty("organization_projects")
-    val organizationProjects: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum? = null,
+    val organizationProjects:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum? =
+        null,
     @JsonProperty("organization_secrets")
-    val organizationSecrets: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum? = null,
+    val organizationSecrets:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum? =
+        null,
     @JsonProperty("organization_self_hosted_runners")
-    val organizationSelfHostedRunners: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum? =
+    val organizationSelfHostedRunners:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum? =
         null,
     @JsonProperty("organization_user_blocking")
-    val organizationUserBlocking: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum? =
+    val organizationUserBlocking:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum? =
         null,
     val packages: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum? = null,
     val pages: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum? = null,
     @JsonProperty("pull_requests")
     val pullRequests: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum? = null,
     @JsonProperty("repository_hooks")
-    val repositoryHooks: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum? = null,
+    val repositoryHooks: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum? =
+        null,
     @JsonProperty("repository_projects")
-    val repositoryProjects: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum? = null,
+    val repositoryProjects:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum? =
+        null,
     @JsonProperty("secret_scanning_alerts")
-    val secretScanningAlerts: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum? = null,
+    val secretScanningAlerts:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum? =
+        null,
     val secrets: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum? = null,
     @JsonProperty("security_events")
-    val securityEvents: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum? = null,
+    val securityEvents: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum? =
+        null,
     @JsonProperty("security_scanning_alert")
-    val securityScanningAlert: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityScanningAlertEnum? = null,
+    val securityScanningAlert:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityScanningAlertEnum? =
+        null,
     @JsonProperty("single_file")
     val singleFile: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSingleFileEnum? = null,
     val statuses: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsStatusesEnum? = null,
     @JsonProperty("vulnerability_alerts")
-    val vulnerabilityAlerts: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsVulnerabilityAlertsEnum? = null,
-    val workflows: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsWorkflowsEnum? = null
+    val vulnerabilityAlerts:
+        WebhookCheckSuiteCompletedCheckSuiteAppPermissionsVulnerabilityAlertsEnum? =
+        null,
+    val workflows: WebhookCheckSuiteCompletedCheckSuiteAppPermissionsWorkflowsEnum? = null,
 ) : SdkResource()
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,35 +154,44 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum private cons
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsActionsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsAdministrationEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,91 +200,115 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum private const
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsChecksEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentReferencesEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum("write")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsContentsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDeploymentsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsDiscussionsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -256,35 +317,44 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum private const
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEmailsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsEnvironmentsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -293,16 +363,19 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum private const
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsIssuesEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -311,16 +384,20 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum private constru
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsKeysEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -329,208 +406,280 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum private cons
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMembersEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum("write")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadataEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("write")
-        @JvmField val ADMIN = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("admin")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum("write")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum(value)
-    }
-}
-
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum &&
-            value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum("read")
         @JvmField
-        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum("write")
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum(
+                "write"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministrationEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooksEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackagesEnum(value)
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlanEnum(value)
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("write")
+        @JvmField
+        val ADMIN =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum("admin")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjectsEnum(value)
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecretsEnum(value)
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum(
+                "read"
+            )
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum(
+                "write"
+            )
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunnersEnum(
+                value
+            )
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum("write")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlockingEnum(value)
+    }
+}
+
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum("write")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackagesEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -539,93 +688,122 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum private constr
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPagesEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequestsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooksEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("write")
-        @JvmField val ADMIN = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("admin")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("write")
+        @JvmField
+        val ADMIN =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryProjectsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum("write")
+        @JvmField
+        val READ =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretScanningAlertsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -634,25 +812,32 @@ class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum private cons
         @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecretsEnum(value)
     }
 }
 
-class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum && value == other.value
+        other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteCompletedCheckSuiteAppPermissionsSecurityEventsEnum(value)
     }
 }

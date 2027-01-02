@@ -23,87 +23,63 @@ import dev.octri.showcase.github.models.ValidationError
 object Interactions {
 
     data class InteractionsGetPullRequestCreationCapForOrgResponse(
-        /**
-         * Whether the pull request creation cap is enabled
-         */
+        /** Whether the pull request creation cap is enabled */
         val enabled: Boolean,
-        /**
-         * The maximum number of open pull requests a user can have at one time
-         */
+        /** The maximum number of open pull requests a user can have at one time */
         @JsonProperty("max_open_pull_requests") val maxOpenPullRequests: Long,
-        /**
-         * Whether draft pull requests count toward the pull request creation cap
-         */
-        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null
+        /** Whether draft pull requests count toward the pull request creation cap */
+        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null,
     ) : SdkResource()
 
     data class InteractionsUpdatePullRequestCreationCapForOrgResponse(
-        /**
-         * Whether the pull request creation cap is enabled
-         */
+        /** Whether the pull request creation cap is enabled */
         val enabled: Boolean,
-        /**
-         * The maximum number of open pull requests a user can have at one time
-         */
+        /** The maximum number of open pull requests a user can have at one time */
         @JsonProperty("max_open_pull_requests") val maxOpenPullRequests: Long,
-        /**
-         * Whether draft pull requests count toward the pull request creation cap
-         */
-        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null
+        /** Whether draft pull requests count toward the pull request creation cap */
+        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null,
     ) : SdkResource()
 
     data class InteractionsGetPullRequestCreationCapForRepoResponse(
-        /**
-         * Whether the pull request creation cap is enabled
-         */
+        /** Whether the pull request creation cap is enabled */
         val enabled: Boolean,
-        /**
-         * The maximum number of open pull requests a user can have at one time
-         */
+        /** The maximum number of open pull requests a user can have at one time */
         @JsonProperty("max_open_pull_requests") val maxOpenPullRequests: Long,
-        /**
-         * Whether draft pull requests count toward the pull request creation cap
-         */
-        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null
+        /** Whether draft pull requests count toward the pull request creation cap */
+        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null,
     ) : SdkResource()
 
     data class InteractionsUpdatePullRequestCreationCapForRepoResponse(
-        /**
-         * Whether the pull request creation cap is enabled
-         */
+        /** Whether the pull request creation cap is enabled */
         val enabled: Boolean,
-        /**
-         * The maximum number of open pull requests a user can have at one time
-         */
+        /** The maximum number of open pull requests a user can have at one time */
         @JsonProperty("max_open_pull_requests") val maxOpenPullRequests: Long,
-        /**
-         * Whether draft pull requests count toward the pull request creation cap
-         */
-        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null
+        /** Whether draft pull requests count toward the pull request creation cap */
+        @JsonProperty("include_drafts") val includeDrafts: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Shows which type of GitHub user can interact with this organization and when the restriction expires. If there is
-     * no restrictions, you will see an empty response.
+     * Shows which type of GitHub user can interact with this organization and when the restriction
+     * expires. If there is no restrictions, you will see an empty response.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun interactionsGetRestrictionsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsGetRestrictionsForOrgResponse {
         return interactionsGetRestrictionsForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [interactionsGetRestrictionsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [interactionsGetRestrictionsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsGetRestrictionsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsGetRestrictionsForOrgResponse> {
         return SdkClient.request<InteractionsGetRestrictionsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -111,20 +87,20 @@ object Interactions {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/interaction-limits",
                 config = clientConfig,
                 operationId = "interactionsGetRestrictionsForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given
-     * organization. You must be an organization owner to set these restrictions. Setting the interaction limit at the
-     * organization level will overwrite any interaction limits that are set for individual repositories owned by the
-     * organization.
+     * Temporarily restricts interactions to a certain type of GitHub user in any public repository
+     * in the given organization. You must be an organization owner to set these restrictions.
+     * Setting the interaction limit at the organization level will overwrite any interaction limits
+     * that are set for individual repositories owned by the organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param limit The type of GitHub user that can comment, open issues, or create
-     *   pull requests while the interaction limit is in effect.
+     * @param limit The type of GitHub user that can comment, open issues, or create pull requests
+     *   while the interaction limit is in effect.
      * @param expiry The duration of the interaction restriction. Default: `one_day`.
      */
     suspend fun interactionsSetRestrictionsForOrg(
@@ -132,57 +108,65 @@ object Interactions {
         org: String,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionLimitResponse {
-        return interactionsSetRestrictionsForOrgWithRawResponse(clientConfig, org, limit, expiry, options).data
+        return interactionsSetRestrictionsForOrgWithRawResponse(
+                clientConfig,
+                org,
+                limit,
+                expiry,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsSetRestrictionsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [interactionsSetRestrictionsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsSetRestrictionsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionLimitResponse> {
         return SdkClient.request<InteractionLimitResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/interaction-limits",
                 config = clientConfig,
-                body = SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
+                body =
+                    SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
                 operationId = "interactionsSetRestrictionsForOrg",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Removes all interaction restrictions from public repositories in the given organization. You must be an
-     * organization owner to remove restrictions.
+     * Removes all interaction restrictions from public repositories in the given organization. You
+     * must be an organization owner to remove restrictions.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun interactionsRemoveRestrictionsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return interactionsRemoveRestrictionsForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [interactionsRemoveRestrictionsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [interactionsRemoveRestrictionsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsRemoveRestrictionsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -191,34 +175,40 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsRemoveRestrictionsForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Gets the pull request creation cap configuration for an organization. The cap limits the total number of open
-     * pull requests a user can have across all public repositories in the organization at one time. Only users with
-     * admin access to the organization can view the cap configuration.
+     * Gets the pull request creation cap configuration for an organization. The cap limits the
+     * total number of open pull requests a user can have across all public repositories in the
+     * organization at one time. Only users with admin access to the organization can view the cap
+     * configuration.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun interactionsGetPullRequestCreationCapForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsGetPullRequestCreationCapForOrgResponse {
-        return interactionsGetPullRequestCreationCapForOrgWithRawResponse(clientConfig, org, options).data
+        return interactionsGetPullRequestCreationCapForOrgWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsGetPullRequestCreationCapForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsGetPullRequestCreationCapForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun interactionsGetPullRequestCreationCapForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsGetPullRequestCreationCapForOrgResponse> {
         return SdkClient.request<InteractionsGetPullRequestCreationCapForOrgResponse>(
             SdkClient.RequestSpec(
@@ -228,26 +218,26 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsGetPullRequestCreationCapForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "405" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "405" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the pull request creation cap for an organization. The cap limits the total number of open pull requests
-     * a user can have across all public repositories in the organization at one time. Only users with admin access to
-     * the organization can configure the cap.
+     * Updates the pull request creation cap for an organization. The cap limits the total number of
+     * open pull requests a user can have across all public repositories in the organization at one
+     * time. Only users with admin access to the organization can configure the cap.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param enabled Whether the pull request creation cap is enabled
-     * @param maxOpenPullRequests The maximum number of open pull requests a user can
-     *   have at one time
-     * @param includeDrafts Whether draft pull requests count toward the pull request
-     *   creation cap
+     * @param maxOpenPullRequests The maximum number of open pull requests a user can have at one
+     *   time
+     * @param includeDrafts Whether draft pull requests count toward the pull request creation cap
      */
     suspend fun interactionsUpdatePullRequestCreationCapForOrg(
         clientConfig: ClientConfig,
@@ -255,21 +245,22 @@ object Interactions {
         enabled: Boolean,
         maxOpenPullRequests: Long? = null,
         includeDrafts: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsUpdatePullRequestCreationCapForOrgResponse {
         return interactionsUpdatePullRequestCreationCapForOrgWithRawResponse(
-            clientConfig,
-            org,
-            enabled,
-            maxOpenPullRequests,
-            includeDrafts,
-            options
-        ).data
+                clientConfig,
+                org,
+                enabled,
+                maxOpenPullRequests,
+                includeDrafts,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsUpdatePullRequestCreationCapForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsUpdatePullRequestCreationCapForOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsUpdatePullRequestCreationCapForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -277,13 +268,13 @@ object Interactions {
         enabled: Boolean,
         maxOpenPullRequests: Long? = null,
         includeDrafts: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsUpdatePullRequestCreationCapForOrgResponse> {
         if (maxOpenPullRequests != null) {
             Validation.validateRange(
                 "max_open_pull_requests",
                 maxOpenPullRequests,
-                Validation.RangeOpts(min = 1.0, max = 1000.0)
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
             )
         }
 
@@ -293,48 +284,52 @@ object Interactions {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/interaction-limits/pulls" +
                     "/creation-cap",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled" to enabled, "max_open_pull_requests" to
-                        SdkClient.omitIfNull(maxOpenPullRequests),
-                        "include_drafts" to SdkClient.omitIfNull(includeDrafts)),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to enabled,
+                        "max_open_pull_requests" to SdkClient.omitIfNull(maxOpenPullRequests),
+                        "include_drafts" to SdkClient.omitIfNull(includeDrafts),
+                    ),
                 operationId = "interactionsUpdatePullRequestCreationCapForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "405" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "405" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are
-     * no restrictions, you will see an empty response.
+     * Shows which type of GitHub user can interact with this repository and when the restriction
+     * expires. If there are no restrictions, you will see an empty response.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun interactionsGetRestrictionsForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsGetRestrictionsForRepoResponse {
-        return interactionsGetRestrictionsForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return interactionsGetRestrictionsForRepoWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [interactionsGetRestrictionsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [interactionsGetRestrictionsForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsGetRestrictionsForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsGetRestrictionsForRepoResponse> {
         return SdkClient.request<InteractionsGetRestrictionsForRepoResponse>(
             SdkClient.RequestSpec(
@@ -343,23 +338,23 @@ object Interactions {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/interaction-limits",
                 config = clientConfig,
                 operationId = "interactionsGetRestrictionsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Temporarily restricts interactions to a certain type of GitHub user within the given repository. You must have
-     * owner or admin access to set these restrictions. If an interaction limit is set for the user or organization that
-     * owns this repository, you will receive a `409 Conflict` response and will not be able to use this endpoint to
-     * change the interaction limit for a single repository.
+     * Temporarily restricts interactions to a certain type of GitHub user within the given
+     * repository. You must have owner or admin access to set these restrictions. If an interaction
+     * limit is set for the user or organization that owns this repository, you will receive a `409
+     * Conflict` response and will not be able to use this endpoint to change the interaction limit
+     * for a single repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param limit The type of GitHub user that can comment, open issues, or create
-     *   pull requests while the interaction limit is in effect.
+     * @param limit The type of GitHub user that can comment, open issues, or create pull requests
+     *   while the interaction limit is in effect.
      * @param expiry The duration of the interaction restriction. Default: `one_day`.
      */
     suspend fun interactionsSetRestrictionsForRepo(
@@ -368,14 +363,22 @@ object Interactions {
         repo: String,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionLimitResponse {
-        return interactionsSetRestrictionsForRepoWithRawResponse(clientConfig, owner, repo, limit, expiry, options).data
+        return interactionsSetRestrictionsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                limit,
+                expiry,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsSetRestrictionsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [interactionsSetRestrictionsForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsSetRestrictionsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -383,7 +386,7 @@ object Interactions {
         repo: String,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionLimitResponse> {
         return SdkClient.request<InteractionLimitResponse>(
             SdkClient.RequestSpec(
@@ -391,42 +394,48 @@ object Interactions {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/interaction-limits",
                 config = clientConfig,
-                body = SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
+                body =
+                    SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
                 operationId = "interactionsSetRestrictionsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Removes all interaction restrictions from the given repository. You must have owner or admin access to remove
-     * restrictions. If the interaction limit is set for the user or organization that owns this repository, you will
-     * receive a `409 Conflict` response and will not be able to use this endpoint to change the interaction limit for a
-     * single repository.
+     * Removes all interaction restrictions from the given repository. You must have owner or admin
+     * access to remove restrictions. If the interaction limit is set for the user or organization
+     * that owns this repository, you will receive a `409 Conflict` response and will not be able to
+     * use this endpoint to change the interaction limit for a single repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun interactionsRemoveRestrictionsForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return interactionsRemoveRestrictionsForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return interactionsRemoveRestrictionsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsRemoveRestrictionsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [interactionsRemoveRestrictionsForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun interactionsRemoveRestrictionsForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -436,39 +445,44 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsRemoveRestrictionsForRepo",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the users that are on the pull request creation cap bypass list for a repository. Users on this list can
-     * create pull requests regardless of any configured pull request creation cap. Only users with maintainer
-     * permissions can view the bypass list.
+     * Lists the users that are on the pull request creation cap bypass list for a repository. Users
+     * on this list can create pull requests regardless of any configured pull request creation cap.
+     * Only users with maintainer permissions can view the bypass list.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun interactionsGetPullRequestBypassListForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return interactionsGetPullRequestBypassListForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return interactionsGetPullRequestBypassListForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsGetPullRequestBypassListForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsGetPullRequestBypassListForRepo], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun interactionsGetPullRequestBypassListForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -479,21 +493,20 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsGetPullRequestBypassListForRepo",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Adds users to the pull request creation cap bypass list for a repository. Users on this list can create pull
-     * requests regardless of any configured pull request creation cap. Only users with maintainer permissions can
-     * modify the bypass list. You can add a maximum of 100 users per request. The bypass list can only hold a maximum
-     * of 100 users.
+     * Adds users to the pull request creation cap bypass list for a repository. Users on this list
+     * can create pull requests regardless of any configured pull request creation cap. Only users
+     * with maintainer permissions can modify the bypass list. You can add a maximum of 100 users
+     * per request. The bypass list can only hold a maximum of 100 users.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param users A list of user logins to add or remove from the bypass list.
      */
     suspend fun interactionsSetPullRequestBypassListForRepo(
@@ -501,27 +514,28 @@ object Interactions {
         owner: String,
         repo: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return interactionsSetPullRequestBypassListForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            users,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                users,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsSetPullRequestBypassListForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsSetPullRequestBypassListForRepo], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun interactionsSetPullRequestBypassListForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -534,24 +548,24 @@ object Interactions {
                 operationId = "interactionsSetPullRequestBypassListForRepo",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes users from the pull request creation cap bypass list for a repository. Removed users will be subject to
-     * any configured pull request creation cap. Only users with maintainer permissions can modify the bypass list. You
-     * can remove a maximum of 100 users per request.
+     * Removes users from the pull request creation cap bypass list for a repository. Removed users
+     * will be subject to any configured pull request creation cap. Only users with maintainer
+     * permissions can modify the bypass list. You can remove a maximum of 100 users per request.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param users A list of user logins to add or remove from the bypass list.
      */
     suspend fun interactionsRemovePullRequestBypassListForRepo(
@@ -559,27 +573,28 @@ object Interactions {
         owner: String,
         repo: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return interactionsRemovePullRequestBypassListForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            users,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                users,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsRemovePullRequestBypassListForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsRemovePullRequestBypassListForRepo], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsRemovePullRequestBypassListForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -592,43 +607,49 @@ object Interactions {
                 operationId = "interactionsRemovePullRequestBypassListForRepo",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets the pull request creation cap configuration for a repository. The cap limits the number of open pull
-     * requests a user can have at one time. Only users with admin access to the repository can view the cap
-     * configuration.
+     * Gets the pull request creation cap configuration for a repository. The cap limits the number
+     * of open pull requests a user can have at one time. Only users with admin access to the
+     * repository can view the cap configuration.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun interactionsGetPullRequestCreationCapForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsGetPullRequestCreationCapForRepoResponse {
-        return interactionsGetPullRequestCreationCapForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return interactionsGetPullRequestCreationCapForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsGetPullRequestCreationCapForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsGetPullRequestCreationCapForRepo], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun interactionsGetPullRequestCreationCapForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsGetPullRequestCreationCapForRepoResponse> {
         return SdkClient.request<InteractionsGetPullRequestCreationCapForRepoResponse>(
             SdkClient.RequestSpec(
@@ -639,28 +660,28 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsGetPullRequestCreationCapForRepo",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "405" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "405" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the pull request creation cap for a repository. The cap limits the number of open pull requests a user
-     * can have at one time. Only users with admin access to the repository can configure the cap.
+     * Updates the pull request creation cap for a repository. The cap limits the number of open
+     * pull requests a user can have at one time. Only users with admin access to the repository can
+     * configure the cap.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param enabled Whether the pull request creation cap is enabled
-     * @param maxOpenPullRequests The maximum number of open pull requests a user can
-     *   have at one time
-     * @param includeDrafts Whether draft pull requests count toward the pull request
-     *   creation cap
+     * @param maxOpenPullRequests The maximum number of open pull requests a user can have at one
+     *   time
+     * @param includeDrafts Whether draft pull requests count toward the pull request creation cap
      */
     suspend fun interactionsUpdatePullRequestCreationCapForRepo(
         clientConfig: ClientConfig,
@@ -669,22 +690,23 @@ object Interactions {
         enabled: Boolean,
         maxOpenPullRequests: Long? = null,
         includeDrafts: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsUpdatePullRequestCreationCapForRepoResponse {
         return interactionsUpdatePullRequestCreationCapForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            enabled,
-            maxOpenPullRequests,
-            includeDrafts,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                enabled,
+                maxOpenPullRequests,
+                includeDrafts,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsUpdatePullRequestCreationCapForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsUpdatePullRequestCreationCapForRepo], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsUpdatePullRequestCreationCapForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -693,13 +715,13 @@ object Interactions {
         enabled: Boolean,
         maxOpenPullRequests: Long? = null,
         includeDrafts: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsUpdatePullRequestCreationCapForRepoResponse> {
         if (maxOpenPullRequests != null) {
             Validation.validateRange(
                 "max_open_pull_requests",
                 maxOpenPullRequests,
-                Validation.RangeOpts(min = 1.0, max = 1000.0)
+                Validation.RangeOpts(min = 1.0, max = 1000.0),
             )
         }
 
@@ -710,38 +732,44 @@ object Interactions {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/interaction-limits/pulls" +
                     "/creation-cap",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled" to enabled, "max_open_pull_requests" to
-                        SdkClient.omitIfNull(maxOpenPullRequests),
-                        "include_drafts" to SdkClient.omitIfNull(includeDrafts)),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to enabled,
+                        "max_open_pull_requests" to SdkClient.omitIfNull(maxOpenPullRequests),
+                        "include_drafts" to SdkClient.omitIfNull(includeDrafts),
+                    ),
                 operationId = "interactionsUpdatePullRequestCreationCapForRepo",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "405" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "405" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
+     * Shows which type of GitHub user can interact with your public repositories and when the
+     * restriction expires.
      */
     suspend fun interactionsGetRestrictionsForAuthenticatedUser(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionsGetRestrictionsForAuthenticatedUserResponse {
-        return interactionsGetRestrictionsForAuthenticatedUserWithRawResponse(clientConfig, options).data
+        return interactionsGetRestrictionsForAuthenticatedUserWithRawResponse(clientConfig, options)
+            .data
     }
 
     /**
-     * [interactionsGetRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsGetRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsGetRestrictionsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionsGetRestrictionsForAuthenticatedUserResponse> {
         return SdkClient.request<InteractionsGetRestrictionsForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
@@ -749,69 +777,78 @@ object Interactions {
                 "/user/interaction-limits",
                 config = clientConfig,
                 operationId = "interactionsGetRestrictionsForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the
-     * interaction limit at the user level will overwrite any interaction limits that are set for individual
-     * repositories owned by the user.
+     * Temporarily restricts which type of GitHub user can interact with your public repositories.
+     * Setting the interaction limit at the user level will overwrite any interaction limits that
+     * are set for individual repositories owned by the user.
      *
-     * @param limit The type of GitHub user that can comment, open issues, or create
-     *   pull requests while the interaction limit is in effect.
+     * @param limit The type of GitHub user that can comment, open issues, or create pull requests
+     *   while the interaction limit is in effect.
      * @param expiry The duration of the interaction restriction. Default: `one_day`.
      */
     suspend fun interactionsSetRestrictionsForAuthenticatedUser(
         clientConfig: ClientConfig,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InteractionLimitResponse {
-        return interactionsSetRestrictionsForAuthenticatedUserWithRawResponse(clientConfig, limit, expiry, options).data
+        return interactionsSetRestrictionsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                limit,
+                expiry,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsSetRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsSetRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsSetRestrictionsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InteractionLimitResponse> {
         return SdkClient.request<InteractionLimitResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/user/interaction-limits",
                 config = clientConfig,
-                body = SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
+                body =
+                    SdkClient.bodyMap("limit" to limit, "expiry" to SdkClient.omitIfNull(expiry)),
                 operationId = "interactionsSetRestrictionsForAuthenticatedUser",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
-    /**
-     * Removes any interaction restrictions from your public repositories.
-     */
+    /** Removes any interaction restrictions from your public repositories. */
     suspend fun interactionsRemoveRestrictionsForAuthenticatedUser(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return interactionsRemoveRestrictionsForAuthenticatedUserWithRawResponse(clientConfig, options).data
+        return interactionsRemoveRestrictionsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                options,
+            )
+            .data
     }
 
     /**
-     * [interactionsRemoveRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [interactionsRemoveRestrictionsForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun interactionsRemoveRestrictionsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -820,9 +857,8 @@ object Interactions {
                 config = clientConfig,
                 operationId = "interactionsRemoveRestrictionsForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

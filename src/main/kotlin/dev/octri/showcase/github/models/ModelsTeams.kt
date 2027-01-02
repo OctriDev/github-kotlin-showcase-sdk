@@ -12,29 +12,19 @@ import java.time.OffsetDateTime
 
 typealias LdapDn = String
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class TeamFull(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the team
-     */
+    /** URL for the team */
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val slug: String,
     @get:JsonInclude val description: String?,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String,
     @JsonProperty("members_url") val membersUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
@@ -42,48 +32,31 @@ data class TeamFull(
     @JsonProperty("repos_count") val reposCount: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Team Organization
-     */
+    /** Team Organization */
     val organization: TeamOrganization,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: TeamFullTypeEnum,
-    /**
-     * The level of privacy this team should have
-     */
+    /** The level of privacy this team should have */
     val privacy: TeamFullPrivacyEnum? = null,
-    /**
-     * The notification setting the team has set
-     */
-    @JsonProperty("notification_setting") val notificationSetting: TeamFullNotificationSettingEnum? = null,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** The notification setting the team has set */
+    @JsonProperty("notification_setting")
+    val notificationSetting: TeamFullNotificationSettingEnum? = null,
+    /** Groups of organization members that gives permissions on specified repositories. */
     val parent: NullableTeamSimple? = null,
-    /**
-     * The distinguished name (DN) of the LDAP entry to map to a team.
-     */
+    /** The distinguished name (DN) of the LDAP entry to map to a team. */
     @JsonProperty("ldap_dn") val ldapDn: LdapDn? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
 ) : SdkResource()
 
-/**
- * The ownership type of the team
- */
-class TeamFullTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The ownership type of the team */
+class TeamFullTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamFullTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,18 +65,17 @@ class TeamFullTypeEnum private constructor(
         @JvmField val ORGANIZATION = TeamFullTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamFullTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamFullTypeEnum(value)
     }
 }
 
-/**
- * The level of privacy this team should have
- */
-class TeamFullPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of privacy this team should have */
+class TeamFullPrivacyEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamFullPrivacyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,33 +84,36 @@ class TeamFullPrivacyEnum private constructor(
         @JvmField val SECRET = TeamFullPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamFullPrivacyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamFullPrivacyEnum(value)
     }
 }
 
-/**
- * The notification setting the team has set
- */
-class TeamFullNotificationSettingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamFullNotificationSettingEnum && value == other.value
+/** The notification setting the team has set */
+class TeamFullNotificationSettingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamFullNotificationSettingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTIFICATIONS_ENABLED = TeamFullNotificationSettingEnum("notifications_enabled")
-        @JvmField val NOTIFICATIONS_DISABLED = TeamFullNotificationSettingEnum("notifications_disabled")
+        @JvmField
+        val NOTIFICATIONS_ENABLED = TeamFullNotificationSettingEnum("notifications_enabled")
+        @JvmField
+        val NOTIFICATIONS_DISABLED = TeamFullNotificationSettingEnum("notifications_disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamFullNotificationSettingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamFullNotificationSettingEnum(value)
     }
 }
 
 /**
- * A user that is a member of a team, including their role on the team and whether the membership is inherited from a
- * child team.
+ * A user that is a member of a team, including their role on the team and whether the membership is
+ * inherited from a child team.
  */
 data class TeamMember(
     val login: String,
@@ -164,27 +139,28 @@ data class TeamMember(
     @JsonProperty("starred_at") val starredAt: String? = null,
     @JsonProperty("user_view_type") val userViewType: String? = null,
     /**
-     * The member's role on the team. Only present on the `List team members` endpoint, and only when the feature is
-     * enabled for the organization.
+     * The member's role on the team. Only present on the `List team members` endpoint, and only
+     * when the feature is enabled for the organization.
      */
     val role: TeamMemberRoleEnum? = null,
     /**
-     * Whether the user is a member of the team only through a child team. `true` means the membership is inherited from
-     * a child team; `false` means the user is a direct (immediate) member of the team. Only present on the `List team
-     * members` endpoint, and only when the feature is enabled for the organization.
+     * Whether the user is a member of the team only through a child team. `true` means the
+     * membership is inherited from a child team; `false` means the user is a direct (immediate)
+     * member of the team. Only present on the `List team members` endpoint, and only when the
+     * feature is enabled for the organization.
      */
-    val inherited: Boolean? = null
+    val inherited: Boolean? = null,
 ) : SdkResource()
 
 /**
- * The member's role on the team. Only present on the `List team members` endpoint, and only when the feature is enabled
- * for the organization.
+ * The member's role on the team. Only present on the `List team members` endpoint, and only when
+ * the feature is enabled for the organization.
  */
-class TeamMemberRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamMemberRoleEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamMemberRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,33 +169,27 @@ class TeamMemberRoleEnum private constructor(
         @JvmField val MAINTAINER = TeamMemberRoleEnum("maintainer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMemberRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMemberRoleEnum(value)
     }
 }
 
-/**
- * Team Membership
- */
+/** Team Membership */
 data class TeamMembership(
     val url: String,
-    /**
-     * The role of the user in the team.
-     */
+    /** The role of the user in the team. */
     val role: TeamMembershipRoleEnum,
-    /**
-     * The state of the user's membership in the team.
-     */
-    val state: TeamMembershipStateEnum
+    /** The state of the user's membership in the team. */
+    val state: TeamMembershipStateEnum,
 ) : SdkResource()
 
-/**
- * The role of the user in the team.
- */
-class TeamMembershipRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipRoleEnum && value == other.value
+/** The role of the user in the team. */
+class TeamMembershipRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -228,18 +198,18 @@ class TeamMembershipRoleEnum private constructor(
         @JvmField val MAINTAINER = TeamMembershipRoleEnum("maintainer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipRoleEnum(value)
     }
 }
 
-/**
- * The state of the user's membership in the team.
- */
-class TeamMembershipStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamMembershipStateEnum && value == other.value
+/** The state of the user's membership in the team. */
+class TeamMembershipStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamMembershipStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -248,7 +218,8 @@ class TeamMembershipStateEnum private constructor(
         @JvmField val PENDING = TeamMembershipStateEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamMembershipStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamMembershipStateEnum(value)
     }
 }
 
@@ -257,12 +228,10 @@ data class TeamOrganizationPlan(
     val space: Long,
     @JsonProperty("private_repos") val privateRepos: Long,
     @JsonProperty("filled_seats") val filledSeats: Long? = null,
-    val seats: Long? = null
+    val seats: Long? = null,
 ) : SdkResource()
 
-/**
- * Team Organization
- */
+/** Team Organization */
 class TeamOrganization(
     val login: String,
     val id: Long,
@@ -302,17 +271,26 @@ class TeamOrganization(
     @JsonProperty("billing_email") val billingEmail: String? = null,
     val plan: TeamOrganizationPlan? = null,
     @JsonProperty("default_repository_permission") val defaultRepositoryPermission: String? = null,
-    @JsonProperty("members_can_create_repositories") val membersCanCreateRepositories: Boolean? = null,
-    @JsonProperty("two_factor_requirement_enabled") val twoFactorRequirementEnabled: Boolean? = null,
-    @JsonProperty("members_allowed_repository_creation_type") val membersAllowedRepositoryCreationType: String? = null,
-    @JsonProperty("members_can_create_public_repositories") val membersCanCreatePublicRepositories: Boolean? = null,
-    @JsonProperty("members_can_create_private_repositories") val membersCanCreatePrivateRepositories: Boolean? = null,
-    @JsonProperty("members_can_create_internal_repositories") val membersCanCreateInternalRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_repositories")
+    val membersCanCreateRepositories: Boolean? = null,
+    @JsonProperty("two_factor_requirement_enabled")
+    val twoFactorRequirementEnabled: Boolean? = null,
+    @JsonProperty("members_allowed_repository_creation_type")
+    val membersAllowedRepositoryCreationType: String? = null,
+    @JsonProperty("members_can_create_public_repositories")
+    val membersCanCreatePublicRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_private_repositories")
+    val membersCanCreatePrivateRepositories: Boolean? = null,
+    @JsonProperty("members_can_create_internal_repositories")
+    val membersCanCreateInternalRepositories: Boolean? = null,
     @JsonProperty("members_can_create_pages") val membersCanCreatePages: Boolean? = null,
-    @JsonProperty("members_can_create_public_pages") val membersCanCreatePublicPages: Boolean? = null,
-    @JsonProperty("members_can_create_private_pages") val membersCanCreatePrivatePages: Boolean? = null,
-    @JsonProperty("members_can_fork_private_repositories") val membersCanForkPrivateRepositories: Boolean? = null,
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    @JsonProperty("members_can_create_public_pages")
+    val membersCanCreatePublicPages: Boolean? = null,
+    @JsonProperty("members_can_create_private_pages")
+    val membersCanCreatePrivatePages: Boolean? = null,
+    @JsonProperty("members_can_fork_private_repositories")
+    val membersCanForkPrivateRepositories: Boolean? = null,
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
 data class TeamRepositoryPermissions(
@@ -320,35 +298,23 @@ data class TeamRepositoryPermissions(
     val pull: Boolean,
     val push: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A team's access to a repository.
- */
+/** A team's access to a repository. */
 class TeamRepository(
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * License Simple
-     */
+    /** License Simple */
     @get:JsonInclude val license: NullableLicenseSimple?,
     val forks: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val owner: NullableSimpleUser?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
     @get:JsonInclude val description: String?,
@@ -401,35 +367,21 @@ class TeamRepository(
     @JsonProperty("stargazers_count") val stargazersCount: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
     val size: Long,
-    /**
-     * The default branch of the repository.
-     */
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
-    /**
-     * Returns whether or not this repository disabled.
-     */
+    /** Returns whether or not this repository disabled. */
     val disabled: Boolean,
     @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
@@ -438,45 +390,27 @@ class TeamRepository(
     val watchers: Long,
     val permissions: TeamRepositoryPermissions? = null,
     @JsonProperty("role_name") val roleName: String? = null,
-    /**
-     * Whether this repository acts as a template that can be used to generate new repositories.
-     */
+    /** Whether this repository acts as a template that can be used to generate new repositories. */
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     val topics: List<String>? = null,
-    /**
-     * The repository visibility: public, private, or internal.
-     */
+    /** The repository visibility: public, private, or internal. */
     val visibility: String? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
     @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
-    /**
-     * Whether to allow Auto-merge to be used on pull requests.
-     */
+    /** Whether to allow Auto-merge to be used on pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow forking this repo
-     */
+    /** Whether to allow forking this repo */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
+    /** Whether to require contributors to sign off on web-based commits */
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     @JsonProperty("subscribers_count") val subscribersCount: Long? = null,
     @JsonProperty("network_count") val networkCount: Long? = null,
-    @JsonProperty("master_branch") val masterBranch: String? = null
+    @JsonProperty("master_branch") val masterBranch: String? = null,
 ) : SdkResource()

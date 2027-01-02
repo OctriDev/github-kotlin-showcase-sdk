@@ -15,29 +15,35 @@ import dev.octri.showcase.github.models.OidcCustomSub
 object Oidc {
 
     /**
-     * Lists the repository custom properties that are included in the OIDC token for repository actions in an
-     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
-     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To
-     * use this API, you must use an OAuth app token or a personal access token (classic).
+     * Lists the repository custom properties that are included in the OIDC token for repository
+     * actions in an enterprise. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
      */
     suspend fun oidcListOidcCustomPropertyInclusionsForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OidcCustomPropertyInclusion> {
-        return oidcListOidcCustomPropertyInclusionsForEnterpriseWithRawResponse(clientConfig, enterprise, options).data
+        return oidcListOidcCustomPropertyInclusionsForEnterpriseWithRawResponse(
+                clientConfig,
+                enterprise,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcListOidcCustomPropertyInclusionsForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [oidcListOidcCustomPropertyInclusionsForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun oidcListOidcCustomPropertyInclusionsForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OidcCustomPropertyInclusion>> {
         return SdkClient.request<List<OidcCustomPropertyInclusion>>(
             SdkClient.RequestSpec(
@@ -47,44 +53,45 @@ object Oidc {
                 config = clientConfig,
                 operationId = "oidcListOidcCustomPropertyInclusionsForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. >
-     * \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
-     * you must use an OAuth app token or a personal access token (classic).
+     * Adds a repository custom property to be included in the OIDC token for repository actions in
+     * an enterprise. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param customPropertyName The name of the custom property to include in the
-     *   OIDC token
+     * @param customPropertyName The name of the custom property to include in the OIDC token
      */
     suspend fun oidcCreateOidcCustomPropertyInclusionForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OidcCustomPropertyInclusion {
         return oidcCreateOidcCustomPropertyInclusionForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcCreateOidcCustomPropertyInclusionForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [oidcCreateOidcCustomPropertyInclusionForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun oidcCreateOidcCustomPropertyInclusionForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OidcCustomPropertyInclusion> {
         return SdkClient.request<OidcCustomPropertyInclusion>(
             SdkClient.RequestSpec(
@@ -95,44 +102,45 @@ object Oidc {
                 body = SdkClient.bodyMap("custom_property_name" to customPropertyName),
                 operationId = "oidcCreateOidcCustomPropertyInclusionForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Removes a repository custom property from being included in the OIDC token for repository actions in an
-     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
-     * endpoint. > \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To
-     * use this API, you must use an OAuth app token or a personal access token (classic).
+     * Removes a repository custom property from being included in the OIDC token for repository
+     * actions in an enterprise. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:enterprise` scope to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param customPropertyName The name of the custom property to remove from OIDC
-     *   token inclusion
+     * @param customPropertyName The name of the custom property to remove from OIDC token inclusion
      */
     suspend fun oidcDeleteOidcCustomPropertyInclusionForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return oidcDeleteOidcCustomPropertyInclusionForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcDeleteOidcCustomPropertyInclusionForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [oidcDeleteOidcCustomPropertyInclusionForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun oidcDeleteOidcCustomPropertyInclusionForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -144,34 +152,35 @@ object Oidc {
                 operationId = "oidcDeleteOidcCustomPropertyInclusionForEnterprise",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the repository custom properties that are included in the OIDC token for repository actions in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
-     * endpoint.
+     * Lists the repository custom properties that are included in the OIDC token for repository
+     * actions in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun oidcListOidcCustomPropertyInclusionsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OidcCustomPropertyInclusion> {
-        return oidcListOidcCustomPropertyInclusionsForOrgWithRawResponse(clientConfig, org, options).data
+        return oidcListOidcCustomPropertyInclusionsForOrgWithRawResponse(clientConfig, org, options)
+            .data
     }
 
     /**
-     * [oidcListOidcCustomPropertyInclusionsForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [oidcListOidcCustomPropertyInclusionsForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun oidcListOidcCustomPropertyInclusionsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OidcCustomPropertyInclusion>> {
         return SdkClient.request<List<OidcCustomPropertyInclusion>>(
             SdkClient.RequestSpec(
@@ -181,42 +190,43 @@ object Oidc {
                 config = clientConfig,
                 operationId = "oidcListOidcCustomPropertyInclusionsForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Adds a repository custom property to be included in the OIDC token for repository actions in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository custom property to be included in the OIDC token for repository actions in
+     * an organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param customPropertyName The name of the custom property to include in the
-     *   OIDC token
+     * @param customPropertyName The name of the custom property to include in the OIDC token
      */
     suspend fun oidcCreateOidcCustomPropertyInclusionForOrg(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OidcCustomPropertyInclusion {
         return oidcCreateOidcCustomPropertyInclusionForOrgWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcCreateOidcCustomPropertyInclusionForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [oidcCreateOidcCustomPropertyInclusionForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun oidcCreateOidcCustomPropertyInclusionForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OidcCustomPropertyInclusion> {
         return SdkClient.request<OidcCustomPropertyInclusion>(
             SdkClient.RequestSpec(
@@ -227,43 +237,43 @@ object Oidc {
                 body = SdkClient.bodyMap("custom_property_name" to customPropertyName),
                 operationId = "oidcCreateOidcCustomPropertyInclusionForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Removes a repository custom property from being included in the OIDC token for repository actions in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Removes a repository custom property from being included in the OIDC token for repository
+     * actions in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param customPropertyName The name of the custom property to remove from OIDC
-     *   token inclusion
+     * @param customPropertyName The name of the custom property to remove from OIDC token inclusion
      */
     suspend fun oidcDeleteOidcCustomPropertyInclusionForOrg(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return oidcDeleteOidcCustomPropertyInclusionForOrgWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcDeleteOidcCustomPropertyInclusionForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [oidcDeleteOidcCustomPropertyInclusionForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun oidcDeleteOidcCustomPropertyInclusionForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -275,33 +285,33 @@ object Oidc {
                 operationId = "oidcDeleteOidcCustomPropertyInclusionForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and personal access
-     * tokens (classic) need the `read:org` scope to use this endpoint.
+     * Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens
+     * and personal access tokens (classic) need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun oidcGetOidcCustomSubTemplateForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OidcCustomSub {
         return oidcGetOidcCustomSubTemplateForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [oidcGetOidcCustomSubTemplateForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [oidcGetOidcCustomSubTemplateForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun oidcGetOidcCustomSubTemplateForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OidcCustomSub> {
         return SdkClient.request<OidcCustomSub>(
             SdkClient.RequestSpec(
@@ -310,48 +320,50 @@ object Oidc {
                     "/customization/sub",
                 config = clientConfig,
                 operationId = "oidcGetOidcCustomSubTemplateForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Creates or updates the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and
-     * personal access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Creates or updates the customization template for an OpenID Connect (OIDC) subject claim.
+     * OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param includeClaimKeys Array of unique strings. Each claim key can only
-     *   contain alphanumeric characters and underscores.
-     * @param useImmutableSubject Whether to opt in to the immutable OIDC subject
-     *   claim format for the organization. When `true`, new OIDC tokens will use a
-     *   stable, repository-ID-based `sub` claim instead of the name-based format.
+     * @param includeClaimKeys Array of unique strings. Each claim key can only contain alphanumeric
+     *   characters and underscores.
+     * @param useImmutableSubject Whether to opt in to the immutable OIDC subject claim format for
+     *   the organization. When `true`, new OIDC tokens will use a stable, repository-ID-based `sub`
+     *   claim instead of the name-based format.
      */
     suspend fun oidcUpdateOidcCustomSubTemplateForOrg(
         clientConfig: ClientConfig,
         org: String,
         includeClaimKeys: List<String>? = null,
         useImmutableSubject: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return oidcUpdateOidcCustomSubTemplateForOrgWithRawResponse(
-            clientConfig,
-            org,
-            includeClaimKeys,
-            useImmutableSubject,
-            options
-        ).data
+                clientConfig,
+                org,
+                includeClaimKeys,
+                useImmutableSubject,
+                options,
+            )
+            .data
     }
 
     /**
-     * [oidcUpdateOidcCustomSubTemplateForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [oidcUpdateOidcCustomSubTemplateForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun oidcUpdateOidcCustomSubTemplateForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         includeClaimKeys: List<String>? = null,
         useImmutableSubject: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -359,14 +371,15 @@ object Oidc {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/oidc" +
                     "/customization/sub",
                 config = clientConfig,
-                body = SdkClient.bodyMap("include_claim_keys" to
-                        SdkClient.omitIfNull(includeClaimKeys), "use_immutable_subject" to
-                        SdkClient.omitIfNull(useImmutableSubject)),
+                body =
+                    SdkClient.bodyMap(
+                        "include_claim_keys" to SdkClient.omitIfNull(includeClaimKeys),
+                        "use_immutable_subject" to SdkClient.omitIfNull(useImmutableSubject),
+                    ),
                 operationId = "oidcUpdateOidcCustomSubTemplateForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
-
 }

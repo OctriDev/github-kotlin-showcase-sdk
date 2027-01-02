@@ -20,41 +20,45 @@ import kotlinx.coroutines.flow.Flow
 
 object Packages {
     /**
-     * Lists all packages that are in a specific organization, are readable by the requesting user, and that encountered
-     * a conflict during a Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific organization, are readable by the requesting user,
+     * and that encountered a conflict during a Docker migration. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingPackagesForOrganizationOperation.packagesListDockerMigrationConflictingPackagesForOrganization(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingPackagesForOrganizationOperation
+            .packagesListDockerMigrationConflictingPackagesForOrganization(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Lists all packages that are in a specific organization, are readable by the requesting user, and that encountered
-     * a conflict during a Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific organization, are readable by the requesting user,
+     * and that encountered a conflict during a Docker migration. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingPackagesForOrganizationOperation.packagesListDockerMigrationConflictingPackagesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingPackagesForOrganizationOperation
+            .packagesListDockerMigrationConflictingPackagesForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Lists packages in an organization readable by the user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists packages in an organization readable by the user. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesListPackagesForOrganization(
@@ -64,22 +68,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation.packagesListPackagesForOrganization(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation
+            .packagesListPackagesForOrganization(
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists packages in an organization readable by the user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists packages in an organization readable by the user. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesListPackagesForOrganizationWithRawResponse(
@@ -89,22 +94,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation.packagesListPackagesForOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation
+            .packagesListPackagesForOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists packages in an organization readable by the user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Iterates through all pages: Lists packages in an organization readable by the user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesListPackagesForOrganizationPaginated(
@@ -114,22 +120,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation.packagesListPackagesForOrganizationPaginated(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation
+            .packagesListPackagesForOrganizationPaginated(
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists packages in an organization readable by the user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists packages in an organization readable by the user. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesListPackagesForOrganizationPages(
@@ -139,22 +146,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Package>, Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation.packagesListPackagesForOrganizationPages(
-            clientConfig,
-            org,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForOrganizationOperation
+            .packagesListPackagesForOrganizationPages(
+                clientConfig,
+                org,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Gets a specific package in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package in an organization. OAuth app tokens and personal access tokens
+     * (classic) need the `read:packages` scope to use this endpoint. For more information, see
+     * "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageForOrganization(
@@ -162,20 +170,21 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package =
-        dev.octri.showcase.github.methods.PackagesGetPackageForOrganizationOperation.packagesGetPackageForOrganization(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForOrganizationOperation
+            .packagesGetPackageForOrganization(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
 
     /**
-     * Gets a specific package in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package in an organization. OAuth app tokens and personal access tokens
+     * (classic) need the `read:packages` scope to use this endpoint. For more information, see
+     * "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageForOrganizationWithRawResponse(
@@ -183,26 +192,29 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> =
-        dev.octri.showcase.github.methods.PackagesGetPackageForOrganizationOperation.packagesGetPackageForOrganizationWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForOrganizationOperation
+            .packagesGetPackageForOrganizationWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
 
     /**
-     * Deletes an entire package in an organization. You cannot delete a public package if any version of the package
-     * has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
+     * Deletes an entire package in an organization. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. The authenticated user must have admin permissions in the
+     * organization to use this endpoint. If the `package_type` belongs to a GitHub Packages
+     * registry that supports granular permissions, the authenticated user must also have admin
+     * permissions to the package. For the list of these registries, see "[About permissions for
      * GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForOrg(
@@ -210,26 +222,29 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForOrgOperation.packagesDeletePackageForOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForOrgOperation
+            .packagesDeletePackageForOrg(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
 
     /**
-     * Deletes an entire package in an organization. You cannot delete a public package if any version of the package
-     * has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
+     * Deletes an entire package in an organization. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. The authenticated user must have admin permissions in the
+     * organization to use this endpoint. If the `package_type` belongs to a GitHub Packages
+     * registry that supports granular permissions, the authenticated user must also have admin
+     * permissions to the package. For the list of these registries, see "[About permissions for
      * GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForOrgWithRawResponse(
@@ -237,31 +252,34 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForOrgOperation.packagesDeletePackageForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForOrgOperation
+            .packagesDeletePackageForOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                options,
+            )
 
     /**
-     * Restores an entire package in an organization.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores an entire package in an organization. You can restore a deleted package under the
+     * following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. The authenticated user must have admin
+     *   permissions in the organization to use this endpoint. If the `package_type` belongs to a
+     *   GitHub Packages registry that supports granular permissions, the authenticated user must
+     *   also have admin permissions to the package. For the list of these registries, see "[About
+     *   permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForOrg(
         clientConfig: ClientConfig,
@@ -269,32 +287,35 @@ object Packages {
         packageName: String,
         org: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForOrgOperation.packagesRestorePackageForOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForOrgOperation
+            .packagesRestorePackageForOrg(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                token,
+                options,
+            )
 
     /**
-     * Restores an entire package in an organization.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores an entire package in an organization. You can restore a deleted package under the
+     * following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. The authenticated user must have admin
+     *   permissions in the organization to use this endpoint. If the `package_type` belongs to a
+     *   GitHub Packages registry that supports granular permissions, the authenticated user must
+     *   also have admin permissions to the package. For the list of these registries, see "[About
+     *   permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -302,21 +323,22 @@ object Packages {
         packageName: String,
         org: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForOrgOperation.packagesRestorePackageForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForOrgOperation
+            .packagesRestorePackageForOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                token,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists package versions for a package owned by an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more
+     * information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByOrg(
@@ -327,23 +349,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation.packagesGetAllPackageVersionsForPackageOwnedByOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByOrg(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists package versions for a package owned by an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more
+     * information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetAllPackageVersionsForPackageOwnedByOrgWithRawResponse(
@@ -354,23 +377,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation.packagesGetAllPackageVersionsForPackageOwnedByOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists package versions for a package owned by an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use
+     * this endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
@@ -381,23 +405,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation.packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists package versions for a package owned by an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `read:packages` scope to use this endpoint. For more
+     * information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
@@ -408,23 +433,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation.packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByOrgOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Gets a specific package version in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version in an organization. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForOrganization(
@@ -433,21 +459,22 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForOrganizationOperation.packagesGetPackageVersionForOrganization(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForOrganizationOperation
+            .packagesGetPackageVersionForOrganization(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Gets a specific package version in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version in an organization. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForOrganizationWithRawResponse(
@@ -456,28 +483,30 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForOrganizationOperation.packagesGetPackageVersionForOrganizationWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForOrganizationOperation
+            .packagesGetPackageVersionForOrganizationWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Deletes a specific package version in an organization. If the package is public and the package version has more
-     * than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes a specific package version in an organization. If the package is public and the
+     * package version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. The authenticated user must have
+     * admin permissions in the organization to use this endpoint. If the `package_type` belongs to
+     * a GitHub Packages registry that supports granular permissions, the authenticated user must
+     * also have admin permissions to the package. For the list of these registries, see "[About
+     * permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForOrg(
@@ -486,28 +515,30 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForOrgOperation.packagesDeletePackageVersionForOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForOrgOperation
+            .packagesDeletePackageVersionForOrg(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Deletes a specific package version in an organization. If the package is public and the package version has more
-     * than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes a specific package version in an organization. If the package is public and the
+     * package version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. The authenticated user must have
+     * admin permissions in the organization to use this endpoint. If the `package_type` belongs to
+     * a GitHub Packages registry that supports granular permissions, the authenticated user must
+     * also have admin permissions to the package. For the list of these registries, see "[About
+     * permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForOrgWithRawResponse(
@@ -516,32 +547,35 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForOrgOperation.packagesDeletePackageVersionForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForOrgOperation
+            .packagesDeletePackageVersionForOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a specific package version in an organization.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a specific package version in an organization. You can restore a deleted package
+     * under the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. The authenticated user must have admin
+     *   permissions in the organization to use this endpoint. If the `package_type` belongs to a
+     *   GitHub Packages registry that supports granular permissions, the authenticated user must
+     *   also have admin permissions to the package. For the list of these registries, see "[About
+     *   permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForOrg(
         clientConfig: ClientConfig,
@@ -549,32 +583,35 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForOrgOperation.packagesRestorePackageVersionForOrg(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForOrgOperation
+            .packagesRestorePackageVersionForOrg(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a specific package version in an organization.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * The authenticated user must have admin permissions in the organization to use this endpoint. If the
-     * `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
-     * must also have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a specific package version in an organization. You can restore a deleted package
+     * under the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. The authenticated user must have admin
+     *   permissions in the organization to use this endpoint. If the `package_type` belongs to a
+     *   GitHub Packages registry that supports granular permissions, the authenticated user must
+     *   also have admin permissions to the package. For the list of these registries, see "[About
+     *   permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -582,48 +619,53 @@ object Packages {
         packageName: String,
         org: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForOrgOperation.packagesRestorePackageVersionForOrgWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            org,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForOrgOperation
+            .packagesRestorePackageVersionForOrgWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                org,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
-     * conflict during a Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are owned by the authenticated user within the user's namespace, and
+     * that encountered a conflict during a Docker migration. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingForAuthenticatedUserOperation.packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingForAuthenticatedUserOperation
+            .packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
-     * conflict during a Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are owned by the authenticated user within the user's namespace, and
+     * that encountered a conflict during a Docker migration. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingForAuthenticatedUserOperation.packagesListDockerMigrationConflictingPackagesForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingForAuthenticatedUserOperation
+            .packagesListDockerMigrationConflictingPackagesForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                options,
+            )
 
     /**
-     * Lists packages owned by the authenticated user within the user's namespace.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens
+     * and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -633,20 +675,21 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation.packagesListPackagesForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation
+            .packagesListPackagesForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists packages owned by the authenticated user within the user's namespace.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens
+     * and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -656,21 +699,22 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation.packagesListPackagesForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation
+            .packagesListPackagesForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists packages owned by the authenticated user within the user's namespace.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Iterates through all pages: Lists packages owned by the authenticated user within the user's
+     * namespace. OAuth app tokens and personal access tokens (classic) need the `read:packages`
+     * scope to use this endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesListPackagesForAuthenticatedUserPaginated(
@@ -679,20 +723,21 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation.packagesListPackagesForAuthenticatedUserPaginated(
-            clientConfig,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation
+            .packagesListPackagesForAuthenticatedUserPaginated(
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists packages owned by the authenticated user within the user's namespace.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens
+     * and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -702,20 +747,21 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Package>, Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation.packagesListPackagesForAuthenticatedUserPages(
-            clientConfig,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForAuthenticatedUserOperation
+            .packagesListPackagesForAuthenticatedUserPages(
+                clientConfig,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Gets a specific package for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Gets a specific package for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -723,18 +769,19 @@ object Packages {
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package =
-        dev.octri.showcase.github.methods.PackagesGetPackageForAuthenticatedUserOperation.packagesGetPackageForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForAuthenticatedUserOperation
+            .packagesGetPackageForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
 
     /**
-     * Gets a specific package for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Gets a specific package for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -742,110 +789,119 @@ object Packages {
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> =
-        dev.octri.showcase.github.methods.PackagesGetPackageForAuthenticatedUserOperation.packagesGetPackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForAuthenticatedUserOperation
+            .packagesGetPackageForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
 
     /**
-     * Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the
-     * package has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * Deletes a package owned by the authenticated user. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. OAuth app tokens and personal access tokens (classic) need
+     * the `read:packages` and `delete:packages` scopes to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForAuthenticatedUser(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForAuthenticatedUserOperation.packagesDeletePackageForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForAuthenticatedUserOperation
+            .packagesDeletePackageForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
 
     /**
-     * Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the
-     * package has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * Deletes a package owned by the authenticated user. You cannot delete a public package if any
+     * version of the package has more than 5,000 downloads. In this scenario, contact GitHub
+     * support for further assistance. OAuth app tokens and personal access tokens (classic) need
+     * the `read:packages` and `delete:packages` scopes to use this endpoint. For more information,
+     * see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForAuthenticatedUserOperation.packagesDeletePackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForAuthenticatedUserOperation
+            .packagesDeletePackageForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                options,
+            )
 
     /**
-     * Restores a package owned by the authenticated user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a package owned by the authenticated user. You can restore a deleted package under
+     * the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. OAuth app tokens and personal access
+     *   tokens (classic) need the `read:packages` and `write:packages` scopes to use this endpoint.
+     *   For more information, see "[About permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForAuthenticatedUser(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForAuthenticatedUserOperation.packagesRestorePackageForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForAuthenticatedUserOperation
+            .packagesRestorePackageForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                token,
+                options,
+            )
 
     /**
-     * Restores a package owned by the authenticated user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a package owned by the authenticated user. You can restore a deleted package under
+     * the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. OAuth app tokens and personal access
+     *   tokens (classic) need the `read:packages` and `write:packages` scopes to use this endpoint.
+     *   For more information, see "[About permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForAuthenticatedUserOperation.packagesRestorePackageForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForAuthenticatedUserOperation
+            .packagesRestorePackageForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                token,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -856,21 +912,23 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -881,22 +939,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists package versions for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Iterates through all pages: Lists package versions for a package owned by the authenticated
+     * user. OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to
+     * use this endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated(
@@ -906,21 +966,23 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated(
-            clientConfig,
-            packageType,
-            packageName,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPaginated(
+                clientConfig,
+                packageType,
+                packageName,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Lists package versions for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists package versions for a package owned by the authenticated user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -931,22 +993,24 @@ object Packages {
         page: Long? = null,
         perPage: Long? = null,
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PackageVersion>, PackageVersion>> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPages(
-            clientConfig,
-            packageType,
-            packageName,
-            page,
-            perPage,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPages(
+                clientConfig,
+                packageType,
+                packageName,
+                page,
+                perPage,
+                state,
+                options,
+            )
 
     /**
-     * Gets a specific package version for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version for a package owned by the authenticated user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForAuthenticatedUser(
@@ -954,20 +1018,21 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForAuthenticatedUserOperation.packagesGetPackageVersionForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForAuthenticatedUserOperation
+            .packagesGetPackageVersionForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Gets a specific package version for a package owned by the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version for a package owned by the authenticated user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForAuthenticatedUserWithRawResponse(
@@ -975,23 +1040,25 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForAuthenticatedUserOperation.packagesGetPackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForAuthenticatedUserOperation
+            .packagesGetPackageVersionForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Deletes a specific package version for a package owned by the authenticated user. If the package is public and
-     * the package version has more than 5,000 downloads, you cannot delete the package version. In this scenario,
-     * contact GitHub support for further assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * Deletes a specific package version for a package owned by the authenticated user. If the
+     * package is public and the package version has more than 5,000 downloads, you cannot delete
+     * the package version. In this scenario, contact GitHub support for further assistance. The
+     * authenticated user must have admin permissions in the organization to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForAuthenticatedUser(
@@ -999,23 +1066,25 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForAuthenticatedUserOperation.packagesDeletePackageVersionForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForAuthenticatedUserOperation
+            .packagesDeletePackageVersionForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Deletes a specific package version for a package owned by the authenticated user. If the package is public and
-     * the package version has more than 5,000 downloads, you cannot delete the package version. In this scenario,
-     * contact GitHub support for further assistance.
-     * The authenticated user must have admin permissions in the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * Deletes a specific package version for a package owned by the authenticated user. If the
+     * package is public and the package version has more than 5,000 downloads, you cannot delete
+     * the package version. In this scenario, contact GitHub support for further assistance. The
+     * authenticated user must have admin permissions in the organization to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForAuthenticatedUserWithRawResponse(
@@ -1023,104 +1092,113 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForAuthenticatedUserOperation.packagesDeletePackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForAuthenticatedUserOperation
+            .packagesDeletePackageVersionForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a package version owned by the authenticated user.
-     * You can restore a deleted package version under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a package version owned by the authenticated user. You can restore a deleted package
+     * version under the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. OAuth app tokens and personal access
+     *   tokens (classic) need the `read:packages` and `write:packages` scopes to use this endpoint.
+     *   For more information, see "[About permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForAuthenticatedUser(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForAuthenticatedUserOperation.packagesRestorePackageVersionForAuthenticatedUser(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForAuthenticatedUserOperation
+            .packagesRestorePackageVersionForAuthenticatedUser(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a package version owned by the authenticated user.
-     * You can restore a deleted package version under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a package version owned by the authenticated user. You can restore a deleted package
+     * version under the following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. OAuth app tokens and personal access
+     *   tokens (classic) need the `read:packages` and `write:packages` scopes to use this endpoint.
+     *   For more information, see "[About permissions for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForAuthenticatedUserOperation.packagesRestorePackageVersionForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForAuthenticatedUserOperation
+            .packagesRestorePackageVersionForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Lists all packages that are in a specific user's namespace, that the requesting user has access to, and that
-     * encountered a conflict during Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific user's namespace, that the requesting user has
+     * access to, and that encountered a conflict during Docker migration. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForUser(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingPackagesForUserOperation.packagesListDockerMigrationConflictingPackagesForUser(
-            clientConfig,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingPackagesForUserOperation
+            .packagesListDockerMigrationConflictingPackagesForUser(
+                clientConfig,
+                username,
+                options,
+            )
 
     /**
-     * Lists all packages that are in a specific user's namespace, that the requesting user has access to, and that
-     * encountered a conflict during Docker migration.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific user's namespace, that the requesting user has
+     * access to, and that encountered a conflict during Docker migration. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListDockerMigrationConflictingPackagesForUserOperation.packagesListDockerMigrationConflictingPackagesForUserWithRawResponse(
-            clientConfig,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesListDockerMigrationConflictingPackagesForUserOperation
+            .packagesListDockerMigrationConflictingPackagesForUserWithRawResponse(
+                clientConfig,
+                username,
+                options,
+            )
 
     /**
-     * Lists all packages in a user's namespace for which the requesting user has access.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesListPackagesForUser(
@@ -1130,22 +1208,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation.packagesListPackagesForUser(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation
+            .packagesListPackagesForUser(
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists all packages in a user's namespace for which the requesting user has access.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesListPackagesForUserWithRawResponse(
@@ -1155,22 +1234,24 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation.packagesListPackagesForUserWithRawResponse(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation
+            .packagesListPackagesForUserWithRawResponse(
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists all packages in a user's namespace for which the requesting user has access.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Iterates through all pages: Lists all packages in a user's namespace for which the requesting
+     * user has access. OAuth app tokens and personal access tokens (classic) need the
+     * `read:packages` scope to use this endpoint. For more information, see "[About permissions for
+     * GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesListPackagesForUserPaginated(
@@ -1180,22 +1261,23 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Package> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation.packagesListPackagesForUserPaginated(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation
+            .packagesListPackagesForUserPaginated(
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Lists all packages in a user's namespace for which the requesting user has access.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Lists all packages in a user's namespace for which the requesting user has access. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     fun packagesListPackagesForUserPages(
@@ -1205,21 +1287,22 @@ object Packages {
         visibility: PackagesListPackagesForOrganizationVisibility? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Package>, Package>> =
-        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation.packagesListPackagesForUserPages(
-            clientConfig,
-            username,
-            packageType,
-            visibility,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesListPackagesForUserOperation
+            .packagesListPackagesForUserPages(
+                clientConfig,
+                username,
+                packageType,
+                visibility,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Gets a specific package metadata for a public package owned by a user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Gets a specific package metadata for a public package owned by a user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -1228,19 +1311,20 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Package =
-        dev.octri.showcase.github.methods.PackagesGetPackageForUserOperation.packagesGetPackageForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForUserOperation
+            .packagesGetPackageForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Gets a specific package metadata for a public package owned by a user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Gets a specific package metadata for a public package owned by a user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -1249,25 +1333,27 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Package> =
-        dev.octri.showcase.github.methods.PackagesGetPackageForUserOperation.packagesGetPackageForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageForUserOperation
+            .packagesGetPackageForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Deletes an entire package for a user. You cannot delete a public package if any version of the package has more
-     * than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes an entire package for a user. You cannot delete a public package if any version of
+     * the package has more than 5,000 downloads. In this scenario, contact GitHub support for
+     * further assistance. If the `package_type` belongs to a GitHub Packages registry that supports
+     * granular permissions, the authenticated user must have admin permissions to the package. For
+     * the list of these registries, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForUser(
@@ -1275,25 +1361,27 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForUserOperation.packagesDeletePackageForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForUserOperation
+            .packagesDeletePackageForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Deletes an entire package for a user. You cannot delete a public package if any version of the package has more
-     * than 5,000 downloads. In this scenario, contact GitHub support for further assistance.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes an entire package for a user. You cannot delete a public package if any version of
+     * the package has more than 5,000 downloads. In this scenario, contact GitHub support for
+     * further assistance. If the `package_type` belongs to a GitHub Packages registry that supports
+     * granular permissions, the authenticated user must have admin permissions to the package. For
+     * the list of these registries, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageForUserWithRawResponse(
@@ -1301,30 +1389,33 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageForUserOperation.packagesDeletePackageForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageForUserOperation
+            .packagesDeletePackageForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Restores an entire package for a user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores an entire package for a user. You can restore a deleted package under the following
+     * conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. If the `package_type` belongs to a GitHub
+     *   Packages registry that supports granular permissions, the authenticated user must have
+     *   admin permissions to the package. For the list of these registries, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForUser(
         clientConfig: ClientConfig,
@@ -1332,31 +1423,34 @@ object Packages {
         packageName: String,
         username: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForUserOperation.packagesRestorePackageForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForUserOperation
+            .packagesRestorePackageForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                token,
+                options,
+            )
 
     /**
-     * Restores an entire package for a user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores an entire package for a user. You can restore a deleted package under the following
+     * conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. If the `package_type` belongs to a GitHub
+     *   Packages registry that supports granular permissions, the authenticated user must have
+     *   admin permissions to the package. For the list of these registries, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1364,20 +1458,21 @@ object Packages {
         packageName: String,
         username: String,
         token: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageForUserOperation.packagesRestorePackageForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            token,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageForUserOperation
+            .packagesRestorePackageForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                token,
+                options,
+            )
 
     /**
-     * Lists package versions for a public package owned by a specified user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists package versions for a public package owned by a specified user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -1386,19 +1481,21 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByUserOperation.packagesGetAllPackageVersionsForPackageOwnedByUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Lists package versions for a public package owned by a specified user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
+     * Lists package versions for a public package owned by a specified user. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
      * more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
@@ -1407,20 +1504,22 @@ object Packages {
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PackageVersion>> =
-        dev.octri.showcase.github.methods.PackagesGetAllPackageVersionsForPackageOwnedByUserOperation.packagesGetAllPackageVersionsForPackageOwnedByUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .PackagesGetAllPackageVersionsForPackageOwnedByUserOperation
+            .packagesGetAllPackageVersionsForPackageOwnedByUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                options,
+            )
 
     /**
-     * Gets a specific package version for a public package owned by a specified user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version for a public package owned by a specified user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForUser(
@@ -1429,21 +1528,22 @@ object Packages {
         packageName: String,
         packageVersionId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PackageVersion =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForUserOperation.packagesGetPackageVersionForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForUserOperation
+            .packagesGetPackageVersionForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                username,
+                options,
+            )
 
     /**
-     * Gets a specific package version for a public package owned by a specified user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` scope to use this endpoint. For
-     * more information, see "[About permissions for GitHub
+     * Gets a specific package version for a public package owned by a specified user. OAuth app
+     * tokens and personal access tokens (classic) need the `read:packages` scope to use this
+     * endpoint. For more information, see "[About permissions for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesGetPackageVersionForUserWithRawResponse(
@@ -1452,27 +1552,29 @@ object Packages {
         packageName: String,
         packageVersionId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PackageVersion> =
-        dev.octri.showcase.github.methods.PackagesGetPackageVersionForUserOperation.packagesGetPackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            packageVersionId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesGetPackageVersionForUserOperation
+            .packagesGetPackageVersionForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                packageVersionId,
+                username,
+                options,
+            )
 
     /**
-     * Deletes a specific package version for a user. If the package is public and the package version has more than
-     * 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes a specific package version for a user. If the package is public and the package
+     * version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. If the `package_type` belongs to a
+     * GitHub Packages registry that supports granular permissions, the authenticated user must have
+     * admin permissions to the package. For the list of these registries, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForUser(
@@ -1481,27 +1583,29 @@ object Packages {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForUserOperation.packagesDeletePackageVersionForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForUserOperation
+            .packagesDeletePackageVersionForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Deletes a specific package version for a user. If the package is public and the package version has more than
-     * 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-     * assistance.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
+     * Deletes a specific package version for a user. If the package is public and the package
+     * version has more than 5,000 downloads, you cannot delete the package version. In this
+     * scenario, contact GitHub support for further assistance. If the `package_type` belongs to a
+     * GitHub Packages registry that supports granular permissions, the authenticated user must have
+     * admin permissions to the package. For the list of these registries, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
-     * use this endpoint. For more information, see "[About permissions for GitHub
+     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     * `delete:packages` scopes to use this endpoint. For more information, see "[About permissions
+     * for GitHub
      * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesDeletePackageVersionForUserWithRawResponse(
@@ -1510,31 +1614,34 @@ object Packages {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForUserOperation.packagesDeletePackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesDeletePackageVersionForUserOperation
+            .packagesDeletePackageVersionForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a specific package version for a user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a specific package version for a user. You can restore a deleted package under the
+     * following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. If the `package_type` belongs to a GitHub
+     *   Packages registry that supports granular permissions, the authenticated user must have
+     *   admin permissions to the package. For the list of these registries, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForUser(
         clientConfig: ClientConfig,
@@ -1542,31 +1649,34 @@ object Packages {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForUserOperation.packagesRestorePackageVersionForUser(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForUserOperation
+            .packagesRestorePackageVersionForUser(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
 
     /**
-     * Restores a specific package version for a user.
-     * You can restore a deleted package under the following conditions:
-     *   - The package was deleted within the last 30 days.
-     *   - The same package namespace and version is still available and not reused for a new package. If the same
-     *     package namespace is not available, you will not be able to restore your package. In this scenario, to
-     *     restore the deleted package, you must delete the new package that uses the deleted package's namespace first.
-     * If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-     * user must have admin permissions to the package. For the list of these registries, see "[About permissions for
-     * GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
-     * OAuth app tokens and personal access tokens (classic) need the `read:packages` and `write:packages` scopes to use
-     * this endpoint. For more information, see "[About permissions for GitHub
-     * Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
+     * Restores a specific package version for a user. You can restore a deleted package under the
+     * following conditions:
+     * - The package was deleted within the last 30 days.
+     * - The same package namespace and version is still available and not reused for a new package.
+     *   If the same package namespace is not available, you will not be able to restore your
+     *   package. In this scenario, to restore the deleted package, you must delete the new package
+     *   that uses the deleted package's namespace first. If the `package_type` belongs to a GitHub
+     *   Packages registry that supports granular permissions, the authenticated user must have
+     *   admin permissions to the package. For the list of these registries, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
+     *   OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+     *   `write:packages` scopes to use this endpoint. For more information, see "[About permissions
+     *   for GitHub
+     *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#permissions-for-repository-scoped-packages)."
      */
     suspend fun packagesRestorePackageVersionForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1574,14 +1684,15 @@ object Packages {
         packageName: String,
         username: String,
         packageVersionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForUserOperation.packagesRestorePackageVersionForUserWithRawResponse(
-            clientConfig,
-            packageType,
-            packageName,
-            username,
-            packageVersionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.PackagesRestorePackageVersionForUserOperation
+            .packagesRestorePackageVersionForUserWithRawResponse(
+                clientConfig,
+                packageType,
+                packageName,
+                username,
+                packageVersionId,
+                options,
+            )
 }

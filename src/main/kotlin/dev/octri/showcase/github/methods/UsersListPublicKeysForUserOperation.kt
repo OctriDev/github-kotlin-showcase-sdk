@@ -18,39 +18,51 @@ internal object UsersListPublicKeysForUserOperation {
      * Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListPublicKeysForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<KeySimple> {
-        return usersListPublicKeysForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListPublicKeysForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListPublicKeysForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersListPublicKeysForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListPublicKeysForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<KeySimple>> {
         return SdkClient.request<List<KeySimple>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListPublicKeysForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -59,17 +71,17 @@ internal object UsersListPublicKeysForUserOperation {
      * Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListPublicKeysForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<KeySimple> =
         sdkItems(usersListPublicKeysForUserPages(clientConfig, username, perPage, page, options))
 
@@ -79,12 +91,13 @@ internal object UsersListPublicKeysForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<KeySimple>, KeySimple>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListPublicKeysForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<KeySimple>, KeySimple>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListPublicKeysForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

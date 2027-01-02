@@ -24,17 +24,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActivityMethodsActivityListRepoEventsOperation {
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListRepoEvents(
         clientConfig: ClientConfig,
@@ -42,19 +41,30 @@ internal object ActivityMethodsActivityListRepoEventsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Event> {
-        return activityListRepoEventsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return activityListRepoEventsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [activityListRepoEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [activityListRepoEvents], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun activityListRepoEventsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Event>> {
         return SdkClient.request<List<Event>>(
             SdkClient.RequestSpec(
@@ -62,25 +72,28 @@ internal object ActivityMethodsActivityListRepoEventsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/events",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListRepoEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListRepoEventsPaginated(
         clientConfig: ClientConfig,
@@ -88,7 +101,7 @@ internal object ActivityMethodsActivityListRepoEventsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Event> =
         sdkItems(activityListRepoEventsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -99,35 +112,35 @@ internal object ActivityMethodsActivityListRepoEventsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Event>, Event>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListRepoEvents(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Event>, Event>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = activityListRepoEvents(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
     /**
      * Lists all notifications for the current user in the specified repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param all If `true`, show notifications marked as read.
-     * @param participating If `true`, only shows notifications in which the user is
-     *   directly participating or mentioned.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param before Only show notifications updated before the given time. This is a
+     * @param participating If `true`, only shows notifications in which the user is directly
+     *   participating or mentioned.
+     * @param since Only show results that were last updated after the given time. This is a
      *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param before Only show notifications updated before the given time. This is a timestamp in
+     *   ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListRepoNotificationsForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -139,25 +152,26 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
         before: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Thread> {
         return activityListRepoNotificationsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            all,
-            participating,
-            since,
-            before,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                all,
+                participating,
+                since,
+                before,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListRepoNotificationsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityListRepoNotificationsForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun activityListRepoNotificationsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -169,7 +183,7 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
         before: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Thread>> {
         if (since != null) {
             Validation.validateDateTime("since", since)
@@ -185,16 +199,17 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/notifications",
                 config = clientConfig,
-                query = mapOf(
-                    "all" to SdkClient.queryValue(all),
-                    "participating" to SdkClient.queryValue(participating),
-                    "since" to SdkClient.queryValue(since, format = "date-time"),
-                    "before" to
-                            SdkClient.queryValue(before, format = "date-time"),
-                            "per_page" to SdkClient.queryValue(perPage),
-                            "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "all" to SdkClient.queryValue(all),
+                        "participating" to SdkClient.queryValue(participating),
+                        "since" to SdkClient.queryValue(since, format = "date-time"),
+                        "before" to SdkClient.queryValue(before, format = "date-time"),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListRepoNotificationsForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -202,21 +217,20 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
     /**
      * Lists all notifications for the current user in the specified repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param all If `true`, show notifications marked as read.
-     * @param participating If `true`, only shows notifications in which the user is
-     *   directly participating or mentioned.
-     * @param since Only show results that were last updated after the given time.
-     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param before Only show notifications updated before the given time. This is a
+     * @param participating If `true`, only shows notifications in which the user is directly
+     *   participating or mentioned.
+     * @param since Only show results that were last updated after the given time. This is a
      *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param before Only show notifications updated before the given time. This is a timestamp in
+     *   ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListRepoNotificationsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -228,7 +242,7 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
         before: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Thread> =
         sdkItems(
             activityListRepoNotificationsForAuthenticatedUserPages(
@@ -241,11 +255,14 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
                 before,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
-    /** The pages of [activityListRepoNotificationsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityListRepoNotificationsForAuthenticatedUserPaginated], each with the
+     * answer it came in.
+     */
     fun activityListRepoNotificationsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -256,63 +273,72 @@ internal object ActivityMethodsActivityListRepoForAuthenticatedUserOperation {
         before: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Thread>, Thread>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListRepoNotificationsForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            all,
-            participating,
-            since,
-            before,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Thread>, Thread>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListRepoNotificationsForAuthenticatedUser(
+                    clientConfig,
+                    owner,
+                    repo,
+                    all,
+                    participating,
+                    since,
+                    before,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityMarkRepoNotificationsAsReadOperation {
     /**
-     * Marks all notifications in a repository as "read" for the current user. If the number of notifications is too
-     * large to complete in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous
-     * process to mark notifications as "read." To check whether any "unread" notifications remain, you can use the List
-     * repository notifications for the authenticated user endpoint and pass the query parameter `all=false`.
+     * Marks all notifications in a repository as "read" for the current user. If the number of
+     * notifications is too large to complete in one request, you will receive a `202 Accepted`
+     * status and GitHub will run an asynchronous process to mark notifications as "read." To check
+     * whether any "unread" notifications remain, you can use the List repository notifications for
+     * the authenticated user endpoint and pass the query parameter `all=false`.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param lastReadAt Describes the last point that notifications were checked.
-     *   Anything updated since this time will not be marked as read. If you omit this
-     *   parameter, all notifications are marked as read. This is a timestamp in ISO
-     *   8601 format: `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
+     * @param lastReadAt Describes the last point that notifications were checked. Anything updated
+     *   since this time will not be marked as read. If you omit this parameter, all notifications
+     *   are marked as read. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     *   Default: The current timestamp.
      */
     suspend fun activityMarkRepoNotificationsAsRead(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         lastReadAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityMethods.ActivityMarkRepoNotificationsAsReadResponse {
-        return activityMarkRepoNotificationsAsReadWithRawResponse(clientConfig, owner, repo, lastReadAt, options).data
+        return activityMarkRepoNotificationsAsReadWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                lastReadAt,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityMarkRepoNotificationsAsRead], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityMarkRepoNotificationsAsRead], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityMarkRepoNotificationsAsReadWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         lastReadAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityMethods.ActivityMarkRepoNotificationsAsReadResponse> {
         if (lastReadAt != null) {
             Validation.validateDateTime("last_read_at", lastReadAt)
@@ -326,7 +352,7 @@ internal object ActivityMethodsActivityMarkRepoNotificationsAsReadOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("last_read_at" to SdkClient.omitIfNull(lastReadAt)),
                 operationId = "activityMarkRepoNotificationsAsRead",
-                options = options
+                options = options,
             )
         )
     }
@@ -334,18 +360,17 @@ internal object ActivityMethodsActivityMarkRepoNotificationsAsReadOperation {
 
 internal object ActivityMethodsActivityListStargazersForRepoOperation {
     /**
-     * Lists the people that have starred the repository. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the
-     * star was created.
+     * Lists the people that have starred the repository. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.star+json`**: Includes a timestamp of when the star was created.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListStargazersForRepo(
         clientConfig: ClientConfig,
@@ -353,14 +378,22 @@ internal object ActivityMethodsActivityListStargazersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityListStargazersForRepoResponse {
-        return activityListStargazersForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return activityListStargazersForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListStargazersForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityListStargazersForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityListStargazersForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -368,7 +401,7 @@ internal object ActivityMethodsActivityListStargazersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityListStargazersForRepoResponse> {
         return SdkClient.request<ActivityListStargazersForRepoResponse>(
             SdkClient.RequestSpec(
@@ -376,10 +409,14 @@ internal object ActivityMethodsActivityListStargazersForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stargazers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListStargazersForRepo",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -387,32 +424,32 @@ internal object ActivityMethodsActivityListStargazersForRepoOperation {
 
 internal object ActivityMethodsActivityGetStargazerCountForRepoOperation {
     /**
-     * Gets the current number of users who have starred the repository. Users who previously starred the repository but
-     * later removed their star are not included.
+     * Gets the current number of users who have starred the repository. Users who previously
+     * starred the repository but later removed their star are not included.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityGetStargazerCountForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityMethods.ActivityGetStargazerCountForRepoResponse {
-        return activityGetStargazerCountForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return activityGetStargazerCountForRepoWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [activityGetStargazerCountForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityGetStargazerCountForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityGetStargazerCountForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityMethods.ActivityGetStargazerCountForRepoResponse> {
         return SdkClient.request<ActivityMethods.ActivityGetStargazerCountForRepoResponse>(
             SdkClient.RequestSpec(
@@ -422,7 +459,7 @@ internal object ActivityMethodsActivityGetStargazerCountForRepoOperation {
                 config = clientConfig,
                 operationId = "activityGetStargazerCountForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -430,20 +467,19 @@ internal object ActivityMethodsActivityGetStargazerCountForRepoOperation {
 
 internal object ActivityMethodsActivityGetStargazerHistoryForRepoOperation {
     /**
-     * Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the
-     * repository's creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces
-     * one continuous series. Weeks without stars contain zero counts. Week and day boundaries are not guaranteed to
-     * align with UTC. The `days` array contains the number of stars created on each day of the week, starting on
-     * Sunday.
+     * Returns repository stars grouped by calendar weeks, most recent first. Pages move backward
+     * toward the repository's creation week, and weeks within a page are ordered newest to oldest,
+     * so concatenating pages produces one continuous series. Weeks without stars contain zero
+     * counts. Week and day boundaries are not guaranteed to align with UTC. The `days` array
+     * contains the number of stars created on each day of the week, starting on Sunday.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch (max 100). For more
-     *   information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch (max 100). For more information, see
+     *   "Using pagination in the REST API."
      */
     suspend fun activityGetStargazerHistoryForRepo(
         clientConfig: ClientConfig,
@@ -451,14 +487,22 @@ internal object ActivityMethodsActivityGetStargazerHistoryForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<StargazerHistory> {
-        return activityGetStargazerHistoryForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return activityGetStargazerHistoryForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityGetStargazerHistoryForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityGetStargazerHistoryForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityGetStargazerHistoryForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -466,10 +510,14 @@ internal object ActivityMethodsActivityGetStargazerHistoryForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<StargazerHistory>> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 30.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 30.0),
+            )
         }
 
         if (page != null) {
@@ -482,29 +530,32 @@ internal object ActivityMethodsActivityGetStargazerHistoryForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stargazers/history",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityGetStargazerHistoryForRepo",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the
-     * repository's creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces
-     * one continuous series. Weeks without stars contain zero counts. Week and day boundaries are not guaranteed to
-     * align with UTC. The `days` array contains the number of stars created on each day of the week, starting on
-     * Sunday.
+     * Returns repository stars grouped by calendar weeks, most recent first. Pages move backward
+     * toward the repository's creation week, and weeks within a page are ordered newest to oldest,
+     * so concatenating pages produces one continuous series. Weeks without stars contain zero
+     * counts. Week and day boundaries are not guaranteed to align with UTC. The `days` array
+     * contains the number of stars created on each day of the week, starting on Sunday.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch (max 100). For more
-     *   information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch (max 100). For more information, see
+     *   "Using pagination in the REST API."
      */
     fun activityGetStargazerHistoryForRepoPaginated(
         clientConfig: ClientConfig,
@@ -512,40 +563,59 @@ internal object ActivityMethodsActivityGetStargazerHistoryForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<StargazerHistory> =
-        sdkItems(activityGetStargazerHistoryForRepoPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            activityGetStargazerHistoryForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [activityGetStargazerHistoryForRepoPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityGetStargazerHistoryForRepoPaginated], each with the answer it came in.
+     */
     fun activityGetStargazerHistoryForRepoPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<StargazerHistory>, StargazerHistory>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityGetStargazerHistoryForRepo(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = perPage != null && perPage <= 30 && found.size < perPage
-        val next: Long? = if (isLast) null else count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<StargazerHistory>, StargazerHistory>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityGetStargazerHistoryForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = perPage != null && perPage <= 30 && found.size < perPage
+            val next: Long? = if (isLast) null else count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityListWatchersForRepoOperation {
     /**
      * Lists the people watching the specified repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListWatchersForRepo(
         clientConfig: ClientConfig,
@@ -553,14 +623,22 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return activityListWatchersForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return activityListWatchersForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListWatchersForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityListWatchersForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityListWatchersForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -568,7 +646,7 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -576,9 +654,13 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/subscribers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListWatchersForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -586,14 +668,13 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
     /**
      * Lists the people watching the specified repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListWatchersForRepoPaginated(
         clientConfig: ClientConfig,
@@ -601,9 +682,11 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
-        sdkItems(activityListWatchersForRepoPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            activityListWatchersForRepoPages(clientConfig, owner, repo, perPage, page, options)
+        )
 
     /** The pages of [activityListWatchersForRepoPaginated], each with the answer it came in. */
     fun activityListWatchersForRepoPages(
@@ -612,43 +695,44 @@ internal object ActivityMethodsActivityListWatchersForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListWatchersForRepo(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListWatchersForRepo(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityGetRepoSubscriptionOperation {
     /**
      * Gets information about whether the authenticated user is subscribed to the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityGetRepoSubscription(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositorySubscription {
         return activityGetRepoSubscriptionWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [activityGetRepoSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityGetRepoSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityGetRepoSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositorySubscription> {
         return SdkClient.request<RepositorySubscription>(
             SdkClient.RequestSpec(
@@ -658,7 +742,7 @@ internal object ActivityMethodsActivityGetRepoSubscriptionOperation {
                 config = clientConfig,
                 operationId = "activityGetRepoSubscription",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -666,18 +750,15 @@ internal object ActivityMethodsActivityGetRepoSubscriptionOperation {
 
 internal object ActivityMethodsActivitySetRepoSubscriptionOperation {
     /**
-     * If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications
-     * made within a repository, set `ignored` to `true`. If you would like to stop watching a repository, delete the
-     * repository's subscription completely.
+     * If you would like to watch a repository, set `subscribed` to `true`. If you would like to
+     * ignore notifications made within a repository, set `ignored` to `true`. If you would like to
+     * stop watching a repository, delete the repository's subscription completely.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param subscribed Determines if notifications should be received from this
-     *   repository.
-     * @param ignored Determines if all notifications should be blocked from this
-     *   repository.
+     * @param subscribed Determines if notifications should be received from this repository.
+     * @param ignored Determines if all notifications should be blocked from this repository.
      */
     suspend fun activitySetRepoSubscription(
         clientConfig: ClientConfig,
@@ -685,14 +766,22 @@ internal object ActivityMethodsActivitySetRepoSubscriptionOperation {
         repo: String,
         subscribed: Boolean? = null,
         ignored: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositorySubscription {
-        return activitySetRepoSubscriptionWithRawResponse(clientConfig, owner, repo, subscribed, ignored, options).data
+        return activitySetRepoSubscriptionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                subscribed,
+                ignored,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activitySetRepoSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activitySetRepoSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activitySetRepoSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
@@ -700,7 +789,7 @@ internal object ActivityMethodsActivitySetRepoSubscriptionOperation {
         repo: String,
         subscribed: Boolean? = null,
         ignored: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositorySubscription> {
         return SdkClient.request<RepositorySubscription>(
             SdkClient.RequestSpec(
@@ -708,12 +797,13 @@ internal object ActivityMethodsActivitySetRepoSubscriptionOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/subscription",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "subscribed" to SdkClient.omitIfNull(subscribed),
-                    "ignored" to SdkClient.omitIfNull(ignored)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "subscribed" to SdkClient.omitIfNull(subscribed),
+                        "ignored" to SdkClient.omitIfNull(ignored),
+                    ),
                 operationId = "activitySetRepoSubscription",
-                options = options
+                options = options,
             )
         )
     }
@@ -721,32 +811,33 @@ internal object ActivityMethodsActivitySetRepoSubscriptionOperation {
 
 internal object ActivityMethodsActivityDeleteRepoSubscriptionOperation {
     /**
-     * This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive
-     * notifications from a repository, set the repository's subscription manually.
+     * This endpoint should only be used to stop watching a repository. To control whether or not
+     * you wish to receive notifications from a repository, set the repository's subscription
+     * manually.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityDeleteRepoSubscription(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return activityDeleteRepoSubscriptionWithRawResponse(clientConfig, owner, repo, options).data
+        return activityDeleteRepoSubscriptionWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [activityDeleteRepoSubscription], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityDeleteRepoSubscription], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityDeleteRepoSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -756,7 +847,7 @@ internal object ActivityMethodsActivityDeleteRepoSubscriptionOperation {
                 config = clientConfig,
                 operationId = "activityDeleteRepoSubscription",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

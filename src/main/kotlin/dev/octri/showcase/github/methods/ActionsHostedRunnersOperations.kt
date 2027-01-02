@@ -20,64 +20,75 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListHostedRunnersForOrgOperation {
     /**
-     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `manage_runner:org` scope to use this endpoint.
+     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListHostedRunnersForOrg(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListHostedRunnersForOrgResponse {
-        return actionsListHostedRunnersForOrgWithRawResponse(clientConfig, org, perPage, page, options).data
+        return actionsListHostedRunnersForOrgWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListHostedRunnersForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListHostedRunnersForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListHostedRunnersForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListHostedRunnersForOrgResponse> {
         return SdkClient.request<Actions.ActionsListHostedRunnersForOrgResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/hosted-runners",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListHostedRunnersForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `manage_runner:org` scope to use this endpoint.
+     * Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runner:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListHostedRunnersForOrgPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsHostedRunner> =
         sdkItems(actionsListHostedRunnersForOrgPages(clientConfig, org, perPage, page, options))
 
@@ -87,36 +98,36 @@ internal object ActionsListHostedRunnersForOrgOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListHostedRunnersForOrgResponse, ActionsHostedRunner>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListHostedRunnersForOrg(clientConfig, org, perPage, count, options)
-        val found = answer.runners.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListHostedRunnersForOrgResponse, ActionsHostedRunner>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = actionsListHostedRunnersForOrg(clientConfig, org, perPage, count, options)
+            val found = answer.runners.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateHostedRunnerForOrgOperation {
     /**
-     * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens
+     * (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param name Name of the runner. Must be between 1 and 64 characters and may
-     *   only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
+     * @param name Name of the runner. Must be between 1 and 64 characters and may only contain
+     *   upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
      * @param image The image of runner. To list all available images, use `GET
      *   /actions/hosted-runners/images/github-owned` or `GET
      *   /actions/hosted-runners/images/partner`.
      * @param size The machine size of the runner. To list available sizes, use `GET
      *   actions/hosted-runners/machine-sizes`
      * @param runnerGroupId The existing runner group to add this runner to.
-     * @param maximumRunners The maximum amount of runners to scale up to. Runners
-     *   will not auto-scale above this number. Use this setting to limit your cost.
-     * @param enableStaticIp Whether this runner should be created with a static
-     *   public IP. Note limit on account. To list limits on account, use `GET
-     *   actions/hosted-runners/limits`
+     * @param maximumRunners The maximum amount of runners to scale up to. Runners will not
+     *   auto-scale above this number. Use this setting to limit your cost.
+     * @param enableStaticIp Whether this runner should be created with a static public IP. Note
+     *   limit on account. To list limits on account, use `GET actions/hosted-runners/limits`
      * @param imageGen Whether this runner should be used to generate custom images.
      */
     suspend fun actionsCreateHostedRunnerForOrg(
@@ -129,25 +140,26 @@ internal object ActionsCreateHostedRunnerForOrgOperation {
         maximumRunners: Long? = null,
         enableStaticIp: Boolean? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return actionsCreateHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            image,
-            size,
-            runnerGroupId,
-            maximumRunners,
-            enableStaticIp,
-            imageGen,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                image,
+                size,
+                runnerGroupId,
+                maximumRunners,
+                enableStaticIp,
+                imageGen,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateHostedRunnerForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -159,24 +171,25 @@ internal object ActionsCreateHostedRunnerForOrgOperation {
         maximumRunners: Long? = null,
         enableStaticIp: Boolean? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunner> {
         return SdkClient.request<ActionsHostedRunner>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/hosted-runners",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "image" to image,
-                    "size" to size,
-                    "runner_group_id" to runnerGroupId,
-                    "maximum_runners" to SdkClient.omitIfNull(maximumRunners),
-                    "enable_static_ip" to SdkClient.omitIfNull(enableStaticIp),
-                    "image_gen" to SdkClient.omitIfNull(imageGen)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "image" to image,
+                        "size" to size,
+                        "runner_group_id" to runnerGroupId,
+                        "maximum_runners" to SdkClient.omitIfNull(maximumRunners),
+                        "enable_static_ip" to SdkClient.omitIfNull(enableStaticIp),
+                        "image_gen" to SdkClient.omitIfNull(imageGen),
+                    ),
                 operationId = "actionsCreateHostedRunnerForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -184,27 +197,27 @@ internal object ActionsCreateHostedRunnerForOrgOperation {
 
 internal object ActionsListCustomImagesForOrgOperation {
     /**
-     * List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * List custom images for an organization. OAuth tokens and personal access tokens (classic)
+     * need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsListCustomImagesForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListCustomImagesForOrgResponse {
         return actionsListCustomImagesForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsListCustomImagesForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListCustomImagesForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListCustomImagesForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListCustomImagesForOrgResponse> {
         return SdkClient.request<Actions.ActionsListCustomImagesForOrgResponse>(
             SdkClient.RequestSpec(
@@ -213,7 +226,7 @@ internal object ActionsListCustomImagesForOrgOperation {
                     "/images/custom",
                 config = clientConfig,
                 operationId = "actionsListCustomImagesForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -221,8 +234,8 @@ internal object ActionsListCustomImagesForOrgOperation {
 
 internal object ActionsGetCustomImageForOrgOperation {
     /**
-     * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-     * (classic) need the `manage_runners:org` scope to use this endpoint.
+     * Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param imageDefinitionId Image definition ID of custom image
@@ -231,20 +244,26 @@ internal object ActionsGetCustomImageForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunnerCustomImage {
-        return actionsGetCustomImageForOrgWithRawResponse(clientConfig, org, imageDefinitionId, options).data
+        return actionsGetCustomImageForOrgWithRawResponse(
+                clientConfig,
+                org,
+                imageDefinitionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetCustomImageForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetCustomImageForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetCustomImageForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunnerCustomImage> {
         return SdkClient.request<ActionsHostedRunnerCustomImage>(
             SdkClient.RequestSpec(
@@ -254,7 +273,7 @@ internal object ActionsGetCustomImageForOrgOperation {
                     "/${SdkClient.encodePathSegment(imageDefinitionId, name = "image_definition_id")}",
                 config = clientConfig,
                 operationId = "actionsGetCustomImageForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -262,8 +281,8 @@ internal object ActionsGetCustomImageForOrgOperation {
 
 internal object ActionsDeleteCustomImageFromOrgOperation {
     /**
-     * Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
-     * `manage_runners:org` scope to use this endpoint.
+     * Delete a custom image from the organization. OAuth tokens and personal access tokens
+     * (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param imageDefinitionId Image definition ID of custom image
@@ -272,20 +291,26 @@ internal object ActionsDeleteCustomImageFromOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteCustomImageFromOrgWithRawResponse(clientConfig, org, imageDefinitionId, options).data
+        return actionsDeleteCustomImageFromOrgWithRawResponse(
+                clientConfig,
+                org,
+                imageDefinitionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteCustomImageFromOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteCustomImageFromOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteCustomImageFromOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -296,7 +321,7 @@ internal object ActionsDeleteCustomImageFromOrgOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteCustomImageFromOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -304,8 +329,8 @@ internal object ActionsDeleteCustomImageFromOrgOperation {
 
 internal object ActionsListCustomImageVersionsForOrgOperation {
     /**
-     * List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic) need
-     * the `manage_runners:org` scope to use this endpoint.
+     * List image versions of a custom image for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param imageDefinitionId Image definition ID of custom image
      * @param org The organization name. The name is not case sensitive.
@@ -314,20 +339,26 @@ internal object ActionsListCustomImageVersionsForOrgOperation {
         clientConfig: ClientConfig,
         imageDefinitionId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListCustomImageVersionsForOrgResponse {
-        return actionsListCustomImageVersionsForOrgWithRawResponse(clientConfig, imageDefinitionId, org, options).data
+        return actionsListCustomImageVersionsForOrgWithRawResponse(
+                clientConfig,
+                imageDefinitionId,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListCustomImageVersionsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListCustomImageVersionsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListCustomImageVersionsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         imageDefinitionId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListCustomImageVersionsForOrgResponse> {
         return SdkClient.request<Actions.ActionsListCustomImageVersionsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -338,7 +369,7 @@ internal object ActionsListCustomImageVersionsForOrgOperation {
                     "/versions",
                 config = clientConfig,
                 operationId = "actionsListCustomImageVersionsForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -346,8 +377,8 @@ internal object ActionsListCustomImageVersionsForOrgOperation {
 
 internal object ActionsGetCustomImageVersionForOrgOperation {
     /**
-     * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-     * (classic) need the `manage_runners:org` scope to use this endpoint.
+     * Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and
+     * personal access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param imageDefinitionId Image definition ID of custom image
@@ -358,27 +389,28 @@ internal object ActionsGetCustomImageVersionForOrgOperation {
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunnerCustomImageVersion {
         return actionsGetCustomImageVersionForOrgWithRawResponse(
-            clientConfig,
-            org,
-            imageDefinitionId,
-            version,
-            options
-        ).data
+                clientConfig,
+                org,
+                imageDefinitionId,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetCustomImageVersionForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetCustomImageVersionForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetCustomImageVersionForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunnerCustomImageVersion> {
         Validation.validatePattern("version", version, "^\\d+\\.\\d+\\.\\d+$")
 
@@ -391,7 +423,7 @@ internal object ActionsGetCustomImageVersionForOrgOperation {
                     "/versions/${SdkClient.encodePathSegment(version, name = "version")}",
                 config = clientConfig,
                 operationId = "actionsGetCustomImageVersionForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -399,8 +431,8 @@ internal object ActionsGetCustomImageVersionForOrgOperation {
 
 internal object ActionsDeleteCustomImageVersionFromOrgOperation {
     /**
-     * Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
-     * need the `manage_runners:org` scope to use this endpoint.
+     * Delete an image version of custom image from the organization. OAuth tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param imageDefinitionId Image definition ID of custom image
@@ -411,27 +443,28 @@ internal object ActionsDeleteCustomImageVersionFromOrgOperation {
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDeleteCustomImageVersionFromOrgWithRawResponse(
-            clientConfig,
-            org,
-            imageDefinitionId,
-            version,
-            options
-        ).data
+                clientConfig,
+                org,
+                imageDefinitionId,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteCustomImageVersionFromOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsDeleteCustomImageVersionFromOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteCustomImageVersionFromOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         imageDefinitionId: Long,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("version", version, "^\\d+\\.\\d+\\.\\d+$")
 
@@ -445,7 +478,7 @@ internal object ActionsDeleteCustomImageVersionFromOrgOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteCustomImageVersionFromOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -460,19 +493,24 @@ internal object ActionsGetHostedRunnersGithubOwnedImagesForOrgOperation {
     suspend fun actionsGetHostedRunnersGithubOwnedImagesForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
-        return actionsGetHostedRunnersGithubOwnedImagesForOrgWithRawResponse(clientConfig, org, options).data
+        return actionsGetHostedRunnersGithubOwnedImagesForOrgWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetHostedRunnersGithubOwnedImagesForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetHostedRunnersGithubOwnedImagesForOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetHostedRunnersGithubOwnedImagesForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>(
             SdkClient.RequestSpec(
@@ -481,7 +519,7 @@ internal object ActionsGetHostedRunnersGithubOwnedImagesForOrgOperation {
                     "/images/github-owned",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnersGithubOwnedImagesForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -496,19 +534,20 @@ internal object ActionsGetHostedRunnersPartnerImagesForOrgOperation {
     suspend fun actionsGetHostedRunnersPartnerImagesForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse {
-        return actionsGetHostedRunnersPartnerImagesForOrgWithRawResponse(clientConfig, org, options).data
+        return actionsGetHostedRunnersPartnerImagesForOrgWithRawResponse(clientConfig, org, options)
+            .data
     }
 
     /**
-     * [actionsGetHostedRunnersPartnerImagesForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsGetHostedRunnersPartnerImagesForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsGetHostedRunnersPartnerImagesForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetHostedRunnersPartnerImagesForOrgResponse>(
             SdkClient.RequestSpec(
@@ -517,7 +556,7 @@ internal object ActionsGetHostedRunnersPartnerImagesForOrgOperation {
                     "/images/partner",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnersPartnerImagesForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -532,19 +571,19 @@ internal object ActionsGetHostedRunnersLimitsForOrgOperation {
     suspend fun actionsGetHostedRunnersLimitsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunnerLimits {
         return actionsGetHostedRunnersLimitsForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsGetHostedRunnersLimitsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetHostedRunnersLimitsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetHostedRunnersLimitsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunnerLimits> {
         return SdkClient.request<ActionsHostedRunnerLimits>(
             SdkClient.RequestSpec(
@@ -553,7 +592,7 @@ internal object ActionsGetHostedRunnersLimitsForOrgOperation {
                     "/limits",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnersLimitsForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -568,19 +607,20 @@ internal object ActionsGetHostedRunnersMachineSpecsForOrgOperation {
     suspend fun actionsGetHostedRunnersMachineSpecsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse {
-        return actionsGetHostedRunnersMachineSpecsForOrgWithRawResponse(clientConfig, org, options).data
+        return actionsGetHostedRunnersMachineSpecsForOrgWithRawResponse(clientConfig, org, options)
+            .data
     }
 
     /**
-     * [actionsGetHostedRunnersMachineSpecsForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsGetHostedRunnersMachineSpecsForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsGetHostedRunnersMachineSpecsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetHostedRunnersMachineSpecsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -589,7 +629,7 @@ internal object ActionsGetHostedRunnersMachineSpecsForOrgOperation {
                     "/machine-sizes",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnersMachineSpecsForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -604,19 +644,20 @@ internal object ActionsGetHostedRunnersPlatformsForOrgOperation {
     suspend fun actionsGetHostedRunnersPlatformsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetHostedRunnersPlatformsForOrgResponse {
-        return actionsGetHostedRunnersPlatformsForOrgWithRawResponse(clientConfig, org, options).data
+        return actionsGetHostedRunnersPlatformsForOrgWithRawResponse(clientConfig, org, options)
+            .data
     }
 
     /**
-     * [actionsGetHostedRunnersPlatformsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetHostedRunnersPlatformsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetHostedRunnersPlatformsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetHostedRunnersPlatformsForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetHostedRunnersPlatformsForOrgResponse>(
             SdkClient.RequestSpec(
@@ -625,7 +666,7 @@ internal object ActionsGetHostedRunnersPlatformsForOrgOperation {
                     "/platforms",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnersPlatformsForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -633,8 +674,8 @@ internal object ActionsGetHostedRunnersPlatformsForOrgOperation {
 
 internal object ActionsGetHostedRunnerForOrgOperation {
     /**
-     * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
-     * need the `manage_runners:org` scope to use this endpoint.
+     * Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param hostedRunnerId Unique identifier of the GitHub-hosted runner.
@@ -643,20 +684,26 @@ internal object ActionsGetHostedRunnerForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
-        return actionsGetHostedRunnerForOrgWithRawResponse(clientConfig, org, hostedRunnerId, options).data
+        return actionsGetHostedRunnerForOrgWithRawResponse(
+                clientConfig,
+                org,
+                hostedRunnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunner> {
         return SdkClient.request<ActionsHostedRunner>(
             SdkClient.RequestSpec(
@@ -665,7 +712,7 @@ internal object ActionsGetHostedRunnerForOrgOperation {
                     "/${SdkClient.encodePathSegment(hostedRunnerId, name = "hosted_runner_id")}",
                 config = clientConfig,
                 operationId = "actionsGetHostedRunnerForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -673,32 +720,29 @@ internal object ActionsGetHostedRunnerForOrgOperation {
 
 internal object ActionsUpdateHostedRunnerForOrgOperation {
     /**
-     * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic) need
-     * the `manage_runners:org` scope to use this endpoint.
+     * Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access
+     * tokens (classic) need the `manage_runners:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param hostedRunnerId Unique identifier of the GitHub-hosted runner.
-     * @param name Name of the runner. Must be between 1 and 64 characters and may
-     *   only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
+     * @param name Name of the runner. Must be between 1 and 64 characters and may only contain
+     *   upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'.
      * @param runnerGroupId The existing runner group to add this runner to.
-     * @param maximumRunners The maximum amount of runners to scale up to. Runners
-     *   will not auto-scale above this number. Use this setting to limit your cost.
-     * @param enableStaticIp Whether this runner should be updated with a static
-     *   public IP. Note limit on account. To list limits on account, use `GET
-     *   actions/hosted-runners/limits`
+     * @param maximumRunners The maximum amount of runners to scale up to. Runners will not
+     *   auto-scale above this number. Use this setting to limit your cost.
+     * @param enableStaticIp Whether this runner should be updated with a static public IP. Note
+     *   limit on account. To list limits on account, use `GET actions/hosted-runners/limits`
      * @param size The machine size of the runner. To list available sizes, use `GET
      *   actions/hosted-runners/machine-sizes`
-     * @param imageSource The source type of the runner image to use. Must match the
-     *   source of the image specified by `image_id`. Can be one of `github`,
-     *   `partner`, or `custom`.
-     * @param imageId The unique identifier of the runner image. To list available
-     *   images, use `GET /actions/hosted-runners/images/github-owned`, `GET
-     *   /actions/hosted-runners/images/partner`, or `GET
-     *   /actions/hosted-runners/images/custom`.
-     * @param imageVersion The version of the runner image to deploy. This is
-     *   relevant only for runners using custom images.
-     * @param imageGen Whether to enable image generation for this runner pool. When
-     *   enabled, the runner pool is used to build and publish custom runner images.
+     * @param imageSource The source type of the runner image to use. Must match the source of the
+     *   image specified by `image_id`. Can be one of `github`, `partner`, or `custom`.
+     * @param imageId The unique identifier of the runner image. To list available images, use `GET
+     *   /actions/hosted-runners/images/github-owned`, `GET /actions/hosted-runners/images/partner`,
+     *   or `GET /actions/hosted-runners/images/custom`.
+     * @param imageVersion The version of the runner image to deploy. This is relevant only for
+     *   runners using custom images.
+     * @param imageGen Whether to enable image generation for this runner pool. When enabled, the
+     *   runner pool is used to build and publish custom runner images.
      */
     suspend fun actionsUpdateHostedRunnerForOrg(
         clientConfig: ClientConfig,
@@ -713,28 +757,29 @@ internal object ActionsUpdateHostedRunnerForOrgOperation {
         imageId: String? = null,
         imageVersion: String? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
         return actionsUpdateHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            hostedRunnerId,
-            name,
-            runnerGroupId,
-            maximumRunners,
-            enableStaticIp,
-            size,
-            imageSource,
-            imageId,
-            imageVersion,
-            imageGen,
-            options
-        ).data
+                clientConfig,
+                org,
+                hostedRunnerId,
+                name,
+                runnerGroupId,
+                maximumRunners,
+                enableStaticIp,
+                size,
+                imageSource,
+                imageId,
+                imageVersion,
+                imageGen,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsUpdateHostedRunnerForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsUpdateHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -749,7 +794,7 @@ internal object ActionsUpdateHostedRunnerForOrgOperation {
         imageId: String? = null,
         imageVersion: String? = null,
         imageGen: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunner> {
         return SdkClient.request<ActionsHostedRunner>(
             SdkClient.RequestSpec(
@@ -757,19 +802,20 @@ internal object ActionsUpdateHostedRunnerForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/hosted-runners" +
                     "/${SdkClient.encodePathSegment(hostedRunnerId, name = "hosted_runner_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "runner_group_id" to SdkClient.omitIfNull(runnerGroupId),
-                    "maximum_runners" to SdkClient.omitIfNull(maximumRunners),
-                    "enable_static_ip" to SdkClient.omitIfNull(enableStaticIp),
-                    "size" to SdkClient.omitIfNull(size),
-                    "image_source" to SdkClient.omitIfNull(imageSource),
-                    "image_id" to SdkClient.omitIfNull(imageId),
-                    "image_version" to SdkClient.omitIfNull(imageVersion),
-                    "image_gen" to SdkClient.omitIfNull(imageGen)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "runner_group_id" to SdkClient.omitIfNull(runnerGroupId),
+                        "maximum_runners" to SdkClient.omitIfNull(maximumRunners),
+                        "enable_static_ip" to SdkClient.omitIfNull(enableStaticIp),
+                        "size" to SdkClient.omitIfNull(size),
+                        "image_source" to SdkClient.omitIfNull(imageSource),
+                        "image_id" to SdkClient.omitIfNull(imageId),
+                        "image_version" to SdkClient.omitIfNull(imageVersion),
+                        "image_gen" to SdkClient.omitIfNull(imageGen),
+                    ),
                 operationId = "actionsUpdateHostedRunnerForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -786,20 +832,26 @@ internal object ActionsDeleteHostedRunnerForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsHostedRunner {
-        return actionsDeleteHostedRunnerForOrgWithRawResponse(clientConfig, org, hostedRunnerId, options).data
+        return actionsDeleteHostedRunnerForOrgWithRawResponse(
+                clientConfig,
+                org,
+                hostedRunnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteHostedRunnerForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hostedRunnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsHostedRunner> {
         return SdkClient.request<ActionsHostedRunner>(
             SdkClient.RequestSpec(
@@ -808,7 +860,7 @@ internal object ActionsDeleteHostedRunnerForOrgOperation {
                     "/${SdkClient.encodePathSegment(hostedRunnerId, name = "hosted_runner_id")}",
                 config = clientConfig,
                 operationId = "actionsDeleteHostedRunnerForOrg",
-                options = options
+                options = options,
             )
         )
     }

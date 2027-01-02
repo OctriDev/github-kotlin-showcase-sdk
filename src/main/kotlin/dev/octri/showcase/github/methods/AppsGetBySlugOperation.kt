@@ -12,25 +12,28 @@ import dev.octri.showcase.github.models.Integration
 
 internal object AppsGetBySlugOperation {
     /**
-     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings
-     * URL to identify the app.
+     * Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in
+     * the app's settings URL to identify the app.
      *
-     * > \[!NOTE\] > The `:app_slug` is just the URL-friendly name of your GitHub App. You can find this on the settings
-     * page for your GitHub App (e.g., `github.com).
+     * > \[!NOTE\] > The `:app_slug` is just the URL-friendly name of your GitHub App. You can find
+     * > this on the settings page for your GitHub App (e.g., `github.com).
      */
     suspend fun appsGetBySlug(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Integration {
         return appsGetBySlugWithRawResponse(clientConfig, appSlug, options).data
     }
 
-    /** [appsGetBySlug], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsGetBySlug], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsGetBySlugWithRawResponse(
         clientConfig: ClientConfig,
         appSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Integration> {
         return SdkClient.request<Integration>(
             SdkClient.RequestSpec(
@@ -39,7 +42,7 @@ internal object AppsGetBySlugOperation {
                 config = clientConfig,
                 operationId = "appsGetBySlug",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

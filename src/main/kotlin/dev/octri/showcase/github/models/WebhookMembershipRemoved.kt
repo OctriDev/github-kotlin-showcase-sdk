@@ -31,14 +31,15 @@ data class WebhookMembershipRemovedSender(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookMembershipRemovedSenderTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookMembershipRemovedSenderTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMembershipRemovedSenderTypeEnum && value == other.value
+class WebhookMembershipRemovedSenderTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMembershipRemovedSenderTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,7 +49,8 @@ class WebhookMembershipRemovedSenderTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookMembershipRemovedSenderTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMembershipRemovedSenderTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMembershipRemovedSenderTypeEnum(value)
     }
 }
 
@@ -56,42 +58,41 @@ data class WebhookMembershipRemoved(
     val action: WebhookMembershipRemovedActionEnum,
     @get:JsonInclude val member: WebhooksUser?,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * The scope of the membership. Currently, can only be `team`.
-     */
+    /** The scope of the membership. Currently, can only be `team`. */
     val scope: WebhookMembershipRemovedScopeEnum,
     @get:JsonInclude val sender: WebhookMembershipRemovedSender?,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** Groups of organization members that gives permissions on specified repositories. */
     val team: WebhooksTeam,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
-    val repository: RepositoryWebhooks? = null
+    val repository: RepositoryWebhooks? = null,
 ) : SdkResource()
 
-class WebhookMembershipRemovedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMembershipRemovedActionEnum && value == other.value
+class WebhookMembershipRemovedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMembershipRemovedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,18 +100,18 @@ class WebhookMembershipRemovedActionEnum private constructor(
         @JvmField val REMOVED = WebhookMembershipRemovedActionEnum("removed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMembershipRemovedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMembershipRemovedActionEnum(value)
     }
 }
 
-/**
- * The scope of the membership. Currently, can only be `team`.
- */
-class WebhookMembershipRemovedScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMembershipRemovedScopeEnum && value == other.value
+/** The scope of the membership. Currently, can only be `team`. */
+class WebhookMembershipRemovedScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMembershipRemovedScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,6 +120,7 @@ class WebhookMembershipRemovedScopeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookMembershipRemovedScopeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMembershipRemovedScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMembershipRemovedScopeEnum(value)
     }
 }

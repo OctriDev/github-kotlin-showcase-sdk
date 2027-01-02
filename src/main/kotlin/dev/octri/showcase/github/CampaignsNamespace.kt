@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.Flow
 
 class CampaignsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Lists campaigns in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
     suspend fun listOrgCampaigns(
         org: String,
@@ -23,7 +23,7 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CampaignSummary> {
         return dev.octri.showcase.github.methods.Campaigns.campaignsListOrgCampaigns(
             clientConfig,
@@ -33,14 +33,14 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             direction,
             state,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Lists campaigns in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
     fun listOrgCampaignsPaginated(
         org: String,
@@ -49,7 +49,7 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CampaignSummary> {
         return dev.octri.showcase.github.methods.Campaigns.campaignsListOrgCampaignsPaginated(
             clientConfig,
@@ -59,14 +59,14 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             direction,
             state,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Lists campaigns in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
     fun listOrgCampaignsPages(
         org: String,
@@ -75,7 +75,7 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CampaignSummary>, CampaignSummary>> {
         return dev.octri.showcase.github.methods.Campaigns.campaignsListOrgCampaignsPages(
             clientConfig,
@@ -85,15 +85,16 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             direction,
             state,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Create a campaign for an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint. Fine-grained tokens must have the "Code scanning alerts" repository
-     * permissions (read) on all repositories included in the campaign.
+     * Create a campaign for an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint. Fine-grained tokens
+     * must have the "Code scanning alerts" repository permissions (read) on all repositories
+     * included in the campaign.
      */
     suspend fun createCampaign(
         org: String,
@@ -103,10 +104,13 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
         managers: List<String>? = null,
         teamManagers: List<String>? = null,
         contactLink: String? = null,
-        codeScanningAlerts: List<dev.octri.showcase.github.methods.Campaigns.CampaignsCreateCampaignCodeScanningAlertsItem>? =
+        codeScanningAlerts:
+            List<
+                dev.octri.showcase.github.methods.Campaigns.CampaignsCreateCampaignCodeScanningAlertsItem
+            >? =
             null,
         generateIssues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
         return dev.octri.showcase.github.methods.Campaigns.campaignsCreateCampaign(
             clientConfig,
@@ -119,32 +123,32 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             contactLink,
             codeScanningAlerts,
             generateIssues,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Gets a campaign for an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
     suspend fun getCampaignSummary(
         org: String,
         campaignNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
         return dev.octri.showcase.github.methods.Campaigns.campaignsGetCampaignSummary(
             clientConfig,
             org,
             campaignNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Updates a campaign in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
     suspend fun updateCampaign(
         org: String,
@@ -156,7 +160,7 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
         endsAt: OffsetDateTime? = null,
         contactLink: String? = null,
         state: CampaignState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
         return dev.octri.showcase.github.methods.Campaigns.campaignsUpdateCampaign(
             clientConfig,
@@ -169,33 +173,43 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             endsAt,
             contactLink,
             state,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Deletes a campaign in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      */
-    suspend fun deleteCampaign(org: String, campaignNumber: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteCampaign(
+        org: String,
+        campaignNumber: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Campaigns.campaignsDeleteCampaign(
             clientConfig,
             org,
             campaignNumber,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CampaignsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CampaignsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint.
+         * Lists campaigns in an organization. The authenticated user must be an owner or security
+         * manager for the organization to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint.
          */
         suspend fun listOrgCampaigns(
             org: String,
@@ -204,25 +218,27 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
             state: CampaignState? = null,
             sort: CampaignsListOrgCampaignsSort? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CampaignSummary>> {
-            return dev.octri.showcase.github.methods.Campaigns.campaignsListOrgCampaignsWithRawResponse(
-                clientConfig,
-                org,
-                page,
-                perPage,
-                direction,
-                state,
-                sort,
-                options
-            )
+            return dev.octri.showcase.github.methods.Campaigns
+                .campaignsListOrgCampaignsWithRawResponse(
+                    clientConfig,
+                    org,
+                    page,
+                    perPage,
+                    direction,
+                    state,
+                    sort,
+                    options,
+                )
         }
 
         /**
-         * Create a campaign for an organization. The authenticated user must be an owner or security manager for the
-         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint. Fine-grained tokens must have the "Code scanning alerts"
-         * repository permissions (read) on all repositories included in the campaign.
+         * Create a campaign for an organization. The authenticated user must be an owner or
+         * security manager for the organization to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `security_events` scope to use this endpoint.
+         * Fine-grained tokens must have the "Code scanning alerts" repository permissions (read) on
+         * all repositories included in the campaign.
          */
         suspend fun createCampaign(
             org: String,
@@ -232,48 +248,53 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             managers: List<String>? = null,
             teamManagers: List<String>? = null,
             contactLink: String? = null,
-            codeScanningAlerts: List<dev.octri.showcase.github.methods.Campaigns.CampaignsCreateCampaignCodeScanningAlertsItem>? =
+            codeScanningAlerts:
+                List<
+                    dev.octri.showcase.github.methods.Campaigns.CampaignsCreateCampaignCodeScanningAlertsItem
+                >? =
                 null,
             generateIssues: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CampaignSummary> {
-            return dev.octri.showcase.github.methods.Campaigns.campaignsCreateCampaignWithRawResponse(
-                clientConfig,
-                org,
-                name,
-                description,
-                endsAt,
-                managers,
-                teamManagers,
-                contactLink,
-                codeScanningAlerts,
-                generateIssues,
-                options
-            )
+            return dev.octri.showcase.github.methods.Campaigns
+                .campaignsCreateCampaignWithRawResponse(
+                    clientConfig,
+                    org,
+                    name,
+                    description,
+                    endsAt,
+                    managers,
+                    teamManagers,
+                    contactLink,
+                    codeScanningAlerts,
+                    generateIssues,
+                    options,
+                )
         }
 
         /**
-         * Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
-         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint.
+         * Gets a campaign for an organization. The authenticated user must be an owner or security
+         * manager for the organization to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint.
          */
         suspend fun getCampaignSummary(
             org: String,
             campaignNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CampaignSummary> {
-            return dev.octri.showcase.github.methods.Campaigns.campaignsGetCampaignSummaryWithRawResponse(
-                clientConfig,
-                org,
-                campaignNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.Campaigns
+                .campaignsGetCampaignSummaryWithRawResponse(
+                    clientConfig,
+                    org,
+                    campaignNumber,
+                    options,
+                )
         }
 
         /**
-         * Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
-         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint.
+         * Updates a campaign in an organization. The authenticated user must be an owner or
+         * security manager for the organization to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `security_events` scope to use this endpoint.
          */
         suspend fun updateCampaign(
             org: String,
@@ -285,40 +306,41 @@ class CampaignsNamespace(private val clientConfig: ClientConfig) {
             endsAt: OffsetDateTime? = null,
             contactLink: String? = null,
             state: CampaignState? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CampaignSummary> {
-            return dev.octri.showcase.github.methods.Campaigns.campaignsUpdateCampaignWithRawResponse(
-                clientConfig,
-                org,
-                campaignNumber,
-                name,
-                description,
-                managers,
-                teamManagers,
-                endsAt,
-                contactLink,
-                state,
-                options
-            )
+            return dev.octri.showcase.github.methods.Campaigns
+                .campaignsUpdateCampaignWithRawResponse(
+                    clientConfig,
+                    org,
+                    campaignNumber,
+                    name,
+                    description,
+                    managers,
+                    teamManagers,
+                    endsAt,
+                    contactLink,
+                    state,
+                    options,
+                )
         }
 
         /**
-         * Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
-         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint.
+         * Deletes a campaign in an organization. The authenticated user must be an owner or
+         * security manager for the organization to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `security_events` scope to use this endpoint.
          */
         suspend fun deleteCampaign(
             org: String,
             campaignNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Campaigns.campaignsDeleteCampaignWithRawResponse(
-                clientConfig,
-                org,
-                campaignNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.Campaigns
+                .campaignsDeleteCampaignWithRawResponse(
+                    clientConfig,
+                    org,
+                    campaignNumber,
+                    options,
+                )
         }
-
     }
 }

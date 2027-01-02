@@ -21,18 +21,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsGetOrgActionsPoliciesOperation {
     /**
-     * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-     * levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+     * Lists Actions policies configured for an organization. Set `has_parents` to include policies
+     * configured at higher levels that apply to the organization, and use `page` and `per_page` to
+     * paginate the results.
      *
      * List all Actions policies for an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param hasParents Include policies configured at higher levels that apply to
-     *   this organization
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param hasParents Include policies configured at higher levels that apply to this
+     *   organization
      */
     suspend fun actionsGetOrgActionsPolicies(
         clientConfig: ClientConfig,
@@ -40,14 +41,22 @@ internal object ActionsGetOrgActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetOrgActionsPoliciesResponse {
-        return actionsGetOrgActionsPoliciesWithRawResponse(clientConfig, org, perPage, page, hasParents, options).data
+        return actionsGetOrgActionsPoliciesWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                hasParents,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetOrgActionsPolicies], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetOrgActionsPolicies], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetOrgActionsPoliciesWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,38 +64,40 @@ internal object ActionsGetOrgActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetOrgActionsPoliciesResponse> {
         return SdkClient.request<Actions.ActionsGetOrgActionsPoliciesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/policies",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "has_parents" to SdkClient.queryValue(hasParents)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "has_parents" to SdkClient.queryValue(hasParents),
+                    ),
                 operationId = "actionsGetOrgActionsPolicies",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-     * levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+     * Lists Actions policies configured for an organization. Set `has_parents` to include policies
+     * configured at higher levels that apply to the organization, and use `page` and `per_page` to
+     * paginate the results.
      *
      * List all Actions policies for an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param hasParents Include policies configured at higher levels that apply to
-     *   this organization
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param hasParents Include policies configured at higher levels that apply to this
+     *   organization
      */
     fun actionsGetOrgActionsPoliciesPaginated(
         clientConfig: ClientConfig,
@@ -94,9 +105,11 @@ internal object ActionsGetOrgActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsPolicy> =
-        sdkItems(actionsGetOrgActionsPoliciesPages(clientConfig, org, perPage, page, hasParents, options))
+        sdkItems(
+            actionsGetOrgActionsPoliciesPages(clientConfig, org, perPage, page, hasParents, options)
+        )
 
     /** The pages of [actionsGetOrgActionsPoliciesPaginated], each with the answer it came in. */
     fun actionsGetOrgActionsPoliciesPages(
@@ -105,30 +118,32 @@ internal object ActionsGetOrgActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsGetOrgActionsPoliciesResponse, ActionsPolicy>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsGetOrgActionsPolicies(clientConfig, org, perPage, count, hasParents, options)
-        val found = answer.policies.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsGetOrgActionsPoliciesResponse, ActionsPolicy>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsGetOrgActionsPolicies(clientConfig, org, perPage, count, hasParents, options)
+            val found = answer.policies.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateOrgActionsPolicyOperation {
     /**
-     * Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
-     * explicit condition.
+     * Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows
+     * without storing an explicit condition.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the policy.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
-     * @param conditions Conditions for an organization Actions policy. The
-     *   conditions object should contain one of `repository_name`, `repository_id`, or
-     *   `repository_property`, and may also contain `workflow_path`.
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
+     * @param conditions Conditions for an organization Actions policy. The conditions object should
+     *   contain one of `repository_name`, `repository_id`, or `repository_property`, and may also
+     *   contain `workflow_path`.
      * @param rules An array of rules within the policy.
      */
     suspend fun actionsCreateOrgActionsPolicy(
@@ -138,22 +153,23 @@ internal object ActionsCreateOrgActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return actionsCreateOrgActionsPolicyWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            enforcement,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                enforcement,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateOrgActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -162,26 +178,28 @@ internal object ActionsCreateOrgActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/policies",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "enforcement" to enforcement,
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "enforcement" to enforcement,
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "actionsCreateOrgActionsPolicy",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -198,19 +216,20 @@ internal object ActionsGetOrgActionsPolicyOperation {
         clientConfig: ClientConfig,
         org: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return actionsGetOrgActionsPolicyWithRawResponse(clientConfig, org, policyId, options).data
     }
 
     /**
-     * [actionsGetOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsGetOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetOrgActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
@@ -220,7 +239,7 @@ internal object ActionsGetOrgActionsPolicyOperation {
                 config = clientConfig,
                 operationId = "actionsGetOrgActionsPolicy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -228,18 +247,18 @@ internal object ActionsGetOrgActionsPolicyOperation {
 
 internal object ActionsUpdateOrgActionsPolicyOperation {
     /**
-     * Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing workflow
-     * targeting.
+     * Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's
+     * existing workflow targeting.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param policyId The ID of the policy.
      * @param name The name of the policy.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
-     * @param conditions Conditions for an organization Actions policy. The
-     *   conditions object should contain one of `repository_name`, `repository_id`, or
-     *   `repository_property`, and may also contain `workflow_path`.
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
+     * @param conditions Conditions for an organization Actions policy. The conditions object should
+     *   contain one of `repository_name`, `repository_id`, or `repository_property`, and may also
+     *   contain `workflow_path`.
      * @param rules An array of rules within the policy.
      */
     suspend fun actionsUpdateOrgActionsPolicy(
@@ -250,23 +269,24 @@ internal object ActionsUpdateOrgActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return actionsUpdateOrgActionsPolicyWithRawResponse(
-            clientConfig,
-            org,
-            policyId,
-            name,
-            enforcement,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                org,
+                policyId,
+                name,
+                enforcement,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsUpdateOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsUpdateOrgActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -276,7 +296,7 @@ internal object ActionsUpdateOrgActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyOrgConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
@@ -284,19 +304,21 @@ internal object ActionsUpdateOrgActionsPolicyOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/policies" +
                     "/${SdkClient.encodePathSegment(policyId, name = "policy_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "enforcement" to SdkClient.omitIfNull(enforcement),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "actionsUpdateOrgActionsPolicy",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -304,8 +326,8 @@ internal object ActionsUpdateOrgActionsPolicyOperation {
 
 internal object ActionsDeleteOrgActionsPolicyOperation {
     /**
-     * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy
-     * to remove; the policy must belong to that organization.
+     * Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the
+     * organization and policy to remove; the policy must belong to that organization.
      *
      * Delete an Actions policy for an organization.
      *
@@ -316,20 +338,21 @@ internal object ActionsDeleteOrgActionsPolicyOperation {
         clientConfig: ClientConfig,
         org: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteOrgActionsPolicyWithRawResponse(clientConfig, org, policyId, options).data
+        return actionsDeleteOrgActionsPolicyWithRawResponse(clientConfig, org, policyId, options)
+            .data
     }
 
     /**
-     * [actionsDeleteOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteOrgActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteOrgActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -340,7 +363,7 @@ internal object ActionsDeleteOrgActionsPolicyOperation {
                 operationId = "actionsDeleteOrgActionsPolicy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -348,21 +371,19 @@ internal object ActionsDeleteOrgActionsPolicyOperation {
 
 internal object ActionsGetRepoActionsPoliciesOperation {
     /**
-     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-     * levels, and `page` and `per_page` to paginate the results.
+     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+     * configured at higher levels, and `page` and `per_page` to paginate the results.
      *
      * List all Actions policies for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param hasParents Include policies configured at higher levels that apply to
-     *   this repository
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param hasParents Include policies configured at higher levels that apply to this repository
      */
     suspend fun actionsGetRepoActionsPolicies(
         clientConfig: ClientConfig,
@@ -371,22 +392,23 @@ internal object ActionsGetRepoActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetRepoActionsPoliciesResponse {
         return actionsGetRepoActionsPoliciesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            hasParents,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                hasParents,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetRepoActionsPolicies], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetRepoActionsPolicies], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetRepoActionsPoliciesWithRawResponse(
         clientConfig: ClientConfig,
@@ -395,7 +417,7 @@ internal object ActionsGetRepoActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetRepoActionsPoliciesResponse> {
         return SdkClient.request<Actions.ActionsGetRepoActionsPoliciesResponse>(
             SdkClient.RequestSpec(
@@ -403,34 +425,33 @@ internal object ActionsGetRepoActionsPoliciesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/policies",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "has_parents" to SdkClient.queryValue(hasParents)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "has_parents" to SdkClient.queryValue(hasParents),
+                    ),
                 operationId = "actionsGetRepoActionsPolicies",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-     * levels, and `page` and `per_page` to paginate the results.
+     * Lists Actions policies that apply to a repository. Use `has_parents` to include policies
+     * configured at higher levels, and `page` and `per_page` to paginate the results.
      *
      * List all Actions policies for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param hasParents Include policies configured at higher levels that apply to
-     *   this repository
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param hasParents Include policies configured at higher levels that apply to this repository
      */
     fun actionsGetRepoActionsPoliciesPaginated(
         clientConfig: ClientConfig,
@@ -439,9 +460,19 @@ internal object ActionsGetRepoActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsPolicy> =
-        sdkItems(actionsGetRepoActionsPoliciesPages(clientConfig, owner, repo, perPage, page, hasParents, options))
+        sdkItems(
+            actionsGetRepoActionsPoliciesPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                hasParents,
+                options,
+            )
+        )
 
     /** The pages of [actionsGetRepoActionsPoliciesPaginated], each with the answer it came in. */
     fun actionsGetRepoActionsPoliciesPages(
@@ -451,33 +482,41 @@ internal object ActionsGetRepoActionsPoliciesOperation {
         perPage: Long? = null,
         page: Long? = null,
         hasParents: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsGetRepoActionsPoliciesResponse, ActionsPolicy>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsGetRepoActionsPolicies(clientConfig, owner, repo, perPage, count, hasParents, options)
-        val found = answer.policies.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsGetRepoActionsPoliciesResponse, ActionsPolicy>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsGetRepoActionsPolicies(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    hasParents,
+                    options,
+                )
+            val found = answer.policies.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateRepoActionsPolicyOperation {
     /**
-     * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
-     * explicit condition.
+     * Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows
+     * without storing an explicit condition.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the policy.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
-     * @param conditions Conditions for a repository Actions policy. The object may
-     *   be empty to preserve or use the default workflow targeting, or contain only
-     *   `workflow_path`.
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
+     * @param conditions Conditions for a repository Actions policy. The object may be empty to
+     *   preserve or use the default workflow targeting, or contain only `workflow_path`.
      * @param rules An array of rules within the policy.
      */
     suspend fun actionsCreateRepoActionsPolicy(
@@ -488,23 +527,24 @@ internal object ActionsCreateRepoActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return actionsCreateRepoActionsPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            enforcement,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                enforcement,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateRepoActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -514,7 +554,7 @@ internal object ActionsCreateRepoActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
@@ -522,19 +562,21 @@ internal object ActionsCreateRepoActionsPolicyOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/policies",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "enforcement" to enforcement,
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "enforcement" to enforcement,
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "actionsCreateRepoActionsPolicy",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -542,15 +584,14 @@ internal object ActionsCreateRepoActionsPolicyOperation {
 
 internal object ActionsGetRepoActionsPolicyOperation {
     /**
-     * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its
-     * target, source, enforcement level, and rules.
+     * Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy
+     * and inspect its target, source, enforcement level, and rules.
      *
      * Get a specific Actions policy for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param policyId The ID of the policy.
      */
     suspend fun actionsGetRepoActionsPolicy(
@@ -558,21 +599,28 @@ internal object ActionsGetRepoActionsPolicyOperation {
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
-        return actionsGetRepoActionsPolicyWithRawResponse(clientConfig, owner, repo, policyId, options).data
+        return actionsGetRepoActionsPolicyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                policyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetRepoActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
@@ -583,7 +631,7 @@ internal object ActionsGetRepoActionsPolicyOperation {
                 config = clientConfig,
                 operationId = "actionsGetRepoActionsPolicy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -591,21 +639,19 @@ internal object ActionsGetRepoActionsPolicyOperation {
 
 internal object ActionsUpdateRepoActionsPolicyOperation {
     /**
-     * Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
-     * targeting.
+     * Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's
+     * existing workflow targeting.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param policyId The ID of the policy.
      * @param name The name of the policy.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
-     * @param conditions Conditions for a repository Actions policy. The object may
-     *   be empty to preserve or use the default workflow targeting, or contain only
-     *   `workflow_path`.
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
+     * @param conditions Conditions for a repository Actions policy. The object may be empty to
+     *   preserve or use the default workflow targeting, or contain only `workflow_path`.
      * @param rules An array of rules within the policy.
      */
     suspend fun actionsUpdateRepoActionsPolicy(
@@ -617,24 +663,25 @@ internal object ActionsUpdateRepoActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPolicy {
         return actionsUpdateRepoActionsPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            policyId,
-            name,
-            enforcement,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                policyId,
+                name,
+                enforcement,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsUpdateRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsUpdateRepoActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -645,7 +692,7 @@ internal object ActionsUpdateRepoActionsPolicyOperation {
         enforcement: RepositoryRuleEnforcement? = null,
         conditions: ActionsPolicyRepoConditions? = null,
         rules: List<ActionsRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPolicy> {
         return SdkClient.request<ActionsPolicy>(
             SdkClient.RequestSpec(
@@ -654,19 +701,21 @@ internal object ActionsUpdateRepoActionsPolicyOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/policies" +
                     "/${SdkClient.encodePathSegment(policyId, name = "policy_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "enforcement" to SdkClient.omitIfNull(enforcement),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "actionsUpdateRepoActionsPolicy",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -674,15 +723,14 @@ internal object ActionsUpdateRepoActionsPolicyOperation {
 
 internal object ActionsDeleteRepoActionsPolicyOperation {
     /**
-     * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
-     * operation does not return a response body when successful.
+     * Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want
+     * to remove; this operation does not return a response body when successful.
      *
      * Delete an Actions policy for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param policyId The ID of the policy.
      */
     suspend fun actionsDeleteRepoActionsPolicy(
@@ -690,21 +738,28 @@ internal object ActionsDeleteRepoActionsPolicyOperation {
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteRepoActionsPolicyWithRawResponse(clientConfig, owner, repo, policyId, options).data
+        return actionsDeleteRepoActionsPolicyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                policyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteRepoActionsPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteRepoActionsPolicyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         policyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -716,7 +771,7 @@ internal object ActionsDeleteRepoActionsPolicyOperation {
                 operationId = "actionsDeleteRepoActionsPolicy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }

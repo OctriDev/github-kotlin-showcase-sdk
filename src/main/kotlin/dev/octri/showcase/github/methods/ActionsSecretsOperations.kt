@@ -21,65 +21,72 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListOrgSecretsOperation {
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListOrgSecrets(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListOrgSecretsResponse {
         return actionsListOrgSecretsWithRawResponse(clientConfig, org, perPage, page, options).data
     }
 
-    /** [actionsListOrgSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsListOrgSecrets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsListOrgSecretsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListOrgSecretsResponse> {
         return SdkClient.request<Actions.ActionsListOrgSecretsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListOrgSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListOrgSecretsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsSecret> =
         sdkItems(actionsListOrgSecretsPages(clientConfig, org, perPage, page, options))
 
@@ -89,40 +96,44 @@ internal object ActionsListOrgSecretsOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListOrgSecretsResponse, OrganizationActionsSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListOrgSecrets(clientConfig, org, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListOrgSecretsResponse, OrganizationActionsSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = actionsListOrgSecrets(clientConfig, org, perPage, count, options)
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetOrgPublicKeyOperation {
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. The authenticated user must have collaborator access to a repository to create, update, or read
-     * secrets. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. The authenticated user must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth tokens and personal access tokens
+     * (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetOrgPublicKey(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPublicKey {
         return actionsGetOrgPublicKeyWithRawResponse(clientConfig, org, options).data
     }
 
-    /** [actionsGetOrgPublicKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetOrgPublicKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsGetOrgPublicKeyWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPublicKey> {
         return SdkClient.request<ActionsPublicKey>(
             SdkClient.RequestSpec(
@@ -131,7 +142,7 @@ internal object ActionsGetOrgPublicKeyOperation {
                     "/public-key",
                 config = clientConfig,
                 operationId = "actionsGetOrgPublicKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -139,10 +150,11 @@ internal object ActionsGetOrgPublicKeyOperation {
 
 internal object ActionsGetOrgSecretOperation {
     /**
-     * Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to a repository to create, update, or read secrets OAuth tokens and personal access tokens
-     * (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single organization secret without revealing its encrypted value. The authenticated
+     * user must have collaborator access to a repository to create, update, or read secrets OAuth
+     * tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -151,17 +163,20 @@ internal object ActionsGetOrgSecretOperation {
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsSecret {
         return actionsGetOrgSecretWithRawResponse(clientConfig, org, secretName, options).data
     }
 
-    /** [actionsGetOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun actionsGetOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationActionsSecret> {
         return SdkClient.request<OrganizationActionsSecret>(
             SdkClient.RequestSpec(
@@ -170,7 +185,7 @@ internal object ActionsGetOrgSecretOperation {
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "actionsGetOrgSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -178,26 +193,26 @@ internal object ActionsGetOrgSecretOperation {
 
 internal object ActionsCreateOrUpdateOrgSecretOperation {
     /**
-     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use…
+     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint.
+     * If the repository is private, OAuth tokens and personal access tokens (classic) need the
+     * `repo` scope to use…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param encryptedValue Value for your secret, encrypted with LibSodium using
-     *   the public key retrieved from the Get an organization public key endpoint.
+     * @param encryptedValue Value for your secret, encrypted with LibSodium using the public key
+     *   retrieved from the Get an organization public key endpoint.
      * @param keyId ID of the key you used to encrypt the secret.
-     * @param visibility Which type of organization repositories have access to the
-     *   organization secret. `selected` means only the repositories specified by
-     *   `selected_repository_ids` can access the secret.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   organization secret. You can only provide a list of repository ids when the
-     *   `visibility` is set to `selected`. You can manage the list of selected
-     *   repositories using the List selected repositories for an organization secret,
-     *   Set selected repositories for an organization secret, and Remove selected
-     *   repository from an organization secret endpoints.
+     * @param visibility Which type of organization repositories have access to the organization
+     *   secret. `selected` means only the repositories specified by `selected_repository_ids` can
+     *   access the secret.
+     * @param selectedRepositoryIds An array of repository ids that can access the organization
+     *   secret. You can only provide a list of repository ids when the `visibility` is set to
+     *   `selected`. You can manage the list of selected repositories using the List selected
+     *   repositories for an organization secret, Set selected repositories for an organization
+     *   secret, and Remove selected repository from an organization secret endpoints.
      */
     suspend fun actionsCreateOrUpdateOrgSecret(
         clientConfig: ClientConfig,
@@ -207,23 +222,24 @@ internal object ActionsCreateOrUpdateOrgSecretOperation {
         keyId: String,
         visibility: ActionsCreateOrUpdateOrgSecretVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsCreateOrUpdateOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            encryptedValue,
-            keyId,
-            visibility,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                encryptedValue,
+                keyId,
+                visibility,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateOrUpdateOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateOrUpdateOrgSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateOrUpdateOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -233,12 +249,12 @@ internal object ActionsCreateOrUpdateOrgSecretOperation {
         keyId: String,
         visibility: ActionsCreateOrUpdateOrgSecretVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         Validation.validatePattern(
             "encrypted_value",
             encryptedValue,
-            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
         )
 
         return SdkClient.request<EmptyObject>(
@@ -247,14 +263,15 @@ internal object ActionsCreateOrUpdateOrgSecretOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "encrypted_value" to encryptedValue,
-                    "key_id" to keyId,
-                    "visibility" to visibility,
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "encrypted_value" to encryptedValue,
+                        "key_id" to keyId,
+                        "visibility" to visibility,
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "actionsCreateOrUpdateOrgSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -262,10 +279,11 @@ internal object ActionsCreateOrUpdateOrgSecretOperation {
 
 internal object ActionsDeleteOrgSecretOperation {
     /**
-     * Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a secret in an organization using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -274,17 +292,20 @@ internal object ActionsDeleteOrgSecretOperation {
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDeleteOrgSecretWithRawResponse(clientConfig, org, secretName, options).data
     }
 
-    /** [actionsDeleteOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsDeleteOrgSecret], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsDeleteOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -294,7 +315,7 @@ internal object ActionsDeleteOrgSecretOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -302,17 +323,18 @@ internal object ActionsDeleteOrgSecretOperation {
 
 internal object ActionsListSelectedReposForOrgSecretOperation {
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelectedReposForOrgSecret(
         clientConfig: ClientConfig,
@@ -320,21 +342,22 @@ internal object ActionsListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelectedReposForOrgSecretResponse {
         return actionsListSelectedReposForOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListSelectedReposForOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -342,7 +365,7 @@ internal object ActionsListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelectedReposForOrgSecretResponse> {
         return SdkClient.request<Actions.ActionsListSelectedReposForOrgSecretResponse>(
             SdkClient.RequestSpec(
@@ -350,25 +373,30 @@ internal object ActionsListSelectedReposForOrgSecretOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}/repositories",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "actionsListSelectedReposForOrgSecret",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. Authenticated users must have collaborator access to a repository to create, update, or read secrets.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read secrets. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelectedReposForOrgSecretPaginated(
         clientConfig: ClientConfig,
@@ -376,71 +404,92 @@ internal object ActionsListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(actionsListSelectedReposForOrgSecretPages(clientConfig, org, secretName, page, perPage, options))
+        sdkItems(
+            actionsListSelectedReposForOrgSecretPages(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
+        )
 
-    /** The pages of [actionsListSelectedReposForOrgSecretPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelectedReposForOrgSecretPaginated], each with the answer it came
+     * in.
+     */
     fun actionsListSelectedReposForOrgSecretPages(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Actions.ActionsListSelectedReposForOrgSecretResponse, MinimalRepository>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelectedReposForOrgSecret(clientConfig, org, secretName, count, perPage, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListSelectedReposForOrgSecret(
+                    clientConfig,
+                    org,
+                    secretName,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetSelectedReposForOrgSecretOperation {
     /**
-     * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Replaces all repositories for an organization secret when the `visibility` for repository
+     * access is set to `selected`. The visibility is set when you Create or update an organization
+     * secret. Authenticated users must have collaborator access to a repository to create, update,
+     * or read secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   organization secret. You can only provide a list of repository ids when the
-     *   `visibility` is set to `selected`. You can add and remove individual
-     *   repositories using the Add selected repository to an organization secret and
-     *   Remove selected repository from an organization secret endpoints.
+     * @param selectedRepositoryIds An array of repository ids that can access the organization
+     *   secret. You can only provide a list of repository ids when the `visibility` is set to
+     *   `selected`. You can add and remove individual repositories using the Add selected
+     *   repository to an organization secret and Remove selected repository from an organization
+     *   secret endpoints.
      */
     suspend fun actionsSetSelectedReposForOrgSecret(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelectedReposForOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsSetSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsSetSelectedReposForOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -451,7 +500,7 @@ internal object ActionsSetSelectedReposForOrgSecretOperation {
                 body = SdkClient.bodyMap("selected_repository_ids" to selectedRepositoryIds),
                 operationId = "actionsSetSelectedReposForOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -459,16 +508,17 @@ internal object ActionsSetSelectedReposForOrgSecretOperation {
 
 internal object ActionsAddSelectedRepoToOrgSecretOperation {
     /**
-     * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo` scope for private
-     * repositories.
+     * Adds a repository to an organization secret's selected repository list. Use this operation
+     * when the secret's `visibility` is set to `selected`; the authenticated user must have
+     * collaborator access to the repository. OAuth tokens and personal access tokens (classic) need
+     * the `admin:org` scope, plus the `repo` scope for private repositories.
      *
-     * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`. For
-     * more information about setting the visibility, see Create or update an organization secret. Authenticated users
-     * must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens…
+     * Adds a repository to an organization secret when the `visibility` for repository access is
+     * set to `selected`. For more information about setting the visibility, see Create or update an
+     * organization secret. Authenticated users must have collaborator access to a repository to
+     * create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+     * personal access tokens…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -478,27 +528,28 @@ internal object ActionsAddSelectedRepoToOrgSecretOperation {
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsAddSelectedRepoToOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddSelectedRepoToOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsAddSelectedRepoToOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsAddSelectedRepoToOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -509,7 +560,7 @@ internal object ActionsAddSelectedRepoToOrgSecretOperation {
                 config = clientConfig,
                 operationId = "actionsAddSelectedRepoToOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -517,16 +568,16 @@ internal object ActionsAddSelectedRepoToOrgSecretOperation {
 
 internal object ActionsRemoveSelectedRepoFromOrgSecretOperation {
     /**
-     * Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
-     * `visibility` is set to `selected`; the authenticated user must have collaborator access to the repository. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo` scope for private
-     * repositories.
+     * Removes a repository from an organization secret's selected repository list. Use this
+     * operation when the secret's `visibility` is set to `selected`; the authenticated user must
+     * have collaborator access to the repository. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope, plus the `repo` scope for private repositories.
      *
-     * Removes a repository from an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must have
-     * collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope
-     * is also required.
+     * Removes a repository from an organization secret when the `visibility` for repository access
+     * is set to `selected`. The visibility is set when you Create or update an organization secret.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint. If the repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -536,27 +587,28 @@ internal object ActionsRemoveSelectedRepoFromOrgSecretOperation {
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsRemoveSelectedRepoFromOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveSelectedRepoFromOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsRemoveSelectedRepoFromOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsRemoveSelectedRepoFromOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -567,7 +619,7 @@ internal object ActionsRemoveSelectedRepoFromOrgSecretOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveSelectedRepoFromOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -575,18 +627,18 @@ internal object ActionsRemoveSelectedRepoFromOrgSecretOperation {
 
 internal object ActionsListRepoSecretsOperation {
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListRepoSecrets(
         clientConfig: ClientConfig,
@@ -594,19 +646,30 @@ internal object ActionsListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListRepoSecretsResponse {
-        return actionsListRepoSecretsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return actionsListRepoSecretsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [actionsListRepoSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsListRepoSecrets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsListRepoSecretsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListRepoSecretsResponse> {
         return SdkClient.request<Actions.ActionsListRepoSecretsResponse>(
             SdkClient.RequestSpec(
@@ -614,26 +677,30 @@ internal object ActionsListRepoSecretsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListRepoSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
-     * have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * secrets. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListRepoSecretsPaginated(
         clientConfig: ClientConfig,
@@ -641,7 +708,7 @@ internal object ActionsListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsSecret> =
         sdkItems(actionsListRepoSecretsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -652,45 +719,47 @@ internal object ActionsListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListRepoSecretsResponse, ActionsSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListRepoSecrets(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListRepoSecretsResponse, ActionsSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = actionsListRepoSecrets(clientConfig, owner, repo, perPage, count, options)
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetRepoPublicKeyOperation {
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private,
-     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. Anyone with read access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetRepoPublicKey(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsPublicKey {
         return actionsGetRepoPublicKeyWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [actionsGetRepoPublicKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsGetRepoPublicKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetRepoPublicKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsPublicKey> {
         return SdkClient.request<ActionsPublicKey>(
             SdkClient.RequestSpec(
@@ -699,7 +768,7 @@ internal object ActionsGetRepoPublicKeyOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/secrets/public-key",
                 config = clientConfig,
                 operationId = "actionsGetRepoPublicKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -707,14 +776,13 @@ internal object ActionsGetRepoPublicKeyOperation {
 
 internal object ActionsGetRepoSecretOperation {
     /**
-     * Gets a single repository secret without revealing its encrypted value. The authenticated user must have
-     * collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a single repository secret without revealing its encrypted value. The authenticated user
+     * must have collaborator access to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
      */
     suspend fun actionsGetRepoSecret(
@@ -722,18 +790,22 @@ internal object ActionsGetRepoSecretOperation {
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsSecret {
-        return actionsGetRepoSecretWithRawResponse(clientConfig, owner, repo, secretName, options).data
+        return actionsGetRepoSecretWithRawResponse(clientConfig, owner, repo, secretName, options)
+            .data
     }
 
-    /** [actionsGetRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetRepoSecret], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsGetRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsSecret> {
         return SdkClient.request<ActionsSecret>(
             SdkClient.RequestSpec(
@@ -743,7 +815,7 @@ internal object ActionsGetRepoSecretOperation {
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "actionsGetRepoSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -751,18 +823,17 @@ internal object ActionsGetRepoSecretOperation {
 
 internal object ActionsCreateOrUpdateRepoSecretOperation {
     /**
-     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." Authenticated
+     * users must have collaborator access to a repository to create, update, or read secrets. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
-     * @param encryptedValue Value for your secret, encrypted with LibSodium using
-     *   the public key retrieved from the Get a repository public key endpoint.
+     * @param encryptedValue Value for your secret, encrypted with LibSodium using the public key
+     *   retrieved from the Get a repository public key endpoint.
      * @param keyId ID of the key you used to encrypt the secret.
      */
     suspend fun actionsCreateOrUpdateRepoSecret(
@@ -772,22 +843,23 @@ internal object ActionsCreateOrUpdateRepoSecretOperation {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsCreateOrUpdateRepoSecretWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            secretName,
-            encryptedValue,
-            keyId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                secretName,
+                encryptedValue,
+                keyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateOrUpdateRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateOrUpdateRepoSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateOrUpdateRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -796,12 +868,12 @@ internal object ActionsCreateOrUpdateRepoSecretOperation {
         secretName: String,
         encryptedValue: String,
         keyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         Validation.validatePattern(
             "encrypted_value",
             encryptedValue,
-            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+            "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
         )
 
         return SdkClient.request<EmptyObject>(
@@ -813,7 +885,7 @@ internal object ActionsCreateOrUpdateRepoSecretOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("encrypted_value" to encryptedValue, "key_id" to keyId),
                 operationId = "actionsCreateOrUpdateRepoSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -821,14 +893,13 @@ internal object ActionsCreateOrUpdateRepoSecretOperation {
 
 internal object ActionsDeleteRepoSecretOperation {
     /**
-     * Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Deletes a secret in a repository using the secret name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read secrets. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
      */
     suspend fun actionsDeleteRepoSecret(
@@ -836,20 +907,28 @@ internal object ActionsDeleteRepoSecretOperation {
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteRepoSecretWithRawResponse(clientConfig, owner, repo, secretName, options).data
+        return actionsDeleteRepoSecretWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsDeleteRepoSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -860,7 +939,7 @@ internal object ActionsDeleteRepoSecretOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteRepoSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

@@ -10,13 +10,11 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-data class PullRequestStackMinimalBase(
-    val ref: String
-) : SdkResource()
+data class PullRequestStackMinimalBase(val ref: String) : SdkResource()
 
 data class PullRequestStackMinimalPullRequestsItemHead(
     val ref: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class PullRequestStackMinimalPullRequestsItem(
@@ -24,15 +22,16 @@ data class PullRequestStackMinimalPullRequestsItem(
     val state: PullRequestStackMinimalPullRequestsItemStateEnum,
     val draft: Boolean,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
-    val head: PullRequestStackMinimalPullRequestsItemHead
+    val head: PullRequestStackMinimalPullRequestsItemHead,
 ) : SdkResource()
 
-class PullRequestStackMinimalPullRequestsItemStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestStackMinimalPullRequestsItemStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestStackMinimalPullRequestsItemStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,7 +40,8 @@ class PullRequestStackMinimalPullRequestsItemStateEnum private constructor(
         @JvmField val CLOSED = PullRequestStackMinimalPullRequestsItemStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestStackMinimalPullRequestsItemStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestStackMinimalPullRequestsItemStateEnum(value)
     }
 }
 
@@ -52,9 +52,10 @@ data class PullRequestStackMinimal(
     val url: String,
     val base: PullRequestStackMinimalBase,
     /**
-     * Whether the stack has any open pull request. False when all pull requests are merged or closed.
+     * Whether the stack has any open pull request. False when all pull requests are merged or
+     * closed.
      */
     val open: Boolean,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackMinimalPullRequestsItem>
+    @JsonProperty("pull_requests") val pullRequests: List<PullRequestStackMinimalPullRequestsItem>,
 ) : SdkResource()

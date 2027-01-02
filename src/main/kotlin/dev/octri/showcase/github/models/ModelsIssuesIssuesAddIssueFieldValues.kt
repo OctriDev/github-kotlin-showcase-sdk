@@ -15,15 +15,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 /**
- * The value to set for the field. The type depends on the field's data type: - For text fields: provide a string value -
- * For single_select fields: provide the option name as a string (must match an existing option) - For number fields:
- * provide a numeric value - For multi_select fields: provide an array of option names (must match existing options) -
- * For date fields: provide an ISO 8601 date string
+ * The value to set for the field. The type depends on the field's data type: - For text fields:
+ * provide a string value - For single_select fields: provide the option name as a string (must
+ * match an existing option) - For number fields: provide a numeric value - For multi_select fields:
+ * provide an array of option names (must match existing options) - For date fields: provide an ISO
+ * 8601 date string
  */
 @JsonDeserialize(using = IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue.Deserializer::class)
 sealed interface IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue>() {
+    class Deserializer :
+        JsonDeserializer<IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -31,29 +33,45 @@ sealed interface IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue::class.java,
-                    "no IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue::class.java,
+                        "no IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DoubleValue(@get:JsonValue val value: Double) : IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DoubleValue(@get:JsonValue val value: Double) :
+        IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
 
     companion object {
-        fun of(value: String): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue = StringValue(value)
-        fun of(value: Double): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue = DoubleValue(value)
-        fun of(value: List<String>): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue = ListValue(value)
+        fun of(value: String): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue =
+            StringValue(value)
+
+        fun of(value: Double): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue =
+            DoubleValue(value)
+
+        fun of(value: List<String>): IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue =
+            ListValue(value)
     }
 }

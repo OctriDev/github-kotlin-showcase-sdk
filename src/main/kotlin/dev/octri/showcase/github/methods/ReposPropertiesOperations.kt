@@ -13,32 +13,37 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposCustomPropertiesForReposGetRepositoryValuesOperation {
     /**
-     * Gets all custom property values that are set for a repository. Users with read access to the repository can use
-     * this endpoint.
+     * Gets all custom property values that are set for a repository. Users with read access to the
+     * repository can use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposCustomPropertiesForReposGetRepositoryValues(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomPropertyValue> {
-        return reposCustomPropertiesForReposGetRepositoryValuesWithRawResponse(clientConfig, owner, repo, options).data
+        return reposCustomPropertiesForReposGetRepositoryValuesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCustomPropertiesForReposGetRepositoryValues], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [reposCustomPropertiesForReposGetRepositoryValues], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun reposCustomPropertiesForReposGetRepositoryValuesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CustomPropertyValue>> {
         return SdkClient.request<List<CustomPropertyValue>>(
             SdkClient.RequestSpec(
@@ -48,7 +53,7 @@ internal object ReposCustomPropertiesForReposGetRepositoryValuesOperation {
                 config = clientConfig,
                 operationId = "reposCustomPropertiesForReposGetRepositoryValues",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -56,43 +61,44 @@ internal object ReposCustomPropertiesForReposGetRepositoryValuesOperation {
 
 internal object ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesOperation {
     /**
-     * Create new or update existing custom property values for a repository. Using a value of `null` for a custom
-     * property will remove or 'unset' the property value from the repository. Repository admins and other users with
-     * the repository-level "edit custom property values" fine-grained permission can use this endpoint.
+     * Create new or update existing custom property values for a repository. Using a value of
+     * `null` for a custom property will remove or 'unset' the property value from the repository.
+     * Repository admins and other users with the repository-level "edit custom property values"
+     * fine-grained permission can use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param properties A list of custom property names and associated values to
-     *   apply to the repositories.
+     * @param properties A list of custom property names and associated values to apply to the
+     *   repositories.
      */
     suspend fun reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposCustomPropertiesForReposCreateOrUpdateRepositoryValuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            properties,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                properties,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCustomPropertiesForReposCreateOrUpdateRepositoryValues], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [reposCustomPropertiesForReposCreateOrUpdateRepositoryValues], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun reposCustomPropertiesForReposCreateOrUpdateRepositoryValuesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -104,11 +110,12 @@ internal object ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesOpera
                 operationId = "reposCustomPropertiesForReposCreateOrUpdateRepositoryValues",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

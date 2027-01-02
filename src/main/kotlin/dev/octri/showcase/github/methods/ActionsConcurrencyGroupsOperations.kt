@@ -15,18 +15,16 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ActionsListConcurrencyGroupsForRepositoryOperation {
     /**
-     * Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with a private repository.
+     * Lists the active concurrency groups for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun actionsListConcurrencyGroupsForRepository(
         clientConfig: ClientConfig,
@@ -34,21 +32,22 @@ internal object ActionsListConcurrencyGroupsForRepositoryOperation {
         repo: String,
         perPage: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroupList {
         return actionsListConcurrencyGroupsForRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            after,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListConcurrencyGroupsForRepository], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsListConcurrencyGroupsForRepository], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListConcurrencyGroupsForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,7 +55,7 @@ internal object ActionsListConcurrencyGroupsForRepositoryOperation {
         repo: String,
         perPage: Long? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConcurrencyGroupList> {
         return SdkClient.request<ConcurrencyGroupList>(
             SdkClient.RequestSpec(
@@ -64,10 +63,14 @@ internal object ActionsListConcurrencyGroupsForRepositoryOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/concurrency_groups",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "after" to SdkClient.queryValue(after)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "actionsListConcurrencyGroupsForRepository",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -75,23 +78,23 @@ internal object ActionsListConcurrencyGroupsForRepositoryOperation {
 
 internal object ActionsGetConcurrencyGroupForRepositoryOperation {
     /**
-     * Gets a specific concurrency group for a repository, including all instances in the group's queue. Returns 404 if
-     * the group is inactive or does not exist. Optionally, pass `ahead_of_run` or `ahead_of_job` to filter the results
-     * to only the items ahead of the specified workflow run or job in the queue, plus the specified item itself
-     * (returned as the last element). This is useful for determining what is blocking a particular run or job. Returns
-     * 422 if the specified run or job is…
+     * Gets a specific concurrency group for a repository, including all instances in the group's
+     * queue. Returns 404 if the group is inactive or does not exist. Optionally, pass
+     * `ahead_of_run` or `ahead_of_job` to filter the results to only the items ahead of the
+     * specified workflow run or job in the queue, plus the specified item itself (returned as the
+     * last element). This is useful for determining what is blocking a particular run or job.
+     * Returns 422 if the specified run or job is…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param concurrencyGroupName The name of the concurrency group.
-     * @param aheadOfRun Filter to items ahead of this workflow run ID in the queue,
-     *   plus the run itself. Matches workflow-level concurrency and reusable-workflow
-     *   leases held on behalf of the run. Mutually exclusive with `ahead_of_job`.
-     * @param aheadOfJob Filter to items ahead of this job ID in the queue, plus the
-     *   job itself. Matches job-level concurrency and reusable-workflow leases on the
-     *   job's ancestor paths. Mutually exclusive with `ahead_of_run`.
+     * @param aheadOfRun Filter to items ahead of this workflow run ID in the queue, plus the run
+     *   itself. Matches workflow-level concurrency and reusable-workflow leases held on behalf of
+     *   the run. Mutually exclusive with `ahead_of_job`.
+     * @param aheadOfJob Filter to items ahead of this job ID in the queue, plus the job itself.
+     *   Matches job-level concurrency and reusable-workflow leases on the job's ancestor paths.
+     *   Mutually exclusive with `ahead_of_run`.
      */
     suspend fun actionsGetConcurrencyGroupForRepository(
         clientConfig: ClientConfig,
@@ -100,22 +103,23 @@ internal object ActionsGetConcurrencyGroupForRepositoryOperation {
         concurrencyGroupName: String,
         aheadOfRun: Long? = null,
         aheadOfJob: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroup {
         return actionsGetConcurrencyGroupForRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            concurrencyGroupName,
-            aheadOfRun,
-            aheadOfJob,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                concurrencyGroupName,
+                aheadOfRun,
+                aheadOfJob,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetConcurrencyGroupForRepository], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetConcurrencyGroupForRepository], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetConcurrencyGroupForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -124,7 +128,7 @@ internal object ActionsGetConcurrencyGroupForRepositoryOperation {
         concurrencyGroupName: String,
         aheadOfRun: Long? = null,
         aheadOfJob: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConcurrencyGroup> {
         if (aheadOfRun != null) {
             Validation.validateRange("ahead_of_run", aheadOfRun, Validation.RangeOpts(min = 1.0))
@@ -141,13 +145,15 @@ internal object ActionsGetConcurrencyGroupForRepositoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/concurrency_groups" +
                     "/${SdkClient.encodePathSegment(concurrencyGroupName, name = "concurrency_group_name")}",
                 config = clientConfig,
-                query = mapOf(
-                    "ahead_of_run" to SdkClient.queryValue(aheadOfRun),
-                    "ahead_of_job" to SdkClient.queryValue(aheadOfJob)
-                ),
+                query =
+                    mapOf(
+                        "ahead_of_run" to SdkClient.queryValue(aheadOfRun),
+                        "ahead_of_job" to SdkClient.queryValue(aheadOfJob),
+                    ),
                 operationId = "actionsGetConcurrencyGroupForRepository",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }

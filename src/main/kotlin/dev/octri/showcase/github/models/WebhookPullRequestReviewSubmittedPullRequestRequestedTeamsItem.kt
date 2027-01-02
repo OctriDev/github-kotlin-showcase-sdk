@@ -9,57 +9,53 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
     val deleted: Boolean? = null,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     val description: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("members_url") val membersUrl: String? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     val parent: WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemParent? = null,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String? = null,
     val privacy: WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum? = null,
     @JsonProperty("repositories_url") val repositoriesUrl: String? = null,
     val slug: String? = null,
-    /**
-     * URL for the team
-     */
-    val url: String? = null
+    /** URL for the team */
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OPEN = WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("open")
-        @JvmField val CLOSED = WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("closed")
-        @JvmField val SECRET = WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("secret")
+        @JvmField
+        val OPEN = WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("open")
+        @JvmField
+        val CLOSED =
+            WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("closed")
+        @JvmField
+        val SECRET =
+            WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum("secret")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacyEnum(value)
     }
 }
 
@@ -85,26 +81,31 @@ data class WebhookPullRequestReviewSubmittedPullRequestUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("Bot")
         @JvmField val USER = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("Organization")
-        @JvmField val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("Mannequin")
+        @JvmField
+        val ORGANIZATION = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("Organization")
+        @JvmField
+        val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestUserTypeEnum(value)
     }
 }
 
@@ -115,15 +116,13 @@ class WebhookPullRequestReviewSubmittedPullRequest(
     val activeLockReason: WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum?,
     @get:JsonInclude val assignee: WebhookPullRequestReviewSubmittedPullRequestAssignee?,
     val assignees: List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association")
     val authorAssociation: WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum,
-    /**
-     * The status of auto merging a pull request.
-     */
-    @get:JsonInclude @JsonProperty("auto_merge") val autoMerge: WebhookPullRequestReviewSubmittedPullRequestAutoMerge?,
+    /** The status of auto merging a pull request. */
+    @get:JsonInclude
+    @JsonProperty("auto_merge")
+    val autoMerge: WebhookPullRequestReviewSubmittedPullRequestAutoMerge?,
     val base: WebhookPullRequestReviewSubmittedPullRequestBase,
     @get:JsonInclude val body: String?,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: String?,
@@ -140,15 +139,14 @@ class WebhookPullRequestReviewSubmittedPullRequest(
     val locked: Boolean,
     @get:JsonInclude @JsonProperty("merge_commit_sha") val mergeCommitSha: String?,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: String?,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: WebhookPullRequestReviewSubmittedPullRequestMilestone?,
     @JsonProperty("node_id") val nodeId: String,
     val number: Long,
     @JsonProperty("patch_url") val patchUrl: String,
     @JsonProperty("requested_reviewers")
-    val requestedReviewers: List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>,
+    val requestedReviewers:
+        List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>,
     @JsonProperty("requested_teams")
     val requestedTeams: List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>,
     @JsonProperty("review_comment_url") val reviewCommentUrl: String,
@@ -159,68 +157,91 @@ class WebhookPullRequestReviewSubmittedPullRequest(
     @JsonProperty("updated_at") val updatedAt: String,
     val url: String,
     @get:JsonInclude val user: WebhookPullRequestReviewSubmittedPullRequestUser?,
-    /**
-     * The stack information associated with a pull request.
-     */
-    val stack: PullRequestStack? = null
+    /** The stack information associated with a pull request. */
+    val stack: PullRequestStack? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum && value == other.value
+        other is WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val RESOLVED = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("resolved")
-        @JvmField val OFF_TOPIC = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("off-topic")
-        @JvmField val TOO_HEATED = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("too heated")
-        @JvmField val SPAM = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("spam")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum(value)
-    }
-}
-
-/**
- * How the author is associated with the repository.
- */
-class WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val COLLABORATOR = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("COLLABORATOR")
-        @JvmField val CONTRIBUTOR = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("CONTRIBUTOR")
-        @JvmField val FIRST_TIMER = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("FIRST_TIMER")
         @JvmField
-        val FIRST_TIME_CONTRIBUTOR = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
-        @JvmField val MANNEQUIN = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("MANNEQUIN")
-        @JvmField val MEMBER = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("MEMBER")
-        @JvmField val NONE = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("NONE")
-        @JvmField val OWNER = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("OWNER")
+        val RESOLVED = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("resolved")
+        @JvmField
+        val OFF_TOPIC =
+            WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("off-topic")
+        @JvmField
+        val TOO_HEATED =
+            WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("too heated")
+        @JvmField
+        val SPAM = WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum("spam")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestActiveLockReasonEnum(value)
     }
 }
 
-class WebhookPullRequestReviewSubmittedPullRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum &&
+            value == other.value
+
+    override fun hashCode(): Int = value.hashCode()
+
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField
+        val COLLABORATOR =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("COLLABORATOR")
+        @JvmField
+        val CONTRIBUTOR =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIMER =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("FIRST_TIMER")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum(
+                "FIRST_TIME_CONTRIBUTOR"
+            )
+        @JvmField
+        val MANNEQUIN =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("MANNEQUIN")
+        @JvmField
+        val MEMBER = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("MEMBER")
+        @JvmField
+        val NONE = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("NONE")
+        @JvmField
+        val OWNER = WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum("OWNER")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewSubmittedPullRequestAuthorAssociationEnum(value)
+    }
+}
+
+class WebhookPullRequestReviewSubmittedPullRequestStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewSubmittedPullRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -229,7 +250,8 @@ class WebhookPullRequestReviewSubmittedPullRequestStateEnum private constructor(
         @JvmField val CLOSED = WebhookPullRequestReviewSubmittedPullRequestStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedPullRequestStateEnum(value)
     }
 }
 
@@ -237,42 +259,41 @@ data class WebhookPullRequestReviewSubmitted(
     val action: WebhookPullRequestReviewSubmittedActionEnum,
     @JsonProperty("pull_request") val pullRequest: WebhookPullRequestReviewSubmittedPullRequest,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * The review that was affected.
-     */
+    /** The review that was affected. */
     val review: WebhooksReview,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewSubmittedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewSubmittedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPullRequestReviewSubmittedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -280,6 +301,7 @@ class WebhookPullRequestReviewSubmittedActionEnum private constructor(
         @JvmField val SUBMITTED = WebhookPullRequestReviewSubmittedActionEnum("submitted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPullRequestReviewSubmittedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPullRequestReviewSubmittedActionEnum(value)
     }
 }

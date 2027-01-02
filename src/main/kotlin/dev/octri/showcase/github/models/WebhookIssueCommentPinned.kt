@@ -32,15 +32,16 @@ data class WebhookIssueCommentPinnedIssueAssignee(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookIssueCommentPinnedIssueAssigneeTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookIssueCommentPinnedIssueAssigneeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookIssueCommentPinnedIssueAssigneeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssueCommentPinnedIssueAssigneeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,27 +52,22 @@ class WebhookIssueCommentPinnedIssueAssigneeTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhookIssueCommentPinnedIssueAssigneeTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentPinnedIssueAssigneeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentPinnedIssueAssigneeTypeEnum(value)
     }
 }
 
 data class WebhookIssueCommentPinnedIssueLabelsItem(
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
     val default: Boolean,
     @get:JsonInclude val description: String?,
     val id: Long,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
-    val url: String
+    /** URL for the label */
+    val url: String,
 ) : SdkResource()
 
 data class WebhookIssueCommentPinnedIssueReactions(
@@ -84,7 +80,7 @@ data class WebhookIssueCommentPinnedIssueReactions(
     val laugh: Long? = null,
     val rocket: Long? = null,
     @JsonProperty("total_count") val totalCount: Long? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
 data class WebhookIssueCommentPinnedIssueUser(
@@ -106,7 +102,7 @@ data class WebhookIssueCommentPinnedIssueUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: String? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhookIssueCommentPinnedIssuePullRequest(
@@ -114,12 +110,10 @@ data class WebhookIssueCommentPinnedIssuePullRequest(
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
     @JsonProperty("patch_url") val patchUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The issue the comment belongs to.
- */
+/** The issue the comment belongs to. */
 class WebhookIssueCommentPinnedIssue(
     @get:JsonInclude @JsonProperty("active_lock_reason") val activeLockReason: String?,
     @get:JsonInclude val assignee: WebhookIssueCommentPinnedIssueAssignee?,
@@ -141,9 +135,7 @@ class WebhookIssueCommentPinnedIssue(
     val number: Long,
     val reactions: WebhookIssueCommentPinnedIssueReactions,
     @JsonProperty("repository_url") val repositoryUrl: String,
-    /**
-     * State of the issue; either 'open' or 'closed'
-     */
+    /** State of the issue; either 'open' or 'closed' */
     val state: WebhookIssueCommentPinnedIssueStateEnum,
     val title: String,
     @JsonProperty("updated_at") val updatedAt: String,
@@ -151,25 +143,28 @@ class WebhookIssueCommentPinnedIssue(
     val user: WebhookIssueCommentPinnedIssueUser,
     val draft: Boolean? = null,
     @JsonProperty("performed_via_github_app") val performedViaGithubApp: Map<String, Any>? = null,
-    @JsonProperty("pull_request") val pullRequest: WebhookIssueCommentPinnedIssuePullRequest? = null,
+    @JsonProperty("pull_request")
+    val pullRequest: WebhookIssueCommentPinnedIssuePullRequest? = null,
     @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-    @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
+    @JsonProperty("issue_dependencies_summary")
+    val issueDependenciesSummary: IssueDependenciesSummary? = null,
     @JsonProperty("state_reason") val stateReason: String? = null,
     @JsonProperty("timeline_url") val timelineUrl: String? = null,
     /**
-     * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
+     * The type assigned to the issue. This is only present for issues in repositories where issue
+     * types are supported.
      */
-    val type: IssueType? = null
+    val type: IssueType? = null,
 ) : SdkResource()
 
-/**
- * State of the issue; either 'open' or 'closed'
- */
-class WebhookIssueCommentPinnedIssueStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssueCommentPinnedIssueStateEnum && value == other.value
+/** State of the issue; either 'open' or 'closed' */
+class WebhookIssueCommentPinnedIssueStateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssueCommentPinnedIssueStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,52 +173,50 @@ class WebhookIssueCommentPinnedIssueStateEnum private constructor(
         @JvmField val CLOSED = WebhookIssueCommentPinnedIssueStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentPinnedIssueStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentPinnedIssueStateEnum(value)
     }
 }
 
 data class WebhookIssueCommentPinned(
     val action: WebhookIssueCommentPinnedActionEnum,
-    /**
-     * The comment itself.
-     */
+    /** The comment itself. */
     val comment: WebhooksIssueComment,
-    /**
-     * The issue the comment belongs to.
-     */
+    /** The issue the comment belongs to. */
     val issue: WebhookIssueCommentPinnedIssue,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookIssueCommentPinnedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssueCommentPinnedActionEnum && value == other.value
+class WebhookIssueCommentPinnedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssueCommentPinnedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -231,6 +224,7 @@ class WebhookIssueCommentPinnedActionEnum private constructor(
         @JvmField val PINNED = WebhookIssueCommentPinnedActionEnum("pinned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssueCommentPinnedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssueCommentPinnedActionEnum(value)
     }
 }

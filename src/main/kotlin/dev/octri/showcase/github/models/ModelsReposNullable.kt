@@ -7,14 +7,12 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Code of Conduct Simple
- */
+/** Code of Conduct Simple */
 data class NullableCodeOfConductSimple(
     val url: String,
     val key: String,
     val name: String,
-    @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?
+    @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
 ) : SdkResource()
 
 data class NullableCollaboratorPermissions(
@@ -22,12 +20,10 @@ data class NullableCollaboratorPermissions(
     val push: Boolean,
     val admin: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Collaborator
- */
+/** Collaborator */
 data class NullableCollaborator(
     val login: String,
     val id: Long,
@@ -51,10 +47,10 @@ data class NullableCollaborator(
     val email: String? = null,
     val name: String? = null,
     val permissions: NullableCollaboratorPermissions? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class NullableCommunityHealthFile(
     val url: String,
-    @JsonProperty("html_url") val htmlUrl: String
+    @JsonProperty("html_url") val htmlUrl: String,
 ) : SdkResource()

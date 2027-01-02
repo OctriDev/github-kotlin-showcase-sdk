@@ -11,8 +11,8 @@ import dev.octri.showcase.github.models.BasicError
 
 internal object MigrationsDownloadArchiveForOrgOperation {
     /**
-     * Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
-     * `migration_id`; the response redirects to the archive URL.
+     * Retrieves the download URL for an organization's migration archive. Identify the migration
+     * with `org` and `migration_id`; the response redirects to the archive URL.
      *
      * Fetches the URL to a migration archive.
      *
@@ -23,20 +23,26 @@ internal object MigrationsDownloadArchiveForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return migrationsDownloadArchiveForOrgWithRawResponse(clientConfig, org, migrationId, options).data
+        return migrationsDownloadArchiveForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsDownloadArchiveForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [migrationsDownloadArchiveForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun migrationsDownloadArchiveForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -47,7 +53,7 @@ internal object MigrationsDownloadArchiveForOrgOperation {
                 operationId = "migrationsDownloadArchiveForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -55,7 +61,8 @@ internal object MigrationsDownloadArchiveForOrgOperation {
 
 internal object MigrationsDeleteArchiveForOrgOperation {
     /**
-     * Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
+     * Deletes a previous migration archive. Migration archives are automatically deleted after
+     * seven days.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param migrationId The unique identifier of the migration.
@@ -64,20 +71,21 @@ internal object MigrationsDeleteArchiveForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return migrationsDeleteArchiveForOrgWithRawResponse(clientConfig, org, migrationId, options).data
+        return migrationsDeleteArchiveForOrgWithRawResponse(clientConfig, org, migrationId, options)
+            .data
     }
 
     /**
-     * [migrationsDeleteArchiveForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [migrationsDeleteArchiveForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun migrationsDeleteArchiveForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -88,7 +96,7 @@ internal object MigrationsDeleteArchiveForOrgOperation {
                 operationId = "migrationsDeleteArchiveForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -96,10 +104,11 @@ internal object MigrationsDeleteArchiveForOrgOperation {
 
 internal object MigrationsGetArchiveForAuthenticatedUserOperation {
     /**
-     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the resources your repository
-     * uses, the migration archive can contain JSON files with data for these objects: * attachments * bases *
-     * commit\_comments * issue\_comments * issue\_events * issues * milestones * organizations * projects *
-     * protected\_branches * pull\_request\_reviews * pull\_requests * releases * repositories * review\_comments *
+     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the
+     * resources your repository uses, the migration archive can contain JSON files with data for
+     * these objects: * attachments * bases * commit\_comments * issue\_comments * issue\_events *
+     * issues * milestones * organizations * projects * protected\_branches *
+     * pull\_request\_reviews * pull\_requests * releases * repositories * review\_comments *
      * schema * users The archive will also contain an…
      *
      * @param migrationId The unique identifier of the migration.
@@ -107,19 +116,24 @@ internal object MigrationsGetArchiveForAuthenticatedUserOperation {
     suspend fun migrationsGetArchiveForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return migrationsGetArchiveForAuthenticatedUserWithRawResponse(clientConfig, migrationId, options).data
+        return migrationsGetArchiveForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsGetArchiveForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [migrationsGetArchiveForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun migrationsGetArchiveForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -130,7 +144,7 @@ internal object MigrationsGetArchiveForAuthenticatedUserOperation {
                 operationId = "migrationsGetArchiveForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -138,28 +152,34 @@ internal object MigrationsGetArchiveForAuthenticatedUserOperation {
 
 internal object MigrationsDeleteArchiveForAuthenticatedUserOperation {
     /**
-     * Deletes a previous migration archive. Downloadable migration archives are automatically deleted after seven days.
-     * Migration metadata, which is returned in the List user migrations and Get a user migration status endpoints, will
-     * continue to be available even after an archive is deleted.
+     * Deletes a previous migration archive. Downloadable migration archives are automatically
+     * deleted after seven days. Migration metadata, which is returned in the List user migrations
+     * and Get a user migration status endpoints, will continue to be available even after an
+     * archive is deleted.
      *
      * @param migrationId The unique identifier of the migration.
      */
     suspend fun migrationsDeleteArchiveForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(clientConfig, migrationId, options).data
+        return migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsDeleteArchiveForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [migrationsDeleteArchiveForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -170,11 +190,12 @@ internal object MigrationsDeleteArchiveForAuthenticatedUserOperation {
                 operationId = "migrationsDeleteArchiveForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

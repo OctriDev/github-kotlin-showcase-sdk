@@ -23,11 +23,12 @@ import kotlinx.coroutines.flow.Flow
 
 class SearchNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-     * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery repository,
-     * your query would look something like this:…
+     * Searches for query terms inside of a file. This method returns up to 100 results per page.
+     * When searching for code, you can get text match metadata for the file **content** and file
+     * **path** fields when you pass the `text-match` media type. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you want to find
+     * the definition of the `addClass` function inside jQuery repository, your query would look
+     * something like this:…
      */
     suspend fun code(
         q: String,
@@ -35,17 +36,26 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchCodeResponse {
-        return dev.octri.showcase.github.methods.Search.searchCode(clientConfig, q, sort, order, perPage, page, options)
+        return dev.octri.showcase.github.methods.Search.searchCode(
+            clientConfig,
+            q,
+            sort,
+            order,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-     * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery repository,
-     * your query would look something like this:…
+     * Searches for query terms inside of a file. This method returns up to 100 results per page.
+     * When searching for code, you can get text match metadata for the file **content** and file
+     * **path** fields when you pass the `text-match` media type. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you want to find
+     * the definition of the `addClass` function inside jQuery repository, your query would look
+     * something like this:…
      */
     fun codePaginated(
         q: String,
@@ -53,7 +63,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchCodePaginated(
             clientConfig,
@@ -62,16 +72,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-     * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery repository,
-     * your query would look something like this:…
+     * Searches for query terms inside of a file. This method returns up to 100 results per page.
+     * When searching for code, you can get text match metadata for the file **content** and file
+     * **path** fields when you pass the `text-match` media type. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you want to find
+     * the definition of the `addClass` function inside jQuery repository, your query would look
+     * something like this:…
      */
     fun codePages(
         q: String,
@@ -79,8 +90,10 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchCodeResponse, CodeSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.github.methods.Search.SearchCodeResponse, CodeSearchResultItem>
+    > {
         return dev.octri.showcase.github.methods.Search.searchCodePages(
             clientConfig,
             q,
@@ -88,16 +101,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
-     * per page. When searching for commits, you can get text match metadata for the **message** field when you provide
-     * the `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your
-     * query would look something like…
+     * Find commits via various criteria on the default branch (usually `main`). This method returns
+     * up to 100 results per page. When searching for commits, you can get text match metadata for
+     * the **message** field when you provide the `text-match` media type. For more details about
+     * how to receive highlighted search results, see Text match metadata. For example, if you want
+     * to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look
+     * something like…
      */
     suspend fun commits(
         q: String,
@@ -105,7 +119,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchCommitsResponse {
         return dev.octri.showcase.github.methods.Search.searchCommits(
             clientConfig,
@@ -114,16 +128,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
-     * per page. When searching for commits, you can get text match metadata for the **message** field when you provide
-     * the `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your
-     * query would look something like…
+     * Find commits via various criteria on the default branch (usually `main`). This method returns
+     * up to 100 results per page. When searching for commits, you can get text match metadata for
+     * the **message** field when you provide the `text-match` media type. For more details about
+     * how to receive highlighted search results, see Text match metadata. For example, if you want
+     * to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look
+     * something like…
      */
     fun commitsPaginated(
         q: String,
@@ -131,7 +146,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchCommitsPaginated(
             clientConfig,
@@ -140,16 +155,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
-     * per page. When searching for commits, you can get text match metadata for the **message** field when you provide
-     * the `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your
-     * query would look something like…
+     * Find commits via various criteria on the default branch (usually `main`). This method returns
+     * up to 100 results per page. When searching for commits, you can get text match metadata for
+     * the **message** field when you provide the `text-match` media type. For more details about
+     * how to receive highlighted search results, see Text match metadata. For example, if you want
+     * to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look
+     * something like…
      */
     fun commitsPages(
         q: String,
@@ -157,8 +173,13 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchCommitsResponse, CommitSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Search.SearchCommitsResponse,
+            CommitSearchResultItem,
+        >
+    > {
         return dev.octri.showcase.github.methods.Search.searchCommitsPages(
             clientConfig,
             q,
@@ -166,15 +187,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues, you
-     * can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
+     * Find issues by state and keyword. This method returns up to 100 results per page. When
+     * searching for issues, you can get text match metadata for the issue **title**, issue
+     * **body**, and issue **comment body** fields when you pass the `text-match` media type. For
+     * more details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
      * look something like this.…
      */
     suspend fun issuesAndPullRequests(
@@ -185,7 +207,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchIssuesAndPullRequestsResponse {
         return dev.octri.showcase.github.methods.Search.searchIssuesAndPullRequests(
             clientConfig,
@@ -196,15 +218,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             page,
             advancedSearch,
             searchType,
-            options
+            options,
         )
     }
 
     /**
-     * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues, you
-     * can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
+     * Find issues by state and keyword. This method returns up to 100 results per page. When
+     * searching for issues, you can get text match metadata for the issue **title**, issue
+     * **body**, and issue **comment body** fields when you pass the `text-match` media type. For
+     * more details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
      * look something like this.…
      */
     fun issuesAndPullRequestsPaginated(
@@ -215,7 +238,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchIssuesAndPullRequestsPaginated(
             clientConfig,
@@ -226,15 +249,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             page,
             advancedSearch,
             searchType,
-            options
+            options,
         )
     }
 
     /**
-     * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues, you
-     * can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
+     * Find issues by state and keyword. This method returns up to 100 results per page. When
+     * searching for issues, you can get text match metadata for the issue **title**, issue
+     * **body**, and issue **comment body** fields when you pass the `text-match` media type. For
+     * more details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
      * look something like this.…
      */
     fun issuesAndPullRequestsPages(
@@ -245,8 +269,13 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchIssuesAndPullRequestsResponse, IssueSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Search.SearchIssuesAndPullRequestsResponse,
+            IssueSearchResultItem,
+        >
+    > {
         return dev.octri.showcase.github.methods.Search.searchIssuesAndPullRequestsPages(
             clientConfig,
             q,
@@ -256,16 +285,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             page,
             advancedSearch,
             searchType,
-            options
+            options,
         )
     }
 
     /**
-     * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per
-     * page. When searching for labels, you can get text match metadata for the label **name** and **description**
-     * fields when you pass the `text-match` media type. For more details about how to receive highlighted search
-     * results, see Text match metadata. For example, if you want to find labels in the `linguist` repository that match
-     * `bug`, `defect`, or `enhancement`.…
+     * Find labels in a repository with names or descriptions that match search keywords. Returns up
+     * to 100 results per page. When searching for labels, you can get text match metadata for the
+     * label **name** and **description** fields when you pass the `text-match` media type. For more
+     * details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find labels in the `linguist` repository that match `bug`, `defect`,
+     * or `enhancement`.…
      */
     suspend fun labels(
         repositoryId: Long,
@@ -274,7 +304,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchLabelsResponse {
         return dev.octri.showcase.github.methods.Search.searchLabels(
             clientConfig,
@@ -284,16 +314,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per
-     * page. When searching for labels, you can get text match metadata for the label **name** and **description**
-     * fields when you pass the `text-match` media type. For more details about how to receive highlighted search
-     * results, see Text match metadata. For example, if you want to find labels in the `linguist` repository that match
-     * `bug`, `defect`, or `enhancement`.…
+     * Find labels in a repository with names or descriptions that match search keywords. Returns up
+     * to 100 results per page. When searching for labels, you can get text match metadata for the
+     * label **name** and **description** fields when you pass the `text-match` media type. For more
+     * details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find labels in the `linguist` repository that match `bug`, `defect`,
+     * or `enhancement`.…
      */
     fun labelsPaginated(
         repositoryId: Long,
@@ -302,7 +333,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<LabelSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchLabelsPaginated(
             clientConfig,
@@ -312,16 +343,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per
-     * page. When searching for labels, you can get text match metadata for the label **name** and **description**
-     * fields when you pass the `text-match` media type. For more details about how to receive highlighted search
-     * results, see Text match metadata. For example, if you want to find labels in the `linguist` repository that match
-     * `bug`, `defect`, or `enhancement`.…
+     * Find labels in a repository with names or descriptions that match search keywords. Returns up
+     * to 100 results per page. When searching for labels, you can get text match metadata for the
+     * label **name** and **description** fields when you pass the `text-match` media type. For more
+     * details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find labels in the `linguist` repository that match `bug`, `defect`,
+     * or `enhancement`.…
      */
     fun labelsPages(
         repositoryId: Long,
@@ -330,8 +362,13 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchLabelsResponse, LabelSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Search.SearchLabelsResponse,
+            LabelSearchResultItem,
+        >
+    > {
         return dev.octri.showcase.github.methods.Search.searchLabelsPages(
             clientConfig,
             repositoryId,
@@ -340,16 +377,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-     * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your query
-     * might look like this:…
+     * Find repositories via various criteria. This method returns up to 100 results per page. When
+     * searching for repositories, you can get text match metadata for the **name** and
+     * **description** fields when you pass the `text-match` media type. For more details about how
+     * to receive highlighted search results, see Text match metadata. For example, if you want to
+     * search for popular Tetris repositories written in assembly code, your query might look like
+     * this:…
      */
     suspend fun repos(
         q: String,
@@ -357,7 +395,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchReposResponse {
         return dev.octri.showcase.github.methods.Search.searchRepos(
             clientConfig,
@@ -366,16 +404,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-     * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your query
-     * might look like this:…
+     * Find repositories via various criteria. This method returns up to 100 results per page. When
+     * searching for repositories, you can get text match metadata for the **name** and
+     * **description** fields when you pass the `text-match` media type. For more details about how
+     * to receive highlighted search results, see Text match metadata. For example, if you want to
+     * search for popular Tetris repositories written in assembly code, your query might look like
+     * this:…
      */
     fun reposPaginated(
         q: String,
@@ -383,7 +422,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepoSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchReposPaginated(
             clientConfig,
@@ -392,16 +431,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-     * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your query
-     * might look like this:…
+     * Find repositories via various criteria. This method returns up to 100 results per page. When
+     * searching for repositories, you can get text match metadata for the **name** and
+     * **description** fields when you pass the `text-match` media type. For more details about how
+     * to receive highlighted search results, see Text match metadata. For example, if you want to
+     * search for popular Tetris repositories written in assembly code, your query might look like
+     * this:…
      */
     fun reposPages(
         q: String,
@@ -409,8 +449,10 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchReposResponse, RepoSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.github.methods.Search.SearchReposResponse, RepoSearchResultItem>
+    > {
         return dev.octri.showcase.github.methods.Search.searchReposPages(
             clientConfig,
             q,
@@ -418,63 +460,90 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-     * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text match
-     * metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if…
+     * Find topics via various criteria. Results are sorted by best match. This method returns up to
+     * 100 results per page. See "Searching topics" for a detailed list of qualifiers. When
+     * searching for topics, you can get text match metadata for the topic's **short\_description**,
+     * **description**, **name**, or **display\_name** field when you pass the `text-match` media
+     * type. For more details about how to receive highlighted search results, see Text match
+     * metadata. For example, if…
      */
     suspend fun topics(
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchTopicsResponse {
-        return dev.octri.showcase.github.methods.Search.searchTopics(clientConfig, q, perPage, page, options)
+        return dev.octri.showcase.github.methods.Search.searchTopics(
+            clientConfig,
+            q,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-     * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text match
-     * metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if…
+     * Find topics via various criteria. Results are sorted by best match. This method returns up to
+     * 100 results per page. See "Searching topics" for a detailed list of qualifiers. When
+     * searching for topics, you can get text match metadata for the topic's **short\_description**,
+     * **description**, **name**, or **display\_name** field when you pass the `text-match` media
+     * type. For more details about how to receive highlighted search results, see Text match
+     * metadata. For example, if…
      */
     fun topicsPaginated(
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TopicSearchResultItem> {
-        return dev.octri.showcase.github.methods.Search.searchTopicsPaginated(clientConfig, q, perPage, page, options)
+        return dev.octri.showcase.github.methods.Search.searchTopicsPaginated(
+            clientConfig,
+            q,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-     * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text match
-     * metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if…
+     * Find topics via various criteria. Results are sorted by best match. This method returns up to
+     * 100 results per page. See "Searching topics" for a detailed list of qualifiers. When
+     * searching for topics, you can get text match metadata for the topic's **short\_description**,
+     * **description**, **name**, or **display\_name** field when you pass the `text-match` media
+     * type. For more details about how to receive highlighted search results, see Text match
+     * metadata. For example, if…
      */
     fun topicsPages(
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchTopicsResponse, TopicSearchResultItem>> {
-        return dev.octri.showcase.github.methods.Search.searchTopicsPages(clientConfig, q, perPage, page, options)
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Search.SearchTopicsResponse,
+            TopicSearchResultItem,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Search.searchTopicsPages(
+            clientConfig,
+            q,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Find users via various criteria. This method returns up to 100 results per page. When searching for users, you
-     * can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
-     * `text-match` media type. For more details about highlighting search results, see Text match metadata. For more
-     * details about how to receive highlighted search results, see Text match metadata. For example, if you're looking
+     * Find users via various criteria. This method returns up to 100 results per page. When
+     * searching for users, you can get text match metadata for the issue **login**, public
+     * **email**, and **name** fields when you pass the `text-match` media type. For more details
+     * about highlighting search results, see Text match metadata. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you're looking
      * for a list of popular users, you…
      */
     suspend fun users(
@@ -483,7 +552,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Search.SearchUsersResponse {
         return dev.octri.showcase.github.methods.Search.searchUsers(
             clientConfig,
@@ -492,15 +561,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find users via various criteria. This method returns up to 100 results per page. When searching for users, you
-     * can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
-     * `text-match` media type. For more details about highlighting search results, see Text match metadata. For more
-     * details about how to receive highlighted search results, see Text match metadata. For example, if you're looking
+     * Find users via various criteria. This method returns up to 100 results per page. When
+     * searching for users, you can get text match metadata for the issue **login**, public
+     * **email**, and **name** fields when you pass the `text-match` media type. For more details
+     * about highlighting search results, see Text match metadata. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you're looking
      * for a list of popular users, you…
      */
     fun usersPaginated(
@@ -509,7 +579,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserSearchResultItem> {
         return dev.octri.showcase.github.methods.Search.searchUsersPaginated(
             clientConfig,
@@ -518,15 +588,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Find users via various criteria. This method returns up to 100 results per page. When searching for users, you
-     * can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
-     * `text-match` media type. For more details about highlighting search results, see Text match metadata. For more
-     * details about how to receive highlighted search results, see Text match metadata. For example, if you're looking
+     * Find users via various criteria. This method returns up to 100 results per page. When
+     * searching for users, you can get text match metadata for the issue **login**, public
+     * **email**, and **name** fields when you pass the `text-match` media type. For more details
+     * about highlighting search results, see Text match metadata. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you're looking
      * for a list of popular users, you…
      */
     fun usersPages(
@@ -535,8 +606,10 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Search.SearchUsersResponse, UserSearchResultItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<dev.octri.showcase.github.methods.Search.SearchUsersResponse, UserSearchResultItem>
+    > {
         return dev.octri.showcase.github.methods.Search.searchUsersPages(
             clientConfig,
             q,
@@ -544,21 +617,27 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SearchNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SearchNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-         * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-         * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-         * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery
-         * repository, your query would look something like this:…
+         * Searches for query terms inside of a file. This method returns up to 100 results per
+         * page. When searching for code, you can get text match metadata for the file **content**
+         * and file **path** fields when you pass the `text-match` media type. For more details
+         * about how to receive highlighted search results, see Text match metadata. For example, if
+         * you want to find the definition of the `addClass` function inside jQuery repository, your
+         * query would look something like this:…
          */
         suspend fun code(
             q: String,
@@ -566,7 +645,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order: SearchCodeOrder? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchCodeResponse> {
             return dev.octri.showcase.github.methods.Search.searchCodeWithRawResponse(
                 clientConfig,
@@ -575,15 +654,16 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
                 order,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100
-         * results per page. When searching for commits, you can get text match metadata for the **message** field when
-         * you provide the `text-match` media type. For more details about how to receive highlighted search results,
-         * see Text match metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife
+         * Find commits via various criteria on the default branch (usually `main`). This method
+         * returns up to 100 results per page. When searching for commits, you can get text match
+         * metadata for the **message** field when you provide the `text-match` media type. For more
+         * details about how to receive highlighted search results, see Text match metadata. For
+         * example, if you want to find commits related to CSS in the octocat/Spoon-Knife
          * repository. Your query would look something like…
          */
         suspend fun commits(
@@ -592,7 +672,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order: SearchCommitsOrder? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchCommitsResponse> {
             return dev.octri.showcase.github.methods.Search.searchCommitsWithRawResponse(
                 clientConfig,
@@ -601,16 +681,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
                 order,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues,
-         * you can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields
-         * when you pass the `text-match` media type. For more details about how to receive highlighted search results,
-         * see Text match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your
-         * query might look something like this.…
+         * Find issues by state and keyword. This method returns up to 100 results per page. When
+         * searching for issues, you can get text match metadata for the issue **title**, issue
+         * **body**, and issue **comment body** fields when you pass the `text-match` media type.
+         * For more details about how to receive highlighted search results, see Text match
+         * metadata. For example, if you want to find the oldest unresolved Python bugs on Windows.
+         * Your query might look something like this.…
          */
         suspend fun issuesAndPullRequests(
             q: String,
@@ -620,27 +701,31 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             advancedSearch: String? = null,
             searchType: SearchIssuesAndPullRequestsSearchType? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchIssuesAndPullRequestsResponse> {
-            return dev.octri.showcase.github.methods.Search.searchIssuesAndPullRequestsWithRawResponse(
-                clientConfig,
-                q,
-                sort,
-                order,
-                perPage,
-                page,
-                advancedSearch,
-                searchType,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Search.SearchIssuesAndPullRequestsResponse
+        > {
+            return dev.octri.showcase.github.methods.Search
+                .searchIssuesAndPullRequestsWithRawResponse(
+                    clientConfig,
+                    q,
+                    sort,
+                    order,
+                    perPage,
+                    page,
+                    advancedSearch,
+                    searchType,
+                    options,
+                )
         }
 
         /**
-         * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results
-         * per page. When searching for labels, you can get text match metadata for the label **name** and
-         * **description** fields when you pass the `text-match` media type. For more details about how to receive
-         * highlighted search results, see Text match metadata. For example, if you want to find labels in the
-         * `linguist` repository that match `bug`, `defect`, or `enhancement`.…
+         * Find labels in a repository with names or descriptions that match search keywords.
+         * Returns up to 100 results per page. When searching for labels, you can get text match
+         * metadata for the label **name** and **description** fields when you pass the `text-match`
+         * media type. For more details about how to receive highlighted search results, see Text
+         * match metadata. For example, if you want to find labels in the `linguist` repository that
+         * match `bug`, `defect`, or `enhancement`.…
          */
         suspend fun labels(
             repositoryId: Long,
@@ -649,7 +734,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order: SearchCommitsOrder? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchLabelsResponse> {
             return dev.octri.showcase.github.methods.Search.searchLabelsWithRawResponse(
                 clientConfig,
@@ -659,16 +744,17 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
                 order,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-         * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-         * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-         * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your
-         * query might look like this:…
+         * Find repositories via various criteria. This method returns up to 100 results per page.
+         * When searching for repositories, you can get text match metadata for the **name** and
+         * **description** fields when you pass the `text-match` media type. For more details about
+         * how to receive highlighted search results, see Text match metadata. For example, if you
+         * want to search for popular Tetris repositories written in assembly code, your query might
+         * look like this:…
          */
         suspend fun repos(
             q: String,
@@ -676,7 +762,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order: SearchCommitsOrder? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchReposResponse> {
             return dev.octri.showcase.github.methods.Search.searchReposWithRawResponse(
                 clientConfig,
@@ -685,38 +771,40 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
                 order,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-         * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text
-         * match metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field
-         * when you pass the `text-match` media type. For more details about how to receive highlighted search results,
-         * see Text match metadata. For example, if…
+         * Find topics via various criteria. Results are sorted by best match. This method returns
+         * up to 100 results per page. See "Searching topics" for a detailed list of qualifiers.
+         * When searching for topics, you can get text match metadata for the topic's
+         * **short\_description**, **description**, **name**, or **display\_name** field when you
+         * pass the `text-match` media type. For more details about how to receive highlighted
+         * search results, see Text match metadata. For example, if…
          */
         suspend fun topics(
             q: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchTopicsResponse> {
             return dev.octri.showcase.github.methods.Search.searchTopicsWithRawResponse(
                 clientConfig,
                 q,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Find users via various criteria. This method returns up to 100 results per page. When searching for users,
-         * you can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass
-         * the `text-match` media type. For more details about highlighting search results, see Text match metadata. For
-         * more details about how to receive highlighted search results, see Text match metadata. For example, if you're
-         * looking for a list of popular users, you…
+         * Find users via various criteria. This method returns up to 100 results per page. When
+         * searching for users, you can get text match metadata for the issue **login**, public
+         * **email**, and **name** fields when you pass the `text-match` media type. For more
+         * details about highlighting search results, see Text match metadata. For more details
+         * about how to receive highlighted search results, see Text match metadata. For example, if
+         * you're looking for a list of popular users, you…
          */
         suspend fun users(
             q: String,
@@ -724,7 +812,7 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
             order: SearchCommitsOrder? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Search.SearchUsersResponse> {
             return dev.octri.showcase.github.methods.Search.searchUsersWithRawResponse(
                 clientConfig,
@@ -733,9 +821,8 @@ class SearchNamespace(private val clientConfig: ClientConfig) {
                 order,
                 perPage,
                 page,
-                options
+                options,
             )
         }
-
     }
 }

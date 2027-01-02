@@ -21,18 +21,18 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListReleasesOperation {
     /**
-     * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-     * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-     * available to everyone. Only users with push access will receive listings for draft releases.
+     * This returns a list of releases, which does not include regular Git tags that have not been
+     * associated with a release. To get a list of Git tags, use the Repository Tags API.
+     * Information about published releases are available to everyone. Only users with push access
+     * will receive listings for draft releases.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListReleases(
         clientConfig: ClientConfig,
@@ -40,19 +40,23 @@ internal object ReposListReleasesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Release> {
-        return reposListReleasesWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListReleasesWithRawResponse(clientConfig, owner, repo, perPage, page, options)
+            .data
     }
 
-    /** [reposListReleases], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListReleases], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListReleasesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Release>> {
         return SdkClient.request<List<Release>>(
             SdkClient.RequestSpec(
@@ -60,27 +64,31 @@ internal object ReposListReleasesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListReleases",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-     * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-     * available to everyone. Only users with push access will receive listings for draft releases.
+     * This returns a list of releases, which does not include regular Git tags that have not been
+     * associated with a release. To get a list of Git tags, use the Repository Tags API.
+     * Information about published releases are available to everyone. Only users with push access
+     * will receive listings for draft releases.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListReleasesPaginated(
         clientConfig: ClientConfig,
@@ -88,7 +96,7 @@ internal object ReposListReleasesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Release> =
         sdkItems(reposListReleasesPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -99,51 +107,51 @@ internal object ReposListReleasesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Release>, Release>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListReleases(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Release>, Release>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListReleases(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateReleaseOperation {
     /**
-     * Users with push access to the repository can create a release. > !NOTE] > If the commit identified by
-     * `target_commitish` (or, when `target_commitish` is omitted, the latest commit on the default branch) adds or
-     * modifies any file under `.github/workflows/` relative to the repository's default branch, the authenticating
-     * token must be authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some
-     * authentication paths surface `403 Resource not accessible…
+     * Users with push access to the repository can create a release. > !NOTE] > If the commit
+     * identified by `target_commitish` (or, when `target_commitish` is omitted, the latest commit
+     * on the default branch) adds or modifies any file under `.github/workflows/` relative to the
+     * repository's default branch, the authenticating token must be authorized to modify workflows.
+     * Otherwise, this endpoint returns `404 Not Found`; some authentication paths surface `403
+     * Resource not accessible…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param tagName The name of the tag.
-     * @param targetCommitish Specifies the commitish value that determines where the
-     *   Git tag is created from. Can be any branch or commit SHA. Unused if the Git
-     *   tag already exists. Default: the repository's default branch.
+     * @param targetCommitish Specifies the commitish value that determines where the Git tag is
+     *   created from. Can be any branch or commit SHA. Unused if the Git tag already exists.
+     *   Default: the repository's default branch.
      * @param name The name of the release.
      * @param body Text describing the contents of the tag.
-     * @param draft `true` to create a draft (unpublished) release, `false` to create
-     *   a published one.
-     * @param prerelease `true` to identify the release as a prerelease. `false` to
-     *   identify the release as a full release.
-     * @param discussionCategoryName If specified, a discussion of the specified
-     *   category is created and linked to the release. The value must be a category
-     *   that already exists in the repository. For more information, see "Managing
-     *   categories for discussions in your repository."
-     * @param generateReleaseNotes Whether to automatically generate the name and
-     *   body for this release. If `name` is specified, the specified name will be
-     *   used; otherwise, a name will be automatically generated. If `body` is
-     *   specified, the body will be pre-pended to the automatically generated notes.
-     * @param makeLatest Specifies whether this release should be set as the latest
-     *   release for the repository. Drafts and prereleases cannot be set as latest.
-     *   Defaults to `true` for newly published releases. `legacy` specifies that the
-     *   latest release should be determined based on the release creation date and
-     *   higher semantic version.
+     * @param draft `true` to create a draft (unpublished) release, `false` to create a published
+     *   one.
+     * @param prerelease `true` to identify the release as a prerelease. `false` to identify the
+     *   release as a full release.
+     * @param discussionCategoryName If specified, a discussion of the specified category is created
+     *   and linked to the release. The value must be a category that already exists in the
+     *   repository. For more information, see "Managing categories for discussions in your
+     *   repository."
+     * @param generateReleaseNotes Whether to automatically generate the name and body for this
+     *   release. If `name` is specified, the specified name will be used; otherwise, a name will be
+     *   automatically generated. If `body` is specified, the body will be pre-pended to the
+     *   automatically generated notes.
+     * @param makeLatest Specifies whether this release should be set as the latest release for the
+     *   repository. Drafts and prereleases cannot be set as latest. Defaults to `true` for newly
+     *   published releases. `legacy` specifies that the latest release should be determined based
+     *   on the release creation date and higher semantic version.
      */
     suspend fun reposCreateRelease(
         clientConfig: ClientConfig,
@@ -158,26 +166,30 @@ internal object ReposCreateReleaseOperation {
         discussionCategoryName: String? = null,
         generateReleaseNotes: Boolean? = null,
         makeLatest: ReposCreateReleaseMakeLatestEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return reposCreateReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            tagName,
-            targetCommitish,
-            name,
-            body,
-            draft,
-            prerelease,
-            discussionCategoryName,
-            generateReleaseNotes,
-            makeLatest,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                tagName,
+                targetCommitish,
+                name,
+                body,
+                draft,
+                prerelease,
+                discussionCategoryName,
+                generateReleaseNotes,
+                makeLatest,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateRelease], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposCreateReleaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -191,7 +203,7 @@ internal object ReposCreateReleaseOperation {
         discussionCategoryName: String? = null,
         generateReleaseNotes: Boolean? = null,
         makeLatest: ReposCreateReleaseMakeLatestEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Release> {
         return SdkClient.request<Release>(
             SdkClient.RequestSpec(
@@ -199,20 +211,22 @@ internal object ReposCreateReleaseOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "tag_name" to tagName,
-                    "target_commitish" to SdkClient.omitIfNull(targetCommitish),
-                    "name" to SdkClient.omitIfNull(name),
-                    "body" to SdkClient.omitIfNull(body),
-                    "draft" to SdkClient.omitIfNull(draft),
-                    "prerelease" to SdkClient.omitIfNull(prerelease),
-                    "discussion_category_name" to
-                            SdkClient.omitIfNull(discussionCategoryName), "generate_release_notes" to
-                            SdkClient.omitIfNull(generateReleaseNotes),
-                            "make_latest" to SdkClient.omitIfNull(makeLatest)),
+                body =
+                    SdkClient.bodyMap(
+                        "tag_name" to tagName,
+                        "target_commitish" to SdkClient.omitIfNull(targetCommitish),
+                        "name" to SdkClient.omitIfNull(name),
+                        "body" to SdkClient.omitIfNull(body),
+                        "draft" to SdkClient.omitIfNull(draft),
+                        "prerelease" to SdkClient.omitIfNull(prerelease),
+                        "discussion_category_name" to SdkClient.omitIfNull(discussionCategoryName),
+                        "generate_release_notes" to SdkClient.omitIfNull(generateReleaseNotes),
+                        "make_latest" to SdkClient.omitIfNull(makeLatest),
+                    ),
                 operationId = "reposCreateRelease",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -220,15 +234,15 @@ internal object ReposCreateReleaseOperation {
 
 internal object ReposGetReleaseAssetOperation {
     /**
-     * To download the asset's binary content: - If within a browser, fetch the location specified in the
-     * `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
-     * `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
-     * possible. API clients should handle both a `200` or `302` response.
+     * To download the asset's binary content: - If within a browser, fetch the location specified
+     * in the `browser_download_url` key provided in the response. - Alternatively, set the `Accept`
+     * header of the request to `application/octet-stream`. The API will either redirect the client
+     * to the location, or stream it directly if possible. API clients should handle both a `200` or
+     * `302` response.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param assetId The unique identifier of the asset.
      */
     suspend fun reposGetReleaseAsset(
@@ -236,18 +250,21 @@ internal object ReposGetReleaseAssetOperation {
         owner: String,
         repo: String,
         assetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
         return reposGetReleaseAssetWithRawResponse(clientConfig, owner, repo, assetId, options).data
     }
 
-    /** [reposGetReleaseAsset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetReleaseAsset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetReleaseAssetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReleaseAsset> {
         return SdkClient.request<ReleaseAsset>(
             SdkClient.RequestSpec(
@@ -258,7 +275,7 @@ internal object ReposGetReleaseAssetOperation {
                 config = clientConfig,
                 operationId = "reposGetReleaseAsset",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -266,20 +283,18 @@ internal object ReposGetReleaseAssetOperation {
 
 internal object ReposUpdateReleaseAssetOperation {
     /**
-     * Updates the name, label, or state of a release asset in a repository. The authenticated user must have push
-     * access to the repository; supply any of `name`, `label`, or `state` that you want to change. The response
-     * includes the updated release asset details.
+     * Updates the name, label, or state of a release asset in a repository. The authenticated user
+     * must have push access to the repository; supply any of `name`, `label`, or `state` that you
+     * want to change. The response includes the updated release asset details.
      *
      * Users with push access to the repository can edit a release asset.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param assetId The unique identifier of the asset.
      * @param name The file name of the asset.
-     * @param label An alternate short description of the asset. Used in place of the
-     *   filename.
+     * @param label An alternate short description of the asset. Used in place of the filename.
      */
     suspend fun reposUpdateReleaseAsset(
         clientConfig: ClientConfig,
@@ -289,22 +304,24 @@ internal object ReposUpdateReleaseAssetOperation {
         name: String? = null,
         label: String? = null,
         state: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
         return reposUpdateReleaseAssetWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            assetId,
-            name,
-            label,
-            state,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                assetId,
+                name,
+                label,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateReleaseAsset], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposUpdateReleaseAsset], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposUpdateReleaseAssetWithRawResponse(
         clientConfig: ClientConfig,
@@ -314,7 +331,7 @@ internal object ReposUpdateReleaseAssetOperation {
         name: String? = null,
         label: String? = null,
         state: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReleaseAsset> {
         return SdkClient.request<ReleaseAsset>(
             SdkClient.RequestSpec(
@@ -323,13 +340,14 @@ internal object ReposUpdateReleaseAssetOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases/assets" +
                     "/${SdkClient.encodePathSegment(assetId, name = "asset_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "label" to SdkClient.omitIfNull(label),
-                    "state" to SdkClient.omitIfNull(state)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "label" to SdkClient.omitIfNull(label),
+                        "state" to SdkClient.omitIfNull(state),
+                    ),
                 operationId = "reposUpdateReleaseAsset",
-                options = options
+                options = options,
             )
         )
     }
@@ -337,13 +355,13 @@ internal object ReposUpdateReleaseAssetOperation {
 
 internal object ReposDeleteReleaseAssetOperation {
     /**
-     * Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with
-     * the repository's release. The authenticated user must have permission to modify the repository.
+     * Deletes a release asset from a repository. Use this operation when you no longer want the
+     * asset associated with the repository's release. The authenticated user must have permission
+     * to modify the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param assetId The unique identifier of the asset.
      */
     suspend fun reposDeleteReleaseAsset(
@@ -351,20 +369,22 @@ internal object ReposDeleteReleaseAssetOperation {
         owner: String,
         repo: String,
         assetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteReleaseAssetWithRawResponse(clientConfig, owner, repo, assetId, options).data
+        return reposDeleteReleaseAssetWithRawResponse(clientConfig, owner, repo, assetId, options)
+            .data
     }
 
     /**
-     * [reposDeleteReleaseAsset], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposDeleteReleaseAsset], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDeleteReleaseAssetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -376,7 +396,7 @@ internal object ReposDeleteReleaseAssetOperation {
                 operationId = "reposDeleteReleaseAsset",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -384,27 +404,26 @@ internal object ReposDeleteReleaseAssetOperation {
 
 internal object ReposGenerateReleaseNotesOperation {
     /**
-     * Generate a name and body describing a release. The body content will be markdown formatted and contain
-     * information like the changes since last release and users who contributed. The generated release notes are not
-     * saved anywhere. They are intended to be generated and used when creating a new release.
+     * Generate a name and body describing a release. The body content will be markdown formatted
+     * and contain information like the changes since last release and users who contributed. The
+     * generated release notes are not saved anywhere. They are intended to be generated and used
+     * when creating a new release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param tagName The tag name for the release. This can be an existing tag or a
-     *   new one.
-     * @param targetCommitish Specifies the commitish value that will be the target
-     *   for the release's tag. Required if the supplied tag_name does not reference an
-     *   existing tag. Ignored if the tag_name already exists.
-     * @param previousTagName The name of the previous tag to use as the starting
-     *   point for the release notes. Use to manually specify the range for the set of
-     *   changes considered as part this release.
-     * @param configurationFilePath Specifies a path to a file in the repository
-     *   containing configuration settings used for generating the release notes. If
-     *   unspecified, the configuration file located in the repository at
-     *   '.github/release.yml' or '.github/release.yaml' will be used. If that is not
-     *   present, the default configuration will be used.
+     * @param tagName The tag name for the release. This can be an existing tag or a new one.
+     * @param targetCommitish Specifies the commitish value that will be the target for the
+     *   release's tag. Required if the supplied tag_name does not reference an existing tag.
+     *   Ignored if the tag_name already exists.
+     * @param previousTagName The name of the previous tag to use as the starting point for the
+     *   release notes. Use to manually specify the range for the set of changes considered as part
+     *   this release.
+     * @param configurationFilePath Specifies a path to a file in the repository containing
+     *   configuration settings used for generating the release notes. If unspecified, the
+     *   configuration file located in the repository at '.github/release.yml' or
+     *   '.github/release.yaml' will be used. If that is not present, the default configuration will
+     *   be used.
      */
     suspend fun reposGenerateReleaseNotes(
         clientConfig: ClientConfig,
@@ -414,22 +433,24 @@ internal object ReposGenerateReleaseNotesOperation {
         targetCommitish: String? = null,
         previousTagName: String? = null,
         configurationFilePath: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseNotesContent {
         return reposGenerateReleaseNotesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            tagName,
-            targetCommitish,
-            previousTagName,
-            configurationFilePath,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                tagName,
+                targetCommitish,
+                previousTagName,
+                configurationFilePath,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGenerateReleaseNotes], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGenerateReleaseNotes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGenerateReleaseNotesWithRawResponse(
         clientConfig: ClientConfig,
@@ -439,7 +460,7 @@ internal object ReposGenerateReleaseNotesOperation {
         targetCommitish: String? = null,
         previousTagName: String? = null,
         configurationFilePath: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReleaseNotesContent> {
         return SdkClient.request<ReleaseNotesContent>(
             SdkClient.RequestSpec(
@@ -447,15 +468,16 @@ internal object ReposGenerateReleaseNotesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases/generate-notes",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "tag_name" to tagName,
-                    "target_commitish" to SdkClient.omitIfNull(targetCommitish),
-                    "previous_tag_name" to SdkClient.omitIfNull(previousTagName),
-                    "configuration_file_path" to
-                            SdkClient.omitIfNull(configurationFilePath)),
+                body =
+                    SdkClient.bodyMap(
+                        "tag_name" to tagName,
+                        "target_commitish" to SdkClient.omitIfNull(targetCommitish),
+                        "previous_tag_name" to SdkClient.omitIfNull(previousTagName),
+                        "configuration_file_path" to SdkClient.omitIfNull(configurationFilePath),
+                    ),
                 operationId = "reposGenerateReleaseNotes",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -463,30 +485,33 @@ internal object ReposGenerateReleaseNotesOperation {
 
 internal object ReposGetLatestReleaseOperation {
     /**
-     * View the latest published full release for the repository. The latest release is the most recent non-prerelease,
-     * non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit
-     * used for the release, and not the date when the release was drafted or published.
+     * View the latest published full release for the repository. The latest release is the most
+     * recent non-prerelease, non-draft release, sorted by the `created_at` attribute. The
+     * `created_at` attribute is the date of the commit used for the release, and not the date when
+     * the release was drafted or published.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetLatestRelease(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return reposGetLatestReleaseWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposGetLatestRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetLatestRelease], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetLatestReleaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Release> {
         return SdkClient.request<Release>(
             SdkClient.RequestSpec(
@@ -496,7 +521,7 @@ internal object ReposGetLatestReleaseOperation {
                 config = clientConfig,
                 operationId = "reposGetLatestRelease",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -504,15 +529,14 @@ internal object ReposGetLatestReleaseOperation {
 
 internal object ReposGetReleaseByTagOperation {
     /**
-     * Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
-     * retrieve.
+     * Retrieves a published release from a repository by its tag name. Use `tag` to identify the
+     * release you want to retrieve.
      *
      * Get a published release with the specified tag.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param tag tag parameter
      */
     suspend fun reposGetReleaseByTag(
@@ -520,18 +544,21 @@ internal object ReposGetReleaseByTagOperation {
         owner: String,
         repo: String,
         tag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return reposGetReleaseByTagWithRawResponse(clientConfig, owner, repo, tag, options).data
     }
 
-    /** [reposGetReleaseByTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetReleaseByTag], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetReleaseByTagWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         tag: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Release> {
         return SdkClient.request<Release>(
             SdkClient.RequestSpec(
@@ -542,7 +569,7 @@ internal object ReposGetReleaseByTagOperation {
                 config = clientConfig,
                 operationId = "reposGetReleaseByTag",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -550,14 +577,13 @@ internal object ReposGetReleaseByTagOperation {
 
 internal object ReposGetReleaseOperation {
     /**
-     * Gets a public release with the specified release ID. > !NOTE] > This returns an `upload_url` key corresponding to
-     * the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see
-     * "\[Getting started with the REST API."
+     * Gets a public release with the specified release ID. > !NOTE] > This returns an `upload_url`
+     * key corresponding to the endpoint for uploading release assets. This key is a hypermedia
+     * resource. For more information, see "\[Getting started with the REST API."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      */
     suspend fun reposGetRelease(
@@ -565,18 +591,21 @@ internal object ReposGetReleaseOperation {
         owner: String,
         repo: String,
         releaseId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return reposGetReleaseWithRawResponse(clientConfig, owner, repo, releaseId, options).data
     }
 
-    /** [reposGetRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetRelease], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetReleaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         releaseId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Release> {
         return SdkClient.request<Release>(
             SdkClient.RequestSpec(
@@ -586,7 +615,7 @@ internal object ReposGetReleaseOperation {
                     "/${SdkClient.encodePathSegment(releaseId, name = "release_id")}",
                 config = clientConfig,
                 operationId = "reposGetRelease",
-                options = options
+                options = options,
             )
         )
     }
@@ -594,37 +623,35 @@ internal object ReposGetReleaseOperation {
 
 internal object ReposUpdateReleaseOperation {
     /**
-     * Users with push access to the repository can edit a release. > !NOTE] > If the resolved target commit (the new
-     * value of `target_commitish` if you are changing it, otherwise the existing target) adds or modifies any file
-     * under `.github/workflows/` relative to the repository's default branch, the authenticating token must be
-     * authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
-     * surface `403 Resource not accessible by…
+     * Users with push access to the repository can edit a release. > !NOTE] > If the resolved
+     * target commit (the new value of `target_commitish` if you are changing it, otherwise the
+     * existing target) adds or modifies any file under `.github/workflows/` relative to the
+     * repository's default branch, the authenticating token must be authorized to modify workflows.
+     * Otherwise, this endpoint returns `404 Not Found`; some authentication paths surface `403
+     * Resource not accessible by…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      * @param tagName The name of the tag.
-     * @param targetCommitish Specifies the commitish value that determines where the
-     *   Git tag is created from. Can be any branch or commit SHA. Unused if the Git
-     *   tag already exists. Default: the repository's default branch.
+     * @param targetCommitish Specifies the commitish value that determines where the Git tag is
+     *   created from. Can be any branch or commit SHA. Unused if the Git tag already exists.
+     *   Default: the repository's default branch.
      * @param name The name of the release.
      * @param body Text describing the contents of the tag.
-     * @param draft `true` makes the release a draft, and `false` publishes the
-     *   release.
-     * @param prerelease `true` to identify the release as a prerelease, `false` to
-     *   identify the release as a full release.
-     * @param makeLatest Specifies whether this release should be set as the latest
-     *   release for the repository. Drafts and prereleases cannot be set as latest.
-     *   Defaults to `true` for newly published releases. `legacy` specifies that the
-     *   latest release should be determined based on the release creation date and
-     *   higher semantic version.
-     * @param discussionCategoryName If specified, a discussion of the specified
-     *   category is created and linked to the release. The value must be a category
-     *   that already exists in the repository. If there is already a discussion linked
-     *   to the release, this parameter is ignored. For more information, see "Managing
-     *   categories for discussions in your repository."
+     * @param draft `true` makes the release a draft, and `false` publishes the release.
+     * @param prerelease `true` to identify the release as a prerelease, `false` to identify the
+     *   release as a full release.
+     * @param makeLatest Specifies whether this release should be set as the latest release for the
+     *   repository. Drafts and prereleases cannot be set as latest. Defaults to `true` for newly
+     *   published releases. `legacy` specifies that the latest release should be determined based
+     *   on the release creation date and higher semantic version.
+     * @param discussionCategoryName If specified, a discussion of the specified category is created
+     *   and linked to the release. The value must be a category that already exists in the
+     *   repository. If there is already a discussion linked to the release, this parameter is
+     *   ignored. For more information, see "Managing categories for discussions in your
+     *   repository."
      */
     suspend fun reposUpdateRelease(
         clientConfig: ClientConfig,
@@ -639,26 +666,30 @@ internal object ReposUpdateReleaseOperation {
         prerelease: Boolean? = null,
         makeLatest: ReposUpdateReleaseMakeLatestEnum? = null,
         discussionCategoryName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return reposUpdateReleaseWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            tagName,
-            targetCommitish,
-            name,
-            body,
-            draft,
-            prerelease,
-            makeLatest,
-            discussionCategoryName,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                tagName,
+                targetCommitish,
+                name,
+                body,
+                draft,
+                prerelease,
+                makeLatest,
+                discussionCategoryName,
+                options,
+            )
+            .data
     }
 
-    /** [reposUpdateRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposUpdateRelease], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposUpdateReleaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -672,7 +703,7 @@ internal object ReposUpdateReleaseOperation {
         prerelease: Boolean? = null,
         makeLatest: ReposUpdateReleaseMakeLatestEnum? = null,
         discussionCategoryName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Release> {
         return SdkClient.request<Release>(
             SdkClient.RequestSpec(
@@ -681,19 +712,20 @@ internal object ReposUpdateReleaseOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases" +
                     "/${SdkClient.encodePathSegment(releaseId, name = "release_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "tag_name" to SdkClient.omitIfNull(tagName),
-                    "target_commitish" to SdkClient.omitIfNull(targetCommitish),
-                    "name" to SdkClient.omitIfNull(name),
-                    "body" to SdkClient.omitIfNull(body),
-                    "draft" to SdkClient.omitIfNull(draft),
-                    "prerelease" to SdkClient.omitIfNull(prerelease),
-                    "make_latest" to SdkClient.omitIfNull(makeLatest),
-                    "discussion_category_name" to
-                            SdkClient.omitIfNull(discussionCategoryName)),
+                body =
+                    SdkClient.bodyMap(
+                        "tag_name" to SdkClient.omitIfNull(tagName),
+                        "target_commitish" to SdkClient.omitIfNull(targetCommitish),
+                        "name" to SdkClient.omitIfNull(name),
+                        "body" to SdkClient.omitIfNull(body),
+                        "draft" to SdkClient.omitIfNull(draft),
+                        "prerelease" to SdkClient.omitIfNull(prerelease),
+                        "make_latest" to SdkClient.omitIfNull(makeLatest),
+                        "discussion_category_name" to SdkClient.omitIfNull(discussionCategoryName),
+                    ),
                 operationId = "reposUpdateRelease",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -703,10 +735,9 @@ internal object ReposDeleteReleaseOperation {
     /**
      * Users with push access to the repository can delete a release.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      */
     suspend fun reposDeleteRelease(
@@ -714,18 +745,21 @@ internal object ReposDeleteReleaseOperation {
         owner: String,
         repo: String,
         releaseId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeleteReleaseWithRawResponse(clientConfig, owner, repo, releaseId, options).data
     }
 
-    /** [reposDeleteRelease], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteRelease], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposDeleteReleaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         releaseId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -737,7 +771,7 @@ internal object ReposDeleteReleaseOperation {
                 operationId = "reposDeleteRelease",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -745,18 +779,17 @@ internal object ReposDeleteReleaseOperation {
 
 internal object ReposListReleaseAssetsOperation {
     /**
-     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-     * results.
+     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to
+     * paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListReleaseAssets(
         clientConfig: ClientConfig,
@@ -765,12 +798,24 @@ internal object ReposListReleaseAssetsOperation {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ReleaseAsset> {
-        return reposListReleaseAssetsWithRawResponse(clientConfig, owner, repo, releaseId, perPage, page, options).data
+        return reposListReleaseAssetsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListReleaseAssets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListReleaseAssets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposListReleaseAssetsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -778,7 +823,7 @@ internal object ReposListReleaseAssetsOperation {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ReleaseAsset>> {
         return SdkClient.request<List<ReleaseAsset>>(
             SdkClient.RequestSpec(
@@ -787,26 +832,29 @@ internal object ReposListReleaseAssetsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases" +
                     "/${SdkClient.encodePathSegment(releaseId, name = "release_id")}/assets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListReleaseAssets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-     * results.
+     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to
+     * paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListReleaseAssetsPaginated(
         clientConfig: ClientConfig,
@@ -815,9 +863,19 @@ internal object ReposListReleaseAssetsOperation {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReleaseAsset> =
-        sdkItems(reposListReleaseAssetsPages(clientConfig, owner, repo, releaseId, perPage, page, options))
+        sdkItems(
+            reposListReleaseAssetsPages(
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [reposListReleaseAssetsPaginated], each with the answer it came in. */
     fun reposListReleaseAssetsPages(
@@ -827,32 +885,43 @@ internal object ReposListReleaseAssetsOperation {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<ReleaseAsset>, ReleaseAsset>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListReleaseAssets(clientConfig, owner, repo, releaseId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<ReleaseAsset>, ReleaseAsset>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposListReleaseAssets(
+                    clientConfig,
+                    owner,
+                    repo,
+                    releaseId,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposUploadReleaseAssetOperation {
     /**
-     * Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned when
-     * creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
-     * `Content-Type` header. The API may rename filenames containing special characters or leading or trailing periods.
+     * Uploads a binary asset to a specific release in a repository. Use the release-specific
+     * `upload_url` returned when creating the release, provide the asset filename in `name`, and
+     * send the raw file data with a media-type `Content-Type` header. The API may rename filenames
+     * containing special characters or leading or trailing periods.
      *
-     * This endpoint makes use of a Hypermedia relation to determine which URL to access. The endpoint you call to
-     * upload release assets is specific to your release. Use the `upload_url` returned in the response of the Create a
-     * release endpoint to upload a release asset. You need to use an HTTP client which supports SNI to make calls to
-     * this endpoint. Most libraries will set the required `Content-Length` header automatically. Use the required
-     * `Content-Type` header to provide the…
+     * This endpoint makes use of a Hypermedia relation to determine which URL to access. The
+     * endpoint you call to upload release assets is specific to your release. Use the `upload_url`
+     * returned in the response of the Create a release endpoint to upload a release asset. You need
+     * to use an HTTP client which supports SNI to make calls to this endpoint. Most libraries will
+     * set the required `Content-Length` header automatically. Use the required `Content-Type`
+     * header to provide the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param releaseId The unique identifier of the release.
      */
     suspend fun reposUploadReleaseAsset(
@@ -863,22 +932,24 @@ internal object ReposUploadReleaseAssetOperation {
         name: String,
         label: String? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
         return reposUploadReleaseAssetWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            releaseId,
-            name,
-            label,
-            body,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                releaseId,
+                name,
+                label,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUploadReleaseAsset], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposUploadReleaseAsset], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposUploadReleaseAssetWithRawResponse(
         clientConfig: ClientConfig,
@@ -888,7 +959,7 @@ internal object ReposUploadReleaseAssetOperation {
         name: String,
         label: String? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReleaseAsset> {
         return SdkClient.request<ReleaseAsset>(
             SdkClient.RequestSpec(
@@ -897,11 +968,15 @@ internal object ReposUploadReleaseAssetOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/releases" +
                     "/${SdkClient.encodePathSegment(releaseId, name = "release_id")}/assets",
                 config = clientConfig,
-                query = mapOf("name" to SdkClient.queryValue(name), "label" to SdkClient.queryValue(label)),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "label" to SdkClient.queryValue(label),
+                    ),
                 body = body,
                 contentType = "application/octet-stream",
                 operationId = "reposUploadReleaseAsset",
-                options = options
+                options = options,
             )
         )
     }

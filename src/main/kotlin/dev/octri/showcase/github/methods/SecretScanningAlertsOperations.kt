@@ -29,77 +29,71 @@ import kotlinx.coroutines.flow.Flow
 
 internal object SecretScanningListAlertsForOrgOperation {
     /**
-     * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-     * authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+     * oldest. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param state Set to `open` or `resolved` to only list secret scanning alerts
-     *   in a specific state.
-     * @param secretType A comma-separated list of secret types to return. All
-     *   default secret patterns are returned. To return generic patterns, pass the
-     *   token name(s) in the parameter. See "Supported secret scanning patterns" for a
-     *   complete list of secret types.
-     * @param excludeSecretTypes A comma-separated list of secret types to exclude
-     *   from the results. All default secret patterns are returned except those
-     *   matching the specified types. Cannot be combined with the `secret_type`
-     *   parameter. See "Supported secret scanning patterns" for a complete list of
-     *   secret types.
-     * @param excludeProviders A comma-separated list of provider slugs to exclude
-     *   from the results. Provider slugs use lowercase with underscores (e.g.,
-     *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
-     *   `provider_slug` field of each alert. Cannot be combined with the `providers`
-     *   parameter.
-     * @param providers A comma-separated list of provider slugs to filter by.
-     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`,
-     *   `clojars`). You can find the provider slug in the `provider_slug` field of
-     *   each alert. Cannot be combined with the `exclude_providers` parameter.
-     * @param resolution A comma-separated list of resolutions. Only secret scanning
-     *   alerts with one of these resolutions are listed. Valid resolutions are
-     *   `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted`
-     *   or `used_in_tests`.
-     * @param assignee Filters alerts by assignee. Use `*` to get all assigned
-     *   alerts, `none` to get all unassigned alerts, or a GitHub username to get
-     *   alerts assigned to a specific user.
-     * @param sort The property to sort the results by. `created` means when the
-     *   alert was created. `updated` means when the alert was updated or resolved.
+     * @param state Set to `open` or `resolved` to only list secret scanning alerts in a specific
+     *   state.
+     * @param secretType A comma-separated list of secret types to return. All default secret
+     *   patterns are returned. To return generic patterns, pass the token name(s) in the parameter.
+     *   See "Supported secret scanning patterns" for a complete list of secret types.
+     * @param excludeSecretTypes A comma-separated list of secret types to exclude from the results.
+     *   All default secret patterns are returned except those matching the specified types. Cannot
+     *   be combined with the `secret_type` parameter. See "Supported secret scanning patterns" for
+     *   a complete list of secret types.
+     * @param excludeProviders A comma-separated list of provider slugs to exclude from the results.
+     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).
+     *   You can find the provider slug in the `provider_slug` field of each alert. Cannot be
+     *   combined with the `providers` parameter.
+     * @param providers A comma-separated list of provider slugs to filter by. Provider slugs use
+     *   lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the
+     *   provider slug in the `provider_slug` field of each alert. Cannot be combined with the
+     *   `exclude_providers` parameter.
+     * @param resolution A comma-separated list of resolutions. Only secret scanning alerts with one
+     *   of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`,
+     *   `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.
+     * @param assignee Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get
+     *   all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
+     * @param sort The property to sort the results by. `created` means when the alert was created.
+     *   `updated` means when the alert was updated or resolved.
      * @param direction The direction to sort the results by.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for events before this cursor. To receive an initial cursor on
-     *   your first request, include an empty "before" query string.
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for events after this cursor. To receive an initial cursor on
-     *   your first request, include an empty "after" query string.
-     * @param validity A comma-separated list of validities that, when present, will
-     *   return alerts that match the validities in this list. Valid options are
-     *   `active`, `inactive`, and `unknown`.
-     * @param isPubliclyLeaked A boolean value representing whether or not to filter
-     *   alerts by the publicly-leaked tag being present.
-     * @param isMultiRepo A boolean value representing whether or not to filter
-     *   alerts by the multi-repo tag being present.
-     * @param hideSecret A boolean value representing whether or not to hide literal
-     *   secrets in the results.
-     * @param isBypassed A boolean value (`true` or `false`) indicating whether to
-     *   filter alerts by their push protection bypass status. When set to `true`, only
-     *   alerts that were created because a push protection rule was bypassed will be
-     *   returned. When set to `false`, only alerts that were not caused by a push
-     *   protection bypass will be returned.
-     * @param includedMetadata A comma-separated list of metadata fields to filter
-     *   alerts by. Only alerts that have all of the specified metadata fields attached
-     *   will be returned. Possible values are: `owner-email`, `owner-id`,
-     *   `owner-name`, `secret-id`, `secret-name`, `secret-issued-date`,
-     *   `secret-expiration-date`, `organization-name`, `organization-id`,
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for events before this cursor. To receive an initial cursor on your first request, include
+     *   an empty "before" query string.
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   events after this cursor. To receive an initial cursor on your first request, include an
+     *   empty "after" query string.
+     * @param validity A comma-separated list of validities that, when present, will return alerts
+     *   that match the validities in this list. Valid options are `active`, `inactive`, and
+     *   `unknown`.
+     * @param isPubliclyLeaked A boolean value representing whether or not to filter alerts by the
+     *   publicly-leaked tag being present.
+     * @param isMultiRepo A boolean value representing whether or not to filter alerts by the
+     *   multi-repo tag being present.
+     * @param hideSecret A boolean value representing whether or not to hide literal secrets in the
+     *   results.
+     * @param isBypassed A boolean value (`true` or `false`) indicating whether to filter alerts by
+     *   their push protection bypass status. When set to `true`, only alerts that were created
+     *   because a push protection rule was bypassed will be returned. When set to `false`, only
+     *   alerts that were not caused by a push protection bypass will be returned.
+     * @param includedMetadata A comma-separated list of metadata fields to filter alerts by. Only
+     *   alerts that have all of the specified metadata fields attached will be returned. Possible
+     *   values are: `owner-email`, `owner-id`, `owner-name`, `secret-id`, `secret-name`,
+     *   `secret-issued-date`, `secret-expiration-date`, `organization-name`, `organization-id`,
      *   `last-used-date`, and `has-organization-access`.
-     * @param ownerEmailHash Filters alerts to only those whose attached
-     *   `owner_email` metadata field matches the provided value. The value must be the
-     *   lowercase hex-encoded SHA-256 hash of the email address to match (for example,
-     *   the SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
-     *   metadata value whose SHA-256 hash equals this parameter are returned.
+     * @param ownerEmailHash Filters alerts to only those whose attached `owner_email` metadata
+     *   field matches the provided value. The value must be the lowercase hex-encoded SHA-256 hash
+     *   of the email address to match (for example, the SHA-256 of `user@example.com`). Only alerts
+     *   that have an `owner_email` metadata value whose SHA-256 hash equals this parameter are
+     *   returned.
      */
     suspend fun secretScanningListAlertsForOrg(
         clientConfig: ClientConfig,
@@ -124,38 +118,39 @@ internal object SecretScanningListAlertsForOrgOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationSecretScanningAlert> {
         return secretScanningListAlertsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            page,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        ).data
+                clientConfig,
+                org,
+                state,
+                secretType,
+                excludeSecretTypes,
+                excludeProviders,
+                providers,
+                resolution,
+                assignee,
+                sort,
+                direction,
+                page,
+                perPage,
+                before,
+                after,
+                validity,
+                isPubliclyLeaked,
+                isMultiRepo,
+                hideSecret,
+                isBypassed,
+                includedMetadata,
+                ownerEmailHash,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningListAlertsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningListAlertsForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun secretScanningListAlertsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -180,116 +175,110 @@ internal object SecretScanningListAlertsForOrgOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationSecretScanningAlert>> {
         return SdkClient.request<List<OrganizationSecretScanningAlert>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/secret-scanning/alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "secret_type" to SdkClient.queryValue(secretType),
-                    "exclude_secret_types" to
-                            SdkClient.queryValue(excludeSecretTypes), "exclude_providers" to
-                            SdkClient.queryValue(excludeProviders),
-                            "providers" to SdkClient.queryValue(providers),
-                            "resolution" to SdkClient.queryValue(resolution),
-                            "assignee" to SdkClient.queryValue(assignee),
-                            "sort" to SdkClient.queryValue(sort),
-                            "direction" to SdkClient.queryValue(direction),
-                            "page" to SdkClient.queryValue(page),
-                            "per_page" to SdkClient.queryValue(perPage),
-                            "before" to SdkClient.queryValue(before),
-                            "after" to SdkClient.queryValue(after),
-                            "validity" to SdkClient.queryValue(validity),
-                            "is_publicly_leaked" to
-                            SdkClient.queryValue(isPubliclyLeaked),
-                            "is_multi_repo" to SdkClient.queryValue(isMultiRepo),
-                            "hide_secret" to SdkClient.queryValue(hideSecret),
-                            "is_bypassed" to SdkClient.queryValue(isBypassed),
-                            "included_metadata" to
-                            SdkClient.queryValue(includedMetadata),
-                            "owner_email_hash" to SdkClient.queryValue(ownerEmailHash)),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "secret_type" to SdkClient.queryValue(secretType),
+                        "exclude_secret_types" to SdkClient.queryValue(excludeSecretTypes),
+                        "exclude_providers" to SdkClient.queryValue(excludeProviders),
+                        "providers" to SdkClient.queryValue(providers),
+                        "resolution" to SdkClient.queryValue(resolution),
+                        "assignee" to SdkClient.queryValue(assignee),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "validity" to SdkClient.queryValue(validity),
+                        "is_publicly_leaked" to SdkClient.queryValue(isPubliclyLeaked),
+                        "is_multi_repo" to SdkClient.queryValue(isMultiRepo),
+                        "hide_secret" to SdkClient.queryValue(hideSecret),
+                        "is_bypassed" to SdkClient.queryValue(isBypassed),
+                        "included_metadata" to SdkClient.queryValue(includedMetadata),
+                        "owner_email_hash" to SdkClient.queryValue(ownerEmailHash),
+                    ),
                 operationId = "secretScanningListAlertsForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
 
     /**
-     * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-     * authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+     * oldest. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param state Set to `open` or `resolved` to only list secret scanning alerts
-     *   in a specific state.
-     * @param secretType A comma-separated list of secret types to return. All
-     *   default secret patterns are returned. To return generic patterns, pass the
-     *   token name(s) in the parameter. See "Supported secret scanning patterns" for a
-     *   complete list of secret types.
-     * @param excludeSecretTypes A comma-separated list of secret types to exclude
-     *   from the results. All default secret patterns are returned except those
-     *   matching the specified types. Cannot be combined with the `secret_type`
-     *   parameter. See "Supported secret scanning patterns" for a complete list of
-     *   secret types.
-     * @param excludeProviders A comma-separated list of provider slugs to exclude
-     *   from the results. Provider slugs use lowercase with underscores (e.g.,
-     *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
-     *   `provider_slug` field of each alert. Cannot be combined with the `providers`
-     *   parameter.
-     * @param providers A comma-separated list of provider slugs to filter by.
-     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`,
-     *   `clojars`). You can find the provider slug in the `provider_slug` field of
-     *   each alert. Cannot be combined with the `exclude_providers` parameter.
-     * @param resolution A comma-separated list of resolutions. Only secret scanning
-     *   alerts with one of these resolutions are listed. Valid resolutions are
-     *   `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted`
-     *   or `used_in_tests`.
-     * @param assignee Filters alerts by assignee. Use `*` to get all assigned
-     *   alerts, `none` to get all unassigned alerts, or a GitHub username to get
-     *   alerts assigned to a specific user.
-     * @param sort The property to sort the results by. `created` means when the
-     *   alert was created. `updated` means when the alert was updated or resolved.
+     * @param state Set to `open` or `resolved` to only list secret scanning alerts in a specific
+     *   state.
+     * @param secretType A comma-separated list of secret types to return. All default secret
+     *   patterns are returned. To return generic patterns, pass the token name(s) in the parameter.
+     *   See "Supported secret scanning patterns" for a complete list of secret types.
+     * @param excludeSecretTypes A comma-separated list of secret types to exclude from the results.
+     *   All default secret patterns are returned except those matching the specified types. Cannot
+     *   be combined with the `secret_type` parameter. See "Supported secret scanning patterns" for
+     *   a complete list of secret types.
+     * @param excludeProviders A comma-separated list of provider slugs to exclude from the results.
+     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).
+     *   You can find the provider slug in the `provider_slug` field of each alert. Cannot be
+     *   combined with the `providers` parameter.
+     * @param providers A comma-separated list of provider slugs to filter by. Provider slugs use
+     *   lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the
+     *   provider slug in the `provider_slug` field of each alert. Cannot be combined with the
+     *   `exclude_providers` parameter.
+     * @param resolution A comma-separated list of resolutions. Only secret scanning alerts with one
+     *   of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`,
+     *   `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.
+     * @param assignee Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get
+     *   all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
+     * @param sort The property to sort the results by. `created` means when the alert was created.
+     *   `updated` means when the alert was updated or resolved.
      * @param direction The direction to sort the results by.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for events before this cursor. To receive an initial cursor on
-     *   your first request, include an empty "before" query string.
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for events after this cursor. To receive an initial cursor on
-     *   your first request, include an empty "after" query string.
-     * @param validity A comma-separated list of validities that, when present, will
-     *   return alerts that match the validities in this list. Valid options are
-     *   `active`, `inactive`, and `unknown`.
-     * @param isPubliclyLeaked A boolean value representing whether or not to filter
-     *   alerts by the publicly-leaked tag being present.
-     * @param isMultiRepo A boolean value representing whether or not to filter
-     *   alerts by the multi-repo tag being present.
-     * @param hideSecret A boolean value representing whether or not to hide literal
-     *   secrets in the results.
-     * @param isBypassed A boolean value (`true` or `false`) indicating whether to
-     *   filter alerts by their push protection bypass status. When set to `true`, only
-     *   alerts that were created because a push protection rule was bypassed will be
-     *   returned. When set to `false`, only alerts that were not caused by a push
-     *   protection bypass will be returned.
-     * @param includedMetadata A comma-separated list of metadata fields to filter
-     *   alerts by. Only alerts that have all of the specified metadata fields attached
-     *   will be returned. Possible values are: `owner-email`, `owner-id`,
-     *   `owner-name`, `secret-id`, `secret-name`, `secret-issued-date`,
-     *   `secret-expiration-date`, `organization-name`, `organization-id`,
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for events before this cursor. To receive an initial cursor on your first request, include
+     *   an empty "before" query string.
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   events after this cursor. To receive an initial cursor on your first request, include an
+     *   empty "after" query string.
+     * @param validity A comma-separated list of validities that, when present, will return alerts
+     *   that match the validities in this list. Valid options are `active`, `inactive`, and
+     *   `unknown`.
+     * @param isPubliclyLeaked A boolean value representing whether or not to filter alerts by the
+     *   publicly-leaked tag being present.
+     * @param isMultiRepo A boolean value representing whether or not to filter alerts by the
+     *   multi-repo tag being present.
+     * @param hideSecret A boolean value representing whether or not to hide literal secrets in the
+     *   results.
+     * @param isBypassed A boolean value (`true` or `false`) indicating whether to filter alerts by
+     *   their push protection bypass status. When set to `true`, only alerts that were created
+     *   because a push protection rule was bypassed will be returned. When set to `false`, only
+     *   alerts that were not caused by a push protection bypass will be returned.
+     * @param includedMetadata A comma-separated list of metadata fields to filter alerts by. Only
+     *   alerts that have all of the specified metadata fields attached will be returned. Possible
+     *   values are: `owner-email`, `owner-id`, `owner-name`, `secret-id`, `secret-name`,
+     *   `secret-issued-date`, `secret-expiration-date`, `organization-name`, `organization-id`,
      *   `last-used-date`, and `has-organization-access`.
-     * @param ownerEmailHash Filters alerts to only those whose attached
-     *   `owner_email` metadata field matches the provided value. The value must be the
-     *   lowercase hex-encoded SHA-256 hash of the email address to match (for example,
-     *   the SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
-     *   metadata value whose SHA-256 hash equals this parameter are returned.
+     * @param ownerEmailHash Filters alerts to only those whose attached `owner_email` metadata
+     *   field matches the provided value. The value must be the lowercase hex-encoded SHA-256 hash
+     *   of the email address to match (for example, the SHA-256 of `user@example.com`). Only alerts
+     *   that have an `owner_email` metadata value whose SHA-256 hash equals this parameter are
+     *   returned.
      */
     fun secretScanningListAlertsForOrgPaginated(
         clientConfig: ClientConfig,
@@ -314,7 +303,7 @@ internal object SecretScanningListAlertsForOrgOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSecretScanningAlert> =
         sdkItems(
             secretScanningListAlertsForOrgPages(
@@ -340,7 +329,7 @@ internal object SecretScanningListAlertsForOrgOperation {
                 isBypassed,
                 includedMetadata,
                 ownerEmailHash,
-                options
+                options,
             )
         )
 
@@ -368,117 +357,111 @@ internal object SecretScanningListAlertsForOrgOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationSecretScanningAlert>, OrganizationSecretScanningAlert>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = secretScanningListAlertsForOrg(
-            clientConfig,
-            org,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            count,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+            val count = position ?: 1L
+            val found =
+                secretScanningListAlertsForOrg(
+                    clientConfig,
+                    org,
+                    state,
+                    secretType,
+                    excludeSecretTypes,
+                    excludeProviders,
+                    providers,
+                    resolution,
+                    assignee,
+                    sort,
+                    direction,
+                    count,
+                    perPage,
+                    before,
+                    after,
+                    validity,
+                    isPubliclyLeaked,
+                    isMultiRepo,
+                    hideSecret,
+                    isBypassed,
+                    includedMetadata,
+                    ownerEmailHash,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object SecretScanningListAlertsForRepoOperation {
     /**
-     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param state Set to `open` or `resolved` to only list secret scanning alerts
-     *   in a specific state.
-     * @param secretType A comma-separated list of secret types to return. All
-     *   default secret patterns are returned. To return generic patterns, pass the
-     *   token name(s) in the parameter. See "Supported secret scanning patterns" for a
-     *   complete list of secret types.
-     * @param excludeSecretTypes A comma-separated list of secret types to exclude
-     *   from the results. All default secret patterns are returned except those
-     *   matching the specified types. Cannot be combined with the `secret_type`
-     *   parameter. See "Supported secret scanning patterns" for a complete list of
-     *   secret types.
-     * @param excludeProviders A comma-separated list of provider slugs to exclude
-     *   from the results. Provider slugs use lowercase with underscores (e.g.,
-     *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
-     *   `provider_slug` field of each alert. Cannot be combined with the `providers`
-     *   parameter.
-     * @param providers A comma-separated list of provider slugs to filter by.
-     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`,
-     *   `clojars`). You can find the provider slug in the `provider_slug` field of
-     *   each alert. Cannot be combined with the `exclude_providers` parameter.
-     * @param resolution A comma-separated list of resolutions. Only secret scanning
-     *   alerts with one of these resolutions are listed. Valid resolutions are
-     *   `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted`
-     *   or `used_in_tests`.
-     * @param assignee Filters alerts by assignee. Use `*` to get all assigned
-     *   alerts, `none` to get all unassigned alerts, or a GitHub username to get
-     *   alerts assigned to a specific user.
-     * @param sort The property to sort the results by. `created` means when the
-     *   alert was created. `updated` means when the alert was updated or resolved.
+     * @param state Set to `open` or `resolved` to only list secret scanning alerts in a specific
+     *   state.
+     * @param secretType A comma-separated list of secret types to return. All default secret
+     *   patterns are returned. To return generic patterns, pass the token name(s) in the parameter.
+     *   See "Supported secret scanning patterns" for a complete list of secret types.
+     * @param excludeSecretTypes A comma-separated list of secret types to exclude from the results.
+     *   All default secret patterns are returned except those matching the specified types. Cannot
+     *   be combined with the `secret_type` parameter. See "Supported secret scanning patterns" for
+     *   a complete list of secret types.
+     * @param excludeProviders A comma-separated list of provider slugs to exclude from the results.
+     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).
+     *   You can find the provider slug in the `provider_slug` field of each alert. Cannot be
+     *   combined with the `providers` parameter.
+     * @param providers A comma-separated list of provider slugs to filter by. Provider slugs use
+     *   lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the
+     *   provider slug in the `provider_slug` field of each alert. Cannot be combined with the
+     *   `exclude_providers` parameter.
+     * @param resolution A comma-separated list of resolutions. Only secret scanning alerts with one
+     *   of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`,
+     *   `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.
+     * @param assignee Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get
+     *   all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
+     * @param sort The property to sort the results by. `created` means when the alert was created.
+     *   `updated` means when the alert was updated or resolved.
      * @param direction The direction to sort the results by.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for events before this cursor. To receive an initial cursor on
-     *   your first request, include an empty "before" query string.
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for events after this cursor. To receive an initial cursor on
-     *   your first request, include an empty "after" query string.
-     * @param validity A comma-separated list of validities that, when present, will
-     *   return alerts that match the validities in this list. Valid options are
-     *   `active`, `inactive`, and `unknown`.
-     * @param isPubliclyLeaked A boolean value representing whether or not to filter
-     *   alerts by the publicly-leaked tag being present.
-     * @param isMultiRepo A boolean value representing whether or not to filter
-     *   alerts by the multi-repo tag being present.
-     * @param hideSecret A boolean value representing whether or not to hide literal
-     *   secrets in the results.
-     * @param isBypassed A boolean value (`true` or `false`) indicating whether to
-     *   filter alerts by their push protection bypass status. When set to `true`, only
-     *   alerts that were created because a push protection rule was bypassed will be
-     *   returned. When set to `false`, only alerts that were not caused by a push
-     *   protection bypass will be returned.
-     * @param includedMetadata A comma-separated list of metadata fields to filter
-     *   alerts by. Only alerts that have all of the specified metadata fields attached
-     *   will be returned. Possible values are: `owner-email`, `owner-id`,
-     *   `owner-name`, `secret-id`, `secret-name`, `secret-issued-date`,
-     *   `secret-expiration-date`, `organization-name`, `organization-id`,
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for events before this cursor. To receive an initial cursor on your first request, include
+     *   an empty "before" query string.
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   events after this cursor. To receive an initial cursor on your first request, include an
+     *   empty "after" query string.
+     * @param validity A comma-separated list of validities that, when present, will return alerts
+     *   that match the validities in this list. Valid options are `active`, `inactive`, and
+     *   `unknown`.
+     * @param isPubliclyLeaked A boolean value representing whether or not to filter alerts by the
+     *   publicly-leaked tag being present.
+     * @param isMultiRepo A boolean value representing whether or not to filter alerts by the
+     *   multi-repo tag being present.
+     * @param hideSecret A boolean value representing whether or not to hide literal secrets in the
+     *   results.
+     * @param isBypassed A boolean value (`true` or `false`) indicating whether to filter alerts by
+     *   their push protection bypass status. When set to `true`, only alerts that were created
+     *   because a push protection rule was bypassed will be returned. When set to `false`, only
+     *   alerts that were not caused by a push protection bypass will be returned.
+     * @param includedMetadata A comma-separated list of metadata fields to filter alerts by. Only
+     *   alerts that have all of the specified metadata fields attached will be returned. Possible
+     *   values are: `owner-email`, `owner-id`, `owner-name`, `secret-id`, `secret-name`,
+     *   `secret-issued-date`, `secret-expiration-date`, `organization-name`, `organization-id`,
      *   `last-used-date`, and `has-organization-access`.
-     * @param ownerEmailHash Filters alerts to only those whose attached
-     *   `owner_email` metadata field matches the provided value. The value must be the
-     *   lowercase hex-encoded SHA-256 hash of the email address to match (for example,
-     *   the SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
-     *   metadata value whose SHA-256 hash equals this parameter are returned.
+     * @param ownerEmailHash Filters alerts to only those whose attached `owner_email` metadata
+     *   field matches the provided value. The value must be the lowercase hex-encoded SHA-256 hash
+     *   of the email address to match (for example, the SHA-256 of `user@example.com`). Only alerts
+     *   that have an `owner_email` metadata value whose SHA-256 hash equals this parameter are
+     *   returned.
      */
     suspend fun secretScanningListAlertsForRepo(
         clientConfig: ClientConfig,
@@ -504,39 +487,40 @@ internal object SecretScanningListAlertsForRepoOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningAlert> {
         return secretScanningListAlertsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            page,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                secretType,
+                excludeSecretTypes,
+                excludeProviders,
+                providers,
+                resolution,
+                assignee,
+                sort,
+                direction,
+                page,
+                perPage,
+                before,
+                after,
+                validity,
+                isPubliclyLeaked,
+                isMultiRepo,
+                hideSecret,
+                isBypassed,
+                includedMetadata,
+                ownerEmailHash,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningListAlertsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningListAlertsForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningListAlertsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -562,7 +546,7 @@ internal object SecretScanningListAlertsForRepoOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SecretScanningAlert>> {
         return SdkClient.request<List<SecretScanningAlert>>(
             SdkClient.RequestSpec(
@@ -570,112 +554,104 @@ internal object SecretScanningListAlertsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning/alerts",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "secret_type" to SdkClient.queryValue(secretType),
-                    "exclude_secret_types" to
-                            SdkClient.queryValue(excludeSecretTypes), "exclude_providers" to
-                            SdkClient.queryValue(excludeProviders),
-                            "providers" to SdkClient.queryValue(providers),
-                            "resolution" to SdkClient.queryValue(resolution),
-                            "assignee" to SdkClient.queryValue(assignee),
-                            "sort" to SdkClient.queryValue(sort),
-                            "direction" to SdkClient.queryValue(direction),
-                            "page" to SdkClient.queryValue(page),
-                            "per_page" to SdkClient.queryValue(perPage),
-                            "before" to SdkClient.queryValue(before),
-                            "after" to SdkClient.queryValue(after),
-                            "validity" to SdkClient.queryValue(validity),
-                            "is_publicly_leaked" to
-                            SdkClient.queryValue(isPubliclyLeaked),
-                            "is_multi_repo" to SdkClient.queryValue(isMultiRepo),
-                            "hide_secret" to SdkClient.queryValue(hideSecret),
-                            "is_bypassed" to SdkClient.queryValue(isBypassed),
-                            "included_metadata" to
-                            SdkClient.queryValue(includedMetadata),
-                            "owner_email_hash" to SdkClient.queryValue(ownerEmailHash)),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "secret_type" to SdkClient.queryValue(secretType),
+                        "exclude_secret_types" to SdkClient.queryValue(excludeSecretTypes),
+                        "exclude_providers" to SdkClient.queryValue(excludeProviders),
+                        "providers" to SdkClient.queryValue(providers),
+                        "resolution" to SdkClient.queryValue(resolution),
+                        "assignee" to SdkClient.queryValue(assignee),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "validity" to SdkClient.queryValue(validity),
+                        "is_publicly_leaked" to SdkClient.queryValue(isPubliclyLeaked),
+                        "is_multi_repo" to SdkClient.queryValue(isMultiRepo),
+                        "hide_secret" to SdkClient.queryValue(hideSecret),
+                        "is_bypassed" to SdkClient.queryValue(isBypassed),
+                        "included_metadata" to SdkClient.queryValue(includedMetadata),
+                        "owner_email_hash" to SdkClient.queryValue(ownerEmailHash),
+                    ),
                 operationId = "secretScanningListAlertsForRepo",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }
 
     /**
-     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param state Set to `open` or `resolved` to only list secret scanning alerts
-     *   in a specific state.
-     * @param secretType A comma-separated list of secret types to return. All
-     *   default secret patterns are returned. To return generic patterns, pass the
-     *   token name(s) in the parameter. See "Supported secret scanning patterns" for a
-     *   complete list of secret types.
-     * @param excludeSecretTypes A comma-separated list of secret types to exclude
-     *   from the results. All default secret patterns are returned except those
-     *   matching the specified types. Cannot be combined with the `secret_type`
-     *   parameter. See "Supported secret scanning patterns" for a complete list of
-     *   secret types.
-     * @param excludeProviders A comma-separated list of provider slugs to exclude
-     *   from the results. Provider slugs use lowercase with underscores (e.g.,
-     *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
-     *   `provider_slug` field of each alert. Cannot be combined with the `providers`
-     *   parameter.
-     * @param providers A comma-separated list of provider slugs to filter by.
-     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`,
-     *   `clojars`). You can find the provider slug in the `provider_slug` field of
-     *   each alert. Cannot be combined with the `exclude_providers` parameter.
-     * @param resolution A comma-separated list of resolutions. Only secret scanning
-     *   alerts with one of these resolutions are listed. Valid resolutions are
-     *   `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted`
-     *   or `used_in_tests`.
-     * @param assignee Filters alerts by assignee. Use `*` to get all assigned
-     *   alerts, `none` to get all unassigned alerts, or a GitHub username to get
-     *   alerts assigned to a specific user.
-     * @param sort The property to sort the results by. `created` means when the
-     *   alert was created. `updated` means when the alert was updated or resolved.
+     * @param state Set to `open` or `resolved` to only list secret scanning alerts in a specific
+     *   state.
+     * @param secretType A comma-separated list of secret types to return. All default secret
+     *   patterns are returned. To return generic patterns, pass the token name(s) in the parameter.
+     *   See "Supported secret scanning patterns" for a complete list of secret types.
+     * @param excludeSecretTypes A comma-separated list of secret types to exclude from the results.
+     *   All default secret patterns are returned except those matching the specified types. Cannot
+     *   be combined with the `secret_type` parameter. See "Supported secret scanning patterns" for
+     *   a complete list of secret types.
+     * @param excludeProviders A comma-separated list of provider slugs to exclude from the results.
+     *   Provider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).
+     *   You can find the provider slug in the `provider_slug` field of each alert. Cannot be
+     *   combined with the `providers` parameter.
+     * @param providers A comma-separated list of provider slugs to filter by. Provider slugs use
+     *   lowercase with underscores (e.g., `github_secret_scanning`, `clojars`). You can find the
+     *   provider slug in the `provider_slug` field of each alert. Cannot be combined with the
+     *   `exclude_providers` parameter.
+     * @param resolution A comma-separated list of resolutions. Only secret scanning alerts with one
+     *   of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`,
+     *   `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.
+     * @param assignee Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get
+     *   all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
+     * @param sort The property to sort the results by. `created` means when the alert was created.
+     *   `updated` means when the alert was updated or resolved.
      * @param direction The direction to sort the results by.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for events before this cursor. To receive an initial cursor on
-     *   your first request, include an empty "before" query string.
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for events after this cursor. To receive an initial cursor on
-     *   your first request, include an empty "after" query string.
-     * @param validity A comma-separated list of validities that, when present, will
-     *   return alerts that match the validities in this list. Valid options are
-     *   `active`, `inactive`, and `unknown`.
-     * @param isPubliclyLeaked A boolean value representing whether or not to filter
-     *   alerts by the publicly-leaked tag being present.
-     * @param isMultiRepo A boolean value representing whether or not to filter
-     *   alerts by the multi-repo tag being present.
-     * @param hideSecret A boolean value representing whether or not to hide literal
-     *   secrets in the results.
-     * @param isBypassed A boolean value (`true` or `false`) indicating whether to
-     *   filter alerts by their push protection bypass status. When set to `true`, only
-     *   alerts that were created because a push protection rule was bypassed will be
-     *   returned. When set to `false`, only alerts that were not caused by a push
-     *   protection bypass will be returned.
-     * @param includedMetadata A comma-separated list of metadata fields to filter
-     *   alerts by. Only alerts that have all of the specified metadata fields attached
-     *   will be returned. Possible values are: `owner-email`, `owner-id`,
-     *   `owner-name`, `secret-id`, `secret-name`, `secret-issued-date`,
-     *   `secret-expiration-date`, `organization-name`, `organization-id`,
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for events before this cursor. To receive an initial cursor on your first request, include
+     *   an empty "before" query string.
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   events after this cursor. To receive an initial cursor on your first request, include an
+     *   empty "after" query string.
+     * @param validity A comma-separated list of validities that, when present, will return alerts
+     *   that match the validities in this list. Valid options are `active`, `inactive`, and
+     *   `unknown`.
+     * @param isPubliclyLeaked A boolean value representing whether or not to filter alerts by the
+     *   publicly-leaked tag being present.
+     * @param isMultiRepo A boolean value representing whether or not to filter alerts by the
+     *   multi-repo tag being present.
+     * @param hideSecret A boolean value representing whether or not to hide literal secrets in the
+     *   results.
+     * @param isBypassed A boolean value (`true` or `false`) indicating whether to filter alerts by
+     *   their push protection bypass status. When set to `true`, only alerts that were created
+     *   because a push protection rule was bypassed will be returned. When set to `false`, only
+     *   alerts that were not caused by a push protection bypass will be returned.
+     * @param includedMetadata A comma-separated list of metadata fields to filter alerts by. Only
+     *   alerts that have all of the specified metadata fields attached will be returned. Possible
+     *   values are: `owner-email`, `owner-id`, `owner-name`, `secret-id`, `secret-name`,
+     *   `secret-issued-date`, `secret-expiration-date`, `organization-name`, `organization-id`,
      *   `last-used-date`, and `has-organization-access`.
-     * @param ownerEmailHash Filters alerts to only those whose attached
-     *   `owner_email` metadata field matches the provided value. The value must be the
-     *   lowercase hex-encoded SHA-256 hash of the email address to match (for example,
-     *   the SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
-     *   metadata value whose SHA-256 hash equals this parameter are returned.
+     * @param ownerEmailHash Filters alerts to only those whose attached `owner_email` metadata
+     *   field matches the provided value. The value must be the lowercase hex-encoded SHA-256 hash
+     *   of the email address to match (for example, the SHA-256 of `user@example.com`). Only alerts
+     *   that have an `owner_email` metadata value whose SHA-256 hash equals this parameter are
+     *   returned.
      */
     fun secretScanningListAlertsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -701,7 +677,7 @@ internal object SecretScanningListAlertsForRepoOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SecretScanningAlert> =
         sdkItems(
             secretScanningListAlertsForRepoPages(
@@ -728,7 +704,7 @@ internal object SecretScanningListAlertsForRepoOperation {
                 isBypassed,
                 includedMetadata,
                 ownerEmailHash,
-                options
+                options,
             )
         )
 
@@ -757,58 +733,59 @@ internal object SecretScanningListAlertsForRepoOperation {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SecretScanningAlert>, SecretScanningAlert>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = secretScanningListAlertsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            count,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SecretScanningAlert>, SecretScanningAlert>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                secretScanningListAlertsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    secretType,
+                    excludeSecretTypes,
+                    excludeProviders,
+                    providers,
+                    resolution,
+                    assignee,
+                    sort,
+                    direction,
+                    count,
+                    perPage,
+                    before,
+                    after,
+                    validity,
+                    isPubliclyLeaked,
+                    isMultiRepo,
+                    hideSecret,
+                    isBypassed,
+                    includedMetadata,
+                    ownerEmailHash,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object SecretScanningGetAlertOperation {
     /**
-     * Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Gets a single secret scanning alert detected in an eligible repository. The authenticated
+     * user must be an administrator for the repository or for the organization that owns the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param hideSecret A boolean value representing whether or not to hide literal
-     *   secrets in the results.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param hideSecret A boolean value representing whether or not to hide literal secrets in the
+     *   results.
      */
     suspend fun secretScanningGetAlert(
         clientConfig: ClientConfig,
@@ -816,19 +793,30 @@ internal object SecretScanningGetAlertOperation {
         repo: String,
         alertNumber: AlertNumber,
         hideSecret: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningAlertWithMetadata {
-        return secretScanningGetAlertWithRawResponse(clientConfig, owner, repo, alertNumber, hideSecret, options).data
+        return secretScanningGetAlertWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                hideSecret,
+                options,
+            )
+            .data
     }
 
-    /** [secretScanningGetAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [secretScanningGetAlert], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun secretScanningGetAlertWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         hideSecret: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningAlertWithMetadata> {
         return SdkClient.request<SecretScanningAlertWithMetadata>(
             SdkClient.RequestSpec(
@@ -840,7 +828,7 @@ internal object SecretScanningGetAlertOperation {
                 query = mapOf("hide_secret" to SdkClient.queryValue(hideSecret)),
                 operationId = "secretScanningGetAlert",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }
@@ -848,30 +836,29 @@ internal object SecretScanningGetAlertOperation {
 
 internal object SecretScanningUpdateAlertOperation {
     /**
-     * Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign
-     * or unassign an alert to a user who has write access to the repository. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
+     * Updates the status of a secret scanning alert in an eligible repository. You can also use
+     * this endpoint to assign or unassign an alert to a user who has write access to the
+     * repository. The authenticated user must be an administrator for the repository or for the
+     * organization that owns the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
      * this endpoint is only used with…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param state Sets the state of the secret scanning alert. You must provide
-     *   `resolution` when you set the state to `resolved`.
-     * @param resolution **Required when the `state` is `resolved`.** The reason for
-     *   resolving the alert.
-     * @param resolutionComment An optional comment when closing or reopening an
-     *   alert. Cannot be updated or deleted.
-     * @param assignee The username of the user to assign to the alert. Set to `null`
-     *   to unassign the alert.
-     * @param validity Sets the validity of the secret scanning alert. Can be
-     *   `active`, `inactive`, or `null` to clear the override.
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param state Sets the state of the secret scanning alert. You must provide `resolution` when
+     *   you set the state to `resolved`.
+     * @param resolution **Required when the `state` is `resolved`.** The reason for resolving the
+     *   alert.
+     * @param resolutionComment An optional comment when closing or reopening an alert. Cannot be
+     *   updated or deleted.
+     * @param assignee The username of the user to assign to the alert. Set to `null` to unassign
+     *   the alert.
+     * @param validity Sets the validity of the secret scanning alert. Can be `active`, `inactive`,
+     *   or `null` to clear the override.
      */
     suspend fun secretScanningUpdateAlert(
         clientConfig: ClientConfig,
@@ -883,24 +870,26 @@ internal object SecretScanningUpdateAlertOperation {
         resolutionComment: SecretScanningAlertResolutionComment? = null,
         assignee: SecretScanningAlertAssignee? = null,
         validity: SecretScanningUpdateAlertValidityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningAlertWithMetadata {
         return secretScanningUpdateAlertWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            state,
-            resolution,
-            resolutionComment,
-            assignee,
-            validity,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                state,
+                resolution,
+                resolutionComment,
+                assignee,
+                validity,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningUpdateAlert], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [secretScanningUpdateAlert], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun secretScanningUpdateAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -912,7 +901,7 @@ internal object SecretScanningUpdateAlertOperation {
         resolutionComment: SecretScanningAlertResolutionComment? = null,
         assignee: SecretScanningAlertAssignee? = null,
         validity: SecretScanningUpdateAlertValidityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningAlertWithMetadata> {
         return SdkClient.request<SecretScanningAlertWithMetadata>(
             SdkClient.RequestSpec(
@@ -921,16 +910,17 @@ internal object SecretScanningUpdateAlertOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning/alerts" +
                     "/${SdkClient.encodePathSegment(alertNumber, name = "alert_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "state" to SdkClient.omitIfNull(state),
-                    "resolution" to SdkClient.omitIfNull(resolution),
-                    "resolution_comment" to
-                            SdkClient.omitIfNull(resolutionComment),
-                            "assignee" to SdkClient.omitIfNull(assignee),
-                            "validity" to SdkClient.omitIfNull(validity)),
+                body =
+                    SdkClient.bodyMap(
+                        "state" to SdkClient.omitIfNull(state),
+                        "resolution" to SdkClient.omitIfNull(resolution),
+                        "resolution_comment" to SdkClient.omitIfNull(resolutionComment),
+                        "assignee" to SdkClient.omitIfNull(assignee),
+                        "validity" to SdkClient.omitIfNull(validity),
+                    ),
                 operationId = "secretScanningUpdateAlert",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }
@@ -938,23 +928,22 @@ internal object SecretScanningUpdateAlertOperation {
 
 internal object SecretScanningListLocationsForAlertOperation {
     /**
-     * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
-     * an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists all locations for a given secret scanning alert for an eligible repository. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun secretScanningListLocationsForAlert(
         clientConfig: ClientConfig,
@@ -963,22 +952,23 @@ internal object SecretScanningListLocationsForAlertOperation {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningLocation> {
         return secretScanningListLocationsForAlertWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningListLocationsForAlert], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningListLocationsForAlert], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningListLocationsForAlertWithRawResponse(
         clientConfig: ClientConfig,
@@ -987,7 +977,7 @@ internal object SecretScanningListLocationsForAlertOperation {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SecretScanningLocation>> {
         return SdkClient.request<List<SecretScanningLocation>>(
             SdkClient.RequestSpec(
@@ -996,32 +986,35 @@ internal object SecretScanningListLocationsForAlertOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning/alerts" +
                     "/${SdkClient.encodePathSegment(alertNumber, name = "alert_number")}/locations",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "secretScanningListLocationsForAlert",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }
 
     /**
-     * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
-     * an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists all locations for a given secret scanning alert for an eligible repository. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param alertNumber The number that identifies an alert. You can find this at
-     *   the end of the URL for a code scanning alert within GitHub, and in the
-     *   `number` field in the response from the `GET
-     *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param alertNumber The number that identifies an alert. You can find this at the end of the
+     *   URL for a code scanning alert within GitHub, and in the `number` field in the response from
+     *   the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun secretScanningListLocationsForAlertPaginated(
         clientConfig: ClientConfig,
@@ -1030,13 +1023,23 @@ internal object SecretScanningListLocationsForAlertOperation {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SecretScanningLocation> =
         sdkItems(
-            secretScanningListLocationsForAlertPages(clientConfig, owner, repo, alertNumber, page, perPage, options)
+            secretScanningListLocationsForAlertPages(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                options,
+            )
         )
 
-    /** The pages of [secretScanningListLocationsForAlertPaginated], each with the answer it came in. */
+    /**
+     * The pages of [secretScanningListLocationsForAlertPaginated], each with the answer it came in.
+     */
     fun secretScanningListLocationsForAlertPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -1044,12 +1047,22 @@ internal object SecretScanningListLocationsForAlertOperation {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SecretScanningLocation>, SecretScanningLocation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = secretScanningListLocationsForAlert(clientConfig, owner, repo, alertNumber, count, perPage, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SecretScanningLocation>, SecretScanningLocation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                secretScanningListLocationsForAlert(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    count,
+                    perPage,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

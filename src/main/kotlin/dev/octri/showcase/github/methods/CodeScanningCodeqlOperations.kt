@@ -17,33 +17,33 @@ import dev.octri.showcase.github.models.ServiceUnavailable
 
 internal object CodeScanningListCodeqlDatabasesOperation {
     /**
-     * Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codeScanningListCodeqlDatabases(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningCodeqlDatabase> {
-        return codeScanningListCodeqlDatabasesWithRawResponse(clientConfig, owner, repo, options).data
+        return codeScanningListCodeqlDatabasesWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [codeScanningListCodeqlDatabases], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningListCodeqlDatabases], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningListCodeqlDatabasesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeScanningCodeqlDatabase>> {
         return SdkClient.request<List<CodeScanningCodeqlDatabase>>(
             SdkClient.RequestSpec(
@@ -54,11 +54,12 @@ internal object CodeScanningListCodeqlDatabasesOperation {
                 config = clientConfig,
                 operationId = "codeScanningListCodeqlDatabases",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -66,16 +67,16 @@ internal object CodeScanningListCodeqlDatabasesOperation {
 
 internal object CodeScanningGetCodeqlDatabaseOperation {
     /**
-     * Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
-     * CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
-     * `application/zip`, and make sure your HTTP client is configured to follow redirects or use the `Location` header
-     * to make a second request to get the redirect URL. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint…
+     * Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON
+     * metadata about the CodeQL database. To download the CodeQL database binary content, set the
+     * `Accept` header of the request to `application/zip`, and make sure your HTTP client is
+     * configured to follow redirects or use the `Location` header to make a second request to get
+     * the redirect URL. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param language The language of the CodeQL database.
      */
     suspend fun codeScanningGetCodeqlDatabase(
@@ -83,21 +84,28 @@ internal object CodeScanningGetCodeqlDatabaseOperation {
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningCodeqlDatabase {
-        return codeScanningGetCodeqlDatabaseWithRawResponse(clientConfig, owner, repo, language, options).data
+        return codeScanningGetCodeqlDatabaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                language,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningGetCodeqlDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningGetCodeqlDatabase], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningGetCodeqlDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningCodeqlDatabase> {
         return SdkClient.request<CodeScanningCodeqlDatabase>(
             SdkClient.RequestSpec(
@@ -108,11 +116,12 @@ internal object CodeScanningGetCodeqlDatabaseOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetCodeqlDatabase",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -120,14 +129,13 @@ internal object CodeScanningGetCodeqlDatabaseOperation {
 
 internal object CodeScanningDeleteCodeqlDatabaseOperation {
     /**
-     * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-     * this endpoint with only public repositories.
+     * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param language The language of the CodeQL database.
      */
     suspend fun codeScanningDeleteCodeqlDatabase(
@@ -135,21 +143,28 @@ internal object CodeScanningDeleteCodeqlDatabaseOperation {
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codeScanningDeleteCodeqlDatabaseWithRawResponse(clientConfig, owner, repo, language, options).data
+        return codeScanningDeleteCodeqlDatabaseWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                language,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningDeleteCodeqlDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningDeleteCodeqlDatabase], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningDeleteCodeqlDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -161,11 +176,12 @@ internal object CodeScanningDeleteCodeqlDatabaseOperation {
                 operationId = "codeScanningDeleteCodeqlDatabase",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -173,28 +189,26 @@ internal object CodeScanningDeleteCodeqlDatabaseOperation {
 
 internal object CodeScanningCreateVariantAnalysisOperation {
     /**
-     * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get
-     * started by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use the
-     * `owner` and `repo` parameters in the URL to specify the controller repository that will be used for running
-     * GitHub Actions workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and personal
-     * access tokens (classic) need the `repo`…
+     * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more
+     * repositories. Get started by learning more about running CodeQL queries at scale with
+     * Multi-Repository Variant Analysis. Use the `owner` and `repo` parameters in the URL to
+     * specify the controller repository that will be used for running GitHub Actions workflows and
+     * storing the results of the CodeQL variant analysis. OAuth app tokens and personal access
+     * tokens (classic) need the `repo`…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param language The language targeted by the CodeQL query
-     * @param queryPack A Base64-encoded tarball containing a CodeQL query and all
-     *   its dependencies
-     * @param repositories List of repository names (in the form `owner/repo-name`)
-     *   to run the query against. Precisely one property from `repositories`,
-     *   `repository_lists` and `repository_owners` is required.
-     * @param repositoryLists List of repository lists to run the query against.
-     *   Precisely one property from `repositories`, `repository_lists` and
+     * @param queryPack A Base64-encoded tarball containing a CodeQL query and all its dependencies
+     * @param repositories List of repository names (in the form `owner/repo-name`) to run the query
+     *   against. Precisely one property from `repositories`, `repository_lists` and
      *   `repository_owners` is required.
-     * @param repositoryOwners List of organization or user names whose repositories
-     *   the query should be run against. Precisely one property from `repositories`,
-     *   `repository_lists` and `repository_owners` is required.
+     * @param repositoryLists List of repository lists to run the query against. Precisely one
+     *   property from `repositories`, `repository_lists` and `repository_owners` is required.
+     * @param repositoryOwners List of organization or user names whose repositories the query
+     *   should be run against. Precisely one property from `repositories`, `repository_lists` and
+     *   `repository_owners` is required.
      */
     suspend fun codeScanningCreateVariantAnalysis(
         clientConfig: ClientConfig,
@@ -205,24 +219,25 @@ internal object CodeScanningCreateVariantAnalysisOperation {
         repositories: List<String>? = null,
         repositoryLists: List<String>? = null,
         repositoryOwners: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysis {
         return codeScanningCreateVariantAnalysisWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            language,
-            queryPack,
-            repositories,
-            repositoryLists,
-            repositoryOwners,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                language,
+                queryPack,
+                repositories,
+                repositoryLists,
+                repositoryOwners,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningCreateVariantAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningCreateVariantAnalysis], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningCreateVariantAnalysisWithRawResponse(
         clientConfig: ClientConfig,
@@ -233,14 +248,22 @@ internal object CodeScanningCreateVariantAnalysisOperation {
         repositories: List<String>? = null,
         repositoryLists: List<String>? = null,
         repositoryOwners: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningVariantAnalysis> {
         if (repositoryLists != null) {
-            Validation.validateItems("repository_lists", repositoryLists, Validation.LengthOpts(max = 1))
+            Validation.validateItems(
+                "repository_lists",
+                repositoryLists,
+                Validation.LengthOpts(max = 1),
+            )
         }
 
         if (repositoryOwners != null) {
-            Validation.validateItems("repository_owners", repositoryOwners, Validation.LengthOpts(max = 1))
+            Validation.validateItems(
+                "repository_owners",
+                repositoryOwners,
+                Validation.LengthOpts(max = 1),
+            )
         }
 
         return SdkClient.request<CodeScanningVariantAnalysis>(
@@ -250,20 +273,22 @@ internal object CodeScanningCreateVariantAnalysisOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/codeql" +
                     "/variant-analyses",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "language" to language,
-                    "query_pack" to queryPack,
-                    "repositories" to SdkClient.omitIfNull(repositories),
-                    "repository_lists" to SdkClient.omitIfNull(repositoryLists),
-                    "repository_owners" to
-                            SdkClient.omitIfNull(repositoryOwners)),
+                body =
+                    SdkClient.bodyMap(
+                        "language" to language,
+                        "query_pack" to queryPack,
+                        "repositories" to SdkClient.omitIfNull(repositories),
+                        "repository_lists" to SdkClient.omitIfNull(repositoryLists),
+                        "repository_owners" to SdkClient.omitIfNull(repositoryOwners),
+                    ),
                 operationId = "codeScanningCreateVariantAnalysis",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -271,14 +296,13 @@ internal object CodeScanningCreateVariantAnalysisOperation {
 
 internal object CodeScanningGetVariantAnalysisOperation {
     /**
-     * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens
+     * (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param codeqlVariantAnalysisId The unique identifier of the variant analysis.
      */
     suspend fun codeScanningGetVariantAnalysis(
@@ -286,27 +310,28 @@ internal object CodeScanningGetVariantAnalysisOperation {
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysis {
         return codeScanningGetVariantAnalysisWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            codeqlVariantAnalysisId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                codeqlVariantAnalysisId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningGetVariantAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningGetVariantAnalysis], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningGetVariantAnalysisWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningVariantAnalysis> {
         return SdkClient.request<CodeScanningVariantAnalysis>(
             SdkClient.RequestSpec(
@@ -318,7 +343,8 @@ internal object CodeScanningGetVariantAnalysisOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetVariantAnalysis",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
@@ -326,16 +352,16 @@ internal object CodeScanningGetVariantAnalysisOperation {
 
 internal object CodeScanningGetVariantAnalysisRepoTaskOperation {
     /**
-     * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access
-     * tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or
-     * the `public_repo` scope to use this endpoint with only public repositories.
+     * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and
+     * personal access tokens (classic) need the `security_events` scope to use this endpoint with
+     * private or public repositories, or the `public_repo` scope to use this endpoint with only
+     * public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
-     *   sensitive.
+     * @param owner The account owner of the repository. The name is not case sensitive.
      * @param repo The name of the controller repository.
      * @param codeqlVariantAnalysisId The ID of the variant analysis.
-     * @param repoOwner The account owner of the variant analysis repository. The
-     *   name is not case sensitive.
+     * @param repoOwner The account owner of the variant analysis repository. The name is not case
+     *   sensitive.
      * @param repoName The name of the variant analysis repository.
      */
     suspend fun codeScanningGetVariantAnalysisRepoTask(
@@ -345,22 +371,23 @@ internal object CodeScanningGetVariantAnalysisRepoTaskOperation {
         codeqlVariantAnalysisId: Long,
         repoOwner: String,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysisRepoTask {
         return codeScanningGetVariantAnalysisRepoTaskWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            codeqlVariantAnalysisId,
-            repoOwner,
-            repoName,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                codeqlVariantAnalysisId,
+                repoOwner,
+                repoName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningGetVariantAnalysisRepoTask], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codeScanningGetVariantAnalysisRepoTask], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeScanningGetVariantAnalysisRepoTaskWithRawResponse(
         clientConfig: ClientConfig,
@@ -369,7 +396,7 @@ internal object CodeScanningGetVariantAnalysisRepoTaskOperation {
         codeqlVariantAnalysisId: Long,
         repoOwner: String,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningVariantAnalysisRepoTask> {
         return SdkClient.request<CodeScanningVariantAnalysisRepoTask>(
             SdkClient.RequestSpec(
@@ -383,7 +410,8 @@ internal object CodeScanningGetVariantAnalysisRepoTaskOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetVariantAnalysisRepoTask",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }

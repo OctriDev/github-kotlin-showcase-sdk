@@ -7,15 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot
- * be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should
- * be determined based on the release creation date and higher semantic version.
+ * Specifies whether this release should be set as the latest release for the repository. Drafts and
+ * prereleases cannot be set as latest. Defaults to `true` for newly published releases. `legacy`
+ * specifies that the latest release should be determined based on the release creation date and
+ * higher semantic version.
  */
-class ReposCreateReleaseMakeLatestEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposCreateReleaseMakeLatestEnum && value == other.value
+class ReposCreateReleaseMakeLatestEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposCreateReleaseMakeLatestEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,6 +27,7 @@ class ReposCreateReleaseMakeLatestEnum private constructor(
         @JvmField val LEGACY = ReposCreateReleaseMakeLatestEnum("legacy")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateReleaseMakeLatestEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreateReleaseMakeLatestEnum(value)
     }
 }

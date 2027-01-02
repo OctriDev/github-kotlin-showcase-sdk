@@ -9,74 +9,87 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
 data class ActionsForkPrContributorApproval(
-    /**
-     * The policy that controls when fork PR workflows require approval from a maintainer.
-     */
-    @JsonProperty("approval_policy") val approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum
+    /** The policy that controls when fork PR workflows require approval from a maintainer. */
+    @JsonProperty("approval_policy")
+    val approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum
 ) : SdkResource()
 
-/**
- * The policy that controls when fork PR workflows require approval from a maintainer.
- */
-class ActionsForkPrContributorApprovalApprovalPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy that controls when fork PR workflows require approval from a maintainer. */
+class ActionsForkPrContributorApprovalApprovalPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ActionsForkPrContributorApprovalApprovalPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val FIRST_TIME_CONTRIBUTORS_NEW_TO_GITHUB =
-            ActionsForkPrContributorApprovalApprovalPolicyEnum("first_time_contributors_new_to_github")
+            ActionsForkPrContributorApprovalApprovalPolicyEnum(
+                "first_time_contributors_new_to_github"
+            )
         @JvmField
-        val FIRST_TIME_CONTRIBUTORS = ActionsForkPrContributorApprovalApprovalPolicyEnum("first_time_contributors")
+        val FIRST_TIME_CONTRIBUTORS =
+            ActionsForkPrContributorApprovalApprovalPolicyEnum("first_time_contributors")
         @JvmField
-        val ALL_EXTERNAL_CONTRIBUTORS = ActionsForkPrContributorApprovalApprovalPolicyEnum("all_external_contributors")
+        val ALL_EXTERNAL_CONTRIBUTORS =
+            ActionsForkPrContributorApprovalApprovalPolicyEnum("all_external_contributors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsForkPrContributorApprovalApprovalPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsForkPrContributorApprovalApprovalPolicyEnum(value)
     }
 }
 
 data class ActionsForkPrWorkflowsPrivateRepos(
     /**
-     * Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
+     * Whether workflows triggered by pull requests from forks are allowed to run on private
+     * repositories.
      */
-    @JsonProperty("run_workflows_from_fork_pull_requests") val runWorkflowsFromForkPullRequests: Boolean,
+    @JsonProperty("run_workflows_from_fork_pull_requests")
+    val runWorkflowsFromForkPullRequests: Boolean,
     /**
-     * Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow
-     * triggered by a fork pull request.
+     * Whether GitHub Actions can create pull requests or submit approving pull request reviews from
+     * a workflow triggered by a fork pull request.
      */
     @JsonProperty("send_write_tokens_to_workflows") val sendWriteTokensToWorkflows: Boolean,
     /**
-     * Whether to make secrets and variables available to workflows triggered by pull requests from forks.
+     * Whether to make secrets and variables available to workflows triggered by pull requests from
+     * forks.
      */
     @JsonProperty("send_secrets_and_variables") val sendSecretsAndVariables: Boolean,
     /**
-     * Whether workflows triggered by pull requests from forks require approval from a repository administrator to run.
+     * Whether workflows triggered by pull requests from forks require approval from a repository
+     * administrator to run.
      */
-    @JsonProperty("require_approval_for_fork_pr_workflows") val requireApprovalForForkPrWorkflows: Boolean
+    @JsonProperty("require_approval_for_fork_pr_workflows")
+    val requireApprovalForForkPrWorkflows: Boolean,
 ) : SdkResource()
 
 data class ActionsForkPrWorkflowsPrivateReposRequest(
     /**
-     * Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
+     * Whether workflows triggered by pull requests from forks are allowed to run on private
+     * repositories.
      */
-    @JsonProperty("run_workflows_from_fork_pull_requests") val runWorkflowsFromForkPullRequests: Boolean,
+    @JsonProperty("run_workflows_from_fork_pull_requests")
+    val runWorkflowsFromForkPullRequests: Boolean,
     /**
-     * Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow
-     * triggered by a fork pull request.
+     * Whether GitHub Actions can create pull requests or submit approving pull request reviews from
+     * a workflow triggered by a fork pull request.
      */
     @JsonProperty("send_write_tokens_to_workflows") val sendWriteTokensToWorkflows: Boolean? = null,
     /**
-     * Whether to make secrets and variables available to workflows triggered by pull requests from forks.
+     * Whether to make secrets and variables available to workflows triggered by pull requests from
+     * forks.
      */
     @JsonProperty("send_secrets_and_variables") val sendSecretsAndVariables: Boolean? = null,
     /**
-     * Whether workflows triggered by pull requests from forks require approval from a repository administrator to run.
+     * Whether workflows triggered by pull requests from forks require approval from a repository
+     * administrator to run.
      */
-    @JsonProperty("require_approval_for_fork_pr_workflows") val requireApprovalForForkPrWorkflows: Boolean? = null
+    @JsonProperty("require_approval_for_fork_pr_workflows")
+    val requireApprovalForForkPrWorkflows: Boolean? = null,
 ) : SdkResource()

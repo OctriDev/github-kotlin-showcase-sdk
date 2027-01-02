@@ -15,16 +15,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListTagsOperation {
     /**
-     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up
+     * to 100 tags per page.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListTags(
         clientConfig: ClientConfig,
@@ -32,19 +32,22 @@ internal object ReposListTagsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Tag> {
         return reposListTagsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
     }
 
-    /** [reposListTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListTags], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposListTagsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Tag>> {
         return SdkClient.request<List<Tag>>(
             SdkClient.RequestSpec(
@@ -52,24 +55,28 @@ internal object ReposListTagsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/tags",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListTags",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up
+     * to 100 tags per page.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListTagsPaginated(
         clientConfig: ClientConfig,
@@ -77,9 +84,8 @@ internal object ReposListTagsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Tag> =
-        sdkItems(reposListTagsPages(clientConfig, owner, repo, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Tag> = sdkItems(reposListTagsPages(clientConfig, owner, repo, perPage, page, options))
 
     /** The pages of [reposListTagsPaginated], each with the answer it came in. */
     fun reposListTagsPages(
@@ -88,12 +94,13 @@ internal object ReposListTagsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Tag>, Tag>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListTags(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Tag>, Tag>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListTags(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

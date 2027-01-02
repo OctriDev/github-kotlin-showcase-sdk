@@ -7,24 +7,31 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The tool's behavior level. `read` tools only retrieve data. `write` tools can change data. This describes tool
- * behavior, not a specific GitHub token permission.
+ * The tool's behavior level. `read` tools only retrieve data. `write` tools can change data. This
+ * describes tool behavior, not a specific GitHub token permission.
  */
-class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum && value == other.value
+        other is AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum("read")
-        @JvmField val WRITE = AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum("write")
+        @JvmField
+        val READ =
+            AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum("read")
+        @JvmField
+        val WRITE =
+            AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScopeEnum(value)
     }
 }

@@ -11,15 +11,16 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * The level of permission to grant the access token to view and manage GitHub Actions self-hosted runners available to
- * an organization.
+ * The level of permission to grant the access token to view and manage GitHub Actions self-hosted
+ * runners available to an organization.
  */
-class AppPermissionsOrganizationSelfHostedRunnersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationSelfHostedRunnersEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationSelfHostedRunnersEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,19 +29,22 @@ class AppPermissionsOrganizationSelfHostedRunnersEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationSelfHostedRunnersEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationSelfHostedRunnersEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationSelfHostedRunnersEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage users blocked by the organization.
+ * The level of permission to grant the access token to view and manage users blocked by the
+ * organization.
  */
-class AppPermissionsOrganizationUserBlockingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationUserBlockingEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationUserBlockingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,18 +53,21 @@ class AppPermissionsOrganizationUserBlockingEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationUserBlockingEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationUserBlockingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationUserBlockingEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage the email addresses belonging to a user.
+ * The level of permission to grant the access token to manage the email addresses belonging to a
+ * user.
  */
-class AppPermissionsEmailAddressesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsEmailAddressesEnum && value == other.value
+class AppPermissionsEmailAddressesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsEmailAddressesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,18 +76,20 @@ class AppPermissionsEmailAddressesEnum private constructor(
         @JvmField val WRITE = AppPermissionsEmailAddressesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsEmailAddressesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsEmailAddressesEnum(value)
     }
 }
 
 /**
  * The level of permission to grant the access token to manage the followers belonging to a user.
  */
-class AppPermissionsFollowersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsFollowersEnum && value == other.value
+class AppPermissionsFollowersEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsFollowersEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,18 +98,18 @@ class AppPermissionsFollowersEnum private constructor(
         @JvmField val WRITE = AppPermissionsFollowersEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsFollowersEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsFollowersEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage git SSH keys.
- */
-class AppPermissionsGitSshKeysEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsGitSshKeysEnum && value == other.value
+/** The level of permission to grant the access token to manage git SSH keys. */
+class AppPermissionsGitSshKeysEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsGitSshKeysEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,18 +118,21 @@ class AppPermissionsGitSshKeysEnum private constructor(
         @JvmField val WRITE = AppPermissionsGitSshKeysEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsGitSshKeysEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsGitSshKeysEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage GPG keys belonging to a user.
+ * The level of permission to grant the access token to view and manage GPG keys belonging to a
+ * user.
  */
-class AppPermissionsGpgKeysEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsGpgKeysEnum && value == other.value
+class AppPermissionsGpgKeysEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsGpgKeysEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -129,18 +141,21 @@ class AppPermissionsGpgKeysEnum private constructor(
         @JvmField val WRITE = AppPermissionsGpgKeysEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsGpgKeysEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsGpgKeysEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage interaction limits on a repository.
+ * The level of permission to grant the access token to view and manage interaction limits on a
+ * repository.
  */
-class AppPermissionsInteractionLimitsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsInteractionLimitsEnum && value == other.value
+class AppPermissionsInteractionLimitsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsInteractionLimitsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,18 +164,21 @@ class AppPermissionsInteractionLimitsEnum private constructor(
         @JvmField val WRITE = AppPermissionsInteractionLimitsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsInteractionLimitsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsInteractionLimitsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage the profile settings belonging to a user.
+ * The level of permission to grant the access token to manage the profile settings belonging to a
+ * user.
  */
-class AppPermissionsProfileEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsProfileEnum && value == other.value
+class AppPermissionsProfileEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsProfileEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -168,18 +186,21 @@ class AppPermissionsProfileEnum private constructor(
         @JvmField val WRITE = AppPermissionsProfileEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsProfileEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsProfileEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to list and manage repositories a user is starring.
+ * The level of permission to grant the access token to list and manage repositories a user is
+ * starring.
  */
-class AppPermissionsStarringEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsStarringEnum && value == other.value
+class AppPermissionsStarringEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsStarringEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,20 +209,23 @@ class AppPermissionsStarringEnum private constructor(
         @JvmField val WRITE = AppPermissionsStarringEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsStarringEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsStarringEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for organization custom properties management at the enterprise
- * level.
+ * The level of permission to grant the access token for organization custom properties management
+ * at the enterprise level.
  */
-class AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum && value == other.value
+        other is AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,40 +235,31 @@ class AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum private const
         @JvmField val ADMIN = AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AppPermissionsEnterpriseCustomPropertiesForOrganizationsEnum(value)
     }
 }
 
-/**
- * The status of auto merging a pull request.
- */
+/** The status of auto merging a pull request. */
 data class AutoMerge(
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("enabled_by") val enabledBy: SimpleUser,
-    /**
-     * The merge method to use.
-     */
+    /** The merge method to use. */
     @JsonProperty("merge_method") val mergeMethod: AutoMergeMergeMethodEnum,
-    /**
-     * Title for the merge commit message.
-     */
+    /** Title for the merge commit message. */
     @JsonProperty("commit_title") val commitTitle: String,
-    /**
-     * Commit message for the merge commit.
-     */
-    @JsonProperty("commit_message") val commitMessage: String
+    /** Commit message for the merge commit. */
+    @JsonProperty("commit_message") val commitMessage: String,
 ) : SdkResource()
 
-/**
- * The merge method to use.
- */
-class AutoMergeMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AutoMergeMergeMethodEnum && value == other.value
+/** The merge method to use. */
+class AutoMergeMergeMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AutoMergeMergeMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -254,40 +269,31 @@ class AutoMergeMergeMethodEnum private constructor(
         @JvmField val REBASE = AutoMergeMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AutoMergeMergeMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AutoMergeMergeMethodEnum(value)
     }
 }
 
 data class CvssSeveritiesCvssV3(
-    /**
-     * The CVSS 3 vector string.
-     */
+    /** The CVSS 3 vector string. */
     @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
-    /**
-     * The CVSS 3 score.
-     */
-    @get:JsonInclude val score: Double?
+    /** The CVSS 3 score. */
+    @get:JsonInclude val score: Double?,
 ) : SdkResource()
 
 data class CvssSeveritiesCvssV4(
-    /**
-     * The CVSS 4 vector string.
-     */
+    /** The CVSS 4 vector string. */
     @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
-    /**
-     * The CVSS 4 score.
-     */
-    @get:JsonInclude val score: Double?
+    /** The CVSS 4 score. */
+    @get:JsonInclude val score: Double?,
 ) : SdkResource()
 
 data class CvssSeverities(
     @JsonProperty("cvss_v3") val cvssV3: CvssSeveritiesCvssV3? = null,
-    @JsonProperty("cvss_v4") val cvssV4: CvssSeveritiesCvssV4? = null
+    @JsonProperty("cvss_v4") val cvssV4: CvssSeveritiesCvssV4? = null,
 ) : SdkResource()
 
-/**
- * Diff Entry
- */
+/** Diff Entry */
 data class DiffEntry(
     @get:JsonInclude val sha: String?,
     val filename: String,
@@ -299,14 +305,14 @@ data class DiffEntry(
     @JsonProperty("raw_url") val rawUrl: String,
     @JsonProperty("contents_url") val contentsUrl: String,
     val patch: String? = null,
-    @JsonProperty("previous_filename") val previousFilename: String? = null
+    @JsonProperty("previous_filename") val previousFilename: String? = null,
 ) : SdkResource()
 
-class DiffEntryStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DiffEntryStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DiffEntryStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -320,7 +326,8 @@ class DiffEntryStatusEnum private constructor(
         @JvmField val UNCHANGED = DiffEntryStatusEnum("unchanged")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DiffEntryStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DiffEntryStatusEnum(value)
     }
 }
 
@@ -329,44 +336,41 @@ data class FullRepositoryPermissions(
     val push: Boolean,
     val pull: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
 /**
  * Full Repository
  *
  * @property owner A GitHub user.
- * @property size The size of the repository, in kilobytes. Size is calculated
- *   hourly. When a repository is initially created, the size is 0.
+ * @property size The size of the repository, in kilobytes. Size is calculated hourly. When a
+ *   repository is initially created, the size is 0.
  * @property disabled Returns whether or not this repository disabled.
  * @property license License Simple
- * @property pullRequestCreationPolicy The policy controlling who can create pull
- *   requests: all or collaborators_only.
+ * @property pullRequestCreationPolicy The policy controlling who can create pull requests: all or
+ *   collaborators_only.
  * @property visibility The repository visibility: public, private, or internal.
  * @property templateRepository A repository on GitHub.
- * @property squashMergeCommitTitle The default value for a squash merge commit
- *   title: - `PR_TITLE` - default to the pull request's title. -
- *   `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or
- *   the pull request's title (when more than one commit).
- * @property squashMergeCommitMessage The default value for a squash merge commit
- *   message: - `PR_BODY` - default to the pull request's body. - `COMMIT_MESSAGES`
- *   - default to the branch's commit messages. - `BLANK` - default to a blank
- *   commit message.
- * @property mergeCommitTitle The default value for a merge commit title. -
- *   `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` - default
- *   to the classic title for a merge message (e.g., Merge pull request #123 from
- *   branch-name).
- * @property mergeCommitMessage The default value for a merge commit message. -
- *   `PR_TITLE` - default to the pull request's title. - `PR_BODY` - default to the
- *   pull request's body. - `BLANK` - default to a blank commit message.
+ * @property squashMergeCommitTitle The default value for a squash merge commit title: -
+ *   `PR_TITLE` - default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to the
+ *   commit's title (if only one commit) or the pull request's title (when more than one commit).
+ * @property squashMergeCommitMessage The default value for a squash merge commit message: -
+ *   `PR_BODY` - default to the pull request's body. - `COMMIT_MESSAGES`
+ *     - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ *
+ * @property mergeCommitTitle The default value for a merge commit title. - `PR_TITLE` - default to
+ *   the pull request's title. - `MERGE_MESSAGE` - default to the classic title for a merge message
+ *   (e.g., Merge pull request #123 from branch-name).
+ * @property mergeCommitMessage The default value for a merge commit message. - `PR_TITLE` - default
+ *   to the pull request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` -
+ *   default to a blank commit message.
  * @property organization A GitHub user.
  * @property parent A repository on GitHub.
  * @property source A repository on GitHub.
  * @property anonymousAccessEnabled Whether anonymous git access is allowed.
  * @property codeOfConduct Code of Conduct Simple
- * @property customProperties The custom properties that were defined for the
- *   repository. The keys are the custom property names, and the values are the
- *   corresponding custom property values.
+ * @property customProperties The custom properties that were defined for the repository. The keys
+ *   are the custom property names, and the values are the corresponding custom property values.
  */
 class FullRepository(
     val id: Long,
@@ -465,8 +469,10 @@ class FullRepository(
     val squashMergeCommitTitle: FullRepositorySquashMergeCommitTitleEnum? = null,
     @JsonProperty("squash_merge_commit_message")
     val squashMergeCommitMessage: FullRepositorySquashMergeCommitMessageEnum? = null,
-    @JsonProperty("merge_commit_title") val mergeCommitTitle: FullRepositoryMergeCommitTitleEnum? = null,
-    @JsonProperty("merge_commit_message") val mergeCommitMessage: FullRepositoryMergeCommitMessageEnum? = null,
+    @JsonProperty("merge_commit_title")
+    val mergeCommitTitle: FullRepositoryMergeCommitTitleEnum? = null,
+    @JsonProperty("merge_commit_message")
+    val mergeCommitMessage: FullRepositoryMergeCommitMessageEnum? = null,
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     val organization: NullableSimpleUser? = null,
@@ -476,85 +482,95 @@ class FullRepository(
     @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
     @JsonProperty("code_of_conduct") val codeOfConduct: CodeOfConductSimple? = null,
     @JsonProperty("security_and_analysis") val securityAndAnalysis: SecurityAndAnalysis? = null,
-    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null
+    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class FullRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class FullRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FullRepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = FullRepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = FullRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY = FullRepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FullRepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FullRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class FullRepositorySquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FullRepositorySquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FullRepositorySquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = FullRepositorySquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = FullRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = FullRepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FullRepositorySquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FullRepositorySquashMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class FullRepositorySquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class FullRepositorySquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is FullRepositorySquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_BODY = FullRepositorySquashMergeCommitMessageEnum("PR_BODY")
-        @JvmField val COMMIT_MESSAGES = FullRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val COMMIT_MESSAGES = FullRepositorySquashMergeCommitMessageEnum("COMMIT_MESSAGES")
         @JvmField val BLANK = FullRepositorySquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FullRepositorySquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FullRepositorySquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
  */
-class FullRepositoryMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FullRepositoryMergeCommitTitleEnum && value == other.value
+class FullRepositoryMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FullRepositoryMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -563,19 +579,22 @@ class FullRepositoryMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = FullRepositoryMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FullRepositoryMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FullRepositoryMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class FullRepositoryMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FullRepositoryMergeCommitMessageEnum && value == other.value
+class FullRepositoryMergeCommitMessageEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FullRepositoryMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,52 +604,31 @@ class FullRepositoryMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = FullRepositoryMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FullRepositoryMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FullRepositoryMergeCommitMessageEnum(value)
     }
 }
 
-/**
- * Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
- */
+/** Color-coded labels help you categorize and filter your issues (just like labels in Gmail). */
 data class Label(
-    /**
-     * Unique identifier for the label.
-     */
+    /** Unique identifier for the label. */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the label
-     */
+    /** URL for the label */
     val url: String,
-    /**
-     * The name of the label.
-     */
+    /** The name of the label. */
     val name: String,
-    /**
-     * Optional description of the label, such as its purpose.
-     */
+    /** Optional description of the label, such as its purpose. */
     @get:JsonInclude val description: String?,
-    /**
-     * 6-character hex code, without the leading #, identifying the color
-     */
+    /** 6-character hex code, without the leading #, identifying the color */
     val color: String,
-    /**
-     * Whether this label comes by default in a new repository.
-     */
+    /** Whether this label comes by default in a new repository. */
     val default: Boolean,
-    /**
-     * Timestamp indicating when the label was archived, or `null` if it has not been archived.
-     */
+    /** Timestamp indicating when the label was archived, or `null` if it has not been archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
 ) : SdkResource()
 
-/**
- * Hypermedia Link
- */
-data class Link(
-    val href: String
-) : SdkResource()
+/** Hypermedia Link */
+data class Link(val href: String) : SdkResource()

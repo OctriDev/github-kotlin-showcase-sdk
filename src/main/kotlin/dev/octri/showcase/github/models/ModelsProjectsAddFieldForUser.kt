@@ -16,27 +16,24 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForUserBodyWithDataTypeText(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
-    @JsonProperty("data_type") val dataType: ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum
+    /** The field's data type. */
+    @JsonProperty("data_type")
+    val dataType: ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum,
 ) : SdkResource(), ProjectsAddFieldForUserBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,72 +43,68 @@ class ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum private constructo
         @JvmField val DATE = ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum("date")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ProjectsAddFieldForUserBodyWithDataTypeTextDataTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForUserBodySingleSelect(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
+    /** The field's data type. */
     @JsonProperty("data_type") val dataType: ProjectsAddFieldForUserBodySingleSelectDataTypeEnum,
     /**
-     * The options available for single select fields. At least one option must be provided when creating a single
-     * select field.
+     * The options available for single select fields. At least one option must be provided when
+     * creating a single select field.
      */
-    @JsonProperty("single_select_options") val singleSelectOptions: List<ProjectsV2FieldSingleSelectOption>
+    @JsonProperty("single_select_options")
+    val singleSelectOptions: List<ProjectsV2FieldSingleSelectOption>,
 ) : SdkResource(), ProjectsAddFieldForUserBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForUserBodySingleSelectDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForUserBodySingleSelectDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForUserBodySingleSelectDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SINGLE_SELECT = ProjectsAddFieldForUserBodySingleSelectDataTypeEnum("single_select")
+        @JvmField
+        val SINGLE_SELECT = ProjectsAddFieldForUserBodySingleSelectDataTypeEnum("single_select")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForUserBodySingleSelectDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddFieldForUserBodySingleSelectDataTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsAddFieldForUserBodyIteration(
-    /**
-     * The name of the field.
-     */
+    /** The name of the field. */
     val name: String,
-    /**
-     * The field's data type.
-     */
+    /** The field's data type. */
     @JsonProperty("data_type") val dataType: ProjectsAddFieldForUserBodyIterationDataTypeEnum,
-    /**
-     * The configuration for iteration fields.
-     */
-    @JsonProperty("iteration_configuration") val iterationConfiguration: ProjectsV2FieldIterationConfiguration
+    /** The configuration for iteration fields. */
+    @JsonProperty("iteration_configuration")
+    val iterationConfiguration: ProjectsV2FieldIterationConfiguration,
 ) : SdkResource(), ProjectsAddFieldForUserBody
 
-/**
- * The field's data type.
- */
-class ProjectsAddFieldForUserBodyIterationDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The field's data type. */
+class ProjectsAddFieldForUserBodyIterationDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectsAddFieldForUserBodyIterationDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,7 +112,8 @@ class ProjectsAddFieldForUserBodyIterationDataTypeEnum private constructor(
         @JvmField val ITERATION = ProjectsAddFieldForUserBodyIterationDataTypeEnum("iteration")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsAddFieldForUserBodyIterationDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsAddFieldForUserBodyIterationDataTypeEnum(value)
     }
 }
 
@@ -133,31 +127,41 @@ sealed interface ProjectsAddFieldForUserBody {
         ): ProjectsAddFieldForUserBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ProjectsAddFieldForUserBodyOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ProjectsAddFieldForUserBody>> = listOf(
-                ProjectsAddFieldForUserBodyWithDataTypeText::class.java,
-                ProjectsAddFieldForUserBodySingleSelect::class.java,
-                ProjectsAddFieldForUserBodyIteration::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ProjectsAddFieldForUserBodyOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ProjectsAddFieldForUserBody>> =
+                listOf(
+                    ProjectsAddFieldForUserBodyWithDataTypeText::class.java,
+                    ProjectsAddFieldForUserBodySingleSelect::class.java,
+                    ProjectsAddFieldForUserBodyIteration::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsAddFieldForUserBody::class.java,
-                    "no ProjectsAddFieldForUserBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsAddFieldForUserBody::class.java,
+                        "no ProjectsAddFieldForUserBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ProjectsAddFieldForUserBodyOwnedTypes: List<Pair<List<String>, Class<out ProjectsAddFieldForUserBody>>> =
+internal val ProjectsAddFieldForUserBodyOwnedTypes:
+    List<Pair<List<String>, Class<out ProjectsAddFieldForUserBody>>> =
     listOf(
-    listOf("single_select_options") to ProjectsAddFieldForUserBodySingleSelect::class.java,
-    listOf("iteration_configuration") to ProjectsAddFieldForUserBodyIteration::class.java,
-)
+        listOf("single_select_options") to ProjectsAddFieldForUserBodySingleSelect::class.java,
+        listOf("iteration_configuration") to ProjectsAddFieldForUserBodyIteration::class.java,
+    )

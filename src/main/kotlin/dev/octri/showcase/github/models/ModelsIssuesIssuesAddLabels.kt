@@ -16,12 +16,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssuesAddLabelsBodyObject(
     /**
-     * The labels to add to the issue's existing labels. You can also pass an `array` of labels directly, but GitHub
-     * recommends passing an object with the `labels` key. To replace all of the labels for an issue, use "Set labels
-     * for an issue."
+     * The labels to add to the issue's existing labels. You can also pass an `array` of labels
+     * directly, but GitHub recommends passing an object with the `labels` key. To replace all of
+     * the labels for an issue, use "Set labels for an issue."
      */
     val labels: List<IssuesAddLabelsBodyObjectLabelsItem>? = null
 ) : SdkResource(), IssuesAddLabelsBody
@@ -36,7 +37,8 @@ sealed interface IssuesAddLabelsBody {
         ): IssuesAddLabelsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out IssuesAddLabelsBody>> = listOf(IssuesAddLabelsBodyObject::class.java)
+            val objectTypes: List<Class<out IssuesAddLabelsBody>> =
+                listOf(IssuesAddLabelsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -46,63 +48,72 @@ sealed interface IssuesAddLabelsBody {
             }
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<String>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> MapStringAnyListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Map<String, Any>>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser, IssuesAddLabelsBody::class.java, "no IssuesAddLabelsBody branch accepts this payload")
+                node.isArray ->
+                    MapStringAnyListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<Map<String, Any>>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesAddLabelsBody::class.java,
+                        "no IssuesAddLabelsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : IssuesAddLabelsBody
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapStringAnyListValue(@get:JsonValue val value: List<Map<String, Any>>) : IssuesAddLabelsBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapStringAnyListValue(@get:JsonValue val value: List<Map<String, Any>>) :
+        IssuesAddLabelsBody
 
     companion object {
         fun of(value: List<String>): IssuesAddLabelsBody = ListValue(value)
+
         @JvmName("ofMapStringAnyListValue")
         fun of(value: List<Map<String, Any>>): IssuesAddLabelsBody = MapStringAnyListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssuesAddLabelsBodyObjectLabelsItemObject(
-    /**
-     * The name of the label to add.
-     */
+    /** The name of the label to add. */
     val name: String,
-    /**
-     * Optional reasoning for adding this label.
-     */
+    /** Optional reasoning for adding this label. */
     val rationale: String? = null,
     /**
-     * If `true`, the label is stored as a pending suggestion for human review rather than applied directly.
+     * If `true`, the label is stored as a pending suggestion for human review rather than applied
+     * directly.
      */
     val suggest: Boolean? = null,
-    /**
-     * The confidence level for this label choice.
-     */
-    val confidence: IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum? = null
+    /** The confidence level for this label choice. */
+    val confidence: IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum? = null,
 ) : SdkResource(), IssuesAddLabelsBodyObjectLabelsItem
 
-/**
- * The confidence level for this label choice.
- */
-class IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The confidence level for this label choice. */
+class IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,7 +123,9 @@ class IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum private constructo
         @JvmField val HIGH = IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesAddLabelsBodyObjectLabelsItemObjectConfidenceEnum(value)
     }
 }
 
@@ -126,9 +139,8 @@ sealed interface IssuesAddLabelsBodyObjectLabelsItem {
         ): IssuesAddLabelsBodyObjectLabelsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out IssuesAddLabelsBodyObjectLabelsItem>> = listOf(
-                IssuesAddLabelsBodyObjectLabelsItemObject::class.java
-            )
+            val objectTypes: List<Class<out IssuesAddLabelsBodyObjectLabelsItem>> =
+                listOf(IssuesAddLabelsBodyObjectLabelsItemObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -137,16 +149,20 @@ sealed interface IssuesAddLabelsBodyObjectLabelsItem {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesAddLabelsBodyObjectLabelsItem::class.java,
-                    "no IssuesAddLabelsBodyObjectLabelsItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesAddLabelsBodyObjectLabelsItem::class.java,
+                        "no IssuesAddLabelsBodyObjectLabelsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : IssuesAddLabelsBodyObjectLabelsItem
 
     companion object {

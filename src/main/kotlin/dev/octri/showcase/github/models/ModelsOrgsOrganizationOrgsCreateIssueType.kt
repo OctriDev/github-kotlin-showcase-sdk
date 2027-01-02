@@ -13,38 +13,30 @@ import dev.octri.showcase.github.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class OrganizationCreateIssueType(
-    /**
-     * Name of the issue type.
-     */
+    /** Name of the issue type. */
     val name: String,
-    /**
-     * Whether or not the issue type is enabled at the organization level.
-     */
+    /** Whether or not the issue type is enabled at the organization level. */
     @JsonProperty("is_enabled") val isEnabled: Boolean,
-    /**
-     * Description of the issue type.
-     */
+    /** Description of the issue type. */
     val description: String? = null,
-    /**
-     * Color for the issue type.
-     */
+    /** Color for the issue type. */
     val color: OrganizationCreateIssueTypeColorEnum? = null,
-    /** The fields to send as null, such as `OrganizationCreateIssueType::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<OrganizationCreateIssueType, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `OrganizationCreateIssueType::description`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<OrganizationCreateIssueType, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Color for the issue type.
- */
-class OrganizationCreateIssueTypeColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationCreateIssueTypeColorEnum && value == other.value
+/** Color for the issue type. */
+class OrganizationCreateIssueTypeColorEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationCreateIssueTypeColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,6 +51,7 @@ class OrganizationCreateIssueTypeColorEnum private constructor(
         @JvmField val PURPLE = OrganizationCreateIssueTypeColorEnum("purple")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationCreateIssueTypeColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationCreateIssueTypeColorEnum(value)
     }
 }

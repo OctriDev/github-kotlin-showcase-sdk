@@ -13,42 +13,32 @@ import dev.octri.showcase.github.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class OrganizationCreateIssueFieldOptionsItem(
-    /**
-     * Name of the option.
-     */
+    /** Name of the option. */
     val name: String,
-    /**
-     * Color for the option.
-     */
+    /** Color for the option. */
     val color: OrganizationCreateIssueFieldOptionsItemColorEnum,
-    /**
-     * Priority of the option for ordering.
-     */
+    /** Priority of the option for ordering. */
     val priority: Long,
-    /**
-     * Description of the option.
-     */
+    /** Description of the option. */
     val description: String? = null,
     /**
-     * The fields to send as null, such as `OrganizationCreateIssueFieldOptionsItem::description`. Any other null is
-     * left out.
+     * The fields to send as null, such as `OrganizationCreateIssueFieldOptionsItem::description`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<OrganizationCreateIssueFieldOptionsItem, Any?>> = emptySet()
+    val clear: Set<KProperty1<OrganizationCreateIssueFieldOptionsItem, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Color for the option.
- */
-class OrganizationCreateIssueFieldOptionsItemColorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Color for the option. */
+class OrganizationCreateIssueFieldOptionsItemColorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationCreateIssueFieldOptionsItemColorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,50 +53,43 @@ class OrganizationCreateIssueFieldOptionsItemColorEnum private constructor(
         @JvmField val PURPLE = OrganizationCreateIssueFieldOptionsItemColorEnum("purple")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationCreateIssueFieldOptionsItemColorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationCreateIssueFieldOptionsItemColorEnum(value)
     }
 }
 
 data class OrganizationCreateIssueField(
-    /**
-     * Name of the issue field.
-     */
+    /** Name of the issue field. */
     val name: String,
-    /**
-     * The data type of the issue field.
-     */
+    /** The data type of the issue field. */
     @JsonProperty("data_type") val dataType: OrganizationCreateIssueFieldDataTypeEnum,
-    /**
-     * Description of the issue field.
-     */
+    /** Description of the issue field. */
     val description: String? = null,
     /**
-     * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
-     * `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled.
-     * Defaults to `organization_members_only`.
+     * The visibility of the issue field. Can be `organization_members_only` (visible only within
+     * the organization) or `all` (visible to all users who can see issues). Only used when the
+     * visibility settings feature is enabled. Defaults to `organization_members_only`.
      */
     val visibility: OrganizationCreateIssueFieldVisibilityEnum? = null,
-    /**
-     * Options for select fields. Required when data_type is 'single_select' or 'multi_select'.
-     */
+    /** Options for select fields. Required when data_type is 'single_select' or 'multi_select'. */
     val options: List<OrganizationCreateIssueFieldOptionsItem>? = null,
-    /** The fields to send as null, such as `OrganizationCreateIssueField::description`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<OrganizationCreateIssueField, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `OrganizationCreateIssueField::description`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<OrganizationCreateIssueField, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The data type of the issue field.
- */
-class OrganizationCreateIssueFieldDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the issue field. */
+class OrganizationCreateIssueFieldDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationCreateIssueFieldDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -118,30 +101,34 @@ class OrganizationCreateIssueFieldDataTypeEnum private constructor(
         @JvmField val NUMBER = OrganizationCreateIssueFieldDataTypeEnum("number")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationCreateIssueFieldDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationCreateIssueFieldDataTypeEnum(value)
     }
 }
 
 /**
- * The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or `all`
- * (visible to all users who can see issues). Only used when the visibility settings feature is enabled. Defaults to
- * `organization_members_only`.
+ * The visibility of the issue field. Can be `organization_members_only` (visible only within the
+ * organization) or `all` (visible to all users who can see issues). Only used when the visibility
+ * settings feature is enabled. Defaults to `organization_members_only`.
  */
-class OrganizationCreateIssueFieldVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrganizationCreateIssueFieldVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationCreateIssueFieldVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ORGANIZATION_MEMBERS_ONLY = OrganizationCreateIssueFieldVisibilityEnum("organization_members_only")
+        val ORGANIZATION_MEMBERS_ONLY =
+            OrganizationCreateIssueFieldVisibilityEnum("organization_members_only")
         @JvmField val ALL = OrganizationCreateIssueFieldVisibilityEnum("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationCreateIssueFieldVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationCreateIssueFieldVisibilityEnum(value)
     }
 }

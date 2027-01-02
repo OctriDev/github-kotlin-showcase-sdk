@@ -12,27 +12,32 @@ import dev.octri.showcase.github.models.Codespace
 
 internal object CodespacesStartForAuthenticatedUserOperation {
     /**
-     * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesStartForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return codespacesStartForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesStartForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesStartForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesStartForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesStartForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -42,15 +47,16 @@ internal object CodespacesStartForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesStartForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "402" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "402" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

@@ -17,23 +17,15 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Custom property name and associated value
- */
+/** Custom property name and associated value */
 data class CustomPropertyValue(
-    /**
-     * The name of the property
-     */
+    /** The name of the property */
     @JsonProperty("property_name") val propertyName: String,
-    /**
-     * The value assigned to the property
-     */
-    @get:JsonInclude val value: CustomPropertyValueValue?
+    /** The value assigned to the property */
+    @get:JsonInclude val value: CustomPropertyValueValue?,
 ) : SdkResource()
 
-/**
- * The value assigned to the property
- */
+/** The value assigned to the property */
 @JsonDeserialize(using = CustomPropertyValueValue.Deserializer::class)
 sealed interface CustomPropertyValueValue {
     /** Chooses the branch this payload is shaped like. */
@@ -45,24 +37,31 @@ sealed interface CustomPropertyValueValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CustomPropertyValueValue::class.java,
-                    "no CustomPropertyValueValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CustomPropertyValueValue::class.java,
+                        "no CustomPropertyValueValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CustomPropertyValueValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : CustomPropertyValueValue
 
     companion object {
         fun of(value: String): CustomPropertyValueValue = StringValue(value)
+
         fun of(value: List<String>): CustomPropertyValueValue = ListValue(value)
     }
 }

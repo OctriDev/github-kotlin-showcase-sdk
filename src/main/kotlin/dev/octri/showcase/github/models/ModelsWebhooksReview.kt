@@ -10,17 +10,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-data class WebhooksReviewLinksHtml(
-    val href: String
-) : SdkResource()
+data class WebhooksReviewLinksHtml(val href: String) : SdkResource()
 
-data class WebhooksReviewLinksPullRequest(
-    val href: String
-) : SdkResource()
+data class WebhooksReviewLinksPullRequest(val href: String) : SdkResource()
 
 data class WebhooksReviewLinks(
     val html: WebhooksReviewLinksHtml,
-    @JsonProperty("pull_request") val pullRequest: WebhooksReviewLinksPullRequest
+    @JsonProperty("pull_request") val pullRequest: WebhooksReviewLinksPullRequest,
 ) : SdkResource()
 
 data class WebhooksReviewUser(
@@ -45,14 +41,15 @@ data class WebhooksReviewUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksReviewUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksReviewUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewUserTypeEnum && value == other.value
+class WebhooksReviewUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,48 +59,38 @@ class WebhooksReviewUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksReviewUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewUserTypeEnum(value)
     }
 }
 
-/**
- * The review that was affected.
- */
+/** The review that was affected. */
 data class WebhooksReview(
     @JsonProperty("_links") val links: WebhooksReviewLinks,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: WebhooksReviewAuthorAssociationEnum,
-    /**
-     * The text of the review.
-     */
+    /** The text of the review. */
     @get:JsonInclude val body: String?,
-    /**
-     * A commit SHA for the review.
-     */
+    /** A commit SHA for the review. */
     @JsonProperty("commit_id") val commitId: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the review
-     */
+    /** Unique identifier of the review */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("pull_request_url") val pullRequestUrl: String,
     val state: String,
     @get:JsonInclude @JsonProperty("submitted_at") val submittedAt: OffsetDateTime?,
     @get:JsonInclude val user: WebhooksReviewUser?,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksReviewAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewAuthorAssociationEnum && value == other.value
+/** How the author is associated with the repository. */
+class WebhooksReviewAuthorAssociationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,33 +98,29 @@ class WebhooksReviewAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksReviewAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksReviewAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksReviewAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksReviewAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR = WebhooksReviewAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksReviewAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksReviewAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksReviewAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksReviewAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewAuthorAssociationEnum(value)
     }
 }
 
-data class WebhooksReviewCommentLinksHtml(
-    val href: String
-) : SdkResource()
+data class WebhooksReviewCommentLinksHtml(val href: String) : SdkResource()
 
-data class WebhooksReviewCommentLinksPullRequest(
-    val href: String
-) : SdkResource()
+data class WebhooksReviewCommentLinksPullRequest(val href: String) : SdkResource()
 
-data class WebhooksReviewCommentLinksSelf(
-    val href: String
-) : SdkResource()
+data class WebhooksReviewCommentLinksSelf(val href: String) : SdkResource()
 
 data class WebhooksReviewCommentLinks(
     val html: WebhooksReviewCommentLinksHtml,
     @JsonProperty("pull_request") val pullRequest: WebhooksReviewCommentLinksPullRequest,
-    val self: WebhooksReviewCommentLinksSelf
+    val self: WebhooksReviewCommentLinksSelf,
 ) : SdkResource()
 
 data class WebhooksReviewCommentReactions(
@@ -150,7 +133,7 @@ data class WebhooksReviewCommentReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhooksReviewCommentUser(
@@ -175,14 +158,15 @@ data class WebhooksReviewCommentUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksReviewCommentUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksReviewCommentUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewCommentUserTypeEnum && value == other.value
+class WebhooksReviewCommentUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewCommentUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -192,118 +176,79 @@ class WebhooksReviewCommentUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksReviewCommentUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewCommentUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewCommentUserTypeEnum(value)
     }
 }
 
-/**
- * The comment itself.
- */
+/** The comment itself. */
 data class WebhooksReviewComment(
     @JsonProperty("_links") val links: WebhooksReviewCommentLinks,
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: WebhooksReviewCommentAuthorAssociationEnum,
-    /**
-     * The text of the comment.
-     */
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association")
+    val authorAssociation: WebhooksReviewCommentAuthorAssociationEnum,
+    /** The text of the comment. */
     val body: String,
-    /**
-     * The SHA of the commit to which the comment applies.
-     */
+    /** The SHA of the commit to which the comment applies. */
     @JsonProperty("commit_id") val commitId: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The diff of the line that the comment refers to.
-     */
+    /** The diff of the line that the comment refers to. */
     @JsonProperty("diff_hunk") val diffHunk: String,
-    /**
-     * HTML URL for the pull request review comment.
-     */
+    /** HTML URL for the pull request review comment. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The ID of the pull request review comment.
-     */
+    /** The ID of the pull request review comment. */
     val id: Long,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     @get:JsonInclude val line: Long?,
-    /**
-     * The node ID of the pull request review comment.
-     */
+    /** The node ID of the pull request review comment. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The SHA of the original commit to which the comment applies.
-     */
+    /** The SHA of the original commit to which the comment applies. */
     @JsonProperty("original_commit_id") val originalCommitId: String,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     @JsonProperty("original_line") val originalLine: Long,
-    /**
-     * The index of the original line in the diff to which the comment applies.
-     */
+    /** The index of the original line in the diff to which the comment applies. */
     @JsonProperty("original_position") val originalPosition: Long,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @get:JsonInclude @JsonProperty("original_start_line") val originalStartLine: Long?,
-    /**
-     * The relative path of the file to which the comment applies.
-     */
+    /** The relative path of the file to which the comment applies. */
     val path: String,
-    /**
-     * The line index in the diff to which the comment applies.
-     */
+    /** The line index in the diff to which the comment applies. */
     @get:JsonInclude val position: Long?,
-    /**
-     * The ID of the pull request review to which the comment belongs.
-     */
+    /** The ID of the pull request review to which the comment belongs. */
     @get:JsonInclude @JsonProperty("pull_request_review_id") val pullRequestReviewId: Long?,
-    /**
-     * URL for the pull request that the review comment belongs to.
-     */
+    /** URL for the pull request that the review comment belongs to. */
     @JsonProperty("pull_request_url") val pullRequestUrl: String,
     val reactions: WebhooksReviewCommentReactions,
-    /**
-     * The side of the first line of the range for a multi-line comment.
-     */
+    /** The side of the first line of the range for a multi-line comment. */
     val side: WebhooksReviewCommentSideEnum,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
-    /**
-     * The side of the first line of the range for a multi-line comment.
-     */
+    /** The side of the first line of the range for a multi-line comment. */
     @get:JsonInclude @JsonProperty("start_side") val startSide: WebhooksReviewCommentStartSideEnum?,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * URL for the pull request review comment
-     */
+    /** URL for the pull request review comment */
     val url: String,
     @get:JsonInclude val user: WebhooksReviewCommentUser?,
-    /**
-     * The comment ID to reply to.
-     */
+    /** The comment ID to reply to. */
     @JsonProperty("in_reply_to_id") val inReplyToId: Long? = null,
-    /**
-     * The level at which the comment is targeted, can be a diff line or a file.
-     */
-    @JsonProperty("subject_type") val subjectType: WebhooksReviewCommentSubjectTypeEnum? = null
+    /** The level at which the comment is targeted, can be a diff line or a file. */
+    @JsonProperty("subject_type") val subjectType: WebhooksReviewCommentSubjectTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksReviewCommentAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhooksReviewCommentAuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksReviewCommentAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -311,25 +256,27 @@ class WebhooksReviewCommentAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksReviewCommentAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksReviewCommentAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksReviewCommentAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksReviewCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhooksReviewCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksReviewCommentAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksReviewCommentAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksReviewCommentAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksReviewCommentAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewCommentAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewCommentAuthorAssociationEnum(value)
     }
 }
 
-/**
- * The side of the first line of the range for a multi-line comment.
- */
-class WebhooksReviewCommentSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewCommentSideEnum && value == other.value
+/** The side of the first line of the range for a multi-line comment. */
+class WebhooksReviewCommentSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewCommentSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -338,18 +285,18 @@ class WebhooksReviewCommentSideEnum private constructor(
         @JvmField val RIGHT = WebhooksReviewCommentSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewCommentSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewCommentSideEnum(value)
     }
 }
 
-/**
- * The side of the first line of the range for a multi-line comment.
- */
-class WebhooksReviewCommentStartSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewCommentStartSideEnum && value == other.value
+/** The side of the first line of the range for a multi-line comment. */
+class WebhooksReviewCommentStartSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewCommentStartSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -358,18 +305,18 @@ class WebhooksReviewCommentStartSideEnum private constructor(
         @JvmField val RIGHT = WebhooksReviewCommentStartSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewCommentStartSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewCommentStartSideEnum(value)
     }
 }
 
-/**
- * The level at which the comment is targeted, can be a diff line or a file.
- */
-class WebhooksReviewCommentSubjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksReviewCommentSubjectTypeEnum && value == other.value
+/** The level at which the comment is targeted, can be a diff line or a file. */
+class WebhooksReviewCommentSubjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksReviewCommentSubjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -378,6 +325,7 @@ class WebhooksReviewCommentSubjectTypeEnum private constructor(
         @JvmField val FILE = WebhooksReviewCommentSubjectTypeEnum("file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksReviewCommentSubjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksReviewCommentSubjectTypeEnum(value)
     }
 }

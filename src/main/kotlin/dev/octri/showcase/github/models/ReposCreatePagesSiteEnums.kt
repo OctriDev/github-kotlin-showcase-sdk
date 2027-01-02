@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The process in which the Page will be built. Possible values are `"legacy"` and `"workflow"`.
- */
-class ReposCreatePagesSiteBuildTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposCreatePagesSiteBuildTypeEnum && value == other.value
+/** The process in which the Page will be built. Possible values are `"legacy"` and `"workflow"`. */
+class ReposCreatePagesSiteBuildTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposCreatePagesSiteBuildTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,19 +21,21 @@ class ReposCreatePagesSiteBuildTypeEnum private constructor(
         @JvmField val WORKFLOW = ReposCreatePagesSiteBuildTypeEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreatePagesSiteBuildTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreatePagesSiteBuildTypeEnum(value)
     }
 }
 
 /**
- * The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`.
- * Default: `/`
+ * The repository directory that includes the source files for the Pages site. Allowed paths are `/`
+ * or `/docs`. Default: `/`
  */
-class ReposCreatePagesSiteSourcePathEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposCreatePagesSiteSourcePathEnum && value == other.value
+class ReposCreatePagesSiteSourcePathEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposCreatePagesSiteSourcePathEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,6 +44,7 @@ class ReposCreatePagesSiteSourcePathEnum private constructor(
         @JvmField val DOCS = ReposCreatePagesSiteSourcePathEnum("/docs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreatePagesSiteSourcePathEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreatePagesSiteSourcePathEnum(value)
     }
 }

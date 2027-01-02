@@ -11,29 +11,31 @@ import dev.octri.showcase.github.models.Language
 
 internal object ReposListLanguagesOperation {
     /**
-     * Lists languages for the specified repository. The value shown for each language is the number of bytes of code
-     * written in that language.
+     * Lists languages for the specified repository. The value shown for each language is the number
+     * of bytes of code written in that language.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposListLanguages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Language {
         return reposListLanguagesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposListLanguages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListLanguages], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListLanguagesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Language> {
         return SdkClient.request<Language>(
             SdkClient.RequestSpec(
@@ -42,7 +44,7 @@ internal object ReposListLanguagesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/languages",
                 config = clientConfig,
                 operationId = "reposListLanguages",
-                options = options
+                options = options,
             )
         )
     }

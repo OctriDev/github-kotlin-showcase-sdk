@@ -13,54 +13,37 @@ import dev.octri.showcase.github.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-/**
- * Configuration for code scanning default setup.
- */
+/** Configuration for code scanning default setup. */
 data class CodeScanningDefaultSetup(
-    /**
-     * Code scanning default setup has been configured or not.
-     */
+    /** Code scanning default setup has been configured or not. */
     val state: CodeScanningDefaultSetupStateEnum? = null,
-    /**
-     * Languages to be analyzed.
-     */
+    /** Languages to be analyzed. */
     val languages: List<CodeScanningDefaultSetupLanguagesItemEnum>? = null,
-    /**
-     * Runner type to be used.
-     */
+    /** Runner type to be used. */
     @JsonProperty("runner_type") val runnerType: CodeScanningDefaultSetupRunnerTypeEnum? = null,
-    /**
-     * Runner label to be used if the runner type is labeled.
-     */
+    /** Runner label to be used if the runner type is labeled. */
     @JsonProperty("runner_label") val runnerLabel: String? = null,
-    /**
-     * CodeQL query suite to be used.
-     */
+    /** CodeQL query suite to be used. */
     @JsonProperty("query_suite") val querySuite: CodeScanningDefaultSetupQuerySuiteEnum? = null,
     /**
-     * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
-     * `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
-     * environment variable and standard input.
+     * Threat model to be used for code scanning analysis. Use `remote` to analyze only network
+     * sources and `remote_and_local` to include local sources like filesystem access, command-line
+     * arguments, database reads, environment variable and standard input.
      */
     @JsonProperty("threat_model") val threatModel: CodeScanningDefaultSetupThreatModelEnum? = null,
-    /**
-     * Timestamp of latest configuration update.
-     */
+    /** Timestamp of latest configuration update. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The frequency of the periodic analysis.
-     */
-    val schedule: CodeScanningDefaultSetupScheduleEnum? = null
+    /** The frequency of the periodic analysis. */
+    val schedule: CodeScanningDefaultSetupScheduleEnum? = null,
 ) : SdkResource()
 
-/**
- * Code scanning default setup has been configured or not.
- */
-class CodeScanningDefaultSetupStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupStateEnum && value == other.value
+/** Code scanning default setup has been configured or not. */
+class CodeScanningDefaultSetupStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,16 +52,18 @@ class CodeScanningDefaultSetupStateEnum private constructor(
         @JvmField val NOT_CONFIGURED = CodeScanningDefaultSetupStateEnum("not-configured")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupStateEnum(value)
     }
 }
 
-class CodeScanningDefaultSetupLanguagesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningDefaultSetupLanguagesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupLanguagesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,7 +73,9 @@ class CodeScanningDefaultSetupLanguagesItemEnum private constructor(
         @JvmField val CSHARP = CodeScanningDefaultSetupLanguagesItemEnum("csharp")
         @JvmField val GO = CodeScanningDefaultSetupLanguagesItemEnum("go")
         @JvmField val JAVA_KOTLIN = CodeScanningDefaultSetupLanguagesItemEnum("java-kotlin")
-        @JvmField val JAVASCRIPT_TYPESCRIPT = CodeScanningDefaultSetupLanguagesItemEnum("javascript-typescript")
+        @JvmField
+        val JAVASCRIPT_TYPESCRIPT =
+            CodeScanningDefaultSetupLanguagesItemEnum("javascript-typescript")
         @JvmField val JAVASCRIPT = CodeScanningDefaultSetupLanguagesItemEnum("javascript")
         @JvmField val PYTHON = CodeScanningDefaultSetupLanguagesItemEnum("python")
         @JvmField val RUBY = CodeScanningDefaultSetupLanguagesItemEnum("ruby")
@@ -96,18 +83,18 @@ class CodeScanningDefaultSetupLanguagesItemEnum private constructor(
         @JvmField val SWIFT = CodeScanningDefaultSetupLanguagesItemEnum("swift")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupLanguagesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupLanguagesItemEnum(value)
     }
 }
 
-/**
- * Runner type to be used.
- */
-class CodeScanningDefaultSetupRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupRunnerTypeEnum && value == other.value
+/** Runner type to be used. */
+class CodeScanningDefaultSetupRunnerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupRunnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,18 +103,18 @@ class CodeScanningDefaultSetupRunnerTypeEnum private constructor(
         @JvmField val LABELED = CodeScanningDefaultSetupRunnerTypeEnum("labeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupRunnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupRunnerTypeEnum(value)
     }
 }
 
-/**
- * CodeQL query suite to be used.
- */
-class CodeScanningDefaultSetupQuerySuiteEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupQuerySuiteEnum && value == other.value
+/** CodeQL query suite to be used. */
+class CodeScanningDefaultSetupQuerySuiteEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupQuerySuiteEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -136,20 +123,23 @@ class CodeScanningDefaultSetupQuerySuiteEnum private constructor(
         @JvmField val EXTENDED = CodeScanningDefaultSetupQuerySuiteEnum("extended")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupQuerySuiteEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupQuerySuiteEnum(value)
     }
 }
 
 /**
- * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
- * `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
- * environment variable and standard input.
+ * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources
+ * and `remote_and_local` to include local sources like filesystem access, command-line arguments,
+ * database reads, environment variable and standard input.
  */
-class CodeScanningDefaultSetupThreatModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupThreatModelEnum && value == other.value
+class CodeScanningDefaultSetupThreatModelEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupThreatModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,18 +148,18 @@ class CodeScanningDefaultSetupThreatModelEnum private constructor(
         @JvmField val REMOTE_AND_LOCAL = CodeScanningDefaultSetupThreatModelEnum("remote_and_local")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupThreatModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupThreatModelEnum(value)
     }
 }
 
-/**
- * The frequency of the periodic analysis.
- */
-class CodeScanningDefaultSetupScheduleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupScheduleEnum && value == other.value
+/** The frequency of the periodic analysis. */
+class CodeScanningDefaultSetupScheduleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupScheduleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -177,58 +167,49 @@ class CodeScanningDefaultSetupScheduleEnum private constructor(
         @JvmField val WEEKLY = CodeScanningDefaultSetupScheduleEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupScheduleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupScheduleEnum(value)
     }
 }
 
-/**
- * Configuration for code scanning default setup.
- */
+/** Configuration for code scanning default setup. */
 data class CodeScanningDefaultSetupUpdate(
-    /**
-     * The desired state of code scanning default setup.
-     */
+    /** The desired state of code scanning default setup. */
     val state: CodeScanningDefaultSetupUpdateStateEnum? = null,
-    /**
-     * Runner type to be used.
-     */
-    @JsonProperty("runner_type") val runnerType: CodeScanningDefaultSetupUpdateRunnerTypeEnum? = null,
-    /**
-     * Runner label to be used if the runner type is labeled.
-     */
+    /** Runner type to be used. */
+    @JsonProperty("runner_type")
+    val runnerType: CodeScanningDefaultSetupUpdateRunnerTypeEnum? = null,
+    /** Runner label to be used if the runner type is labeled. */
     @JsonProperty("runner_label") val runnerLabel: String? = null,
+    /** CodeQL query suite to be used. */
+    @JsonProperty("query_suite")
+    val querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
     /**
-     * CodeQL query suite to be used.
+     * Threat model to be used for code scanning analysis. Use `remote` to analyze only network
+     * sources and `remote_and_local` to include local sources like filesystem access, command-line
+     * arguments, database reads, environment variable and standard input.
      */
-    @JsonProperty("query_suite") val querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
-    /**
-     * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
-     * `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
-     * environment variable and standard input.
-     */
-    @JsonProperty("threat_model") val threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
-    /**
-     * CodeQL languages to be analyzed.
-     */
+    @JsonProperty("threat_model")
+    val threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
+    /** CodeQL languages to be analyzed. */
     val languages: List<CodeScanningDefaultSetupUpdateLanguagesItemEnum>? = null,
     /**
-     * The fields to send as null, such as `CodeScanningDefaultSetupUpdate::runnerLabel`. Any other null is left out.
+     * The fields to send as null, such as `CodeScanningDefaultSetupUpdate::runnerLabel`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CodeScanningDefaultSetupUpdate, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CodeScanningDefaultSetupUpdate, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The desired state of code scanning default setup.
- */
-class CodeScanningDefaultSetupUpdateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningDefaultSetupUpdateStateEnum && value == other.value
+/** The desired state of code scanning default setup. */
+class CodeScanningDefaultSetupUpdateStateEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningDefaultSetupUpdateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -237,19 +218,19 @@ class CodeScanningDefaultSetupUpdateStateEnum private constructor(
         @JvmField val NOT_CONFIGURED = CodeScanningDefaultSetupUpdateStateEnum("not-configured")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupUpdateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupUpdateStateEnum(value)
     }
 }
 
-/**
- * Runner type to be used.
- */
-class CodeScanningDefaultSetupUpdateRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Runner type to be used. */
+class CodeScanningDefaultSetupUpdateRunnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupUpdateRunnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -258,19 +239,19 @@ class CodeScanningDefaultSetupUpdateRunnerTypeEnum private constructor(
         @JvmField val LABELED = CodeScanningDefaultSetupUpdateRunnerTypeEnum("labeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupUpdateRunnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupUpdateRunnerTypeEnum(value)
     }
 }
 
-/**
- * CodeQL query suite to be used.
- */
-class CodeScanningDefaultSetupUpdateQuerySuiteEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** CodeQL query suite to be used. */
+class CodeScanningDefaultSetupUpdateQuerySuiteEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupUpdateQuerySuiteEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -279,39 +260,44 @@ class CodeScanningDefaultSetupUpdateQuerySuiteEnum private constructor(
         @JvmField val EXTENDED = CodeScanningDefaultSetupUpdateQuerySuiteEnum("extended")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupUpdateQuerySuiteEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupUpdateQuerySuiteEnum(value)
     }
 }
 
 /**
- * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources and
- * `remote_and_local` to include local sources like filesystem access, command-line arguments, database reads,
- * environment variable and standard input.
+ * Threat model to be used for code scanning analysis. Use `remote` to analyze only network sources
+ * and `remote_and_local` to include local sources like filesystem access, command-line arguments,
+ * database reads, environment variable and standard input.
  */
-class CodeScanningDefaultSetupUpdateThreatModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningDefaultSetupUpdateThreatModelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupUpdateThreatModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REMOTE = CodeScanningDefaultSetupUpdateThreatModelEnum("remote")
-        @JvmField val REMOTE_AND_LOCAL = CodeScanningDefaultSetupUpdateThreatModelEnum("remote_and_local")
+        @JvmField
+        val REMOTE_AND_LOCAL = CodeScanningDefaultSetupUpdateThreatModelEnum("remote_and_local")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupUpdateThreatModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupUpdateThreatModelEnum(value)
     }
 }
 
-class CodeScanningDefaultSetupUpdateLanguagesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningDefaultSetupUpdateLanguagesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupUpdateLanguagesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -321,27 +307,26 @@ class CodeScanningDefaultSetupUpdateLanguagesItemEnum private constructor(
         @JvmField val CSHARP = CodeScanningDefaultSetupUpdateLanguagesItemEnum("csharp")
         @JvmField val GO = CodeScanningDefaultSetupUpdateLanguagesItemEnum("go")
         @JvmField val JAVA_KOTLIN = CodeScanningDefaultSetupUpdateLanguagesItemEnum("java-kotlin")
-        @JvmField val JAVASCRIPT_TYPESCRIPT = CodeScanningDefaultSetupUpdateLanguagesItemEnum("javascript-typescript")
+        @JvmField
+        val JAVASCRIPT_TYPESCRIPT =
+            CodeScanningDefaultSetupUpdateLanguagesItemEnum("javascript-typescript")
         @JvmField val PYTHON = CodeScanningDefaultSetupUpdateLanguagesItemEnum("python")
         @JvmField val RUBY = CodeScanningDefaultSetupUpdateLanguagesItemEnum("ruby")
         @JvmField val SWIFT = CodeScanningDefaultSetupUpdateLanguagesItemEnum("swift")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupUpdateLanguagesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupUpdateLanguagesItemEnum(value)
     }
 }
 
 /**
- * You can use `run_url` to track the status of the run. This includes a property status and conclusion. You should not
- * rely on this always being an actions workflow run object.
+ * You can use `run_url` to track the status of the run. This includes a property status and
+ * conclusion. You should not rely on this always being an actions workflow run object.
  */
 data class CodeScanningDefaultSetupUpdateResponse(
-    /**
-     * ID of the corresponding run.
-     */
+    /** ID of the corresponding run. */
     @JsonProperty("run_id") val runId: Long? = null,
-    /**
-     * URL of the corresponding run.
-     */
-    @JsonProperty("run_url") val runUrl: String? = null
+    /** URL of the corresponding run. */
+    @JsonProperty("run_url") val runUrl: String? = null,
 ) : SdkResource()

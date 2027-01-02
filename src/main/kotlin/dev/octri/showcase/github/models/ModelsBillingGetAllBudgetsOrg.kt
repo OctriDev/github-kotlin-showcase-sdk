@@ -11,68 +11,58 @@ import java.time.LocalDate
 
 data class BudgetBudgetAlerting(
     /**
-     * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is disabled for them.
+     * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is disabled
+     * for them.
      */
     @JsonProperty("will_alert") val willAlert: Boolean,
     /**
-     * Array of user login names who will receive alerts. Ignored for user-scope as alerting is disabled for them.
+     * Array of user login names who will receive alerts. Ignored for user-scope as alerting is
+     * disabled for them.
      */
-    @JsonProperty("alert_recipients") val alertRecipients: List<String>
+    @JsonProperty("alert_recipients") val alertRecipients: List<String>,
 ) : SdkResource()
 
 data class Budget(
-    /**
-     * The unique identifier for the budget
-     */
+    /** The unique identifier for the budget */
     val id: String,
-    /**
-     * The type of pricing for the budget
-     */
+    /** The type of pricing for the budget */
     @JsonProperty("budget_type") val budgetType: BudgetBudgetTypeEnum,
     /**
-     * The budget amount limit in whole dollars. For license-based products, this represents the number of licenses.
+     * The budget amount limit in whole dollars. For license-based products, this represents the
+     * number of licenses.
      */
     @JsonProperty("budget_amount") val budgetAmount: Long,
-    /**
-     * The type of limit enforcement for the budget
-     */
+    /** The type of limit enforcement for the budget */
     @JsonProperty("prevent_further_usage") val preventFurtherUsage: Boolean,
-    /**
-     * The scope of the budget
-     */
+    /** The scope of the budget */
     @JsonProperty("budget_scope") val budgetScope: BudgetBudgetScopeEnum,
-    /**
-     * A single product or sku to apply the budget to.
-     */
+    /** A single product or sku to apply the budget to. */
     @JsonProperty("budget_product_sku") val budgetProductSku: String,
     @JsonProperty("budget_alerting") val budgetAlerting: BudgetBudgetAlerting,
-    /**
-     * The name of the entity for the budget (enterprise does not require a name).
-     */
+    /** The name of the entity for the budget (enterprise does not require a name). */
     @JsonProperty("budget_entity_name") val budgetEntityName: String? = null,
-    /**
-     * The user login when the budget is scoped to a single user (`user` scope).
-     */
+    /** The user login when the budget is scoped to a single user (`user` scope). */
     val user: String? = null,
     /**
-     * The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user.
+     * The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by
+     * user.
      */
     @JsonProperty("consumed_amount") val consumedAmount: Double? = null,
     /**
-     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If not provided,
-     * the budget will not expire. Only supported for budgets with `budget_scope` of `user`
+     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are
+     * accepted. If not provided, the budget will not expire. Only supported for budgets with
+     * `budget_scope` of `user`
      */
-    @JsonProperty("expires_at") val expiresAt: LocalDate? = null
+    @JsonProperty("expires_at") val expiresAt: LocalDate? = null,
 ) : SdkResource()
 
-/**
- * The type of pricing for the budget
- */
-class BudgetBudgetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BudgetBudgetTypeEnum && value == other.value
+/** The type of pricing for the budget */
+class BudgetBudgetTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BudgetBudgetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,18 +71,18 @@ class BudgetBudgetTypeEnum private constructor(
         @JvmField val PRODUCTPRICING = BudgetBudgetTypeEnum("ProductPricing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BudgetBudgetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BudgetBudgetTypeEnum(value)
     }
 }
 
-/**
- * The scope of the budget
- */
-class BudgetBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BudgetBudgetScopeEnum && value == other.value
+/** The scope of the budget */
+class BudgetBudgetScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BudgetBudgetScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,47 +96,36 @@ class BudgetBudgetScopeEnum private constructor(
         @JvmField val USER = BudgetBudgetScopeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BudgetBudgetScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BudgetBudgetScopeEnum(value)
     }
 }
 
 /**
- * Effective user-level budget details returned when the response is scoped with the `user` query parameter.
+ * Effective user-level budget details returned when the response is scoped with the `user` query
+ * parameter.
  */
 data class GetAllBudgetsEffectiveBudget(
-    /**
-     * The unique identifier of the effective budget.
-     */
+    /** The unique identifier of the effective budget. */
     val id: String,
-    /**
-     * The budget amount for the effective budget.
-     */
+    /** The budget amount for the effective budget. */
     @JsonProperty("budget_amount") val budgetAmount: Long,
-    /**
-     * The consumed amount for the specified user within the effective budget.
-     */
-    @JsonProperty("consumed_amount") val consumedAmount: Double
+    /** The consumed amount for the specified user within the effective budget. */
+    @JsonProperty("consumed_amount") val consumedAmount: Double,
 ) : SdkResource()
 
 data class GetAllBudgets(
-    /**
-     * Array of budget objects for the enterprise
-     */
+    /** Array of budget objects for the enterprise */
     val budgets: List<Budget>,
-    /**
-     * User login included when the response is scoped with the `user` query parameter.
-     */
+    /** User login included when the response is scoped with the `user` query parameter. */
     val user: String? = null,
     /**
-     * Effective user-level budget details returned when the response is scoped with the `user` query parameter.
+     * Effective user-level budget details returned when the response is scoped with the `user`
+     * query parameter.
      */
     @JsonProperty("effective_budget") val effectiveBudget: GetAllBudgetsEffectiveBudget? = null,
-    /**
-     * Indicates if there are more pages of results available
-     */
+    /** Indicates if there are more pages of results available */
     @JsonProperty("has_next_page") val hasNextPage: Boolean? = null,
-    /**
-     * Total number of budgets matching the query
-     */
-    @JsonProperty("total_count") val totalCount: Long? = null
+    /** Total number of budgets matching the query */
+    @JsonProperty("total_count") val totalCount: Long? = null,
 ) : SdkResource()

@@ -22,18 +22,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposGetAllEnvironmentsOperation {
     /**
-     * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-     * repository.
+     * Lists the environments for a repository. Anyone with read access to the repository can use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetAllEnvironments(
         clientConfig: ClientConfig,
@@ -41,13 +40,22 @@ internal object ReposGetAllEnvironmentsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposGetAllEnvironmentsResponse {
-        return reposGetAllEnvironmentsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposGetAllEnvironmentsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetAllEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetAllEnvironments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetAllEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,7 +63,7 @@ internal object ReposGetAllEnvironmentsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposGetAllEnvironmentsResponse> {
         return SdkClient.request<Repos.ReposGetAllEnvironmentsResponse>(
             SdkClient.RequestSpec(
@@ -63,26 +71,29 @@ internal object ReposGetAllEnvironmentsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/environments",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposGetAllEnvironments",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-     * repository.
+     * Lists the environments for a repository. Anyone with read access to the repository can use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetAllEnvironmentsPaginated(
         clientConfig: ClientConfig,
@@ -90,7 +101,7 @@ internal object ReposGetAllEnvironmentsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Environment> =
         sdkItems(reposGetAllEnvironmentsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -101,48 +112,58 @@ internal object ReposGetAllEnvironmentsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Repos.ReposGetAllEnvironmentsResponse, Environment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reposGetAllEnvironments(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.environments.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Repos.ReposGetAllEnvironmentsResponse, Environment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = reposGetAllEnvironments(clientConfig, owner, repo, perPage, count, options)
+            val found = answer.environments.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ReposGetEnvironmentOperation {
     /**
-     * > \[!NOTE\] > To get information about name patterns that branches must match in order to deploy to this
-     * environment, see "Get a deployment branch policy." Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * > \[!NOTE\] > To get information about name patterns that branches must match in order to
+     * > deploy to this environment, see "Get a deployment branch policy." Anyone with read access
+     * > to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * > (classic) need the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      */
     suspend fun reposGetEnvironment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment {
-        return reposGetEnvironmentWithRawResponse(clientConfig, owner, repo, environmentName, options).data
+        return reposGetEnvironmentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment> {
         return SdkClient.request<Environment>(
             SdkClient.RequestSpec(
@@ -152,7 +173,7 @@ internal object ReposGetEnvironmentOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}",
                 config = clientConfig,
                 operationId = "reposGetEnvironment",
-                options = options
+                options = options,
             )
         )
     }
@@ -160,29 +181,28 @@ internal object ReposGetEnvironmentOperation {
 
 internal object ReposCreateOrUpdateEnvironmentOperation {
     /**
-     * Create or update an environment with protection rules, such as required reviewers. For more information about
-     * environment protection rules, see "Environments." > \[!NOTE\] > To create or update name patterns that branches
-     * must match in order to deploy to this environment, see "Deployment branch policies." > \[!NOTE\] > To create or
-     * update secrets for an environment, see "GitHub Actions secrets." OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use…
+     * Create or update an environment with protection rules, such as required reviewers. For more
+     * information about environment protection rules, see "Environments." > \[!NOTE\] > To create
+     * or update name patterns that branches must match in order to deploy to this environment, see
+     * "Deployment branch policies." > \[!NOTE\] > To create or update secrets for an environment,
+     * see "GitHub Actions secrets." OAuth app tokens and personal access tokens (classic) need the
+     * `repo` scope to use…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param waitTimer The amount of time to delay a job after the job is initially
-     *   triggered. The time (in minutes) must be an integer between 0 and 43,200 (30
-     *   days).
-     * @param preventSelfReview Whether or not a user who created the job is
-     *   prevented from approving their own job.
-     * @param reviewers The people or teams that may review jobs that reference the
-     *   environment. You can list up to six users or teams as reviewers. The reviewers
-     *   must have at least read access to the repository. Only one of the required
-     *   reviewers needs to approve the job for it to proceed.
-     * @param deploymentBranchPolicy The type of deployment branch policy for this
-     *   environment. To allow all branches to deploy, set to `null`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param waitTimer The amount of time to delay a job after the job is initially triggered. The
+     *   time (in minutes) must be an integer between 0 and 43,200 (30 days).
+     * @param preventSelfReview Whether or not a user who created the job is prevented from
+     *   approving their own job.
+     * @param reviewers The people or teams that may review jobs that reference the environment. You
+     *   can list up to six users or teams as reviewers. The reviewers must have at least read
+     *   access to the repository. Only one of the required reviewers needs to approve the job for
+     *   it to proceed.
+     * @param deploymentBranchPolicy The type of deployment branch policy for this environment. To
+     *   allow all branches to deploy, set to `null`.
      */
     suspend fun reposCreateOrUpdateEnvironment(
         clientConfig: ClientConfig,
@@ -193,24 +213,25 @@ internal object ReposCreateOrUpdateEnvironmentOperation {
         preventSelfReview: PreventSelfReview? = null,
         reviewers: List<Repos.ReposCreateOrUpdateEnvironmentReviewersItem>? = null,
         deploymentBranchPolicy: DeploymentBranchPolicySettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment {
         return reposCreateOrUpdateEnvironmentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            waitTimer,
-            preventSelfReview,
-            reviewers,
-            deploymentBranchPolicy,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                waitTimer,
+                preventSelfReview,
+                reviewers,
+                deploymentBranchPolicy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateOrUpdateEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposCreateOrUpdateEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCreateOrUpdateEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
@@ -221,7 +242,7 @@ internal object ReposCreateOrUpdateEnvironmentOperation {
         preventSelfReview: PreventSelfReview? = null,
         reviewers: List<Repos.ReposCreateOrUpdateEnvironmentReviewersItem>? = null,
         deploymentBranchPolicy: DeploymentBranchPolicySettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Environment> {
         return SdkClient.request<Environment>(
             SdkClient.RequestSpec(
@@ -230,14 +251,16 @@ internal object ReposCreateOrUpdateEnvironmentOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/environments" +
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("wait_timer" to SdkClient.omitIfNull(waitTimer), "prevent_self_review" to
-                        SdkClient.omitIfNull(preventSelfReview),
+                body =
+                    SdkClient.bodyMap(
+                        "wait_timer" to SdkClient.omitIfNull(waitTimer),
+                        "prevent_self_review" to SdkClient.omitIfNull(preventSelfReview),
                         "reviewers" to SdkClient.omitIfNull(reviewers),
-                        "deployment_branch_policy" to
-                        SdkClient.omitIfNull(deploymentBranchPolicy)),
+                        "deployment_branch_policy" to SdkClient.omitIfNull(deploymentBranchPolicy),
+                    ),
                 operationId = "reposCreateOrUpdateEnvironment",
                 options = options,
-                errors = mapOf("422" to BasicError::class.java)
+                errors = mapOf("422" to BasicError::class.java),
             )
         )
     }
@@ -245,34 +268,42 @@ internal object ReposCreateOrUpdateEnvironmentOperation {
 
 internal object ReposDeleteAnEnvironmentOperation {
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      */
     suspend fun reposDeleteAnEnvironment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteAnEnvironmentWithRawResponse(clientConfig, owner, repo, environmentName, options).data
+        return reposDeleteAnEnvironmentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteAnEnvironment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposDeleteAnEnvironment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDeleteAnEnvironmentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -283,7 +314,7 @@ internal object ReposDeleteAnEnvironmentOperation {
                 config = clientConfig,
                 operationId = "reposDeleteAnEnvironment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -291,20 +322,19 @@ internal object ReposDeleteAnEnvironmentOperation {
 
 internal object ReposListDeploymentBranchPoliciesOperation {
     /**
-     * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists the deployment branch policies for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListDeploymentBranchPolicies(
         clientConfig: ClientConfig,
@@ -313,22 +343,23 @@ internal object ReposListDeploymentBranchPoliciesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposListDeploymentBranchPoliciesResponse {
         return reposListDeploymentBranchPoliciesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposListDeploymentBranchPolicies], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposListDeploymentBranchPolicies], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposListDeploymentBranchPoliciesWithRawResponse(
         clientConfig: ClientConfig,
@@ -337,7 +368,7 @@ internal object ReposListDeploymentBranchPoliciesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposListDeploymentBranchPoliciesResponse> {
         return SdkClient.request<Repos.ReposListDeploymentBranchPoliciesResponse>(
             SdkClient.RequestSpec(
@@ -347,28 +378,31 @@ internal object ReposListDeploymentBranchPoliciesOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}" +
                     "/deployment-branch-policies",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListDeploymentBranchPolicies",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists the deployment branch policies for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListDeploymentBranchPoliciesPaginated(
         clientConfig: ClientConfig,
@@ -377,13 +411,23 @@ internal object ReposListDeploymentBranchPoliciesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeploymentBranchPolicy> =
         sdkItems(
-            reposListDeploymentBranchPoliciesPages(clientConfig, owner, repo, environmentName, perPage, page, options)
+            reposListDeploymentBranchPoliciesPages(
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [reposListDeploymentBranchPoliciesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [reposListDeploymentBranchPoliciesPaginated], each with the answer it came in.
+     */
     fun reposListDeploymentBranchPoliciesPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -391,42 +435,41 @@ internal object ReposListDeploymentBranchPoliciesOperation {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Repos.ReposListDeploymentBranchPoliciesResponse, DeploymentBranchPolicy>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reposListDeploymentBranchPolicies(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.branchPolicies.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                reposListDeploymentBranchPolicies(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.branchPolicies.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ReposCreateDeploymentBranchPolicyOperation {
     /**
-     * Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param name The name pattern that branches or tags must match in order to
-     *   deploy to the environment. Wildcard characters will not match `/`. For
-     *   example, to match branches that begin with `release/` and contain an
-     *   additional single slash, use `release/ * / *`. For more information about
-     *   pattern matching syntax, see the Ruby File.fnmatch documentation.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param name The name pattern that branches or tags must match in order to deploy to the
+     *   environment. Wildcard characters will not match `/`. For example, to match branches that
+     *   begin with `release/` and contain an additional single slash, use `release/ * / *`. For
+     *   more information about pattern matching syntax, see the Ruby File.fnmatch documentation.
      * @param type Whether this rule targets a branch or tag
      */
     suspend fun reposCreateDeploymentBranchPolicy(
@@ -436,22 +479,23 @@ internal object ReposCreateDeploymentBranchPolicyOperation {
         environmentName: String,
         name: String,
         type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return reposCreateDeploymentBranchPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            name,
-            type,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                name,
+                type,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposCreateDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposCreateDeploymentBranchPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -460,7 +504,7 @@ internal object ReposCreateDeploymentBranchPolicyOperation {
         environmentName: String,
         name: String,
         type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeploymentBranchPolicy> {
         return SdkClient.request<DeploymentBranchPolicy>(
             SdkClient.RequestSpec(
@@ -472,7 +516,7 @@ internal object ReposCreateDeploymentBranchPolicyOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name, "type" to SdkClient.omitIfNull(type)),
                 operationId = "reposCreateDeploymentBranchPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -480,16 +524,15 @@ internal object ReposCreateDeploymentBranchPolicyOperation {
 
 internal object ReposGetDeploymentBranchPolicyOperation {
     /**
-     * Gets a deployment branch or tag policy for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Gets a deployment branch or tag policy for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param branchPolicyId The unique identifier of the branch policy.
      */
     suspend fun reposGetDeploymentBranchPolicy(
@@ -498,21 +541,22 @@ internal object ReposGetDeploymentBranchPolicyOperation {
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return reposGetDeploymentBranchPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            branchPolicyId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                branchPolicyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetDeploymentBranchPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -520,7 +564,7 @@ internal object ReposGetDeploymentBranchPolicyOperation {
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeploymentBranchPolicy> {
         return SdkClient.request<DeploymentBranchPolicy>(
             SdkClient.RequestSpec(
@@ -532,7 +576,7 @@ internal object ReposGetDeploymentBranchPolicyOperation {
                     "/${SdkClient.encodePathSegment(branchPolicyId, name = "branch_policy_id")}",
                 config = clientConfig,
                 operationId = "reposGetDeploymentBranchPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -540,21 +584,19 @@ internal object ReposGetDeploymentBranchPolicyOperation {
 
 internal object ReposUpdateDeploymentBranchPolicyOperation {
     /**
-     * Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param branchPolicyId The unique identifier of the branch policy.
-     * @param name The name pattern that branches must match in order to deploy to
-     *   the environment. Wildcard characters will not match `/`. For example, to match
-     *   branches that begin with `release/` and contain an additional single slash,
-     *   use `release/ * / *`. For more information about pattern matching syntax, see
-     *   the Ruby File.fnmatch documentation.
+     * @param name The name pattern that branches must match in order to deploy to the environment.
+     *   Wildcard characters will not match `/`. For example, to match branches that begin with
+     *   `release/` and contain an additional single slash, use `release/ * / *`. For more
+     *   information about pattern matching syntax, see the Ruby File.fnmatch documentation.
      */
     suspend fun reposUpdateDeploymentBranchPolicy(
         clientConfig: ClientConfig,
@@ -563,22 +605,23 @@ internal object ReposUpdateDeploymentBranchPolicyOperation {
         environmentName: String,
         branchPolicyId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return reposUpdateDeploymentBranchPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            branchPolicyId,
-            name,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                branchPolicyId,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposUpdateDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposUpdateDeploymentBranchPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -587,7 +630,7 @@ internal object ReposUpdateDeploymentBranchPolicyOperation {
         environmentName: String,
         branchPolicyId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeploymentBranchPolicy> {
         return SdkClient.request<DeploymentBranchPolicy>(
             SdkClient.RequestSpec(
@@ -600,7 +643,7 @@ internal object ReposUpdateDeploymentBranchPolicyOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "reposUpdateDeploymentBranchPolicy",
-                options = options
+                options = options,
             )
         )
     }
@@ -608,15 +651,14 @@ internal object ReposUpdateDeploymentBranchPolicyOperation {
 
 internal object ReposDeleteDeploymentBranchPolicyOperation {
     /**
-     * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param branchPolicyId The unique identifier of the branch policy.
      */
     suspend fun reposDeleteDeploymentBranchPolicy(
@@ -625,21 +667,22 @@ internal object ReposDeleteDeploymentBranchPolicyOperation {
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeleteDeploymentBranchPolicyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            branchPolicyId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                branchPolicyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDeleteDeploymentBranchPolicy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDeleteDeploymentBranchPolicyWithRawResponse(
         clientConfig: ClientConfig,
@@ -647,7 +690,7 @@ internal object ReposDeleteDeploymentBranchPolicyOperation {
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -660,7 +703,7 @@ internal object ReposDeleteDeploymentBranchPolicyOperation {
                 config = clientConfig,
                 operationId = "reposDeleteDeploymentBranchPolicy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -668,45 +711,46 @@ internal object ReposDeleteDeploymentBranchPolicyOperation {
 
 internal object ReposGetAllDeploymentProtectionRulesOperation {
     /**
-     * Gets all custom deployment protection rules that are enabled for an environment. Anyone with read access to the
-     * repository can use this endpoint. For more information about environments, see "Using environments for
-     * deployment." For more information about the app that is providing this custom deployment rule, see the
-     * documentation for the `GET /apps/{app_slug}` endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with a…
+     * Gets all custom deployment protection rules that are enabled for an environment. Anyone with
+     * read access to the repository can use this endpoint. For more information about environments,
+     * see "Using environments for deployment." For more information about the app that is providing
+     * this custom deployment rule, see the documentation for the `GET /apps/{app_slug}` endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint with a…
      *
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param owner The account owner of the repository. The name is not case
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
+     * @param owner The account owner of the repository. The name is not case sensitive.
      */
     suspend fun reposGetAllDeploymentProtectionRules(
         clientConfig: ClientConfig,
         environmentName: String,
         repo: String,
         owner: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposGetAllDeploymentProtectionRulesResponse {
         return reposGetAllDeploymentProtectionRulesWithRawResponse(
-            clientConfig,
-            environmentName,
-            repo,
-            owner,
-            options
-        ).data
+                clientConfig,
+                environmentName,
+                repo,
+                owner,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetAllDeploymentProtectionRules], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposGetAllDeploymentProtectionRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetAllDeploymentProtectionRulesWithRawResponse(
         clientConfig: ClientConfig,
         environmentName: String,
         repo: String,
         owner: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposGetAllDeploymentProtectionRulesResponse> {
         return SdkClient.request<Repos.ReposGetAllDeploymentProtectionRulesResponse>(
             SdkClient.RequestSpec(
@@ -717,7 +761,7 @@ internal object ReposGetAllDeploymentProtectionRulesOperation {
                     "/deployment_protection_rules",
                 config = clientConfig,
                 operationId = "reposGetAllDeploymentProtectionRules",
-                options = options
+                options = options,
             )
         )
     }
@@ -725,20 +769,19 @@ internal object ReposGetAllDeploymentProtectionRulesOperation {
 
 internal object ReposCreateDeploymentProtectionRuleOperation {
     /**
-     * Enable a custom deployment protection rule for an environment. The authenticated user must have admin or owner
-     * permissions to the repository to use this endpoint. For more information about the app that is providing this
-     * custom deployment rule, see the documentation for the `GET /apps/{app_slug}` endpoint, as well as the guide to
-     * creating custom deployment protection rules. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Enable a custom deployment protection rule for an environment. The authenticated user must
+     * have admin or owner permissions to the repository to use this endpoint. For more information
+     * about the app that is providing this custom deployment rule, see the documentation for the
+     * `GET /apps/{app_slug}` endpoint, as well as the guide to creating custom deployment
+     * protection rules. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      *
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param owner The account owner of the repository. The name is not case
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param integrationId The ID of the custom app that will be enabled on the
-     *   environment.
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param integrationId The ID of the custom app that will be enabled on the environment.
      */
     suspend fun reposCreateDeploymentProtectionRule(
         clientConfig: ClientConfig,
@@ -746,21 +789,22 @@ internal object ReposCreateDeploymentProtectionRuleOperation {
         repo: String,
         owner: String,
         integrationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentProtectionRule {
         return reposCreateDeploymentProtectionRuleWithRawResponse(
-            clientConfig,
-            environmentName,
-            repo,
-            owner,
-            integrationId,
-            options
-        ).data
+                clientConfig,
+                environmentName,
+                repo,
+                owner,
+                integrationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateDeploymentProtectionRule], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposCreateDeploymentProtectionRule], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposCreateDeploymentProtectionRuleWithRawResponse(
         clientConfig: ClientConfig,
@@ -768,7 +812,7 @@ internal object ReposCreateDeploymentProtectionRuleOperation {
         repo: String,
         owner: String,
         integrationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeploymentProtectionRule> {
         return SdkClient.request<DeploymentProtectionRule>(
             SdkClient.RequestSpec(
@@ -780,7 +824,7 @@ internal object ReposCreateDeploymentProtectionRuleOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("integration_id" to SdkClient.omitIfNull(integrationId)),
                 operationId = "reposCreateDeploymentProtectionRule",
-                options = options
+                options = options,
             )
         )
     }
@@ -788,22 +832,22 @@ internal object ReposCreateDeploymentProtectionRuleOperation {
 
 internal object ReposListCustomDeploymentRuleIntegrationsOperation {
     /**
-     * Gets all custom deployment protection rule integrations that are available for an environment. The authenticated
-     * user must have admin or owner permissions to the repository to use this endpoint. For more information about
-     * environments, see "Using environments for deployment." For more information about the app that is providing this
-     * custom deployment rule, see "GET an app". OAuth app tokens and personal access tokens (classic) need the `repo`
+     * Gets all custom deployment protection rule integrations that are available for an
+     * environment. The authenticated user must have admin or owner permissions to the repository to
+     * use this endpoint. For more information about environments, see "Using environments for
+     * deployment." For more information about the app that is providing this custom deployment
+     * rule, see "GET an app". OAuth app tokens and personal access tokens (classic) need the `repo`
      * scope to use this endpoint with…
      *
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param owner The account owner of the repository. The name is not case
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListCustomDeploymentRuleIntegrations(
         clientConfig: ClientConfig,
@@ -812,22 +856,23 @@ internal object ReposListCustomDeploymentRuleIntegrationsOperation {
         owner: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposListCustomDeploymentRuleIntegrationsResponse {
         return reposListCustomDeploymentRuleIntegrationsWithRawResponse(
-            clientConfig,
-            environmentName,
-            repo,
-            owner,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                environmentName,
+                repo,
+                owner,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposListCustomDeploymentRuleIntegrations], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposListCustomDeploymentRuleIntegrations], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposListCustomDeploymentRuleIntegrationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -836,7 +881,7 @@ internal object ReposListCustomDeploymentRuleIntegrationsOperation {
         owner: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposListCustomDeploymentRuleIntegrationsResponse> {
         return SdkClient.request<Repos.ReposListCustomDeploymentRuleIntegrationsResponse>(
             SdkClient.RequestSpec(
@@ -846,9 +891,13 @@ internal object ReposListCustomDeploymentRuleIntegrationsOperation {
                     "/${SdkClient.encodePathSegment(environmentName, name = "environment_name")}" +
                     "/deployment_protection_rules/apps",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "reposListCustomDeploymentRuleIntegrations",
-                options = options
+                options = options,
             )
         )
     }
@@ -856,17 +905,17 @@ internal object ReposListCustomDeploymentRuleIntegrationsOperation {
 
 internal object ReposGetCustomDeploymentProtectionRuleOperation {
     /**
-     * Gets an enabled custom deployment protection rule for an environment. Anyone with read access to the repository
-     * can use this endpoint. For more information about environments, see "Using environments for deployment." For more
-     * information about the app that is providing this custom deployment rule, see `GET /apps/{app_slug}`. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets an enabled custom deployment protection rule for an environment. Anyone with read access
+     * to the repository can use this endpoint. For more information about environments, see "Using
+     * environments for deployment." For more information about the app that is providing this
+     * custom deployment rule, see `GET /apps/{app_slug}`. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
      * @param protectionRuleId The unique identifier of the protection rule.
      */
     suspend fun reposGetCustomDeploymentProtectionRule(
@@ -875,21 +924,22 @@ internal object ReposGetCustomDeploymentProtectionRuleOperation {
         repo: String,
         environmentName: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentProtectionRule {
         return reposGetCustomDeploymentProtectionRuleWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            environmentName,
-            protectionRuleId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                environmentName,
+                protectionRuleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetCustomDeploymentProtectionRule], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposGetCustomDeploymentProtectionRule], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetCustomDeploymentProtectionRuleWithRawResponse(
         clientConfig: ClientConfig,
@@ -897,7 +947,7 @@ internal object ReposGetCustomDeploymentProtectionRuleOperation {
         repo: String,
         environmentName: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeploymentProtectionRule> {
         return SdkClient.request<DeploymentProtectionRule>(
             SdkClient.RequestSpec(
@@ -909,7 +959,7 @@ internal object ReposGetCustomDeploymentProtectionRuleOperation {
                     "/${SdkClient.encodePathSegment(protectionRuleId, name = "protection_rule_id")}",
                 config = clientConfig,
                 operationId = "reposGetCustomDeploymentProtectionRule",
-                options = options
+                options = options,
             )
         )
     }
@@ -917,16 +967,15 @@ internal object ReposGetCustomDeploymentProtectionRuleOperation {
 
 internal object ReposDisableDeploymentProtectionRuleOperation {
     /**
-     * Disables a custom deployment protection rule for an environment. The authenticated user must have admin or owner
-     * permissions to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Disables a custom deployment protection rule for an environment. The authenticated user must
+     * have admin or owner permissions to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param environmentName The name of the environment. The name must be URL
-     *   encoded. For example, any slashes in the name must be replaced with `%2F`.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param owner The account owner of the repository. The name is not case
+     * @param environmentName The name of the environment. The name must be URL encoded. For
+     *   example, any slashes in the name must be replaced with `%2F`.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
+     * @param owner The account owner of the repository. The name is not case sensitive.
      * @param protectionRuleId The unique identifier of the protection rule.
      */
     suspend fun reposDisableDeploymentProtectionRule(
@@ -935,21 +984,22 @@ internal object ReposDisableDeploymentProtectionRuleOperation {
         repo: String,
         owner: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDisableDeploymentProtectionRuleWithRawResponse(
-            clientConfig,
-            environmentName,
-            repo,
-            owner,
-            protectionRuleId,
-            options
-        ).data
+                clientConfig,
+                environmentName,
+                repo,
+                owner,
+                protectionRuleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDisableDeploymentProtectionRule], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposDisableDeploymentProtectionRule], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDisableDeploymentProtectionRuleWithRawResponse(
         clientConfig: ClientConfig,
@@ -957,7 +1007,7 @@ internal object ReposDisableDeploymentProtectionRuleOperation {
         repo: String,
         owner: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -970,7 +1020,7 @@ internal object ReposDisableDeploymentProtectionRuleOperation {
                 config = clientConfig,
                 operationId = "reposDisableDeploymentProtectionRule",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

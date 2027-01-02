@@ -30,14 +30,15 @@ data class WebhooksUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksUserTypeEnum && value == other.value
+class WebhooksUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,7 +48,8 @@ class WebhooksUserTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksUserTypeEnum(value)
     }
 }
 
@@ -73,14 +75,15 @@ data class WebhooksUserMannequin(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksUserMannequinTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksUserMannequinTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksUserMannequinTypeEnum && value == other.value
+class WebhooksUserMannequinTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksUserMannequinTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,6 +94,7 @@ class WebhooksUserMannequinTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhooksUserMannequinTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksUserMannequinTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksUserMannequinTypeEnum(value)
     }
 }

@@ -16,13 +16,12 @@ import dev.octri.showcase.github.models.ViewTraffic
 
 internal object ReposGetClonesOperation {
     /**
-     * Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-     * midnight of the beginning of the day or week. Week begins on Monday.
+     * Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps
+     * are aligned to UTC midnight of the beginning of the day or week. Week begins on Monday.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param per The time frame to display results for.
      */
     suspend fun reposGetClones(
@@ -30,18 +29,21 @@ internal object ReposGetClonesOperation {
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CloneTraffic {
         return reposGetClonesWithRawResponse(clientConfig, owner, repo, per, options).data
     }
 
-    /** [reposGetClones], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetClones], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetClonesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CloneTraffic> {
         return SdkClient.request<CloneTraffic>(
             SdkClient.RequestSpec(
@@ -52,7 +54,7 @@ internal object ReposGetClonesOperation {
                 query = mapOf("per" to SdkClient.queryValue(per)),
                 operationId = "reposGetClones",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -62,26 +64,28 @@ internal object ReposGetTopPathsOperation {
     /**
      * Get the top 10 popular contents over the last 14 days.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetTopPaths(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ContentTraffic> {
         return reposGetTopPathsWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposGetTopPaths], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetTopPaths], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetTopPathsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ContentTraffic>> {
         return SdkClient.request<List<ContentTraffic>>(
             SdkClient.RequestSpec(
@@ -91,7 +95,7 @@ internal object ReposGetTopPathsOperation {
                 config = clientConfig,
                 operationId = "reposGetTopPaths",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -99,31 +103,33 @@ internal object ReposGetTopPathsOperation {
 
 internal object ReposGetTopReferrersOperation {
     /**
-     * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
-     * sources drive visits to the repository.
+     * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this
+     * endpoint to review which sources drive visits to the repository.
      *
      * Get the top 10 referrers over the last 14 days.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposGetTopReferrers(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ReferrerTraffic> {
         return reposGetTopReferrersWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposGetTopReferrers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetTopReferrers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetTopReferrersWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ReferrerTraffic>> {
         return SdkClient.request<List<ReferrerTraffic>>(
             SdkClient.RequestSpec(
@@ -133,7 +139,7 @@ internal object ReposGetTopReferrersOperation {
                 config = clientConfig,
                 operationId = "reposGetTopReferrers",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -141,13 +147,12 @@ internal object ReposGetTopReferrersOperation {
 
 internal object ReposGetViewsOperation {
     /**
-     * Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-     * midnight of the beginning of the day or week. Week begins on Monday.
+     * Get the total number of views and breakdown per day or week for the last 14 days. Timestamps
+     * are aligned to UTC midnight of the beginning of the day or week. Week begins on Monday.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param per The time frame to display results for.
      */
     suspend fun reposGetViews(
@@ -155,18 +160,21 @@ internal object ReposGetViewsOperation {
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ViewTraffic {
         return reposGetViewsWithRawResponse(clientConfig, owner, repo, per, options).data
     }
 
-    /** [reposGetViews], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetViews], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetViewsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ViewTraffic> {
         return SdkClient.request<ViewTraffic>(
             SdkClient.RequestSpec(
@@ -177,7 +185,7 @@ internal object ReposGetViewsOperation {
                 query = mapOf("per" to SdkClient.queryValue(per)),
                 operationId = "reposGetViews",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }

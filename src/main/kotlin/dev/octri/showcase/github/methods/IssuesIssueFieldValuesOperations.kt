@@ -19,20 +19,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListIssueFieldValuesForIssueOperation {
     /**
-     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the issue, and paginate the results with `page` and `per_page`.
+     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all issue field values for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListIssueFieldValuesForIssue(
         clientConfig: ClientConfig,
@@ -41,22 +40,23 @@ internal object IssuesListIssueFieldValuesForIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> {
         return issuesListIssueFieldValuesForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListIssueFieldValuesForIssue], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListIssueFieldValuesForIssue], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun issuesListIssueFieldValuesForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -65,7 +65,7 @@ internal object IssuesListIssueFieldValuesForIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> {
         return SdkClient.request<List<IssueFieldValue>>(
             SdkClient.RequestSpec(
@@ -75,33 +75,37 @@ internal object IssuesListIssueFieldValuesForIssueOperation {
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}" +
                     "/issue-field-values",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListIssueFieldValuesForIssue",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the issue, and paginate the results with `page` and `per_page`.
+     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all issue field values for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListIssueFieldValuesForIssuePaginated(
         clientConfig: ClientConfig,
@@ -110,13 +114,23 @@ internal object IssuesListIssueFieldValuesForIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueFieldValue> =
         sdkItems(
-            issuesListIssueFieldValuesForIssuePages(clientConfig, owner, repo, issueNumber, perPage, page, options)
+            issuesListIssueFieldValuesForIssuePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [issuesListIssueFieldValuesForIssuePaginated], each with the answer it came in. */
+    /**
+     * The pages of [issuesListIssueFieldValuesForIssuePaginated], each with the answer it came in.
+     */
     fun issuesListIssueFieldValuesForIssuePages(
         clientConfig: ClientConfig,
         owner: String,
@@ -124,31 +138,41 @@ internal object IssuesListIssueFieldValuesForIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<IssueFieldValue>, IssueFieldValue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListIssueFieldValuesForIssue(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<IssueFieldValue>, IssueFieldValue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListIssueFieldValuesForIssue(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesAddIssueFieldValuesOperation {
     /**
-     * Add custom field values to an issue. You can set values for organization-level issue fields that have been
-     * defined for the repository's organization. Adding an empty array will clear all existing field values for the
-     * issue. This endpoint supports the following field data types: - **`text`**: String values for text fields -
-     * **`single_select`**: Option names for single-select fields (must match an existing option name) - **`number`**:
-     * Numeric values for number fields -…
+     * Add custom field values to an issue. You can set values for organization-level issue fields
+     * that have been defined for the repository's organization. Adding an empty array will clear
+     * all existing field values for the issue. This endpoint supports the following field data
+     * types: - **`text`**: String values for text fields - **`single_select`**: Option names for
+     * single-select fields (must match an existing option name) - **`number`**: Numeric values for
+     * number fields -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param issueFieldValues An array of issue field values to add to this issue.
-     *   Each field value must include the field ID and the value to set.
+     * @param issueFieldValues An array of issue field values to add to this issue. Each field value
+     *   must include the field ID and the value to set.
      */
     suspend fun issuesAddIssueFieldValues(
         clientConfig: ClientConfig,
@@ -156,20 +180,22 @@ internal object IssuesAddIssueFieldValuesOperation {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<Issues.IssuesAddIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> {
         return issuesAddIssueFieldValuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesAddIssueFieldValues], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesAddIssueFieldValues], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesAddIssueFieldValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -177,10 +203,14 @@ internal object IssuesAddIssueFieldValuesOperation {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<Issues.IssuesAddIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> {
         if (issueFieldValues != null) {
-            Validation.validateItems("issue_field_values", issueFieldValues, Validation.LengthOpts(max = 25))
+            Validation.validateItems(
+                "issue_field_values",
+                issueFieldValues,
+                Validation.LengthOpts(max = 25),
+            )
         }
 
         return SdkClient.request<List<IssueFieldValue>>(
@@ -191,17 +221,20 @@ internal object IssuesAddIssueFieldValuesOperation {
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}" +
                     "/issue-field-values",
                 config = clientConfig,
-                body = SdkClient.bodyMap("issue_field_values" to
-                        SdkClient.omitIfNull(issueFieldValues)),
+                body =
+                    SdkClient.bodyMap(
+                        "issue_field_values" to SdkClient.omitIfNull(issueFieldValues)
+                    ),
                 operationId = "issuesAddIssueFieldValues",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -209,20 +242,20 @@ internal object IssuesAddIssueFieldValuesOperation {
 
 internal object IssuesSetIssueFieldValuesOperation {
     /**
-     * Set custom field values for an issue, replacing any existing values. You can set values for organization-level
-     * issue fields that have been defined for the repository's organization. This endpoint supports the following field
-     * data types: - **`text`**: String values for text fields - **`single_select`**: Option names for single-select
-     * fields (must match an existing option name) - **`number`**: Numeric values for number fields - **`date`**: ISO
-     * 8601 date strings for date fields…
+     * Set custom field values for an issue, replacing any existing values. You can set values for
+     * organization-level issue fields that have been defined for the repository's organization.
+     * This endpoint supports the following field data types: - **`text`**: String values for text
+     * fields - **`single_select`**: Option names for single-select fields (must match an existing
+     * option name) - **`number`**: Numeric values for number fields - **`date`**: ISO 8601 date
+     * strings for date fields…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param issueFieldValues An array of issue field values to set for this issue.
-     *   Each field value must include the field ID and the value to set. All existing
-     *   field values will be replaced.
+     * @param issueFieldValues An array of issue field values to set for this issue. Each field
+     *   value must include the field ID and the value to set. All existing field values will be
+     *   replaced.
      */
     suspend fun issuesSetIssueFieldValues(
         clientConfig: ClientConfig,
@@ -230,20 +263,22 @@ internal object IssuesSetIssueFieldValuesOperation {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<Issues.IssuesSetIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> {
         return issuesSetIssueFieldValuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesSetIssueFieldValues], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesSetIssueFieldValues], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesSetIssueFieldValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -251,10 +286,14 @@ internal object IssuesSetIssueFieldValuesOperation {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<Issues.IssuesSetIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> {
         if (issueFieldValues != null) {
-            Validation.validateItems("issue_field_values", issueFieldValues, Validation.LengthOpts(max = 25))
+            Validation.validateItems(
+                "issue_field_values",
+                issueFieldValues,
+                Validation.LengthOpts(max = 25),
+            )
         }
 
         return SdkClient.request<List<IssueFieldValue>>(
@@ -265,17 +304,20 @@ internal object IssuesSetIssueFieldValuesOperation {
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}" +
                     "/issue-field-values",
                 config = clientConfig,
-                body = SdkClient.bodyMap("issue_field_values" to
-                        SdkClient.omitIfNull(issueFieldValues)),
+                body =
+                    SdkClient.bodyMap(
+                        "issue_field_values" to SdkClient.omitIfNull(issueFieldValues)
+                    ),
                 operationId = "issuesSetIssueFieldValues",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -283,16 +325,16 @@ internal object IssuesSetIssueFieldValuesOperation {
 
 internal object IssuesDeleteIssueFieldValueOperation {
     /**
-     * Remove a specific custom field value from an issue. Only users with push access to the repository can delete
-     * issue field values. If you don't have the proper permissions, you'll receive a `403 Forbidden` response. If the
-     * specified field does not have a value set on the issue, this operation will return a `404` error. This endpoint
-     * triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "Rate…
+     * Remove a specific custom field value from an issue. Only users with push access to the
+     * repository can delete issue field values. If you don't have the proper permissions, you'll
+     * receive a `403 Forbidden` response. If the specified field does not have a value set on the
+     * issue, this operation will return a `404` error. This endpoint triggers notifications.
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "Rate…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param issueFieldId The unique identifier of the issue field.
      */
@@ -302,21 +344,22 @@ internal object IssuesDeleteIssueFieldValueOperation {
         repo: String,
         issueNumber: Long,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return issuesDeleteIssueFieldValueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesDeleteIssueFieldValue], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesDeleteIssueFieldValue], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesDeleteIssueFieldValueWithRawResponse(
         clientConfig: ClientConfig,
@@ -324,7 +367,7 @@ internal object IssuesDeleteIssueFieldValueOperation {
         repo: String,
         issueNumber: Long,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -338,12 +381,13 @@ internal object IssuesDeleteIssueFieldValueOperation {
                 operationId = "issuesDeleteIssueFieldValue",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }

@@ -13,8 +13,10 @@ data class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchaseAc
     val id: Long,
     val login: String,
     @JsonProperty("node_id") val nodeId: String,
-    @get:JsonInclude @JsonProperty("organization_billing_email") val organizationBillingEmail: String?,
-    val type: String
+    @get:JsonInclude
+    @JsonProperty("organization_billing_email")
+    val organizationBillingEmail: String?,
+    val type: String,
 ) : SdkResource()
 
 data class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlan(
@@ -25,32 +27,47 @@ data class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePl
     @JsonProperty("monthly_price_in_cents") val monthlyPriceInCents: Long,
     val name: String,
     @JsonProperty("price_model")
-    val priceModel: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum,
+    val priceModel:
+        WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum,
     @get:JsonInclude @JsonProperty("unit_name") val unitName: String?,
-    @JsonProperty("yearly_price_in_cents") val yearlyPriceInCents: Long
+    @JsonProperty("yearly_price_in_cents") val yearlyPriceInCents: Long,
 ) : SdkResource()
 
-class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum &&
+        other is
+            WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val FREE = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum("FREE")
+        val FREE =
+            WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum(
+                "FREE"
+            )
         @JvmField
-        val FLAT_RATE = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum("FLAT_RATE")
+        val FLAT_RATE =
+            WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum(
+                "FLAT_RATE"
+            )
         @JvmField
-        val PER_UNIT = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum("PER_UNIT")
+        val PER_UNIT =
+            WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum(
+                "PER_UNIT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum(value)
+        fun fromValue(value: String) =
+            WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModelEnum(
+                value
+            )
     }
 }
 
@@ -61,7 +78,7 @@ data class WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase(
     @get:JsonInclude @JsonProperty("next_billing_date") val nextBillingDate: String?,
     @JsonProperty("on_free_trial") val onFreeTrial: Boolean,
     val plan: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlan,
-    @JsonProperty("unit_count") val unitCount: Long
+    @JsonProperty("unit_count") val unitCount: Long,
 ) : SdkResource()
 
 data class WebhookMarketplacePurchasePendingChangeCancelled(
@@ -69,49 +86,53 @@ data class WebhookMarketplacePurchasePendingChangeCancelled(
     @JsonProperty("effective_date") val effectiveDate: String,
     @JsonProperty("marketplace_purchase")
     val marketplacePurchase: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     @JsonProperty("previous_marketplace_purchase")
     val previousMarketplacePurchase: WebhooksPreviousMarketplacePurchase? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
-    val repository: RepositoryWebhooks? = null
+    val repository: RepositoryWebhooks? = null,
 ) : SdkResource()
 
-class WebhookMarketplacePurchasePendingChangeCancelledActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookMarketplacePurchasePendingChangeCancelledActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookMarketplacePurchasePendingChangeCancelledActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PENDING_CHANGE_CANCELLED = WebhookMarketplacePurchasePendingChangeCancelledActionEnum("pending_change_cancelled")
+        val PENDING_CHANGE_CANCELLED =
+            WebhookMarketplacePurchasePendingChangeCancelledActionEnum("pending_change_cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMarketplacePurchasePendingChangeCancelledActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookMarketplacePurchasePendingChangeCancelledActionEnum(value)
     }
 }

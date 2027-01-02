@@ -10,41 +10,41 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookMergeGroupDestroyed(
     val action: WebhookMergeGroupDestroyedActionEnum,
-    /**
-     * A group of pull requests that the merge queue has grouped together to be merged.
-     */
+    /** A group of pull requests that the merge queue has grouped together to be merged. */
     @JsonProperty("merge_group") val mergeGroup: MergeGroup,
     /**
-     * Explains why the merge group is being destroyed. The group could have been merged, removed from the queue
-     * (dequeued), or invalidated by an earlier queue entry being dequeued (invalidated).
+     * Explains why the merge group is being destroyed. The group could have been merged, removed
+     * from the queue (dequeued), or invalidated by an earlier queue entry being dequeued
+     * (invalidated).
      */
     val reason: WebhookMergeGroupDestroyedReasonEnum? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookMergeGroupDestroyedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMergeGroupDestroyedActionEnum && value == other.value
+class WebhookMergeGroupDestroyedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMergeGroupDestroyedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,19 +52,21 @@ class WebhookMergeGroupDestroyedActionEnum private constructor(
         @JvmField val DESTROYED = WebhookMergeGroupDestroyedActionEnum("destroyed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMergeGroupDestroyedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMergeGroupDestroyedActionEnum(value)
     }
 }
 
 /**
- * Explains why the merge group is being destroyed. The group could have been merged, removed from the queue (dequeued),
- * or invalidated by an earlier queue entry being dequeued (invalidated).
+ * Explains why the merge group is being destroyed. The group could have been merged, removed from
+ * the queue (dequeued), or invalidated by an earlier queue entry being dequeued (invalidated).
  */
-class WebhookMergeGroupDestroyedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMergeGroupDestroyedReasonEnum && value == other.value
+class WebhookMergeGroupDestroyedReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMergeGroupDestroyedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,6 +76,7 @@ class WebhookMergeGroupDestroyedReasonEnum private constructor(
         @JvmField val DEQUEUED = WebhookMergeGroupDestroyedReasonEnum("dequeued")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMergeGroupDestroyedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMergeGroupDestroyedReasonEnum(value)
     }
 }

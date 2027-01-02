@@ -13,22 +13,22 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object IssuesLockOperation {
     /**
-     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
-     * identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
-     * conversations; if you omit the request body, send a `Content-Length` header with a value of zero.
+     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the conversation, and set `lock_reason` to explain the lock. Users
+     * with push access can lock conversations; if you omit the request body, send a
+     * `Content-Length` header with a value of zero.
      *
-     * Users with push access can lock an issue or pull request's conversation. Note that, if you choose not to pass any
-     * parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "HTTP method."
+     * Users with push access can lock an issue or pull request's conversation. Note that, if you
+     * choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling
+     * out to this endpoint. For more information, see "HTTP method."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param lockReason The reason for locking the issue or pull request
-     *   conversation. Lock will fail if you don't use one of these reasons: *
-     *   `off-topic` * `too heated` * `resolved` * `spam`
+     * @param lockReason The reason for locking the issue or pull request conversation. Lock will
+     *   fail if you don't use one of these reasons: * `off-topic` * `too heated` * `resolved` *
+     *   `spam`
      */
     suspend fun issuesLock(
         clientConfig: ClientConfig,
@@ -36,19 +36,30 @@ internal object IssuesLockOperation {
         repo: String,
         issueNumber: Long,
         lockReason: IssuesLockLockReasonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return issuesLockWithRawResponse(clientConfig, owner, repo, issueNumber, lockReason, options).data
+        return issuesLockWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                lockReason,
+                options,
+            )
+            .data
     }
 
-    /** [issuesLock], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesLock], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesLockWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         lockReason: IssuesLockLockReasonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -61,12 +72,13 @@ internal object IssuesLockOperation {
                 operationId = "issuesLock",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -76,10 +88,9 @@ internal object IssuesUnlockOperation {
     /**
      * Users with push access can unlock an issue's conversation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesUnlock(
@@ -87,18 +98,21 @@ internal object IssuesUnlockOperation {
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return issuesUnlockWithRawResponse(clientConfig, owner, repo, issueNumber, options).data
     }
 
-    /** [issuesUnlock], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUnlock], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesUnlockWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -110,7 +124,7 @@ internal object IssuesUnlockOperation {
                 operationId = "issuesUnlock",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

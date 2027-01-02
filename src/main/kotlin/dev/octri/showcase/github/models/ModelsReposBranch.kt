@@ -6,87 +6,71 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-data class BranchProtectionRequiredLinearHistory(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionRequiredLinearHistory(val enabled: Boolean? = null) : SdkResource()
 
-data class BranchProtectionAllowForcePushes(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionAllowForcePushes(val enabled: Boolean? = null) : SdkResource()
 
-data class BranchProtectionAllowDeletions(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionAllowDeletions(val enabled: Boolean? = null) : SdkResource()
 
-data class BranchProtectionBlockCreations(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionBlockCreations(val enabled: Boolean? = null) : SdkResource()
 
-data class BranchProtectionRequiredConversationResolution(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionRequiredConversationResolution(val enabled: Boolean? = null) :
+    SdkResource()
 
 data class BranchProtectionRequiredSignatures(
     val url: String,
-    val enabled: Boolean
+    val enabled: Boolean,
 ) : SdkResource()
 
 /**
- * Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+ * Whether to set the branch as read-only. If this is true, users will not be able to push to the
+ * branch.
  */
-data class BranchProtectionLockBranch(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionLockBranch(val enabled: Boolean? = null) : SdkResource()
 
 /**
- * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set to
- * `false` to prevent fork syncing.
+ * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow
+ * fork syncing. Set to `false` to prevent fork syncing.
  */
-data class BranchProtectionAllowForkSyncing(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class BranchProtectionAllowForkSyncing(val enabled: Boolean? = null) : SdkResource()
 
-/**
- * Branch Protection
- */
+/** Branch Protection */
 data class BranchProtection(
     val url: String? = null,
     val enabled: Boolean? = null,
-    /**
-     * Protected Branch Required Status Check
-     */
-    @JsonProperty("required_status_checks") val requiredStatusChecks: ProtectedBranchRequiredStatusCheck? = null,
-    /**
-     * Protected Branch Admin Enforced
-     */
+    /** Protected Branch Required Status Check */
+    @JsonProperty("required_status_checks")
+    val requiredStatusChecks: ProtectedBranchRequiredStatusCheck? = null,
+    /** Protected Branch Admin Enforced */
     @JsonProperty("enforce_admins") val enforceAdmins: ProtectedBranchAdminEnforced? = null,
-    /**
-     * Protected Branch Pull Request Review
-     */
+    /** Protected Branch Pull Request Review */
     @JsonProperty("required_pull_request_reviews")
     val requiredPullRequestReviews: ProtectedBranchPullRequestReview? = null,
-    /**
-     * Branch Restriction Policy
-     */
+    /** Branch Restriction Policy */
     val restrictions: BranchRestrictionPolicy? = null,
-    @JsonProperty("required_linear_history") val requiredLinearHistory: BranchProtectionRequiredLinearHistory? = null,
-    @JsonProperty("allow_force_pushes") val allowForcePushes: BranchProtectionAllowForcePushes? = null,
+    @JsonProperty("required_linear_history")
+    val requiredLinearHistory: BranchProtectionRequiredLinearHistory? = null,
+    @JsonProperty("allow_force_pushes")
+    val allowForcePushes: BranchProtectionAllowForcePushes? = null,
     @JsonProperty("allow_deletions") val allowDeletions: BranchProtectionAllowDeletions? = null,
     @JsonProperty("block_creations") val blockCreations: BranchProtectionBlockCreations? = null,
     @JsonProperty("required_conversation_resolution")
     val requiredConversationResolution: BranchProtectionRequiredConversationResolution? = null,
     val name: String? = null,
     @JsonProperty("protection_url") val protectionUrl: String? = null,
-    @JsonProperty("required_signatures") val requiredSignatures: BranchProtectionRequiredSignatures? = null,
+    @JsonProperty("required_signatures")
+    val requiredSignatures: BranchProtectionRequiredSignatures? = null,
     /**
-     * Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+     * Whether to set the branch as read-only. If this is true, users will not be able to push to
+     * the branch.
      */
     @JsonProperty("lock_branch") val lockBranch: BranchProtectionLockBranch? = null,
     /**
-     * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set
-     * to `false` to prevent fork syncing.
+     * Whether users can pull changes from upstream when the branch is locked. Set to `true` to
+     * allow fork syncing. Set to `false` to prevent fork syncing.
      */
-    @JsonProperty("allow_fork_syncing") val allowForkSyncing: BranchProtectionAllowForkSyncing? = null
+    @JsonProperty("allow_fork_syncing")
+    val allowForkSyncing: BranchProtectionAllowForkSyncing? = null,
 ) : SdkResource()
 
 data class BranchRestrictionPolicyUsersItem(
@@ -108,7 +92,7 @@ data class BranchRestrictionPolicyUsersItem(
     @JsonProperty("received_events_url") val receivedEventsUrl: String? = null,
     val type: String? = null,
     @JsonProperty("site_admin") val siteAdmin: Boolean? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class BranchRestrictionPolicyAppsItemOwner(
@@ -135,14 +119,14 @@ data class BranchRestrictionPolicyAppsItemOwner(
     @JsonProperty("received_events_url") val receivedEventsUrl: String? = null,
     val type: String? = null,
     @JsonProperty("site_admin") val siteAdmin: Boolean? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class BranchRestrictionPolicyAppsItemPermissions(
     val metadata: String? = null,
     val contents: String? = null,
     val issues: String? = null,
-    @JsonProperty("single_file") val singleFile: String? = null
+    @JsonProperty("single_file") val singleFile: String? = null,
 ) : SdkResource()
 
 data class BranchRestrictionPolicyAppsItem(
@@ -158,12 +142,10 @@ data class BranchRestrictionPolicyAppsItem(
     @JsonProperty("created_at") val createdAt: String? = null,
     @JsonProperty("updated_at") val updatedAt: String? = null,
     val permissions: BranchRestrictionPolicyAppsItemPermissions? = null,
-    val events: List<String>? = null
+    val events: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Branch Restriction Policy
- */
+/** Branch Restriction Policy */
 data class BranchRestrictionPolicy(
     val url: String,
     @JsonProperty("users_url") val usersUrl: String,
@@ -171,44 +153,36 @@ data class BranchRestrictionPolicy(
     @JsonProperty("apps_url") val appsUrl: String,
     val users: List<BranchRestrictionPolicyUsersItem>,
     val teams: List<Team>,
-    val apps: List<BranchRestrictionPolicyAppsItem>
+    val apps: List<BranchRestrictionPolicyAppsItem>,
 ) : SdkResource()
 
 data class BranchShortCommit(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Branch Short
- */
+/** Branch Short */
 data class BranchShort(
     val name: String,
     val commit: BranchShortCommit,
-    val protected: Boolean
+    val protected: Boolean,
 ) : SdkResource()
 
 data class BranchWithProtectionLinks(
     val html: String,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
-/**
- * Branch With Protection
- */
+/** Branch With Protection */
 data class BranchWithProtection(
     val name: String,
-    /**
-     * Commit
-     */
+    /** Commit */
     val commit: Commit,
     @JsonProperty("_links") val links: BranchWithProtectionLinks,
     val protected: Boolean,
-    /**
-     * Branch Protection
-     */
+    /** Branch Protection */
     val protection: BranchProtection,
     @JsonProperty("protection_url") val protectionUrl: String,
     val pattern: String? = null,
-    @JsonProperty("required_approving_review_count") val requiredApprovingReviewCount: Long? = null
+    @JsonProperty("required_approving_review_count") val requiredApprovingReviewCount: Long? = null,
 ) : SdkResource()

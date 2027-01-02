@@ -6,11 +6,12 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class MigrationsStartForOrgExcludeItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MigrationsStartForOrgExcludeItemEnum && value == other.value
+class MigrationsStartForOrgExcludeItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MigrationsStartForOrgExcludeItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -18,18 +19,18 @@ class MigrationsStartForOrgExcludeItemEnum private constructor(
         @JvmField val REPOSITORIES = MigrationsStartForOrgExcludeItemEnum("repositories")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MigrationsStartForOrgExcludeItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MigrationsStartForOrgExcludeItemEnum(value)
     }
 }
 
-/**
- * The type of version control system you are migrating from.
- */
-class MigrationsUpdateImportVcsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MigrationsUpdateImportVcsEnum && value == other.value
+/** The type of version control system you are migrating from. */
+class MigrationsUpdateImportVcsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MigrationsUpdateImportVcsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,19 +41,22 @@ class MigrationsUpdateImportVcsEnum private constructor(
         @JvmField val MERCURIAL = MigrationsUpdateImportVcsEnum("mercurial")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MigrationsUpdateImportVcsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MigrationsUpdateImportVcsEnum(value)
     }
 }
 
 /**
- * The originating VCS type. Without this parameter, the import job will take additional time to detect the VCS type
- * before beginning the import. This detection step will be reflected in the response.
+ * The originating VCS type. Without this parameter, the import job will take additional time to
+ * detect the VCS type before beginning the import. This detection step will be reflected in the
+ * response.
  */
-class MigrationsStartImportVcsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MigrationsStartImportVcsEnum && value == other.value
+class MigrationsStartImportVcsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MigrationsStartImportVcsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,19 +67,21 @@ class MigrationsStartImportVcsEnum private constructor(
         @JvmField val TFVC = MigrationsStartImportVcsEnum("tfvc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MigrationsStartImportVcsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MigrationsStartImportVcsEnum(value)
     }
 }
 
 /**
- * Whether to store large files during the import. `opt_in` means large files will be stored using Git LFS. `opt_out`
- * means large files will be removed during the import.
+ * Whether to store large files during the import. `opt_in` means large files will be stored using
+ * Git LFS. `opt_out` means large files will be removed during the import.
  */
-class MigrationsSetLfsPreferenceUseLfsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MigrationsSetLfsPreferenceUseLfsEnum && value == other.value
+class MigrationsSetLfsPreferenceUseLfsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MigrationsSetLfsPreferenceUseLfsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -84,26 +90,28 @@ class MigrationsSetLfsPreferenceUseLfsEnum private constructor(
         @JvmField val OPT_OUT = MigrationsSetLfsPreferenceUseLfsEnum("opt_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MigrationsSetLfsPreferenceUseLfsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MigrationsSetLfsPreferenceUseLfsEnum(value)
     }
 }
 
-/**
- * Allowed values that can be passed to the exclude param.
- */
-class MigrationsStartForAuthenticatedUserExcludeItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Allowed values that can be passed to the exclude param. */
+class MigrationsStartForAuthenticatedUserExcludeItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MigrationsStartForAuthenticatedUserExcludeItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORIES = MigrationsStartForAuthenticatedUserExcludeItemEnum("repositories")
+        @JvmField
+        val REPOSITORIES = MigrationsStartForAuthenticatedUserExcludeItemEnum("repositories")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MigrationsStartForAuthenticatedUserExcludeItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MigrationsStartForAuthenticatedUserExcludeItemEnum(value)
     }
 }

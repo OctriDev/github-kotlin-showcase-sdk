@@ -14,33 +14,35 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object AppsDeleteAuthorizationOperation {
     /**
-     * OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
-     * provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
-     * Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
-     * Once deleted, the application will have no access to the user's account and will no longer be listed on the
-     * application authorizations settings…
+     * OAuth and GitHub application owners can revoke a grant for their application and a specific
+     * user. You must provide a valid OAuth `access_token` as an input parameter and the grant for
+     * the token's owner will be deleted. Deleting an application's grant will also delete all OAuth
+     * tokens associated with the application for the user. Once deleted, the application will have
+     * no access to the user's account and will no longer be listed on the application
+     * authorizations settings…
      *
      * @param clientId The client ID of the GitHub app.
-     * @param accessToken The OAuth access token used to authenticate to the GitHub
-     *   API.
+     * @param accessToken The OAuth access token used to authenticate to the GitHub API.
      */
     suspend fun appsDeleteAuthorization(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return appsDeleteAuthorizationWithRawResponse(clientConfig, clientId, accessToken, options).data
+        return appsDeleteAuthorizationWithRawResponse(clientConfig, clientId, accessToken, options)
+            .data
     }
 
     /**
-     * [appsDeleteAuthorization], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsDeleteAuthorization], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsDeleteAuthorizationWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -51,7 +53,7 @@ internal object AppsDeleteAuthorizationOperation {
                 operationId = "appsDeleteAuthorization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -59,9 +61,10 @@ internal object AppsDeleteAuthorizationOperation {
 
 internal object AppsCheckTokenOperation {
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
-     * token validity without exceeding the normal rate limits for failed login attempts. Authentication works
-     * differently with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * for checking OAuth token validity without exceeding the normal rate limits for failed login
+     * attempts. Authentication works differently with this particular endpoint. Invalid tokens will
+     * return `404 NOT FOUND`.
      *
      * @param clientId The client ID of the GitHub app.
      * @param accessToken The access_token of the OAuth or GitHub application.
@@ -70,17 +73,20 @@ internal object AppsCheckTokenOperation {
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization {
         return appsCheckTokenWithRawResponse(clientConfig, clientId, accessToken, options).data
     }
 
-    /** [appsCheckToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsCheckToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsCheckTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> {
         return SdkClient.request<Authorization>(
             SdkClient.RequestSpec(
@@ -90,7 +96,8 @@ internal object AppsCheckTokenOperation {
                 body = SdkClient.bodyMap("access_token" to accessToken),
                 operationId = "appsCheckToken",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -98,9 +105,10 @@ internal object AppsCheckTokenOperation {
 
 internal object AppsResetTokenOperation {
     /**
-     * OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid
-     * OAuth token without end-user involvement. Applications must save the "token" property in the response because
-     * changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
+     * OAuth applications and GitHub applications with OAuth authorizations can use this API method
+     * to reset a valid OAuth token without end-user involvement. Applications must save the "token"
+     * property in the response because changes take effect immediately. Invalid tokens will return
+     * `404 NOT FOUND`.
      *
      * @param clientId The client ID of the GitHub app.
      * @param accessToken The access_token of the OAuth or GitHub application.
@@ -109,17 +117,20 @@ internal object AppsResetTokenOperation {
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization {
         return appsResetTokenWithRawResponse(clientConfig, clientId, accessToken, options).data
     }
 
-    /** [appsResetToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsResetToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsResetTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> {
         return SdkClient.request<Authorization>(
             SdkClient.RequestSpec(
@@ -129,7 +140,7 @@ internal object AppsResetTokenOperation {
                 body = SdkClient.bodyMap("access_token" to accessToken),
                 operationId = "appsResetToken",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -137,28 +148,30 @@ internal object AppsResetTokenOperation {
 
 internal object AppsDeleteTokenOperation {
     /**
-     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
-     * with an OAuth authorization.
+     * OAuth or GitHub application owners can revoke a single token for an OAuth application or a
+     * GitHub application with an OAuth authorization.
      *
      * @param clientId The client ID of the GitHub app.
-     * @param accessToken The OAuth access token used to authenticate to the GitHub
-     *   API.
+     * @param accessToken The OAuth access token used to authenticate to the GitHub API.
      */
     suspend fun appsDeleteToken(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsDeleteTokenWithRawResponse(clientConfig, clientId, accessToken, options).data
     }
 
-    /** [appsDeleteToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsDeleteToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsDeleteTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
         accessToken: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -169,7 +182,7 @@ internal object AppsDeleteTokenOperation {
                 operationId = "appsDeleteToken",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -177,21 +190,20 @@ internal object AppsDeleteTokenOperation {
 
 internal object AppsScopeTokenOperation {
     /**
-     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
-     * can specify which repositories the token can access and which permissions are granted to the token. Invalid
-     * tokens will return `404 NOT FOUND`.
+     * Use a non-scoped user access token to create a repository-scoped and/or permission-scoped
+     * user access token. You can specify which repositories the token can access and which
+     * permissions are granted to the token. Invalid tokens will return `404 NOT FOUND`.
      *
      * @param clientId The client ID of the GitHub app.
      * @param accessToken The access token used to authenticate to the GitHub API.
-     * @param target The name of the user or organization to scope the user access
-     *   token to. **Required** unless `target_id` is specified.
-     * @param targetId The ID of the user or organization to scope the user access
-     *   token to. **Required** unless `target` is specified.
-     * @param repositories The list of repository names to scope the user access
-     *   token to. `repositories` may not be specified if `repository_ids` is
-     *   specified.
-     * @param repositoryIds The list of repository IDs to scope the user access token
-     *   to. `repository_ids` may not be specified if `repositories` is specified.
+     * @param target The name of the user or organization to scope the user access token to.
+     *   **Required** unless `target_id` is specified.
+     * @param targetId The ID of the user or organization to scope the user access token to.
+     *   **Required** unless `target` is specified.
+     * @param repositories The list of repository names to scope the user access token to.
+     *   `repositories` may not be specified if `repository_ids` is specified.
+     * @param repositoryIds The list of repository IDs to scope the user access token to.
+     *   `repository_ids` may not be specified if `repositories` is specified.
      * @param permissions The permissions granted to the fine-grained access token.
      */
     suspend fun appsScopeToken(
@@ -203,22 +215,26 @@ internal object AppsScopeTokenOperation {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Authorization {
         return appsScopeTokenWithRawResponse(
-            clientConfig,
-            clientId,
-            accessToken,
-            target,
-            targetId,
-            repositories,
-            repositoryIds,
-            permissions,
-            options
-        ).data
+                clientConfig,
+                clientId,
+                accessToken,
+                target,
+                targetId,
+                repositories,
+                repositoryIds,
+                permissions,
+                options,
+            )
+            .data
     }
 
-    /** [appsScopeToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsScopeToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsScopeTokenWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
@@ -228,7 +244,7 @@ internal object AppsScopeTokenOperation {
         repositories: List<String>? = null,
         repositoryIds: List<Long>? = null,
         permissions: AppPermissions? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Authorization> {
         return SdkClient.request<Authorization>(
             SdkClient.RequestSpec(
@@ -236,22 +252,24 @@ internal object AppsScopeTokenOperation {
                 "/applications/${SdkClient.encodePathSegment(clientId, name = "client_id")}/token" +
                     "/scoped",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "access_token" to accessToken,
-                    "target" to SdkClient.omitIfNull(target),
-                    "target_id" to SdkClient.omitIfNull(targetId),
-                    "repositories" to SdkClient.omitIfNull(repositories),
-                    "repository_ids" to SdkClient.omitIfNull(repositoryIds),
-                    "permissions" to SdkClient.omitIfNull(permissions)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "access_token" to accessToken,
+                        "target" to SdkClient.omitIfNull(target),
+                        "target_id" to SdkClient.omitIfNull(targetId),
+                        "repositories" to SdkClient.omitIfNull(repositories),
+                        "repository_ids" to SdkClient.omitIfNull(repositoryIds),
+                        "permissions" to SdkClient.omitIfNull(permissions),
+                    ),
                 operationId = "appsScopeToken",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

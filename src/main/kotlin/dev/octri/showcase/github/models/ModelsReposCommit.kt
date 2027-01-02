@@ -8,45 +8,38 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Commit Activity
- */
+/** Commit Activity */
 data class CommitActivity(
     val days: List<Long>,
     val total: Long,
-    val week: Long
+    val week: Long,
 ) : SdkResource()
 
-/**
- * Commit Comparison
- */
+/** Commit Comparison */
 data class CommitComparison(
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("permalink_url") val permalinkUrl: String,
     @JsonProperty("diff_url") val diffUrl: String,
     @JsonProperty("patch_url") val patchUrl: String,
-    /**
-     * Commit
-     */
+    /** Commit */
     @JsonProperty("base_commit") val baseCommit: Commit,
-    /**
-     * Commit
-     */
+    /** Commit */
     @JsonProperty("merge_base_commit") val mergeBaseCommit: Commit,
     val status: CommitComparisonStatusEnum,
     @JsonProperty("ahead_by") val aheadBy: Long,
     @JsonProperty("behind_by") val behindBy: Long,
     @JsonProperty("total_commits") val totalCommits: Long,
     val commits: List<Commit>,
-    val files: List<DiffEntry>? = null
+    val files: List<DiffEntry>? = null,
 ) : SdkResource()
 
-class CommitComparisonStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommitComparisonStatusEnum && value == other.value
+class CommitComparisonStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommitComparisonStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,6 +50,7 @@ class CommitComparisonStatusEnum private constructor(
         @JvmField val IDENTICAL = CommitComparisonStatusEnum("identical")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommitComparisonStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommitComparisonStatusEnum(value)
     }
 }

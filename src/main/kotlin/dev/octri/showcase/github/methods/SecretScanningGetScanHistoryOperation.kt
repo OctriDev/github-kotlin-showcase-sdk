@@ -12,34 +12,34 @@ import dev.octri.showcase.github.models.ServiceUnavailable
 
 internal object SecretScanningGetScanHistoryOperation {
     /**
-     * Lists the latest default incremental and backfill scans by type for a repository. > !NOTE] > This endpoint
-     * requires \[GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or
-     * `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token
-     * can use the `public_repo` scope instead.
+     * Lists the latest default incremental and backfill scans by type for a repository. > !NOTE] >
+     * This endpoint requires \[GitHub Advanced Security. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+     * endpoint is only used with public repositories, the token can use the `public_repo` scope
+     * instead.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun secretScanningGetScanHistory(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningScanHistory {
         return secretScanningGetScanHistoryWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [secretScanningGetScanHistory], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningGetScanHistory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun secretScanningGetScanHistoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningScanHistory> {
         return SdkClient.request<SecretScanningScanHistory>(
             SdkClient.RequestSpec(
@@ -50,7 +50,7 @@ internal object SecretScanningGetScanHistoryOperation {
                 config = clientConfig,
                 operationId = "secretScanningGetScanHistory",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }

@@ -11,84 +11,54 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class CampaignSummaryAlertStats(
-    /**
-     * The number of open alerts
-     */
+    /** The number of open alerts */
     @JsonProperty("open_count") val openCount: Long,
-    /**
-     * The number of closed alerts
-     */
+    /** The number of closed alerts */
     @JsonProperty("closed_count") val closedCount: Long,
-    /**
-     * The number of in-progress alerts
-     */
-    @JsonProperty("in_progress_count") val inProgressCount: Long
+    /** The number of in-progress alerts */
+    @JsonProperty("in_progress_count") val inProgressCount: Long,
 ) : SdkResource()
 
-/**
- * The campaign metadata and alert stats.
- */
+/** The campaign metadata and alert stats. */
 data class CampaignSummary(
-    /**
-     * The number of the newly created campaign
-     */
+    /** The number of the newly created campaign */
     val number: Long,
-    /**
-     * The date and time the campaign was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
-     */
+    /** The date and time the campaign was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
      * The date and time the campaign was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The campaign description
-     */
+    /** The campaign description */
     val description: String,
-    /**
-     * The campaign managers
-     */
+    /** The campaign managers */
     val managers: List<SimpleUser>,
-    /**
-     * The date and time the campaign has ended, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
-     */
+    /** The date and time the campaign has ended, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. */
     @JsonProperty("ends_at") val endsAt: OffsetDateTime,
-    /**
-     * Indicates whether a campaign is open or closed
-     */
+    /** Indicates whether a campaign is open or closed */
     val state: CampaignState,
-    /**
-     * The contact link of the campaign.
-     */
+    /** The contact link of the campaign. */
     @get:JsonInclude @JsonProperty("contact_link") val contactLink: String?,
-    /**
-     * The campaign name
-     */
+    /** The campaign name */
     val name: String? = null,
-    /**
-     * The campaign team managers
-     */
+    /** The campaign team managers */
     @JsonProperty("team_managers") val teamManagers: List<Team>? = null,
-    /**
-     * The date and time the campaign was published, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
-     */
+    /** The date and time the campaign was published, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. */
     @JsonProperty("published_at") val publishedAt: OffsetDateTime? = null,
     /**
-     * The date and time the campaign was closed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will be null if the
-     * campaign is still open.
+     * The date and time the campaign was closed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will
+     * be null if the campaign is still open.
      */
     @JsonProperty("closed_at") val closedAt: OffsetDateTime? = null,
-    @JsonProperty("alert_stats") val alertStats: CampaignSummaryAlertStats? = null
+    @JsonProperty("alert_stats") val alertStats: CampaignSummaryAlertStats? = null,
 ) : SdkResource()
 
-/**
- * Indicates whether a campaign is open or closed
- */
-class CampaignState private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Indicates whether a campaign is open or closed */
+class CampaignState private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CampaignState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,6 +67,7 @@ class CampaignState private constructor(
         @JvmField val CLOSED = CampaignState("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CampaignState(value)
+        @JvmStatic
+        fun fromValue(value: String) = CampaignState(value)
     }
 }

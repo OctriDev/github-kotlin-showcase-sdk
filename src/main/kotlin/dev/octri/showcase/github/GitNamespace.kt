@@ -13,15 +13,16 @@ import dev.octri.showcase.github.models.ShortBlob
 
 class GitNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a Git blob in a repository from the supplied content. Provide `content` and, if needed, set `encoding` to
-     * control how the content is decoded; the default encoding is UTF-8. A 201 response returns the blob's URL and SHA.
+     * Creates a Git blob in a repository from the supplied content. Provide `content` and, if
+     * needed, set `encoding` to control how the content is decoded; the default encoding is UTF-8.
+     * A 201 response returns the blob's URL and SHA.
      */
     suspend fun createBlob(
         owner: String,
         repo: String,
         content: String,
         encoding: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ShortBlob {
         return dev.octri.showcase.github.methods.Git.gitCreateBlob(
             clientConfig,
@@ -29,30 +30,44 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             repo,
             content,
             encoding,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a Git blob from a repository using its file SHA. The JSON response encodes `content` as Base64; request
-     * `application/vnd.github.raw+json` for raw blob data instead. Blobs can be up to 100 megabytes.
+     * Retrieves a Git blob from a repository using its file SHA. The JSON response encodes
+     * `content` as Base64; request `application/vnd.github.raw+json` for raw blob data instead.
+     * Blobs can be up to 100 megabytes.
      *
-     * The `content` in the response will always be Base64 encoded. This endpoint supports the following custom media
-     * types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw blob
-     * data. - **`application/vnd.github+json`**: Returns a JSON representation of the blob with `content` as a base64
-     * encoded string. This is the default if no media type is specified. **Note** This endpoint supports blobs up to
-     * 100 megabytes in size.
+     * The `content` in the response will always be Base64 encoded. This endpoint supports the
+     * following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw blob data. -
+     * **`application/vnd.github+json`**: Returns a JSON representation of the blob with `content`
+     * as a base64 encoded string. This is the default if no media type is specified. **Note** This
+     * endpoint supports blobs up to 100 megabytes in size.
      */
-    suspend fun getBlob(owner: String, repo: String, fileSha: String, options: RequestOptions? = null): Blob {
-        return dev.octri.showcase.github.methods.Git.gitGetBlob(clientConfig, owner, repo, fileSha, options)
+    suspend fun getBlob(
+        owner: String,
+        repo: String,
+        fileSha: String,
+        options: RequestOptions? = null,
+    ): Blob {
+        return dev.octri.showcase.github.methods.Git.gitGetBlob(
+            clientConfig,
+            owner,
+            repo,
+            fileSha,
+            options,
+        )
     }
 
     /**
-     * Creates a new Git commit object. **Signature verification object** The response will include a `verification`
-     * object that describes the result of verifying the commit's signature. The following fields are included in the
-     * `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` |
-     * Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` | `string` | The
-     * reason for verified value. Possible…
+     * Creates a new Git commit object. **Signature verification object** The response will include
+     * a `verification` object that describes the result of verifying the commit's signature. The
+     * following fields are included in the `verification` object: | Name | Type | Description | |
+     * ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
+     * signature in this commit to be verified. | | `reason` | `string` | The reason for verified
+     * value. Possible…
      */
     suspend fun createCommit(
         owner: String,
@@ -63,7 +78,7 @@ class GitNamespace(private val clientConfig: ClientConfig) {
         author: dev.octri.showcase.github.methods.Git.GitCreateCommitAuthor? = null,
         committer: dev.octri.showcase.github.methods.Git.GitCreateCommitCommitter? = null,
         signature: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitCommit {
         return dev.octri.showcase.github.methods.Git.gitCreateCommit(
             clientConfig,
@@ -75,64 +90,103 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             author,
             committer,
             signature,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a Git commit object. To get the contents of a commit, see "Get a commit." **Signature verification object**
-     * The response will include a `verification` object that describes the result of verifying the commit's signature.
-     * The following fields are included in the `verification` object: | Name | Type | Description | | ---- | ---- |
-     * ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be
-     * verified. | | `reason` |…
+     * Gets a Git commit object. To get the contents of a commit, see "Get a commit." **Signature
+     * verification object** The response will include a `verification` object that describes the
+     * result of verifying the commit's signature. The following fields are included in the
+     * `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | |
+     * `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to
+     * be verified. | | `reason` |…
      */
-    suspend fun getCommit(owner: String, repo: String, commitSha: String, options: RequestOptions? = null): GitCommit {
-        return dev.octri.showcase.github.methods.Git.gitGetCommit(clientConfig, owner, repo, commitSha, options)
+    suspend fun getCommit(
+        owner: String,
+        repo: String,
+        commitSha: String,
+        options: RequestOptions? = null,
+    ): GitCommit {
+        return dev.octri.showcase.github.methods.Git.gitGetCommit(
+            clientConfig,
+            owner,
+            repo,
+            commitSha,
+            options,
+        )
     }
 
     /**
-     * Returns an array of references from your Git database that match the supplied name. The `:ref` in the URL must be
-     * formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't exist in
-     * the repository, but existing refs start with `:ref`, they will be returned as an array. When you use this
-     * endpoint without providing a `:ref`, it will return an array of all the references from your Git database,
-     * including notes and stashes if they exist…
+     * Returns an array of references from your Git database that match the supplied name. The
+     * `:ref` in the URL must be formatted as `heads/<branch name>` for branches and `tags/<tag
+     * name>` for tags. If the `:ref` doesn't exist in the repository, but existing refs start with
+     * `:ref`, they will be returned as an array. When you use this endpoint without providing a
+     * `:ref`, it will return an array of all the references from your Git database, including notes
+     * and stashes if they exist…
      */
     suspend fun listMatchingRefs(
         owner: String,
         repo: String,
         ref: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GitRef> {
-        return dev.octri.showcase.github.methods.Git.gitListMatchingRefs(clientConfig, owner, repo, ref, options)
+        return dev.octri.showcase.github.methods.Git.gitListMatchingRefs(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
     /**
-     * Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/<branch
-     * name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't match an existing ref, a `404` is
-     * returned. > !NOTE] > You need to explicitly \[request a pull request to trigger a test merge commit, which checks
-     * the mergeability of pull requests. For more information, see "Checking mergeability of pull requests".
+     * Returns a single reference from your Git database. The `:ref` in the URL must be formatted as
+     * `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't
+     * match an existing ref, a `404` is returned. > !NOTE] > You need to explicitly \[request a
+     * pull request to trigger a test merge commit, which checks the mergeability of pull requests.
+     * For more information, see "Checking mergeability of pull requests".
      */
-    suspend fun getRef(owner: String, repo: String, ref: String, options: RequestOptions? = null): GitRef {
-        return dev.octri.showcase.github.methods.Git.gitGetRef(clientConfig, owner, repo, ref, options)
+    suspend fun getRef(
+        owner: String,
+        repo: String,
+        ref: String,
+        options: RequestOptions? = null,
+    ): GitRef {
+        return dev.octri.showcase.github.methods.Git.gitGetRef(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
     /**
-     * Creates a reference for your repository. You are unable to create new references for empty repositories, even if
-     * the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+     * Creates a reference for your repository. You are unable to create new references for empty
+     * repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories
+     * without branches.
      */
     suspend fun createRef(
         owner: String,
         repo: String,
         ref: String,
         sha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitRef {
-        return dev.octri.showcase.github.methods.Git.gitCreateRef(clientConfig, owner, repo, ref, sha, options)
+        return dev.octri.showcase.github.methods.Git.gitCreateRef(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            sha,
+            options,
+        )
     }
 
     /**
-     * Updates the provided reference to point to a new SHA. For more information, see "Git References" in the Git
-     * documentation.
+     * Updates the provided reference to point to a new SHA. For more information, see "Git
+     * References" in the Git documentation.
      */
     suspend fun updateRef(
         owner: String,
@@ -140,27 +194,47 @@ class GitNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         sha: String,
         force: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitRef {
-        return dev.octri.showcase.github.methods.Git.gitUpdateRef(clientConfig, owner, repo, ref, sha, force, options)
+        return dev.octri.showcase.github.methods.Git.gitUpdateRef(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            sha,
+            force,
+            options,
+        )
     }
 
     /**
-     * Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository and `ref` to select
-     * the reference to remove. The default branch cannot be deleted.
+     * Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository
+     * and `ref` to select the reference to remove. The default branch cannot be deleted.
      *
      * Deletes the provided reference.
      */
-    suspend fun deleteRef(owner: String, repo: String, ref: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Git.gitDeleteRef(clientConfig, owner, repo, ref, options)
+    suspend fun deleteRef(
+        owner: String,
+        repo: String,
+        ref: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Git.gitDeleteRef(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
     /**
-     * Note that creating a tag object does not create the reference that makes a tag in Git. If you want to create an
-     * annotated tag in Git, you have to do this call to create the tag object, and then create the `refs/tags/tag]`
-     * reference. If you want to create a lightweight tag, you only have to \[create the tag reference - this call would
-     * be unnecessary. **Signature verification object** The response will include a `verification` object that
-     * describes the result of verifying the…
+     * Note that creating a tag object does not create the reference that makes a tag in Git. If you
+     * want to create an annotated tag in Git, you have to do this call to create the tag object,
+     * and then create the `refs/tags/tag]` reference. If you want to create a lightweight tag, you
+     * only have to \[create the tag reference - this call would be unnecessary. **Signature
+     * verification object** The response will include a `verification` object that describes the
+     * result of verifying the…
      */
     suspend fun createTag(
         owner: String,
@@ -170,7 +244,7 @@ class GitNamespace(private val clientConfig: ClientConfig) {
         `object`: String,
         type: GitCreateTagTypeEnum,
         tagger: dev.octri.showcase.github.methods.Git.GitCreateTagTagger? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitTag {
         return dev.octri.showcase.github.methods.Git.gitCreateTag(
             clientConfig,
@@ -181,74 +255,108 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             `object`,
             type,
             tagger,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves metadata for a Git tag in a repository, including its target object and signature-verification result.
-     * Use `tag_sha` to identify the tag and inspect `verification.reason` to understand why GitHub considers its
-     * signature verified or unverified.
+     * Retrieves metadata for a Git tag in a repository, including its target object and
+     * signature-verification result. Use `tag_sha` to identify the tag and inspect
+     * `verification.reason` to understand why GitHub considers its signature verified or
+     * unverified.
      *
-     * **Signature verification object** The response will include a `verification` object that describes the result of
-     * verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
-     * Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-     * signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible values
-     * and their meanings are…
+     * **Signature verification object** The response will include a `verification` object that
+     * describes the result of verifying the commit's signature. The following fields are included
+     * in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | |
+     * `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to
+     * be verified. | | `reason` | `string` | The reason for verified value. Possible values and
+     * their meanings are…
      */
-    suspend fun getTag(owner: String, repo: String, tagSha: String, options: RequestOptions? = null): GitTag {
-        return dev.octri.showcase.github.methods.Git.gitGetTag(clientConfig, owner, repo, tagSha, options)
+    suspend fun getTag(
+        owner: String,
+        repo: String,
+        tagSha: String,
+        options: RequestOptions? = null,
+    ): GitTag {
+        return dev.octri.showcase.github.methods.Git.gitGetTag(
+            clientConfig,
+            owner,
+            repo,
+            tagSha,
+            options,
+        )
     }
 
     /**
-     * The tree creation API accepts nested entries. If you specify both a tree and a nested path modifying that tree,
-     * this endpoint will overwrite the contents of the tree with the new path contents, and create a new tree
-     * structure. If you use this endpoint to add, delete, or modify the file contents in a tree, you will need to
-     * commit the tree and then update a branch to point to the commit. For more information see "Create a commit" and
-     * "Update a reference." Returns an error if…
+     * The tree creation API accepts nested entries. If you specify both a tree and a nested path
+     * modifying that tree, this endpoint will overwrite the contents of the tree with the new path
+     * contents, and create a new tree structure. If you use this endpoint to add, delete, or modify
+     * the file contents in a tree, you will need to commit the tree and then update a branch to
+     * point to the commit. For more information see "Create a commit" and "Update a reference."
+     * Returns an error if…
      */
     suspend fun createTree(
         owner: String,
         repo: String,
         tree: List<dev.octri.showcase.github.methods.Git.GitCreateTreeTreeItem>,
         baseTree: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitTree {
-        return dev.octri.showcase.github.methods.Git.gitCreateTree(clientConfig, owner, repo, tree, baseTree, options)
+        return dev.octri.showcase.github.methods.Git.gitCreateTree(
+            clientConfig,
+            owner,
+            repo,
+            tree,
+            baseTree,
+            options,
+        )
     }
 
     /**
-     * Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is `true` in the response
-     * then the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more items, use the
-     * non-recursive method of fetching trees, and fetch one sub-tree at a time. > \[!NOTE\] > The limit for the `tree`
-     * array is 100,000 entries with a maximum size of 7 MB when using the `recursive` parameter.
+     * Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is
+     * `true` in the response then the number of items in the `tree` array exceeded our maximum
+     * limit. If you need to fetch more items, use the non-recursive method of fetching trees, and
+     * fetch one sub-tree at a time. > \[!NOTE\] > The limit for the `tree` array is 100,000 entries
+     * with a maximum size of 7 MB when using the `recursive` parameter.
      */
     suspend fun getTree(
         owner: String,
         repo: String,
         treeSha: String,
         recursive: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitTree {
-        return dev.octri.showcase.github.methods.Git.gitGetTree(clientConfig, owner, repo, treeSha, recursive, options)
+        return dev.octri.showcase.github.methods.Git.gitGetTree(
+            clientConfig,
+            owner,
+            repo,
+            treeSha,
+            recursive,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [GitNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [GitNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a Git blob in a repository from the supplied content. Provide `content` and, if needed, set
-         * `encoding` to control how the content is decoded; the default encoding is UTF-8. A 201 response returns the
-         * blob's URL and SHA.
+         * Creates a Git blob in a repository from the supplied content. Provide `content` and, if
+         * needed, set `encoding` to control how the content is decoded; the default encoding is
+         * UTF-8. A 201 response returns the blob's URL and SHA.
          */
         suspend fun createBlob(
             owner: String,
             repo: String,
             content: String,
             encoding: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ShortBlob> {
             return dev.octri.showcase.github.methods.Git.gitCreateBlobWithRawResponse(
                 clientConfig,
@@ -256,40 +364,43 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 content,
                 encoding,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a Git blob from a repository using its file SHA. The JSON response encodes `content` as Base64;
-         * request `application/vnd.github.raw+json` for raw blob data instead. Blobs can be up to 100 megabytes.
+         * Retrieves a Git blob from a repository using its file SHA. The JSON response encodes
+         * `content` as Base64; request `application/vnd.github.raw+json` for raw blob data instead.
+         * Blobs can be up to 100 megabytes.
          *
-         * The `content` in the response will always be Base64 encoded. This endpoint supports the following custom
-         * media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
-         * raw blob data. - **`application/vnd.github+json`**: Returns a JSON representation of the blob with `content`
-         * as a base64 encoded string. This is the default if no media type is specified. **Note** This endpoint
-         * supports blobs up to 100 megabytes in size.
+         * The `content` in the response will always be Base64 encoded. This endpoint supports the
+         * following custom media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw blob data. -
+         * **`application/vnd.github+json`**: Returns a JSON representation of the blob with
+         * `content` as a base64 encoded string. This is the default if no media type is specified.
+         * **Note** This endpoint supports blobs up to 100 megabytes in size.
          */
         suspend fun getBlob(
             owner: String,
             repo: String,
             fileSha: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Blob> {
             return dev.octri.showcase.github.methods.Git.gitGetBlobWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 fileSha,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new Git commit object. **Signature verification object** The response will include a `verification`
-         * object that describes the result of verifying the commit's signature. The following fields are included in
-         * the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` |
-         * `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` |
+         * Creates a new Git commit object. **Signature verification object** The response will
+         * include a `verification` object that describes the result of verifying the commit's
+         * signature. The following fields are included in the `verification` object: | Name | Type
+         * | Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates
+         * whether GitHub considers the signature in this commit to be verified. | | `reason` |
          * `string` | The reason for verified value. Possible…
          */
         suspend fun createCommit(
@@ -301,7 +412,7 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             author: dev.octri.showcase.github.methods.Git.GitCreateCommitAuthor? = null,
             committer: dev.octri.showcase.github.methods.Git.GitCreateCommitCommitter? = null,
             signature: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitCommit> {
             return dev.octri.showcase.github.methods.Git.gitCreateCommitWithRawResponse(
                 clientConfig,
@@ -313,85 +424,90 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 author,
                 committer,
                 signature,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a Git commit object. To get the contents of a commit, see "Get a commit." **Signature verification
-         * object** The response will include a `verification` object that describes the result of verifying the
-         * commit's signature. The following fields are included in the `verification` object: | Name | Type |
-         * Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-         * signature in this commit to be verified. | | `reason` |…
+         * Gets a Git commit object. To get the contents of a commit, see "Get a commit."
+         * **Signature verification object** The response will include a `verification` object that
+         * describes the result of verifying the commit's signature. The following fields are
+         * included in the `verification` object: | Name | Type | Description | | ---- | ---- |
+         * ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the signature
+         * in this commit to be verified. | | `reason` |…
          */
         suspend fun getCommit(
             owner: String,
             repo: String,
             commitSha: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitCommit> {
             return dev.octri.showcase.github.methods.Git.gitGetCommitWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 commitSha,
-                options
+                options,
             )
         }
 
         /**
-         * Returns an array of references from your Git database that match the supplied name. The `:ref` in the URL
-         * must be formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't
-         * exist in the repository, but existing refs start with `:ref`, they will be returned as an array. When you use
-         * this endpoint without providing a `:ref`, it will return an array of all the references from your Git
-         * database, including notes and stashes if they exist…
+         * Returns an array of references from your Git database that match the supplied name. The
+         * `:ref` in the URL must be formatted as `heads/<branch name>` for branches and `tags/<tag
+         * name>` for tags. If the `:ref` doesn't exist in the repository, but existing refs start
+         * with `:ref`, they will be returned as an array. When you use this endpoint without
+         * providing a `:ref`, it will return an array of all the references from your Git database,
+         * including notes and stashes if they exist…
          */
         suspend fun listMatchingRefs(
             owner: String,
             repo: String,
             ref: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GitRef>> {
             return dev.octri.showcase.github.methods.Git.gitListMatchingRefsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/<branch
-         * name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't match an existing ref, a `404` is
-         * returned. > !NOTE] > You need to explicitly \[request a pull request to trigger a test merge commit, which
-         * checks the mergeability of pull requests. For more information, see "Checking mergeability of pull requests".
+         * Returns a single reference from your Git database. The `:ref` in the URL must be
+         * formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the
+         * `:ref` doesn't match an existing ref, a `404` is returned. > !NOTE] > You need to
+         * explicitly \[request a pull request to trigger a test merge commit, which checks the
+         * mergeability of pull requests. For more information, see "Checking mergeability of pull
+         * requests".
          */
         suspend fun getRef(
             owner: String,
             repo: String,
             ref: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitRef> {
             return dev.octri.showcase.github.methods.Git.gitGetRefWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a reference for your repository. You are unable to create new references for empty repositories, even
-         * if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+         * Creates a reference for your repository. You are unable to create new references for
+         * empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are
+         * repositories without branches.
          */
         suspend fun createRef(
             owner: String,
             repo: String,
             ref: String,
             sha: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitRef> {
             return dev.octri.showcase.github.methods.Git.gitCreateRefWithRawResponse(
                 clientConfig,
@@ -399,13 +515,13 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 ref,
                 sha,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the provided reference to point to a new SHA. For more information, see "Git References" in the Git
-         * documentation.
+         * Updates the provided reference to point to a new SHA. For more information, see "Git
+         * References" in the Git documentation.
          */
         suspend fun updateRef(
             owner: String,
@@ -413,7 +529,7 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             ref: String,
             sha: String,
             force: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitRef> {
             return dev.octri.showcase.github.methods.Git.gitUpdateRefWithRawResponse(
                 clientConfig,
@@ -422,13 +538,14 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 ref,
                 sha,
                 force,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository and `ref` to
-         * select the reference to remove. The default branch cannot be deleted.
+         * Deletes a Git reference from a repository. Use `owner` and `repo` to identify the
+         * repository and `ref` to select the reference to remove. The default branch cannot be
+         * deleted.
          *
          * Deletes the provided reference.
          */
@@ -436,23 +553,24 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             ref: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Git.gitDeleteRefWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * Note that creating a tag object does not create the reference that makes a tag in Git. If you want to create
-         * an annotated tag in Git, you have to do this call to create the tag object, and then create the
-         * `refs/tags/tag]` reference. If you want to create a lightweight tag, you only have to \[create the tag
-         * reference - this call would be unnecessary. **Signature verification object** The response will include a
-         * `verification` object that describes the result of verifying the…
+         * Note that creating a tag object does not create the reference that makes a tag in Git. If
+         * you want to create an annotated tag in Git, you have to do this call to create the tag
+         * object, and then create the `refs/tags/tag]` reference. If you want to create a
+         * lightweight tag, you only have to \[create the tag reference - this call would be
+         * unnecessary. **Signature verification object** The response will include a `verification`
+         * object that describes the result of verifying the…
          */
         suspend fun createTag(
             owner: String,
@@ -462,7 +580,7 @@ class GitNamespace(private val clientConfig: ClientConfig) {
             `object`: String,
             type: GitCreateTagTypeEnum,
             tagger: dev.octri.showcase.github.methods.Git.GitCreateTagTagger? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitTag> {
             return dev.octri.showcase.github.methods.Git.gitCreateTagWithRawResponse(
                 clientConfig,
@@ -473,49 +591,52 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 `object`,
                 type,
                 tagger,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves metadata for a Git tag in a repository, including its target object and signature-verification
-         * result. Use `tag_sha` to identify the tag and inspect `verification.reason` to understand why GitHub
-         * considers its signature verified or unverified.
+         * Retrieves metadata for a Git tag in a repository, including its target object and
+         * signature-verification result. Use `tag_sha` to identify the tag and inspect
+         * `verification.reason` to understand why GitHub considers its signature verified or
+         * unverified.
          *
-         * **Signature verification object** The response will include a `verification` object that describes the result
-         * of verifying the commit's signature. The following fields are included in the `verification` object: | Name |
-         * Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub
-         * considers the signature in this commit to be verified. | | `reason` | `string` | The reason for verified
-         * value. Possible values and their meanings are…
+         * **Signature verification object** The response will include a `verification` object that
+         * describes the result of verifying the commit's signature. The following fields are
+         * included in the `verification` object: | Name | Type | Description | | ---- | ---- |
+         * ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the signature
+         * in this commit to be verified. | | `reason` | `string` | The reason for verified value.
+         * Possible values and their meanings are…
          */
         suspend fun getTag(
             owner: String,
             repo: String,
             tagSha: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitTag> {
             return dev.octri.showcase.github.methods.Git.gitGetTagWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 tagSha,
-                options
+                options,
             )
         }
 
         /**
-         * The tree creation API accepts nested entries. If you specify both a tree and a nested path modifying that
-         * tree, this endpoint will overwrite the contents of the tree with the new path contents, and create a new tree
-         * structure. If you use this endpoint to add, delete, or modify the file contents in a tree, you will need to
-         * commit the tree and then update a branch to point to the commit. For more information see "Create a commit"
-         * and "Update a reference." Returns an error if…
+         * The tree creation API accepts nested entries. If you specify both a tree and a nested
+         * path modifying that tree, this endpoint will overwrite the contents of the tree with the
+         * new path contents, and create a new tree structure. If you use this endpoint to add,
+         * delete, or modify the file contents in a tree, you will need to commit the tree and then
+         * update a branch to point to the commit. For more information see "Create a commit" and
+         * "Update a reference." Returns an error if…
          */
         suspend fun createTree(
             owner: String,
             repo: String,
             tree: List<dev.octri.showcase.github.methods.Git.GitCreateTreeTreeItem>,
             baseTree: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitTree> {
             return dev.octri.showcase.github.methods.Git.gitCreateTreeWithRawResponse(
                 clientConfig,
@@ -523,23 +644,23 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 tree,
                 baseTree,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is `true` in the
-         * response then the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more
-         * items, use the non-recursive method of fetching trees, and fetch one sub-tree at a time. > \[!NOTE\] > The
-         * limit for the `tree` array is 100,000 entries with a maximum size of 7 MB when using the `recursive`
-         * parameter.
+         * Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is
+         * `true` in the response then the number of items in the `tree` array exceeded our maximum
+         * limit. If you need to fetch more items, use the non-recursive method of fetching trees,
+         * and fetch one sub-tree at a time. > \[!NOTE\] > The limit for the `tree` array is 100,000
+         * entries with a maximum size of 7 MB when using the `recursive` parameter.
          */
         suspend fun getTree(
             owner: String,
             repo: String,
             treeSha: String,
             recursive: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GitTree> {
             return dev.octri.showcase.github.methods.Git.gitGetTreeWithRawResponse(
                 clientConfig,
@@ -547,9 +668,8 @@ class GitNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 treeSha,
                 recursive,
-                options
+                options,
             )
         }
-
     }
 }

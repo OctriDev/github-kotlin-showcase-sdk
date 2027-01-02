@@ -15,24 +15,27 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object OrgsListIssueTypesOperation {
     /**
-     * Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue types for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsListIssueTypes(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueType?> {
         return orgsListIssueTypesWithRawResponse(clientConfig, org, options).data
     }
 
-    /** [orgsListIssueTypes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListIssueTypes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsListIssueTypesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueType?>> {
         return SdkClient.request<List<IssueType?>>(
             SdkClient.RequestSpec(
@@ -41,7 +44,7 @@ internal object OrgsListIssueTypesOperation {
                 config = clientConfig,
                 operationId = "orgsListIssueTypes",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -49,14 +52,14 @@ internal object OrgsListIssueTypesOperation {
 
 internal object OrgsCreateIssueTypeOperation {
     /**
-     * Create a new issue type for an organization. You can find out more about issue types in Managing issue types in
-     * an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Create a new issue type for an organization. You can find out more about issue types in
+     * Managing issue types in an organization. To use this endpoint, the authenticated user must be
+     * an administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name Name of the issue type.
-     * @param isEnabled Whether or not the issue type is enabled at the organization
-     *   level.
+     * @param isEnabled Whether or not the issue type is enabled at the organization level.
      * @param description Description of the issue type.
      * @param color Color for the issue type.
      */
@@ -67,12 +70,24 @@ internal object OrgsCreateIssueTypeOperation {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationCreateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueType {
-        return orgsCreateIssueTypeWithRawResponse(clientConfig, org, name, isEnabled, description, color, options).data
+        return orgsCreateIssueTypeWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                isEnabled,
+                description,
+                color,
+                options,
+            )
+            .data
     }
 
-    /** [orgsCreateIssueType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCreateIssueType], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsCreateIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -80,22 +95,27 @@ internal object OrgsCreateIssueTypeOperation {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationCreateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueType> {
         return SdkClient.request<IssueType>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/issue-types",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "is_enabled" to isEnabled,
-                    "description" to SdkClient.omitIfNull(description),
-                    "color" to SdkClient.omitIfNull(color)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "is_enabled" to isEnabled,
+                        "description" to SdkClient.omitIfNull(description),
+                        "color" to SdkClient.omitIfNull(color),
+                    ),
                 operationId = "orgsCreateIssueType",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -103,15 +123,15 @@ internal object OrgsCreateIssueTypeOperation {
 
 internal object OrgsUpdateIssueTypeOperation {
     /**
-     * Updates an issue type for an organization. You can find out more about issue types in Managing issue types in an
-     * organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue type for an organization. You can find out more about issue types in
+     * Managing issue types in an organization. To use this endpoint, the authenticated user must be
+     * an administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param issueTypeId The unique identifier of the issue type.
      * @param name Name of the issue type.
-     * @param isEnabled Whether or not the issue type is enabled at the organization
-     *   level.
+     * @param isEnabled Whether or not the issue type is enabled at the organization level.
      * @param description Description of the issue type.
      * @param color Color for the issue type.
      */
@@ -123,21 +143,25 @@ internal object OrgsUpdateIssueTypeOperation {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationUpdateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueType {
         return orgsUpdateIssueTypeWithRawResponse(
-            clientConfig,
-            org,
-            issueTypeId,
-            name,
-            isEnabled,
-            description,
-            color,
-            options
-        ).data
+                clientConfig,
+                org,
+                issueTypeId,
+                name,
+                isEnabled,
+                description,
+                color,
+                options,
+            )
+            .data
     }
 
-    /** [orgsUpdateIssueType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUpdateIssueType], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsUpdateIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -146,7 +170,7 @@ internal object OrgsUpdateIssueTypeOperation {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationUpdateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueType> {
         return SdkClient.request<IssueType>(
             SdkClient.RequestSpec(
@@ -154,15 +178,20 @@ internal object OrgsUpdateIssueTypeOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/issue-types" +
                     "/${SdkClient.encodePathSegment(issueTypeId, name = "issue_type_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "is_enabled" to isEnabled,
-                    "description" to SdkClient.omitIfNull(description),
-                    "color" to SdkClient.omitIfNull(color)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "is_enabled" to isEnabled,
+                        "description" to SdkClient.omitIfNull(description),
+                        "color" to SdkClient.omitIfNull(color),
+                    ),
                 operationId = "orgsUpdateIssueType",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -170,9 +199,10 @@ internal object OrgsUpdateIssueTypeOperation {
 
 internal object OrgsDeleteIssueTypeOperation {
     /**
-     * Deletes an issue type for an organization. You can find out more about issue types in Managing issue types in an
-     * organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
-     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue type for an organization. You can find out more about issue types in
+     * Managing issue types in an organization. To use this endpoint, the authenticated user must be
+     * an administrator for the organization. OAuth app tokens and personal access tokens (classic)
+     * need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param issueTypeId The unique identifier of the issue type.
@@ -181,17 +211,20 @@ internal object OrgsDeleteIssueTypeOperation {
         clientConfig: ClientConfig,
         org: String,
         issueTypeId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsDeleteIssueTypeWithRawResponse(clientConfig, org, issueTypeId, options).data
     }
 
-    /** [orgsDeleteIssueType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsDeleteIssueType], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsDeleteIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         issueTypeId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -202,7 +235,11 @@ internal object OrgsDeleteIssueTypeOperation {
                 operationId = "orgsDeleteIssueType",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

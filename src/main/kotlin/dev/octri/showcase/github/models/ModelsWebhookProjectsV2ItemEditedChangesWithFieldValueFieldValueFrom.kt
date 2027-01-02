@@ -16,98 +16,96 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-/**
- * An iteration setting for an iteration field
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An iteration setting for an iteration field */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsV2IterationSetting(
-    /**
-     * The unique identifier of the iteration setting.
-     */
+    /** The unique identifier of the iteration setting. */
     val id: String,
-    /**
-     * The iteration title.
-     */
+    /** The iteration title. */
     val title: String,
-    /**
-     * The iteration title, rendered as HTML.
-     */
+    /** The iteration title, rendered as HTML. */
     @JsonProperty("title_html") val titleHtml: String? = null,
-    /**
-     * The duration of the iteration in days.
-     */
+    /** The duration of the iteration in days. */
     val duration: Double? = null,
-    /**
-     * The start date of the iteration.
-     */
+    /** The start date of the iteration. */
     @JsonProperty("start_date") val startDate: String? = null,
-    /**
-     * Whether the iteration has been completed.
-     */
-    val completed: Boolean? = null
-) : SdkResource(),
-WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom,
-WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+    /** Whether the iteration has been completed. */
+    val completed: Boolean? = null,
+) :
+    SdkResource(),
+    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom,
+    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
 
-/**
- * An option for a single select field
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An option for a single select field */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ProjectsV2SingleSelectOption(
-    /**
-     * The unique identifier of the option.
-     */
+    /** The unique identifier of the option. */
     val id: String,
-    /**
-     * The display name of the option.
-     */
+    /** The display name of the option. */
     val name: String,
-    /**
-     * The color associated with the option.
-     */
+    /** The color associated with the option. */
     val color: String? = null,
-    /**
-     * A short description of the option.
-     */
-    val description: String? = null
-) : SdkResource(),
-WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom,
-WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+    /** A short description of the option. */
+    val description: String? = null,
+) :
+    SdkResource(),
+    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom,
+    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
 
-@JsonDeserialize(using = WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom.Deserializer::class)
+@JsonDeserialize(
+    using = WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom.Deserializer::class
+)
 sealed interface WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom>() {
+    class Deserializer :
+        JsonDeserializer<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom>> = listOf(
-                ProjectsV2SingleSelectOption::class.java,
-                ProjectsV2IterationSetting::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes:
+                List<Class<out WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom>> =
+                listOf(
+                    ProjectsV2SingleSelectOption::class.java,
+                    ProjectsV2IterationSetting::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom::class.java,
-                    "no WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom::class.java,
+                        "no WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom
 
     companion object {
-        fun of(value: String): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom = StringValue(value)
-        fun of(value: Long): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom = LongValue(value)
+        fun of(value: String): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom =
+            StringValue(value)
+
+        fun of(value: Long): WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom =
+            LongValue(value)
     }
 }

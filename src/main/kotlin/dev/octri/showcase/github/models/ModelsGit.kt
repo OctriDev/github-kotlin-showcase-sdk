@@ -12,9 +12,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Blob
- */
+/** Blob */
 data class Blob(
     val content: String,
     val encoding: String,
@@ -22,60 +20,40 @@ data class Blob(
     val sha: String,
     @get:JsonInclude val size: Long?,
     @JsonProperty("node_id") val nodeId: String,
-    @JsonProperty("highlighted_content") val highlightedContent: String? = null
+    @JsonProperty("highlighted_content") val highlightedContent: String? = null,
 ) : SdkResource()
 
-/**
- * Identifying information for the git-user
- */
+/** Identifying information for the git-user */
 data class GitCommitAuthor(
-    /**
-     * Timestamp of the commit
-     */
+    /** Timestamp of the commit */
     val date: OffsetDateTime,
-    /**
-     * Git email address of the user
-     */
+    /** Git email address of the user */
     val email: String,
-    /**
-     * Name of the git user
-     */
-    val name: String
+    /** Name of the git user */
+    val name: String,
 ) : SdkResource()
 
-/**
- * Identifying information for the git-user
- */
+/** Identifying information for the git-user */
 data class GitCommitCommitter(
-    /**
-     * Timestamp of the commit
-     */
+    /** Timestamp of the commit */
     val date: OffsetDateTime,
-    /**
-     * Git email address of the user
-     */
+    /** Git email address of the user */
     val email: String,
-    /**
-     * Name of the git user
-     */
-    val name: String
+    /** Name of the git user */
+    val name: String,
 ) : SdkResource()
 
 data class GitCommitTree(
-    /**
-     * SHA for the commit
-     */
+    /** SHA for the commit */
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class GitCommitParentsItem(
-    /**
-     * SHA for the commit
-     */
+    /** SHA for the commit */
     val sha: String,
     val url: String,
-    @JsonProperty("html_url") val htmlUrl: String
+    @JsonProperty("html_url") val htmlUrl: String,
 ) : SdkResource()
 
 data class GitCommitVerification(
@@ -83,96 +61,74 @@ data class GitCommitVerification(
     val reason: String,
     @get:JsonInclude val signature: String?,
     @get:JsonInclude val payload: String?,
-    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?
+    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?,
 ) : SdkResource()
 
-/**
- * Low-level Git commit operations within a repository
- */
+/** Low-level Git commit operations within a repository */
 data class GitCommit(
-    /**
-     * SHA for the commit
-     */
+    /** SHA for the commit */
     val sha: String,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * Identifying information for the git-user
-     */
+    /** Identifying information for the git-user */
     val author: GitCommitAuthor,
-    /**
-     * Identifying information for the git-user
-     */
+    /** Identifying information for the git-user */
     val committer: GitCommitCommitter,
-    /**
-     * Message describing the purpose of the commit
-     */
+    /** Message describing the purpose of the commit */
     val message: String,
     val tree: GitCommitTree,
     val parents: List<GitCommitParentsItem>,
     val verification: GitCommitVerification,
-    @JsonProperty("html_url") val htmlUrl: String
+    @JsonProperty("html_url") val htmlUrl: String,
 ) : SdkResource()
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ValidationError::class),
-    JsonSubTypes.Type(value = RepositoryRuleViolationError::class)
+    JsonSubTypes.Type(value = RepositoryRuleViolationError::class),
 )
 sealed interface GitCreateBlobUnprocessableEntityError : dev.octri.showcase.github.ErrorBody
 
 data class GitRefObject(
     val type: String,
-    /**
-     * SHA for the reference
-     */
+    /** SHA for the reference */
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Git references within a repository
- */
+/** Git references within a repository */
 data class GitRef(
     val ref: String,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    @JsonProperty("object") val `object`: GitRefObject
+    @JsonProperty("object") val `object`: GitRefObject,
 ) : SdkResource()
 
 data class GitTagTagger(
     val date: String,
     val email: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class GitTagObject(
     val sha: String,
     val type: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * Metadata for a Git tag
- */
+/** Metadata for a Git tag */
 data class GitTag(
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Name of the tag
-     */
+    /** Name of the tag */
     val tag: String,
     val sha: String,
-    /**
-     * URL for the tag
-     */
+    /** URL for the tag */
     val url: String,
-    /**
-     * Message describing the purpose of the tag
-     */
+    /** Message describing the purpose of the tag */
     val message: String,
     val tagger: GitTagTagger,
     @JsonProperty("object") val `object`: GitTagObject,
-    val verification: Verification? = null
+    val verification: Verification? = null,
 ) : SdkResource()
 
 data class GitTreeTreeItem(
@@ -181,65 +137,64 @@ data class GitTreeTreeItem(
     val type: String,
     val sha: String,
     val size: Long? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The hierarchy between files in a Git repository.
- */
+/** The hierarchy between files in a Git repository. */
 data class GitTree(
     val sha: String,
     val truncated: Boolean,
-    /**
-     * Objects specifying a tree structure
-     */
+    /** Objects specifying a tree structure */
     val tree: List<GitTreeTreeItem>,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class GitUser(
     val name: String? = null,
     val email: String? = null,
-    val date: OffsetDateTime? = null
+    val date: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem(
     /**
-     * The ID of the push protection bypass placeholder. This value is returned on any push protected routes.
+     * The ID of the push protection bypass placeholder. This value is returned on any push
+     * protected routes.
      */
-    @JsonProperty("placeholder_id") val placeholderId: SecretScanningPushProtectionBypassPlaceholderId? = null,
-    @JsonProperty("token_type") val tokenType: String? = null
+    @JsonProperty("placeholder_id")
+    val placeholderId: SecretScanningPushProtectionBypassPlaceholderId? = null,
+    @JsonProperty("token_type") val tokenType: String? = null,
 ) : SdkResource()
 
 data class RepositoryRuleViolationErrorMetadataSecretScanning(
     @JsonProperty("bypass_placeholders")
-    val bypassPlaceholders: List<RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem>? = null
+    val bypassPlaceholders:
+        List<RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem>? =
+        null
 ) : SdkResource()
 
 data class RepositoryRuleViolationErrorMetadata(
-    @JsonProperty("secret_scanning") val secretScanning: RepositoryRuleViolationErrorMetadataSecretScanning? = null
+    @JsonProperty("secret_scanning")
+    val secretScanning: RepositoryRuleViolationErrorMetadataSecretScanning? = null
 ) : SdkResource()
 
-/**
- * Repository rule violation was detected
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Repository rule violation was detected */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleViolationError(
     val message: String? = null,
     @JsonProperty("documentation_url") val documentationUrl: String? = null,
     val status: String? = null,
-    val metadata: RepositoryRuleViolationErrorMetadata? = null
-) : SdkResource(), ReposCreateOrUpdateFileContentsConflictError, GitCreateBlobUnprocessableEntityError
+    val metadata: RepositoryRuleViolationErrorMetadata? = null,
+) :
+    SdkResource(),
+    ReposCreateOrUpdateFileContentsConflictError,
+    GitCreateBlobUnprocessableEntityError
 
-/**
- * Short Blob
- */
+/** Short Blob */
 data class ShortBlob(
     val url: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class ValidationErrorErrorsItem(
@@ -248,18 +203,18 @@ data class ValidationErrorErrorsItem(
     @JsonProperty("field") val `field`: String? = null,
     val message: String? = null,
     val index: Long? = null,
-    val value: ValidationErrorErrorsItemValue? = null
+    val value: ValidationErrorErrorsItemValue? = null,
 ) : SdkResource()
 
-/**
- * Validation Error
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Validation Error */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ValidationError(
     val message: String,
     @JsonProperty("documentation_url") val documentationUrl: String,
-    val errors: List<ValidationErrorErrorsItem>? = null
-) : SdkResource(),
-OrgsUpdateUnprocessableEntityError,
-GitCreateBlobUnprocessableEntityError,
-dev.octri.showcase.github.ErrorBody
+    val errors: List<ValidationErrorErrorsItem>? = null,
+) :
+    SdkResource(),
+    OrgsUpdateUnprocessableEntityError,
+    GitCreateBlobUnprocessableEntityError,
+    dev.octri.showcase.github.ErrorBody

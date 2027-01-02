@@ -13,108 +13,149 @@ import kotlinx.coroutines.flow.Flow
 
 class GistsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+     * public gists:
      */
     suspend fun list(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
-        return dev.octri.showcase.github.methods.Gists.gistsList(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsList(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+     * public gists:
      */
     fun listPaginated(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BaseGist> {
-        return dev.octri.showcase.github.methods.Gists.gistsListPaginated(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListPaginated(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+     * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+     * public gists:
      */
     fun listPages(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<BaseGist>, BaseGist>> {
-        return dev.octri.showcase.github.methods.Gists.gistsListPages(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListPages(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
-     * defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
+     * Creates a new gist containing one or more files. Supply file names and their `content` in
+     * `files`; `public` defaults to false when omitted. Avoid names that match Gist’s automatic
+     * `gistfile` numbering pattern.
      *
-     * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files "gistfile" with a
-     * numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
+     * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files
+     * "gistfile" with a numerical suffix. This is the format of the automatic naming scheme that
+     * Gist uses internally.
      */
     suspend fun create(
         files: Map<String, Map<String, Any>>,
         description: String? = null,
         public: GistsCreateBodyPublic? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistSimple {
-        return dev.octri.showcase.github.methods.Gists.gistsCreate(clientConfig, files, description, public, options)
+        return dev.octri.showcase.github.methods.Gists.gistsCreate(
+            clientConfig,
+            files,
+            description,
+            public,
+            options,
+        )
     }
 
     /**
-     * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can fetch
-     * up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per
-     * page.
+     * List public gists sorted by most recently updated to least recently updated. Note: With
+     * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+     * gists per page or 30 pages with 100 gists per page.
      */
     suspend fun listPublic(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
-        return dev.octri.showcase.github.methods.Gists.gistsListPublic(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListPublic(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can fetch
-     * up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per
-     * page.
+     * List public gists sorted by most recently updated to least recently updated. Note: With
+     * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+     * gists per page or 30 pages with 100 gists per page.
      */
     fun listPublicPaginated(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BaseGist> {
         return dev.octri.showcase.github.methods.Gists.gistsListPublicPaginated(
             clientConfig,
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can fetch
-     * up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per
-     * page.
+     * List public gists sorted by most recently updated to least recently updated. Note: With
+     * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+     * gists per page or 30 pages with 100 gists per page.
      */
     fun listPublicPages(
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<BaseGist>, BaseGist>> {
-        return dev.octri.showcase.github.methods.Gists.gistsListPublicPages(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListPublicPages(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-     * with `per_page` to paginate the results.
+     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+     * timestamp and `page` with `per_page` to paginate the results.
      *
      * List the authenticated user's starred gists:
      */
@@ -122,14 +163,20 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
-        return dev.octri.showcase.github.methods.Gists.gistsListStarred(clientConfig, since, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListStarred(
+            clientConfig,
+            since,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-     * with `per_page` to paginate the results.
+     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+     * timestamp and `page` with `per_page` to paginate the results.
      *
      * List the authenticated user's starred gists:
      */
@@ -137,20 +184,20 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BaseGist> {
         return dev.octri.showcase.github.methods.Gists.gistsListStarredPaginated(
             clientConfig,
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-     * with `per_page` to paginate the results.
+     * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+     * timestamp and `page` with `per_page` to paginate the results.
      *
      * List the authenticated user's starred gists:
      */
@@ -158,291 +205,366 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<BaseGist>, BaseGist>> {
         return dev.octri.showcase.github.methods.Gists.gistsListStarredPages(
             clientConfig,
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specified gist. This endpoint supports the following custom media types. For more information, see "Media
-     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-     * any specific media type.
+     * Gets a specified gist. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
     suspend fun get(gistId: String, options: RequestOptions? = null): GistSimple {
         return dev.octri.showcase.github.methods.Gists.gistsGet(clientConfig, gistId, options)
     }
 
     /**
-     * Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
-     * version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description` or
-     * `files` is required. This endpoint supports the following custom media types. For more information, see "Media
-     * types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-     * any specific media type.
+     * Allows you to update a gist's description and to update, delete, or rename gist files. Files
+     * from the previous version of the gist that aren't explicitly changed during an edit are
+     * unchanged. At least one of `description` or `files` is required. This endpoint supports the
+     * following custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
+     * do not pass any specific media type.
      */
     suspend fun update(
         gistId: String,
         description: String? = null,
         files: Map<String, Map<String, Any>?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistSimple {
-        return dev.octri.showcase.github.methods.Gists.gistsUpdate(clientConfig, gistId, description, files, options)
+        return dev.octri.showcase.github.methods.Gists.gistsUpdate(
+            clientConfig,
+            gistId,
+            description,
+            files,
+            options,
+        )
     }
 
     /**
-     * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no response
-     * body when deletion completes.
+     * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation
+     * returns no response body when deletion completes.
      */
     suspend fun delete(gistId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.github.methods.Gists.gistsDelete(clientConfig, gistId, options)
     }
 
     /**
-     * Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Lists the comments on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
     suspend fun listComments(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistComment> {
-        return dev.octri.showcase.github.methods.Gists.gistsListComments(clientConfig, gistId, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListComments(
+            clientConfig,
+            gistId,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Lists the comments on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
     fun listCommentsPaginated(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistComment> {
         return dev.octri.showcase.github.methods.Gists.gistsListCommentsPaginated(
             clientConfig,
             gistId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Lists the comments on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
     fun listCommentsPages(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<GistComment>, GistComment>> {
         return dev.octri.showcase.github.methods.Gists.gistsListCommentsPages(
             clientConfig,
             gistId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Creates a comment on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
-    suspend fun createComment(gistId: String, body: String, options: RequestOptions? = null): GistComment {
-        return dev.octri.showcase.github.methods.Gists.gistsCreateComment(clientConfig, gistId, body, options)
+    suspend fun createComment(
+        gistId: String,
+        body: String,
+        options: RequestOptions? = null,
+    ): GistComment {
+        return dev.octri.showcase.github.methods.Gists.gistsCreateComment(
+            clientConfig,
+            gistId,
+            body,
+            options,
+        )
     }
 
     /**
-     * Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Gets a comment on a gist. This endpoint supports the following custom media types. For more
+     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
-    suspend fun getComment(gistId: String, commentId: Long, options: RequestOptions? = null): GistComment {
-        return dev.octri.showcase.github.methods.Gists.gistsGetComment(clientConfig, gistId, commentId, options)
+    suspend fun getComment(
+        gistId: String,
+        commentId: Long,
+        options: RequestOptions? = null,
+    ): GistComment {
+        return dev.octri.showcase.github.methods.Gists.gistsGetComment(
+            clientConfig,
+            gistId,
+            commentId,
+            options,
+        )
     }
 
     /**
-     * Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-     * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
-     * not pass any specific media type.
+     * Updates a comment on a gist. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
     suspend fun updateComment(
         gistId: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GistComment {
         return dev.octri.showcase.github.methods.Gists.gistsUpdateComment(
             clientConfig,
             gistId,
             commentId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
-     * operation returns no content when the comment is deleted.
+     * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the
+     * gist-comment pair; the operation returns no content when the comment is deleted.
      */
-    suspend fun deleteComment(gistId: String, commentId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Gists.gistsDeleteComment(clientConfig, gistId, commentId, options)
+    suspend fun deleteComment(
+        gistId: String,
+        commentId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Gists.gistsDeleteComment(
+            clientConfig,
+            gistId,
+            commentId,
+            options,
+        )
     }
 
     /**
-     * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists commits in a gist, including each commit's version, author, timestamp, and change
+     * counts. Use `page` and `per_page` to paginate the results.
      */
     suspend fun listCommits(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistCommit> {
-        return dev.octri.showcase.github.methods.Gists.gistsListCommits(clientConfig, gistId, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListCommits(
+            clientConfig,
+            gistId,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists commits in a gist, including each commit's version, author, timestamp, and change
+     * counts. Use `page` and `per_page` to paginate the results.
      */
     fun listCommitsPaginated(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistCommit> {
         return dev.octri.showcase.github.methods.Gists.gistsListCommitsPaginated(
             clientConfig,
             gistId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists commits in a gist, including each commit's version, author, timestamp, and change
+     * counts. Use `page` and `per_page` to paginate the results.
      */
     fun listCommitsPages(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<GistCommit>, GistCommit>> {
         return dev.octri.showcase.github.methods.Gists.gistsListCommitsPages(
             clientConfig,
             gistId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+     * paginate the results.
      */
     suspend fun listForks(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GistSimple> {
-        return dev.octri.showcase.github.methods.Gists.gistsListForks(clientConfig, gistId, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListForks(
+            clientConfig,
+            gistId,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+     * paginate the results.
      */
     fun listForksPaginated(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GistSimple> {
         return dev.octri.showcase.github.methods.Gists.gistsListForksPaginated(
             clientConfig,
             gistId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+     * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+     * paginate the results.
      */
     fun listForksPages(
         gistId: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<GistSimple>, GistSimple>> {
-        return dev.octri.showcase.github.methods.Gists.gistsListForksPages(clientConfig, gistId, perPage, page, options)
+        return dev.octri.showcase.github.methods.Gists.gistsListForksPages(
+            clientConfig,
+            gistId,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
-     * response contains the created fork.
+     * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the
+     * gist to fork; the response contains the created fork.
      */
     suspend fun fork(gistId: String, options: RequestOptions? = null): BaseGist {
         return dev.octri.showcase.github.methods.Gists.gistsFork(clientConfig, gistId, options)
     }
 
     /**
-     * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
-     * indicates that it is starred.
+     * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist;
+     * a 204 response indicates that it is starred.
      */
     suspend fun checkIsStarred(gistId: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Gists.gistsCheckIsStarred(clientConfig, gistId, options)
+        return dev.octri.showcase.github.methods.Gists.gistsCheckIsStarred(
+            clientConfig,
+            gistId,
+            options,
+        )
     }
 
     /**
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "HTTP method."
+     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For
+     * more information, see "HTTP method."
      */
     suspend fun star(gistId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.github.methods.Gists.gistsStar(clientConfig, gistId, options)
     }
 
     /**
-     * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
-     * remove; the operation returns no content.
+     * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist
+     * whose star you want to remove; the operation returns no content.
      */
     suspend fun unstar(gistId: String, options: RequestOptions? = null): Unit {
         return dev.octri.showcase.github.methods.Gists.gistsUnstar(clientConfig, gistId, options)
     }
 
     /**
-     * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
-     * `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify
-     * a media type.
+     * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and
+     * revision; the `application/vnd.github.raw+json` media type returns the raw Markdown and is
+     * the default when you do not specify a media type.
      *
-     * Gets a specified gist revision. This endpoint supports the following custom media types. For more information,
-     * see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
-     * do not pass any specific media type.
+     * Gets a specified gist revision. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * markdown. This is the default if you do not pass any specific media type.
      */
-    suspend fun getRevision(gistId: String, sha: String, options: RequestOptions? = null): GistSimple {
-        return dev.octri.showcase.github.methods.Gists.gistsGetRevision(clientConfig, gistId, sha, options)
+    suspend fun getRevision(
+        gistId: String,
+        sha: String,
+        options: RequestOptions? = null,
+    ): GistSimple {
+        return dev.octri.showcase.github.methods.Gists.gistsGetRevision(
+            clientConfig,
+            gistId,
+            sha,
+            options,
+        )
     }
 
     /**
-     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-     * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and
+     * use `page` and `per_page` to paginate the results. `per_page` accepts up to 100 results per
+     * page.
      *
      * Lists public gists for the specified user:
      */
@@ -451,7 +573,7 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BaseGist> {
         return dev.octri.showcase.github.methods.Gists.gistsListForUser(
             clientConfig,
@@ -459,13 +581,14 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-     * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and
+     * use `page` and `per_page` to paginate the results. `per_page` accepts up to 100 results per
+     * page.
      *
      * Lists public gists for the specified user:
      */
@@ -474,7 +597,7 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BaseGist> {
         return dev.octri.showcase.github.methods.Gists.gistsListForUserPaginated(
             clientConfig,
@@ -482,13 +605,14 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-     * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+     * Lists public gists for the specified user. Use `since` to filter by last-updated time, and
+     * use `page` and `per_page` to paginate the results. `per_page` accepts up to 100 results per
+     * page.
      *
      * Lists public gists for the specified user:
      */
@@ -497,7 +621,7 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<BaseGist>, BaseGist>> {
         return dev.octri.showcase.github.methods.Gists.gistsListForUserPages(
             clientConfig,
@@ -505,78 +629,86 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
             since,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [GistsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [GistsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+         * Lists the authenticated user's gists or if called anonymously, this endpoint returns all
+         * public gists:
          */
         suspend fun list(
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<BaseGist>> {
             return dev.octri.showcase.github.methods.Gists.gistsListWithRawResponse(
                 clientConfig,
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
-         * defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
+         * Creates a new gist containing one or more files. Supply file names and their `content` in
+         * `files`; `public` defaults to false when omitted. Avoid names that match Gist’s automatic
+         * `gistfile` numbering pattern.
          *
-         * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files "gistfile" with a
-         * numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
+         * Allows you to add a new gist with one or more files. > \[!NOTE\] > Don't name your files
+         * "gistfile" with a numerical suffix. This is the format of the automatic naming scheme
+         * that Gist uses internally.
          */
         suspend fun create(
             files: Map<String, Map<String, Any>>,
             description: String? = null,
             public: GistsCreateBodyPublic? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GistSimple> {
             return dev.octri.showcase.github.methods.Gists.gistsCreateWithRawResponse(
                 clientConfig,
                 files,
                 description,
                 public,
-                options
+                options,
             )
         }
 
         /**
-         * List public gists sorted by most recently updated to least recently updated. Note: With pagination, you can
-         * fetch up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100
-         * gists per page.
+         * List public gists sorted by most recently updated to least recently updated. Note: With
+         * pagination, you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30
+         * gists per page or 30 pages with 100 gists per page.
          */
         suspend fun listPublic(
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<BaseGist>> {
             return dev.octri.showcase.github.methods.Gists.gistsListPublicWithRawResponse(
                 clientConfig,
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
-         * with `per_page` to paginate the results.
+         * Lists gists starred by the authenticated user. Use `since` to filter by the last-updated
+         * timestamp and `page` with `per_page` to paginate the results.
          *
          * List the authenticated user's starred gists:
          */
@@ -584,239 +716,273 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<BaseGist>> {
             return dev.octri.showcase.github.methods.Gists.gistsListStarredWithRawResponse(
                 clientConfig,
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a specified gist. This endpoint supports the following custom media types. For more information, see
-         * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
-         * do not pass any specific media type.
+         * Gets a specified gist. This endpoint supports the following custom media types. For more
+         * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+         * markdown. This is the default if you do not pass any specific media type.
          */
         suspend fun get(gistId: String, options: RequestOptions? = null): SdkResponse<GistSimple> {
-            return dev.octri.showcase.github.methods.Gists.gistsGetWithRawResponse(clientConfig, gistId, options)
+            return dev.octri.showcase.github.methods.Gists.gistsGetWithRawResponse(
+                clientConfig,
+                gistId,
+                options,
+            )
         }
 
         /**
-         * Allows you to update a gist's description and to update, delete, or rename gist files. Files from the
-         * previous version of the gist that aren't explicitly changed during an edit are unchanged. At least one of
-         * `description` or `files` is required. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is
-         * the default if you do not pass any specific media type.
+         * Allows you to update a gist's description and to update, delete, or rename gist files.
+         * Files from the previous version of the gist that aren't explicitly changed during an edit
+         * are unchanged. At least one of `description` or `files` is required. This endpoint
+         * supports the following custom media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if
+         * you do not pass any specific media type.
          */
         suspend fun update(
             gistId: String,
             description: String? = null,
             files: Map<String, Map<String, Any>?>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GistSimple> {
             return dev.octri.showcase.github.methods.Gists.gistsUpdateWithRawResponse(
                 clientConfig,
                 gistId,
                 description,
                 files,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no
-         * response body when deletion completes.
+         * Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the
+         * operation returns no response body when deletion completes.
          */
         suspend fun delete(gistId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Gists.gistsDeleteWithRawResponse(clientConfig, gistId, options)
+            return dev.octri.showcase.github.methods.Gists.gistsDeleteWithRawResponse(
+                clientConfig,
+                gistId,
+                options,
+            )
         }
 
         /**
-         * Lists the comments on a gist. This endpoint supports the following custom media types. For more information,
-         * see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if
-         * you do not pass any specific media type.
+         * Lists the comments on a gist. This endpoint supports the following custom media types.
+         * For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns
+         * the raw markdown. This is the default if you do not pass any specific media type.
          */
         suspend fun listComments(
             gistId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GistComment>> {
             return dev.octri.showcase.github.methods.Gists.gistsListCommentsWithRawResponse(
                 clientConfig,
                 gistId,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a comment on a gist. This endpoint supports the following custom media types. For more information,
-         * see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if
-         * you do not pass any specific media type.
+         * Creates a comment on a gist. This endpoint supports the following custom media types. For
+         * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
+         * raw markdown. This is the default if you do not pass any specific media type.
          */
         suspend fun createComment(
             gistId: String,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GistComment> {
             return dev.octri.showcase.github.methods.Gists.gistsCreateCommentWithRawResponse(
                 clientConfig,
                 gistId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
-         * "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
-         * do not pass any specific media type.
+         * Gets a comment on a gist. This endpoint supports the following custom media types. For
+         * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
+         * raw markdown. This is the default if you do not pass any specific media type.
          */
         suspend fun getComment(
             gistId: String,
             commentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GistComment> {
             return dev.octri.showcase.github.methods.Gists.gistsGetCommentWithRawResponse(
                 clientConfig,
                 gistId,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a comment on a gist. This endpoint supports the following custom media types. For more information,
-         * see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if
-         * you do not pass any specific media type.
+         * Updates a comment on a gist. This endpoint supports the following custom media types. For
+         * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the
+         * raw markdown. This is the default if you do not pass any specific media type.
          */
         suspend fun updateComment(
             gistId: String,
             commentId: Long,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GistComment> {
             return dev.octri.showcase.github.methods.Gists.gistsUpdateCommentWithRawResponse(
                 clientConfig,
                 gistId,
                 commentId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
-         * operation returns no content when the comment is deleted.
+         * Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the
+         * gist-comment pair; the operation returns no content when the comment is deleted.
          */
-        suspend fun deleteComment(gistId: String, commentId: Long, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deleteComment(
+            gistId: String,
+            commentId: Long,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Gists.gistsDeleteCommentWithRawResponse(
                 clientConfig,
                 gistId,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page`
-         * and `per_page` to paginate the results.
+         * Lists commits in a gist, including each commit's version, author, timestamp, and change
+         * counts. Use `page` and `per_page` to paginate the results.
          */
         suspend fun listCommits(
             gistId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GistCommit>> {
             return dev.octri.showcase.github.methods.Gists.gistsListCommitsWithRawResponse(
                 clientConfig,
                 gistId,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+         * Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to
+         * paginate the results.
          */
         suspend fun listForks(
             gistId: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<GistSimple>> {
             return dev.octri.showcase.github.methods.Gists.gistsListForksWithRawResponse(
                 clientConfig,
                 gistId,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork;
-         * the response contains the created fork.
+         * Creates a fork of a gist for the authenticated user. Supply the gist identifier to select
+         * the gist to fork; the response contains the created fork.
          */
         suspend fun fork(gistId: String, options: RequestOptions? = null): SdkResponse<BaseGist> {
-            return dev.octri.showcase.github.methods.Gists.gistsForkWithRawResponse(clientConfig, gistId, options)
+            return dev.octri.showcase.github.methods.Gists.gistsForkWithRawResponse(
+                clientConfig,
+                gistId,
+                options,
+            )
         }
 
         /**
-         * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
-         * indicates that it is starred.
+         * Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the
+         * gist; a 204 response indicates that it is starred.
          */
-        suspend fun checkIsStarred(gistId: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun checkIsStarred(
+            gistId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Gists.gistsCheckIsStarredWithRawResponse(
                 clientConfig,
                 gistId,
-                options
+                options,
             )
         }
 
         /**
-         * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more
-         * information, see "HTTP method."
+         * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint.
+         * For more information, see "HTTP method."
          */
         suspend fun star(gistId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Gists.gistsStarWithRawResponse(clientConfig, gistId, options)
+            return dev.octri.showcase.github.methods.Gists.gistsStarWithRawResponse(
+                clientConfig,
+                gistId,
+                options,
+            )
         }
 
         /**
-         * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want
-         * to remove; the operation returns no content.
+         * Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist
+         * whose star you want to remove; the operation returns no content.
          */
         suspend fun unstar(gistId: String, options: RequestOptions? = null): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Gists.gistsUnstarWithRawResponse(clientConfig, gistId, options)
+            return dev.octri.showcase.github.methods.Gists.gistsUnstarWithRawResponse(
+                clientConfig,
+                gistId,
+                options,
+            )
         }
 
         /**
-         * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
-         * `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not
-         * specify a media type.
+         * Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist
+         * and revision; the `application/vnd.github.raw+json` media type returns the raw Markdown
+         * and is the default when you do not specify a media type.
          *
-         * Gets a specified gist revision. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is
-         * the default if you do not pass any specific media type.
+         * Gets a specified gist revision. This endpoint supports the following custom media types.
+         * For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns
+         * the raw markdown. This is the default if you do not pass any specific media type.
          */
-        suspend fun getRevision(gistId: String, sha: String, options: RequestOptions? = null): SdkResponse<GistSimple> {
+        suspend fun getRevision(
+            gistId: String,
+            sha: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<GistSimple> {
             return dev.octri.showcase.github.methods.Gists.gistsGetRevisionWithRawResponse(
                 clientConfig,
                 gistId,
                 sha,
-                options
+                options,
             )
         }
 
         /**
-         * Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
-         * `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+         * Lists public gists for the specified user. Use `since` to filter by last-updated time,
+         * and use `page` and `per_page` to paginate the results. `per_page` accepts up to 100
+         * results per page.
          *
          * Lists public gists for the specified user:
          */
@@ -825,7 +991,7 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
             since: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<BaseGist>> {
             return dev.octri.showcase.github.methods.Gists.gistsListForUserWithRawResponse(
                 clientConfig,
@@ -833,9 +999,8 @@ class GistsNamespace(private val clientConfig: ClientConfig) {
                 since,
                 perPage,
                 page,
-                options
+                options,
             )
         }
-
     }
 }

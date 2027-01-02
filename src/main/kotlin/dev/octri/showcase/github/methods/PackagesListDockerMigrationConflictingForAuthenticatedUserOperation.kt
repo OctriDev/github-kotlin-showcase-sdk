@@ -11,27 +11,28 @@ import dev.octri.showcase.github.models.Package
 
 internal object PackagesListDockerMigrationConflictingForAuthenticatedUserOperation {
     /**
-     * Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
-     * conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
-     * `read:packages` scope to use this endpoint.
+     * Lists all packages that are owned by the authenticated user within the user's namespace, and
+     * that encountered a conflict during a Docker migration. OAuth app tokens and personal access
+     * tokens (classic) need the `read:packages` scope to use this endpoint.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListDockerMigrationConflictingPackagesForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            options
-        ).data
+                clientConfig,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListDockerMigrationConflictingPackagesForAuthenticatedUser], returning the [SdkResponse] envelope:
-     * status code, headers, request ID and latency.
+     * [packagesListDockerMigrationConflictingPackagesForAuthenticatedUser], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
@@ -39,7 +40,7 @@ internal object PackagesListDockerMigrationConflictingForAuthenticatedUserOperat
                 "/user/docker/conflicts",
                 config = clientConfig,
                 operationId = "packagesListDockerMigrationConflictingPackagesForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }

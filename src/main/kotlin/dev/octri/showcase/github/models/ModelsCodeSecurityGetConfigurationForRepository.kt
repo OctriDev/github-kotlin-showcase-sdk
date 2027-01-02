@@ -7,29 +7,22 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Code security configuration associated with a repository and attachment status
- */
+/** Code security configuration associated with a repository and attachment status */
 data class CodeSecurityConfigurationForRepository(
-    /**
-     * The attachment status of the code security configuration on the repository.
-     */
+    /** The attachment status of the code security configuration on the repository. */
     val status: CodeSecurityConfigurationForRepositoryStatusEnum? = null,
-    /**
-     * A code security configuration
-     */
-    val configuration: CodeSecurityConfiguration? = null
+    /** A code security configuration */
+    val configuration: CodeSecurityConfiguration? = null,
 ) : SdkResource()
 
-/**
- * The attachment status of the code security configuration on the repository.
- */
-class CodeSecurityConfigurationForRepositoryStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The attachment status of the code security configuration on the repository. */
+class CodeSecurityConfigurationForRepositoryStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationForRepositoryStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,10 +34,15 @@ class CodeSecurityConfigurationForRepositoryStatusEnum private constructor(
         @JvmField val ENFORCED = CodeSecurityConfigurationForRepositoryStatusEnum("enforced")
         @JvmField val FAILED = CodeSecurityConfigurationForRepositoryStatusEnum("failed")
         @JvmField val UPDATING = CodeSecurityConfigurationForRepositoryStatusEnum("updating")
-        @JvmField val REMOVED_BY_ENTERPRISE = CodeSecurityConfigurationForRepositoryStatusEnum("removed_by_enterprise")
-        @JvmField val ENTERPRISE_ENFORCED = CodeSecurityConfigurationForRepositoryStatusEnum("enterprise_enforced")
+        @JvmField
+        val REMOVED_BY_ENTERPRISE =
+            CodeSecurityConfigurationForRepositoryStatusEnum("removed_by_enterprise")
+        @JvmField
+        val ENTERPRISE_ENFORCED =
+            CodeSecurityConfigurationForRepositoryStatusEnum("enterprise_enforced")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationForRepositoryStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationForRepositoryStatusEnum(value)
     }
 }

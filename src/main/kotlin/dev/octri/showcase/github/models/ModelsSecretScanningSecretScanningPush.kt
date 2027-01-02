@@ -10,29 +10,22 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class SecretScanningPushProtectionBypass(
-    /**
-     * The reason for bypassing push protection.
-     */
+    /** The reason for bypassing push protection. */
     val reason: SecretScanningPushProtectionBypassReason? = null,
-    /**
-     * The time that the bypass will expire in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the bypass will expire in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("expire_at") val expireAt: OffsetDateTime? = null,
-    /**
-     * The token type this bypass is for.
-     */
-    @JsonProperty("token_type") val tokenType: String? = null
+    /** The token type this bypass is for. */
+    @JsonProperty("token_type") val tokenType: String? = null,
 ) : SdkResource()
 
-/**
- * The reason for bypassing push protection.
- */
-class SecretScanningPushProtectionBypassReason private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reason for bypassing push protection. */
+class SecretScanningPushProtectionBypassReason
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecretScanningPushProtectionBypassReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,6 +35,7 @@ class SecretScanningPushProtectionBypassReason private constructor(
         @JvmField val WILL_FIX_LATER = SecretScanningPushProtectionBypassReason("will_fix_later")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecretScanningPushProtectionBypassReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecretScanningPushProtectionBypassReason(value)
     }
 }

@@ -10,168 +10,115 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Details about the codespace's git repository.
- */
+/** Details about the codespace's git repository. */
 data class CodespaceGitStatus(
-    /**
-     * The number of commits the local repository is ahead of the remote.
-     */
+    /** The number of commits the local repository is ahead of the remote. */
     val ahead: Long? = null,
-    /**
-     * The number of commits the local repository is behind the remote.
-     */
+    /** The number of commits the local repository is behind the remote. */
     val behind: Long? = null,
-    /**
-     * Whether the local repository has unpushed changes.
-     */
+    /** Whether the local repository has unpushed changes. */
     @JsonProperty("has_unpushed_changes") val hasUnpushedChanges: Boolean? = null,
-    /**
-     * Whether the local repository has uncommitted changes.
-     */
+    /** Whether the local repository has uncommitted changes. */
     @JsonProperty("has_uncommitted_changes") val hasUncommittedChanges: Boolean? = null,
-    /**
-     * The current branch (or SHA if in detached HEAD state) of the local repository.
-     */
-    val ref: String? = null
+    /** The current branch (or SHA if in detached HEAD state) of the local repository. */
+    val ref: String? = null,
 ) : SdkResource()
 
 data class CodespaceRuntimeConstraints(
-    /**
-     * The privacy settings a user can select from when forwarding a port.
-     */
-    @JsonProperty("allowed_port_privacy_settings") val allowedPortPrivacySettings: List<String>? = null
+    /** The privacy settings a user can select from when forwarding a port. */
+    @JsonProperty("allowed_port_privacy_settings")
+    val allowedPortPrivacySettings: List<String>? = null
 ) : SdkResource()
 
-/**
- * A codespace.
- */
+/** A codespace. */
 data class Codespace(
     val id: Long,
-    /**
-     * Automatically generated name of this codespace.
-     */
+    /** Automatically generated name of this codespace. */
     val name: String,
-    /**
-     * UUID identifying this codespace's environment.
-     */
+    /** UUID identifying this codespace's environment. */
     @get:JsonInclude @JsonProperty("environment_id") val environmentId: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("billable_owner") val billableOwner: SimpleUser,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
-    /**
-     * A description of the machine powering a codespace.
-     */
+    /** A description of the machine powering a codespace. */
     @get:JsonInclude val machine: NullableCodespaceMachine?,
-    /**
-     * Whether the codespace was created from a prebuild.
-     */
+    /** Whether the codespace was created from a prebuild. */
     @get:JsonInclude val prebuild: Boolean?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Last known time this codespace was started.
-     */
+    /** Last known time this codespace was started. */
     @JsonProperty("last_used_at") val lastUsedAt: OffsetDateTime,
-    /**
-     * State of this codespace.
-     */
+    /** State of this codespace. */
     val state: CodespaceStateEnum,
-    /**
-     * API URL for this codespace.
-     */
+    /** API URL for this codespace. */
     val url: String,
-    /**
-     * Details about the codespace's git repository.
-     */
+    /** Details about the codespace's git repository. */
     @JsonProperty("git_status") val gitStatus: CodespaceGitStatus,
-    /**
-     * The initally assigned location of a new codespace.
-     */
+    /** The initally assigned location of a new codespace. */
     val location: CodespaceLocationEnum,
     /**
      * The number of minutes of inactivity after which this codespace will be automatically stopped.
      */
     @get:JsonInclude @JsonProperty("idle_timeout_minutes") val idleTimeoutMinutes: Long?,
-    /**
-     * URL to access this codespace on the web.
-     */
+    /** URL to access this codespace on the web. */
     @JsonProperty("web_url") val webUrl: String,
-    /**
-     * API URL to access available alternate machine types for this codespace.
-     */
+    /** API URL to access available alternate machine types for this codespace. */
     @JsonProperty("machines_url") val machinesUrl: String,
-    /**
-     * API URL to start this codespace.
-     */
+    /** API URL to start this codespace. */
     @JsonProperty("start_url") val startUrl: String,
-    /**
-     * API URL to stop this codespace.
-     */
+    /** API URL to stop this codespace. */
     @JsonProperty("stop_url") val stopUrl: String,
-    /**
-     * API URL for the Pull Request associated with this codespace, if any.
-     */
+    /** API URL for the Pull Request associated with this codespace, if any. */
     @get:JsonInclude @JsonProperty("pulls_url") val pullsUrl: String?,
     @JsonProperty("recent_folders") val recentFolders: List<String>,
-    /**
-     * Display name for this codespace.
-     */
+    /** Display name for this codespace. */
     @JsonProperty("display_name") val displayName: String? = null,
-    /**
-     * Path to devcontainer.json from repo root used to create Codespace.
-     */
+    /** Path to devcontainer.json from repo root used to create Codespace. */
     @JsonProperty("devcontainer_path") val devcontainerPath: String? = null,
-    /**
-     * API URL to publish this codespace to a new repository.
-     */
+    /** API URL to publish this codespace to a new repository. */
     @JsonProperty("publish_url") val publishUrl: String? = null,
-    @JsonProperty("runtime_constraints") val runtimeConstraints: CodespaceRuntimeConstraints? = null,
+    @JsonProperty("runtime_constraints")
+    val runtimeConstraints: CodespaceRuntimeConstraints? = null,
     /**
-     * Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
-     * unavailable. The only thing that you can do with a codespace in this state is delete it.
+     * Whether or not a codespace has a pending async operation. This would mean that the codespace
+     * is temporarily unavailable. The only thing that you can do with a codespace in this state is
+     * delete it.
      */
     @JsonProperty("pending_operation") val pendingOperation: Boolean? = null,
+    /** Text to show user when codespace is disabled by a pending operation */
+    @JsonProperty("pending_operation_disabled_reason")
+    val pendingOperationDisabledReason: String? = null,
     /**
-     * Text to show user when codespace is disabled by a pending operation
-     */
-    @JsonProperty("pending_operation_disabled_reason") val pendingOperationDisabledReason: String? = null,
-    /**
-     * Text to show user when codespace idle timeout minutes has been overriden by an organization policy
+     * Text to show user when codespace idle timeout minutes has been overriden by an organization
+     * policy
      */
     @JsonProperty("idle_timeout_notice") val idleTimeoutNotice: String? = null,
     /**
-     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
-     * and 43200 (30 days).
+     * Duration in minutes after codespace has gone idle in which it will be deleted. Must be
+     * integer minutes between 0 and 43200 (30 days).
      */
     @JsonProperty("retention_period_minutes") val retentionPeriodMinutes: Long? = null,
     /**
-     * When a codespace will be auto-deleted based on the "retention_period_minutes" and "last_used_at"
+     * When a codespace will be auto-deleted based on the "retention_period_minutes" and
+     * "last_used_at"
      */
     @JsonProperty("retention_expires_at") val retentionExpiresAt: OffsetDateTime? = null,
     /**
-     * The text to display to a user when a codespace has been stopped for a potentially actionable reason.
+     * The text to display to a user when a codespace has been stopped for a potentially actionable
+     * reason.
      */
-    @JsonProperty("last_known_stop_notice") val lastKnownStopNotice: String? = null
+    @JsonProperty("last_known_stop_notice") val lastKnownStopNotice: String? = null,
 ) : SdkResource()
 
-/**
- * State of this codespace.
- */
-class CodespaceStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of this codespace. */
+class CodespaceStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CodespaceStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -195,18 +142,18 @@ class CodespaceStateEnum private constructor(
         @JvmField val REBUILDING = CodespaceStateEnum("Rebuilding")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespaceStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespaceStateEnum(value)
     }
 }
 
-/**
- * The initally assigned location of a new codespace.
- */
-class CodespaceLocationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodespaceLocationEnum && value == other.value
+/** The initally assigned location of a new codespace. */
+class CodespaceLocationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodespaceLocationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -217,94 +164,72 @@ class CodespaceLocationEnum private constructor(
         @JvmField val WESTUS2 = CodespaceLocationEnum("WestUs2")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespaceLocationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespaceLocationEnum(value)
     }
 }
 
 /**
- * An export of a codespace. Also, latest export details for a codespace can be fetched with id = latest
+ * An export of a codespace. Also, latest export details for a codespace can be fetched with id =
+ * latest
  */
 data class CodespaceExportDetails(
-    /**
-     * State of the latest export
-     */
+    /** State of the latest export */
     val state: String? = null,
-    /**
-     * Completion time of the last export operation
-     */
+    /** Completion time of the last export operation */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
-    /**
-     * Name of the exported branch
-     */
+    /** Name of the exported branch */
     val branch: String? = null,
-    /**
-     * Git commit SHA of the exported branch
-     */
+    /** Git commit SHA of the exported branch */
     val sha: String? = null,
-    /**
-     * Id for the export details
-     */
+    /** Id for the export details */
     val id: String? = null,
-    /**
-     * Url for fetching export details
-     */
+    /** Url for fetching export details */
     @JsonProperty("export_url") val exportUrl: String? = null,
-    /**
-     * Web url for the exported branch
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** Web url for the exported branch */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
-/**
- * A description of the machine powering a codespace.
- */
+/** A description of the machine powering a codespace. */
 data class CodespaceMachine(
-    /**
-     * The name of the machine.
-     */
+    /** The name of the machine. */
     val name: String,
-    /**
-     * The display name of the machine includes cores, memory, and storage.
-     */
+    /** The display name of the machine includes cores, memory, and storage. */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * The operating system of the machine.
-     */
+    /** The operating system of the machine. */
     @JsonProperty("operating_system") val operatingSystem: String,
-    /**
-     * How much storage is available to the codespace.
-     */
+    /** How much storage is available to the codespace. */
     @JsonProperty("storage_in_bytes") val storageInBytes: Long,
-    /**
-     * How much memory is available to the codespace.
-     */
+    /** How much memory is available to the codespace. */
     @JsonProperty("memory_in_bytes") val memoryInBytes: Long,
-    /**
-     * How many cores are available to the codespace.
-     */
+    /** How many cores are available to the codespace. */
     val cpus: Long,
     /**
-     * Whether a prebuild is currently available when creating a codespace for this machine and repository. If a branch
-     * was not specified as a ref, the default branch will be assumed. Value will be "null" if prebuilds are not
-     * supported or prebuild availability could not be determined. Value will be "none" if no prebuild is available.
-     * Latest values "ready" and "in_progress" indicate the prebuild availability status.
+     * Whether a prebuild is currently available when creating a codespace for this machine and
+     * repository. If a branch was not specified as a ref, the default branch will be assumed. Value
+     * will be "null" if prebuilds are not supported or prebuild availability could not be
+     * determined. Value will be "none" if no prebuild is available. Latest values "ready" and
+     * "in_progress" indicate the prebuild availability status.
      */
     @get:JsonInclude
-    @JsonProperty("prebuild_availability") val prebuildAvailability: CodespaceMachinePrebuildAvailabilityEnum?
+    @JsonProperty("prebuild_availability")
+    val prebuildAvailability: CodespaceMachinePrebuildAvailabilityEnum?,
 ) : SdkResource()
 
 /**
- * Whether a prebuild is currently available when creating a codespace for this machine and repository. If a branch was
- * not specified as a ref, the default branch will be assumed. Value will be "null" if prebuilds are not supported or
- * prebuild availability could not be determined. Value will be "none" if no prebuild is available. Latest values
- * "ready" and "in_progress" indicate the prebuild availability status.
+ * Whether a prebuild is currently available when creating a codespace for this machine and
+ * repository. If a branch was not specified as a ref, the default branch will be assumed. Value
+ * will be "null" if prebuilds are not supported or prebuild availability could not be determined.
+ * Value will be "none" if no prebuild is available. Latest values "ready" and "in_progress"
+ * indicate the prebuild availability status.
  */
-class CodespaceMachinePrebuildAvailabilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodespaceMachinePrebuildAvailabilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodespaceMachinePrebuildAvailabilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -314,44 +239,38 @@ class CodespaceMachinePrebuildAvailabilityEnum private constructor(
         @JvmField val IN_PROGRESS = CodespaceMachinePrebuildAvailabilityEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespaceMachinePrebuildAvailabilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespaceMachinePrebuildAvailabilityEnum(value)
     }
 }
 
-/**
- * Secrets for a GitHub Codespace.
- */
+/** Secrets for a GitHub Codespace. */
 data class CodespacesOrgSecret(
-    /**
-     * The name of the secret
-     */
+    /** The name of the secret */
     val name: String,
     /**
-     * The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the secret was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the secret was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The type of repositories in the organization that the secret is visible to
-     */
+    /** The type of repositories in the organization that the secret is visible to */
     val visibility: CodespacesOrgSecretVisibilityEnum,
-    /**
-     * The API URL at which the list of repositories this secret is visible to can be retrieved
-     */
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null
+    /** The API URL at which the list of repositories this secret is visible to can be retrieved */
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The type of repositories in the organization that the secret is visible to
- */
-class CodespacesOrgSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodespacesOrgSecretVisibilityEnum && value == other.value
+/** The type of repositories in the organization that the secret is visible to */
+class CodespacesOrgSecretVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodespacesOrgSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -361,62 +280,50 @@ class CodespacesOrgSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = CodespacesOrgSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesOrgSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesOrgSecretVisibilityEnum(value)
     }
 }
 
-/**
- * The public key used for setting Codespaces secrets.
- */
+/** The public key used for setting Codespaces secrets. */
 data class CodespacesPublicKey(
-    /**
-     * The identifier for the key.
-     */
+    /** The identifier for the key. */
     @JsonProperty("key_id") val keyId: String,
-    /**
-     * The Base64 encoded public key.
-     */
+    /** The Base64 encoded public key. */
     val key: String,
     val id: Long? = null,
     val url: String? = null,
     val title: String? = null,
-    @JsonProperty("created_at") val createdAt: String? = null
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * Secrets for a GitHub Codespace.
- */
+/** Secrets for a GitHub Codespace. */
 data class CodespacesSecret(
-    /**
-     * The name of the secret
-     */
+    /** The name of the secret */
     val name: String,
     /**
-     * The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the secret was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The date and time at which the secret was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the secret was last updated, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The type of repositories in the organization that the secret is visible to
-     */
+    /** The type of repositories in the organization that the secret is visible to */
     val visibility: CodespacesSecretVisibilityEnum,
-    /**
-     * The API URL at which the list of repositories this secret is visible to can be retrieved
-     */
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String
+    /** The API URL at which the list of repositories this secret is visible to can be retrieved */
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String,
 ) : SdkResource()
 
-/**
- * The type of repositories in the organization that the secret is visible to
- */
-class CodespacesSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodespacesSecretVisibilityEnum && value == other.value
+/** The type of repositories in the organization that the secret is visible to */
+class CodespacesSecretVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodespacesSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -426,60 +333,51 @@ class CodespacesSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = CodespacesSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodespacesSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodespacesSecretVisibilityEnum(value)
     }
 }
 
-/**
- * A description of the machine powering a codespace.
- */
+/** A description of the machine powering a codespace. */
 data class NullableCodespaceMachine(
-    /**
-     * The name of the machine.
-     */
+    /** The name of the machine. */
     val name: String,
-    /**
-     * The display name of the machine includes cores, memory, and storage.
-     */
+    /** The display name of the machine includes cores, memory, and storage. */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * The operating system of the machine.
-     */
+    /** The operating system of the machine. */
     @JsonProperty("operating_system") val operatingSystem: String,
-    /**
-     * How much storage is available to the codespace.
-     */
+    /** How much storage is available to the codespace. */
     @JsonProperty("storage_in_bytes") val storageInBytes: Long,
-    /**
-     * How much memory is available to the codespace.
-     */
+    /** How much memory is available to the codespace. */
     @JsonProperty("memory_in_bytes") val memoryInBytes: Long,
-    /**
-     * How many cores are available to the codespace.
-     */
+    /** How many cores are available to the codespace. */
     val cpus: Long,
     /**
-     * Whether a prebuild is currently available when creating a codespace for this machine and repository. If a branch
-     * was not specified as a ref, the default branch will be assumed. Value will be "null" if prebuilds are not
-     * supported or prebuild availability could not be determined. Value will be "none" if no prebuild is available.
-     * Latest values "ready" and "in_progress" indicate the prebuild availability status.
+     * Whether a prebuild is currently available when creating a codespace for this machine and
+     * repository. If a branch was not specified as a ref, the default branch will be assumed. Value
+     * will be "null" if prebuilds are not supported or prebuild availability could not be
+     * determined. Value will be "none" if no prebuild is available. Latest values "ready" and
+     * "in_progress" indicate the prebuild availability status.
      */
     @get:JsonInclude
-    @JsonProperty("prebuild_availability") val prebuildAvailability: NullableCodespaceMachinePrebuildAvailabilityEnum?
+    @JsonProperty("prebuild_availability")
+    val prebuildAvailability: NullableCodespaceMachinePrebuildAvailabilityEnum?,
 ) : SdkResource()
 
 /**
- * Whether a prebuild is currently available when creating a codespace for this machine and repository. If a branch was
- * not specified as a ref, the default branch will be assumed. Value will be "null" if prebuilds are not supported or
- * prebuild availability could not be determined. Value will be "none" if no prebuild is available. Latest values
- * "ready" and "in_progress" indicate the prebuild availability status.
+ * Whether a prebuild is currently available when creating a codespace for this machine and
+ * repository. If a branch was not specified as a ref, the default branch will be assumed. Value
+ * will be "null" if prebuilds are not supported or prebuild availability could not be determined.
+ * Value will be "none" if no prebuild is available. Latest values "ready" and "in_progress"
+ * indicate the prebuild availability status.
  */
-class NullableCodespaceMachinePrebuildAvailabilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NullableCodespaceMachinePrebuildAvailabilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableCodespaceMachinePrebuildAvailabilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -489,18 +387,15 @@ class NullableCodespaceMachinePrebuildAvailabilityEnum private constructor(
         @JvmField val IN_PROGRESS = NullableCodespaceMachinePrebuildAvailabilityEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableCodespaceMachinePrebuildAvailabilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableCodespaceMachinePrebuildAvailabilityEnum(value)
     }
 }
 
-/**
- * Set repository secrets for GitHub Codespaces.
- */
+/** Set repository secrets for GitHub Codespaces. */
 data class RepoCodespacesSecret(
-    /**
-     * The name of the secret.
-     */
+    /** The name of the secret. */
     val name: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()

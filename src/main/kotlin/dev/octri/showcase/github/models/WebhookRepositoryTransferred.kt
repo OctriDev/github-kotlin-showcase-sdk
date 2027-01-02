@@ -22,7 +22,7 @@ data class WebhookRepositoryTransferredChangesOwnerFromOrganization(
     @JsonProperty("public_members_url") val publicMembersUrl: String,
     @JsonProperty("repos_url") val reposUrl: String,
     val url: String,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryTransferredChangesOwnerFromUser(
@@ -47,31 +47,35 @@ data class WebhookRepositoryTransferredChangesOwnerFromUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum("Bot")
         @JvmField val USER = WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookRepositoryTransferredChangesOwnerFromUserTypeEnum(value)
     }
 }
 
 data class WebhookRepositoryTransferredChangesOwnerFrom(
     val organization: WebhookRepositoryTransferredChangesOwnerFromOrganization? = null,
-    val user: WebhookRepositoryTransferredChangesOwnerFromUser? = null
+    val user: WebhookRepositoryTransferredChangesOwnerFromUser? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryTransferredChangesOwner(
@@ -86,37 +90,38 @@ data class WebhookRepositoryTransferred(
     val action: WebhookRepositoryTransferredActionEnum,
     val changes: WebhookRepositoryTransferredChanges,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookRepositoryTransferredActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookRepositoryTransferredActionEnum && value == other.value
+class WebhookRepositoryTransferredActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookRepositoryTransferredActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,6 +129,7 @@ class WebhookRepositoryTransferredActionEnum private constructor(
         @JvmField val TRANSFERRED = WebhookRepositoryTransferredActionEnum("transferred")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookRepositoryTransferredActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookRepositoryTransferredActionEnum(value)
     }
 }

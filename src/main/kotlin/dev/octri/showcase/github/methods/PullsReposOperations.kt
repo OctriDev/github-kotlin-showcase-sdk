@@ -20,21 +20,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PullsPullRequestStacksListOperation {
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      *
      * Lists pull request stacks in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pullRequest Filter to the stack containing this repository pull request
-     *   number.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param pullRequest Filter to the stack containing this repository pull request number.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullRequestStacksList(
         clientConfig: ClientConfig,
@@ -43,12 +41,24 @@ internal object PullsPullRequestStacksListOperation {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestStackMinimal> {
-        return pullRequestStacksListWithRawResponse(clientConfig, owner, repo, pullRequest, perPage, page, options).data
+        return pullRequestStacksListWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullRequest,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [pullRequestStacksList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullRequestStacksList], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pullRequestStacksListWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -56,7 +66,7 @@ internal object PullsPullRequestStacksListOperation {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestStackMinimal>> {
         return SdkClient.request<List<PullRequestStackMinimal>>(
             SdkClient.RequestSpec(
@@ -64,34 +74,34 @@ internal object PullsPullRequestStacksListOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/stacks",
                 config = clientConfig,
-                query = mapOf(
-                    "pull_request" to SdkClient.queryValue(pullRequest),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "pull_request" to SdkClient.queryValue(pullRequest),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullRequestStacksList",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-     * request, and use `page` and `per_page` to paginate the results.
+     * Lists pull request stacks in a repository. Use `pull_request` to filter for the stack
+     * containing a specific pull request, and use `page` and `per_page` to paginate the results.
      *
      * Lists pull request stacks in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pullRequest Filter to the stack containing this repository pull request
-     *   number.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param pullRequest Filter to the stack containing this repository pull request number.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullRequestStacksListPaginated(
         clientConfig: ClientConfig,
@@ -100,9 +110,19 @@ internal object PullsPullRequestStacksListOperation {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestStackMinimal> =
-        sdkItems(pullRequestStacksListPages(clientConfig, owner, repo, pullRequest, perPage, page, options))
+        sdkItems(
+            pullRequestStacksListPages(
+                clientConfig,
+                owner,
+                repo,
+                pullRequest,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [pullRequestStacksListPaginated], each with the answer it came in. */
     fun pullRequestStacksListPages(
@@ -112,49 +132,71 @@ internal object PullsPullRequestStacksListOperation {
         pullRequest: Long? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PullRequestStackMinimal>, PullRequestStackMinimal>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullRequestStacksList(clientConfig, owner, repo, pullRequest, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PullRequestStackMinimal>, PullRequestStackMinimal>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullRequestStacksList(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullRequest,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PullsPullRequestStacksCreateOperation {
     /**
-     * Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
-     * the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
+     * Creates a stack from an ordered list of pull request numbers. Provide the pull request
+     * numbers from the bottom of the stack to the top. Each pull request's base ref must match the
+     * previous pull request's head ref.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param pullRequests An ordered list of pull request numbers forming the stack
-     *   from bottom to top.
+     * @param pullRequests An ordered list of pull request numbers forming the stack from bottom to
+     *   top.
      */
     suspend fun pullRequestStacksCreate(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Pulls.PullRequestStacksCreateResponse {
-        return pullRequestStacksCreateWithRawResponse(clientConfig, owner, repo, pullRequests, options).data
+        return pullRequestStacksCreateWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullRequests,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullRequestStacksCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullRequestStacksCreate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullRequestStacksCreateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Pulls.PullRequestStacksCreateResponse> {
-        Validation.validateItems("pull_requests", pullRequests, Validation.LengthOpts(min = 2, max = 100))
+        Validation.validateItems(
+            "pull_requests",
+            pullRequests,
+            Validation.LengthOpts(min = 2, max = 100),
+        )
 
         return SdkClient.request<Pulls.PullRequestStacksCreateResponse>(
             SdkClient.RequestSpec(
@@ -165,10 +207,11 @@ internal object PullsPullRequestStacksCreateOperation {
                 body = SdkClient.bodyMap("pull_requests" to pullRequests),
                 operationId = "pullRequestStacksCreate",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to PullRequestStacksCreateUnprocessableEntityError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to PullRequestStacksCreateUnprocessableEntityError::class.java,
+                    ),
             )
         )
     }
@@ -178,10 +221,9 @@ internal object PullsPullRequestStacksGetOperation {
     /**
      * Gets a pull request stack by providing its stack number.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param stackNumber The number that identifies the pull request stack.
      */
     suspend fun pullRequestStacksGet(
@@ -189,18 +231,22 @@ internal object PullsPullRequestStacksGetOperation {
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Pulls.PullRequestStacksGetResponse {
-        return pullRequestStacksGetWithRawResponse(clientConfig, owner, repo, stackNumber, options).data
+        return pullRequestStacksGetWithRawResponse(clientConfig, owner, repo, stackNumber, options)
+            .data
     }
 
-    /** [pullRequestStacksGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullRequestStacksGet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pullRequestStacksGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Pulls.PullRequestStacksGetResponse> {
         return SdkClient.request<Pulls.PullRequestStacksGetResponse>(
             SdkClient.RequestSpec(
@@ -211,7 +257,7 @@ internal object PullsPullRequestStacksGetOperation {
                 config = clientConfig,
                 operationId = "pullRequestStacksGet",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -219,17 +265,16 @@ internal object PullsPullRequestStacksGetOperation {
 
 internal object PullsPullRequestStacksAddOperation {
     /**
-     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
-     * you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
-     * current top pull request's head ref.
+     * Appends an ordered list of pull request numbers onto the top of an existing stack. Provide
+     * only the pull requests you want to add, from the current top of the stack upward. The first
+     * new pull request's base ref must match the current top pull request's head ref.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param stackNumber The number that identifies the pull request stack.
-     * @param pullRequests An ordered list of pull request numbers to append to the
-     *   stack, from the current top upward.
+     * @param pullRequests An ordered list of pull request numbers to append to the stack, from the
+     *   current top upward.
      */
     suspend fun pullRequestStacksAdd(
         clientConfig: ClientConfig,
@@ -237,21 +282,36 @@ internal object PullsPullRequestStacksAddOperation {
         repo: String,
         stackNumber: Long,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Pulls.PullRequestStacksAddResponse {
-        return pullRequestStacksAddWithRawResponse(clientConfig, owner, repo, stackNumber, pullRequests, options).data
+        return pullRequestStacksAddWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                pullRequests,
+                options,
+            )
+            .data
     }
 
-    /** [pullRequestStacksAdd], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullRequestStacksAdd], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pullRequestStacksAddWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         stackNumber: Long,
         pullRequests: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Pulls.PullRequestStacksAddResponse> {
-        Validation.validateItems("pull_requests", pullRequests, Validation.LengthOpts(min = 1, max = 100))
+        Validation.validateItems(
+            "pull_requests",
+            pullRequests,
+            Validation.LengthOpts(min = 1, max = 100),
+        )
 
         return SdkClient.request<Pulls.PullRequestStacksAddResponse>(
             SdkClient.RequestSpec(
@@ -263,11 +323,12 @@ internal object PullsPullRequestStacksAddOperation {
                 body = SdkClient.bodyMap("pull_requests" to pullRequests),
                 operationId = "pullRequestStacksAdd",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to PullRequestStacksAddUnprocessableEntityError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to PullRequestStacksAddUnprocessableEntityError::class.java,
+                    ),
             )
         )
     }
@@ -275,14 +336,14 @@ internal object PullsPullRequestStacksAddOperation {
 
 internal object PullsPullRequestStacksUnstackOperation {
     /**
-     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that
-     * are queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned
-     * with a `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
+     * Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for
+     * example, those that are queued for merge) are left in place. When pull requests remain in the
+     * stack, the updated stack is returned with a `200`. When no pull requests remain, the stack is
+     * dissolved and a `204` is returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param stackNumber The number that identifies the pull request stack.
      */
     suspend fun pullRequestStacksUnstack(
@@ -290,20 +351,28 @@ internal object PullsPullRequestStacksUnstackOperation {
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Pulls.PullRequestStacksUnstackResponse {
-        return pullRequestStacksUnstackWithRawResponse(clientConfig, owner, repo, stackNumber, options).data
+        return pullRequestStacksUnstackWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                stackNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullRequestStacksUnstack], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullRequestStacksUnstack], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullRequestStacksUnstackWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         stackNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Pulls.PullRequestStacksUnstackResponse> {
         return SdkClient.request<Pulls.PullRequestStacksUnstackResponse>(
             SdkClient.RequestSpec(
@@ -314,11 +383,12 @@ internal object PullsPullRequestStacksUnstackOperation {
                 config = clientConfig,
                 operationId = "pullRequestStacksUnstack",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

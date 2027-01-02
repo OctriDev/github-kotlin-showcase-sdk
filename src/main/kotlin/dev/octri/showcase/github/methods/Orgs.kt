@@ -106,131 +106,92 @@ import kotlinx.coroutines.flow.Flow
 
 object Orgs {
     data class OrgsCreateArtifactDeploymentRecordResponse(
-        /**
-         * The number of deployment records created
-         */
+        /** The number of deployment records created */
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("deployment_records") val deploymentRecords: List<ArtifactDeploymentRecord>? = null
+        @JsonProperty("deployment_records")
+        val deploymentRecords: List<ArtifactDeploymentRecord>? = null,
     ) : SdkResource()
 
     data class OrgsSetClusterDeploymentRecordsDeploymentsItem(
-        /**
-         * The name of the artifact.
-         */
+        /** The name of the artifact. */
         val name: String,
-        /**
-         * The hex encoded digest of the artifact.
-         */
+        /** The hex encoded digest of the artifact. */
         val digest: String,
         /**
-         * The unique identifier for the deployment represented by the new record. To accommodate differing containers
-         * and namespaces within a record set, the following format is recommended:
-         * {namespaceName}-{deploymentName}-{containerName}. The deployment_name must be unique across all entries in
-         * the deployments array.
+         * The unique identifier for the deployment represented by the new record. To accommodate
+         * differing containers and namespaces within a record set, the following format is
+         * recommended: {namespaceName}-{deploymentName}-{containerName}. The deployment_name must
+         * be unique across all entries in the deployments array.
          */
         @JsonProperty("deployment_name") val deploymentName: String,
-        /**
-         * The artifact version.
-         */
+        /** The artifact version. */
         val version: String? = null,
-        /**
-         * The deployment status of the artifact.
-         */
+        /** The deployment status of the artifact. */
         val status: OrgsSetClusterDeploymentRecordsDeploymentsItemStatusEnum? = null,
         /**
-         * The name of the GitHub repository associated with the artifact. This should be used when there are no
-         * provenance attestations available for the artifact. The repository must belong to the organization specified
-         * in the path parameter. If a provenance attestation is available for the artifact, the API will use the
-         * repository information from the attestation instead of this parameter.
+         * The name of the GitHub repository associated with the artifact. This should be used when
+         * there are no provenance attestations available for the artifact. The repository must
+         * belong to the organization specified in the path parameter. If a provenance attestation
+         * is available for the artifact, the API will use the repository information from the
+         * attestation instead of this parameter.
          */
         @JsonProperty("github_repository") val githubRepository: String? = null,
-        /**
-         * Key-value pairs to tag the deployment record.
-         */
+        /** Key-value pairs to tag the deployment record. */
         val tags: Map<String, String>? = null,
-        /**
-         * A list of runtime risks associated with the deployment.
-         */
+        /** A list of runtime risks associated with the deployment. */
         @JsonProperty("runtime_risks")
-        val runtimeRisks: List<OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum>? = null
+        val runtimeRisks:
+            List<OrgsSetClusterDeploymentRecordsDeploymentsItemRuntimeRisksItemEnum>? =
+            null,
     ) : SdkResource()
 
     data class OrgsSetClusterDeploymentRecordsResponse(
-        /**
-         * The number of deployment records created
-         */
+        /** The number of deployment records created */
         @JsonProperty("total_count") val totalCount: Long,
-        @JsonProperty("deployment_records") val deploymentRecords: List<ArtifactDeploymentRecord>? = null
+        @JsonProperty("deployment_records")
+        val deploymentRecords: List<ArtifactDeploymentRecord>? = null,
     ) : SdkResource()
 
     data class OrgsCreateClusterDeploymentRecordsJobDeploymentsItem(
-        /**
-         * The name of the artifact.
-         */
+        /** The name of the artifact. */
         val name: String,
-        /**
-         * The hex encoded digest of the artifact.
-         */
+        /** The hex encoded digest of the artifact. */
         val digest: String,
-        /**
-         * The unique identifier for the deployment represented by the new record.
-         */
+        /** The unique identifier for the deployment represented by the new record. */
         @JsonProperty("deployment_name") val deploymentName: String,
-        /**
-         * The artifact version.
-         */
+        /** The artifact version. */
         val version: String? = null,
-        /**
-         * The deployment status of the artifact.
-         */
+        /** The deployment status of the artifact. */
         val status: OrgsCreateClusterDeploymentRecordsJobDeploymentsItemStatusEnum? = null,
-        /**
-         * The name of the GitHub repository associated with the artifact.
-         */
+        /** The name of the GitHub repository associated with the artifact. */
         @JsonProperty("github_repository") val githubRepository: String? = null,
-        /**
-         * Key-value pairs to tag the deployment record.
-         */
+        /** Key-value pairs to tag the deployment record. */
         val tags: Map<String, String>? = null,
-        /**
-         * A list of runtime risks associated with the deployment.
-         */
+        /** A list of runtime risks associated with the deployment. */
         @JsonProperty("runtime_risks")
-        val runtimeRisks: List<OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum>? = null
+        val runtimeRisks:
+            List<OrgsCreateClusterDeploymentRecordsJobDeploymentsItemRuntimeRisksItemEnum>? =
+            null,
     ) : SdkResource()
 
     data class OrgsCreateClusterDeploymentRecordsJobResponse(
-        /**
-         * The ID of the created job.
-         */
+        /** The ID of the created job. */
         @JsonProperty("job_id") val jobId: Long,
-        /**
-         * Deployments that were rejected during authorization.
-         */
-        val errors: List<Map<String, Any>>? = null
+        /** Deployments that were rejected during authorization. */
+        val errors: List<Map<String, Any>>? = null,
     ) : SdkResource()
 
     data class OrgsGetClusterDeploymentRecordsJobResponse(
-        /**
-         * The ID of the job.
-         */
+        /** The ID of the job. */
         @JsonProperty("job_id") val jobId: Long,
-        /**
-         * The current status of the job.
-         */
+        /** The current status of the job. */
         val status: OrgsGetClusterDeploymentRecordsJobResponseStatusEnum,
-        /**
-         * When the job started processing (only present when processing, completed, or failed).
-         */
+        /** When the job started processing (only present when processing, completed, or failed). */
         @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-        /**
-         * The number of records successfully mutated (only present when completed).
-         */
+        /** The number of records successfully mutated (only present when completed). */
         @JsonProperty("total_count") val totalCount: Long? = null,
-        /**
-         * Processing errors (only present when completed or failed).
-         */
-        val errors: List<Map<String, Any>>? = null
+        /** Processing errors (only present when completed or failed). */
+        val errors: List<Map<String, Any>>? = null,
     ) : SdkResource()
 
     data class OrgsCreateArtifactStorageRecordResponseStorageRecordsItem(
@@ -242,21 +203,20 @@ object Orgs {
         val repository: String? = null,
         val status: String? = null,
         @JsonProperty("created_at") val createdAt: String? = null,
-        @JsonProperty("updated_at") val updatedAt: String? = null
+        @JsonProperty("updated_at") val updatedAt: String? = null,
     ) : SdkResource()
 
     data class OrgsCreateArtifactStorageRecordResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("storage_records")
-        val storageRecords: List<OrgsCreateArtifactStorageRecordResponseStorageRecordsItem>? = null
+        val storageRecords: List<OrgsCreateArtifactStorageRecordResponseStorageRecordsItem>? = null,
     ) : SdkResource()
 
     data class OrgsListArtifactDeploymentRecordsResponse(
-        /**
-         * The number of deployment records for this digest and organization
-         */
+        /** The number of deployment records for this digest and organization */
         @JsonProperty("total_count") val totalCount: Long? = null,
-        @JsonProperty("deployment_records") val deploymentRecords: List<ArtifactDeploymentRecord>? = null
+        @JsonProperty("deployment_records")
+        val deploymentRecords: List<ArtifactDeploymentRecord>? = null,
     ) : SdkResource()
 
     data class OrgsListArtifactStorageRecordsResponseStorageRecordsItem(
@@ -268,236 +228,192 @@ object Orgs {
         val repository: String? = null,
         val status: String? = null,
         @JsonProperty("created_at") val createdAt: String? = null,
-        @JsonProperty("updated_at") val updatedAt: String? = null
+        @JsonProperty("updated_at") val updatedAt: String? = null,
     ) : SdkResource()
 
     data class OrgsListArtifactStorageRecordsResponse(
-        /**
-         * The number of storage records for this digest and organization
-         */
+        /** The number of storage records for this digest and organization */
         @JsonProperty("total_count") val totalCount: Long? = null,
         @JsonProperty("storage_records")
-        val storageRecords: List<OrgsListArtifactStorageRecordsResponseStorageRecordsItem>? = null
+        val storageRecords: List<OrgsListArtifactStorageRecordsResponseStorageRecordsItem>? = null,
     ) : SdkResource()
 
-    /**
-     * The bundle of the attestation.
-     */
+    /** The bundle of the attestation. */
     data class OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle(
         val mediaType: String? = null,
         val verificationMaterial: Map<String, Any>? = null,
-        val dsseEnvelope: Map<String, Any>? = null
+        val dsseEnvelope: Map<String, Any>? = null,
     ) : SdkResource()
 
     data class OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem(
-        /**
-         * The bundle of the attestation.
-         */
-        val bundle: OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle? = null,
+        /** The bundle of the attestation. */
+        val bundle: OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle? =
+            null,
         @JsonProperty("repository_id") val repositoryId: Long? = null,
-        @JsonProperty("bundle_url") val bundleUrl: String? = null
+        @JsonProperty("bundle_url") val bundleUrl: String? = null,
     ) : SdkResource()
 
-    /**
-     * Information about the current page.
-     */
+    /** Information about the current page. */
     data class OrgsListAttestationsBulkResponsePageInfo(
-        /**
-         * Indicates whether there is a next page.
-         */
+        /** Indicates whether there is a next page. */
         @JsonProperty("has_next") val hasNext: Boolean? = null,
-        /**
-         * Indicates whether there is a previous page.
-         */
+        /** Indicates whether there is a previous page. */
         @JsonProperty("has_previous") val hasPrevious: Boolean? = null,
-        /**
-         * The cursor to the next page.
-         */
+        /** The cursor to the next page. */
         val next: String? = null,
-        /**
-         * The cursor to the previous page.
-         */
-        val previous: String? = null
+        /** The cursor to the previous page. */
+        val previous: String? = null,
     ) : SdkResource()
 
     data class OrgsListAttestationsBulkResponse(
-        /**
-         * Mapping of subject digest to bundles.
-         */
+        /** Mapping of subject digest to bundles. */
         @JsonProperty("attestations_subject_digests")
-        val attestationsSubjectDigests: Map<String, List<OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>? =
+        val attestationsSubjectDigests:
+            Map<
+                String,
+                List<OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?,
+            >? =
             null,
-        /**
-         * Information about the current page.
-         */
-        @JsonProperty("page_info") val pageInfo: OrgsListAttestationsBulkResponsePageInfo? = null
+        /** Information about the current page. */
+        @JsonProperty("page_info") val pageInfo: OrgsListAttestationsBulkResponsePageInfo? = null,
     ) : SdkResource()
 
     data class OrgsListAttestationRepositoriesResponseItem(
         val id: Long? = null,
-        val name: String? = null
+        val name: String? = null,
     ) : SdkResource()
 
     /**
-     * The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
+     * The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more
+     * information.
      */
     data class OrgsListAttestationsResponseAttestationsItemBundle(
         val mediaType: String? = null,
         val verificationMaterial: Map<String, Any>? = null,
-        val dsseEnvelope: Map<String, Any>? = null
+        val dsseEnvelope: Map<String, Any>? = null,
     ) : SdkResource()
 
     data class OrgsListAttestationsResponseAttestationsItem(
         /**
-         * The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
+         * The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more
+         * information.
          */
         val bundle: OrgsListAttestationsResponseAttestationsItemBundle? = null,
         @JsonProperty("repository_id") val repositoryId: Long? = null,
         @JsonProperty("bundle_url") val bundleUrl: String? = null,
-        val initiator: String? = null
+        val initiator: String? = null,
     ) : SdkResource()
 
     data class OrgsListAttestationsResponse(
         val attestations: List<OrgsListAttestationsResponseAttestationsItem>? = null
     ) : SdkResource()
 
-    /**
-     * Key/value pairs to provide settings for this webhook.
-     */
+    /** Key/value pairs to provide settings for this webhook. */
     data class OrgsCreateWebhookConfig(
-        /**
-         * The URL to which the payloads will be delivered.
-         */
+        /** The URL to which the payloads will be delivered. */
         val url: WebhookConfigUrl,
         /**
-         * The media type used to serialize the payloads. Supported values include `json` and `form`. The default is
-         * `form`.
+         * The media type used to serialize the payloads. Supported values include `json` and
+         * `form`. The default is `form`.
          */
         @JsonProperty("content_type") val contentType: WebhookConfigContentType? = null,
         /**
-         * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for delivery
-         * signature headers.
+         * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value
+         * for delivery signature headers.
          */
         val secret: WebhookConfigSecret? = null,
         @JsonProperty("insecure_ssl") val insecureSsl: WebhookConfigInsecureSsl? = null,
         val username: String? = null,
-        val password: String? = null
+        val password: String? = null,
     ) : SdkResource()
 
-    /**
-     * Key/value pairs to provide settings for this webhook.
-     */
+    /** Key/value pairs to provide settings for this webhook. */
     data class OrgsUpdateWebhookConfig(
-        /**
-         * The URL to which the payloads will be delivered.
-         */
+        /** The URL to which the payloads will be delivered. */
         val url: WebhookConfigUrl,
         /**
-         * The media type used to serialize the payloads. Supported values include `json` and `form`. The default is
-         * `form`.
+         * The media type used to serialize the payloads. Supported values include `json` and
+         * `form`. The default is `form`.
          */
         @JsonProperty("content_type") val contentType: WebhookConfigContentType? = null,
         /**
-         * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for delivery
-         * signature headers.
+         * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value
+         * for delivery signature headers.
          */
         val secret: WebhookConfigSecret? = null,
-        @JsonProperty("insecure_ssl") val insecureSsl: WebhookConfigInsecureSsl? = null
+        @JsonProperty("insecure_ssl") val insecureSsl: WebhookConfigInsecureSsl? = null,
     ) : SdkResource()
 
     data class OrgsListAppInstallationsResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        val installations: List<Installation>
+        val installations: List<Installation>,
     ) : SdkResource()
 
     data class OrganizationCreateIssueFieldOptionsItem(
-        /**
-         * Name of the option.
-         */
+        /** Name of the option. */
         val name: String,
-        /**
-         * Color for the option.
-         */
+        /** Color for the option. */
         val color: OrganizationCreateIssueFieldOptionsItemColorEnum,
-        /**
-         * Priority of the option for ordering.
-         */
+        /** Priority of the option for ordering. */
         val priority: Long,
-        /**
-         * Description of the option.
-         */
+        /** Description of the option. */
         val description: String? = null,
         /**
-         * The fields to send as null, such as `OrganizationCreateIssueFieldOptionsItem::description`. Any other null is
-         * left out.
+         * The fields to send as null, such as
+         * `OrganizationCreateIssueFieldOptionsItem::description`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<OrganizationCreateIssueFieldOptionsItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<OrganizationCreateIssueFieldOptionsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class OrganizationUpdateIssueFieldOptionsItem(
-        /**
-         * Name of the option.
-         */
+        /** Name of the option. */
         val name: String,
-        /**
-         * Color for the option.
-         */
+        /** Color for the option. */
         val color: OrganizationUpdateIssueFieldOptionsItemColorEnum,
-        /**
-         * Priority of the option for ordering.
-         */
+        /** Priority of the option for ordering. */
         val priority: Long,
         /**
          * The id of an existing option to retain or update. Omit this when creating a new option.
          */
         val id: Long? = null,
-        /**
-         * Description of the option.
-         */
+        /** Description of the option. */
         val description: String? = null,
         /**
-         * The fields to send as null, such as `OrganizationUpdateIssueFieldOptionsItem::description`. Any other null is
-         * left out.
+         * The fields to send as null, such as
+         * `OrganizationUpdateIssueFieldOptionsItem::description`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<OrganizationUpdateIssueFieldOptionsItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<OrganizationUpdateIssueFieldOptionsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class OrgsListOrgRolesResponse(
-        /**
-         * The total number of organization roles available to the organization.
-         */
+        /** The total number of organization roles available to the organization. */
         @JsonProperty("total_count") val totalCount: Long? = null,
-        /**
-         * The list of organization roles available to the organization.
-         */
-        val roles: List<OrganizationRole>? = null
+        /** The list of organization roles available to the organization. */
+        val roles: List<OrganizationRole>? = null,
     ) : SdkResource()
 
     data class OrgsGetImmutableReleasesSettingsRepositoriesResponse(
         @JsonProperty("total_count") val totalCount: Long,
-        val repositories: List<MinimalRepository>
+        val repositories: List<MinimalRepository>,
     ) : SdkResource()
 
     /**
      * Lists all organizations, in the order that they were created.
-     * > [!NOTE]
-     * > Pagination is powered exclusively by the `since` parameter. Use the [Link
-     * header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL
-     * for the next page of organizations.
+     * > [!NOTE] Pagination is powered exclusively by the `since` parameter. Use the
+     * > [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers)
+     * > to get the URL for the next page of organizations.
      */
     suspend fun orgsList(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationSimple> =
         dev.octri.showcase.github.methods.OrgsListOperation.orgsList(
             clientConfig,
@@ -508,16 +424,15 @@ object Orgs {
 
     /**
      * Lists all organizations, in the order that they were created.
-     * > [!NOTE]
-     * > Pagination is powered exclusively by the `since` parameter. Use the [Link
-     * header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL
-     * for the next page of organizations.
+     * > [!NOTE] Pagination is powered exclusively by the `since` parameter. Use the
+     * > [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers)
+     * > to get the URL for the next page of organizations.
      */
     suspend fun orgsListWithRawResponse(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationSimple>> =
         dev.octri.showcase.github.methods.OrgsListOperation.orgsListWithRawResponse(
             clientConfig,
@@ -528,16 +443,15 @@ object Orgs {
 
     /**
      * Iterates through all pages: Lists all organizations, in the order that they were created.
-     * > [!NOTE]
-     * > Pagination is powered exclusively by the `since` parameter. Use the [Link
-     * header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL
-     * for the next page of organizations.
+     * > [!NOTE] Pagination is powered exclusively by the `since` parameter. Use the
+     * > [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers)
+     * > to get the URL for the next page of organizations.
      */
     fun orgsListPaginated(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSimple> =
         dev.octri.showcase.github.methods.OrgsListOperation.orgsListPaginated(
             clientConfig,
@@ -548,16 +462,15 @@ object Orgs {
 
     /**
      * Lists all organizations, in the order that they were created.
-     * > [!NOTE]
-     * > Pagination is powered exclusively by the `since` parameter. Use the [Link
-     * header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers) to get the URL
-     * for the next page of organizations.
+     * > [!NOTE] Pagination is powered exclusively by the `since` parameter. Use the
+     * > [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers)
+     * > to get the URL for the next page of organizations.
      */
     fun orgsListPages(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationSimple>, OrganizationSimple>> =
         dev.octri.showcase.github.methods.OrgsListOperation.orgsListPages(
             clientConfig,
@@ -567,17 +480,21 @@ object Orgs {
         )
 
     /**
-     * Gets information about an organization.
-     * When the value of `two_factor_requirement_enabled` is `true`, the organization requires all members, billing
-     * managers, outside collaborators, guest collaborators, repository collaborators, or everyone with access to any
-     * repository within the organization to enable [two-factor
-     * authentication](https://docs.github.com/articles/securing-your-account-with-two-factor-authentication-2fa/).
-     * To see the full details about an organization, the authenticated user must be an organization owner.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to see the full details about an
-     * organization.
-     * To see information about an organization's GitHub plan, GitHub Apps need the `Organization plan` permission.
+     * Gets information about an organization. When the value of `two_factor_requirement_enabled` is
+     * `true`, the organization requires all members, billing managers, outside collaborators, guest
+     * collaborators, repository collaborators, or everyone with access to any repository within the
+     * organization to enable
+     * [two-factor authentication](https://docs.github.com/articles/securing-your-account-with-two-factor-authentication-2fa/).
+     * To see the full details about an organization, the authenticated user must be an organization
+     * owner. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * see the full details about an organization. To see information about an organization's GitHub
+     * plan, GitHub Apps need the `Organization plan` permission.
      */
-    suspend fun orgsGet(clientConfig: ClientConfig, org: String, options: RequestOptions? = null): OrganizationFull =
+    suspend fun orgsGet(
+        clientConfig: ClientConfig,
+        org: String,
+        options: RequestOptions? = null,
+    ): OrganizationFull =
         dev.octri.showcase.github.methods.OrgsGetOperation.orgsGet(
             clientConfig,
             org,
@@ -585,20 +502,20 @@ object Orgs {
         )
 
     /**
-     * Gets information about an organization.
-     * When the value of `two_factor_requirement_enabled` is `true`, the organization requires all members, billing
-     * managers, outside collaborators, guest collaborators, repository collaborators, or everyone with access to any
-     * repository within the organization to enable [two-factor
-     * authentication](https://docs.github.com/articles/securing-your-account-with-two-factor-authentication-2fa/).
-     * To see the full details about an organization, the authenticated user must be an organization owner.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to see the full details about an
-     * organization.
-     * To see information about an organization's GitHub plan, GitHub Apps need the `Organization plan` permission.
+     * Gets information about an organization. When the value of `two_factor_requirement_enabled` is
+     * `true`, the organization requires all members, billing managers, outside collaborators, guest
+     * collaborators, repository collaborators, or everyone with access to any repository within the
+     * organization to enable
+     * [two-factor authentication](https://docs.github.com/articles/securing-your-account-with-two-factor-authentication-2fa/).
+     * To see the full details about an organization, the authenticated user must be an organization
+     * owner. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * see the full details about an organization. To see information about an organization's GitHub
+     * plan, GitHub Apps need the `Organization plan` permission.
      */
     suspend fun orgsGetWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationFull> =
         dev.octri.showcase.github.methods.OrgsGetOperation.orgsGetWithRawResponse(
             clientConfig,
@@ -607,10 +524,11 @@ object Orgs {
         )
 
     /**
-     * Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings
-     * to change organization details and member permissions; `members_allowed_repository_creation_type` is closing down
-     * in favor of more granular settings. The authenticated user must be an organization owner, and OAuth app tokens
-     * and personal access tokens (classic) must have the `admin:org` or `repo` scope.
+     * Updates an organization's profile and member privileges. Use the profile fields and
+     * repository-creation settings to change organization details and member permissions;
+     * `members_allowed_repository_creation_type` is closing down in favor of more granular
+     * settings. The authenticated user must be an organization owner, and OAuth app tokens and
+     * personal access tokens (classic) must have the `admin:org` or `repo` scope.
      */
     suspend fun orgsUpdate(
         clientConfig: ClientConfig,
@@ -629,7 +547,8 @@ object Orgs {
         membersCanCreateInternalRepositories: Boolean? = null,
         membersCanCreatePrivateRepositories: Boolean? = null,
         membersCanCreatePublicRepositories: Boolean? = null,
-        membersAllowedRepositoryCreationType: OrgsUpdateMembersAllowedRepositoryCreationTypeEnum? = null,
+        membersAllowedRepositoryCreationType: OrgsUpdateMembersAllowedRepositoryCreationTypeEnum? =
+            null,
         membersCanCreatePages: Boolean? = null,
         membersCanCreatePublicPages: Boolean? = null,
         membersCanCreatePrivatePages: Boolean? = null,
@@ -645,7 +564,7 @@ object Orgs {
         secretScanningPushProtectionCustomLinkEnabled: Boolean? = null,
         secretScanningPushProtectionCustomLink: String? = null,
         deployKeysEnabledForRepositories: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationFull =
         dev.octri.showcase.github.methods.OrgsUpdateOperation.orgsUpdate(
             clientConfig,
@@ -684,10 +603,11 @@ object Orgs {
         )
 
     /**
-     * Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings
-     * to change organization details and member permissions; `members_allowed_repository_creation_type` is closing down
-     * in favor of more granular settings. The authenticated user must be an organization owner, and OAuth app tokens
-     * and personal access tokens (classic) must have the `admin:org` or `repo` scope.
+     * Updates an organization's profile and member privileges. Use the profile fields and
+     * repository-creation settings to change organization details and member permissions;
+     * `members_allowed_repository_creation_type` is closing down in favor of more granular
+     * settings. The authenticated user must be an organization owner, and OAuth app tokens and
+     * personal access tokens (classic) must have the `admin:org` or `repo` scope.
      */
     suspend fun orgsUpdateWithRawResponse(
         clientConfig: ClientConfig,
@@ -706,7 +626,8 @@ object Orgs {
         membersCanCreateInternalRepositories: Boolean? = null,
         membersCanCreatePrivateRepositories: Boolean? = null,
         membersCanCreatePublicRepositories: Boolean? = null,
-        membersAllowedRepositoryCreationType: OrgsUpdateMembersAllowedRepositoryCreationTypeEnum? = null,
+        membersAllowedRepositoryCreationType: OrgsUpdateMembersAllowedRepositoryCreationTypeEnum? =
+            null,
         membersCanCreatePages: Boolean? = null,
         membersCanCreatePublicPages: Boolean? = null,
         membersCanCreatePrivatePages: Boolean? = null,
@@ -722,7 +643,7 @@ object Orgs {
         secretScanningPushProtectionCustomLinkEnabled: Boolean? = null,
         secretScanningPushProtectionCustomLink: String? = null,
         deployKeysEnabledForRepositories: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationFull> =
         dev.octri.showcase.github.methods.OrgsUpdateOperation.orgsUpdateWithRawResponse(
             clientConfig,
@@ -761,12 +682,16 @@ object Orgs {
         )
 
     /**
-     * Deletes an organization and all its repositories.
-     * The organization login will be unavailable for 90 days after deletion.
-     * Please review the Terms of Service regarding account deletion before using this endpoint:
+     * Deletes an organization and all its repositories. The organization login will be unavailable
+     * for 90 days after deletion. Please review the Terms of Service regarding account deletion
+     * before using this endpoint:
      * https://docs.github.com/site-policy/github-terms/github-terms-of-service
      */
-    suspend fun orgsDelete(clientConfig: ClientConfig, org: String, options: RequestOptions? = null): Map<String, Any> =
+    suspend fun orgsDelete(
+        clientConfig: ClientConfig,
+        org: String,
+        options: RequestOptions? = null,
+    ): Map<String, Any> =
         dev.octri.showcase.github.methods.OrgsDeleteOperation.orgsDelete(
             clientConfig,
             org,
@@ -774,15 +699,15 @@ object Orgs {
         )
 
     /**
-     * Deletes an organization and all its repositories.
-     * The organization login will be unavailable for 90 days after deletion.
-     * Please review the Terms of Service regarding account deletion before using this endpoint:
+     * Deletes an organization and all its repositories. The organization login will be unavailable
+     * for 90 days after deletion. Please review the Terms of Service regarding account deletion
+     * before using this endpoint:
      * https://docs.github.com/site-policy/github-terms/github-terms-of-service
      */
     suspend fun orgsDeleteWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
         dev.octri.showcase.github.methods.OrgsDeleteOperation.orgsDeleteWithRawResponse(
             clientConfig,
@@ -791,19 +716,14 @@ object Orgs {
         )
 
     /**
-     * Create or update deployment records for an artifact associated
-     * with an organization.
-     * This endpoint allows you to record information about a specific
-     * artifact, such as its name, digest, environments, cluster, and
-     * deployment.
-     * The deployment name has to be uniqe within a cluster (i.e a
-     * combination of logical, physical environment and cluster) as it
-     * identifies unique deployment.
-     * Multiple requests for the same combination of logical, physical
-     * environment, cluster and deployment name will only create one
-     * record, successive request will update the existing record.
-     * This allows for a stable tracking of a deployment where the actual
-     * deployed artifact can change over time.
+     * Create or update deployment records for an artifact associated with an organization. This
+     * endpoint allows you to record information about a specific artifact, such as its name,
+     * digest, environments, cluster, and deployment. The deployment name has to be uniqe within a
+     * cluster (i.e a combination of logical, physical environment and cluster) as it identifies
+     * unique deployment. Multiple requests for the same combination of logical, physical
+     * environment, cluster and deployment name will only create one record, successive request will
+     * update the existing record. This allows for a stable tracking of a deployment where the
+     * actual deployed artifact can change over time.
      */
     suspend fun orgsCreateArtifactDeploymentRecord(
         clientConfig: ClientConfig,
@@ -820,40 +740,36 @@ object Orgs {
         runtimeRisks: List<OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsCreateArtifactDeploymentRecordResponse =
-        dev.octri.showcase.github.methods.OrgsCreateArtifactDeploymentRecordOperation.orgsCreateArtifactDeploymentRecord(
-            clientConfig,
-            org,
-            name,
-            digest,
-            status,
-            logicalEnvironment,
-            deploymentName,
-            version,
-            physicalEnvironment,
-            cluster,
-            tags,
-            runtimeRisks,
-            githubRepository,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateArtifactDeploymentRecordOperation
+            .orgsCreateArtifactDeploymentRecord(
+                clientConfig,
+                org,
+                name,
+                digest,
+                status,
+                logicalEnvironment,
+                deploymentName,
+                version,
+                physicalEnvironment,
+                cluster,
+                tags,
+                runtimeRisks,
+                githubRepository,
+                returnRecords,
+                options,
+            )
 
     /**
-     * Create or update deployment records for an artifact associated
-     * with an organization.
-     * This endpoint allows you to record information about a specific
-     * artifact, such as its name, digest, environments, cluster, and
-     * deployment.
-     * The deployment name has to be uniqe within a cluster (i.e a
-     * combination of logical, physical environment and cluster) as it
-     * identifies unique deployment.
-     * Multiple requests for the same combination of logical, physical
-     * environment, cluster and deployment name will only create one
-     * record, successive request will update the existing record.
-     * This allows for a stable tracking of a deployment where the actual
-     * deployed artifact can change over time.
+     * Create or update deployment records for an artifact associated with an organization. This
+     * endpoint allows you to record information about a specific artifact, such as its name,
+     * digest, environments, cluster, and deployment. The deployment name has to be uniqe within a
+     * cluster (i.e a combination of logical, physical environment and cluster) as it identifies
+     * unique deployment. Multiple requests for the same combination of logical, physical
+     * environment, cluster and deployment name will only create one record, successive request will
+     * update the existing record. This allows for a stable tracking of a deployment where the
+     * actual deployed artifact can change over time.
      */
     suspend fun orgsCreateArtifactDeploymentRecordWithRawResponse(
         clientConfig: ClientConfig,
@@ -870,38 +786,37 @@ object Orgs {
         runtimeRisks: List<OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsCreateArtifactDeploymentRecordResponse> =
-        dev.octri.showcase.github.methods.OrgsCreateArtifactDeploymentRecordOperation.orgsCreateArtifactDeploymentRecordWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            digest,
-            status,
-            logicalEnvironment,
-            deploymentName,
-            version,
-            physicalEnvironment,
-            cluster,
-            tags,
-            runtimeRisks,
-            githubRepository,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateArtifactDeploymentRecordOperation
+            .orgsCreateArtifactDeploymentRecordWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                digest,
+                status,
+                logicalEnvironment,
+                deploymentName,
+                version,
+                physicalEnvironment,
+                cluster,
+                tags,
+                runtimeRisks,
+                githubRepository,
+                returnRecords,
+                options,
+            )
 
     /**
-     * Set deployment records for a given cluster.
-     * If proposed records in the 'deployments' field have identical 'cluster', 'logical_environment',
-     * 'physical_environment', and 'deployment_name' values as existing records, the existing records will be updated.
-     * If no existing records match, new records will be created.
-     * Note: Artifacts are uniquely identified by the combination of their repository and digest fields. If two entries
-     * in the deployments
-     * array resolve to the same repository and have identical digest fields but differing name and version fields, the
-     * endpoint will use
-     * the artifact name and version from the record processed first, since a single artifact (identified by repository
-     * and digest) can
-     * only have one name and version.
+     * Set deployment records for a given cluster. If proposed records in the 'deployments' field
+     * have identical 'cluster', 'logical_environment', 'physical_environment', and
+     * 'deployment_name' values as existing records, the existing records will be updated. If no
+     * existing records match, new records will be created. Note: Artifacts are uniquely identified
+     * by the combination of their repository and digest fields. If two entries in the deployments
+     * array resolve to the same repository and have identical digest fields but differing name and
+     * version fields, the endpoint will use the artifact name and version from the record processed
+     * first, since a single artifact (identified by repository and digest) can only have one name
+     * and version.
      */
     suspend fun orgsSetClusterDeploymentRecords(
         clientConfig: ClientConfig,
@@ -912,32 +827,31 @@ object Orgs {
         physicalEnvironment: String? = null,
         partialSuccess: Boolean? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsSetClusterDeploymentRecordsResponse =
-        dev.octri.showcase.github.methods.OrgsSetClusterDeploymentRecordsOperation.orgsSetClusterDeploymentRecords(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            partialSuccess,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetClusterDeploymentRecordsOperation
+            .orgsSetClusterDeploymentRecords(
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                partialSuccess,
+                returnRecords,
+                options,
+            )
 
     /**
-     * Set deployment records for a given cluster.
-     * If proposed records in the 'deployments' field have identical 'cluster', 'logical_environment',
-     * 'physical_environment', and 'deployment_name' values as existing records, the existing records will be updated.
-     * If no existing records match, new records will be created.
-     * Note: Artifacts are uniquely identified by the combination of their repository and digest fields. If two entries
-     * in the deployments
-     * array resolve to the same repository and have identical digest fields but differing name and version fields, the
-     * endpoint will use
-     * the artifact name and version from the record processed first, since a single artifact (identified by repository
-     * and digest) can
-     * only have one name and version.
+     * Set deployment records for a given cluster. If proposed records in the 'deployments' field
+     * have identical 'cluster', 'logical_environment', 'physical_environment', and
+     * 'deployment_name' values as existing records, the existing records will be updated. If no
+     * existing records match, new records will be created. Note: Artifacts are uniquely identified
+     * by the combination of their repository and digest fields. If two entries in the deployments
+     * array resolve to the same repository and have identical digest fields but differing name and
+     * version fields, the endpoint will use the artifact name and version from the record processed
+     * first, since a single artifact (identified by repository and digest) can only have one name
+     * and version.
      */
     suspend fun orgsSetClusterDeploymentRecordsWithRawResponse(
         clientConfig: ClientConfig,
@@ -948,25 +862,26 @@ object Orgs {
         physicalEnvironment: String? = null,
         partialSuccess: Boolean? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsSetClusterDeploymentRecordsResponse> =
-        dev.octri.showcase.github.methods.OrgsSetClusterDeploymentRecordsOperation.orgsSetClusterDeploymentRecordsWithRawResponse(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            partialSuccess,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetClusterDeploymentRecordsOperation
+            .orgsSetClusterDeploymentRecordsWithRawResponse(
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                partialSuccess,
+                returnRecords,
+                options,
+            )
 
     /**
-     * Create a background job to set deployment records for a given cluster.
-     * Performs validation and permission checks synchronously, returning rejected
-     * deployments immediately, then enqueues a background job for the actual
-     * deployment updates. Use the companion GET endpoint to poll for job status.
+     * Create a background job to set deployment records for a given cluster. Performs validation
+     * and permission checks synchronously, returning rejected deployments immediately, then
+     * enqueues a background job for the actual deployment updates. Use the companion GET endpoint
+     * to poll for job status.
      */
     suspend fun orgsCreateClusterDeploymentRecordsJob(
         clientConfig: ClientConfig,
@@ -975,23 +890,24 @@ object Orgs {
         logicalEnvironment: String,
         deployments: List<OrgsCreateClusterDeploymentRecordsJobDeploymentsItem>,
         physicalEnvironment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsCreateClusterDeploymentRecordsJobResponse =
-        dev.octri.showcase.github.methods.OrgsCreateClusterDeploymentRecordsJobOperation.orgsCreateClusterDeploymentRecordsJob(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateClusterDeploymentRecordsJobOperation
+            .orgsCreateClusterDeploymentRecordsJob(
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                options,
+            )
 
     /**
-     * Create a background job to set deployment records for a given cluster.
-     * Performs validation and permission checks synchronously, returning rejected
-     * deployments immediately, then enqueues a background job for the actual
-     * deployment updates. Use the companion GET endpoint to poll for job status.
+     * Create a background job to set deployment records for a given cluster. Performs validation
+     * and permission checks synchronously, returning rejected deployments immediately, then
+     * enqueues a background job for the actual deployment updates. Use the companion GET endpoint
+     * to poll for job status.
      */
     suspend fun orgsCreateClusterDeploymentRecordsJobWithRawResponse(
         clientConfig: ClientConfig,
@@ -1000,59 +916,57 @@ object Orgs {
         logicalEnvironment: String,
         deployments: List<OrgsCreateClusterDeploymentRecordsJobDeploymentsItem>,
         physicalEnvironment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsCreateClusterDeploymentRecordsJobResponse> =
-        dev.octri.showcase.github.methods.OrgsCreateClusterDeploymentRecordsJobOperation.orgsCreateClusterDeploymentRecordsJobWithRawResponse(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateClusterDeploymentRecordsJobOperation
+            .orgsCreateClusterDeploymentRecordsJobWithRawResponse(
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                options,
+            )
 
-    /**
-     * Get the status and results of a previously created cluster deployment records job.
-     */
+    /** Get the status and results of a previously created cluster deployment records job. */
     suspend fun orgsGetClusterDeploymentRecordsJob(
         clientConfig: ClientConfig,
         org: String,
         cluster: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsGetClusterDeploymentRecordsJobResponse =
-        dev.octri.showcase.github.methods.OrgsGetClusterDeploymentRecordsJobOperation.orgsGetClusterDeploymentRecordsJob(
-            clientConfig,
-            org,
-            cluster,
-            jobId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetClusterDeploymentRecordsJobOperation
+            .orgsGetClusterDeploymentRecordsJob(
+                clientConfig,
+                org,
+                cluster,
+                jobId,
+                options,
+            )
 
-    /**
-     * Get the status and results of a previously created cluster deployment records job.
-     */
+    /** Get the status and results of a previously created cluster deployment records job. */
     suspend fun orgsGetClusterDeploymentRecordsJobWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         cluster: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsGetClusterDeploymentRecordsJobResponse> =
-        dev.octri.showcase.github.methods.OrgsGetClusterDeploymentRecordsJobOperation.orgsGetClusterDeploymentRecordsJobWithRawResponse(
-            clientConfig,
-            org,
-            cluster,
-            jobId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetClusterDeploymentRecordsJobOperation
+            .orgsGetClusterDeploymentRecordsJobWithRawResponse(
+                clientConfig,
+                org,
+                cluster,
+                jobId,
+                options,
+            )
 
     /**
-     * Create metadata storage records for artifacts associated with an organization.
-     * This endpoint will create a new artifact storage record on behalf of any artifact matching the provided digest
-     * and
-     * associated with a repository owned by the organization.
+     * Create metadata storage records for artifacts associated with an organization. This endpoint
+     * will create a new artifact storage record on behalf of any artifact matching the provided
+     * digest and associated with a repository owned by the organization.
      */
     suspend fun orgsCreateArtifactStorageRecord(
         clientConfig: ClientConfig,
@@ -1067,29 +981,29 @@ object Orgs {
         status: OrgsCreateArtifactStorageRecordStatusEnum? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsCreateArtifactStorageRecordResponse =
-        dev.octri.showcase.github.methods.OrgsCreateArtifactStorageRecordOperation.orgsCreateArtifactStorageRecord(
-            clientConfig,
-            org,
-            name,
-            digest,
-            registryUrl,
-            version,
-            artifactUrl,
-            path,
-            repository,
-            status,
-            githubRepository,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateArtifactStorageRecordOperation
+            .orgsCreateArtifactStorageRecord(
+                clientConfig,
+                org,
+                name,
+                digest,
+                registryUrl,
+                version,
+                artifactUrl,
+                path,
+                repository,
+                status,
+                githubRepository,
+                returnRecords,
+                options,
+            )
 
     /**
-     * Create metadata storage records for artifacts associated with an organization.
-     * This endpoint will create a new artifact storage record on behalf of any artifact matching the provided digest
-     * and
-     * associated with a repository owned by the organization.
+     * Create metadata storage records for artifacts associated with an organization. This endpoint
+     * will create a new artifact storage record on behalf of any artifact matching the provided
+     * digest and associated with a repository owned by the organization.
      */
     suspend fun orgsCreateArtifactStorageRecordWithRawResponse(
         clientConfig: ClientConfig,
@@ -1104,105 +1018,108 @@ object Orgs {
         status: OrgsCreateArtifactStorageRecordStatusEnum? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsCreateArtifactStorageRecordResponse> =
-        dev.octri.showcase.github.methods.OrgsCreateArtifactStorageRecordOperation.orgsCreateArtifactStorageRecordWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            digest,
-            registryUrl,
-            version,
-            artifactUrl,
-            path,
-            repository,
-            status,
-            githubRepository,
-            returnRecords,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateArtifactStorageRecordOperation
+            .orgsCreateArtifactStorageRecordWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                digest,
+                registryUrl,
+                version,
+                artifactUrl,
+                path,
+                repository,
+                status,
+                githubRepository,
+                returnRecords,
+                options,
+            )
 
-    /**
-     * List deployment records for an artifact metadata associated with an organization.
-     */
+    /** List deployment records for an artifact metadata associated with an organization. */
     suspend fun orgsListArtifactDeploymentRecords(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListArtifactDeploymentRecordsResponse =
-        dev.octri.showcase.github.methods.OrgsListArtifactDeploymentRecordsOperation.orgsListArtifactDeploymentRecords(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListArtifactDeploymentRecordsOperation
+            .orgsListArtifactDeploymentRecords(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
-    /**
-     * List deployment records for an artifact metadata associated with an organization.
-     */
+    /** List deployment records for an artifact metadata associated with an organization. */
     suspend fun orgsListArtifactDeploymentRecordsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListArtifactDeploymentRecordsResponse> =
-        dev.octri.showcase.github.methods.OrgsListArtifactDeploymentRecordsOperation.orgsListArtifactDeploymentRecordsWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListArtifactDeploymentRecordsOperation
+            .orgsListArtifactDeploymentRecordsWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
     /**
-     * List artifact storage records with a given subject digest for repositories owned by an organization.
-     * Results are filtered by the authenticated user's permissions; records for repositories the user cannot read are
-     * omitted. Fine-grained access tokens require the `artifact-metadata:read` permission.
+     * List artifact storage records with a given subject digest for repositories owned by an
+     * organization. Results are filtered by the authenticated user's permissions; records for
+     * repositories the user cannot read are omitted. Fine-grained access tokens require the
+     * `artifact-metadata:read` permission.
      */
     suspend fun orgsListArtifactStorageRecords(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListArtifactStorageRecordsResponse =
-        dev.octri.showcase.github.methods.OrgsListArtifactStorageRecordsOperation.orgsListArtifactStorageRecords(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListArtifactStorageRecordsOperation
+            .orgsListArtifactStorageRecords(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
     /**
-     * List artifact storage records with a given subject digest for repositories owned by an organization.
-     * Results are filtered by the authenticated user's permissions; records for repositories the user cannot read are
-     * omitted. Fine-grained access tokens require the `artifact-metadata:read` permission.
+     * List artifact storage records with a given subject digest for repositories owned by an
+     * organization. Results are filtered by the authenticated user's permissions; records for
+     * repositories the user cannot read are omitted. Fine-grained access tokens require the
+     * `artifact-metadata:read` permission.
      */
     suspend fun orgsListArtifactStorageRecordsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListArtifactStorageRecordsResponse> =
-        dev.octri.showcase.github.methods.OrgsListArtifactStorageRecordsOperation.orgsListArtifactStorageRecordsWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListArtifactStorageRecordsOperation
+            .orgsListArtifactStorageRecordsWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
     /**
-     * List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
-     * organization.
-     * The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-     * permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-     * will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
-     * permission is required.
-     * **Please note:** in order to offer meaningful security benefits, an attestation's signature and timestamps
-     * **must** be cryptographically verified, and the identity of the attestation signer **must** be validated.
-     * Attestations can be verified using the [GitHub CLI `attestation verify`
-     * command](https://cli.github.com/manual/gh_attestation_verify). For more information, see [our guide on how to use
-     * artifact attestations to establish a build's
-     * provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
+     * List a collection of artifact attestations associated with any entry in a list of subject
+     * digests owned by an organization. The collection of attestations returned by this endpoint is
+     * filtered according to the authenticated user's permissions; if the authenticated user cannot
+     * read a repository, the attestations associated with that repository will not be included in
+     * the response. In addition, when using a fine-grained access token the `attestations:read`
+     * permission is required. **Please note:** in order to offer meaningful security benefits, an
+     * attestation's signature and timestamps **must** be cryptographically verified, and the
+     * identity of the attestation signer **must** be validated. Attestations can be verified using
+     * the
+     * [GitHub CLI `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify).
+     * For more information, see
+     * [our guide on how to use artifact attestations to establish a build's provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
      */
     suspend fun orgsListAttestationsBulk(
         clientConfig: ClientConfig,
@@ -1212,32 +1129,33 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListAttestationsBulkResponse =
-        dev.octri.showcase.github.methods.OrgsListAttestationsBulkOperation.orgsListAttestationsBulk(
-            clientConfig,
-            org,
-            subjectDigests,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAttestationsBulkOperation
+            .orgsListAttestationsBulk(
+                clientConfig,
+                org,
+                subjectDigests,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
 
     /**
-     * List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
-     * organization.
-     * The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-     * permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-     * will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
-     * permission is required.
-     * **Please note:** in order to offer meaningful security benefits, an attestation's signature and timestamps
-     * **must** be cryptographically verified, and the identity of the attestation signer **must** be validated.
-     * Attestations can be verified using the [GitHub CLI `attestation verify`
-     * command](https://cli.github.com/manual/gh_attestation_verify). For more information, see [our guide on how to use
-     * artifact attestations to establish a build's
-     * provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
+     * List a collection of artifact attestations associated with any entry in a list of subject
+     * digests owned by an organization. The collection of attestations returned by this endpoint is
+     * filtered according to the authenticated user's permissions; if the authenticated user cannot
+     * read a repository, the attestations associated with that repository will not be included in
+     * the response. In addition, when using a fine-grained access token the `attestations:read`
+     * permission is required. **Please note:** in order to offer meaningful security benefits, an
+     * attestation's signature and timestamps **must** be cryptographically verified, and the
+     * identity of the attestation signer **must** be validated. Attestations can be verified using
+     * the
+     * [GitHub CLI `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify).
+     * For more information, see
+     * [our guide on how to use artifact attestations to establish a build's provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
      */
     suspend fun orgsListAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
@@ -1247,92 +1165,99 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListAttestationsBulkResponse> =
-        dev.octri.showcase.github.methods.OrgsListAttestationsBulkOperation.orgsListAttestationsBulkWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigests,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAttestationsBulkOperation
+            .orgsListAttestationsBulkWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigests,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
 
     /**
-     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of
-     * `subject_digests` or `attestation_ids` to identify the attestations to remove, but not both. A 200 response
-     * confirms the bulk deletion request was processed.
+     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one
+     * of `subject_digests` or `attestation_ids` to identify the attestations to remove, but not
+     * both. A 200 response confirms the bulk deletion request was processed.
      */
     suspend fun orgsDeleteAttestationsBulk(
         clientConfig: ClientConfig,
         org: String,
         body: OrgsDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBulkOperation.orgsDeleteAttestationsBulk(
-            clientConfig,
-            org,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBulkOperation
+            .orgsDeleteAttestationsBulk(
+                clientConfig,
+                org,
+                body,
+                options,
+            )
 
     /**
-     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of
-     * `subject_digests` or `attestation_ids` to identify the attestations to remove, but not both. A 200 response
-     * confirms the bulk deletion request was processed.
+     * Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one
+     * of `subject_digests` or `attestation_ids` to identify the attestations to remove, but not
+     * both. A 200 response confirms the bulk deletion request was processed.
      */
     suspend fun orgsDeleteAttestationsBulkWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         body: OrgsDeleteAttestationsBulkBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBulkOperation.orgsDeleteAttestationsBulkWithRawResponse(
-            clientConfig,
-            org,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBulkOperation
+            .orgsDeleteAttestationsBulkWithRawResponse(
+                clientConfig,
+                org,
+                body,
+                options,
+            )
 
     /**
-     * Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
-     * organization and the artifact whose attestations you want to remove.
+     * Deletes artifact attestations associated with a subject digest. Use `org` and
+     * `subject_digest` to identify the organization and the artifact whose attestations you want to
+     * remove.
      */
     suspend fun orgsDeleteAttestationsBySubjectDigest(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBySubjectDigestOperation.orgsDeleteAttestationsBySubjectDigest(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBySubjectDigestOperation
+            .orgsDeleteAttestationsBySubjectDigest(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
     /**
-     * Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
-     * organization and the artifact whose attestations you want to remove.
+     * Deletes artifact attestations associated with a subject digest. Use `org` and
+     * `subject_digest` to identify the organization and the artifact whose attestations you want to
+     * remove.
      */
     suspend fun orgsDeleteAttestationsBySubjectDigestWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBySubjectDigestOperation.orgsDeleteAttestationsBySubjectDigestWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigest,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsBySubjectDigestOperation
+            .orgsDeleteAttestationsBySubjectDigestWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
 
     /**
-     * List repositories owned by the provided organization that have created at least one attested artifact
-     * Results will be sorted in ascending order by repository ID
+     * List repositories owned by the provided organization that have created at least one attested
+     * artifact Results will be sorted in ascending order by repository ID
      */
     suspend fun orgsListAttestationRepositories(
         clientConfig: ClientConfig,
@@ -1341,21 +1266,22 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgsListAttestationRepositoriesResponseItem> =
-        dev.octri.showcase.github.methods.OrgsListAttestationRepositoriesOperation.orgsListAttestationRepositories(
-            clientConfig,
-            org,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAttestationRepositoriesOperation
+            .orgsListAttestationRepositories(
+                clientConfig,
+                org,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
 
     /**
-     * List repositories owned by the provided organization that have created at least one attested artifact
-     * Results will be sorted in ascending order by repository ID
+     * List repositories owned by the provided organization that have created at least one attested
+     * artifact Results will be sorted in ascending order by repository ID
      */
     suspend fun orgsListAttestationRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1364,63 +1290,68 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgsListAttestationRepositoriesResponseItem>> =
-        dev.octri.showcase.github.methods.OrgsListAttestationRepositoriesOperation.orgsListAttestationRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAttestationRepositoriesOperation
+            .orgsListAttestationRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
 
     /**
-     * Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
+     * Delete an artifact attestation by unique ID that is associated with a repository owned by an
+     * org.
      */
     suspend fun orgsDeleteAttestationsById(
         clientConfig: ClientConfig,
         org: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsByIdOperation.orgsDeleteAttestationsById(
-            clientConfig,
-            org,
-            attestationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsByIdOperation
+            .orgsDeleteAttestationsById(
+                clientConfig,
+                org,
+                attestationId,
+                options,
+            )
 
     /**
-     * Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
+     * Delete an artifact attestation by unique ID that is associated with a repository owned by an
+     * org.
      */
     suspend fun orgsDeleteAttestationsByIdWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         attestationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteAttestationsByIdOperation.orgsDeleteAttestationsByIdWithRawResponse(
-            clientConfig,
-            org,
-            attestationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteAttestationsByIdOperation
+            .orgsDeleteAttestationsByIdWithRawResponse(
+                clientConfig,
+                org,
+                attestationId,
+                options,
+            )
 
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with repositories
-     * owned by an organization.
-     * The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-     * permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-     * will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
-     * permission is required.
-     * **Please note:** in order to offer meaningful security benefits, an attestation's signature and timestamps
-     * **must** be cryptographically verified, and the identity of the attestation signer **must** be validated.
-     * Attestations can be verified using the [GitHub CLI `attestation verify`
-     * command](https://cli.github.com/manual/gh_attestation_verify). For more information, see [our guide on how to use
-     * artifact attestations to establish a build's
-     * provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with repositories owned by an organization. The collection of attestations returned by this
+     * endpoint is filtered according to the authenticated user's permissions; if the authenticated
+     * user cannot read a repository, the attestations associated with that repository will not be
+     * included in the response. In addition, when using a fine-grained access token the
+     * `attestations:read` permission is required. **Please note:** in order to offer meaningful
+     * security benefits, an attestation's signature and timestamps **must** be cryptographically
+     * verified, and the identity of the attestation signer **must** be validated. Attestations can
+     * be verified using the
+     * [GitHub CLI `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify).
+     * For more information, see
+     * [our guide on how to use artifact attestations to establish a build's provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
      */
     suspend fun orgsListAttestations(
         clientConfig: ClientConfig,
@@ -1430,7 +1361,7 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListAttestationsResponse =
         dev.octri.showcase.github.methods.OrgsListAttestationsOperation.orgsListAttestations(
             clientConfig,
@@ -1444,18 +1375,18 @@ object Orgs {
         )
 
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with repositories
-     * owned by an organization.
-     * The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-     * permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-     * will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
-     * permission is required.
-     * **Please note:** in order to offer meaningful security benefits, an attestation's signature and timestamps
-     * **must** be cryptographically verified, and the identity of the attestation signer **must** be validated.
-     * Attestations can be verified using the [GitHub CLI `attestation verify`
-     * command](https://cli.github.com/manual/gh_attestation_verify). For more information, see [our guide on how to use
-     * artifact attestations to establish a build's
-     * provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with repositories owned by an organization. The collection of attestations returned by this
+     * endpoint is filtered according to the authenticated user's permissions; if the authenticated
+     * user cannot read a repository, the attestations associated with that repository will not be
+     * included in the response. In addition, when using a fine-grained access token the
+     * `attestations:read` permission is required. **Please note:** in order to offer meaningful
+     * security benefits, an attestation's signature and timestamps **must** be cryptographically
+     * verified, and the identity of the attestation signer **must** be validated. Attestations can
+     * be verified using the
+     * [GitHub CLI `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify).
+     * For more information, see
+     * [our guide on how to use artifact attestations to establish a build's provenance](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds).
      */
     suspend fun orgsListAttestationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1465,18 +1396,19 @@ object Orgs {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListAttestationsResponse> =
-        dev.octri.showcase.github.methods.OrgsListAttestationsOperation.orgsListAttestationsWithRawResponse(
-            clientConfig,
-            org,
-            subjectDigest,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAttestationsOperation
+            .orgsListAttestationsWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
 
     /**
      * Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
@@ -1486,7 +1418,7 @@ object Orgs {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> =
         dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation.orgsListBlockedUsers(
             clientConfig,
@@ -1504,34 +1436,36 @@ object Orgs {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> =
-        dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation.orgsListBlockedUsersWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation
+            .orgsListBlockedUsersWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists users blocked by an organization. Use `per_page` and `page` to paginate the
-     * results.
+     * Iterates through all pages: Lists users blocked by an organization. Use `per_page` and `page`
+     * to paginate the results.
      */
     fun orgsListBlockedUsersPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
-        dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation.orgsListBlockedUsersPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation
+            .orgsListBlockedUsersPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
@@ -1541,7 +1475,7 @@ object Orgs {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
         dev.octri.showcase.github.methods.OrgsListBlockedUsersOperation.orgsListBlockedUsersPages(
             clientConfig,
@@ -1552,14 +1486,15 @@ object Orgs {
         )
 
     /**
-     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
-     * blocking the user, or if the user account has been identified as spam by GitHub.
+     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the
+     * organization is not blocking the user, or if the user account has been identified as spam by
+     * GitHub.
      */
     suspend fun orgsCheckBlockedUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsCheckBlockedUserOperation.orgsCheckBlockedUser(
             clientConfig,
@@ -1569,31 +1504,33 @@ object Orgs {
         )
 
     /**
-     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
-     * blocking the user, or if the user account has been identified as spam by GitHub.
+     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the
+     * organization is not blocking the user, or if the user account has been identified as spam by
+     * GitHub.
      */
     suspend fun orgsCheckBlockedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCheckBlockedUserOperation.orgsCheckBlockedUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCheckBlockedUserOperation
+            .orgsCheckBlockedUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
-     * the given user a 422 is returned.
+     * Blocks the given user on behalf of the specified organization and returns a 204. If the
+     * organization cannot block the given user a 422 is returned.
      */
     suspend fun orgsBlockUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsBlockUserOperation.orgsBlockUser(
             clientConfig,
@@ -1603,14 +1540,14 @@ object Orgs {
         )
 
     /**
-     * Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
-     * the given user a 422 is returned.
+     * Blocks the given user on behalf of the specified organization and returns a 204. If the
+     * organization cannot block the given user a 422 is returned.
      */
     suspend fun orgsBlockUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.OrgsBlockUserOperation.orgsBlockUserWithRawResponse(
             clientConfig,
@@ -1619,14 +1556,12 @@ object Orgs {
             options,
         )
 
-    /**
-     * Unblocks the given user on behalf of the specified organization.
-     */
+    /** Unblocks the given user on behalf of the specified organization. */
     suspend fun orgsUnblockUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsUnblockUserOperation.orgsUnblockUser(
             clientConfig,
@@ -1635,14 +1570,12 @@ object Orgs {
             options,
         )
 
-    /**
-     * Unblocks the given user on behalf of the specified organization.
-     */
+    /** Unblocks the given user on behalf of the specified organization. */
     suspend fun orgsUnblockUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.OrgsUnblockUserOperation.orgsUnblockUserWithRawResponse(
             clientConfig,
@@ -1652,94 +1585,97 @@ object Orgs {
         )
 
     /**
-     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-     * failed and the reason for the failure.
+     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at
+     * which the invitation failed and the reason for the failure.
      */
     suspend fun orgsListFailedInvitations(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation.orgsListFailedInvitations(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation
+            .orgsListFailedInvitations(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-     * failed and the reason for the failure.
+     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at
+     * which the invitation failed and the reason for the failure.
      */
     suspend fun orgsListFailedInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation.orgsListFailedInvitationsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation
+            .orgsListFailedInvitationsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: The return hash contains `failed_at` and `failed_reason` fields which represent the
-     * time at which the invitation failed and the reason for the failure.
+     * Iterates through all pages: The return hash contains `failed_at` and `failed_reason` fields
+     * which represent the time at which the invitation failed and the reason for the failure.
      */
     fun orgsListFailedInvitationsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation.orgsListFailedInvitationsPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation
+            .orgsListFailedInvitationsPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-     * failed and the reason for the failure.
+     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at
+     * which the invitation failed and the reason for the failure.
      */
     fun orgsListFailedInvitationsPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation.orgsListFailedInvitationsPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListFailedInvitationsOperation
+            .orgsListFailedInvitationsPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List webhooks for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * List webhooks for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsListWebhooks(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgHook> =
         dev.octri.showcase.github.methods.OrgsListWebhooksOperation.orgsListWebhooks(
             clientConfig,
@@ -1750,18 +1686,17 @@ object Orgs {
         )
 
     /**
-     * List webhooks for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * List webhooks for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsListWebhooksWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgHook>> =
         dev.octri.showcase.github.methods.OrgsListWebhooksOperation.orgsListWebhooksWithRawResponse(
             clientConfig,
@@ -1772,18 +1707,18 @@ object Orgs {
         )
 
     /**
-     * Iterates through all pages: List webhooks for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Iterates through all pages: List webhooks for an organization. The authenticated user must be
+     * an organization owner to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that
+     * they did not create and users cannot list, view, or edit webhooks that were created by OAuth
+     * apps.
      */
     fun orgsListWebhooksPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrgHook> =
         dev.octri.showcase.github.methods.OrgsListWebhooksOperation.orgsListWebhooksPaginated(
             clientConfig,
@@ -1794,18 +1729,17 @@ object Orgs {
         )
 
     /**
-     * List webhooks for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * List webhooks for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     fun orgsListWebhooksPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrgHook>, OrgHook>> =
         dev.octri.showcase.github.methods.OrgsListWebhooksOperation.orgsListWebhooksPages(
             clientConfig,
@@ -1816,12 +1750,10 @@ object Orgs {
         )
 
     /**
-     * Create a hook that posts payloads in JSON format.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or
-     * edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth
-     * apps.
+     * Create a hook that posts payloads in JSON format. You must be an organization owner to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook`
+     * scope. OAuth apps cannot list, view, or edit webhooks that they did not create and users
+     * cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsCreateWebhook(
         clientConfig: ClientConfig,
@@ -1830,7 +1762,7 @@ object Orgs {
         config: OrgsCreateWebhookConfig,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook =
         dev.octri.showcase.github.methods.OrgsCreateWebhookOperation.orgsCreateWebhook(
             clientConfig,
@@ -1843,12 +1775,10 @@ object Orgs {
         )
 
     /**
-     * Create a hook that posts payloads in JSON format.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or
-     * edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth
-     * apps.
+     * Create a hook that posts payloads in JSON format. You must be an organization owner to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook`
+     * scope. OAuth apps cannot list, view, or edit webhooks that they did not create and users
+     * cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsCreateWebhookWithRawResponse(
         clientConfig: ClientConfig,
@@ -1857,31 +1787,31 @@ object Orgs {
         config: OrgsCreateWebhookConfig,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> =
-        dev.octri.showcase.github.methods.OrgsCreateWebhookOperation.orgsCreateWebhookWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            config,
-            events,
-            active,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateWebhookOperation
+            .orgsCreateWebhookWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                config,
+                events,
+                active,
+                options,
+            )
 
     /**
-     * Returns a webhook configured in an organization. To get only the webhook
-     * `config` properties, see "Get a webhook configuration for an organization.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns a webhook configured in an organization. To get only the webhook `config` properties,
+     * see "Get a webhook configuration for an organization. You must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsGetWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook =
         dev.octri.showcase.github.methods.OrgsGetWebhookOperation.orgsGetWebhook(
             clientConfig,
@@ -1891,18 +1821,17 @@ object Orgs {
         )
 
     /**
-     * Returns a webhook configured in an organization. To get only the webhook
-     * `config` properties, see "Get a webhook configuration for an organization.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns a webhook configured in an organization. To get only the webhook `config` properties,
+     * see "Get a webhook configuration for an organization. You must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsGetWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> =
         dev.octri.showcase.github.methods.OrgsGetWebhookOperation.orgsGetWebhookWithRawResponse(
             clientConfig,
@@ -1912,10 +1841,10 @@ object Orgs {
         )
 
     /**
-     * Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration.
-     * If you previously set a `secret`, provide the same secret or a new one; otherwise, the secret is removed. You
-     * must be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org_hook` scope.
+     * Updates an organization webhook, including its delivery URL, subscribed events, active state,
+     * and configuration. If you previously set a `secret`, provide the same secret or a new one;
+     * otherwise, the secret is removed. You must be an organization owner, and OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org_hook` scope.
      */
     suspend fun orgsUpdateWebhook(
         clientConfig: ClientConfig,
@@ -1925,7 +1854,7 @@ object Orgs {
         events: List<String>? = null,
         active: Boolean? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgHook =
         dev.octri.showcase.github.methods.OrgsUpdateWebhookOperation.orgsUpdateWebhook(
             clientConfig,
@@ -1939,10 +1868,10 @@ object Orgs {
         )
 
     /**
-     * Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration.
-     * If you previously set a `secret`, provide the same secret or a new one; otherwise, the secret is removed. You
-     * must be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org_hook` scope.
+     * Updates an organization webhook, including its delivery URL, subscribed events, active state,
+     * and configuration. If you previously set a `secret`, provide the same secret or a new one;
+     * otherwise, the secret is removed. You must be an organization owner, and OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org_hook` scope.
      */
     suspend fun orgsUpdateWebhookWithRawResponse(
         clientConfig: ClientConfig,
@@ -1952,31 +1881,31 @@ object Orgs {
         events: List<String>? = null,
         active: Boolean? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgHook> =
-        dev.octri.showcase.github.methods.OrgsUpdateWebhookOperation.orgsUpdateWebhookWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            config,
-            events,
-            active,
-            name,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateWebhookOperation
+            .orgsUpdateWebhookWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                config,
+                events,
+                active,
+                name,
+                options,
+            )
 
     /**
-     * Delete a webhook for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Delete a webhook for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsDeleteWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsDeleteWebhookOperation.orgsDeleteWebhook(
             clientConfig,
@@ -1986,71 +1915,74 @@ object Orgs {
         )
 
     /**
-     * Delete a webhook for an organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Delete a webhook for an organization. The authenticated user must be an organization owner to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not
+     * create and users cannot list, view, or edit webhooks that were created by OAuth apps.
      */
     suspend fun orgsDeleteWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteWebhookOperation.orgsDeleteWebhookWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteWebhookOperation
+            .orgsDeleteWebhookWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                options,
+            )
 
     /**
-     * Returns the webhook configuration for an organization. To get more information about the webhook, including the
-     * `active` state and `events`, use "Get an organization webhook ."
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns the webhook configuration for an organization. To get more information about the
+     * webhook, including the `active` state and `events`, use "Get an organization webhook ." You
+     * must be an organization owner to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+     * that they did not create and users cannot list, view, or edit webhooks that were created by
+     * OAuth apps.
      */
     suspend fun orgsGetWebhookConfigForOrg(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig =
-        dev.octri.showcase.github.methods.OrgsGetWebhookConfigForOrgOperation.orgsGetWebhookConfigForOrg(
-            clientConfig,
-            org,
-            hookId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetWebhookConfigForOrgOperation
+            .orgsGetWebhookConfigForOrg(
+                clientConfig,
+                org,
+                hookId,
+                options,
+            )
 
     /**
-     * Returns the webhook configuration for an organization. To get more information about the webhook, including the
-     * `active` state and `events`, use "Get an organization webhook ."
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns the webhook configuration for an organization. To get more information about the
+     * webhook, including the `active` state and `events`, use "Get an organization webhook ." You
+     * must be an organization owner to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
+     * that they did not create and users cannot list, view, or edit webhooks that were created by
+     * OAuth apps.
      */
     suspend fun orgsGetWebhookConfigForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> =
-        dev.octri.showcase.github.methods.OrgsGetWebhookConfigForOrgOperation.orgsGetWebhookConfigForOrgWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetWebhookConfigForOrgOperation
+            .orgsGetWebhookConfigForOrgWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                options,
+            )
 
     /**
-     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`,
-     * `secret`, or `insecure_ssl` without changing the webhook's active state or subscribed events. You must be an
-     * organization owner, and OAuth app tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`,
+     * `content_type`, `secret`, or `insecure_ssl` without changing the webhook's active state or
+     * subscribed events. You must be an organization owner, and OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org_hook` scope.
      */
     suspend fun orgsUpdateWebhookConfigForOrg(
         clientConfig: ClientConfig,
@@ -2060,23 +1992,25 @@ object Orgs {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig =
-        dev.octri.showcase.github.methods.OrgsUpdateWebhookConfigForOrgOperation.orgsUpdateWebhookConfigForOrg(
-            clientConfig,
-            org,
-            hookId,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateWebhookConfigForOrgOperation
+            .orgsUpdateWebhookConfigForOrg(
+                clientConfig,
+                org,
+                hookId,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
 
     /**
-     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`,
-     * `secret`, or `insecure_ssl` without changing the webhook's active state or subscribed events. You must be an
-     * organization owner, and OAuth app tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Updates the configuration used to deliver an organization webhook's payloads. Set `url`,
+     * `content_type`, `secret`, or `insecure_ssl` without changing the webhook's active state or
+     * subscribed events. You must be an organization owner, and OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org_hook` scope.
      */
     suspend fun orgsUpdateWebhookConfigForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -2086,25 +2020,26 @@ object Orgs {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WebhookConfig> =
-        dev.octri.showcase.github.methods.OrgsUpdateWebhookConfigForOrgOperation.orgsUpdateWebhookConfigForOrgWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            url,
-            contentType,
-            secret,
-            insecureSsl,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateWebhookConfigForOrgOperation
+            .orgsUpdateWebhookConfigForOrgWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                url,
+                contentType,
+                secret,
+                insecureSsl,
+                options,
+            )
 
     /**
-     * Returns a list of webhook deliveries for a webhook configured in an organization.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns a list of webhook deliveries for a webhook configured in an organization. You must be
+     * an organization owner to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that
+     * they did not create and users cannot list, view, or edit webhooks that were created by OAuth
+     * apps.
      */
     suspend fun orgsListWebhookDeliveries(
         clientConfig: ClientConfig,
@@ -2113,24 +2048,25 @@ object Orgs {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> =
-        dev.octri.showcase.github.methods.OrgsListWebhookDeliveriesOperation.orgsListWebhookDeliveries(
-            clientConfig,
-            org,
-            hookId,
-            perPage,
-            cursor,
-            status,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListWebhookDeliveriesOperation
+            .orgsListWebhookDeliveries(
+                clientConfig,
+                org,
+                hookId,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
 
     /**
-     * Returns a list of webhook deliveries for a webhook configured in an organization.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * Returns a list of webhook deliveries for a webhook configured in an organization. You must be
+     * an organization owner to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that
+     * they did not create and users cannot list, view, or edit webhooks that were created by OAuth
+     * apps.
      */
     suspend fun orgsListWebhookDeliveriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -2139,29 +2075,31 @@ object Orgs {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<HookDeliveryItem>> =
-        dev.octri.showcase.github.methods.OrgsListWebhookDeliveriesOperation.orgsListWebhookDeliveriesWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            perPage,
-            cursor,
-            status,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListWebhookDeliveriesOperation
+            .orgsListWebhookDeliveriesWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                perPage,
+                cursor,
+                status,
+                options,
+            )
 
     /**
-     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and `delivery_id` to identify the
-     * webhook and delivery whose details you need. You must be an organization owner, and OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org_hook` scope.
+     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and
+     * `delivery_id` to identify the webhook and delivery whose details you need. You must be an
+     * organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      */
     suspend fun orgsGetWebhookDelivery(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery =
         dev.octri.showcase.github.methods.OrgsGetWebhookDeliveryOperation.orgsGetWebhookDelivery(
             clientConfig,
@@ -2172,78 +2110,83 @@ object Orgs {
         )
 
     /**
-     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and `delivery_id` to identify the
-     * webhook and delivery whose details you need. You must be an organization owner, and OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org_hook` scope.
+     * Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and
+     * `delivery_id` to identify the webhook and delivery whose details you need. You must be an
+     * organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      */
     suspend fun orgsGetWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HookDelivery> =
-        dev.octri.showcase.github.methods.OrgsGetWebhookDeliveryOperation.orgsGetWebhookDeliveryWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetWebhookDeliveryOperation
+            .orgsGetWebhookDeliveryWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                deliveryId,
+                options,
+            )
 
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization. Use `hook_id` and
-     * `delivery_id` to identify the webhook and delivery to redeliver. You must be an organization owner, and OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization.
+     * Use `hook_id` and `delivery_id` to identify the webhook and delivery to redeliver. You must
+     * be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      */
     suspend fun orgsRedeliverWebhookDelivery(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.github.methods.OrgsRedeliverWebhookDeliveryOperation.orgsRedeliverWebhookDelivery(
-            clientConfig,
-            org,
-            hookId,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRedeliverWebhookDeliveryOperation
+            .orgsRedeliverWebhookDelivery(
+                clientConfig,
+                org,
+                hookId,
+                deliveryId,
+                options,
+            )
 
     /**
-     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization. Use `hook_id` and
-     * `delivery_id` to identify the webhook and delivery to redeliver. You must be an organization owner, and OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org_hook` scope.
+     * Triggers a redelivery attempt for a delivery made by a webhook configured in an organization.
+     * Use `hook_id` and `delivery_id` to identify the webhook and delivery to redeliver. You must
+     * be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org_hook` scope.
      */
     suspend fun orgsRedeliverWebhookDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.github.methods.OrgsRedeliverWebhookDeliveryOperation.orgsRedeliverWebhookDeliveryWithRawResponse(
-            clientConfig,
-            org,
-            hookId,
-            deliveryId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRedeliverWebhookDeliveryOperation
+            .orgsRedeliverWebhookDeliveryWithRawResponse(
+                clientConfig,
+                org,
+                hookId,
+                deliveryId,
+                options,
+            )
 
     /**
-     * This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event)
-     * to be sent to the hook.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to
+     * the hook. You must be an organization owner to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
+     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that
+     * were created by OAuth apps.
      */
     suspend fun orgsPingWebhook(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsPingWebhookOperation.orgsPingWebhook(
             clientConfig,
@@ -2253,18 +2196,17 @@ object Orgs {
         )
 
     /**
-     * This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event)
-     * to be sent to the hook.
-     * You must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
-     * or edit
-     * webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
+     * This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to
+     * the hook. You must be an organization owner to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
+     * or edit webhooks that they did not create and users cannot list, view, or edit webhooks that
+     * were created by OAuth apps.
      */
     suspend fun orgsPingWebhookWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.OrgsPingWebhookOperation.orgsPingWebhookWithRawResponse(
             clientConfig,
@@ -2274,9 +2216,10 @@ object Orgs {
         )
 
     /**
-     * Get API request count statistics for an actor broken down by route within a specified time frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request count statistics for an actor broken down by route within a specified time
+     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after
+     * making a request. During incidents or periods of unusually high volume, it may take longer to
+     * show up.
      */
     suspend fun apiInsightsGetRouteStatsByActor(
         clientConfig: ClientConfig,
@@ -2290,27 +2233,29 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsRouteStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation.apiInsightsGetRouteStatsByActor(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation
+            .apiInsightsGetRouteStatsByActor(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                apiRouteSubstring,
+                options,
+            )
 
     /**
-     * Get API request count statistics for an actor broken down by route within a specified time frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request count statistics for an actor broken down by route within a specified time
+     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after
+     * making a request. During incidents or periods of unusually high volume, it may take longer to
+     * show up.
      */
     suspend fun apiInsightsGetRouteStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -2324,28 +2269,29 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsRouteStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation.apiInsightsGetRouteStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation
+            .apiInsightsGetRouteStatsByActorWithRawResponse(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                apiRouteSubstring,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Get API request count statistics for an actor broken down by route within a specified
-     * time frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Iterates through all pages: Get API request count statistics for an actor broken down by
+     * route within a specified time frame. Under normal conditions, you can expect API data to
+     * appear within 4–6 hours after making a request. During incidents or periods of unusually high
+     * volume, it may take longer to show up.
      */
     fun apiInsightsGetRouteStatsByActorPaginated(
         clientConfig: ClientConfig,
@@ -2359,27 +2305,29 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsRouteStatsItem> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation.apiInsightsGetRouteStatsByActorPaginated(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation
+            .apiInsightsGetRouteStatsByActorPaginated(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                apiRouteSubstring,
+                options,
+            )
 
     /**
-     * Get API request count statistics for an actor broken down by route within a specified time frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request count statistics for an actor broken down by route within a specified time
+     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after
+     * making a request. During incidents or periods of unusually high volume, it may take longer to
+     * show up.
      */
     fun apiInsightsGetRouteStatsByActorPages(
         clientConfig: ClientConfig,
@@ -2393,28 +2341,29 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiInsightsRouteStats, ApiInsightsRouteStatsItem>> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation.apiInsightsGetRouteStatsByActorPages(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetRouteStatsByActorOperation
+            .apiInsightsGetRouteStatsByActorPages(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                apiRouteSubstring,
+                options,
+            )
 
     /**
-     * Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
-     * users or GitHub Apps.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request statistics for all subjects within an organization within a specified time
+     * frame. Subjects can be users or GitHub Apps. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSubjectStats(
         clientConfig: ClientConfig,
@@ -2426,26 +2375,27 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSubjectStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation.apiInsightsGetSubjectStats(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation
+            .apiInsightsGetSubjectStats(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                subjectNameSubstring,
+                options,
+            )
 
     /**
-     * Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
-     * users or GitHub Apps.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request statistics for all subjects within an organization within a specified time
+     * frame. Subjects can be users or GitHub Apps. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSubjectStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2457,26 +2407,27 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSubjectStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation.apiInsightsGetSubjectStatsWithRawResponse(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation
+            .apiInsightsGetSubjectStatsWithRawResponse(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                subjectNameSubstring,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Get API request statistics for all subjects within an organization within a specified
-     * time frame. Subjects can be users or GitHub Apps.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Iterates through all pages: Get API request statistics for all subjects within an
+     * organization within a specified time frame. Subjects can be users or GitHub Apps. Under
+     * normal conditions, you can expect API data to appear within 4–6 hours after making a request.
+     * During incidents or periods of unusually high volume, it may take longer to show up.
      */
     fun apiInsightsGetSubjectStatsPaginated(
         clientConfig: ClientConfig,
@@ -2488,26 +2439,27 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsSubjectStatsItem> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation.apiInsightsGetSubjectStatsPaginated(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation
+            .apiInsightsGetSubjectStatsPaginated(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                subjectNameSubstring,
+                options,
+            )
 
     /**
-     * Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
-     * users or GitHub Apps.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request statistics for all subjects within an organization within a specified time
+     * frame. Subjects can be users or GitHub Apps. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      */
     fun apiInsightsGetSubjectStatsPages(
         clientConfig: ClientConfig,
@@ -2519,66 +2471,69 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiInsightsSubjectStats, ApiInsightsSubjectStatsItem>> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation.apiInsightsGetSubjectStatsPages(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSubjectStatsOperation
+            .apiInsightsGetSubjectStatsPages(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                subjectNameSubstring,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests made within an organization by all users and apps within a specified time
-     * frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get overall statistics of API requests made within an organization by all users and apps
+     * within a specified time frame. Under normal conditions, you can expect API data to appear
+     * within 4–6 hours after making a request. During incidents or periods of unusually high
+     * volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStats(
         clientConfig: ClientConfig,
         org: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsOperation.apiInsightsGetSummaryStats(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsOperation
+            .apiInsightsGetSummaryStats(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests made within an organization by all users and apps within a specified time
-     * frame.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get overall statistics of API requests made within an organization by all users and apps
+     * within a specified time frame. Under normal conditions, you can expect API data to appear
+     * within 4–6 hours after making a request. During incidents or periods of unusually high
+     * volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStatsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsOperation.apiInsightsGetSummaryStatsWithRawResponse(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsOperation
+            .apiInsightsGetSummaryStatsWithRawResponse(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests within the organization for a user.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
+     * Get overall statistics of API requests within the organization for a user. Under normal
+     * conditions, you can expect API data to appear within 4–6 hours after making a request. During
      * incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStatsByUser(
@@ -2587,20 +2542,21 @@ object Orgs {
         userId: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByUserOperation.apiInsightsGetSummaryStatsByUser(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByUserOperation
+            .apiInsightsGetSummaryStatsByUser(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests within the organization for a user.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
+     * Get overall statistics of API requests within the organization for a user. Under normal
+     * conditions, you can expect API data to appear within 4–6 hours after making a request. During
      * incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStatsByUserWithRawResponse(
@@ -2609,22 +2565,23 @@ object Orgs {
         userId: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByUserOperation.apiInsightsGetSummaryStatsByUserWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByUserOperation
+            .apiInsightsGetSummaryStatsByUserWithRawResponse(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests within the organization made by a specific actor. Actors can be GitHub App
-     * installations, OAuth apps or other tokens on behalf of a user.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get overall statistics of API requests within the organization made by a specific actor.
+     * Actors can be GitHub App installations, OAuth apps or other tokens on behalf of a user. Under
+     * normal conditions, you can expect API data to appear within 4–6 hours after making a request.
+     * During incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStatsByActor(
         clientConfig: ClientConfig,
@@ -2633,23 +2590,24 @@ object Orgs {
         actorId: Long,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByActorOperation.apiInsightsGetSummaryStatsByActor(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByActorOperation
+            .apiInsightsGetSummaryStatsByActor(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get overall statistics of API requests within the organization made by a specific actor. Actors can be GitHub App
-     * installations, OAuth apps or other tokens on behalf of a user.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get overall statistics of API requests within the organization made by a specific actor.
+     * Actors can be GitHub App installations, OAuth apps or other tokens on behalf of a user. Under
+     * normal conditions, you can expect API data to appear within 4–6 hours after making a request.
+     * During incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetSummaryStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -2658,23 +2616,24 @@ object Orgs {
         actorId: Long,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByActorOperation.apiInsightsGetSummaryStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetSummaryStatsByActorOperation
+            .apiInsightsGetSummaryStatsByActorWithRawResponse(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization over a specified time
-     * period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization over a
+     * specified time period. Under normal conditions, you can expect API data to appear within 4–6
+     * hours after making a request. During incidents or periods of unusually high volume, it may
+     * take longer to show up.
      */
     suspend fun apiInsightsGetTimeStats(
         clientConfig: ClientConfig,
@@ -2682,22 +2641,23 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsOperation.apiInsightsGetTimeStats(
-            clientConfig,
-            org,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsOperation
+            .apiInsightsGetTimeStats(
+                clientConfig,
+                org,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization over a specified time
-     * period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization over a
+     * specified time period. Under normal conditions, you can expect API data to appear within 4–6
+     * hours after making a request. During incidents or periods of unusually high volume, it may
+     * take longer to show up.
      */
     suspend fun apiInsightsGetTimeStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2705,22 +2665,23 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsOperation.apiInsightsGetTimeStatsWithRawResponse(
-            clientConfig,
-            org,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsOperation
+            .apiInsightsGetTimeStatsWithRawResponse(
+                clientConfig,
+                org,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific user over a
-     * specified time period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific user over a specified time period. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetTimeStatsByUser(
         clientConfig: ClientConfig,
@@ -2729,23 +2690,24 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByUserOperation.apiInsightsGetTimeStatsByUser(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByUserOperation
+            .apiInsightsGetTimeStatsByUser(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific user over a
-     * specified time period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific user over a specified time period. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetTimeStatsByUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -2754,23 +2716,24 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByUserOperation.apiInsightsGetTimeStatsByUserWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByUserOperation
+            .apiInsightsGetTimeStatsByUserWithRawResponse(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific actor within a
-     * specified time period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific actor within a specified time period. Under normal conditions, you can expect API
+     * data to appear within 4–6 hours after making a request. During incidents or periods of
+     * unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetTimeStatsByActor(
         clientConfig: ClientConfig,
@@ -2780,24 +2743,25 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByActorOperation.apiInsightsGetTimeStatsByActor(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByActorOperation
+            .apiInsightsGetTimeStatsByActor(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific actor within a
-     * specified time period.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific actor within a specified time period. Under normal conditions, you can expect API
+     * data to appear within 4–6 hours after making a request. During incidents or periods of
+     * unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetTimeStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -2807,23 +2771,24 @@ object Orgs {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByActorOperation.apiInsightsGetTimeStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetTimeStatsByActorOperation
+            .apiInsightsGetTimeStatsByActorWithRawResponse(
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
 
     /**
      * Get API usage statistics within an organization for a user broken down by the type of access.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a
+     * request. During incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetUserStats(
         clientConfig: ClientConfig,
@@ -2836,26 +2801,27 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsUserStats =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation.apiInsightsGetUserStats(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation
+            .apiInsightsGetUserStats(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                actorNameSubstring,
+                options,
+            )
 
     /**
      * Get API usage statistics within an organization for a user broken down by the type of access.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a
+     * request. During incidents or periods of unusually high volume, it may take longer to show up.
      */
     suspend fun apiInsightsGetUserStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2868,27 +2834,28 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsUserStats> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation.apiInsightsGetUserStatsWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation
+            .apiInsightsGetUserStatsWithRawResponse(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                actorNameSubstring,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Get API usage statistics within an organization for a user broken down by the type of
-     * access.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Iterates through all pages: Get API usage statistics within an organization for a user broken
+     * down by the type of access. Under normal conditions, you can expect API data to appear within
+     * 4–6 hours after making a request. During incidents or periods of unusually high volume, it
+     * may take longer to show up.
      */
     fun apiInsightsGetUserStatsPaginated(
         clientConfig: ClientConfig,
@@ -2901,26 +2868,27 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsUserStatsItem> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation.apiInsightsGetUserStatsPaginated(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation
+            .apiInsightsGetUserStatsPaginated(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                actorNameSubstring,
+                options,
+            )
 
     /**
      * Get API usage statistics within an organization for a user broken down by the type of access.
-     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a
+     * request. During incidents or periods of unusually high volume, it may take longer to show up.
      */
     fun apiInsightsGetUserStatsPages(
         clientConfig: ClientConfig,
@@ -2933,111 +2901,116 @@ object Orgs {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ApiInsightsUserStats, ApiInsightsUserStatsItem>> =
-        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation.apiInsightsGetUserStatsPages(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsApiInsightsGetUserStatsOperation
+            .apiInsightsGetUserStatsPages(
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                actorNameSubstring,
+                options,
+            )
 
     /**
-     * Lists all GitHub Apps in an organization. The installation count includes
-     * all GitHub Apps installed on repositories in the organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps
+     * installed on repositories in the organization. The authenticated user must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:read` scope to use this endpoint.
      */
     suspend fun orgsListAppInstallations(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListAppInstallationsResponse =
-        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation.orgsListAppInstallations(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation
+            .orgsListAppInstallations(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists all GitHub Apps in an organization. The installation count includes
-     * all GitHub Apps installed on repositories in the organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps
+     * installed on repositories in the organization. The authenticated user must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:read` scope to use this endpoint.
      */
     suspend fun orgsListAppInstallationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListAppInstallationsResponse> =
-        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation.orgsListAppInstallationsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation
+            .orgsListAppInstallationsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists all GitHub Apps in an organization. The installation count includes
-     * all GitHub Apps installed on repositories in the organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Iterates through all pages: Lists all GitHub Apps in an organization. The installation count
+     * includes all GitHub Apps installed on repositories in the organization. The authenticated
+     * user must be an organization owner to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:read` scope to use this endpoint.
      */
     fun orgsListAppInstallationsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
-        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation.orgsListAppInstallationsPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation
+            .orgsListAppInstallationsPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists all GitHub Apps in an organization. The installation count includes
-     * all GitHub Apps installed on repositories in the organization.
-     * The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps
+     * installed on repositories in the organization. The authenticated user must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:read` scope to use this endpoint.
      */
     fun orgsListAppInstallationsPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrgsListAppInstallationsResponse, Installation>> =
-        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation.orgsListAppInstallationsPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListAppInstallationsOperation
+            .orgsListAppInstallationsPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization
-     * Invitation role and will be one of the following values: `direct_member`, `admin`,
-     * `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-     * member, the `login` field in the return hash will be `null`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`, or
+     * `hiring_manager`. If the invitee is not a GitHub member, the `login` field in the return hash
+     * will be `null`.
      */
     suspend fun orgsListPendingInvitations(
         clientConfig: ClientConfig,
@@ -3046,23 +3019,24 @@ object Orgs {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation.orgsListPendingInvitations(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            role,
-            invitationSource,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation
+            .orgsListPendingInvitations(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization
-     * Invitation role and will be one of the following values: `direct_member`, `admin`,
-     * `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-     * member, the `login` field in the return hash will be `null`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`, or
+     * `hiring_manager`. If the invitee is not a GitHub member, the `login` field in the return hash
+     * will be `null`.
      */
     suspend fun orgsListPendingInvitationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3071,23 +3045,24 @@ object Orgs {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation.orgsListPendingInvitationsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            role,
-            invitationSource,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation
+            .orgsListPendingInvitationsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
 
     /**
-     * Iterates through all pages: The return hash contains a `role` field which refers to the Organization
-     * Invitation role and will be one of the following values: `direct_member`, `admin`,
-     * `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-     * member, the `login` field in the return hash will be `null`.
+     * Iterates through all pages: The return hash contains a `role` field which refers to the
+     * Organization Invitation role and will be one of the following values: `direct_member`,
+     * `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub member, the
+     * `login` field in the return hash will be `null`.
      */
     fun orgsListPendingInvitationsPaginated(
         clientConfig: ClientConfig,
@@ -3096,23 +3071,24 @@ object Orgs {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation.orgsListPendingInvitationsPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            role,
-            invitationSource,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation
+            .orgsListPendingInvitationsPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization
-     * Invitation role and will be one of the following values: `direct_member`, `admin`,
-     * `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-     * member, the `login` field in the return hash will be `null`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`, or
+     * `hiring_manager`. If the invitee is not a GitHub member, the `login` field in the return hash
+     * will be `null`.
      */
     fun orgsListPendingInvitationsPages(
         clientConfig: ClientConfig,
@@ -3121,25 +3097,26 @@ object Orgs {
         page: Long? = null,
         role: OrgsListPendingInvitationsRole? = null,
         invitationSource: OrgsListPendingInvitationsInvitationSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation.orgsListPendingInvitationsPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            role,
-            invitationSource,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPendingInvitationsOperation
+            .orgsListPendingInvitationsPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                role,
+                invitationSource,
+                options,
+            )
 
     /**
-     * Invite people to an organization by using their GitHub user ID or their email address. In order to create
-     * invitations in an organization, the authenticated user must be an organization owner.
-     * This endpoint triggers
+     * Invite people to an organization by using their GitHub user ID or their email address. In
+     * order to create invitations in an organization, the authenticated user must be an
+     * organization owner. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -3151,7 +3128,7 @@ object Orgs {
         email: String? = null,
         role: OrgsCreateInvitationRoleEnum? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitation =
         dev.octri.showcase.github.methods.OrgsCreateInvitationOperation.orgsCreateInvitation(
             clientConfig,
@@ -3164,12 +3141,12 @@ object Orgs {
         )
 
     /**
-     * Invite people to an organization by using their GitHub user ID or their email address. In order to create
-     * invitations in an organization, the authenticated user must be an organization owner.
-     * This endpoint triggers
+     * Invite people to an organization by using their GitHub user ID or their email address. In
+     * order to create invitations in an organization, the authenticated user must be an
+     * organization owner. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -3181,29 +3158,29 @@ object Orgs {
         email: String? = null,
         role: OrgsCreateInvitationRoleEnum? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.OrgsCreateInvitationOperation.orgsCreateInvitationWithRawResponse(
-            clientConfig,
-            org,
-            inviteeId,
-            email,
-            role,
-            teamIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateInvitationOperation
+            .orgsCreateInvitationWithRawResponse(
+                clientConfig,
+                org,
+                inviteeId,
+                email,
+                role,
+                teamIds,
+                options,
+            )
 
     /**
-     * Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
-     * an organization owner.
-     * This endpoint triggers
+     * Cancel an organization invitation. In order to cancel an organization invitation, the
+     * authenticated user must be an organization owner. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
      */
     suspend fun orgsCancelInvitation(
         clientConfig: ClientConfig,
         org: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsCancelInvitationOperation.orgsCancelInvitation(
             clientConfig,
@@ -3213,27 +3190,27 @@ object Orgs {
         )
 
     /**
-     * Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
-     * an organization owner.
-     * This endpoint triggers
+     * Cancel an organization invitation. In order to cancel an organization invitation, the
+     * authenticated user must be an organization owner. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
      */
     suspend fun orgsCancelInvitationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCancelInvitationOperation.orgsCancelInvitationWithRawResponse(
-            clientConfig,
-            org,
-            invitationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCancelInvitationOperation
+            .orgsCancelInvitationWithRawResponse(
+                clientConfig,
+                org,
+                invitationId,
+                options,
+            )
 
     /**
-     * List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-     * user must be an organization owner.
+     * List all teams associated with an invitation. In order to see invitations in an organization,
+     * the authenticated user must be an organization owner.
      */
     suspend fun orgsListInvitationTeams(
         clientConfig: ClientConfig,
@@ -3241,7 +3218,7 @@ object Orgs {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> =
         dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation.orgsListInvitationTeams(
             clientConfig,
@@ -3253,8 +3230,8 @@ object Orgs {
         )
 
     /**
-     * List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-     * user must be an organization owner.
+     * List all teams associated with an invitation. In order to see invitations in an organization,
+     * the authenticated user must be an organization owner.
      */
     suspend fun orgsListInvitationTeamsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3262,20 +3239,21 @@ object Orgs {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> =
-        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation.orgsListInvitationTeamsWithRawResponse(
-            clientConfig,
-            org,
-            invitationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation
+            .orgsListInvitationTeamsWithRawResponse(
+                clientConfig,
+                org,
+                invitationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List all teams associated with an invitation. In order to see invitations in an
-     * organization, the authenticated user must be an organization owner.
+     * Iterates through all pages: List all teams associated with an invitation. In order to see
+     * invitations in an organization, the authenticated user must be an organization owner.
      */
     fun orgsListInvitationTeamsPaginated(
         clientConfig: ClientConfig,
@@ -3283,20 +3261,21 @@ object Orgs {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
-        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation.orgsListInvitationTeamsPaginated(
-            clientConfig,
-            org,
-            invitationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation
+            .orgsListInvitationTeamsPaginated(
+                clientConfig,
+                org,
+                invitationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-     * user must be an organization owner.
+     * List all teams associated with an invitation. In order to see invitations in an organization,
+     * the authenticated user must be an organization owner.
      */
     fun orgsListInvitationTeamsPages(
         clientConfig: ClientConfig,
@@ -3304,25 +3283,26 @@ object Orgs {
         invitationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Team>, Team>> =
-        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation.orgsListInvitationTeamsPages(
-            clientConfig,
-            org,
-            invitationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListInvitationTeamsOperation
+            .orgsListInvitationTeamsPages(
+                clientConfig,
+                org,
+                invitationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      */
     suspend fun orgsListIssueFields(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueField?> =
         dev.octri.showcase.github.methods.OrgsListIssueFieldsOperation.orgsListIssueFields(
             clientConfig,
@@ -3331,26 +3311,27 @@ object Orgs {
         )
 
     /**
-     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue fields for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      */
     suspend fun orgsListIssueFieldsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueField?>> =
-        dev.octri.showcase.github.methods.OrgsListIssueFieldsOperation.orgsListIssueFieldsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListIssueFieldsOperation
+            .orgsListIssueFieldsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Creates a new issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Creates a new issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsCreateIssueField(
         clientConfig: ClientConfig,
@@ -3360,7 +3341,7 @@ object Orgs {
         description: String? = null,
         visibility: OrganizationCreateIssueFieldVisibilityEnum? = null,
         options: List<OrganizationCreateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): IssueField =
         dev.octri.showcase.github.methods.OrgsCreateIssueFieldOperation.orgsCreateIssueField(
             clientConfig,
@@ -3374,11 +3355,11 @@ object Orgs {
         )
 
     /**
-     * Creates a new issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Creates a new issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsCreateIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
@@ -3388,25 +3369,26 @@ object Orgs {
         description: String? = null,
         visibility: OrganizationCreateIssueFieldVisibilityEnum? = null,
         options: List<OrganizationCreateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): SdkResponse<IssueField> =
-        dev.octri.showcase.github.methods.OrgsCreateIssueFieldOperation.orgsCreateIssueFieldWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            dataType,
-            description,
-            visibility,
-            options,
-            requestOptions,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateIssueFieldOperation
+            .orgsCreateIssueFieldWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                dataType,
+                description,
+                visibility,
+                options,
+                requestOptions,
+            )
 
     /**
-     * Updates an issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsUpdateIssueField(
         clientConfig: ClientConfig,
@@ -3416,7 +3398,7 @@ object Orgs {
         description: String? = null,
         visibility: OrganizationUpdateIssueFieldVisibilityEnum? = null,
         options: List<OrganizationUpdateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): IssueField =
         dev.octri.showcase.github.methods.OrgsUpdateIssueFieldOperation.orgsUpdateIssueField(
             clientConfig,
@@ -3430,11 +3412,11 @@ object Orgs {
         )
 
     /**
-     * Updates an issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsUpdateIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
@@ -3444,31 +3426,32 @@ object Orgs {
         description: String? = null,
         visibility: OrganizationUpdateIssueFieldVisibilityEnum? = null,
         options: List<OrganizationUpdateIssueFieldOptionsItem>? = null,
-        requestOptions: RequestOptions? = null
+        requestOptions: RequestOptions? = null,
     ): SdkResponse<IssueField> =
-        dev.octri.showcase.github.methods.OrgsUpdateIssueFieldOperation.orgsUpdateIssueFieldWithRawResponse(
-            clientConfig,
-            org,
-            issueFieldId,
-            name,
-            description,
-            visibility,
-            options,
-            requestOptions,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateIssueFieldOperation
+            .orgsUpdateIssueFieldWithRawResponse(
+                clientConfig,
+                org,
+                issueFieldId,
+                name,
+                description,
+                visibility,
+                options,
+                requestOptions,
+            )
 
     /**
-     * Deletes an issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsDeleteIssueField(
         clientConfig: ClientConfig,
         org: String,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsDeleteIssueFieldOperation.orgsDeleteIssueField(
             clientConfig,
@@ -3478,33 +3461,34 @@ object Orgs {
         )
 
     /**
-     * Deletes an issue field for an organization.
-     * You can find out more about issue fields in [Managing issue fields in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue field for an organization. You can find out more about issue fields in
+     * [Managing issue fields in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsDeleteIssueFieldWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteIssueFieldOperation.orgsDeleteIssueFieldWithRawResponse(
-            clientConfig,
-            org,
-            issueFieldId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteIssueFieldOperation
+            .orgsDeleteIssueFieldWithRawResponse(
+                clientConfig,
+                org,
+                issueFieldId,
+                options,
+            )
 
     /**
-     * Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue types for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      */
     suspend fun orgsListIssueTypes(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueType?> =
         dev.octri.showcase.github.methods.OrgsListIssueTypesOperation.orgsListIssueTypes(
             clientConfig,
@@ -3513,26 +3497,27 @@ object Orgs {
         )
 
     /**
-     * Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the
-     * read:org scope to use this endpoint.
+     * Lists all issue types for an organization. OAuth app tokens and personal access tokens
+     * (classic) need the read:org scope to use this endpoint.
      */
     suspend fun orgsListIssueTypesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueType?>> =
-        dev.octri.showcase.github.methods.OrgsListIssueTypesOperation.orgsListIssueTypesWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListIssueTypesOperation
+            .orgsListIssueTypesWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Create a new issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Create a new issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsCreateIssueType(
         clientConfig: ClientConfig,
@@ -3541,7 +3526,7 @@ object Orgs {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationCreateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueType =
         dev.octri.showcase.github.methods.OrgsCreateIssueTypeOperation.orgsCreateIssueType(
             clientConfig,
@@ -3554,11 +3539,11 @@ object Orgs {
         )
 
     /**
-     * Create a new issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Create a new issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsCreateIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
@@ -3567,24 +3552,25 @@ object Orgs {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationCreateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueType> =
-        dev.octri.showcase.github.methods.OrgsCreateIssueTypeOperation.orgsCreateIssueTypeWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            isEnabled,
-            description,
-            color,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCreateIssueTypeOperation
+            .orgsCreateIssueTypeWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                isEnabled,
+                description,
+                color,
+                options,
+            )
 
     /**
-     * Updates an issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsUpdateIssueType(
         clientConfig: ClientConfig,
@@ -3594,7 +3580,7 @@ object Orgs {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationUpdateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueType =
         dev.octri.showcase.github.methods.OrgsUpdateIssueTypeOperation.orgsUpdateIssueType(
             clientConfig,
@@ -3608,11 +3594,11 @@ object Orgs {
         )
 
     /**
-     * Updates an issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates an issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsUpdateIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
@@ -3622,31 +3608,32 @@ object Orgs {
         isEnabled: Boolean,
         description: String? = null,
         color: OrganizationUpdateIssueTypeColorEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueType> =
-        dev.octri.showcase.github.methods.OrgsUpdateIssueTypeOperation.orgsUpdateIssueTypeWithRawResponse(
-            clientConfig,
-            org,
-            issueTypeId,
-            name,
-            isEnabled,
-            description,
-            color,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateIssueTypeOperation
+            .orgsUpdateIssueTypeWithRawResponse(
+                clientConfig,
+                org,
+                issueTypeId,
+                name,
+                isEnabled,
+                description,
+                color,
+                options,
+            )
 
     /**
-     * Deletes an issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsDeleteIssueType(
         clientConfig: ClientConfig,
         org: String,
         issueTypeId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsDeleteIssueTypeOperation.orgsDeleteIssueType(
             clientConfig,
@@ -3656,28 +3643,29 @@ object Orgs {
         )
 
     /**
-     * Deletes an issue type for an organization.
-     * You can find out more about issue types in [Managing issue types in an
-     * organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
-     * To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an issue type for an organization. You can find out more about issue types in
+     * [Managing issue types in an organization](https://docs.github.com/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization).
+     * To use this endpoint, the authenticated user must be an administrator for the organization.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsDeleteIssueTypeWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         issueTypeId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDeleteIssueTypeOperation.orgsDeleteIssueTypeWithRawResponse(
-            clientConfig,
-            org,
-            issueTypeId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsDeleteIssueTypeOperation
+            .orgsDeleteIssueTypeWithRawResponse(
+                clientConfig,
+                org,
+                issueTypeId,
+                options,
+            )
 
     /**
-     * List all users who are members of an organization. If the authenticated user is also a member of this
-     * organization then both concealed and public members will be returned.
+     * List all users who are members of an organization. If the authenticated user is also a member
+     * of this organization then both concealed and public members will be returned.
      */
     suspend fun orgsListMembers(
         clientConfig: ClientConfig,
@@ -3686,7 +3674,7 @@ object Orgs {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> =
         dev.octri.showcase.github.methods.OrgsListMembersOperation.orgsListMembers(
             clientConfig,
@@ -3699,8 +3687,8 @@ object Orgs {
         )
 
     /**
-     * List all users who are members of an organization. If the authenticated user is also a member of this
-     * organization then both concealed and public members will be returned.
+     * List all users who are members of an organization. If the authenticated user is also a member
+     * of this organization then both concealed and public members will be returned.
      */
     suspend fun orgsListMembersWithRawResponse(
         clientConfig: ClientConfig,
@@ -3709,7 +3697,7 @@ object Orgs {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> =
         dev.octri.showcase.github.methods.OrgsListMembersOperation.orgsListMembersWithRawResponse(
             clientConfig,
@@ -3722,8 +3710,9 @@ object Orgs {
         )
 
     /**
-     * Iterates through all pages: List all users who are members of an organization. If the authenticated user is also
-     * a member of this organization then both concealed and public members will be returned.
+     * Iterates through all pages: List all users who are members of an organization. If the
+     * authenticated user is also a member of this organization then both concealed and public
+     * members will be returned.
      */
     fun orgsListMembersPaginated(
         clientConfig: ClientConfig,
@@ -3732,7 +3721,7 @@ object Orgs {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         dev.octri.showcase.github.methods.OrgsListMembersOperation.orgsListMembersPaginated(
             clientConfig,
@@ -3745,8 +3734,8 @@ object Orgs {
         )
 
     /**
-     * List all users who are members of an organization. If the authenticated user is also a member of this
-     * organization then both concealed and public members will be returned.
+     * List all users who are members of an organization. If the authenticated user is also a member
+     * of this organization then both concealed and public members will be returned.
      */
     fun orgsListMembersPages(
         clientConfig: ClientConfig,
@@ -3755,7 +3744,7 @@ object Orgs {
         role: OrgsListMembersRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
         dev.octri.showcase.github.methods.OrgsListMembersOperation.orgsListMembersPages(
             clientConfig,
@@ -3767,51 +3756,49 @@ object Orgs {
             options,
         )
 
-    /**
-     * Check if a user is, publicly or privately, a member of the organization.
-     */
+    /** Check if a user is, publicly or privately, a member of the organization. */
     suspend fun orgsCheckMembershipForUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsCheckMembershipForUserOperation.orgsCheckMembershipForUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCheckMembershipForUserOperation
+            .orgsCheckMembershipForUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
-    /**
-     * Check if a user is, publicly or privately, a member of the organization.
-     */
+    /** Check if a user is, publicly or privately, a member of the organization. */
     suspend fun orgsCheckMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCheckMembershipForUserOperation.orgsCheckMembershipForUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCheckMembershipForUserOperation
+            .orgsCheckMembershipForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Removing a user from this list will remove them from all teams and they will no longer have any access to the
-     * organization's repositories.
-     * > [!NOTE]
-     * > If a user has both direct membership in the organization as well as indirect membership via an enterprise team,
-     * only their direct membership will be removed. Their indirect membership via an enterprise team remains until the
-     * user is removed from the enterprise team.
+     * Removing a user from this list will remove them from all teams and they will no longer have
+     * any access to the organization's repositories.
+     * > [!NOTE] If a user has both direct membership in the organization as well as indirect
+     * > membership via an enterprise team, only their direct membership will be removed. Their
+     * > indirect membership via an enterprise team remains until the user is removed from the
+     * > enterprise team.
      */
     suspend fun orgsRemoveMember(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsRemoveMemberOperation.orgsRemoveMember(
             clientConfig,
@@ -3821,18 +3808,18 @@ object Orgs {
         )
 
     /**
-     * Removing a user from this list will remove them from all teams and they will no longer have any access to the
-     * organization's repositories.
-     * > [!NOTE]
-     * > If a user has both direct membership in the organization as well as indirect membership via an enterprise team,
-     * only their direct membership will be removed. Their indirect membership via an enterprise team remains until the
-     * user is removed from the enterprise team.
+     * Removing a user from this list will remove them from all teams and they will no longer have
+     * any access to the organization's repositories.
+     * > [!NOTE] If a user has both direct membership in the organization as well as indirect
+     * > membership via an enterprise team, only their direct membership will be removed. Their
+     * > indirect membership via an enterprise team remains until the user is removed from the
+     * > enterprise team.
      */
     suspend fun orgsRemoveMemberWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.OrgsRemoveMemberOperation.orgsRemoveMemberWithRawResponse(
             clientConfig,
@@ -3842,163 +3829,172 @@ object Orgs {
         )
 
     /**
-     * In order to get a user's membership with an organization, the authenticated user must be an organization member.
-     * The `state` parameter in the response can be used to identify the user's membership status.
+     * In order to get a user's membership with an organization, the authenticated user must be an
+     * organization member. The `state` parameter in the response can be used to identify the user's
+     * membership status.
      */
     suspend fun orgsGetMembershipForUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgMembership =
-        dev.octri.showcase.github.methods.OrgsGetMembershipForUserOperation.orgsGetMembershipForUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetMembershipForUserOperation
+            .orgsGetMembershipForUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * In order to get a user's membership with an organization, the authenticated user must be an organization member.
-     * The `state` parameter in the response can be used to identify the user's membership status.
+     * In order to get a user's membership with an organization, the authenticated user must be an
+     * organization member. The `state` parameter in the response can be used to identify the user's
+     * membership status.
      */
     suspend fun orgsGetMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsGetMembershipForUserOperation.orgsGetMembershipForUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetMembershipForUserOperation
+            .orgsGetMembershipForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Only authenticated organization owners can add a member to the organization or update the member's role.
-     * *  If the authenticated user is _adding_ a member to the organization, the invited user will receive an email
-     *   inviting them to the organization. The user's [membership
-     *   status](https://docs.github.com/rest/orgs/members#get-organization-membership-for-a-user) will be `pending`
-     *   until they accept the invitation.
-     * *  Authenticated users can _update_ a user's membership by passing the `role` parameter. If the authenticated
-     *   user changes a member's role to `admin`, the affected user will receive an email notifying them that they've
-     *   been made an organization owner. If the authenticated user changes an owner's role to `member`, no email will
-     *   be sent.
-     * **Rate limits**
-     * To prevent abuse, organization owners are limited to creating 50 organization invitations for an organization
-     * within a 24 hour period. If the organization is more than one month old or on a paid plan, the limit is 500
-     * invitations per 24 hour period.
+     * Only authenticated organization owners can add a member to the organization or update the
+     * member's role.
+     * * If the authenticated user is _adding_ a member to the organization, the invited user will
+     *   receive an email inviting them to the organization. The user's
+     *   [membership status](https://docs.github.com/rest/orgs/members#get-organization-membership-for-a-user)
+     *   will be `pending` until they accept the invitation.
+     * * Authenticated users can _update_ a user's membership by passing the `role` parameter. If
+     *   the authenticated user changes a member's role to `admin`, the affected user will receive
+     *   an email notifying them that they've been made an organization owner. If the authenticated
+     *   user changes an owner's role to `member`, no email will be sent. **Rate limits** To prevent
+     *   abuse, organization owners are limited to creating 50 organization invitations for an
+     *   organization within a 24 hour period. If the organization is more than one month old or on
+     *   a paid plan, the limit is 500 invitations per 24 hour period.
      */
     suspend fun orgsSetMembershipForUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         role: OrgsSetMembershipForUserRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgMembership =
-        dev.octri.showcase.github.methods.OrgsSetMembershipForUserOperation.orgsSetMembershipForUser(
-            clientConfig,
-            org,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetMembershipForUserOperation
+            .orgsSetMembershipForUser(
+                clientConfig,
+                org,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * Only authenticated organization owners can add a member to the organization or update the member's role.
-     * *  If the authenticated user is _adding_ a member to the organization, the invited user will receive an email
-     *   inviting them to the organization. The user's [membership
-     *   status](https://docs.github.com/rest/orgs/members#get-organization-membership-for-a-user) will be `pending`
-     *   until they accept the invitation.
-     * *  Authenticated users can _update_ a user's membership by passing the `role` parameter. If the authenticated
-     *   user changes a member's role to `admin`, the affected user will receive an email notifying them that they've
-     *   been made an organization owner. If the authenticated user changes an owner's role to `member`, no email will
-     *   be sent.
-     * **Rate limits**
-     * To prevent abuse, organization owners are limited to creating 50 organization invitations for an organization
-     * within a 24 hour period. If the organization is more than one month old or on a paid plan, the limit is 500
-     * invitations per 24 hour period.
+     * Only authenticated organization owners can add a member to the organization or update the
+     * member's role.
+     * * If the authenticated user is _adding_ a member to the organization, the invited user will
+     *   receive an email inviting them to the organization. The user's
+     *   [membership status](https://docs.github.com/rest/orgs/members#get-organization-membership-for-a-user)
+     *   will be `pending` until they accept the invitation.
+     * * Authenticated users can _update_ a user's membership by passing the `role` parameter. If
+     *   the authenticated user changes a member's role to `admin`, the affected user will receive
+     *   an email notifying them that they've been made an organization owner. If the authenticated
+     *   user changes an owner's role to `member`, no email will be sent. **Rate limits** To prevent
+     *   abuse, organization owners are limited to creating 50 organization invitations for an
+     *   organization within a 24 hour period. If the organization is more than one month old or on
+     *   a paid plan, the limit is 500 invitations per 24 hour period.
      */
     suspend fun orgsSetMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         role: OrgsSetMembershipForUserRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsSetMembershipForUserOperation.orgsSetMembershipForUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetMembershipForUserOperation
+            .orgsSetMembershipForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * In order to remove a user's membership with an organization, the authenticated user must be an organization
-     * owner.
-     * If the specified user is an active member of the organization, this will remove them from the organization. If
-     * the specified user has been invited to the organization, this will cancel their invitation. The specified user
-     * will receive an email notification in both cases.
-     * > [!NOTE]
-     * > If a user has both direct membership in the organization as well as indirect membership via an enterprise team,
-     * only their direct membership will be removed. Their indirect membership via an enterprise team remains until the
-     * user is removed from the enterprise team.
+     * In order to remove a user's membership with an organization, the authenticated user must be
+     * an organization owner. If the specified user is an active member of the organization, this
+     * will remove them from the organization. If the specified user has been invited to the
+     * organization, this will cancel their invitation. The specified user will receive an email
+     * notification in both cases.
+     * > [!NOTE] If a user has both direct membership in the organization as well as indirect
+     * > membership via an enterprise team, only their direct membership will be removed. Their
+     * > indirect membership via an enterprise team remains until the user is removed from the
+     * > enterprise team.
      */
     suspend fun orgsRemoveMembershipForUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRemoveMembershipForUserOperation.orgsRemoveMembershipForUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveMembershipForUserOperation
+            .orgsRemoveMembershipForUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * In order to remove a user's membership with an organization, the authenticated user must be an organization
-     * owner.
-     * If the specified user is an active member of the organization, this will remove them from the organization. If
-     * the specified user has been invited to the organization, this will cancel their invitation. The specified user
-     * will receive an email notification in both cases.
-     * > [!NOTE]
-     * > If a user has both direct membership in the organization as well as indirect membership via an enterprise team,
-     * only their direct membership will be removed. Their indirect membership via an enterprise team remains until the
-     * user is removed from the enterprise team.
+     * In order to remove a user's membership with an organization, the authenticated user must be
+     * an organization owner. If the specified user is an active member of the organization, this
+     * will remove them from the organization. If the specified user has been invited to the
+     * organization, this will cancel their invitation. The specified user will receive an email
+     * notification in both cases.
+     * > [!NOTE] If a user has both direct membership in the organization as well as indirect
+     * > membership via an enterprise team, only their direct membership will be removed. Their
+     * > indirect membership via an enterprise team remains until the user is removed from the
+     * > enterprise team.
      */
     suspend fun orgsRemoveMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRemoveMembershipForUserOperation.orgsRemoveMembershipForUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveMembershipForUserOperation
+            .orgsRemoveMembershipForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Lists the organization roles available in this organization. For more information on organization roles, see
-     * "[Using organization
+     * Lists the organization roles available in this organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * To use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - An organization member (or a member of a team) assigned a custom organization role that includes the **View
-     *   organization roles** (`read_organization_custom_org_role`) permission. For more information, see "[Permissions
-     *   for organization
+     * - An organization member (or a member of a team) assigned a custom organization role that
+     *   includes the **View organization roles** (`read_organization_custom_org_role`) permission.
+     *   For more information, see "[Permissions for organization
      *   access](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     *   OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     *   this endpoint.
      */
     suspend fun orgsListOrgRoles(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsListOrgRolesResponse =
         dev.octri.showcase.github.methods.OrgsListOrgRolesOperation.orgsListOrgRoles(
             clientConfig,
@@ -4007,21 +4003,22 @@ object Orgs {
         )
 
     /**
-     * Lists the organization roles available in this organization. For more information on organization roles, see
-     * "[Using organization
+     * Lists the organization roles available in this organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * To use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - An organization member (or a member of a team) assigned a custom organization role that includes the **View
-     *   organization roles** (`read_organization_custom_org_role`) permission. For more information, see "[Permissions
-     *   for organization
+     * - An organization member (or a member of a team) assigned a custom organization role that
+     *   includes the **View organization roles** (`read_organization_custom_org_role`) permission.
+     *   For more information, see "[Permissions for organization
      *   access](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     *   OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     *   this endpoint.
      */
     suspend fun orgsListOrgRolesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsListOrgRolesResponse> =
         dev.octri.showcase.github.methods.OrgsListOrgRolesOperation.orgsListOrgRolesWithRawResponse(
             clientConfig,
@@ -4030,58 +4027,63 @@ object Orgs {
         )
 
     /**
-     * Removes all assigned organization roles from a team. For more information on organization roles, see "[Using
-     * organization
+     * Removes all assigned organization roles from a team. For more information on organization
+     * roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeAllOrgRolesTeam(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesTeamOperation.orgsRevokeAllOrgRolesTeam(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesTeamOperation
+            .orgsRevokeAllOrgRolesTeam(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Removes all assigned organization roles from a team. For more information on organization roles, see "[Using
-     * organization
+     * Removes all assigned organization roles from a team. For more information on organization
+     * roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeAllOrgRolesTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesTeamOperation.orgsRevokeAllOrgRolesTeamWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesTeamOperation
+            .orgsRevokeAllOrgRolesTeamWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Assigns an organization role to a team in an organization. For more information on organization roles, see
-     * "[Using organization
+     * Assigns an organization role to a team in an organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsAssignTeamToOrgRole(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsAssignTeamToOrgRoleOperation.orgsAssignTeamToOrgRole(
             clientConfig,
@@ -4092,39 +4094,43 @@ object Orgs {
         )
 
     /**
-     * Assigns an organization role to a team in an organization. For more information on organization roles, see
-     * "[Using organization
+     * Assigns an organization role to a team in an organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsAssignTeamToOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsAssignTeamToOrgRoleOperation.orgsAssignTeamToOrgRoleWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            roleId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsAssignTeamToOrgRoleOperation
+            .orgsAssignTeamToOrgRoleWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                roleId,
+                options,
+            )
 
     /**
-     * Removes an organization role from a team. For more information on organization roles, see "[Using organization
+     * Removes an organization role from a team. For more information on organization roles, see
+     * "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeOrgRoleTeam(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsRevokeOrgRoleTeamOperation.orgsRevokeOrgRoleTeam(
             clientConfig,
@@ -4135,79 +4141,87 @@ object Orgs {
         )
 
     /**
-     * Removes an organization role from a team. For more information on organization roles, see "[Using organization
+     * Removes an organization role from a team. For more information on organization roles, see
+     * "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeOrgRoleTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRevokeOrgRoleTeamOperation.orgsRevokeOrgRoleTeamWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            roleId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeOrgRoleTeamOperation
+            .orgsRevokeOrgRoleTeamWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                roleId,
+                options,
+            )
 
     /**
-     * Revokes all assigned organization roles from a user. For more information on organization roles, see "[Using
-     * organization
+     * Revokes all assigned organization roles from a user. For more information on organization
+     * roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeAllOrgRolesUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesUserOperation.orgsRevokeAllOrgRolesUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesUserOperation
+            .orgsRevokeAllOrgRolesUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Revokes all assigned organization roles from a user. For more information on organization roles, see "[Using
-     * organization
+     * Revokes all assigned organization roles from a user. For more information on organization
+     * roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeAllOrgRolesUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesUserOperation.orgsRevokeAllOrgRolesUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeAllOrgRolesUserOperation
+            .orgsRevokeAllOrgRolesUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Assigns an organization role to a member of an organization. For more information on organization roles, see
-     * "[Using organization
+     * Assigns an organization role to a member of an organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsAssignUserToOrgRole(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsAssignUserToOrgRoleOperation.orgsAssignUserToOrgRole(
             clientConfig,
@@ -4218,39 +4232,43 @@ object Orgs {
         )
 
     /**
-     * Assigns an organization role to a member of an organization. For more information on organization roles, see
-     * "[Using organization
+     * Assigns an organization role to a member of an organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsAssignUserToOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsAssignUserToOrgRoleOperation.orgsAssignUserToOrgRoleWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            roleId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsAssignUserToOrgRoleOperation
+            .orgsAssignUserToOrgRoleWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                roleId,
+                options,
+            )
 
     /**
-     * Remove an organization role from a user. For more information on organization roles, see "[Using organization
+     * Remove an organization role from a user. For more information on organization roles, see
+     * "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeOrgRoleUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsRevokeOrgRoleUserOperation.orgsRevokeOrgRoleUser(
             clientConfig,
@@ -4261,43 +4279,47 @@ object Orgs {
         )
 
     /**
-     * Remove an organization role from a user. For more information on organization roles, see "[Using organization
+     * Remove an organization role from a user. For more information on organization roles, see
+     * "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * The authenticated user must be an administrator for the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun orgsRevokeOrgRoleUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRevokeOrgRoleUserOperation.orgsRevokeOrgRoleUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            roleId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRevokeOrgRoleUserOperation
+            .orgsRevokeOrgRoleUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                roleId,
+                options,
+            )
 
     /**
-     * Gets an organization role that is available to this organization. For more information on organization roles, see
-     * "[Using organization
+     * Gets an organization role that is available to this organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * To use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - An organization member (or a member of a team) assigned a custom organization role that includes the **View
-     *   organization roles** (`read_organization_custom_org_role`) permission. For more information, see "[Permissions
-     *   for organization
+     * - An organization member (or a member of a team) assigned a custom organization role that
+     *   includes the **View organization roles** (`read_organization_custom_org_role`) permission.
+     *   For more information, see "[Permissions for organization
      *   access](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     *   OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     *   this endpoint.
      */
     suspend fun orgsGetOrgRole(
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationRole =
         dev.octri.showcase.github.methods.OrgsGetOrgRoleOperation.orgsGetOrgRole(
             clientConfig,
@@ -4307,22 +4329,23 @@ object Orgs {
         )
 
     /**
-     * Gets an organization role that is available to this organization. For more information on organization roles, see
-     * "[Using organization
+     * Gets an organization role that is available to this organization. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
      * To use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - An organization member (or a member of a team) assigned a custom organization role that includes the **View
-     *   organization roles** (`read_organization_custom_org_role`) permission. For more information, see "[Permissions
-     *   for organization
+     * - An organization member (or a member of a team) assigned a custom organization role that
+     *   includes the **View organization roles** (`read_organization_custom_org_role`) permission.
+     *   For more information, see "[Permissions for organization
      *   access](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#permissions-for-organization-access)."
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     *   OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+     *   this endpoint.
      */
     suspend fun orgsGetOrgRoleWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         roleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationRole> =
         dev.octri.showcase.github.methods.OrgsGetOrgRoleOperation.orgsGetOrgRoleWithRawResponse(
             clientConfig,
@@ -4332,11 +4355,11 @@ object Orgs {
         )
 
     /**
-     * Lists the teams that are assigned to an organization role. For more information on organization roles, see
-     * "[Using organization
+     * Lists the teams that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsListOrgRoleTeams(
         clientConfig: ClientConfig,
@@ -4344,7 +4367,7 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamRoleAssignment> =
         dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation.orgsListOrgRoleTeams(
             clientConfig,
@@ -4356,11 +4379,11 @@ object Orgs {
         )
 
     /**
-     * Lists the teams that are assigned to an organization role. For more information on organization roles, see
-     * "[Using organization
+     * Lists the teams that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsListOrgRoleTeamsWithRawResponse(
         clientConfig: ClientConfig,
@@ -4368,23 +4391,24 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamRoleAssignment>> =
-        dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation.orgsListOrgRoleTeamsWithRawResponse(
-            clientConfig,
-            org,
-            roleId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation
+            .orgsListOrgRoleTeamsWithRawResponse(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the teams that are assigned to an organization role. For more information on
-     * organization roles, see "[Using organization
+     * Iterates through all pages: Lists the teams that are assigned to an organization role. For
+     * more information on organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun orgsListOrgRoleTeamsPaginated(
         clientConfig: ClientConfig,
@@ -4392,23 +4416,24 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamRoleAssignment> =
-        dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation.orgsListOrgRoleTeamsPaginated(
-            clientConfig,
-            org,
-            roleId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation
+            .orgsListOrgRoleTeamsPaginated(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the teams that are assigned to an organization role. For more information on organization roles, see
-     * "[Using organization
+     * Lists the teams that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun orgsListOrgRoleTeamsPages(
         clientConfig: ClientConfig,
@@ -4416,7 +4441,7 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<TeamRoleAssignment>, TeamRoleAssignment>> =
         dev.octri.showcase.github.methods.OrgsListOrgRoleTeamsOperation.orgsListOrgRoleTeamsPages(
             clientConfig,
@@ -4428,11 +4453,11 @@ object Orgs {
         )
 
     /**
-     * Lists organization members that are assigned to an organization role. For more information on organization roles,
-     * see "[Using organization
+     * Lists organization members that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsListOrgRoleUsers(
         clientConfig: ClientConfig,
@@ -4440,7 +4465,7 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserRoleAssignment> =
         dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation.orgsListOrgRoleUsers(
             clientConfig,
@@ -4452,11 +4477,11 @@ object Orgs {
         )
 
     /**
-     * Lists organization members that are assigned to an organization role. For more information on organization roles,
-     * see "[Using organization
+     * Lists organization members that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsListOrgRoleUsersWithRawResponse(
         clientConfig: ClientConfig,
@@ -4464,23 +4489,24 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserRoleAssignment>> =
-        dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation.orgsListOrgRoleUsersWithRawResponse(
-            clientConfig,
-            org,
-            roleId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation
+            .orgsListOrgRoleUsersWithRawResponse(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists organization members that are assigned to an organization role. For more
-     * information on organization roles, see "[Using organization
+     * Iterates through all pages: Lists organization members that are assigned to an organization
+     * role. For more information on organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun orgsListOrgRoleUsersPaginated(
         clientConfig: ClientConfig,
@@ -4488,23 +4514,24 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserRoleAssignment> =
-        dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation.orgsListOrgRoleUsersPaginated(
-            clientConfig,
-            org,
-            roleId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation
+            .orgsListOrgRoleUsersPaginated(
+                clientConfig,
+                org,
+                roleId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists organization members that are assigned to an organization role. For more information on organization roles,
-     * see "[Using organization
+     * Lists organization members that are assigned to an organization role. For more information on
+     * organization roles, see "[Using organization
      * roles](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles)."
-     * To use this endpoint, you must be an administrator for the organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun orgsListOrgRoleUsersPages(
         clientConfig: ClientConfig,
@@ -4512,7 +4539,7 @@ object Orgs {
         roleId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<UserRoleAssignment>, UserRoleAssignment>> =
         dev.octri.showcase.github.methods.OrgsListOrgRoleUsersOperation.orgsListOrgRoleUsersPages(
             clientConfig,
@@ -4523,45 +4550,43 @@ object Orgs {
             options,
         )
 
-    /**
-     * List all users who are outside collaborators of an organization.
-     */
+    /** List all users who are outside collaborators of an organization. */
     suspend fun orgsListOutsideCollaborators(
         clientConfig: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> =
-        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation.orgsListOutsideCollaborators(
-            clientConfig,
-            org,
-            filter,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation
+            .orgsListOutsideCollaborators(
+                clientConfig,
+                org,
+                filter,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List all users who are outside collaborators of an organization.
-     */
+    /** List all users who are outside collaborators of an organization. */
     suspend fun orgsListOutsideCollaboratorsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> =
-        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation.orgsListOutsideCollaboratorsWithRawResponse(
-            clientConfig,
-            org,
-            filter,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation
+            .orgsListOutsideCollaboratorsWithRawResponse(
+                clientConfig,
+                org,
+                filter,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: List all users who are outside collaborators of an organization.
@@ -4572,44 +4597,45 @@ object Orgs {
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
-        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation.orgsListOutsideCollaboratorsPaginated(
-            clientConfig,
-            org,
-            filter,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation
+            .orgsListOutsideCollaboratorsPaginated(
+                clientConfig,
+                org,
+                filter,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List all users who are outside collaborators of an organization.
-     */
+    /** List all users who are outside collaborators of an organization. */
     fun orgsListOutsideCollaboratorsPages(
         clientConfig: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
-        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation.orgsListOutsideCollaboratorsPages(
-            clientConfig,
-            org,
-            filter,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListOutsideCollaboratorsOperation
+            .orgsListOutsideCollaboratorsPages(
+                clientConfig,
+                org,
+                filter,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * When an organization member is converted to an outside collaborator, they'll only have access to the repositories
-     * that their current team membership allows. The user will no longer be a member of the organization. For more
-     * information, see "[Converting an organization member to an outside
+     * When an organization member is converted to an outside collaborator, they'll only have access
+     * to the repositories that their current team membership allows. The user will no longer be a
+     * member of the organization. For more information, see "[Converting an organization member to
+     * an outside
      * collaborator](https://docs.github.com/articles/converting-an-organization-member-to-an-outside-collaborator/)".
-     * Converting an organization member to an outside collaborator may be restricted by enterprise administrators. For
-     * more information, see "[Enforcing repository management policies in your
+     * Converting an organization member to an outside collaborator may be restricted by enterprise
+     * administrators. For more information, see "[Enforcing repository management policies in your
      * enterprise](https://docs.github.com/admin/policies/enforcing-policies-for-your-enterprise/enforcing-repository-management-policies-in-your-enterprise#enforcing-a-policy-for-inviting-outside-collaborators-to-repositories)."
      */
     suspend fun orgsConvertMemberToOutsideCollaborator(
@@ -4617,23 +4643,25 @@ object Orgs {
         org: String,
         username: String,
         async: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.github.methods.OrgsConvertMemberToOutsideCollaboratorOperation.orgsConvertMemberToOutsideCollaborator(
-            clientConfig,
-            org,
-            username,
-            async,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsConvertMemberToOutsideCollaboratorOperation
+            .orgsConvertMemberToOutsideCollaborator(
+                clientConfig,
+                org,
+                username,
+                async,
+                options,
+            )
 
     /**
-     * When an organization member is converted to an outside collaborator, they'll only have access to the repositories
-     * that their current team membership allows. The user will no longer be a member of the organization. For more
-     * information, see "[Converting an organization member to an outside
+     * When an organization member is converted to an outside collaborator, they'll only have access
+     * to the repositories that their current team membership allows. The user will no longer be a
+     * member of the organization. For more information, see "[Converting an organization member to
+     * an outside
      * collaborator](https://docs.github.com/articles/converting-an-organization-member-to-an-outside-collaborator/)".
-     * Converting an organization member to an outside collaborator may be restricted by enterprise administrators. For
-     * more information, see "[Enforcing repository management policies in your
+     * Converting an organization member to an outside collaborator may be restricted by enterprise
+     * administrators. For more information, see "[Enforcing repository management policies in your
      * enterprise](https://docs.github.com/admin/policies/enforcing-policies-for-your-enterprise/enforcing-repository-management-policies-in-your-enterprise#enforcing-a-policy-for-inviting-outside-collaborators-to-repositories)."
      */
     suspend fun orgsConvertMemberToOutsideCollaboratorWithRawResponse(
@@ -4641,52 +4669,50 @@ object Orgs {
         org: String,
         username: String,
         async: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.github.methods.OrgsConvertMemberToOutsideCollaboratorOperation.orgsConvertMemberToOutsideCollaboratorWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            async,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsConvertMemberToOutsideCollaboratorOperation
+            .orgsConvertMemberToOutsideCollaboratorWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                async,
+                options,
+            )
 
-    /**
-     * Removing a user from this list will remove them from all the organization's repositories.
-     */
+    /** Removing a user from this list will remove them from all the organization's repositories. */
     suspend fun orgsRemoveOutsideCollaborator(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRemoveOutsideCollaboratorOperation.orgsRemoveOutsideCollaborator(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveOutsideCollaboratorOperation
+            .orgsRemoveOutsideCollaborator(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
-    /**
-     * Removing a user from this list will remove them from all the organization's repositories.
-     */
+    /** Removing a user from this list will remove them from all the organization's repositories. */
     suspend fun orgsRemoveOutsideCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRemoveOutsideCollaboratorOperation.orgsRemoveOutsideCollaboratorWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveOutsideCollaboratorOperation
+            .orgsRemoveOutsideCollaboratorWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Lists requests from organization members to access organization resources with a fine-grained personal access
-     * token.
-     * Only GitHub Apps can use this endpoint.
+     * Lists requests from organization members to access organization resources with a fine-grained
+     * personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsListPatGrantRequests(
         clientConfig: ClientConfig,
@@ -4701,28 +4727,28 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationProgrammaticAccessGrantRequest> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation.orgsListPatGrantRequests(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation
+            .orgsListPatGrantRequests(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
 
     /**
-     * Lists requests from organization members to access organization resources with a fine-grained personal access
-     * token.
-     * Only GitHub Apps can use this endpoint.
+     * Lists requests from organization members to access organization resources with a fine-grained
+     * personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsListPatGrantRequestsWithRawResponse(
         clientConfig: ClientConfig,
@@ -4737,28 +4763,28 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationProgrammaticAccessGrantRequest>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation.orgsListPatGrantRequestsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation
+            .orgsListPatGrantRequestsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists requests from organization members to access organization resources with a
-     * fine-grained personal access token.
-     * Only GitHub Apps can use this endpoint.
+     * Iterates through all pages: Lists requests from organization members to access organization
+     * resources with a fine-grained personal access token. Only GitHub Apps can use this endpoint.
      */
     fun orgsListPatGrantRequestsPaginated(
         clientConfig: ClientConfig,
@@ -4773,28 +4799,28 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationProgrammaticAccessGrantRequest> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation.orgsListPatGrantRequestsPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation
+            .orgsListPatGrantRequestsPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
 
     /**
-     * Lists requests from organization members to access organization resources with a fine-grained personal access
-     * token.
-     * Only GitHub Apps can use this endpoint.
+     * Lists requests from organization members to access organization resources with a fine-grained
+     * personal access token. Only GitHub Apps can use this endpoint.
      */
     fun orgsListPatGrantRequestsPages(
         clientConfig: ClientConfig,
@@ -4809,28 +4835,33 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationProgrammaticAccessGrantRequest>, OrganizationProgrammaticAccessGrantRequest>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation.orgsListPatGrantRequestsPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            List<OrganizationProgrammaticAccessGrantRequest>,
+            OrganizationProgrammaticAccessGrantRequest,
+        >
+    > =
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestsOperation
+            .orgsListPatGrantRequestsPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
 
     /**
-     * Approves or denies multiple pending requests to access organization resources via a fine-grained personal access
-     * token.
-     * Only GitHub Apps can use this endpoint.
+     * Approves or denies multiple pending requests to access organization resources via a
+     * fine-grained personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsReviewPatGrantRequestsInBulk(
         clientConfig: ClientConfig,
@@ -4838,21 +4869,21 @@ object Orgs {
         action: OrgsReviewPatGrantRequestsInBulkActionEnum,
         patRequestIds: List<Long>? = null,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
-        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestsInBulkOperation.orgsReviewPatGrantRequestsInBulk(
-            clientConfig,
-            org,
-            action,
-            patRequestIds,
-            reason,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestsInBulkOperation
+            .orgsReviewPatGrantRequestsInBulk(
+                clientConfig,
+                org,
+                action,
+                patRequestIds,
+                reason,
+                options,
+            )
 
     /**
-     * Approves or denies multiple pending requests to access organization resources via a fine-grained personal access
-     * token.
-     * Only GitHub Apps can use this endpoint.
+     * Approves or denies multiple pending requests to access organization resources via a
+     * fine-grained personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsReviewPatGrantRequestsInBulkWithRawResponse(
         clientConfig: ClientConfig,
@@ -4860,20 +4891,21 @@ object Orgs {
         action: OrgsReviewPatGrantRequestsInBulkActionEnum,
         patRequestIds: List<Long>? = null,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestsInBulkOperation.orgsReviewPatGrantRequestsInBulkWithRawResponse(
-            clientConfig,
-            org,
-            action,
-            patRequestIds,
-            reason,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestsInBulkOperation
+            .orgsReviewPatGrantRequestsInBulkWithRawResponse(
+                clientConfig,
+                org,
+                action,
+                patRequestIds,
+                reason,
+                options,
+            )
 
     /**
-     * Approves or denies a pending request to access organization resources via a fine-grained personal access token.
-     * Only GitHub Apps can use this endpoint.
+     * Approves or denies a pending request to access organization resources via a fine-grained
+     * personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsReviewPatGrantRequest(
         clientConfig: ClientConfig,
@@ -4881,20 +4913,21 @@ object Orgs {
         patRequestId: Long,
         action: OrgsReviewPatGrantRequestActionEnum,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestOperation.orgsReviewPatGrantRequest(
-            clientConfig,
-            org,
-            patRequestId,
-            action,
-            reason,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestOperation
+            .orgsReviewPatGrantRequest(
+                clientConfig,
+                org,
+                patRequestId,
+                action,
+                reason,
+                options,
+            )
 
     /**
-     * Approves or denies a pending request to access organization resources via a fine-grained personal access token.
-     * Only GitHub Apps can use this endpoint.
+     * Approves or denies a pending request to access organization resources via a fine-grained
+     * personal access token. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsReviewPatGrantRequestWithRawResponse(
         clientConfig: ClientConfig,
@@ -4902,16 +4935,17 @@ object Orgs {
         patRequestId: Long,
         action: OrgsReviewPatGrantRequestActionEnum,
         reason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestOperation.orgsReviewPatGrantRequestWithRawResponse(
-            clientConfig,
-            org,
-            patRequestId,
-            action,
-            reason,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsReviewPatGrantRequestOperation
+            .orgsReviewPatGrantRequestWithRawResponse(
+                clientConfig,
+                org,
+                patRequestId,
+                action,
+                reason,
+                options,
+            )
 
     /**
      * Lists the repositories a fine-grained personal access token request is requesting access to.
@@ -4923,16 +4957,17 @@ object Orgs {
         patRequestId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation.orgsListPatGrantRequestRepositories(
-            clientConfig,
-            org,
-            patRequestId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation
+            .orgsListPatGrantRequestRepositories(
+                clientConfig,
+                org,
+                patRequestId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Lists the repositories a fine-grained personal access token request is requesting access to.
@@ -4944,21 +4979,21 @@ object Orgs {
         patRequestId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation.orgsListPatGrantRequestRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            patRequestId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation
+            .orgsListPatGrantRequestRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                patRequestId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the repositories a fine-grained personal access token request is requesting
-     * access to.
-     * Only GitHub Apps can use this endpoint.
+     * Iterates through all pages: Lists the repositories a fine-grained personal access token
+     * request is requesting access to. Only GitHub Apps can use this endpoint.
      */
     fun orgsListPatGrantRequestRepositoriesPaginated(
         clientConfig: ClientConfig,
@@ -4966,16 +5001,17 @@ object Orgs {
         patRequestId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation.orgsListPatGrantRequestRepositoriesPaginated(
-            clientConfig,
-            org,
-            patRequestId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation
+            .orgsListPatGrantRequestRepositoriesPaginated(
+                clientConfig,
+                org,
+                patRequestId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Lists the repositories a fine-grained personal access token request is requesting access to.
@@ -4987,21 +5023,21 @@ object Orgs {
         patRequestId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation.orgsListPatGrantRequestRepositoriesPages(
-            clientConfig,
-            org,
-            patRequestId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRequestRepositoriesOperation
+            .orgsListPatGrantRequestRepositoriesPages(
+                clientConfig,
+                org,
+                patRequestId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists approved fine-grained personal access tokens owned by organization members that can access organization
-     * resources.
-     * Only GitHub Apps can use this endpoint.
+     * Lists approved fine-grained personal access tokens owned by organization members that can
+     * access organization resources. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsListPatGrants(
         clientConfig: ClientConfig,
@@ -5016,7 +5052,7 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationProgrammaticAccessGrant> =
         dev.octri.showcase.github.methods.OrgsListPatGrantsOperation.orgsListPatGrants(
             clientConfig,
@@ -5035,9 +5071,8 @@ object Orgs {
         )
 
     /**
-     * Lists approved fine-grained personal access tokens owned by organization members that can access organization
-     * resources.
-     * Only GitHub Apps can use this endpoint.
+     * Lists approved fine-grained personal access tokens owned by organization members that can
+     * access organization resources. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsListPatGrantsWithRawResponse(
         clientConfig: ClientConfig,
@@ -5052,28 +5087,29 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationProgrammaticAccessGrant>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantsOperation.orgsListPatGrantsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantsOperation
+            .orgsListPatGrantsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists approved fine-grained personal access tokens owned by organization members that
-     * can access organization resources.
-     * Only GitHub Apps can use this endpoint.
+     * Iterates through all pages: Lists approved fine-grained personal access tokens owned by
+     * organization members that can access organization resources. Only GitHub Apps can use this
+     * endpoint.
      */
     fun orgsListPatGrantsPaginated(
         clientConfig: ClientConfig,
@@ -5088,7 +5124,7 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationProgrammaticAccessGrant> =
         dev.octri.showcase.github.methods.OrgsListPatGrantsOperation.orgsListPatGrantsPaginated(
             clientConfig,
@@ -5107,9 +5143,8 @@ object Orgs {
         )
 
     /**
-     * Lists approved fine-grained personal access tokens owned by organization members that can access organization
-     * resources.
-     * Only GitHub Apps can use this endpoint.
+     * Lists approved fine-grained personal access tokens owned by organization members that can
+     * access organization resources. Only GitHub Apps can use this endpoint.
      */
     fun orgsListPatGrantsPages(
         clientConfig: ClientConfig,
@@ -5124,8 +5159,10 @@ object Orgs {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationProgrammaticAccessGrant>, OrganizationProgrammaticAccessGrant>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<List<OrganizationProgrammaticAccessGrant>, OrganizationProgrammaticAccessGrant>
+    > =
         dev.octri.showcase.github.methods.OrgsListPatGrantsOperation.orgsListPatGrantsPages(
             clientConfig,
             org,
@@ -5143,16 +5180,16 @@ object Orgs {
         )
 
     /**
-     * Updates the access organization members have to organization resources via fine-grained personal access tokens.
-     * Limited to revoking a token's existing access.
-     * Only GitHub Apps can use this endpoint.
+     * Updates the access organization members have to organization resources via fine-grained
+     * personal access tokens. Limited to revoking a token's existing access. Only GitHub Apps can
+     * use this endpoint.
      */
     suspend fun orgsUpdatePatAccesses(
         clientConfig: ClientConfig,
         org: String,
         action: OrgsUpdatePatAccessesActionEnum,
         patIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> =
         dev.octri.showcase.github.methods.OrgsUpdatePatAccessesOperation.orgsUpdatePatAccesses(
             clientConfig,
@@ -5163,36 +5200,37 @@ object Orgs {
         )
 
     /**
-     * Updates the access organization members have to organization resources via fine-grained personal access tokens.
-     * Limited to revoking a token's existing access.
-     * Only GitHub Apps can use this endpoint.
+     * Updates the access organization members have to organization resources via fine-grained
+     * personal access tokens. Limited to revoking a token's existing access. Only GitHub Apps can
+     * use this endpoint.
      */
     suspend fun orgsUpdatePatAccessesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         action: OrgsUpdatePatAccessesActionEnum,
         patIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> =
-        dev.octri.showcase.github.methods.OrgsUpdatePatAccessesOperation.orgsUpdatePatAccessesWithRawResponse(
-            clientConfig,
-            org,
-            action,
-            patIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdatePatAccessesOperation
+            .orgsUpdatePatAccessesWithRawResponse(
+                clientConfig,
+                org,
+                action,
+                patIds,
+                options,
+            )
 
     /**
-     * Updates the access an organization member has to organization resources via a fine-grained personal access token.
-     * Limited to revoking the token's existing access. Limited to revoking a token's existing access.
-     * Only GitHub Apps can use this endpoint.
+     * Updates the access an organization member has to organization resources via a fine-grained
+     * personal access token. Limited to revoking the token's existing access. Limited to revoking a
+     * token's existing access. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsUpdatePatAccess(
         clientConfig: ClientConfig,
         org: String,
         patId: Long,
         action: OrgsUpdatePatAccessActionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.OrgsUpdatePatAccessOperation.orgsUpdatePatAccess(
             clientConfig,
@@ -5203,28 +5241,29 @@ object Orgs {
         )
 
     /**
-     * Updates the access an organization member has to organization resources via a fine-grained personal access token.
-     * Limited to revoking the token's existing access. Limited to revoking a token's existing access.
-     * Only GitHub Apps can use this endpoint.
+     * Updates the access an organization member has to organization resources via a fine-grained
+     * personal access token. Limited to revoking the token's existing access. Limited to revoking a
+     * token's existing access. Only GitHub Apps can use this endpoint.
      */
     suspend fun orgsUpdatePatAccessWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         patId: Long,
         action: OrgsUpdatePatAccessActionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsUpdatePatAccessOperation.orgsUpdatePatAccessWithRawResponse(
-            clientConfig,
-            org,
-            patId,
-            action,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdatePatAccessOperation
+            .orgsUpdatePatAccessWithRawResponse(
+                clientConfig,
+                org,
+                patId,
+                action,
+                options,
+            )
 
     /**
-     * Lists the repositories a fine-grained personal access token has access to.
-     * Only GitHub Apps can use this endpoint.
+     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps
+     * can use this endpoint.
      */
     suspend fun orgsListPatGrantRepositories(
         clientConfig: ClientConfig,
@@ -5232,20 +5271,21 @@ object Orgs {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation.orgsListPatGrantRepositories(
-            clientConfig,
-            org,
-            patId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation
+            .orgsListPatGrantRepositories(
+                clientConfig,
+                org,
+                patId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the repositories a fine-grained personal access token has access to.
-     * Only GitHub Apps can use this endpoint.
+     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps
+     * can use this endpoint.
      */
     suspend fun orgsListPatGrantRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -5253,20 +5293,21 @@ object Orgs {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation.orgsListPatGrantRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            patId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation
+            .orgsListPatGrantRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                patId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the repositories a fine-grained personal access token has access to.
-     * Only GitHub Apps can use this endpoint.
+     * Iterates through all pages: Lists the repositories a fine-grained personal access token has
+     * access to. Only GitHub Apps can use this endpoint.
      */
     fun orgsListPatGrantRepositoriesPaginated(
         clientConfig: ClientConfig,
@@ -5274,20 +5315,21 @@ object Orgs {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation.orgsListPatGrantRepositoriesPaginated(
-            clientConfig,
-            org,
-            patId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation
+            .orgsListPatGrantRepositoriesPaginated(
+                clientConfig,
+                org,
+                patId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the repositories a fine-grained personal access token has access to.
-     * Only GitHub Apps can use this endpoint.
+     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps
+     * can use this endpoint.
      */
     fun orgsListPatGrantRepositoriesPages(
         clientConfig: ClientConfig,
@@ -5295,211 +5337,219 @@ object Orgs {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
-        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation.orgsListPatGrantRepositoriesPages(
-            clientConfig,
-            org,
-            patId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPatGrantRepositoriesOperation
+            .orgsListPatGrantRepositoriesPages(
+                clientConfig,
+                org,
+                patId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Gets the registered GitHub App installations used to read and write external custom properties for an
-     * organization.
-     * A GitHub App installation token will only be able to see its own registration info, whereas an authenticated user
-     * will be able to see all registrations for the organization.
-     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin`
-     * permission.
+     * Gets the registered GitHub App installations used to read and write external custom
+     * properties for an organization. A GitHub App installation token will only be able to see its
+     * own registration info, whereas an authenticated user will be able to see all registrations
+     * for the organization. To use this endpoint, the authenticated caller must have the
+     * `organization_external_properties_for_repos:admin` permission.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationAppInstallations(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationExternalPropertyInstallation> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOperation.orgsExternalPropertiesForReposGetOrganizationAppInstallations(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOperation
+            .orgsExternalPropertiesForReposGetOrganizationAppInstallations(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Gets the registered GitHub App installations used to read and write external custom properties for an
-     * organization.
-     * A GitHub App installation token will only be able to see its own registration info, whereas an authenticated user
-     * will be able to see all registrations for the organization.
-     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin`
-     * permission.
+     * Gets the registered GitHub App installations used to read and write external custom
+     * properties for an organization. A GitHub App installation token will only be able to see its
+     * own registration info, whereas an authenticated user will be able to see all registrations
+     * for the organization. To use this endpoint, the authenticated caller must have the
+     * `organization_external_properties_for_repos:admin` permission.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationAppInstallationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationExternalPropertyInstallation>> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOperation.orgsExternalPropertiesForReposGetOrganizationAppInstallationsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOperation
+            .orgsExternalPropertiesForReposGetOrganizationAppInstallationsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Registers a GitHub App installation so it can read and write external custom properties for an organization, and
-     * assigns it a display name.
-     * The display name must be 1 to 15 characters and contain only letters and numbers. Capitalization is preserved as
-     * entered.
-     * An app installation can only be registered once, and its display name can't be changed afterward. Calling with an
-     * app installation that has already been registered returns a `422` response with an `already_exists` error code
-     * for `installation_id`. If the display name is already in use by another app installation in the organization, the
-     * response is `422` with an `already_exists` error code for `display_name`. An invalid display name also returns
-     * `422`.
-     * The app installation being registered must have write or admin permission for organization external custom
-     * properties for repositories. If it doesn't, the response is `422`. This is the permission of the installation
-     * being registered, which isn't necessarily the caller.
-     * Uninstalling the GitHub App unregisters it, and removes the external custom properties it created.
-     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin`
-     * permission.
+     * Registers a GitHub App installation so it can read and write external custom properties for
+     * an organization, and assigns it a display name. The display name must be 1 to 15 characters
+     * and contain only letters and numbers. Capitalization is preserved as entered. An app
+     * installation can only be registered once, and its display name can't be changed afterward.
+     * Calling with an app installation that has already been registered returns a `422` response
+     * with an `already_exists` error code for `installation_id`. If the display name is already in
+     * use by another app installation in the organization, the response is `422` with an
+     * `already_exists` error code for `display_name`. An invalid display name also returns `422`.
+     * The app installation being registered must have write or admin permission for organization
+     * external custom properties for repositories. If it doesn't, the response is `422`. This is
+     * the permission of the installation being registered, which isn't necessarily the caller.
+     * Uninstalling the GitHub App unregisters it, and removes the external custom properties it
+     * created. To use this endpoint, the authenticated caller must have the
+     * `organization_external_properties_for_repos:admin` permission.
      */
     suspend fun orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
         clientConfig: ClientConfig,
         org: String,
         displayName: String,
         installationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationExternalPropertyInstallation =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposOrganizationAppInstallationOperation.orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
-            clientConfig,
-            org,
-            displayName,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposOrganizationAppInstallationOperation
+            .orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
+                clientConfig,
+                org,
+                displayName,
+                installationId,
+                options,
+            )
 
     /**
-     * Registers a GitHub App installation so it can read and write external custom properties for an organization, and
-     * assigns it a display name.
-     * The display name must be 1 to 15 characters and contain only letters and numbers. Capitalization is preserved as
-     * entered.
-     * An app installation can only be registered once, and its display name can't be changed afterward. Calling with an
-     * app installation that has already been registered returns a `422` response with an `already_exists` error code
-     * for `installation_id`. If the display name is already in use by another app installation in the organization, the
-     * response is `422` with an `already_exists` error code for `display_name`. An invalid display name also returns
-     * `422`.
-     * The app installation being registered must have write or admin permission for organization external custom
-     * properties for repositories. If it doesn't, the response is `422`. This is the permission of the installation
-     * being registered, which isn't necessarily the caller.
-     * Uninstalling the GitHub App unregisters it, and removes the external custom properties it created.
-     * To use this endpoint, the authenticated caller must have the `organization_external_properties_for_repos:admin`
-     * permission.
+     * Registers a GitHub App installation so it can read and write external custom properties for
+     * an organization, and assigns it a display name. The display name must be 1 to 15 characters
+     * and contain only letters and numbers. Capitalization is preserved as entered. An app
+     * installation can only be registered once, and its display name can't be changed afterward.
+     * Calling with an app installation that has already been registered returns a `422` response
+     * with an `already_exists` error code for `installation_id`. If the display name is already in
+     * use by another app installation in the organization, the response is `422` with an
+     * `already_exists` error code for `display_name`. An invalid display name also returns `422`.
+     * The app installation being registered must have write or admin permission for organization
+     * external custom properties for repositories. If it doesn't, the response is `422`. This is
+     * the permission of the installation being registered, which isn't necessarily the caller.
+     * Uninstalling the GitHub App unregisters it, and removes the external custom properties it
+     * created. To use this endpoint, the authenticated caller must have the
+     * `organization_external_properties_for_repos:admin` permission.
      */
     suspend fun orgsExternalPropertiesForReposRegisterOrganizationAppInstallationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         displayName: String,
         installationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationExternalPropertyInstallation> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposOrganizationAppInstallationOperation.orgsExternalPropertiesForReposRegisterOrganizationAppInstallationWithRawResponse(
-            clientConfig,
-            org,
-            displayName,
-            installationId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposOrganizationAppInstallationOperation
+            .orgsExternalPropertiesForReposRegisterOrganizationAppInstallationWithRawResponse(
+                clientConfig,
+                org,
+                displayName,
+                installationId,
+                options,
+            )
 
     /**
-     * Gets all external custom properties defined for the authenticated GitHub App installation on an organization.
-     * To use this endpoint, the authenticated GitHub App must have the
+     * Gets all external custom properties defined for the authenticated GitHub App installation on
+     * an organization. To use this endpoint, the authenticated GitHub App must have the
      * `organization_external_properties_for_repos:read` permission.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationDefinitions(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ExternalProperty> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperation.orgsExternalPropertiesForReposGetOrganizationDefinitions(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperation
+            .orgsExternalPropertiesForReposGetOrganizationDefinitions(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Gets all external custom properties defined for the authenticated GitHub App installation on an organization.
-     * To use this endpoint, the authenticated GitHub App must have the
+     * Gets all external custom properties defined for the authenticated GitHub App installation on
+     * an organization. To use this endpoint, the authenticated GitHub App must have the
      * `organization_external_properties_for_repos:read` permission.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ExternalProperty>> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperation.orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperation
+            .orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Create new or update existing external custom property values for repositories in a batch that belong to an
-     * organization.
-     * Each target repository will have its external custom property values updated to match the values provided in the
-     * request.
-     * A maximum of 30 repositories can be updated in a single request.
-     * Using a value of `null` for an external custom property will remove or 'unset' the property value from the
-     * repository.
-     * To use this endpoint, the authenticated GitHub App must have the
-     * `organization_external_properties_for_repos:write` permission.
+     * Create new or update existing external custom property values for repositories in a batch
+     * that belong to an organization. Each target repository will have its external custom property
+     * values updated to match the values provided in the request. A maximum of 30 repositories can
+     * be updated in a single request. Using a value of `null` for an external custom property will
+     * remove or 'unset' the property value from the repository. To use this endpoint, the
+     * authenticated GitHub App must have the `organization_external_properties_for_repos:write`
+     * permission.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOperation.orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOperation
+            .orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
 
     /**
-     * Create new or update existing external custom property values for repositories in a batch that belong to an
-     * organization.
-     * Each target repository will have its external custom property values updated to match the values provided in the
-     * request.
-     * A maximum of 30 repositories can be updated in a single request.
-     * Using a value of `null` for an external custom property will remove or 'unset' the property value from the
-     * repository.
-     * To use this endpoint, the authenticated GitHub App must have the
-     * `organization_external_properties_for_repos:write` permission.
+     * Create new or update existing external custom property values for repositories in a batch
+     * that belong to an organization. Each target repository will have its external custom property
+     * values updated to match the values provided in the request. A maximum of 30 repositories can
+     * be updated in a single request. Using a value of `null` for an external custom property will
+     * remove or 'unset' the property value from the repository. To use this endpoint, the
+     * authenticated GitHub App must have the `organization_external_properties_for_repos:write`
+     * permission.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOperation.orgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOperation
+            .orgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
 
     /**
-     * Create new or update existing external custom property values for a single named property across repositories
-     * that belong to an organization.
-     * Up to 100 repository values can be updated in a single request. Repositories not included in the request are left
-     * unchanged.
-     * Using a value of `null` for a repository will remove or 'unset' the property value for that repository. A request
-     * that only contains `null` values for a property that does not yet exist is a no-op.
-     * To use this endpoint, the authenticated GitHub App must have the
+     * Create new or update existing external custom property values for a single named property
+     * across repositories that belong to an organization. Up to 100 repository values can be
+     * updated in a single request. Repositories not included in the request are left unchanged.
+     * Using a value of `null` for a repository will remove or 'unset' the property value for that
+     * repository. A request that only contains `null` values for a property that does not yet exist
+     * is a no-op. To use this endpoint, the authenticated GitHub App must have the
      * `organization_external_properties_for_repos:write` permission.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
@@ -5507,24 +5557,25 @@ object Orgs {
         org: String,
         propertyName: String,
         repositoryValues: List<RepositoryExternalPropertyPayload>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposValuesForOrganizationPropertyOperation.orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
-            clientConfig,
-            org,
-            propertyName,
-            repositoryValues,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposValuesForOrganizationPropertyOperation
+            .orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+                clientConfig,
+                org,
+                propertyName,
+                repositoryValues,
+                options,
+            )
 
     /**
-     * Create new or update existing external custom property values for a single named property across repositories
-     * that belong to an organization.
-     * Up to 100 repository values can be updated in a single request. Repositories not included in the request are left
-     * unchanged.
-     * Using a value of `null` for a repository will remove or 'unset' the property value for that repository. A request
-     * that only contains `null` values for a property that does not yet exist is a no-op.
-     * To use this endpoint, the authenticated GitHub App must have the
+     * Create new or update existing external custom property values for a single named property
+     * across repositories that belong to an organization. Up to 100 repository values can be
+     * updated in a single request. Repositories not included in the request are left unchanged.
+     * Using a value of `null` for a repository will remove or 'unset' the property value for that
+     * repository. A request that only contains `null` values for a property that does not yet exist
+     * is a no-op. To use this endpoint, the authenticated GitHub App must have the
      * `organization_external_properties_for_repos:write` permission.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyWithRawResponse(
@@ -5532,172 +5583,188 @@ object Orgs {
         org: String,
         propertyName: String,
         repositoryValues: List<RepositoryExternalPropertyPayload>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposValuesForOrganizationPropertyOperation.orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyWithRawResponse(
-            clientConfig,
-            org,
-            propertyName,
-            repositoryValues,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposValuesForOrganizationPropertyOperation
+            .orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyWithRawResponse(
+                clientConfig,
+                org,
+                propertyName,
+                repositoryValues,
+                options,
+            )
 
     /**
-     * Removes all external custom property values for a specified property name across all repositories that belong to
-     * an organization.
-     * To use this endpoint, the authenticated GitHub App must have the
-     * `organization_external_properties_for_repos:write` permission.
+     * Removes all external custom property values for a specified property name across all
+     * repositories that belong to an organization. To use this endpoint, the authenticated GitHub
+     * App must have the `organization_external_properties_for_repos:write` permission.
      */
     suspend fun orgsExternalPropertiesForReposDeleteOrganizationValues(
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation.orgsExternalPropertiesForReposDeleteOrganizationValues(
-            clientConfig,
-            org,
-            propertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation
+            .orgsExternalPropertiesForReposDeleteOrganizationValues(
+                clientConfig,
+                org,
+                propertyName,
+                options,
+            )
 
     /**
-     * Removes all external custom property values for a specified property name across all repositories that belong to
-     * an organization.
-     * To use this endpoint, the authenticated GitHub App must have the
-     * `organization_external_properties_for_repos:write` permission.
+     * Removes all external custom property values for a specified property name across all
+     * repositories that belong to an organization. To use this endpoint, the authenticated GitHub
+     * App must have the `organization_external_properties_for_repos:write` permission.
      */
     suspend fun orgsExternalPropertiesForReposDeleteOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation.orgsExternalPropertiesForReposDeleteOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            propertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation
+            .orgsExternalPropertiesForReposDeleteOrganizationValuesWithRawResponse(
+                clientConfig,
+                org,
+                propertyName,
+                options,
+            )
 
     /**
-     * Gets all custom properties defined for an organization.
-     * Organization members can read these properties.
+     * Gets all custom properties defined for an organization. Organization members can read these
+     * properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitions(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomProperty> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation.orgsCustomPropertiesForReposGetOrganizationDefinitions(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation
+            .orgsCustomPropertiesForReposGetOrganizationDefinitions(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Gets all custom properties defined for an organization.
-     * Organization members can read these properties.
+     * Gets all custom properties defined for an organization. Organization members can read these
+     * properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CustomProperty>> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation.orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation
+            .orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Creates new or updates existing custom properties defined for an organization in a batch.
-     * If the property already exists, the existing property will be replaced with the new values.
-     * Missing optional values will fall back to default values, previous values will be overwritten.
-     * E.g. if a property exists with `values_editable_by: org_and_repo_actors` and it's updated without specifying
-     * `values_editable_by`, it will be updated to default value `org_actors`.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of
-     *     `custom_properties_org_definitions_manager` in the organization.
+     * Creates new or updates existing custom properties defined for an organization in a batch. If
+     * the property already exists, the existing property will be replaced with the new values.
+     * Missing optional values will fall back to default values, previous values will be
+     * overwritten. E.g. if a property exists with `values_editable_by: org_and_repo_actors` and
+     * it's updated without specifying `values_editable_by`, it will be updated to default value
+     * `org_actors`. To use this endpoint, the authenticated user must be one of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
         clientConfig: ClientConfig,
         org: String,
         properties: List<CustomProperty>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomProperty> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
-            clientConfig,
-            org,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+                clientConfig,
+                org,
+                properties,
+                options,
+            )
 
     /**
-     * Creates new or updates existing custom properties defined for an organization in a batch.
-     * If the property already exists, the existing property will be replaced with the new values.
-     * Missing optional values will fall back to default values, previous values will be overwritten.
-     * E.g. if a property exists with `values_editable_by: org_and_repo_actors` and it's updated without specifying
-     * `values_editable_by`, it will be updated to default value `org_actors`.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of
-     *     `custom_properties_org_definitions_manager` in the organization.
+     * Creates new or updates existing custom properties defined for an organization in a batch. If
+     * the property already exists, the existing property will be replaced with the new values.
+     * Missing optional values will fall back to default values, previous values will be
+     * overwritten. E.g. if a property exists with `values_editable_by: org_and_repo_actors` and
+     * it's updated without specifying `values_editable_by`, it will be updated to default value
+     * `org_actors`. To use this endpoint, the authenticated user must be one of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         properties: List<CustomProperty>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CustomProperty>> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsWithRawResponse(
-            clientConfig,
-            org,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsWithRawResponse(
+                clientConfig,
+                org,
+                properties,
+                options,
+            )
 
     /**
-     * Gets a custom property that is defined for an organization.
-     * Organization members can read these properties.
+     * Gets a custom property that is defined for an organization. Organization members can read
+     * these properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinition(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomProperty =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation.orgsCustomPropertiesForReposGetOrganizationDefinition(
-            clientConfig,
-            org,
-            customPropertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposGetOrganizationDefinition(
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
 
     /**
-     * Gets a custom property that is defined for an organization.
-     * Organization members can read these properties.
+     * Gets a custom property that is defined for an organization. Organization members can read
+     * these properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomProperty> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation.orgsCustomPropertiesForReposGetOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposGetOrganizationDefinitionWithRawResponse(
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
 
     /**
-     * Creates a new or updates an existing custom property that is defined for an organization.
-     * To use this endpoint, the authenticated user must be one of:
+     * Creates a new or updates an existing custom property that is defined for an organization. To
+     * use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - A user, or a user on a team, with the fine-grained permission of `custom_properties_org_definitions_manager`
-     *   in the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
         clientConfig: ClientConfig,
@@ -5710,28 +5777,30 @@ object Orgs {
         allowedValues: List<String>? = null,
         valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
         requireExplicitValues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomProperty =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
-            clientConfig,
-            org,
-            customPropertyName,
-            valueType,
-            required,
-            defaultValue,
-            description,
-            allowedValues,
-            valuesEditableBy,
-            requireExplicitValues,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
+                clientConfig,
+                org,
+                customPropertyName,
+                valueType,
+                required,
+                defaultValue,
+                description,
+                allowedValues,
+                valuesEditableBy,
+                requireExplicitValues,
+                options,
+            )
 
     /**
-     * Creates a new or updates an existing custom property that is defined for an organization.
-     * To use this endpoint, the authenticated user must be one of:
+     * Creates a new or updates an existing custom property that is defined for an organization. To
+     * use this endpoint, the authenticated user must be one of:
      * - An administrator for the organization.
-     * - A user, or a user on a team, with the fine-grained permission of `custom_properties_org_definitions_manager`
-     *   in the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
@@ -5744,65 +5813,71 @@ object Orgs {
         allowedValues: List<String>? = null,
         valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
         requireExplicitValues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomProperty> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            valueType,
-            required,
-            defaultValue,
-            description,
-            allowedValues,
-            valuesEditableBy,
-            requireExplicitValues,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionWithRawResponse(
+                clientConfig,
+                org,
+                customPropertyName,
+                valueType,
+                required,
+                defaultValue,
+                description,
+                allowedValues,
+                valuesEditableBy,
+                requireExplicitValues,
+                options,
+            )
 
     /**
-     * Removes a custom property that is defined for an organization.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of
-     *     `custom_properties_org_definitions_manager` in the organization.
+     * Removes a custom property that is defined for an organization. To use this endpoint, the
+     * authenticated user must be one of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposDeleteOrganizationDefinition(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperation.orgsCustomPropertiesForReposDeleteOrganizationDefinition(
-            clientConfig,
-            org,
-            customPropertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposDeleteOrganizationDefinition(
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
 
     /**
-     * Removes a custom property that is defined for an organization.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of
-     *     `custom_properties_org_definitions_manager` in the organization.
+     * Removes a custom property that is defined for an organization. To use this endpoint, the
+     * authenticated user must be one of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_definitions_manager` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposDeleteOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperation.orgsCustomPropertiesForReposDeleteOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperation
+            .orgsCustomPropertiesForReposDeleteOrganizationDefinitionWithRawResponse(
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
 
     /**
-     * Lists organization repositories with all of their custom property values.
-     * Organization members can read these properties.
+     * Lists organization repositories with all of their custom property values. Organization
+     * members can read these properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationValues(
         clientConfig: ClientConfig,
@@ -5810,20 +5885,21 @@ object Orgs {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgRepoCustomPropertyValues> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation.orgsCustomPropertiesForReposGetOrganizationValues(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            repositoryQuery,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation
+            .orgsCustomPropertiesForReposGetOrganizationValues(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                repositoryQuery,
+                options,
+            )
 
     /**
-     * Lists organization repositories with all of their custom property values.
-     * Organization members can read these properties.
+     * Lists organization repositories with all of their custom property values. Organization
+     * members can read these properties.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -5831,20 +5907,21 @@ object Orgs {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgRepoCustomPropertyValues>> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation.orgsCustomPropertiesForReposGetOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            repositoryQuery,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation
+            .orgsCustomPropertiesForReposGetOrganizationValuesWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                repositoryQuery,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists organization repositories with all of their custom property values.
-     * Organization members can read these properties.
+     * Iterates through all pages: Lists organization repositories with all of their custom property
+     * values. Organization members can read these properties.
      */
     fun orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
         clientConfig: ClientConfig,
@@ -5852,20 +5929,21 @@ object Orgs {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrgRepoCustomPropertyValues> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation.orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            repositoryQuery,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation
+            .orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                repositoryQuery,
+                options,
+            )
 
     /**
-     * Lists organization repositories with all of their custom property values.
-     * Organization members can read these properties.
+     * Lists organization repositories with all of their custom property values. Organization
+     * members can read these properties.
      */
     fun orgsCustomPropertiesForReposGetOrganizationValuesPages(
         clientConfig: ClientConfig,
@@ -5873,76 +5951,81 @@ object Orgs {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrgRepoCustomPropertyValues>, OrgRepoCustomPropertyValues>> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation.orgsCustomPropertiesForReposGetOrganizationValuesPages(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            repositoryQuery,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposGetOrganizationValuesOperation
+            .orgsCustomPropertiesForReposGetOrganizationValuesPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                repositoryQuery,
+                options,
+            )
 
     /**
-     * Create new or update existing custom property values for repositories in a batch that belong to an organization.
-     * Each target repository will have its custom property values updated to match the values provided in the request.
-     * A maximum of 30 repositories can be updated in a single request.
-     * Using a value of `null` for a custom property will remove or 'unset' the property value from the repository.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of `custom_properties_org_values_editor` in
-     *     the organization.
+     * Create new or update existing custom property values for repositories in a batch that belong
+     * to an organization. Each target repository will have its custom property values updated to
+     * match the values provided in the request. A maximum of 30 repositories can be updated in a
+     * single request. Using a value of `null` for a custom property will remove or 'unset' the
+     * property value from the repository. To use this endpoint, the authenticated user must be one
+     * of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_values_editor` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
 
     /**
-     * Create new or update existing custom property values for repositories in a batch that belong to an organization.
-     * Each target repository will have its custom property values updated to match the values provided in the request.
-     * A maximum of 30 repositories can be updated in a single request.
-     * Using a value of `null` for a custom property will remove or 'unset' the property value from the repository.
-     * To use this endpoint, the authenticated user must be one of:
-     *   - An administrator for the organization.
-     *   - A user, or a user on a team, with the fine-grained permission of `custom_properties_org_values_editor` in
-     *     the organization.
+     * Create new or update existing custom property values for repositories in a batch that belong
+     * to an organization. Each target repository will have its custom property values updated to
+     * match the values provided in the request. A maximum of 30 repositories can be updated in a
+     * single request. Using a value of `null` for a custom property will remove or 'unset' the
+     * property value from the repository. To use this endpoint, the authenticated user must be one
+     * of:
+     * - An administrator for the organization.
+     * - A user, or a user on a team, with the fine-grained permission of
+     *   `custom_properties_org_values_editor` in the organization.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesOperation.orgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesOperation
+            .orgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
 
-    /**
-     * Members of an organization can choose to have their membership publicized or not.
-     */
+    /** Members of an organization can choose to have their membership publicized or not. */
     suspend fun orgsListPublicMembers(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> =
         dev.octri.showcase.github.methods.OrgsListPublicMembersOperation.orgsListPublicMembers(
             clientConfig,
@@ -5952,51 +6035,50 @@ object Orgs {
             options,
         )
 
-    /**
-     * Members of an organization can choose to have their membership publicized or not.
-     */
+    /** Members of an organization can choose to have their membership publicized or not. */
     suspend fun orgsListPublicMembersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> =
-        dev.octri.showcase.github.methods.OrgsListPublicMembersOperation.orgsListPublicMembersWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPublicMembersOperation
+            .orgsListPublicMembersWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Members of an organization can choose to have their membership publicized or not.
+     * Iterates through all pages: Members of an organization can choose to have their membership
+     * publicized or not.
      */
     fun orgsListPublicMembersPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
-        dev.octri.showcase.github.methods.OrgsListPublicMembersOperation.orgsListPublicMembersPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListPublicMembersOperation
+            .orgsListPublicMembersPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Members of an organization can choose to have their membership publicized or not.
-     */
+    /** Members of an organization can choose to have their membership publicized or not. */
     fun orgsListPublicMembersPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
         dev.octri.showcase.github.methods.OrgsListPublicMembersOperation.orgsListPublicMembersPages(
             clientConfig,
@@ -6006,111 +6088,115 @@ object Orgs {
             options,
         )
 
-    /**
-     * Check if the provided user is a public member of the organization.
-     */
+    /** Check if the provided user is a public member of the organization. */
     suspend fun orgsCheckPublicMembershipForUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsCheckPublicMembershipForUserOperation.orgsCheckPublicMembershipForUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCheckPublicMembershipForUserOperation
+            .orgsCheckPublicMembershipForUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
-    /**
-     * Check if the provided user is a public member of the organization.
-     */
+    /** Check if the provided user is a public member of the organization. */
     suspend fun orgsCheckPublicMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsCheckPublicMembershipForUserOperation.orgsCheckPublicMembershipForUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsCheckPublicMembershipForUserOperation
+            .orgsCheckPublicMembershipForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * The user can publicize their own membership. (A user cannot publicize the membership for another user.)
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * The user can publicize their own membership. (A user cannot publicize the membership for
+     * another user.) Note that you'll need to set `Content-Length` to zero when calling out to this
+     * endpoint. For more information, see "[HTTP
+     * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      */
     suspend fun orgsSetPublicMembershipForAuthenticatedUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsSetPublicMembershipForAuthenticatedUserOperation.orgsSetPublicMembershipForAuthenticatedUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetPublicMembershipForAuthenticatedUserOperation
+            .orgsSetPublicMembershipForAuthenticatedUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * The user can publicize their own membership. (A user cannot publicize the membership for another user.)
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * The user can publicize their own membership. (A user cannot publicize the membership for
+     * another user.) Note that you'll need to set `Content-Length` to zero when calling out to this
+     * endpoint. For more information, see "[HTTP
+     * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      */
     suspend fun orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsSetPublicMembershipForAuthenticatedUserOperation.orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetPublicMembershipForAuthenticatedUserOperation
+            .orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Removes the public membership for the authenticated user from the specified organization, unless public
-     * visibility is enforced by default.
+     * Removes the public membership for the authenticated user from the specified organization,
+     * unless public visibility is enforced by default.
      */
     suspend fun orgsRemovePublicMembershipForAuthenticatedUser(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRemovePublicMembershipForAuthenticatedUserOperation.orgsRemovePublicMembershipForAuthenticatedUser(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemovePublicMembershipForAuthenticatedUserOperation
+            .orgsRemovePublicMembershipForAuthenticatedUser(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Removes the public membership for the authenticated user from the specified organization, unless public
-     * visibility is enforced by default.
+     * Removes the public membership for the authenticated user from the specified organization,
+     * unless public visibility is enforced by default.
      */
     suspend fun orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRemovePublicMembershipForAuthenticatedUserOperation.orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            org,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemovePublicMembershipForAuthenticatedUserOperation
+            .orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
 
     /**
-     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to
+     * identify the ruleset, and use `page` and `per_page` to paginate the results.
      */
     suspend fun orgsGetOrgRulesetHistory(
         clientConfig: ClientConfig,
@@ -6118,20 +6204,21 @@ object Orgs {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RulesetVersion> =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation.orgsGetOrgRulesetHistory(
-            clientConfig,
-            org,
-            rulesetId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation
+            .orgsGetOrgRulesetHistory(
+                clientConfig,
+                org,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to
+     * identify the ruleset, and use `page` and `per_page` to paginate the results.
      */
     suspend fun orgsGetOrgRulesetHistoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -6139,20 +6226,22 @@ object Orgs {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RulesetVersion>> =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation.orgsGetOrgRulesetHistoryWithRawResponse(
-            clientConfig,
-            org,
-            rulesetId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation
+            .orgsGetOrgRulesetHistoryWithRawResponse(
+                clientConfig,
+                org,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id`
-     * to identify the ruleset, and use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists the historical versions of an organization ruleset. Use
+     * `org` and `ruleset_id` to identify the ruleset, and use `page` and `per_page` to paginate the
+     * results.
      */
     fun orgsGetOrgRulesetHistoryPaginated(
         clientConfig: ClientConfig,
@@ -6160,20 +6249,21 @@ object Orgs {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RulesetVersion> =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation.orgsGetOrgRulesetHistoryPaginated(
-            clientConfig,
-            org,
-            rulesetId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation
+            .orgsGetOrgRulesetHistoryPaginated(
+                clientConfig,
+                org,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to
+     * identify the ruleset, and use `page` and `per_page` to paginate the results.
      */
     fun orgsGetOrgRulesetHistoryPages(
         clientConfig: ClientConfig,
@@ -6181,104 +6271,106 @@ object Orgs {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation.orgsGetOrgRulesetHistoryPages(
-            clientConfig,
-            org,
-            rulesetId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetHistoryOperation
+            .orgsGetOrgRulesetHistoryPages(
+                clientConfig,
+                org,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
-     * identify the organization, ruleset, and version to retrieve.
+     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`,
+     * and `version_id` to identify the organization, ruleset, and version to retrieve.
      */
     suspend fun orgsGetOrgRulesetVersion(
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RulesetVersionWithState =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetVersionOperation.orgsGetOrgRulesetVersion(
-            clientConfig,
-            org,
-            rulesetId,
-            versionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetVersionOperation
+            .orgsGetOrgRulesetVersion(
+                clientConfig,
+                org,
+                rulesetId,
+                versionId,
+                options,
+            )
 
     /**
-     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
-     * identify the organization, ruleset, and version to retrieve.
+     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`,
+     * and `version_id` to identify the organization, ruleset, and version to retrieve.
      */
     suspend fun orgsGetOrgRulesetVersionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RulesetVersionWithState> =
-        dev.octri.showcase.github.methods.OrgsGetOrgRulesetVersionOperation.orgsGetOrgRulesetVersionWithRawResponse(
-            clientConfig,
-            org,
-            rulesetId,
-            versionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetOrgRulesetVersionOperation
+            .orgsGetOrgRulesetVersionWithRawResponse(
+                clientConfig,
+                org,
+                rulesetId,
+                versionId,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun orgsListSecurityManagerTeams(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamSimple> =
-        dev.octri.showcase.github.methods.OrgsListSecurityManagerTeamsOperation.orgsListSecurityManagerTeams(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListSecurityManagerTeamsOperation
+            .orgsListSecurityManagerTeams(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun orgsListSecurityManagerTeamsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamSimple>> =
-        dev.octri.showcase.github.methods.OrgsListSecurityManagerTeamsOperation.orgsListSecurityManagerTeamsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListSecurityManagerTeamsOperation
+            .orgsListSecurityManagerTeamsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6286,22 +6378,22 @@ object Orgs {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsAddSecurityManagerTeamOperation.orgsAddSecurityManagerTeam(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsAddSecurityManagerTeamOperation
+            .orgsAddSecurityManagerTeam(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6309,22 +6401,22 @@ object Orgs {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsAddSecurityManagerTeamOperation.orgsAddSecurityManagerTeamWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsAddSecurityManagerTeamOperation
+            .orgsAddSecurityManagerTeamWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6332,22 +6424,22 @@ object Orgs {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsRemoveSecurityManagerTeamOperation.orgsRemoveSecurityManagerTeam(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveSecurityManagerTeamOperation
+            .orgsRemoveSecurityManagerTeam(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026. Please
-     * use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+     * > [!WARNING] **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "[Organization
+     * > Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6355,290 +6447,310 @@ object Orgs {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsRemoveSecurityManagerTeamOperation.orgsRemoveSecurityManagerTeamWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsRemoveSecurityManagerTeamOperation
+            .orgsRemoveSecurityManagerTeamWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                options,
+            )
 
     /**
-     * Gets the immutable releases policy for repositories in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets the immutable releases policy for repositories in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsGetImmutableReleasesSettings(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ImmutableReleasesOrganizationSettings =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsOperation.orgsGetImmutableReleasesSettings(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsOperation
+            .orgsGetImmutableReleasesSettings(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Gets the immutable releases policy for repositories in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets the immutable releases policy for repositories in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsGetImmutableReleasesSettingsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ImmutableReleasesOrganizationSettings> =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsOperation.orgsGetImmutableReleasesSettingsWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsOperation
+            .orgsGetImmutableReleasesSettingsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Sets the immutable releases policy for repositories in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Sets the immutable releases policy for repositories in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsSetImmutableReleasesSettings(
         clientConfig: ClientConfig,
         org: String,
         enforcedRepositories: OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsOperation.orgsSetImmutableReleasesSettings(
-            clientConfig,
-            org,
-            enforcedRepositories,
-            selectedRepositoryIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsOperation
+            .orgsSetImmutableReleasesSettings(
+                clientConfig,
+                org,
+                enforcedRepositories,
+                selectedRepositoryIds,
+                options,
+            )
 
     /**
-     * Sets the immutable releases policy for repositories in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Sets the immutable releases policy for repositories in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsSetImmutableReleasesSettingsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         enforcedRepositories: OrgsSetImmutableReleasesSettingsEnforcedRepositoriesEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsOperation.orgsSetImmutableReleasesSettingsWithRawResponse(
-            clientConfig,
-            org,
-            enforcedRepositories,
-            selectedRepositoryIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsOperation
+            .orgsSetImmutableReleasesSettingsWithRawResponse(
+                clientConfig,
+                org,
+                enforcedRepositories,
+                selectedRepositoryIds,
+                options,
+            )
 
     /**
-     * List all of the repositories that have been selected for immutable releases enforcement in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * List all of the repositories that have been selected for immutable releases enforcement in an
+     * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint.
      */
     suspend fun orgsGetImmutableReleasesSettingsRepositories(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgsGetImmutableReleasesSettingsRepositoriesResponse =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation.orgsGetImmutableReleasesSettingsRepositories(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation
+            .orgsGetImmutableReleasesSettingsRepositories(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * List all of the repositories that have been selected for immutable releases enforcement in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * List all of the repositories that have been selected for immutable releases enforcement in an
+     * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint.
      */
     suspend fun orgsGetImmutableReleasesSettingsRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgsGetImmutableReleasesSettingsRepositoriesResponse> =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation.orgsGetImmutableReleasesSettingsRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation
+            .orgsGetImmutableReleasesSettingsRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List all of the repositories that have been selected for immutable releases
-     * enforcement in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Iterates through all pages: List all of the repositories that have been selected for
+     * immutable releases enforcement in an organization. OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     fun orgsGetImmutableReleasesSettingsRepositoriesPaginated(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation.orgsGetImmutableReleasesSettingsRepositoriesPaginated(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation
+            .orgsGetImmutableReleasesSettingsRepositoriesPaginated(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * List all of the repositories that have been selected for immutable releases enforcement in an organization.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * List all of the repositories that have been selected for immutable releases enforcement in an
+     * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint.
      */
     fun orgsGetImmutableReleasesSettingsRepositoriesPages(
         clientConfig: ClientConfig,
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrgsGetImmutableReleasesSettingsRepositoriesResponse, MinimalRepository>> =
-        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation.orgsGetImmutableReleasesSettingsRepositoriesPages(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetImmutableReleasesSettingsRepositoriesOperation
+            .orgsGetImmutableReleasesSettingsRepositoriesPages(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                options,
+            )
 
     /**
-     * Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use
-     * this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
-     * `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces all repositories that have been selected for immutable releases enforcement in an
+     * organization. To use this endpoint, the organization immutable releases policy for
+     * `enforced_repositories` must be configured to `selected`. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsSetImmutableReleasesSettingsRepositories(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsRepositoriesOperation.orgsSetImmutableReleasesSettingsRepositories(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsRepositoriesOperation
+            .orgsSetImmutableReleasesSettingsRepositories(
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
 
     /**
-     * Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use
-     * this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
-     * `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces all repositories that have been selected for immutable releases enforcement in an
+     * organization. To use this endpoint, the organization immutable releases policy for
+     * `enforced_repositories` must be configured to `selected`. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsSetImmutableReleasesSettingsRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsRepositoriesOperation.orgsSetImmutableReleasesSettingsRepositoriesWithRawResponse(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsSetImmutableReleasesSettingsRepositoriesOperation
+            .orgsSetImmutableReleasesSettingsRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
 
     /**
-     * Adds a repository to the list of selected repositories that are enforced for immutable releases in an
-     * organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
-     * be configured to `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of selected repositories that are enforced for immutable
+     * releases in an organization. To use this endpoint, the organization immutable releases policy
+     * for `enforced_repositories` must be configured to `selected`. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsEnableSelectedRepositoryImmutableReleasesOrganization(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsEnableSelectedRepositoryImmutableReleasesOrganizationOperation.orgsEnableSelectedRepositoryImmutableReleasesOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsEnableSelectedRepositoryImmutableReleasesOrganizationOperation
+            .orgsEnableSelectedRepositoryImmutableReleasesOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Adds a repository to the list of selected repositories that are enforced for immutable releases in an
-     * organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
-     * be configured to `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of selected repositories that are enforced for immutable
+     * releases in an organization. To use this endpoint, the organization immutable releases policy
+     * for `enforced_repositories` must be configured to `selected`. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsEnableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsEnableSelectedRepositoryImmutableReleasesOrganizationOperation.orgsEnableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsEnableSelectedRepositoryImmutableReleasesOrganizationOperation
+            .orgsEnableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Removes a repository from the list of selected repositories that are enforced for immutable releases in an
-     * organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
-     * be configured to `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from the list of selected repositories that are enforced for immutable
+     * releases in an organization. To use this endpoint, the organization immutable releases policy
+     * for `enforced_repositories` must be configured to `selected`. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsDisableSelectedRepositoryImmutableReleasesOrganization(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsDisableSelectedRepositoryImmutableReleasesOrganizationOperation.orgsDisableSelectedRepositoryImmutableReleasesOrganization(
-            clientConfig,
-            org,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsDisableSelectedRepositoryImmutableReleasesOrganizationOperation
+            .orgsDisableSelectedRepositoryImmutableReleasesOrganization(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
 
     /**
-     * Removes a repository from the list of selected repositories that are enforced for immutable releases in an
-     * organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
-     * be configured to `selected`.
-     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from the list of selected repositories that are enforced for immutable
+     * releases in an organization. To use this endpoint, the organization immutable releases policy
+     * for `enforced_repositories` must be configured to `selected`. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun orgsDisableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsDisableSelectedRepositoryImmutableReleasesOrganizationOperation.orgsDisableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options,
-        )
+        dev.octri.showcase.github.methods
+            .OrgsDisableSelectedRepositoryImmutableReleasesOrganizationOperation
+            .orgsDisableSelectedRepositoryImmutableReleasesOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** The ability to enable or disable a security feature for all eligible repositories in
-     * an organization is closing down. Please use [code security
-     * configurations](https://docs.github.com/rest/code-security/configurations) instead. For more information, see the
-     * [changelog](https://github.blog/changelog/2024-07-22-deprecation-of-api-endpoint-to-enable-or-disable-a-security-feature-for-an-organization/).
-     * Enables or disables the specified security feature for all eligible repositories in an organization. For more
-     * information, see "[Managing security managers in your
-     * organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
-     * The authenticated user must be an organization owner or be member of a team with the security manager role to use
-     * this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org`, `write:org`, or `repo` scopes to use
-     * this endpoint.
+     * > [!WARNING] **Closing down notice:** The ability to enable or disable a security feature for
+     * > all eligible repositories in an organization is closing down. Please use
+     * > [code security configurations](https://docs.github.com/rest/code-security/configurations)
+     * > instead. For more information, see the
+     * > [changelog](https://github.blog/changelog/2024-07-22-deprecation-of-api-endpoint-to-enable-or-disable-a-security-feature-for-an-organization/).
+     * > Enables or disables the specified security feature for all eligible repositories in an
+     * > organization. For more information, see "[Managing security managers in your
+     * > organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+     * > The authenticated user must be an organization owner or be member of a team with the
+     * > security manager role to use this endpoint. OAuth app tokens and personal access tokens
+     * > (classic) need the `admin:org`, `write:org`, or `repo` scopes to use this endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6648,33 +6760,32 @@ object Orgs {
         securityProduct: OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct,
         enablement: OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement,
         querySuite: OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.OrgsEnableOrDisableSecurityProductOnAllOrgReposOperation.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
-            clientConfig,
-            org,
-            securityProduct,
-            enablement,
-            querySuite,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsEnableOrDisableSecurityProductOnAllOrgReposOperation
+            .orgsEnableOrDisableSecurityProductOnAllOrgRepos(
+                clientConfig,
+                org,
+                securityProduct,
+                enablement,
+                querySuite,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Closing down notice:** The ability to enable or disable a security feature for all eligible repositories in
-     * an organization is closing down. Please use [code security
-     * configurations](https://docs.github.com/rest/code-security/configurations) instead. For more information, see the
-     * [changelog](https://github.blog/changelog/2024-07-22-deprecation-of-api-endpoint-to-enable-or-disable-a-security-feature-for-an-organization/).
-     * Enables or disables the specified security feature for all eligible repositories in an organization. For more
-     * information, see "[Managing security managers in your
-     * organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
-     * The authenticated user must be an organization owner or be member of a team with the security manager role to use
-     * this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org`, `write:org`, or `repo` scopes to use
-     * this endpoint.
+     * > [!WARNING] **Closing down notice:** The ability to enable or disable a security feature for
+     * > all eligible repositories in an organization is closing down. Please use
+     * > [code security configurations](https://docs.github.com/rest/code-security/configurations)
+     * > instead. For more information, see the
+     * > [changelog](https://github.blog/changelog/2024-07-22-deprecation-of-api-endpoint-to-enable-or-disable-a-security-feature-for-an-organization/).
+     * > Enables or disables the specified security feature for all eligible repositories in an
+     * > organization. For more information, see "[Managing security managers in your
+     * > organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+     * > The authenticated user must be an organization owner or be member of a team with the
+     * > security manager role to use this endpoint. OAuth app tokens and personal access tokens
+     * > (classic) need the `admin:org`, `write:org`, or `repo` scopes to use this endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -6684,52 +6795,51 @@ object Orgs {
         securityProduct: OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct,
         enablement: OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement,
         querySuite: OrgsEnableOrDisableSecurityProductOnAllOrgReposQuerySuiteEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.OrgsEnableOrDisableSecurityProductOnAllOrgReposOperation.orgsEnableOrDisableSecurityProductOnAllOrgReposWithRawResponse(
-            clientConfig,
-            org,
-            securityProduct,
-            enablement,
-            querySuite,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsEnableOrDisableSecurityProductOnAllOrgReposOperation
+            .orgsEnableOrDisableSecurityProductOnAllOrgReposWithRawResponse(
+                clientConfig,
+                org,
+                securityProduct,
+                enablement,
+                querySuite,
+                options,
+            )
 
-    /**
-     * Lists all of the authenticated user's organization memberships.
-     */
+    /** Lists all of the authenticated user's organization memberships. */
     suspend fun orgsListMembershipsForAuthenticatedUser(
         clientConfig: ClientConfig,
         state: OrgsListMembershipsForAuthenticatedUserState? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation.orgsListMembershipsForAuthenticatedUser(
-            clientConfig,
-            state,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation
+            .orgsListMembershipsForAuthenticatedUser(
+                clientConfig,
+                state,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all of the authenticated user's organization memberships.
-     */
+    /** Lists all of the authenticated user's organization memberships. */
     suspend fun orgsListMembershipsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         state: OrgsListMembershipsForAuthenticatedUserState? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgMembership>> =
-        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation.orgsListMembershipsForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            state,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation
+            .orgsListMembershipsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                state,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists all of the authenticated user's organization memberships.
@@ -6739,207 +6849,218 @@ object Orgs {
         state: OrgsListMembershipsForAuthenticatedUserState? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation.orgsListMembershipsForAuthenticatedUserPaginated(
-            clientConfig,
-            state,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation
+            .orgsListMembershipsForAuthenticatedUserPaginated(
+                clientConfig,
+                state,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all of the authenticated user's organization memberships.
-     */
+    /** Lists all of the authenticated user's organization memberships. */
     fun orgsListMembershipsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         state: OrgsListMembershipsForAuthenticatedUserState? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrgMembership>, OrgMembership>> =
-        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation.orgsListMembershipsForAuthenticatedUserPages(
-            clientConfig,
-            state,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListMembershipsForAuthenticatedUserOperation
+            .orgsListMembershipsForAuthenticatedUserPages(
+                clientConfig,
+                state,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * If the authenticated user is an active or pending member of the organization, this endpoint will return the
-     * user's membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This
-     * endpoint will return a `403` if the request is made by a GitHub App that is blocked by the organization.
+     * If the authenticated user is an active or pending member of the organization, this endpoint
+     * will return the user's membership. If the authenticated user is not affiliated with the
+     * organization, a `404` is returned. This endpoint will return a `403` if the request is made
+     * by a GitHub App that is blocked by the organization.
      */
     suspend fun orgsGetMembershipForAuthenticatedUser(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgMembership =
-        dev.octri.showcase.github.methods.OrgsGetMembershipForAuthenticatedUserOperation.orgsGetMembershipForAuthenticatedUser(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetMembershipForAuthenticatedUserOperation
+            .orgsGetMembershipForAuthenticatedUser(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * If the authenticated user is an active or pending member of the organization, this endpoint will return the
-     * user's membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This
-     * endpoint will return a `403` if the request is made by a GitHub App that is blocked by the organization.
+     * If the authenticated user is an active or pending member of the organization, this endpoint
+     * will return the user's membership. If the authenticated user is not affiliated with the
+     * organization, a `404` is returned. This endpoint will return a `403` if the request is made
+     * by a GitHub App that is blocked by the organization.
      */
     suspend fun orgsGetMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsGetMembershipForAuthenticatedUserOperation.orgsGetMembershipForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            org,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsGetMembershipForAuthenticatedUserOperation
+            .orgsGetMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
 
     /**
-     * Converts the authenticated user to an active member of the organization, if that user has a pending invitation
-     * from the organization.
+     * Converts the authenticated user to an active member of the organization, if that user has a
+     * pending invitation from the organization.
      */
     suspend fun orgsUpdateMembershipForAuthenticatedUser(
         clientConfig: ClientConfig,
         org: String,
         state: OrgsUpdateMembershipForAuthenticatedUserStateEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgMembership =
-        dev.octri.showcase.github.methods.OrgsUpdateMembershipForAuthenticatedUserOperation.orgsUpdateMembershipForAuthenticatedUser(
-            clientConfig,
-            org,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateMembershipForAuthenticatedUserOperation
+            .orgsUpdateMembershipForAuthenticatedUser(
+                clientConfig,
+                org,
+                state,
+                options,
+            )
 
     /**
-     * Converts the authenticated user to an active member of the organization, if that user has a pending invitation
-     * from the organization.
+     * Converts the authenticated user to an active member of the organization, if that user has a
+     * pending invitation from the organization.
      */
     suspend fun orgsUpdateMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         state: OrgsUpdateMembershipForAuthenticatedUserStateEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrgMembership> =
-        dev.octri.showcase.github.methods.OrgsUpdateMembershipForAuthenticatedUserOperation.orgsUpdateMembershipForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            org,
-            state,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsUpdateMembershipForAuthenticatedUserOperation
+            .orgsUpdateMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                state,
+                options,
+            )
 
     /**
-     * List organizations for the authenticated user.
-     * For OAuth app tokens and personal access tokens (classic), this endpoint only lists organizations that your
-     * authorization allows you to operate on in some way (e.g., you can list teams with `read:org` scope, you can
-     * publicize your organization membership with `user` scope, etc.). Therefore, this API requires at least `user` or
-     * `read:org` scope for OAuth app tokens and personal access tokens (classic). Requests with insufficient scope will
-     * receive a `403 Forbidden` response.
-     * > [!NOTE]
-     * > Requests using a fine-grained access token will receive a `200 Success` response with an empty list.
+     * List organizations for the authenticated user. For OAuth app tokens and personal access
+     * tokens (classic), this endpoint only lists organizations that your authorization allows you
+     * to operate on in some way (e.g., you can list teams with `read:org` scope, you can publicize
+     * your organization membership with `user` scope, etc.). Therefore, this API requires at least
+     * `user` or `read:org` scope for OAuth app tokens and personal access tokens (classic).
+     * Requests with insufficient scope will receive a `403 Forbidden` response.
+     * > [!NOTE] Requests using a fine-grained access token will receive a `200 Success` response
+     * > with an empty list.
      */
     suspend fun orgsListForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationSimple> =
-        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation.orgsListForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation
+            .orgsListForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List organizations for the authenticated user.
-     * For OAuth app tokens and personal access tokens (classic), this endpoint only lists organizations that your
-     * authorization allows you to operate on in some way (e.g., you can list teams with `read:org` scope, you can
-     * publicize your organization membership with `user` scope, etc.). Therefore, this API requires at least `user` or
-     * `read:org` scope for OAuth app tokens and personal access tokens (classic). Requests with insufficient scope will
-     * receive a `403 Forbidden` response.
-     * > [!NOTE]
-     * > Requests using a fine-grained access token will receive a `200 Success` response with an empty list.
+     * List organizations for the authenticated user. For OAuth app tokens and personal access
+     * tokens (classic), this endpoint only lists organizations that your authorization allows you
+     * to operate on in some way (e.g., you can list teams with `read:org` scope, you can publicize
+     * your organization membership with `user` scope, etc.). Therefore, this API requires at least
+     * `user` or `read:org` scope for OAuth app tokens and personal access tokens (classic).
+     * Requests with insufficient scope will receive a `403 Forbidden` response.
+     * > [!NOTE] Requests using a fine-grained access token will receive a `200 Success` response
+     * > with an empty list.
      */
     suspend fun orgsListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationSimple>> =
-        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation.orgsListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation
+            .orgsListForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List organizations for the authenticated user.
-     * For OAuth app tokens and personal access tokens (classic), this endpoint only lists organizations that your
-     * authorization allows you to operate on in some way (e.g., you can list teams with `read:org` scope, you can
-     * publicize your organization membership with `user` scope, etc.). Therefore, this API requires at least `user` or
-     * `read:org` scope for OAuth app tokens and personal access tokens (classic). Requests with insufficient scope will
-     * receive a `403 Forbidden` response.
-     * > [!NOTE]
-     * > Requests using a fine-grained access token will receive a `200 Success` response with an empty list.
+     * Iterates through all pages: List organizations for the authenticated user. For OAuth app
+     * tokens and personal access tokens (classic), this endpoint only lists organizations that your
+     * authorization allows you to operate on in some way (e.g., you can list teams with `read:org`
+     * scope, you can publicize your organization membership with `user` scope, etc.). Therefore,
+     * this API requires at least `user` or `read:org` scope for OAuth app tokens and personal
+     * access tokens (classic). Requests with insufficient scope will receive a `403 Forbidden`
+     * response.
+     * > [!NOTE] Requests using a fine-grained access token will receive a `200 Success` response
+     * > with an empty list.
      */
     fun orgsListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSimple> =
-        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation.orgsListForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation
+            .orgsListForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List organizations for the authenticated user.
-     * For OAuth app tokens and personal access tokens (classic), this endpoint only lists organizations that your
-     * authorization allows you to operate on in some way (e.g., you can list teams with `read:org` scope, you can
-     * publicize your organization membership with `user` scope, etc.). Therefore, this API requires at least `user` or
-     * `read:org` scope for OAuth app tokens and personal access tokens (classic). Requests with insufficient scope will
-     * receive a `403 Forbidden` response.
-     * > [!NOTE]
-     * > Requests using a fine-grained access token will receive a `200 Success` response with an empty list.
+     * List organizations for the authenticated user. For OAuth app tokens and personal access
+     * tokens (classic), this endpoint only lists organizations that your authorization allows you
+     * to operate on in some way (e.g., you can list teams with `read:org` scope, you can publicize
+     * your organization membership with `user` scope, etc.). Therefore, this API requires at least
+     * `user` or `read:org` scope for OAuth app tokens and personal access tokens (classic).
+     * Requests with insufficient scope will receive a `403 Forbidden` response.
+     * > [!NOTE] Requests using a fine-grained access token will receive a `200 Success` response
+     * > with an empty list.
      */
     fun orgsListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationSimple>, OrganizationSimple>> =
-        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation.orgsListForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.OrgsListForAuthenticatedUserOperation
+            .orgsListForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List [public organization
-     * memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership) for the
-     * specified user.
-     * This method only lists _public_ memberships, regardless of authentication. If you need to fetch all of the
-     * organization memberships (public and private) for the authenticated user, use the [List organizations for the
-     * authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user) API
-     * instead.
+     * List
+     * [public organization memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership)
+     * for the specified user. This method only lists _public_ memberships, regardless of
+     * authentication. If you need to fetch all of the organization memberships (public and private)
+     * for the authenticated user, use the
+     * [List organizations for the authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user)
+     * API instead.
      */
     suspend fun orgsListForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationSimple> =
         dev.octri.showcase.github.methods.OrgsListForUserOperation.orgsListForUser(
             clientConfig,
@@ -6950,20 +7071,20 @@ object Orgs {
         )
 
     /**
-     * List [public organization
-     * memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership) for the
-     * specified user.
-     * This method only lists _public_ memberships, regardless of authentication. If you need to fetch all of the
-     * organization memberships (public and private) for the authenticated user, use the [List organizations for the
-     * authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user) API
-     * instead.
+     * List
+     * [public organization memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership)
+     * for the specified user. This method only lists _public_ memberships, regardless of
+     * authentication. If you need to fetch all of the organization memberships (public and private)
+     * for the authenticated user, use the
+     * [List organizations for the authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user)
+     * API instead.
      */
     suspend fun orgsListForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationSimple>> =
         dev.octri.showcase.github.methods.OrgsListForUserOperation.orgsListForUserWithRawResponse(
             clientConfig,
@@ -6974,20 +7095,20 @@ object Orgs {
         )
 
     /**
-     * Iterates through all pages: List [public organization
-     * memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership) for the
-     * specified user.
-     * This method only lists _public_ memberships, regardless of authentication. If you need to fetch all of the
-     * organization memberships (public and private) for the authenticated user, use the [List organizations for the
-     * authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user) API
-     * instead.
+     * Iterates through all pages: List
+     * [public organization memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership)
+     * for the specified user. This method only lists _public_ memberships, regardless of
+     * authentication. If you need to fetch all of the organization memberships (public and private)
+     * for the authenticated user, use the
+     * [List organizations for the authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user)
+     * API instead.
      */
     fun orgsListForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSimple> =
         dev.octri.showcase.github.methods.OrgsListForUserOperation.orgsListForUserPaginated(
             clientConfig,
@@ -6998,20 +7119,20 @@ object Orgs {
         )
 
     /**
-     * List [public organization
-     * memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership) for the
-     * specified user.
-     * This method only lists _public_ memberships, regardless of authentication. If you need to fetch all of the
-     * organization memberships (public and private) for the authenticated user, use the [List organizations for the
-     * authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user) API
-     * instead.
+     * List
+     * [public organization memberships](https://docs.github.com/articles/publicizing-or-concealing-organization-membership)
+     * for the specified user. This method only lists _public_ memberships, regardless of
+     * authentication. If you need to fetch all of the organization memberships (public and private)
+     * for the authenticated user, use the
+     * [List organizations for the authenticated user](https://docs.github.com/rest/orgs/orgs#list-organizations-for-the-authenticated-user)
+     * API instead.
      */
     fun orgsListForUserPages(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationSimple>, OrganizationSimple>> =
         dev.octri.showcase.github.methods.OrgsListForUserOperation.orgsListForUserPages(
             clientConfig,

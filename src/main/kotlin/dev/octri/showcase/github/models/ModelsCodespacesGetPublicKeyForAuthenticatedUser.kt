@@ -6,16 +6,10 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The public key used for setting user Codespaces' Secrets.
- */
+/** The public key used for setting user Codespaces' Secrets. */
 data class CodespacesUserPublicKey(
-    /**
-     * The identifier for the key.
-     */
+    /** The identifier for the key. */
     @JsonProperty("key_id") val keyId: String,
-    /**
-     * The Base64 encoded public key.
-     */
-    val key: String
+    /** The Base64 encoded public key. */
+    val key: String,
 ) : SdkResource()

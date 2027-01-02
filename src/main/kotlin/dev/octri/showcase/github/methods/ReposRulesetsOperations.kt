@@ -31,24 +31,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposGetRepoRulesetsOperation {
     /**
-     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-     * `targets` to filter by a comma-separated list of rule targets.
+     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at
+     * higher levels and `targets` to filter by a comma-separated list of rule targets.
      *
      * Get all the rulesets for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param includesParents Include rulesets configured at higher levels that apply
-     *   to this repository
-     * @param targets A comma-separated list of rule targets to filter by. If
-     *   provided, only rulesets that apply to the specified targets will be returned.
-     *   For example, `branch,tag,push`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param includesParents Include rulesets configured at higher levels that apply to this
+     *   repository
+     * @param targets A comma-separated list of rule targets to filter by. If provided, only
+     *   rulesets that apply to the specified targets will be returned. For example,
+     *   `branch,tag,push`.
      */
     suspend fun reposGetRepoRulesets(
         clientConfig: ClientConfig,
@@ -58,21 +57,25 @@ internal object ReposGetRepoRulesetsOperation {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleset> {
         return reposGetRepoRulesetsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            includesParents,
-            targets,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                includesParents,
+                targets,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetRepoRulesets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetRepoRulesets], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetRepoRulesetsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -81,7 +84,7 @@ internal object ReposGetRepoRulesetsOperation {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryRuleset>> {
         return SdkClient.request<List<RepositoryRuleset>>(
             SdkClient.RequestSpec(
@@ -89,38 +92,38 @@ internal object ReposGetRepoRulesetsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rulesets",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "includes_parents" to SdkClient.queryValue(includesParents),
-                    "targets" to SdkClient.queryValue(targets)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "includes_parents" to SdkClient.queryValue(includesParents),
+                        "targets" to SdkClient.queryValue(targets),
+                    ),
                 operationId = "reposGetRepoRulesets",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-     * `targets` to filter by a comma-separated list of rule targets.
+     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at
+     * higher levels and `targets` to filter by a comma-separated list of rule targets.
      *
      * Get all the rulesets for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param includesParents Include rulesets configured at higher levels that apply
-     *   to this repository
-     * @param targets A comma-separated list of rule targets to filter by. If
-     *   provided, only rulesets that apply to the specified targets will be returned.
-     *   For example, `branch,tag,push`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param includesParents Include rulesets configured at higher levels that apply to this
+     *   repository
+     * @param targets A comma-separated list of rule targets to filter by. If provided, only
+     *   rulesets that apply to the specified targets will be returned. For example,
+     *   `branch,tag,push`.
      */
     fun reposGetRepoRulesetsPaginated(
         clientConfig: ClientConfig,
@@ -130,9 +133,20 @@ internal object ReposGetRepoRulesetsOperation {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleset> =
-        sdkItems(reposGetRepoRulesetsPages(clientConfig, owner, repo, perPage, page, includesParents, targets, options))
+        sdkItems(
+            reposGetRepoRulesetsPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                includesParents,
+                targets,
+                options,
+            )
+        )
 
     /** The pages of [reposGetRepoRulesetsPaginated], each with the answer it came in. */
     fun reposGetRepoRulesetsPages(
@@ -143,32 +157,43 @@ internal object ReposGetRepoRulesetsOperation {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetRepoRulesets(clientConfig, owner, repo, perPage, count, includesParents, targets, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposGetRepoRulesets(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    includesParents,
+                    targets,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateRepoRulesetOperation {
     /**
-     * Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
-     * `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and which
-     * rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
+     * Creates a ruleset for a repository to apply rules when its specified conditions are met.
+     * Supply a `name` and `enforcement` level, and use `target`, `conditions`, and `rules` to
+     * configure where the ruleset applies and which rules it enforces. You can also configure
+     * actors that can bypass the ruleset with `bypass_actors`.
      *
      * Create a ruleset for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the ruleset.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
      * @param target The target of the ruleset
      * @param bypassActors The actors that can bypass the rules in this ruleset
      * @param conditions Parameters for a repository ruleset ref name condition
@@ -184,23 +209,27 @@ internal object ReposCreateRepoRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return reposCreateRepoRulesetWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            enforcement,
-            target,
-            bypassActors,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                enforcement,
+                target,
+                bypassActors,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCreateRepoRulesetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -211,7 +240,7 @@ internal object ReposCreateRepoRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
@@ -219,21 +248,23 @@ internal object ReposCreateRepoRulesetOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rulesets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "enforcement" to enforcement,
-                    "target" to SdkClient.omitIfNull(target),
-                    "bypass_actors" to SdkClient.omitIfNull(bypassActors),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "enforcement" to enforcement,
+                        "target" to SdkClient.omitIfNull(target),
+                        "bypass_actors" to SdkClient.omitIfNull(bypassActors),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "reposCreateRepoRuleset",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -241,34 +272,34 @@ internal object ReposCreateRepoRulesetOperation {
 
 internal object ReposGetRepoRuleSuitesOperation {
     /**
-     * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-     * repository."
+     * Lists suites of rule evaluations at the repository level. For more information, see "Managing
+     * rulesets for a repository."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally
-     *   prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to
-     *   tags. Omit the prefix to search across all refs. When specified, only rule
-     *   evaluations triggered for this ref will be returned.
-     * @param timePeriod The time period to filter by. For example, `day` will filter
-     *   for rule suites that occurred in the past 24 hours, and `week` will filter for
-     *   rule suites that occurred in the past 7 days (168 hours).
-     * @param actorName The handle for the GitHub user account to filter on. When
-     *   specified, only rule evaluations triggered by this actor will be returned.
-     * @param ruleSuiteResult The rule suite results to filter on. When specified,
-     *   only suites with this result will be returned.
-     * @param evaluateStatus The evaluate status to filter on. When specified, only
-     *   rule suites resulting from rulesets with the specified evaluate status will be
-     *   returned. - `all` - all rule suites will be returned. - `active` - only rule
-     *   suites resulting from rulesets in active (non-evaluate) mode will be returned.
-     *   - `evaluate` - only rule suites resulting from rulesets in evaluate mode will
+     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally prefix with
+     *   `refs/heads/` to limit to branches or `refs/tags/` to limit to tags. Omit the prefix to
+     *   search across all refs. When specified, only rule evaluations triggered for this ref will
      *   be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param timePeriod The time period to filter by. For example, `day` will filter for rule
+     *   suites that occurred in the past 24 hours, and `week` will filter for rule suites that
+     *   occurred in the past 7 days (168 hours).
+     * @param actorName The handle for the GitHub user account to filter on. When specified, only
+     *   rule evaluations triggered by this actor will be returned.
+     * @param ruleSuiteResult The rule suite results to filter on. When specified, only suites with
+     *   this result will be returned.
+     * @param evaluateStatus The evaluate status to filter on. When specified, only rule suites
+     *   resulting from rulesets with the specified evaluate status will be returned. - `all` - all
+     *   rule suites will be returned. - `active` - only rule suites resulting from rulesets in
+     *   active (non-evaluate) mode will be returned.
+     *     - `evaluate` - only rule suites resulting from rulesets in evaluate mode will be
+     *       returned.
+     *
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetRepoRuleSuites(
         clientConfig: ClientConfig,
@@ -281,24 +312,28 @@ internal object ReposGetRepoRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuites {
         return reposGetRepoRuleSuitesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            timePeriod,
-            actorName,
-            ruleSuiteResult,
-            evaluateStatus,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                timePeriod,
+                actorName,
+                ruleSuiteResult,
+                evaluateStatus,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetRepoRuleSuites], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetRepoRuleSuites], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetRepoRuleSuitesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -310,7 +345,7 @@ internal object ReposGetRepoRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RuleSuites> {
         return SdkClient.request<RuleSuites>(
             SdkClient.RequestSpec(
@@ -318,51 +353,52 @@ internal object ReposGetRepoRuleSuitesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rulesets/rule-suites",
                 config = clientConfig,
-                query = mapOf(
-                    "ref" to SdkClient.queryValue(ref),
-                    "time_period" to SdkClient.queryValue(timePeriod),
-                    "actor_name" to SdkClient.queryValue(actorName),
-                    "rule_suite_result" to SdkClient.queryValue(ruleSuiteResult),
-                    "evaluate_status" to SdkClient.queryValue(evaluateStatus),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "ref" to SdkClient.queryValue(ref),
+                        "time_period" to SdkClient.queryValue(timePeriod),
+                        "actor_name" to SdkClient.queryValue(actorName),
+                        "rule_suite_result" to SdkClient.queryValue(ruleSuiteResult),
+                        "evaluate_status" to SdkClient.queryValue(evaluateStatus),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposGetRepoRuleSuites",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-     * repository."
+     * Lists suites of rule evaluations at the repository level. For more information, see "Managing
+     * rulesets for a repository."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally
-     *   prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to
-     *   tags. Omit the prefix to search across all refs. When specified, only rule
-     *   evaluations triggered for this ref will be returned.
-     * @param timePeriod The time period to filter by. For example, `day` will filter
-     *   for rule suites that occurred in the past 24 hours, and `week` will filter for
-     *   rule suites that occurred in the past 7 days (168 hours).
-     * @param actorName The handle for the GitHub user account to filter on. When
-     *   specified, only rule evaluations triggered by this actor will be returned.
-     * @param ruleSuiteResult The rule suite results to filter on. When specified,
-     *   only suites with this result will be returned.
-     * @param evaluateStatus The evaluate status to filter on. When specified, only
-     *   rule suites resulting from rulesets with the specified evaluate status will be
-     *   returned. - `all` - all rule suites will be returned. - `active` - only rule
-     *   suites resulting from rulesets in active (non-evaluate) mode will be returned.
-     *   - `evaluate` - only rule suites resulting from rulesets in evaluate mode will
+     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally prefix with
+     *   `refs/heads/` to limit to branches or `refs/tags/` to limit to tags. Omit the prefix to
+     *   search across all refs. When specified, only rule evaluations triggered for this ref will
      *   be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param timePeriod The time period to filter by. For example, `day` will filter for rule
+     *   suites that occurred in the past 24 hours, and `week` will filter for rule suites that
+     *   occurred in the past 7 days (168 hours).
+     * @param actorName The handle for the GitHub user account to filter on. When specified, only
+     *   rule evaluations triggered by this actor will be returned.
+     * @param ruleSuiteResult The rule suite results to filter on. When specified, only suites with
+     *   this result will be returned.
+     * @param evaluateStatus The evaluate status to filter on. When specified, only rule suites
+     *   resulting from rulesets with the specified evaluate status will be returned. - `all` - all
+     *   rule suites will be returned. - `active` - only rule suites resulting from rulesets in
+     *   active (non-evaluate) mode will be returned.
+     *     - `evaluate` - only rule suites resulting from rulesets in evaluate mode will be
+     *       returned.
+     *
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetRepoRuleSuitesPaginated(
         clientConfig: ClientConfig,
@@ -375,7 +411,7 @@ internal object ReposGetRepoRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RuleSuitesItem> =
         sdkItems(
             reposGetRepoRuleSuitesPages(
@@ -389,7 +425,7 @@ internal object ReposGetRepoRuleSuitesOperation {
                 evaluateStatus,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -405,43 +441,43 @@ internal object ReposGetRepoRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetRepoRuleSuites(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            timePeriod,
-            actorName,
-            ruleSuiteResult,
-            evaluateStatus,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposGetRepoRuleSuites(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    timePeriod,
+                    actorName,
+                    ruleSuiteResult,
+                    evaluateStatus,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposGetRepoRuleSuiteOperation {
     /**
-     * Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
-     * rulesets for a repository."
+     * Gets information about a suite of rule evaluations from within a repository. For more
+     * information, see "Managing rulesets for a repository."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ruleSuiteId The unique identifier of the rule suite result. To get this
-     *   ID, you can use GET /repos/{owner}/{repo}/rulesets/rule-suites for
-     *   repositories and GET /orgs/{org}/rulesets/rule-suites for organizations.
-     * @param includeMetadata When set to `true`, the response will include
-     *   additional metadata for pull request and required status check rule
-     *   evaluation. Results are capped at 50 entries.
+     * @param ruleSuiteId The unique identifier of the rule suite result. To get this ID, you can
+     *   use GET /repos/{owner}/{repo}/rulesets/rule-suites for repositories and GET
+     *   /orgs/{org}/rulesets/rule-suites for organizations.
+     * @param includeMetadata When set to `true`, the response will include additional metadata for
+     *   pull request and required status check rule evaluation. Results are capped at 50 entries.
      */
     suspend fun reposGetRepoRuleSuite(
         clientConfig: ClientConfig,
@@ -449,26 +485,30 @@ internal object ReposGetRepoRuleSuiteOperation {
         repo: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuite {
         return reposGetRepoRuleSuiteWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            ruleSuiteId,
-            includeMetadata,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                ruleSuiteId,
+                includeMetadata,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetRepoRuleSuite], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetRepoRuleSuite], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetRepoRuleSuiteWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RuleSuite> {
         return SdkClient.request<RuleSuite>(
             SdkClient.RequestSpec(
@@ -480,7 +520,7 @@ internal object ReposGetRepoRuleSuiteOperation {
                 query = mapOf("include_metadata" to SdkClient.queryValue(includeMetadata)),
                 operationId = "reposGetRepoRuleSuite",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -488,16 +528,16 @@ internal object ReposGetRepoRuleSuiteOperation {
 
 internal object ReposGetRepoRulesetOperation {
     /**
-     * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
-     * is only returned if the user making the API request has write access to the ruleset.
+     * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the
+     * `bypass_actors` property is only returned if the user making the API request has write access
+     * to the ruleset.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
-     * @param includesParents Include rulesets configured at higher levels that apply
-     *   to this repository
+     * @param includesParents Include rulesets configured at higher levels that apply to this
+     *   repository
      */
     suspend fun reposGetRepoRuleset(
         clientConfig: ClientConfig,
@@ -505,19 +545,30 @@ internal object ReposGetRepoRulesetOperation {
         repo: String,
         rulesetId: Long,
         includesParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
-        return reposGetRepoRulesetWithRawResponse(clientConfig, owner, repo, rulesetId, includesParents, options).data
+        return reposGetRepoRulesetWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                rulesetId,
+                includesParents,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetRepoRulesetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         rulesetId: Long,
         includesParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
@@ -529,7 +580,7 @@ internal object ReposGetRepoRulesetOperation {
                 query = mapOf("includes_parents" to SdkClient.queryValue(includesParents)),
                 operationId = "reposGetRepoRuleset",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -537,22 +588,22 @@ internal object ReposGetRepoRulesetOperation {
 
 internal object ReposUpdateRepoRulesetOperation {
     /**
-     * Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
-     * including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules before
-     * enforcement; this option is available only with GitHub Enterprise.
+     * Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties
+     * you want to set, including its target, enforcement level, bypass actors, conditions, or
+     * rules. Use `evaluate` to test rules before enforcement; this option is available only with
+     * GitHub Enterprise.
      *
      * Update a ruleset for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
      * @param name The name of the ruleset.
      * @param target The target of the ruleset
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
      * @param bypassActors The actors that can bypass the rules in this ruleset
      * @param conditions Parameters for a repository ruleset ref name condition
      * @param rules An array of rules within the ruleset.
@@ -568,24 +619,28 @@ internal object ReposUpdateRepoRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return reposUpdateRepoRulesetWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            rulesetId,
-            name,
-            target,
-            enforcement,
-            bypassActors,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                rulesetId,
+                name,
+                target,
+                enforcement,
+                bypassActors,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
-    /** [reposUpdateRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposUpdateRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposUpdateRepoRulesetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -597,7 +652,7 @@ internal object ReposUpdateRepoRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
@@ -606,21 +661,23 @@ internal object ReposUpdateRepoRulesetOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rulesets" +
                     "/${SdkClient.encodePathSegment(rulesetId, name = "ruleset_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "target" to SdkClient.omitIfNull(target),
-                    "enforcement" to SdkClient.omitIfNull(enforcement),
-                    "bypass_actors" to SdkClient.omitIfNull(bypassActors),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "target" to SdkClient.omitIfNull(target),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                        "bypass_actors" to SdkClient.omitIfNull(bypassActors),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "reposUpdateRepoRuleset",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -628,15 +685,15 @@ internal object ReposUpdateRepoRulesetOperation {
 
 internal object ReposDeleteRepoRulesetOperation {
     /**
-     * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
-     * with `ruleset_id`. The operation returns no content when the ruleset is deleted.
+     * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and
+     * specify the ruleset with `ruleset_id`. The operation returns no content when the ruleset is
+     * deleted.
      *
      * Delete a ruleset for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
      */
     suspend fun reposDeleteRepoRuleset(
@@ -644,18 +701,22 @@ internal object ReposDeleteRepoRulesetOperation {
         owner: String,
         repo: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteRepoRulesetWithRawResponse(clientConfig, owner, repo, rulesetId, options).data
+        return reposDeleteRepoRulesetWithRawResponse(clientConfig, owner, repo, rulesetId, options)
+            .data
     }
 
-    /** [reposDeleteRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteRepoRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposDeleteRepoRulesetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -667,7 +728,7 @@ internal object ReposDeleteRepoRulesetOperation {
                 operationId = "reposDeleteRepoRuleset",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -675,21 +736,20 @@ internal object ReposDeleteRepoRulesetOperation {
 
 internal object ReposGetRepoRulesetHistoryOperation {
     /**
-     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-     * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
-     * time.
+     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and
+     * `page` and `per_page` to navigate its history. Each result identifies the version, the actor
+     * who updated it, and the update time.
      *
      * Get the history of a repository ruleset.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetRepoRulesetHistory(
         clientConfig: ClientConfig,
@@ -698,21 +758,23 @@ internal object ReposGetRepoRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RulesetVersion> {
         return reposGetRepoRulesetHistoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            rulesetId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetRepoRulesetHistory], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetRepoRulesetHistory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetRepoRulesetHistoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -721,7 +783,7 @@ internal object ReposGetRepoRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RulesetVersion>> {
         return SdkClient.request<List<RulesetVersion>>(
             SdkClient.RequestSpec(
@@ -730,30 +792,33 @@ internal object ReposGetRepoRulesetHistoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rulesets" +
                     "/${SdkClient.encodePathSegment(rulesetId, name = "ruleset_id")}/history",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposGetRepoRulesetHistory",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-     * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
-     * time.
+     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and
+     * `page` and `per_page` to navigate its history. Each result identifies the version, the actor
+     * who updated it, and the update time.
      *
      * Get the history of a repository ruleset.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetRepoRulesetHistoryPaginated(
         clientConfig: ClientConfig,
@@ -762,9 +827,19 @@ internal object ReposGetRepoRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RulesetVersion> =
-        sdkItems(reposGetRepoRulesetHistoryPages(clientConfig, owner, repo, rulesetId, perPage, page, options))
+        sdkItems(
+            reposGetRepoRulesetHistoryPages(
+                clientConfig,
+                owner,
+                repo,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [reposGetRepoRulesetHistoryPaginated], each with the answer it came in. */
     fun reposGetRepoRulesetHistoryPages(
@@ -774,28 +849,37 @@ internal object ReposGetRepoRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetRepoRulesetHistory(clientConfig, owner, repo, rulesetId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposGetRepoRulesetHistory(
+                    clientConfig,
+                    owner,
+                    repo,
+                    rulesetId,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposGetRepoRulesetVersionOperation {
     /**
-     * Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
-     * `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version
-     * details and the ruleset state for that version.
+     * Retrieves a specific historical version of a repository ruleset. Identify the repository and
+     * ruleset with `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`.
+     * The response includes the version details and the ruleset state for that version.
      *
      * Get a version of a repository ruleset.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param rulesetId The ID of the ruleset.
      * @param versionId The ID of the version
      */
@@ -805,13 +889,22 @@ internal object ReposGetRepoRulesetVersionOperation {
         repo: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RulesetVersionWithState {
-        return reposGetRepoRulesetVersionWithRawResponse(clientConfig, owner, repo, rulesetId, versionId, options).data
+        return reposGetRepoRulesetVersionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                rulesetId,
+                versionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetRepoRulesetVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetRepoRulesetVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetRepoRulesetVersionWithRawResponse(
         clientConfig: ClientConfig,
@@ -819,7 +912,7 @@ internal object ReposGetRepoRulesetVersionOperation {
         repo: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RulesetVersionWithState> {
         return SdkClient.request<RulesetVersionWithState>(
             SdkClient.RequestSpec(
@@ -831,7 +924,7 @@ internal object ReposGetRepoRulesetVersionOperation {
                 config = clientConfig,
                 operationId = "reposGetRepoRulesetVersion",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }

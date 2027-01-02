@@ -20,10 +20,10 @@ internal object MigrationsListReposForOrgOperation {
      *
      * @param org The organization name. The name is not case sensitive.
      * @param migrationId The unique identifier of the migration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun migrationsListReposForOrg(
         clientConfig: ClientConfig,
@@ -31,13 +31,22 @@ internal object MigrationsListReposForOrgOperation {
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
-        return migrationsListReposForOrgWithRawResponse(clientConfig, org, migrationId, perPage, page, options).data
+        return migrationsListReposForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsListReposForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsListReposForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun migrationsListReposForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -45,7 +54,7 @@ internal object MigrationsListReposForOrgOperation {
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
@@ -53,10 +62,14 @@ internal object MigrationsListReposForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/migrations" +
                     "/${SdkClient.encodePathSegment(migrationId, name = "migration_id")}/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "migrationsListReposForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -66,10 +79,10 @@ internal object MigrationsListReposForOrgOperation {
      *
      * @param org The organization name. The name is not case sensitive.
      * @param migrationId The unique identifier of the migration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun migrationsListReposForOrgPaginated(
         clientConfig: ClientConfig,
@@ -77,9 +90,11 @@ internal object MigrationsListReposForOrgOperation {
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(migrationsListReposForOrgPages(clientConfig, org, migrationId, perPage, page, options))
+        sdkItems(
+            migrationsListReposForOrgPages(clientConfig, org, migrationId, perPage, page, options)
+        )
 
     /** The pages of [migrationsListReposForOrgPaginated], each with the answer it came in. */
     fun migrationsListReposForOrgPages(
@@ -88,14 +103,16 @@ internal object MigrationsListReposForOrgOperation {
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = migrationsListReposForOrg(clientConfig, org, migrationId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                migrationsListReposForOrg(clientConfig, org, migrationId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object MigrationsListReposForAuthenticatedUserOperation {
@@ -103,37 +120,38 @@ internal object MigrationsListReposForAuthenticatedUserOperation {
      * Lists all the repositories for this user migration.
      *
      * @param migrationId The unique identifier of the migration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun migrationsListReposForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
         return migrationsListReposForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsListReposForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [migrationsListReposForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun migrationsListReposForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
@@ -141,10 +159,14 @@ internal object MigrationsListReposForAuthenticatedUserOperation {
                 "/user/migrations" +
                     "/${SdkClient.encodePathSegment(migrationId, name = "migration_id")}/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "migrationsListReposForAuthenticatedUser",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -153,32 +175,51 @@ internal object MigrationsListReposForAuthenticatedUserOperation {
      * Lists all the repositories for this user migration.
      *
      * @param migrationId The unique identifier of the migration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun migrationsListReposForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(migrationsListReposForAuthenticatedUserPages(clientConfig, migrationId, perPage, page, options))
+        sdkItems(
+            migrationsListReposForAuthenticatedUserPages(
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [migrationsListReposForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [migrationsListReposForAuthenticatedUserPaginated], each with the answer it came
+     * in.
+     */
     fun migrationsListReposForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = migrationsListReposForAuthenticatedUser(clientConfig, migrationId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                migrationsListReposForAuthenticatedUser(
+                    clientConfig,
+                    migrationId,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

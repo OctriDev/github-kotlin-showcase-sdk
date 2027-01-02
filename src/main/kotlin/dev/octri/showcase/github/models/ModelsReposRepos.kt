@@ -19,21 +19,20 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Basic Error
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Basic Error */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BasicError(
     val message: String? = null,
     @JsonProperty("documentation_url") val documentationUrl: String? = null,
     val url: String? = null,
-    val status: String? = null
+    val status: String? = null,
 ) : SdkResource(), ReposCreateOrUpdateFileContentsConflictError, dev.octri.showcase.github.ErrorBody
 
 data class ContentDirectoryItemLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
 data class ContentDirectoryItem(
@@ -47,14 +46,15 @@ data class ContentDirectoryItem(
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("download_url") val downloadUrl: String?,
     @JsonProperty("_links") val links: ContentDirectoryItemLinks,
-    val content: String? = null
+    val content: String? = null,
 ) : SdkResource()
 
-class ContentDirectoryItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentDirectoryItemTypeEnum && value == other.value
+class ContentDirectoryItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentDirectoryItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,25 +65,26 @@ class ContentDirectoryItemTypeEnum private constructor(
         @JvmField val SYMLINK = ContentDirectoryItemTypeEnum("symlink")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentDirectoryItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentDirectoryItemTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ContentDirectory @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<ContentDirectoryItem>
-) : ReposGetContentResponse
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ContentDirectory
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<ContentDirectoryItem>) : ReposGetContentResponse
 
 data class ContentFileLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
-/**
- * Content File
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Content File */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentFile(
     val type: ContentFileTypeEnum,
     val encoding: String,
@@ -98,7 +99,7 @@ data class ContentFile(
     @get:JsonInclude @JsonProperty("download_url") val downloadUrl: String?,
     @JsonProperty("_links") val links: ContentFileLinks,
     val target: String? = null,
-    @JsonProperty("submodule_git_url") val submoduleGitUrl: String? = null
+    @JsonProperty("submodule_git_url") val submoduleGitUrl: String? = null,
 ) : SdkResource(), ReposGetContentResponse
 
 enum class ContentFileTypeEnum(@JsonValue val value: String) {
@@ -109,21 +110,21 @@ enum class ContentFileTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ContentSubmoduleLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
-/**
- * An object describing a submodule
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An object describing a submodule */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentSubmodule(
     val type: ContentSubmoduleTypeEnum,
     @JsonProperty("submodule_git_url") val submoduleGitUrl: String,
@@ -135,7 +136,7 @@ data class ContentSubmodule(
     @get:JsonInclude @JsonProperty("git_url") val gitUrl: String?,
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("download_url") val downloadUrl: String?,
-    @JsonProperty("_links") val links: ContentSubmoduleLinks
+    @JsonProperty("_links") val links: ContentSubmoduleLinks,
 ) : SdkResource(), ReposGetContentResponse
 
 enum class ContentSubmoduleTypeEnum(@JsonValue val value: String) {
@@ -146,21 +147,21 @@ enum class ContentSubmoduleTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ContentSymlinkLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
-/**
- * An object describing a symlink
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An object describing a symlink */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentSymlink(
     val type: ContentSymlinkTypeEnum,
     val target: String,
@@ -172,7 +173,7 @@ data class ContentSymlink(
     @get:JsonInclude @JsonProperty("git_url") val gitUrl: String?,
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("download_url") val downloadUrl: String?,
-    @JsonProperty("_links") val links: ContentSymlinkLinks
+    @JsonProperty("_links") val links: ContentSymlinkLinks,
 ) : SdkResource(), ReposGetContentResponse
 
 enum class ContentSymlinkTypeEnum(@JsonValue val value: String) {
@@ -183,16 +184,16 @@ enum class ContentSymlinkTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposAddStatusCheckContextsBodyObject(
-    /**
-     * The name of the status checks
-     */
+    /** The name of the status checks */
     val contexts: List<String>
 ) : SdkResource(), ReposAddStatusCheckContextsBody
 
@@ -206,9 +207,8 @@ sealed interface ReposAddStatusCheckContextsBody {
         ): ReposAddStatusCheckContextsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposAddStatusCheckContextsBody>> = listOf(
-                ReposAddStatusCheckContextsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposAddStatusCheckContextsBody>> =
+                listOf(ReposAddStatusCheckContextsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -217,16 +217,20 @@ sealed interface ReposAddStatusCheckContextsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposAddStatusCheckContextsBody::class.java,
-                    "no ReposAddStatusCheckContextsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposAddStatusCheckContextsBody::class.java,
+                        "no ReposAddStatusCheckContextsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : ReposAddStatusCheckContextsBody
 
     companion object {
@@ -234,11 +238,10 @@ sealed interface ReposAddStatusCheckContextsBody {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposAddTeamAccessRestrictionsBodyObject(
-    /**
-     * The slug values for teams
-     */
+    /** The slug values for teams */
     val teams: List<String>
 ) : SdkResource(), ReposAddTeamAccessRestrictionsBody
 
@@ -252,9 +255,8 @@ sealed interface ReposAddTeamAccessRestrictionsBody {
         ): ReposAddTeamAccessRestrictionsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposAddTeamAccessRestrictionsBody>> = listOf(
-                ReposAddTeamAccessRestrictionsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposAddTeamAccessRestrictionsBody>> =
+                listOf(ReposAddTeamAccessRestrictionsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -263,17 +265,22 @@ sealed interface ReposAddTeamAccessRestrictionsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposAddTeamAccessRestrictionsBody::class.java,
-                    "no ReposAddTeamAccessRestrictionsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposAddTeamAccessRestrictionsBody::class.java,
+                        "no ReposAddTeamAccessRestrictionsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ReposAddTeamAccessRestrictionsBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ReposAddTeamAccessRestrictionsBody
 
     companion object {
         fun of(value: List<String>): ReposAddTeamAccessRestrictionsBody = ListValue(value)
@@ -291,24 +298,34 @@ sealed interface ReposCreateDeploymentRequestPayload {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposCreateDeploymentRequestPayload::class.java,
-                    "no ReposCreateDeploymentRequestPayload branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposCreateDeploymentRequestPayload::class.java,
+                        "no ReposCreateDeploymentRequestPayload branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : ReposCreateDeploymentRequestPayload
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        ReposCreateDeploymentRequestPayload
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ReposCreateDeploymentRequestPayload
 
     companion object {
         fun of(value: Map<String, Any>): ReposCreateDeploymentRequestPayload = MapValue(value)
+
         fun of(value: String): ReposCreateDeploymentRequestPayload = StringValue(value)
     }
 }
@@ -316,13 +333,13 @@ sealed interface ReposCreateDeploymentRequestPayload {
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = BasicError::class),
-    JsonSubTypes.Type(value = RepositoryRuleViolationError::class)
+    JsonSubTypes.Type(value = RepositoryRuleViolationError::class),
 )
 sealed interface ReposCreateOrUpdateFileContentsConflictError : dev.octri.showcase.github.ErrorBody
 
 data class ReposDeletePermissionDeniedError(
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
 @JsonDeserialize(using = ReposGetContentResponse.Deserializer::class)
@@ -335,37 +352,43 @@ sealed interface ReposGetContentResponse {
         ): ReposGetContentResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val taggedType: Class<out ReposGetContentResponse>? = when (
-                node.get("type")?.takeIf { it.isTextual }?.asText()
-            ) {
-                "array" -> ContentDirectory::class.java
-                "file" -> ContentFile::class.java
-                "symlink" -> ContentSymlink::class.java
-                "submodule" -> ContentSubmodule::class.java
-                null -> null
-                else -> return Unknown(node)
-            }
+            val taggedType: Class<out ReposGetContentResponse>? =
+                when (node.get("type")?.takeIf { it.isTextual }?.asText()) {
+                    "array" -> ContentDirectory::class.java
+                    "file" -> ContentFile::class.java
+                    "symlink" -> ContentSymlink::class.java
+                    "submodule" -> ContentSubmodule::class.java
+                    null -> null
+                    else -> return Unknown(node)
+                }
             if (taggedType != null) return mapper.convertValue(node, taggedType)
-            val objectTypes: List<Class<out ReposGetContentResponse>> = listOf(
-                ContentDirectory::class.java,
-                ContentFile::class.java,
-                ContentSymlink::class.java,
-                ContentSubmodule::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ReposGetContentResponse>> =
+                listOf(
+                    ContentDirectory::class.java,
+                    ContentFile::class.java,
+                    ContentSymlink::class.java,
+                    ContentSubmodule::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
                 else -> Unknown(node)
             }
         }
     }
 
-    /** A [ReposGetContentResponse] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ReposGetContentResponse {
+    /**
+     * A [ReposGetContentResponse] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ReposGetContentResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -380,33 +403,40 @@ sealed interface ReposGetPagesDeploymentPagesDeploymentId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposGetPagesDeploymentPagesDeploymentId::class.java,
-                    "no ReposGetPagesDeploymentPagesDeploymentId branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposGetPagesDeploymentPagesDeploymentId::class.java,
+                        "no ReposGetPagesDeploymentPagesDeploymentId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : ReposGetPagesDeploymentPagesDeploymentId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ReposGetPagesDeploymentPagesDeploymentId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ReposGetPagesDeploymentPagesDeploymentId
 
     companion object {
         fun of(value: Long): ReposGetPagesDeploymentPagesDeploymentId = LongValue(value)
+
         fun of(value: String): ReposGetPagesDeploymentPagesDeploymentId = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposRemoveStatusCheckContextsBodyObject(
-    /**
-     * The name of the status checks
-     */
+    /** The name of the status checks */
     val contexts: List<String>
 ) : SdkResource(), ReposRemoveStatusCheckContextsBody
 
@@ -420,9 +450,8 @@ sealed interface ReposRemoveStatusCheckContextsBody {
         ): ReposRemoveStatusCheckContextsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposRemoveStatusCheckContextsBody>> = listOf(
-                ReposRemoveStatusCheckContextsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposRemoveStatusCheckContextsBody>> =
+                listOf(ReposRemoveStatusCheckContextsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -431,28 +460,32 @@ sealed interface ReposRemoveStatusCheckContextsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposRemoveStatusCheckContextsBody::class.java,
-                    "no ReposRemoveStatusCheckContextsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposRemoveStatusCheckContextsBody::class.java,
+                        "no ReposRemoveStatusCheckContextsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ReposRemoveStatusCheckContextsBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ReposRemoveStatusCheckContextsBody
 
     companion object {
         fun of(value: List<String>): ReposRemoveStatusCheckContextsBody = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposRemoveTeamAccessRestrictionsBodyObject(
-    /**
-     * The slug values for teams
-     */
+    /** The slug values for teams */
     val teams: List<String>
 ) : SdkResource(), ReposRemoveTeamAccessRestrictionsBody
 
@@ -466,9 +499,8 @@ sealed interface ReposRemoveTeamAccessRestrictionsBody {
         ): ReposRemoveTeamAccessRestrictionsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposRemoveTeamAccessRestrictionsBody>> = listOf(
-                ReposRemoveTeamAccessRestrictionsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposRemoveTeamAccessRestrictionsBody>> =
+                listOf(ReposRemoveTeamAccessRestrictionsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -477,28 +509,32 @@ sealed interface ReposRemoveTeamAccessRestrictionsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposRemoveTeamAccessRestrictionsBody::class.java,
-                    "no ReposRemoveTeamAccessRestrictionsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposRemoveTeamAccessRestrictionsBody::class.java,
+                        "no ReposRemoveTeamAccessRestrictionsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ReposRemoveTeamAccessRestrictionsBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ReposRemoveTeamAccessRestrictionsBody
 
     companion object {
         fun of(value: List<String>): ReposRemoveTeamAccessRestrictionsBody = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposSetStatusCheckContextsBodyObject(
-    /**
-     * The name of the status checks
-     */
+    /** The name of the status checks */
     val contexts: List<String>
 ) : SdkResource(), ReposSetStatusCheckContextsBody
 
@@ -512,9 +548,8 @@ sealed interface ReposSetStatusCheckContextsBody {
         ): ReposSetStatusCheckContextsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposSetStatusCheckContextsBody>> = listOf(
-                ReposSetStatusCheckContextsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposSetStatusCheckContextsBody>> =
+                listOf(ReposSetStatusCheckContextsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -523,16 +558,20 @@ sealed interface ReposSetStatusCheckContextsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposSetStatusCheckContextsBody::class.java,
-                    "no ReposSetStatusCheckContextsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposSetStatusCheckContextsBody::class.java,
+                        "no ReposSetStatusCheckContextsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : ReposSetStatusCheckContextsBody
 
     companion object {
@@ -540,11 +579,10 @@ sealed interface ReposSetStatusCheckContextsBody {
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposSetTeamAccessRestrictionsBodyObject(
-    /**
-     * The slug values for teams
-     */
+    /** The slug values for teams */
     val teams: List<String>
 ) : SdkResource(), ReposSetTeamAccessRestrictionsBody
 
@@ -558,9 +596,8 @@ sealed interface ReposSetTeamAccessRestrictionsBody {
         ): ReposSetTeamAccessRestrictionsBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposSetTeamAccessRestrictionsBody>> = listOf(
-                ReposSetTeamAccessRestrictionsBodyObject::class.java
-            )
+            val objectTypes: List<Class<out ReposSetTeamAccessRestrictionsBody>> =
+                listOf(ReposSetTeamAccessRestrictionsBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -569,53 +606,64 @@ sealed interface ReposSetTeamAccessRestrictionsBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposSetTeamAccessRestrictionsBody::class.java,
-                    "no ReposSetTeamAccessRestrictionsBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposSetTeamAccessRestrictionsBody::class.java,
+                        "no ReposSetTeamAccessRestrictionsBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : ReposSetTeamAccessRestrictionsBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        ReposSetTeamAccessRestrictionsBody
 
     companion object {
         fun of(value: List<String>): ReposSetTeamAccessRestrictionsBody = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ReposUpdateInformationAboutPagesSiteRequestSourceObject(
-    /**
-     * The repository branch used to publish your site's source files.
-     */
+    /** The repository branch used to publish your site's source files. */
     val branch: String,
     /**
-     * The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`.
+     * The repository directory that includes the source files for the Pages site. Allowed paths are
+     * `/` or `/docs`.
      */
-    val path: ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum
+    val path: ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum,
 ) : SdkResource(), ReposUpdateInformationAboutPagesSiteRequestSource
 
 /**
- * The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`.
+ * The repository directory that includes the source files for the Pages site. Allowed paths are `/`
+ * or `/docs`.
  */
-class ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum && value == other.value
+        other is ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val UNKNOWN = ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum("/")
-        @JvmField val DOCS = ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum("/docs")
+        @JvmField
+        val DOCS = ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum("/docs")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ReposUpdateInformationAboutPagesSiteRequestSourceObjectPathEnum(value)
     }
 }
 
@@ -629,9 +677,8 @@ sealed interface ReposUpdateInformationAboutPagesSiteRequestSource {
         ): ReposUpdateInformationAboutPagesSiteRequestSource {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReposUpdateInformationAboutPagesSiteRequestSource>> = listOf(
-                ReposUpdateInformationAboutPagesSiteRequestSourceObject::class.java
-            )
+            val objectTypes: List<Class<out ReposUpdateInformationAboutPagesSiteRequestSource>> =
+                listOf(ReposUpdateInformationAboutPagesSiteRequestSourceObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -640,19 +687,25 @@ sealed interface ReposUpdateInformationAboutPagesSiteRequestSource {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReposUpdateInformationAboutPagesSiteRequestSource::class.java,
-                    "no ReposUpdateInformationAboutPagesSiteRequestSource branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReposUpdateInformationAboutPagesSiteRequestSource::class.java,
+                        "no ReposUpdateInformationAboutPagesSiteRequestSource branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ReposUpdateInformationAboutPagesSiteRequestSource
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ReposUpdateInformationAboutPagesSiteRequestSource
 
     companion object {
-        fun of(value: String): ReposUpdateInformationAboutPagesSiteRequestSource = StringValue(value)
+        fun of(value: String): ReposUpdateInformationAboutPagesSiteRequestSource =
+            StringValue(value)
     }
 }

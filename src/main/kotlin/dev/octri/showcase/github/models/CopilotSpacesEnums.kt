@@ -7,15 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The base role that determines default permissions for organization members. - `no_access`: No default access
- * (default) - `reader`: Organization members can read the space - `writer`: Organization members can read and edit the
- * space - `admin`: Organization members have full admin access to the space
+ * The base role that determines default permissions for organization members. - `no_access`: No
+ * default access (default) - `reader`: Organization members can read the space - `writer`:
+ * Organization members can read and edit the space - `admin`: Organization members have full admin
+ * access to the space
  */
-class CopilotSpacesCreateForOrgBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpacesCreateForOrgBaseRoleEnum && value == other.value
+class CopilotSpacesCreateForOrgBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpacesCreateForOrgBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -26,50 +28,65 @@ class CopilotSpacesCreateForOrgBaseRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesCreateForOrgBaseRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesCreateForOrgBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesCreateForOrgBaseRoleEnum(value)
     }
 }
 
-/**
- * The type of resource.
- */
-class CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource. */
+class CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum && value == other.value
+        other is CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORY = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_file")
-        @JvmField val FREE_TEXT = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_issue")
         @JvmField
-        val GITHUB_PULL_REQUEST = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_pull_request")
-        @JvmField val MEDIA_CONTENT = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("media_content")
+        val REPOSITORY =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("repository")
         @JvmField
-        val UPLOADED_TEXT_FILE = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
+        val GITHUB_FILE =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_file")
+        @JvmField
+        val FREE_TEXT =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("free_text")
+        @JvmField
+        val GITHUB_ISSUE =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("github_pull_request")
+        @JvmField
+        val MEDIA_CONTENT =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("media_content")
+        @JvmField
+        val UPLOADED_TEXT_FILE =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum(value)
+        fun fromValue(value: String) =
+            CopilotSpacesCreateForOrgResourcesAttributesItemResourceTypeEnum(value)
     }
 }
 
 /**
- * The base role that determines default permissions for organization members. Changing this field requires admin
- * permissions. - `no_access`: No default access (default) - `reader`: Organization members can read the space -
- * `writer`: Organization members can read and edit the space - `admin`: Organization members have full admin access to
- * the space
+ * The base role that determines default permissions for organization members. Changing this field
+ * requires admin permissions. - `no_access`: No default access (default) - `reader`: Organization
+ * members can read the space - `writer`: Organization members can read and edit the space -
+ * `admin`: Organization members have full admin access to the space
  */
-class CopilotSpacesUpdateForOrgBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpacesUpdateForOrgBaseRoleEnum && value == other.value
+class CopilotSpacesUpdateForOrgBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpacesUpdateForOrgBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,48 +97,61 @@ class CopilotSpacesUpdateForOrgBaseRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesUpdateForOrgBaseRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesUpdateForOrgBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesUpdateForOrgBaseRoleEnum(value)
     }
 }
 
-/**
- * The type of resource.
- */
-class CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource. */
+class CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum && value == other.value
+        other is CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORY = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_file")
-        @JvmField val FREE_TEXT = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_issue")
         @JvmField
-        val GITHUB_PULL_REQUEST = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_pull_request")
-        @JvmField val MEDIA_CONTENT = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("media_content")
+        val REPOSITORY =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("repository")
         @JvmField
-        val UPLOADED_TEXT_FILE = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
+        val GITHUB_FILE =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_file")
+        @JvmField
+        val FREE_TEXT =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("free_text")
+        @JvmField
+        val GITHUB_ISSUE =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("github_pull_request")
+        @JvmField
+        val MEDIA_CONTENT =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("media_content")
+        @JvmField
+        val UPLOADED_TEXT_FILE =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum(value)
+        fun fromValue(value: String) =
+            CopilotSpacesUpdateForOrgResourcesAttributesItemResourceTypeEnum(value)
     }
 }
 
-/**
- * The type of actor (user or team).
- */
-class CopilotSpacesAddCollaboratorForOrgActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of actor (user or team). */
+class CopilotSpacesAddCollaboratorForOrgActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesAddCollaboratorForOrgActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,19 +160,19 @@ class CopilotSpacesAddCollaboratorForOrgActorTypeEnum private constructor(
         @JvmField val TEAM = CopilotSpacesAddCollaboratorForOrgActorTypeEnum("Team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesAddCollaboratorForOrgActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesAddCollaboratorForOrgActorTypeEnum(value)
     }
 }
 
-/**
- * The role to grant to the collaborator.
- */
-class CopilotSpacesAddCollaboratorForOrgRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role to grant to the collaborator. */
+class CopilotSpacesAddCollaboratorForOrgRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesAddCollaboratorForOrgRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -152,19 +182,19 @@ class CopilotSpacesAddCollaboratorForOrgRoleEnum private constructor(
         @JvmField val ADMIN = CopilotSpacesAddCollaboratorForOrgRoleEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesAddCollaboratorForOrgRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesAddCollaboratorForOrgRoleEnum(value)
     }
 }
 
-/**
- * The new role to grant to the collaborator. Use `no_access` to remove the collaborator.
- */
-class CopilotSpacesUpdateCollaboratorForOrgRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The new role to grant to the collaborator. Use `no_access` to remove the collaborator. */
+class CopilotSpacesUpdateCollaboratorForOrgRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesUpdateCollaboratorForOrgRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,19 +205,19 @@ class CopilotSpacesUpdateCollaboratorForOrgRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesUpdateCollaboratorForOrgRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesUpdateCollaboratorForOrgRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesUpdateCollaboratorForOrgRoleEnum(value)
     }
 }
 
-/**
- * The type of resource to create.
- */
-class CopilotSpacesCreateResourceForOrgResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource to create. */
+class CopilotSpacesCreateResourceForOrgResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesCreateResourceForOrgResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -195,23 +225,29 @@ class CopilotSpacesCreateResourceForOrgResourceTypeEnum private constructor(
         @JvmField val REPOSITORY = CopilotSpacesCreateResourceForOrgResourceTypeEnum("repository")
         @JvmField val GITHUB_FILE = CopilotSpacesCreateResourceForOrgResourceTypeEnum("github_file")
         @JvmField val FREE_TEXT = CopilotSpacesCreateResourceForOrgResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesCreateResourceForOrgResourceTypeEnum("github_issue")
-        @JvmField val GITHUB_PULL_REQUEST = CopilotSpacesCreateResourceForOrgResourceTypeEnum("github_pull_request")
+        @JvmField
+        val GITHUB_ISSUE = CopilotSpacesCreateResourceForOrgResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesCreateResourceForOrgResourceTypeEnum("github_pull_request")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesCreateResourceForOrgResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesCreateResourceForOrgResourceTypeEnum(value)
     }
 }
 
 /**
- * The base role that determines default permissions for the space. - `no_access`: No default access (default) -
- * `reader`: Makes the space publicly readable Note: User spaces do not support writer or admin base roles.
+ * The base role that determines default permissions for the space. - `no_access`: No default access
+ * (default) - `reader`: Makes the space publicly readable Note: User spaces do not support writer
+ * or admin base roles.
  */
-class CopilotSpacesCreateForUserBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpacesCreateForUserBaseRoleEnum && value == other.value
+class CopilotSpacesCreateForUserBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpacesCreateForUserBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -220,49 +256,64 @@ class CopilotSpacesCreateForUserBaseRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesCreateForUserBaseRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesCreateForUserBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesCreateForUserBaseRoleEnum(value)
     }
 }
 
-/**
- * The type of resource.
- */
-class CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource. */
+class CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum && value == other.value
+        other is CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORY = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_file")
-        @JvmField val FREE_TEXT = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_issue")
         @JvmField
-        val GITHUB_PULL_REQUEST = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_pull_request")
-        @JvmField val MEDIA_CONTENT = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("media_content")
+        val REPOSITORY =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("repository")
         @JvmField
-        val UPLOADED_TEXT_FILE = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
+        val GITHUB_FILE =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_file")
+        @JvmField
+        val FREE_TEXT =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("free_text")
+        @JvmField
+        val GITHUB_ISSUE =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("github_pull_request")
+        @JvmField
+        val MEDIA_CONTENT =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("media_content")
+        @JvmField
+        val UPLOADED_TEXT_FILE =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum(value)
+        fun fromValue(value: String) =
+            CopilotSpacesCreateForUserResourcesAttributesItemResourceTypeEnum(value)
     }
 }
 
 /**
- * The base role that determines default permissions for the space. Changing this field requires admin permissions. -
- * `no_access`: No default access (default) - `reader`: Makes the space publicly readable Note: User spaces do not
- * support writer or admin base roles.
+ * The base role that determines default permissions for the space. Changing this field requires
+ * admin permissions. - `no_access`: No default access (default) - `reader`: Makes the space
+ * publicly readable Note: User spaces do not support writer or admin base roles.
  */
-class CopilotSpacesUpdateForUserBaseRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CopilotSpacesUpdateForUserBaseRoleEnum && value == other.value
+class CopilotSpacesUpdateForUserBaseRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CopilotSpacesUpdateForUserBaseRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -271,48 +322,61 @@ class CopilotSpacesUpdateForUserBaseRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesUpdateForUserBaseRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesUpdateForUserBaseRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesUpdateForUserBaseRoleEnum(value)
     }
 }
 
-/**
- * The type of resource.
- */
-class CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource. */
+class CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum && value == other.value
+        other is CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val REPOSITORY = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_file")
-        @JvmField val FREE_TEXT = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_issue")
         @JvmField
-        val GITHUB_PULL_REQUEST = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_pull_request")
-        @JvmField val MEDIA_CONTENT = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("media_content")
+        val REPOSITORY =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("repository")
         @JvmField
-        val UPLOADED_TEXT_FILE = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
+        val GITHUB_FILE =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_file")
+        @JvmField
+        val FREE_TEXT =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("free_text")
+        @JvmField
+        val GITHUB_ISSUE =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("github_pull_request")
+        @JvmField
+        val MEDIA_CONTENT =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("media_content")
+        @JvmField
+        val UPLOADED_TEXT_FILE =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum("uploaded_text_file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum(value)
+        fun fromValue(value: String) =
+            CopilotSpacesUpdateForUserResourcesAttributesItemResourceTypeEnum(value)
     }
 }
 
-/**
- * The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
- */
-class CopilotSpacesAddCollaboratorForUserActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of actor (must be `User` for user-owned spaces; `Team` will be rejected). */
+class CopilotSpacesAddCollaboratorForUserActorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesAddCollaboratorForUserActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -321,19 +385,19 @@ class CopilotSpacesAddCollaboratorForUserActorTypeEnum private constructor(
         @JvmField val TEAM = CopilotSpacesAddCollaboratorForUserActorTypeEnum("Team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesAddCollaboratorForUserActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesAddCollaboratorForUserActorTypeEnum(value)
     }
 }
 
-/**
- * The role to grant to the collaborator.
- */
-class CopilotSpacesAddCollaboratorForUserRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role to grant to the collaborator. */
+class CopilotSpacesAddCollaboratorForUserRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesAddCollaboratorForUserRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -343,19 +407,19 @@ class CopilotSpacesAddCollaboratorForUserRoleEnum private constructor(
         @JvmField val ADMIN = CopilotSpacesAddCollaboratorForUserRoleEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesAddCollaboratorForUserRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesAddCollaboratorForUserRoleEnum(value)
     }
 }
 
-/**
- * The new role to grant to the collaborator. Use `no_access` to remove the collaborator.
- */
-class CopilotSpacesUpdateCollaboratorForUserRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The new role to grant to the collaborator. Use `no_access` to remove the collaborator. */
+class CopilotSpacesUpdateCollaboratorForUserRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesUpdateCollaboratorForUserRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -366,30 +430,35 @@ class CopilotSpacesUpdateCollaboratorForUserRoleEnum private constructor(
         @JvmField val NO_ACCESS = CopilotSpacesUpdateCollaboratorForUserRoleEnum("no_access")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesUpdateCollaboratorForUserRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesUpdateCollaboratorForUserRoleEnum(value)
     }
 }
 
-/**
- * The type of resource to create.
- */
-class CopilotSpacesCreateResourceForUserResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of resource to create. */
+class CopilotSpacesCreateResourceForUserResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CopilotSpacesCreateResourceForUserResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val REPOSITORY = CopilotSpacesCreateResourceForUserResourceTypeEnum("repository")
-        @JvmField val GITHUB_FILE = CopilotSpacesCreateResourceForUserResourceTypeEnum("github_file")
+        @JvmField
+        val GITHUB_FILE = CopilotSpacesCreateResourceForUserResourceTypeEnum("github_file")
         @JvmField val FREE_TEXT = CopilotSpacesCreateResourceForUserResourceTypeEnum("free_text")
-        @JvmField val GITHUB_ISSUE = CopilotSpacesCreateResourceForUserResourceTypeEnum("github_issue")
-        @JvmField val GITHUB_PULL_REQUEST = CopilotSpacesCreateResourceForUserResourceTypeEnum("github_pull_request")
+        @JvmField
+        val GITHUB_ISSUE = CopilotSpacesCreateResourceForUserResourceTypeEnum("github_issue")
+        @JvmField
+        val GITHUB_PULL_REQUEST =
+            CopilotSpacesCreateResourceForUserResourceTypeEnum("github_pull_request")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CopilotSpacesCreateResourceForUserResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CopilotSpacesCreateResourceForUserResourceTypeEnum(value)
     }
 }

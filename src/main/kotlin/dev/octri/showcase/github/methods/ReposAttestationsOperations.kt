@@ -12,35 +12,39 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposCreateAttestationOperation {
     /**
-     * Store an artifact attestation and associate it with a repository. The authenticated user must have write
-     * permission to the repository and, if using a fine-grained access token, the `attestations:write` permission is
-     * required. Artifact attestations are meant to be created using the attest action. For more information, see our
-     * guide on using artifact attestations to establish a build's provenance.
+     * Store an artifact attestation and associate it with a repository. The authenticated user must
+     * have write permission to the repository and, if using a fine-grained access token, the
+     * `attestations:write` permission is required. Artifact attestations are meant to be created
+     * using the attest action. For more information, see our guide on using artifact attestations
+     * to establish a build's provenance.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param bundle The attestation's Sigstore Bundle. Refer to the Sigstore Bundle
-     *   Specification for more information.
+     * @param bundle The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification
+     *   for more information.
      */
     suspend fun reposCreateAttestation(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         bundle: Repos.ReposCreateAttestationBundle,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposCreateAttestationResponse {
-        return reposCreateAttestationWithRawResponse(clientConfig, owner, repo, bundle, options).data
+        return reposCreateAttestationWithRawResponse(clientConfig, owner, repo, bundle, options)
+            .data
     }
 
-    /** [reposCreateAttestation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateAttestation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCreateAttestationWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         bundle: Repos.ReposCreateAttestationBundle,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposCreateAttestationResponse> {
         return SdkClient.request<Repos.ReposCreateAttestationResponse>(
             SdkClient.RequestSpec(
@@ -51,7 +55,8 @@ internal object ReposCreateAttestationOperation {
                 body = SdkClient.bodyMap("bundle" to bundle),
                 operationId = "reposCreateAttestation",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -59,29 +64,28 @@ internal object ReposCreateAttestationOperation {
 
 internal object ReposListAttestationsOperation {
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with a repository. The
-     * authenticated user making the request must have read access to the repository. In addition, when using a
-     * fine-grained access token the `attestations:read` permission is required. **Please note:** in order to offer
-     * meaningful security benefits, an attestation's signature and timestamps **must** be cryptographically verified,
-     * and the identity of the attestation…
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with a repository. The authenticated user making the request must have read access to the
+     * repository. In addition, when using a fine-grained access token the `attestations:read`
+     * permission is required. **Please note:** in order to offer meaningful security benefits, an
+     * attestation's signature and timestamps **must** be cryptographically verified, and the
+     * identity of the attestation…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param subjectDigest The parameter should be set to the attestation's
-     *   subject's SHA256 digest, in the form `sha256:HEX_DIGEST`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param subjectDigest The parameter should be set to the attestation's subject's SHA256
+     *   digest, in the form `sha256:HEX_DIGEST`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param predicateType Optional filter for fetching attestations with a given
-     *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
-     *   freeform text for custom predicate types.
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param predicateType Optional filter for fetching attestations with a given predicate type.
+     *   This option accepts `provenance`, `sbom`, `release`, or freeform text for custom predicate
+     *   types.
      */
     suspend fun reposListAttestations(
         clientConfig: ClientConfig,
@@ -92,22 +96,26 @@ internal object ReposListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Repos.ReposListAttestationsResponse {
         return reposListAttestationsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            subjectDigest,
-            perPage,
-            before,
-            after,
-            predicateType,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                subjectDigest,
+                perPage,
+                before,
+                after,
+                predicateType,
+                options,
+            )
+            .data
     }
 
-    /** [reposListAttestations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListAttestations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposListAttestationsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -117,7 +125,7 @@ internal object ReposListAttestationsOperation {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Repos.ReposListAttestationsResponse> {
         return SdkClient.request<Repos.ReposListAttestationsResponse>(
             SdkClient.RequestSpec(
@@ -126,14 +134,15 @@ internal object ReposListAttestationsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/attestations" +
                     "/${SdkClient.encodePathSegment(subjectDigest, name = "subject_digest")}",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "predicate_type" to SdkClient.queryValue(predicateType)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "predicate_type" to SdkClient.queryValue(predicateType),
+                    ),
                 operationId = "reposListAttestations",
-                options = options
+                options = options,
             )
         )
     }

@@ -16,17 +16,18 @@ import kotlinx.coroutines.flow.Flow
 
 internal object TeamsListPendingInvitationsInOrgOperation {
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`. > \[!NOTE\] > You can also specify a
-     * team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`,
+     * `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member, the `login` field in
+     * the return hash will be `null`. > \[!NOTE\] > You can also specify a team by `org_id` and
+     * `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun teamsListPendingInvitationsInOrg(
         clientConfig: ClientConfig,
@@ -34,14 +35,22 @@ internal object TeamsListPendingInvitationsInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> {
-        return teamsListPendingInvitationsInOrgWithRawResponse(clientConfig, org, teamSlug, perPage, page, options).data
+        return teamsListPendingInvitationsInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsListPendingInvitationsInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsListPendingInvitationsInOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun teamsListPendingInvitationsInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -49,7 +58,7 @@ internal object TeamsListPendingInvitationsInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> {
         return SdkClient.request<List<OrganizationInvitation>>(
             SdkClient.RequestSpec(
@@ -57,25 +66,30 @@ internal object TeamsListPendingInvitationsInOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams" +
                     "/${SdkClient.encodePathSegment(teamSlug, name = "team_slug")}/invitations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListPendingInvitationsInOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`. > \[!NOTE\] > You can also specify a
-     * team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`,
+     * `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member, the `login` field in
+     * the return hash will be `null`. > \[!NOTE\] > You can also specify a team by `org_id` and
+     * `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun teamsListPendingInvitationsInOrgPaginated(
         clientConfig: ClientConfig,
@@ -83,42 +97,62 @@ internal object TeamsListPendingInvitationsInOrgOperation {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        sdkItems(teamsListPendingInvitationsInOrgPages(clientConfig, org, teamSlug, perPage, page, options))
+        sdkItems(
+            teamsListPendingInvitationsInOrgPages(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [teamsListPendingInvitationsInOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [teamsListPendingInvitationsInOrgPaginated], each with the answer it came in.
+     */
     fun teamsListPendingInvitationsInOrgPages(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListPendingInvitationsInOrg(clientConfig, org, teamSlug, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                teamsListPendingInvitationsInOrg(
+                    clientConfig,
+                    org,
+                    teamSlug,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsListPendingInvitationsLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List pending team invitations` endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the…
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List pending team invitations` endpoint. The return hash contains a `role` field which
+     * > refers to the Organization Invitation role and will be one of the following values:
+     * > `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the
+     * > invitee is not a GitHub member, the…
      *
      * @param teamId The unique identifier of the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -127,14 +161,21 @@ internal object TeamsListPendingInvitationsLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> {
-        return teamsListPendingInvitationsLegacyWithRawResponse(clientConfig, teamId, perPage, page, options).data
+        return teamsListPendingInvitationsLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [teamsListPendingInvitationsLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [teamsListPendingInvitationsLegacy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsListPendingInvitationsLegacyWithRawResponse(
@@ -142,34 +183,38 @@ internal object TeamsListPendingInvitationsLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> {
         return SdkClient.request<List<OrganizationInvitation>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/teams/${SdkClient.encodePathSegment(teamId, name = "team_id")}/invitations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListPendingInvitationsLegacy",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List pending team invitations` endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the…
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List pending team invitations` endpoint. The return hash contains a `role` field which
+     * > refers to the Organization Invitation role and will be one of the following values:
+     * > `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the
+     * > invitee is not a GitHub member, the…
      *
      * @param teamId The unique identifier of the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -178,11 +223,15 @@ internal object TeamsListPendingInvitationsLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        sdkItems(teamsListPendingInvitationsLegacyPages(clientConfig, teamId, perPage, page, options))
+        sdkItems(
+            teamsListPendingInvitationsLegacyPages(clientConfig, teamId, perPage, page, options)
+        )
 
-    /** The pages of [teamsListPendingInvitationsLegacyPaginated], each with the answer it came in. */
+    /**
+     * The pages of [teamsListPendingInvitationsLegacyPaginated], each with the answer it came in.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun teamsListPendingInvitationsLegacyPages(
@@ -190,12 +239,14 @@ internal object TeamsListPendingInvitationsLegacyOperation {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListPendingInvitationsLegacy(clientConfig, teamId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                teamsListPendingInvitationsLegacy(clientConfig, teamId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

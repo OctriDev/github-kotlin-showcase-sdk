@@ -15,7 +15,7 @@ data class MinimalRepositoryPermissions(
     val maintain: Boolean? = null,
     val push: Boolean? = null,
     val triage: Boolean? = null,
-    val pull: Boolean? = null
+    val pull: Boolean? = null,
 ) : SdkResource()
 
 data class MinimalRepositoryLicense(
@@ -23,20 +23,16 @@ data class MinimalRepositoryLicense(
     val name: String? = null,
     @JsonProperty("spdx_id") val spdxId: String? = null,
     val url: String? = null,
-    @JsonProperty("node_id") val nodeId: String? = null
+    @JsonProperty("node_id") val nodeId: String? = null,
 ) : SdkResource()
 
-/**
- * Minimal Repository
- */
+/** Minimal Repository */
 class MinimalRepository(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -90,8 +86,8 @@ class MinimalRepository(
     @JsonProperty("stargazers_count") val stargazersCount: Long? = null,
     @JsonProperty("watchers_count") val watchersCount: Long? = null,
     /**
-     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the
-     * size is 0.
+     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+     * initially created, the size is 0.
      */
     val size: Long? = null,
     @JsonProperty("default_branch") val defaultBranch: String? = null,
@@ -105,9 +101,7 @@ class MinimalRepository(
     @JsonProperty("has_downloads") val hasDownloads: Boolean? = null,
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: MinimalRepositoryPullRequestCreationPolicyEnum? = null,
     val archived: Boolean? = null,
@@ -122,9 +116,7 @@ class MinimalRepository(
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     @JsonProperty("subscribers_count") val subscribersCount: Long? = null,
     @JsonProperty("network_count") val networkCount: Long? = null,
-    /**
-     * Code Of Conduct
-     */
+    /** Code Of Conduct */
     @JsonProperty("code_of_conduct") val codeOfConduct: CodeOfConduct? = null,
     val license: MinimalRepositoryLicense? = null,
     val forks: Long? = null,
@@ -134,30 +126,32 @@ class MinimalRepository(
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     @JsonProperty("security_and_analysis") val securityAndAnalysis: SecurityAndAnalysis? = null,
     /**
-     * The custom properties that were defined for the repository. The keys are the custom property names, and the
-     * values are the corresponding custom property values.
+     * The custom properties that were defined for the repository. The keys are the custom property
+     * names, and the values are the corresponding custom property values.
      */
-    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null
+    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class MinimalRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class MinimalRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is MinimalRepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = MinimalRepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = MinimalRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            MinimalRepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MinimalRepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MinimalRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
@@ -171,25 +165,19 @@ data class ReactionRollup(
     val heart: Long,
     val hooray: Long,
     val eyes: Long,
-    val rocket: Long
+    val rocket: Long,
 ) : SdkResource()
 
-/**
- * Data related to a release.
- */
+/** Data related to a release. */
 data class ReleaseAsset(
     val url: String,
     @JsonProperty("browser_download_url") val browserDownloadUrl: String,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The file name of the asset.
-     */
+    /** The file name of the asset. */
     val name: String,
     @get:JsonInclude val label: String?,
-    /**
-     * State of the release asset.
-     */
+    /** State of the release asset. */
     val state: ReleaseAssetStateEnum,
     @JsonProperty("content_type") val contentType: String,
     val size: Long,
@@ -197,20 +185,17 @@ data class ReleaseAsset(
     @JsonProperty("download_count") val downloadCount: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val uploader: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val uploader: NullableSimpleUser?,
 ) : SdkResource()
 
-/**
- * State of the release asset.
- */
-class ReleaseAssetStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReleaseAssetStateEnum && value == other.value
+/** State of the release asset. */
+class ReleaseAssetStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReleaseAssetStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -219,20 +204,19 @@ class ReleaseAssetStateEnum private constructor(
         @JvmField val OPEN = ReleaseAssetStateEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReleaseAssetStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReleaseAssetStateEnum(value)
     }
 }
 
-/**
- * Scim Error
- */
+/** Scim Error */
 data class ScimError(
     val message: String? = null,
     @JsonProperty("documentation_url") val documentationUrl: String? = null,
     val detail: String? = null,
     val status: Long? = null,
     val scimType: String? = null,
-    val schemas: List<String>? = null
+    val schemas: List<String>? = null,
 ) : SdkResource()
 
 typealias SecretScanningPushProtectionBypassPlaceholderId = String
@@ -240,13 +224,13 @@ typealias SecretScanningPushProtectionBypassPlaceholderId = String
 data class ServiceUnavailable(
     val code: String? = null,
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
 data class SubIssuesSummary(
     val total: Long,
     val completed: Long,
-    @JsonProperty("percent_completed") val percentCompleted: Long
+    @JsonProperty("percent_completed") val percentCompleted: Long,
 ) : SdkResource()
 
 data class Verification(
@@ -254,5 +238,5 @@ data class Verification(
     val reason: String,
     @get:JsonInclude val payload: String?,
     @get:JsonInclude val signature: String?,
-    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?
+    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?,
 ) : SdkResource()

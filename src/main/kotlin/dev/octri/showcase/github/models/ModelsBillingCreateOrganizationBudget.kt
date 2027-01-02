@@ -11,61 +11,51 @@ import java.time.LocalDate
 
 data class CreateBudgetBudgetBudgetAlerting(
     /**
-     * Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always disabled for them.
+     * Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always
+     * disabled for them.
      */
     @JsonProperty("will_alert") val willAlert: Boolean? = null,
     /**
-     * Array of user login names who will receive alerts. Rejected for user-scope as alerting is always disabled for
-     * them.
+     * Array of user login names who will receive alerts. Rejected for user-scope as alerting is
+     * always disabled for them.
      */
-    @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null
+    @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null,
 ) : SdkResource()
 
 data class CreateBudgetBudget(
-    /**
-     * ID of the budget.
-     */
+    /** ID of the budget. */
     val id: String? = null,
-    /**
-     * The type of scope for the budget
-     */
+    /** The type of scope for the budget */
     @JsonProperty("budget_scope") val budgetScope: CreateBudgetBudgetBudgetScopeEnum? = null,
-    /**
-     * The name of the entity to apply the budget to
-     */
+    /** The name of the entity to apply the budget to */
     @JsonProperty("budget_entity_name") val budgetEntityName: String? = null,
     /**
-     * The budget amount in whole dollars. For license-based products, this represents the number of licenses.
+     * The budget amount in whole dollars. For license-based products, this represents the number of
+     * licenses.
      */
     @JsonProperty("budget_amount") val budgetAmount: Long? = null,
-    /**
-     * Whether to prevent additional spending once the budget is exceeded
-     */
+    /** Whether to prevent additional spending once the budget is exceeded */
     @JsonProperty("prevent_further_usage") val preventFurtherUsage: Boolean? = null,
-    /**
-     * A single product or sku to apply the budget to.
-     */
+    /** A single product or sku to apply the budget to. */
     @JsonProperty("budget_product_sku") val budgetProductSku: String? = null,
-    /**
-     * The type of pricing for the budget
-     */
+    /** The type of pricing for the budget */
     @JsonProperty("budget_type") val budgetType: CreateBudgetBudgetBudgetTypeEnum? = null,
     @JsonProperty("budget_alerting") val budgetAlerting: CreateBudgetBudgetBudgetAlerting? = null,
     /**
-     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If not provided,
-     * the budget will not expire. Only supported for budgets with `budget_scope` of `user`
+     * The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are
+     * accepted. If not provided, the budget will not expire. Only supported for budgets with
+     * `budget_scope` of `user`
      */
-    @JsonProperty("expires_at") val expiresAt: LocalDate? = null
+    @JsonProperty("expires_at") val expiresAt: LocalDate? = null,
 ) : SdkResource()
 
-/**
- * The type of scope for the budget
- */
-class CreateBudgetBudgetBudgetScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateBudgetBudgetBudgetScopeEnum && value == other.value
+/** The type of scope for the budget */
+class CreateBudgetBudgetBudgetScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateBudgetBudgetBudgetScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,22 +65,23 @@ class CreateBudgetBudgetBudgetScopeEnum private constructor(
         @JvmField val REPOSITORY = CreateBudgetBudgetBudgetScopeEnum("repository")
         @JvmField val COST_CENTER = CreateBudgetBudgetBudgetScopeEnum("cost_center")
         @JvmField val MULTI_USER_CUSTOMER = CreateBudgetBudgetBudgetScopeEnum("multi_user_customer")
-        @JvmField val MULTI_USER_COST_CENTER = CreateBudgetBudgetBudgetScopeEnum("multi_user_cost_center")
+        @JvmField
+        val MULTI_USER_COST_CENTER = CreateBudgetBudgetBudgetScopeEnum("multi_user_cost_center")
         @JvmField val USER = CreateBudgetBudgetBudgetScopeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBudgetBudgetBudgetScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBudgetBudgetBudgetScopeEnum(value)
     }
 }
 
-/**
- * The type of pricing for the budget
- */
-class CreateBudgetBudgetBudgetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateBudgetBudgetBudgetTypeEnum && value == other.value
+/** The type of pricing for the budget */
+class CreateBudgetBudgetBudgetTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateBudgetBudgetBudgetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,14 +90,13 @@ class CreateBudgetBudgetBudgetTypeEnum private constructor(
         @JvmField val SKUPRICING = CreateBudgetBudgetBudgetTypeEnum("SkuPricing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBudgetBudgetBudgetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBudgetBudgetBudgetTypeEnum(value)
     }
 }
 
 data class CreateBudget(
-    /**
-     * A message indicating the result of the create operation
-     */
+    /** A message indicating the result of the create operation */
     val message: String,
-    val budget: CreateBudgetBudget
+    val budget: CreateBudgetBudget,
 ) : SdkResource()

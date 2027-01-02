@@ -15,73 +15,55 @@ data class ArtifactWorkflowRun(
     @JsonProperty("repository_id") val repositoryId: Long? = null,
     @JsonProperty("head_repository_id") val headRepositoryId: Long? = null,
     @JsonProperty("head_branch") val headBranch: String? = null,
-    @JsonProperty("head_sha") val headSha: String? = null
+    @JsonProperty("head_sha") val headSha: String? = null,
 ) : SdkResource()
 
-/**
- * An artifact
- */
+/** An artifact */
 data class Artifact(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the artifact.
-     */
+    /** The name of the artifact. */
     val name: String,
-    /**
-     * The size in bytes of the artifact.
-     */
+    /** The size in bytes of the artifact. */
     @JsonProperty("size_in_bytes") val sizeInBytes: Long,
     val url: String,
     @JsonProperty("archive_download_url") val archiveDownloadUrl: String,
-    /**
-     * Whether or not the artifact has expired.
-     */
+    /** Whether or not the artifact has expired. */
     val expired: Boolean,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
     /**
-     * The SHA256 digest of the artifact. This field will only be populated on artifacts uploaded with upload-artifact
-     * v4 or newer. For older versions, this field will be null.
+     * The SHA256 digest of the artifact. This field will only be populated on artifacts uploaded
+     * with upload-artifact v4 or newer. For older versions, this field will be null.
      */
     val digest: String? = null,
-    @JsonProperty("workflow_run") val workflowRun: ArtifactWorkflowRun? = null
+    @JsonProperty("workflow_run") val workflowRun: ArtifactWorkflowRun? = null,
 ) : SdkResource()
 
-/**
- * Authentication Token
- */
+/** Authentication Token */
 data class AuthenticationToken(
-    /**
-     * The token used for authentication
-     */
+    /** The token used for authentication */
     val token: String,
-    /**
-     * The time this token expires
-     */
+    /** The time this token expires */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
     val permissions: Map<String, Any>? = null,
-    /**
-     * The repositories this token has access to
-     */
+    /** The repositories this token has access to */
     val repositories: List<Repository>? = null,
     @JsonProperty("single_file") val singleFile: String? = null,
-    /**
-     * Describe whether all repositories have been selected or there's a selection involved
-     */
-    @JsonProperty("repository_selection") val repositorySelection: AuthenticationTokenRepositorySelectionEnum? = null
+    /** Describe whether all repositories have been selected or there's a selection involved */
+    @JsonProperty("repository_selection")
+    val repositorySelection: AuthenticationTokenRepositorySelectionEnum? = null,
 ) : SdkResource()
 
-/**
- * Describe whether all repositories have been selected or there's a selection involved
- */
-class AuthenticationTokenRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Describe whether all repositories have been selected or there's a selection involved */
+class AuthenticationTokenRepositorySelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AuthenticationTokenRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,62 +72,46 @@ class AuthenticationTokenRepositorySelectionEnum private constructor(
         @JvmField val SELECTED = AuthenticationTokenRepositorySelectionEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthenticationTokenRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthenticationTokenRepositorySelectionEnum(value)
     }
 }
 
 data class EnvironmentApprovalsEnvironmentsItem(
-    /**
-     * The id of the environment.
-     */
+    /** The id of the environment. */
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The name of the environment.
-     */
+    /** The name of the environment. */
     val name: String? = null,
     val url: String? = null,
     @JsonProperty("html_url") val htmlUrl: String? = null,
-    /**
-     * The time that the environment was created, in ISO 8601 format.
-     */
+    /** The time that the environment was created, in ISO 8601 format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time that the environment was last updated, in ISO 8601 format.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** The time that the environment was last updated, in ISO 8601 format. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * An entry in the reviews log for environment deployments
- */
+/** An entry in the reviews log for environment deployments */
 data class EnvironmentApprovals(
-    /**
-     * The list of environments that were approved or rejected
-     */
+    /** The list of environments that were approved or rejected */
     val environments: List<EnvironmentApprovalsEnvironmentsItem>,
     /**
      * Whether deployment to the environment(s) was approved or rejected or pending (with comments)
      */
     val state: EnvironmentApprovalsStateEnum,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: SimpleUser,
-    /**
-     * The comment submitted with the deployment review
-     */
-    val comment: String
+    /** The comment submitted with the deployment review */
+    val comment: String,
 ) : SdkResource()
 
-/**
- * Whether deployment to the environment(s) was approved or rejected or pending (with comments)
- */
-class EnvironmentApprovalsStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnvironmentApprovalsStateEnum && value == other.value
+/** Whether deployment to the environment(s) was approved or rejected or pending (with comments) */
+class EnvironmentApprovalsStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnvironmentApprovalsStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,42 +121,32 @@ class EnvironmentApprovalsStateEnum private constructor(
         @JvmField val PENDING = EnvironmentApprovalsStateEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnvironmentApprovalsStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnvironmentApprovalsStateEnum(value)
     }
 }
 
 data class JobStepsItem(
-    /**
-     * The phase of the lifecycle that the job is currently in.
-     */
+    /** The phase of the lifecycle that the job is currently in. */
     val status: JobStepsItemStatusEnum,
-    /**
-     * The outcome of the job.
-     */
+    /** The outcome of the job. */
     @get:JsonInclude val conclusion: String?,
-    /**
-     * The name of the job.
-     */
+    /** The name of the job. */
     val name: String,
     val number: Long,
-    /**
-     * The time that the step started, in ISO 8601 format.
-     */
+    /** The time that the step started, in ISO 8601 format. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * The time that the job finished, in ISO 8601 format.
-     */
-    @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null
+    /** The time that the job finished, in ISO 8601 format. */
+    @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The phase of the lifecycle that the job is currently in.
- */
-class JobStepsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JobStepsItemStatusEnum && value == other.value
+/** The phase of the lifecycle that the job is currently in. */
+class JobStepsItemStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JobStepsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -200,105 +156,80 @@ class JobStepsItemStatusEnum private constructor(
         @JvmField val COMPLETED = JobStepsItemStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JobStepsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JobStepsItemStatusEnum(value)
     }
 }
 
-/**
- * Information of a job execution in a workflow run
- */
+/** Information of a job execution in a workflow run */
 data class Job(
-    /**
-     * The id of the job.
-     */
+    /** The id of the job. */
     val id: Long,
-    /**
-     * The id of the associated workflow run.
-     */
+    /** The id of the associated workflow run. */
     @JsonProperty("run_id") val runId: Long,
     @JsonProperty("run_url") val runUrl: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The SHA of the commit that is being run.
-     */
+    /** The SHA of the commit that is being run. */
     @JsonProperty("head_sha") val headSha: String,
     val url: String,
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
-    /**
-     * The phase of the lifecycle that the job is currently in.
-     */
+    /** The phase of the lifecycle that the job is currently in. */
     val status: JobStatusEnum,
-    /**
-     * The outcome of the job.
-     */
+    /** The outcome of the job. */
     @get:JsonInclude val conclusion: JobConclusionEnum?,
-    /**
-     * The time that the job created, in ISO 8601 format.
-     */
+    /** The time that the job created, in ISO 8601 format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time that the job started, in ISO 8601 format.
-     */
+    /** The time that the job started, in ISO 8601 format. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime,
-    /**
-     * The time that the job finished, in ISO 8601 format.
-     */
+    /** The time that the job finished, in ISO 8601 format. */
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: OffsetDateTime?,
-    /**
-     * The name of the job.
-     */
+    /** The name of the job. */
     val name: String,
     @JsonProperty("check_run_url") val checkRunUrl: String,
     /**
-     * Labels for the workflow job. Specified by the "runs_on" attribute in the action's workflow file.
+     * Labels for the workflow job. Specified by the "runs_on" attribute in the action's workflow
+     * file.
      */
     val labels: List<String>,
     /**
-     * The ID of the runner to which this job has been assigned. (If a runner hasn't yet been assigned, this will be
-     * null.)
+     * The ID of the runner to which this job has been assigned. (If a runner hasn't yet been
+     * assigned, this will be null.)
      */
     @get:JsonInclude @JsonProperty("runner_id") val runnerId: Long?,
     /**
-     * The name of the runner to which this job has been assigned. (If a runner hasn't yet been assigned, this will be
-     * null.)
+     * The name of the runner to which this job has been assigned. (If a runner hasn't yet been
+     * assigned, this will be null.)
      */
     @get:JsonInclude @JsonProperty("runner_name") val runnerName: String?,
     /**
-     * The ID of the runner group to which this job has been assigned. (If a runner hasn't yet been assigned, this will
-     * be null.)
+     * The ID of the runner group to which this job has been assigned. (If a runner hasn't yet been
+     * assigned, this will be null.)
      */
     @get:JsonInclude @JsonProperty("runner_group_id") val runnerGroupId: Long?,
     /**
-     * The name of the runner group to which this job has been assigned. (If a runner hasn't yet been assigned, this
-     * will be null.)
+     * The name of the runner group to which this job has been assigned. (If a runner hasn't yet
+     * been assigned, this will be null.)
      */
     @get:JsonInclude @JsonProperty("runner_group_name") val runnerGroupName: String?,
-    /**
-     * The name of the workflow.
-     */
+    /** The name of the workflow. */
     @get:JsonInclude @JsonProperty("workflow_name") val workflowName: String?,
-    /**
-     * The name of the current branch.
-     */
+    /** The name of the current branch. */
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
     /**
-     * Attempt number of the associated workflow run, 1 for first attempt and higher if the workflow was re-run.
+     * Attempt number of the associated workflow run, 1 for first attempt and higher if the workflow
+     * was re-run.
      */
     @JsonProperty("run_attempt") val runAttempt: Long? = null,
-    /**
-     * Steps in this job.
-     */
-    val steps: List<JobStepsItem>? = null
+    /** Steps in this job. */
+    val steps: List<JobStepsItem>? = null,
 ) : SdkResource()
 
-/**
- * The phase of the lifecycle that the job is currently in.
- */
-class JobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The phase of the lifecycle that the job is currently in. */
+class JobStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is JobStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -311,18 +242,17 @@ class JobStatusEnum private constructor(
         @JvmField val PENDING = JobStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JobStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JobStatusEnum(value)
     }
 }
 
-/**
- * The outcome of the job.
- */
-class JobConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The outcome of the job. */
+class JobConclusionEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is JobConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -336,81 +266,75 @@ class JobConclusionEnum private constructor(
         @JvmField val ACTION_REQUIRED = JobConclusionEnum("action_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JobConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JobConclusionEnum(value)
     }
 }
 
-/**
- * Actions OIDC subject customization for a repository
- */
+/** Actions OIDC subject customization for a repository */
 data class OidcCustomSubRepo(
     /**
-     * Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored.
+     * Whether to use the default template or not. If `true`, the `include_claim_keys` field is
+     * ignored.
      */
     @JsonProperty("use_default") val useDefault: Boolean,
     /**
-     * Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.
+     * Array of unique strings. Each claim key can only contain alphanumeric characters and
+     * underscores.
      */
     @JsonProperty("include_claim_keys") val includeClaimKeys: List<String>? = null,
     /**
-     * Whether the repository has opted in to the immutable OIDC subject claim format. When `true`, OIDC tokens will use
-     * a stable, repository-ID-based `sub` claim. If not set at the repository level, falls back to the
-     * organization-level setting.
+     * Whether the repository has opted in to the immutable OIDC subject claim format. When `true`,
+     * OIDC tokens will use a stable, repository-ID-based `sub` claim. If not set at the repository
+     * level, falls back to the organization-level setting.
      */
     @JsonProperty("use_immutable_subject") val useImmutableSubject: Boolean? = null,
-    /**
-     * The current `sub` claim prefix for this repository.
-     */
-    @JsonProperty("sub_claim_prefix") val subClaimPrefix: String? = null
+    /** The current `sub` claim prefix for this repository. */
+    @JsonProperty("sub_claim_prefix") val subClaimPrefix: String? = null,
 ) : SdkResource()
 
-/**
- * Provides details of Public IP for a GitHub-hosted larger runners
- */
+/** Provides details of Public IP for a GitHub-hosted larger runners */
 data class PublicIp(
-    /**
-     * Whether public IP is enabled.
-     */
+    /** Whether public IP is enabled. */
     val enabled: Boolean? = null,
-    /**
-     * The prefix for the public IP.
-     */
+    /** The prefix for the public IP. */
     val prefix: String? = null,
-    /**
-     * The length of the IP prefix.
-     */
-    val length: Long? = null
+    /** The length of the IP prefix. */
+    val length: Long? = null,
 ) : SdkResource()
 
-/**
- * A workflow referenced/reused by the initial caller workflow
- */
+/** A workflow referenced/reused by the initial caller workflow */
 data class ReferencedWorkflow(
     val path: String,
     val sha: String,
-    val ref: String? = null
+    val ref: String? = null,
 ) : SdkResource()
 
 data class SelfHostedRunnersSettings(
     /**
-     * The policy that controls whether self-hosted runners can be used by repositories in the organization
+     * The policy that controls whether self-hosted runners can be used by repositories in the
+     * organization
      */
-    @JsonProperty("enabled_repositories") val enabledRepositories: SelfHostedRunnersSettingsEnabledRepositoriesEnum,
+    @JsonProperty("enabled_repositories")
+    val enabledRepositories: SelfHostedRunnersSettingsEnabledRepositoriesEnum,
     /**
-     * The URL to the endpoint for managing selected repositories for self-hosted runners in the organization
+     * The URL to the endpoint for managing selected repositories for self-hosted runners in the
+     * organization
      */
-    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null
+    @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
 ) : SdkResource()
 
 /**
- * The policy that controls whether self-hosted runners can be used by repositories in the organization
+ * The policy that controls whether self-hosted runners can be used by repositories in the
+ * organization
  */
-class SelfHostedRunnersSettingsEnabledRepositoriesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SelfHostedRunnersSettingsEnabledRepositoriesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SelfHostedRunnersSettingsEnabledRepositoriesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -420,7 +344,8 @@ class SelfHostedRunnersSettingsEnabledRepositoriesEnum private constructor(
         @JvmField val NONE = SelfHostedRunnersSettingsEnabledRepositoriesEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SelfHostedRunnersSettingsEnabledRepositoriesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SelfHostedRunnersSettingsEnabledRepositoriesEnum(value)
     }
 }
 

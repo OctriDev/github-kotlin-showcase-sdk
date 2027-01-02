@@ -32,27 +32,33 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsGetGithubActionsPermissionsOrganizationOperation {
     /**
-     * Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-     * organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable
+     * workflows in an organization. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetGithubActionsPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsOrganizationPermissions {
-        return actionsGetGithubActionsPermissionsOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetGithubActionsPermissionsOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetGithubActionsPermissionsOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetGithubActionsPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetGithubActionsPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsOrganizationPermissions> {
         return SdkClient.request<ActionsOrganizationPermissions>(
             SdkClient.RequestSpec(
@@ -60,7 +66,7 @@ internal object ActionsGetGithubActionsPermissionsOrganizationOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions",
                 config = clientConfig,
                 operationId = "actionsGetGithubActionsPermissionsOrganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -68,17 +74,16 @@ internal object ActionsGetGithubActionsPermissionsOrganizationOperation {
 
 internal object ActionsSetGithubActionsPermissionsOrganizationOperation {
     /**
-     * Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Sets the GitHub Actions permissions policy for repositories and allowed actions and reusable
+     * workflows in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param enabledRepositories The policy that controls the repositories in the
-     *   organization that are allowed to run GitHub Actions.
-     * @param allowedActions The permissions policy that controls the actions and
-     *   reusable workflows that are allowed to run.
-     * @param shaPinningRequired Whether actions must be pinned to a full-length
-     *   commit SHA.
+     * @param enabledRepositories The policy that controls the repositories in the organization that
+     *   are allowed to run GitHub Actions.
+     * @param allowedActions The permissions policy that controls the actions and reusable workflows
+     *   that are allowed to run.
+     * @param shaPinningRequired Whether actions must be pinned to a full-length commit SHA.
      */
     suspend fun actionsSetGithubActionsPermissionsOrganization(
         clientConfig: ClientConfig,
@@ -86,21 +91,22 @@ internal object ActionsSetGithubActionsPermissionsOrganizationOperation {
         enabledRepositories: EnabledRepositories,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetGithubActionsPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            enabledRepositories,
-            allowedActions,
-            shaPinningRequired,
-            options
-        ).data
+                clientConfig,
+                org,
+                enabledRepositories,
+                allowedActions,
+                shaPinningRequired,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetGithubActionsPermissionsOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetGithubActionsPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetGithubActionsPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -108,21 +114,22 @@ internal object ActionsSetGithubActionsPermissionsOrganizationOperation {
         enabledRepositories: EnabledRepositories,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled_repositories" to enabledRepositories,
-                    "allowed_actions" to SdkClient.omitIfNull(allowedActions),
-                    "sha_pinning_required" to
-                            SdkClient.omitIfNull(shaPinningRequired)),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled_repositories" to enabledRepositories,
+                        "allowed_actions" to SdkClient.omitIfNull(allowedActions),
+                        "sha_pinning_required" to SdkClient.omitIfNull(shaPinningRequired),
+                    ),
                 operationId = "actionsSetGithubActionsPermissionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -130,30 +137,36 @@ internal object ActionsSetGithubActionsPermissionsOrganizationOperation {
 
 internal object ActionsGetArtifactAndLogRetentionSettingsOrganizationOperation {
     /**
-     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-     * Checks include check suites, check runs, and check annotations. These settings also apply to checks and commit
-     * statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
-     * permission to use this endpoint.
+     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for
+     * an organization. Checks include check suites, check runs, and check annotations. These
+     * settings also apply to checks and commit statuses created by third-party integrations, and
+     * are not limited to data created by GitHub Actions. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetArtifactAndLogRetentionSettingsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsArtifactAndLogRetentionResponse {
-        return actionsGetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetArtifactAndLogRetentionSettingsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetArtifactAndLogRetentionSettingsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsArtifactAndLogRetentionResponse> {
         return SdkClient.request<ActionsArtifactAndLogRetentionResponse>(
             SdkClient.RequestSpec(
@@ -163,7 +176,7 @@ internal object ActionsGetArtifactAndLogRetentionSettingsOrganizationOperation {
                 config = clientConfig,
                 operationId = "actionsGetArtifactAndLogRetentionSettingsOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -171,39 +184,41 @@ internal object ActionsGetArtifactAndLogRetentionSettingsOrganizationOperation {
 
 internal object ActionsSetArtifactAndLogRetentionSettingsOrganizationOperation {
     /**
-     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
-     * Checks include check suites, check runs, and check annotations. These settings also apply to checks and commit
-     * statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
-     * permission to use this endpoint.
+     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for
+     * an organization. Checks include check suites, check runs, and check annotations. These
+     * settings also apply to checks and commit statuses created by third-party integrations, and
+     * are not limited to data created by GitHub Actions. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param days The number of days to retain checks, workflow runs, commit
-     *   statuses, artifacts, and logs
+     * @param days The number of days to retain checks, workflow runs, commit statuses, artifacts,
+     *   and logs
      */
     suspend fun actionsSetArtifactAndLogRetentionSettingsOrganization(
         clientConfig: ClientConfig,
         org: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            days,
-            options
-        ).data
+                clientConfig,
+                org,
+                days,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetArtifactAndLogRetentionSettingsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetArtifactAndLogRetentionSettingsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetArtifactAndLogRetentionSettingsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -215,12 +230,13 @@ internal object ActionsSetArtifactAndLogRetentionSettingsOrganizationOperation {
                 operationId = "actionsSetArtifactAndLogRetentionSettingsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -228,31 +244,33 @@ internal object ActionsSetArtifactAndLogRetentionSettingsOrganizationOperation {
 
 internal object ActionsGetForkPrContributorApprovalPermissionsOrganizationOperation {
     /**
-     * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Gets the fork PR contributor approval policy for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
+     * fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetForkPrContributorApprovalPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrContributorApproval {
         return actionsGetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            options
-        ).data
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetForkPrContributorApprovalPermissionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetForkPrContributorApprovalPermissionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsForkPrContributorApproval> {
         return SdkClient.request<ActionsForkPrContributorApproval>(
             SdkClient.RequestSpec(
@@ -262,7 +280,7 @@ internal object ActionsGetForkPrContributorApprovalPermissionsOrganizationOperat
                 config = clientConfig,
                 operationId = "actionsGetForkPrContributorApprovalPermissionsOrganization",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -270,36 +288,37 @@ internal object ActionsGetForkPrContributorApprovalPermissionsOrganizationOperat
 
 internal object ActionsSetForkPrContributorApprovalPermissionsOrganizationOperation {
     /**
-     * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Sets the fork PR contributor approval policy for an organization. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param approvalPolicy The policy that controls when fork PR workflows require
-     *   approval from a maintainer.
+     * @param approvalPolicy The policy that controls when fork PR workflows require approval from a
+     *   maintainer.
      */
     suspend fun actionsSetForkPrContributorApprovalPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            approvalPolicy,
-            options
-        ).data
+                clientConfig,
+                org,
+                approvalPolicy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetForkPrContributorApprovalPermissionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetForkPrContributorApprovalPermissionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetForkPrContributorApprovalPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -311,7 +330,8 @@ internal object ActionsSetForkPrContributorApprovalPermissionsOrganizationOperat
                 operationId = "actionsSetForkPrContributorApprovalPermissionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -319,27 +339,32 @@ internal object ActionsSetForkPrContributorApprovalPermissionsOrganizationOperat
 
 internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationOperation {
     /**
-     * Gets the settings for whether workflows from fork pull requests can run on private repositories in an
-     * organization.
+     * Gets the settings for whether workflows from fork pull requests can run on private
+     * repositories in an organization.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrWorkflowsPrivateRepos {
-        return actionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsForkPrWorkflowsPrivateRepos> {
         return SdkClient.request<ActionsForkPrWorkflowsPrivateRepos>(
             SdkClient.RequestSpec(
@@ -349,7 +374,7 @@ internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
                 config = clientConfig,
                 operationId = "actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -357,19 +382,18 @@ internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
 
 internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationOperation {
     /**
-     * Sets the settings for whether workflows from fork pull requests can run on private repositories in an
-     * organization.
+     * Sets the settings for whether workflows from fork pull requests can run on private
+     * repositories in an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param runWorkflowsFromForkPullRequests Whether workflows triggered by pull
-     *   requests from forks are allowed to run on private repositories.
-     * @param sendWriteTokensToWorkflows Whether GitHub Actions can create pull
-     *   requests or submit approving pull request reviews from a workflow triggered by
-     *   a fork pull request.
-     * @param sendSecretsAndVariables Whether to make secrets and variables available
-     *   to workflows triggered by pull requests from forks.
-     * @param requireApprovalForForkPrWorkflows Whether workflows triggered by pull
-     *   requests from forks require approval from a repository administrator to run.
+     * @param runWorkflowsFromForkPullRequests Whether workflows triggered by pull requests from
+     *   forks are allowed to run on private repositories.
+     * @param sendWriteTokensToWorkflows Whether GitHub Actions can create pull requests or submit
+     *   approving pull request reviews from a workflow triggered by a fork pull request.
+     * @param sendSecretsAndVariables Whether to make secrets and variables available to workflows
+     *   triggered by pull requests from forks.
+     * @param requireApprovalForForkPrWorkflows Whether workflows triggered by pull requests from
+     *   forks require approval from a repository administrator to run.
      */
     suspend fun actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
         clientConfig: ClientConfig,
@@ -378,22 +402,23 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            runWorkflowsFromForkPullRequests,
-            sendWriteTokensToWorkflows,
-            sendSecretsAndVariables,
-            requireApprovalForForkPrWorkflows,
-            options
-        ).data
+                clientConfig,
+                org,
+                runWorkflowsFromForkPullRequests,
+                sendWriteTokensToWorkflows,
+                sendSecretsAndVariables,
+                requireApprovalForForkPrWorkflows,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -402,7 +427,7 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -410,19 +435,25 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions" +
                     "/fork-pr-workflows-private-repos",
                 config = clientConfig,
-                body = SdkClient.bodyMap("run_workflows_from_fork_pull_requests" to
-                        runWorkflowsFromForkPullRequests, "send_write_tokens_to_workflows" to
-                        SdkClient.omitIfNull(sendWriteTokensToWorkflows), "send_secrets_and_variables" to
-                        SdkClient.omitIfNull(sendSecretsAndVariables), "require_approval_for_fork_pr_workflows" to
-                        SdkClient.omitIfNull(requireApprovalForForkPrWorkflows)),
+                body =
+                    SdkClient.bodyMap(
+                        "run_workflows_from_fork_pull_requests" to runWorkflowsFromForkPullRequests,
+                        "send_write_tokens_to_workflows" to
+                            SdkClient.omitIfNull(sendWriteTokensToWorkflows),
+                        "send_secrets_and_variables" to
+                            SdkClient.omitIfNull(sendSecretsAndVariables),
+                        "require_approval_for_fork_pr_workflows" to
+                            SdkClient.omitIfNull(requireApprovalForForkPrWorkflows),
+                    ),
                 operationId = "actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -430,75 +461,86 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationOperatio
 
 internal object ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationOperation {
     /**
-     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
-     * organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
-     * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To
+     * use this endpoint, the organization permission policy for `enabled_repositories` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an
+     * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse {
         return actionsListSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelectedRepositoriesEnabledGithubActionsOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsListSelectedRepositoriesEnabledGithubActionsOrganization], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsListSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): SdkResponse<Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse> {
-        return SdkClient.request<Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>(
+        options: RequestOptions? = null,
+    ): SdkResponse<
+        Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+    > {
+        return SdkClient.request<
+            Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListSelectedRepositoriesEnabledGithubActionsOrganization",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint, the
-     * organization permission policy for `enabled_repositories` must be configured to `selected`. For more information,
-     * see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the selected repositories that are enabled for GitHub Actions in an organization. To
+     * use this endpoint, the organization permission policy for `enabled_repositories` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an
+     * organization." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> =
         sdkItems(
             actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
@@ -506,71 +548,78 @@ internal object ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationO
                 org,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
     /**
-     * The pages of [actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated], each with the answer it
-     * came in.
+     * The pages of [actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated], each
+     * with the answer it came in.
      */
     fun actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse, Repository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Actions.ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse,
+            Repository,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationOperation {
     /**
-     * Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use this
-     * endpoint, the organization permission policy for `enabled_repositories` must be configured to `selected`. For
-     * more information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of selected repositories that are enabled for GitHub Actions in an
+     * organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+     * GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedRepositoryIds List of repository IDs to enable for GitHub
-     *   Actions.
+     * @param selectedRepositoryIds List of repository IDs to enable for GitHub Actions.
      */
     suspend fun actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelectedRepositoriesEnabledGithubActionsOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsSetSelectedRepositoriesEnabledGithubActionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetSelectedRepositoriesEnabledGithubActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -581,7 +630,7 @@ internal object ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationOp
                 body = SdkClient.bodyMap("selected_repository_ids" to selectedRepositoryIds),
                 operationId = "actionsSetSelectedRepositoriesEnabledGithubActionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -589,10 +638,11 @@ internal object ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationOp
 
 internal object ActionsEnableSelectedRepositoryGithubActionsOrganizationOperation {
     /**
-     * Adds a repository to the list of selected repositories that are enabled for GitHub Actions in an organization. To
-     * use this endpoint, the organization permission policy for `enabled_repositories` must be must be configured to
-     * `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of selected repositories that are enabled for GitHub Actions in
+     * an organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be must be configured to `selected`. For more information, see
+     * "Set GitHub Actions permissions for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -601,25 +651,26 @@ internal object ActionsEnableSelectedRepositoryGithubActionsOrganizationOperatio
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsEnableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsEnableSelectedRepositoryGithubActionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsEnableSelectedRepositoryGithubActionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsEnableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -630,7 +681,7 @@ internal object ActionsEnableSelectedRepositoryGithubActionsOrganizationOperatio
                 config = clientConfig,
                 operationId = "actionsEnableSelectedRepositoryGithubActionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -638,10 +689,11 @@ internal object ActionsEnableSelectedRepositoryGithubActionsOrganizationOperatio
 
 internal object ActionsDisableSelectedRepositoryGithubActionsOrganizationOperation {
     /**
-     * Removes a repository from the list of selected repositories that are enabled for GitHub Actions in an
-     * organization. To use this endpoint, the organization permission policy for `enabled_repositories` must be
-     * configured to `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from the list of selected repositories that are enabled for GitHub
+     * Actions in an organization. To use this endpoint, the organization permission policy for
+     * `enabled_repositories` must be configured to `selected`. For more information, see "Set
+     * GitHub Actions permissions for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -650,25 +702,26 @@ internal object ActionsDisableSelectedRepositoryGithubActionsOrganizationOperati
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDisableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDisableSelectedRepositoryGithubActionsOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsDisableSelectedRepositoryGithubActionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsDisableSelectedRepositoryGithubActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -679,7 +732,7 @@ internal object ActionsDisableSelectedRepositoryGithubActionsOrganizationOperati
                 config = clientConfig,
                 operationId = "actionsDisableSelectedRepositoryGithubActionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -687,29 +740,30 @@ internal object ActionsDisableSelectedRepositoryGithubActionsOrganizationOperati
 
 internal object ActionsGetAllowedActionsOrganizationOperation {
     /**
-     * Gets the selected actions and reusable workflows that are allowed in an organization. To use this endpoint, the
-     * organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for an organization." OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint.
+     * Gets the selected actions and reusable workflows that are allowed in an organization. To use
+     * this endpoint, the organization permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for an organization."
+     * OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetAllowedActionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SelectedActions {
         return actionsGetAllowedActionsOrganizationWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsGetAllowedActionsOrganization], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetAllowedActionsOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetAllowedActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SelectedActions> {
         return SdkClient.request<SelectedActions>(
             SdkClient.RequestSpec(
@@ -718,7 +772,7 @@ internal object ActionsGetAllowedActionsOrganizationOperation {
                     "/selected-actions",
                 config = clientConfig,
                 operationId = "actionsGetAllowedActionsOrganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -726,22 +780,21 @@ internal object ActionsGetAllowedActionsOrganizationOperation {
 
 internal object ActionsSetAllowedActionsOrganizationOperation {
     /**
-     * Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the
-     * organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Sets the actions and reusable workflows that are allowed in an organization. To use this
+     * endpoint, the organization permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for an organization."
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param githubOwnedAllowed Whether GitHub-owned actions are allowed. For
-     *   example, this includes the actions in the `actions` organization.
-     * @param verifiedAllowed Whether actions from GitHub Marketplace verified
-     *   creators are allowed. Set to `true` to allow all actions by GitHub Marketplace
-     *   verified creators.
-     * @param patternsAllowed Specifies a list of string-matching patterns to allow
-     *   specific action(s) and reusable workflow(s). Wildcards, tags, and SHAs are
-     *   allowed. For example, `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/
-     *   *`. > \[!NOTE\] > The `patterns_allowed` setting only applies to public
-     *   repositories.
+     * @param githubOwnedAllowed Whether GitHub-owned actions are allowed. For example, this
+     *   includes the actions in the `actions` organization.
+     * @param verifiedAllowed Whether actions from GitHub Marketplace verified creators are allowed.
+     *   Set to `true` to allow all actions by GitHub Marketplace verified creators.
+     * @param patternsAllowed Specifies a list of string-matching patterns to allow specific
+     *   action(s) and reusable workflow(s). Wildcards, tags, and SHAs are allowed. For example,
+     *   `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/ *`. > \[!NOTE\] > The
+     *   `patterns_allowed` setting only applies to public repositories.
      */
     suspend fun actionsSetAllowedActionsOrganization(
         clientConfig: ClientConfig,
@@ -749,21 +802,22 @@ internal object ActionsSetAllowedActionsOrganizationOperation {
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetAllowedActionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            githubOwnedAllowed,
-            verifiedAllowed,
-            patternsAllowed,
-            options
-        ).data
+                clientConfig,
+                org,
+                githubOwnedAllowed,
+                verifiedAllowed,
+                patternsAllowed,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetAllowedActionsOrganization], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsSetAllowedActionsOrganization], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsSetAllowedActionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
@@ -771,7 +825,7 @@ internal object ActionsSetAllowedActionsOrganizationOperation {
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -779,13 +833,15 @@ internal object ActionsSetAllowedActionsOrganizationOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions" +
                     "/selected-actions",
                 config = clientConfig,
-                body = SdkClient.bodyMap("github_owned_allowed" to
-                        SdkClient.omitIfNull(githubOwnedAllowed),
+                body =
+                    SdkClient.bodyMap(
+                        "github_owned_allowed" to SdkClient.omitIfNull(githubOwnedAllowed),
                         "verified_allowed" to SdkClient.omitIfNull(verifiedAllowed),
-                        "patterns_allowed" to SdkClient.omitIfNull(patternsAllowed)),
+                        "patterns_allowed" to SdkClient.omitIfNull(patternsAllowed),
+                    ),
                 operationId = "actionsSetAllowedActionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -793,27 +849,33 @@ internal object ActionsSetAllowedActionsOrganizationOperation {
 
 internal object ActionsGetSelfHostedRunnersPermissionsOrganizationOperation {
     /**
-     * Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
+     * permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetSelfHostedRunnersPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SelfHostedRunnersSettings {
-        return actionsGetSelfHostedRunnersPermissionsOrganizationWithRawResponse(clientConfig, org, options).data
+        return actionsGetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetSelfHostedRunnersPermissionsOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetSelfHostedRunnersPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SelfHostedRunnersSettings> {
         return SdkClient.request<SelfHostedRunnersSettings>(
             SdkClient.RequestSpec(
@@ -823,7 +885,7 @@ internal object ActionsGetSelfHostedRunnersPermissionsOrganizationOperation {
                 config = clientConfig,
                 operationId = "actionsGetSelfHostedRunnersPermissionsOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -831,36 +893,40 @@ internal object ActionsGetSelfHostedRunnersPermissionsOrganizationOperation {
 
 internal object ActionsSetSelfHostedRunnersPermissionsOrganizationOperation {
     /**
-     * Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
+     * Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
+     * permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param enabledRepositories The policy that controls whether self-hosted
-     *   runners can be used in the organization
+     * @param enabledRepositories The policy that controls whether self-hosted runners can be used
+     *   in the organization
      */
     suspend fun actionsSetSelfHostedRunnersPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
-        options: RequestOptions? = null
+        enabledRepositories:
+            ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            enabledRepositories,
-            options
-        ).data
+                clientConfig,
+                org,
+                enabledRepositories,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelfHostedRunnersPermissionsOrganization], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetSelfHostedRunnersPermissionsOrganization], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetSelfHostedRunnersPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
-        options: RequestOptions? = null
+        enabledRepositories:
+            ActionsSetSelfHostedRunnersPermissionsOrganizationEnabledRepositoriesEnum,
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -872,12 +938,13 @@ internal object ActionsSetSelfHostedRunnersPermissionsOrganizationOperation {
                 operationId = "actionsSetSelfHostedRunnersPermissionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -885,139 +952,159 @@ internal object ActionsSetSelfHostedRunnersPermissionsOrganizationOperation {
 
 internal object ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationOperation {
     /**
-     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
         return actionsListSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelectedRepositoriesSelfHostedRunnersOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsListSelectedRepositoriesSelfHostedRunnersOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsListSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse> {
-        return SdkClient.request<Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>(
+        return SdkClient.request<
+            Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions" +
                     "/self-hosted-runners/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListSelectedRepositoriesSelfHostedRunnersOrganization",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> =
         sdkItems(
-            actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPages(clientConfig, org, perPage, page, options)
+            actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /**
-     * The pages of [actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated], each with the answer it
-     * came in.
+     * The pages of [actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated], each
+     * with the answer it came in.
      */
     fun actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse, Repository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Actions.ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse,
+            Repository,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationOperation {
     /**
-     * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
-     * endpoint.
+     * Sets repositories that are allowed to use self-hosted runners in an organization. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
+     * policies" fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedRepositoryIds IDs of repositories that can use repository-level
-     *   self-hosted runners
+     * @param selectedRepositoryIds IDs of repositories that can use repository-level self-hosted
+     *   runners
      */
     suspend fun actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelectedRepositoriesSelfHostedRunnersOrganization], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetSelectedRepositoriesSelfHostedRunnersOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetSelectedRepositoriesSelfHostedRunnersOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1029,11 +1116,12 @@ internal object ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationOpera
                 operationId = "actionsSetSelectedRepositoriesSelfHostedRunnersOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -1041,9 +1129,9 @@ internal object ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationOpera
 
 internal object ActionsEnableSelectedRepositorySelfHostedRunnersOrganizationOperation {
     /**
-     * Adds a repository to the list of repositories that are allowed to use self-hosted runners in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
-     * fine-grained permission to use this endpoint.
+     * Adds a repository to the list of repositories that are allowed to use self-hosted runners in
+     * an organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope or the "Actions policies" fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -1052,25 +1140,26 @@ internal object ActionsEnableSelectedRepositorySelfHostedRunnersOrganizationOper
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsEnableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsEnableSelectedRepositorySelfHostedRunnersOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsEnableSelectedRepositorySelfHostedRunnersOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsEnableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1082,12 +1171,13 @@ internal object ActionsEnableSelectedRepositorySelfHostedRunnersOrganizationOper
                 operationId = "actionsEnableSelectedRepositorySelfHostedRunnersOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -1095,9 +1185,9 @@ internal object ActionsEnableSelectedRepositorySelfHostedRunnersOrganizationOper
 
 internal object ActionsDisableSelectedRepositorySelfHostedRunnersOrganizationOperation {
     /**
-     * Removes a repository from the list of repositories that are allowed to use self-hosted runners in an
-     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
-     * policies" fine-grained permission to use this endpoint.
+     * Removes a repository from the list of repositories that are allowed to use self-hosted
+     * runners in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param repositoryId The unique identifier of the repository.
@@ -1106,25 +1196,26 @@ internal object ActionsDisableSelectedRepositorySelfHostedRunnersOrganizationOpe
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDisableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDisableSelectedRepositorySelfHostedRunnersOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsDisableSelectedRepositorySelfHostedRunnersOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsDisableSelectedRepositorySelfHostedRunnersOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1136,12 +1227,13 @@ internal object ActionsDisableSelectedRepositorySelfHostedRunnersOrganizationOpe
                 operationId = "actionsDisableSelectedRepositorySelfHostedRunnersOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -1149,33 +1241,35 @@ internal object ActionsDisableSelectedRepositorySelfHostedRunnersOrganizationOpe
 
 internal object ActionsGetGithubActionsDefaultWorkflowPermissionsOrganizationOperation {
     /**
-     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization, as
-     * well as whether GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your organization." OAuth tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * an organization, as well as whether GitHub Actions can submit approving pull request reviews.
+     * For more information, see "Setting the permissions of the GITHUB_TOKEN for your
+     * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsGetDefaultWorkflowPermissions {
         return actionsGetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            options
-        ).data
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetGithubActionsDefaultWorkflowPermissionsOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsGetGithubActionsDefaultWorkflowPermissionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsGetDefaultWorkflowPermissions> {
         return SdkClient.request<ActionsGetDefaultWorkflowPermissions>(
             SdkClient.RequestSpec(
@@ -1184,7 +1278,7 @@ internal object ActionsGetGithubActionsDefaultWorkflowPermissionsOrganizationOpe
                     "/workflow",
                 config = clientConfig,
                 operationId = "actionsGetGithubActionsDefaultWorkflowPermissionsOrganization",
-                options = options
+                options = options,
             )
         )
     }
@@ -1192,43 +1286,45 @@ internal object ActionsGetGithubActionsDefaultWorkflowPermissionsOrganizationOpe
 
 internal object ActionsSetGithubActionsDefaultWorkflowPermissionsOrganizationOperation {
     /**
-     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization,
-     * and sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your organization." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * an organization, and sets if GitHub Actions can submit approving pull request reviews. For
+     * more information, see "Setting the permissions of the GITHUB_TOKEN for your organization."
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param defaultWorkflowPermissions The default workflow permissions granted to
-     *   the GITHUB_TOKEN when running workflows.
-     * @param canApprovePullRequestReviews Whether GitHub Actions can approve pull
-     *   requests. Enabling this can be a security risk.
+     * @param defaultWorkflowPermissions The default workflow permissions granted to the
+     *   GITHUB_TOKEN when running workflows.
+     * @param canApprovePullRequestReviews Whether GitHub Actions can approve pull requests.
+     *   Enabling this can be a security risk.
      */
     suspend fun actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
         clientConfig: ClientConfig,
         org: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
-            clientConfig,
-            org,
-            defaultWorkflowPermissions,
-            canApprovePullRequestReviews,
-            options
-        ).data
+                clientConfig,
+                org,
+                defaultWorkflowPermissions,
+                canApprovePullRequestReviews,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetGithubActionsDefaultWorkflowPermissionsOrganization], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [actionsSetGithubActionsDefaultWorkflowPermissionsOrganization], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetGithubActionsDefaultWorkflowPermissionsOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1236,12 +1332,16 @@ internal object ActionsSetGithubActionsDefaultWorkflowPermissionsOrganizationOpe
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/permissions" +
                     "/workflow",
                 config = clientConfig,
-                body = SdkClient.bodyMap("default_workflow_permissions" to
-                        SdkClient.omitIfNull(defaultWorkflowPermissions), "can_approve_pull_request_reviews" to
-                        SdkClient.omitIfNull(canApprovePullRequestReviews)),
+                body =
+                    SdkClient.bodyMap(
+                        "default_workflow_permissions" to
+                            SdkClient.omitIfNull(defaultWorkflowPermissions),
+                        "can_approve_pull_request_reviews" to
+                            SdkClient.omitIfNull(canApprovePullRequestReviews),
+                    ),
                 operationId = "actionsSetGithubActionsDefaultWorkflowPermissionsOrganization",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1249,33 +1349,38 @@ internal object ActionsSetGithubActionsDefaultWorkflowPermissionsOrganizationOpe
 
 internal object ActionsGetGithubActionsPermissionsRepositoryOperation {
     /**
-     * Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and the
-     * actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions
+     * is enabled and the actions and reusable workflows allowed to run in the repository. OAuth
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetGithubActionsPermissionsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRepositoryPermissions {
-        return actionsGetGithubActionsPermissionsRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsGetGithubActionsPermissionsRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetGithubActionsPermissionsRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsGetGithubActionsPermissionsRepository], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsGetGithubActionsPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRepositoryPermissions> {
         return SdkClient.request<ActionsRepositoryPermissions>(
             SdkClient.RequestSpec(
@@ -1284,7 +1389,7 @@ internal object ActionsGetGithubActionsPermissionsRepositoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions",
                 config = clientConfig,
                 operationId = "actionsGetGithubActionsPermissionsRepository",
-                options = options
+                options = options,
             )
         )
     }

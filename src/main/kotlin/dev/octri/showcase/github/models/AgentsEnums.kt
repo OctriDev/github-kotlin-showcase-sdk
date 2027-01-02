@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Which type of organization repositories have access to the organization secret. `selected` means only the
- * repositories specified by `selected_repository_ids` can access the secret.
+ * Which type of organization repositories have access to the organization secret. `selected` means
+ * only the repositories specified by `selected_repository_ids` can access the secret.
  */
-class AgentsCreateOrUpdateOrgSecretVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentsCreateOrUpdateOrgSecretVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AgentsCreateOrUpdateOrgSecretVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,19 +26,21 @@ class AgentsCreateOrUpdateOrgSecretVisibilityEnum private constructor(
         @JvmField val SELECTED = AgentsCreateOrUpdateOrgSecretVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentsCreateOrUpdateOrgSecretVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentsCreateOrUpdateOrgSecretVisibilityEnum(value)
     }
 }
 
 /**
- * The type of repositories in the organization that can access the variable. `selected` means only the repositories
- * specified by `selected_repository_ids` can access the variable.
+ * The type of repositories in the organization that can access the variable. `selected` means only
+ * the repositories specified by `selected_repository_ids` can access the variable.
  */
-class AgentsCreateOrgVariableVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentsCreateOrgVariableVisibilityEnum && value == other.value
+class AgentsCreateOrgVariableVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentsCreateOrgVariableVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,19 +50,21 @@ class AgentsCreateOrgVariableVisibilityEnum private constructor(
         @JvmField val SELECTED = AgentsCreateOrgVariableVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentsCreateOrgVariableVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentsCreateOrgVariableVisibilityEnum(value)
     }
 }
 
 /**
- * The type of repositories in the organization that can access the variable. `selected` means only the repositories
- * specified by `selected_repository_ids` can access the variable.
+ * The type of repositories in the organization that can access the variable. `selected` means only
+ * the repositories specified by `selected_repository_ids` can access the variable.
  */
-class AgentsUpdateOrgVariableVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AgentsUpdateOrgVariableVisibilityEnum && value == other.value
+class AgentsUpdateOrgVariableVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AgentsUpdateOrgVariableVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,6 +74,7 @@ class AgentsUpdateOrgVariableVisibilityEnum private constructor(
         @JvmField val SELECTED = AgentsUpdateOrgVariableVisibilityEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentsUpdateOrgVariableVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentsUpdateOrgVariableVisibilityEnum(value)
     }
 }

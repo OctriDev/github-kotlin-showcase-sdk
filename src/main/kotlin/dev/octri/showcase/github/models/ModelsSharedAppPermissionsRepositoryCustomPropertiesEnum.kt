@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The level of permission to grant the access token to view and edit custom properties for a repository, when allowed
- * by the property.
+ * The level of permission to grant the access token to view and edit custom properties for a
+ * repository, when allowed by the property.
  */
-class AppPermissionsRepositoryCustomPropertiesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsRepositoryCustomPropertiesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsRepositoryCustomPropertiesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,18 +25,21 @@ class AppPermissionsRepositoryCustomPropertiesEnum private constructor(
         @JvmField val WRITE = AppPermissionsRepositoryCustomPropertiesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsRepositoryCustomPropertiesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsRepositoryCustomPropertiesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage the post-receive hooks for a repository.
+ * The level of permission to grant the access token to manage the post-receive hooks for a
+ * repository.
  */
-class AppPermissionsRepositoryHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsRepositoryHooksEnum && value == other.value
+class AppPermissionsRepositoryHooksEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsRepositoryHooksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,18 +48,21 @@ class AppPermissionsRepositoryHooksEnum private constructor(
         @JvmField val WRITE = AppPermissionsRepositoryHooksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsRepositoryHooksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsRepositoryHooksEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage repository projects, columns, and cards.
+ * The level of permission to grant the access token to manage repository projects, columns, and
+ * cards.
  */
-class AppPermissionsRepositoryProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsRepositoryProjectsEnum && value == other.value
+class AppPermissionsRepositoryProjectsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsRepositoryProjectsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,18 +72,18 @@ class AppPermissionsRepositoryProjectsEnum private constructor(
         @JvmField val ADMIN = AppPermissionsRepositoryProjectsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsRepositoryProjectsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsRepositoryProjectsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to view and manage secret scanning alerts.
- */
-class AppPermissionsSecretScanningAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsSecretScanningAlertsEnum && value == other.value
+/** The level of permission to grant the access token to view and manage secret scanning alerts. */
+class AppPermissionsSecretScanningAlertsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsSecretScanningAlertsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -85,18 +92,18 @@ class AppPermissionsSecretScanningAlertsEnum private constructor(
         @JvmField val WRITE = AppPermissionsSecretScanningAlertsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsSecretScanningAlertsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsSecretScanningAlertsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage repository secrets.
- */
-class AppPermissionsSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsSecretsEnum && value == other.value
+/** The level of permission to grant the access token to manage repository secrets. */
+class AppPermissionsSecretsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsSecretsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,18 +112,21 @@ class AppPermissionsSecretsEnum private constructor(
         @JvmField val WRITE = AppPermissionsSecretsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsSecretsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsSecretsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage security events like code scanning alerts.
+ * The level of permission to grant the access token to view and manage security events like code
+ * scanning alerts.
  */
-class AppPermissionsSecurityEventsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsSecurityEventsEnum && value == other.value
+class AppPermissionsSecurityEventsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsSecurityEventsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -125,18 +135,18 @@ class AppPermissionsSecurityEventsEnum private constructor(
         @JvmField val WRITE = AppPermissionsSecurityEventsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsSecurityEventsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsSecurityEventsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage just a single file.
- */
-class AppPermissionsSingleFileEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsSingleFileEnum && value == other.value
+/** The level of permission to grant the access token to manage just a single file. */
+class AppPermissionsSingleFileEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsSingleFileEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -145,18 +155,18 @@ class AppPermissionsSingleFileEnum private constructor(
         @JvmField val WRITE = AppPermissionsSingleFileEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsSingleFileEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsSingleFileEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for commit statuses.
- */
-class AppPermissionsStatusesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsStatusesEnum && value == other.value
+/** The level of permission to grant the access token for commit statuses. */
+class AppPermissionsStatusesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsStatusesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,18 +175,18 @@ class AppPermissionsStatusesEnum private constructor(
         @JvmField val WRITE = AppPermissionsStatusesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsStatusesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsStatusesEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage Dependabot alerts.
- */
-class AppPermissionsVulnerabilityAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsVulnerabilityAlertsEnum && value == other.value
+/** The level of permission to grant the access token to manage Dependabot alerts. */
+class AppPermissionsVulnerabilityAlertsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsVulnerabilityAlertsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -185,18 +195,18 @@ class AppPermissionsVulnerabilityAlertsEnum private constructor(
         @JvmField val WRITE = AppPermissionsVulnerabilityAlertsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsVulnerabilityAlertsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsVulnerabilityAlertsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to update GitHub Actions workflow files.
- */
-class AppPermissionsWorkflowsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsWorkflowsEnum && value == other.value
+/** The level of permission to grant the access token to update GitHub Actions workflow files. */
+class AppPermissionsWorkflowsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsWorkflowsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -204,20 +214,22 @@ class AppPermissionsWorkflowsEnum private constructor(
         @JvmField val WRITE = AppPermissionsWorkflowsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsWorkflowsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsWorkflowsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and edit custom properties for an organization, when
- * allowed by the property.
+ * The level of permission to grant the access token to view and edit custom properties for an
+ * organization, when allowed by the property.
  */
-class AppPermissionsCustomPropertiesForOrganizationsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsCustomPropertiesForOrganizationsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsCustomPropertiesForOrganizationsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,18 +238,18 @@ class AppPermissionsCustomPropertiesForOrganizationsEnum private constructor(
         @JvmField val WRITE = AppPermissionsCustomPropertiesForOrganizationsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsCustomPropertiesForOrganizationsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsCustomPropertiesForOrganizationsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for organization teams and members.
- */
-class AppPermissionsMembersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsMembersEnum && value == other.value
+/** The level of permission to grant the access token for organization teams and members. */
+class AppPermissionsMembersEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsMembersEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -246,19 +258,19 @@ class AppPermissionsMembersEnum private constructor(
         @JvmField val WRITE = AppPermissionsMembersEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsMembersEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsMembersEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage access to an organization.
- */
-class AppPermissionsOrganizationAdministrationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of permission to grant the access token to manage access to an organization. */
+class AppPermissionsOrganizationAdministrationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationAdministrationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -267,19 +279,19 @@ class AppPermissionsOrganizationAdministrationEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationAdministrationEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationAdministrationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationAdministrationEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for custom repository roles management.
- */
-class AppPermissionsOrganizationCustomRolesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of permission to grant the access token for custom repository roles management. */
+class AppPermissionsOrganizationCustomRolesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCustomRolesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -288,19 +300,19 @@ class AppPermissionsOrganizationCustomRolesEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationCustomRolesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCustomRolesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCustomRolesEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for custom organization roles management.
- */
-class AppPermissionsOrganizationCustomOrgRolesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of permission to grant the access token for custom organization roles management. */
+class AppPermissionsOrganizationCustomOrgRolesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCustomOrgRolesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -309,20 +321,22 @@ class AppPermissionsOrganizationCustomOrgRolesEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationCustomOrgRolesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCustomOrgRolesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCustomOrgRolesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for repository custom properties management at the organization
- * level.
+ * The level of permission to grant the access token for repository custom properties management at
+ * the organization level.
  */
-class AppPermissionsOrganizationCustomPropertiesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationCustomPropertiesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCustomPropertiesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -332,20 +346,23 @@ class AppPermissionsOrganizationCustomPropertiesEnum private constructor(
         @JvmField val ADMIN = AppPermissionsOrganizationCustomPropertiesEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCustomPropertiesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCustomPropertiesEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for managing access to GitHub Copilot for members of an
- * organization with a Copilot Business subscription. This property is in public preview and is subject to change.
+ * The level of permission to grant the access token for managing access to GitHub Copilot for
+ * members of an organization with a Copilot Business subscription. This property is in public
+ * preview and is subject to change.
  */
-class AppPermissionsOrganizationCopilotSeatManagementEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationCopilotSeatManagementEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCopilotSeatManagementEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -354,20 +371,22 @@ class AppPermissionsOrganizationCopilotSeatManagementEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationCopilotSeatManagementEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCopilotSeatManagementEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCopilotSeatManagementEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage Copilot cloud agent settings for an
- * organization.
+ * The level of permission to grant the access token to view and manage Copilot cloud agent settings
+ * for an organization.
  */
-class AppPermissionsOrganizationCopilotAgentSettingsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationCopilotAgentSettingsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCopilotAgentSettingsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -376,20 +395,23 @@ class AppPermissionsOrganizationCopilotAgentSettingsEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationCopilotAgentSettingsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCopilotAgentSettingsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCopilotAgentSettingsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to make Copilot requests billed to the organization where the app
- * is installed. This property is in public preview and is subject to change.
+ * The level of permission to grant the access token to make Copilot requests billed to the
+ * organization where the app is installed. This property is in public preview and is subject to
+ * change.
  */
-class AppPermissionsOrganizationCopilotRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationCopilotRequestsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationCopilotRequestsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -397,20 +419,22 @@ class AppPermissionsOrganizationCopilotRequestsEnum private constructor(
         @JvmField val READ = AppPermissionsOrganizationCopilotRequestsEnum("read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationCopilotRequestsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationCopilotRequestsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for managing external custom properties for repositories in an
- * organization.
+ * The level of permission to grant the access token for managing external custom properties for
+ * repositories in an organization.
  */
-class AppPermissionsOrganizationExternalPropertiesForReposEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationExternalPropertiesForReposEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationExternalPropertiesForReposEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -420,19 +444,23 @@ class AppPermissionsOrganizationExternalPropertiesForReposEnum private construct
         @JvmField val ADMIN = AppPermissionsOrganizationExternalPropertiesForReposEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationExternalPropertiesForReposEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AppPermissionsOrganizationExternalPropertiesForReposEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view and manage announcement banners for an organization.
+ * The level of permission to grant the access token to view and manage announcement banners for an
+ * organization.
  */
-class AppPermissionsOrganizationAnnouncementBannersEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationAnnouncementBannersEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationAnnouncementBannersEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -441,18 +469,21 @@ class AppPermissionsOrganizationAnnouncementBannersEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationAnnouncementBannersEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationAnnouncementBannersEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationAnnouncementBannersEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to view events triggered by an activity in an organization.
+ * The level of permission to grant the access token to view events triggered by an activity in an
+ * organization.
  */
-class AppPermissionsOrganizationEventsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationEventsEnum && value == other.value
+class AppPermissionsOrganizationEventsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationEventsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -460,18 +491,21 @@ class AppPermissionsOrganizationEventsEnum private constructor(
         @JvmField val READ = AppPermissionsOrganizationEventsEnum("read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationEventsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationEventsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage the post-receive hooks for an organization.
+ * The level of permission to grant the access token to manage the post-receive hooks for an
+ * organization.
  */
-class AppPermissionsOrganizationHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationHooksEnum && value == other.value
+class AppPermissionsOrganizationHooksEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationHooksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -480,20 +514,22 @@ class AppPermissionsOrganizationHooksEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationHooksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationHooksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationHooksEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for viewing and managing fine-grained personal access token
- * requests to an organization.
+ * The level of permission to grant the access token for viewing and managing fine-grained personal
+ * access token requests to an organization.
  */
-class AppPermissionsOrganizationPersonalAccessTokensEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationPersonalAccessTokensEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationPersonalAccessTokensEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -502,20 +538,22 @@ class AppPermissionsOrganizationPersonalAccessTokensEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationPersonalAccessTokensEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationPersonalAccessTokensEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationPersonalAccessTokensEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for viewing and managing fine-grained personal access tokens that
- * have been approved by an organization.
+ * The level of permission to grant the access token for viewing and managing fine-grained personal
+ * access tokens that have been approved by an organization.
  */
-class AppPermissionsOrganizationPersonalAccessTokenRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AppPermissionsOrganizationPersonalAccessTokenRequestsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AppPermissionsOrganizationPersonalAccessTokenRequestsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -524,18 +562,19 @@ class AppPermissionsOrganizationPersonalAccessTokenRequestsEnum private construc
         @JvmField val WRITE = AppPermissionsOrganizationPersonalAccessTokenRequestsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationPersonalAccessTokenRequestsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AppPermissionsOrganizationPersonalAccessTokenRequestsEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token for viewing an organization's plan.
- */
-class AppPermissionsOrganizationPlanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationPlanEnum && value == other.value
+/** The level of permission to grant the access token for viewing an organization's plan. */
+class AppPermissionsOrganizationPlanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationPlanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -543,19 +582,21 @@ class AppPermissionsOrganizationPlanEnum private constructor(
         @JvmField val READ = AppPermissionsOrganizationPlanEnum("read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationPlanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationPlanEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token to manage organization projects and projects public preview (where
- * available).
+ * The level of permission to grant the access token to manage organization projects and projects
+ * public preview (where available).
  */
-class AppPermissionsOrganizationProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationProjectsEnum && value == other.value
+class AppPermissionsOrganizationProjectsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationProjectsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -565,18 +606,21 @@ class AppPermissionsOrganizationProjectsEnum private constructor(
         @JvmField val ADMIN = AppPermissionsOrganizationProjectsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationProjectsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationProjectsEnum(value)
     }
 }
 
 /**
- * The level of permission to grant the access token for organization packages published to GitHub Packages.
+ * The level of permission to grant the access token for organization packages published to GitHub
+ * Packages.
  */
-class AppPermissionsOrganizationPackagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationPackagesEnum && value == other.value
+class AppPermissionsOrganizationPackagesEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationPackagesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -585,18 +629,18 @@ class AppPermissionsOrganizationPackagesEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationPackagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationPackagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationPackagesEnum(value)
     }
 }
 
-/**
- * The level of permission to grant the access token to manage organization secrets.
- */
-class AppPermissionsOrganizationSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AppPermissionsOrganizationSecretsEnum && value == other.value
+/** The level of permission to grant the access token to manage organization secrets. */
+class AppPermissionsOrganizationSecretsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AppPermissionsOrganizationSecretsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -605,6 +649,7 @@ class AppPermissionsOrganizationSecretsEnum private constructor(
         @JvmField val WRITE = AppPermissionsOrganizationSecretsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AppPermissionsOrganizationSecretsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AppPermissionsOrganizationSecretsEnum(value)
     }
 }

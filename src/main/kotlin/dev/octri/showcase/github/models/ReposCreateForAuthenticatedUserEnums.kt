@@ -7,15 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class ReposCreateForAuthenticatedUserMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposCreateForAuthenticatedUserMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposCreateForAuthenticatedUserMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,76 +27,92 @@ class ReposCreateForAuthenticatedUserMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = ReposCreateForAuthenticatedUserMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateForAuthenticatedUserMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreateForAuthenticatedUserMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * Required when using `merge_commit_message`. The default value for a merge commit title. - `PR_TITLE` - default to the
- * pull request's title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
- * from branch-name).
+ * Required when using `merge_commit_message`. The default value for a merge commit title. -
+ * `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` - default to the classic
+ * title for a merge message (e.g., Merge pull request #123 from branch-name).
  */
-class ReposCreateForAuthenticatedUserMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposCreateForAuthenticatedUserMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposCreateForAuthenticatedUserMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = ReposCreateForAuthenticatedUserMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val MERGE_MESSAGE = ReposCreateForAuthenticatedUserMergeCommitTitleEnum("MERGE_MESSAGE")
+        @JvmField
+        val MERGE_MESSAGE = ReposCreateForAuthenticatedUserMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateForAuthenticatedUserMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposCreateForAuthenticatedUserMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PR_BODY = ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum("PR_BODY")
-        @JvmField val COMMIT_MESSAGES = ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val PR_BODY = ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum("PR_BODY")
+        @JvmField
+        val COMMIT_MESSAGES =
+            ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
         @JvmField val BLANK = ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * Required when using `squash_merge_commit_message`. The default value for a squash merge commit title: - `PR_TITLE` -
- * default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or
- * the pull request's title (when more than one commit).
+ * Required when using `squash_merge_commit_message`. The default value for a squash merge commit
+ * title: - `PR_TITLE` - default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to
+ * the commit's title (if only one commit) or the pull request's title (when more than one commit).
  */
-class ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PR_TITLE = ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum("PR_TITLE")
         @JvmField
-        val COMMIT_OR_PR_TITLE = ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        val PR_TITLE = ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum("PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE =
+            ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum(value)
     }
 }

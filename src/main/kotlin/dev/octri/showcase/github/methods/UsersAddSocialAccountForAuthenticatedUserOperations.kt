@@ -20,27 +20,32 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersAddSocialAccountForAuthenticatedUserOperation {
     /**
-     * Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
-     * (classic) need the `user` scope to use this endpoint.
+     * Add one or more social accounts to the authenticated user's profile. OAuth app tokens and
+     * personal access tokens (classic) need the `user` scope to use this endpoint.
      *
      * @param accountUrls Full URLs for the social media profiles to add.
      */
     suspend fun usersAddSocialAccountForAuthenticatedUser(
         clientConfig: ClientConfig,
         accountUrls: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SocialAccount> {
-        return usersAddSocialAccountForAuthenticatedUserWithRawResponse(clientConfig, accountUrls, options).data
+        return usersAddSocialAccountForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                accountUrls,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersAddSocialAccountForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersAddSocialAccountForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersAddSocialAccountForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         accountUrls: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SocialAccount>> {
         return SdkClient.request<List<SocialAccount>>(
             SdkClient.RequestSpec(
@@ -50,12 +55,13 @@ internal object UsersAddSocialAccountForAuthenticatedUserOperation {
                 body = SdkClient.bodyMap("account_urls" to accountUrls),
                 operationId = "usersAddSocialAccountForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -63,27 +69,32 @@ internal object UsersAddSocialAccountForAuthenticatedUserOperation {
 
 internal object UsersDeleteSocialAccountForAuthenticatedUserOperation {
     /**
-     * Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
-     * tokens (classic) need the `user` scope to use this endpoint.
+     * Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens
+     * and personal access tokens (classic) need the `user` scope to use this endpoint.
      *
      * @param accountUrls Full URLs for the social media profiles to delete.
      */
     suspend fun usersDeleteSocialAccountForAuthenticatedUser(
         clientConfig: ClientConfig,
         accountUrls: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeleteSocialAccountForAuthenticatedUserWithRawResponse(clientConfig, accountUrls, options).data
+        return usersDeleteSocialAccountForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                accountUrls,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersDeleteSocialAccountForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersDeleteSocialAccountForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersDeleteSocialAccountForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         accountUrls: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -94,12 +105,13 @@ internal object UsersDeleteSocialAccountForAuthenticatedUserOperation {
                 operationId = "usersDeleteSocialAccountForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -107,114 +119,138 @@ internal object UsersDeleteSocialAccountForAuthenticatedUserOperation {
 
 internal object UsersListSshSigningKeysForAuthenticatedUserOperation {
     /**
-     * Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
+     * Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListSshSigningKeysForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SshSigningKey> {
-        return usersListSshSigningKeysForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListSshSigningKeysForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListSshSigningKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersListSshSigningKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersListSshSigningKeysForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SshSigningKey>> {
         return SdkClient.request<List<SshSigningKey>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/ssh_signing_keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListSshSigningKeysForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
+     * Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListSshSigningKeysForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SshSigningKey> =
-        sdkItems(usersListSshSigningKeysForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            usersListSshSigningKeysForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [usersListSshSigningKeysForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListSshSigningKeysForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun usersListSshSigningKeysForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SshSigningKey>, SshSigningKey>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListSshSigningKeysForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SshSigningKey>, SshSigningKey>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListSshSigningKeysForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCreateSshSigningKeyForAuthenticatedUserOperation {
     /**
-     * Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `write:ssh_signing_key` scope to use this endpoint.
+     * Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `write:ssh_signing_key` scope to use this endpoint.
      *
-     * @param key The public SSH key to add to your GitHub account. For more
-     *   information, see "Checking for existing SSH keys."
+     * @param key The public SSH key to add to your GitHub account. For more information, see
+     *   "Checking for existing SSH keys."
      * @param title A descriptive name for the new key.
      */
     suspend fun usersCreateSshSigningKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         key: String,
         title: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshSigningKey {
-        return usersCreateSshSigningKeyForAuthenticatedUserWithRawResponse(clientConfig, key, title, options).data
+        return usersCreateSshSigningKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                key,
+                title,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersCreateSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersCreateSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersCreateSshSigningKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         key: String,
         title: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshSigningKey> {
         Validation.validatePattern(
             "key",
             key,
-            "^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) |^(sk-ssh-ed25519|sk-ecdsa-sha2-nistp256)@openssh.com "
+            "^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) |^(sk-ssh-ed25519|sk-ecdsa-sha2-nistp256)@openssh.com ",
         )
 
         return SdkClient.request<SshSigningKey>(
@@ -225,12 +261,13 @@ internal object UsersCreateSshSigningKeyForAuthenticatedUserOperation {
                 body = SdkClient.bodyMap("key" to key, "title" to SdkClient.omitIfNull(title)),
                 operationId = "usersCreateSshSigningKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -238,27 +275,32 @@ internal object UsersCreateSshSigningKeyForAuthenticatedUserOperation {
 
 internal object UsersGetSshSigningKeyForAuthenticatedUserOperation {
     /**
-     * Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens (classic) need the
-     * `read:ssh_signing_key` scope to use this endpoint.
+     * Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens
+     * (classic) need the `read:ssh_signing_key` scope to use this endpoint.
      *
      * @param sshSigningKeyId The unique identifier of the SSH signing key.
      */
     suspend fun usersGetSshSigningKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         sshSigningKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SshSigningKey {
-        return usersGetSshSigningKeyForAuthenticatedUserWithRawResponse(clientConfig, sshSigningKeyId, options).data
+        return usersGetSshSigningKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                sshSigningKeyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersGetSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersGetSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersGetSshSigningKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         sshSigningKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SshSigningKey> {
         return SdkClient.request<SshSigningKey>(
             SdkClient.RequestSpec(
@@ -268,11 +310,12 @@ internal object UsersGetSshSigningKeyForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "usersGetSshSigningKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -280,27 +323,32 @@ internal object UsersGetSshSigningKeyForAuthenticatedUserOperation {
 
 internal object UsersDeleteSshSigningKeyForAuthenticatedUserOperation {
     /**
-     * Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
+     * Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
      *
      * @param sshSigningKeyId The unique identifier of the SSH signing key.
      */
     suspend fun usersDeleteSshSigningKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         sshSigningKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeleteSshSigningKeyForAuthenticatedUserWithRawResponse(clientConfig, sshSigningKeyId, options).data
+        return usersDeleteSshSigningKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                sshSigningKeyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersDeleteSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersDeleteSshSigningKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersDeleteSshSigningKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         sshSigningKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -311,11 +359,12 @@ internal object UsersDeleteSshSigningKeyForAuthenticatedUserOperation {
                 operationId = "usersDeleteSshSigningKeyForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -323,27 +372,31 @@ internal object UsersDeleteSshSigningKeyForAuthenticatedUserOperation {
 
 internal object UsersGetByIdOperation {
     /**
-     * Provides publicly available information about someone with a GitHub account. This method takes their durable user
-     * `ID` instead of their `login`, which can change over time. If you are requesting information about an Enterprise
-     * Managed User, or a GitHub App bot that is installed in an organization that uses Enterprise Managed Users, your
-     * requests must be authenticated as a user or GitHub App that has access to the organization to view that account's
-     * information. If you are…
+     * Provides publicly available information about someone with a GitHub account. This method
+     * takes their durable user `ID` instead of their `login`, which can change over time. If you
+     * are requesting information about an Enterprise Managed User, or a GitHub App bot that is
+     * installed in an organization that uses Enterprise Managed Users, your requests must be
+     * authenticated as a user or GitHub App that has access to the organization to view that
+     * account's information. If you are…
      *
      * @param accountId account_id parameter
      */
     suspend fun usersGetById(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsersGetByIdResponse {
         return usersGetByIdWithRawResponse(clientConfig, accountId, options).data
     }
 
-    /** [usersGetById], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersGetById], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersGetByIdWithRawResponse(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsersGetByIdResponse> {
         return SdkClient.request<UsersGetByIdResponse>(
             SdkClient.RequestSpec(
@@ -352,7 +405,7 @@ internal object UsersGetByIdOperation {
                 config = clientConfig,
                 operationId = "usersGetById",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

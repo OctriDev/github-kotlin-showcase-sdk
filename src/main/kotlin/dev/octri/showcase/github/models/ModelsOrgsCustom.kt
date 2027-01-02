@@ -21,66 +21,50 @@ import dev.octri.showcase.github.SdkResource
 import dev.octri.showcase.github.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Custom property defined on an organization
- */
+/** Custom property defined on an organization */
 data class CustomProperty(
-    /**
-     * The name of the property
-     */
+    /** The name of the property */
     @JsonProperty("property_name") val propertyName: String,
-    /**
-     * The type of the value for the property
-     */
+    /** The type of the value for the property */
     @JsonProperty("value_type") val valueType: CustomPropertyValueTypeEnum,
     /**
      * The URL that can be used to fetch, update, or delete info about this property via the API.
      */
     val url: String? = null,
-    /**
-     * The source type of the property
-     */
+    /** The source type of the property */
     @JsonProperty("source_type") val sourceType: CustomPropertySourceTypeEnum? = null,
-    /**
-     * Whether the property is required.
-     */
+    /** Whether the property is required. */
     val required: Boolean? = null,
-    /**
-     * Default value of the property
-     */
+    /** Default value of the property */
     @JsonProperty("default_value") val defaultValue: CustomPropertyDefaultValue? = null,
-    /**
-     * Short description of the property
-     */
+    /** Short description of the property */
     val description: String? = null,
     /**
-     * An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
+     * An ordered list of the allowed values of the property. The property can have up to 200
+     * allowed values.
      */
     @JsonProperty("allowed_values") val allowedValues: List<String>? = null,
-    /**
-     * Who can edit the values of the property
-     */
-    @JsonProperty("values_editable_by") val valuesEditableBy: CustomPropertyValuesEditableByEnum? = null,
-    /**
-     * Whether setting properties values is mandatory
-     */
+    /** Who can edit the values of the property */
+    @JsonProperty("values_editable_by")
+    val valuesEditableBy: CustomPropertyValuesEditableByEnum? = null,
+    /** Whether setting properties values is mandatory */
     @JsonProperty("require_explicit_values") val requireExplicitValues: Boolean? = null,
-    /** The fields to send as null, such as `CustomProperty::defaultValue`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CustomProperty, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CustomProperty::defaultValue`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CustomProperty, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the value for the property
- */
-class CustomPropertyValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomPropertyValueTypeEnum && value == other.value
+/** The type of the value for the property */
+class CustomPropertyValueTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomPropertyValueTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,18 +76,18 @@ class CustomPropertyValueTypeEnum private constructor(
         @JvmField val URL = CustomPropertyValueTypeEnum("url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomPropertyValueTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomPropertyValueTypeEnum(value)
     }
 }
 
-/**
- * The source type of the property
- */
-class CustomPropertySourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomPropertySourceTypeEnum && value == other.value
+/** The source type of the property */
+class CustomPropertySourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomPropertySourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,33 +96,33 @@ class CustomPropertySourceTypeEnum private constructor(
         @JvmField val ENTERPRISE = CustomPropertySourceTypeEnum("enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomPropertySourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomPropertySourceTypeEnum(value)
     }
 }
 
-/**
- * Who can edit the values of the property
- */
-class CustomPropertyValuesEditableByEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomPropertyValuesEditableByEnum && value == other.value
+/** Who can edit the values of the property */
+class CustomPropertyValuesEditableByEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomPropertyValuesEditableByEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ORG_ACTORS = CustomPropertyValuesEditableByEnum("org_actors")
-        @JvmField val ORG_AND_REPO_ACTORS = CustomPropertyValuesEditableByEnum("org_and_repo_actors")
+        @JvmField
+        val ORG_AND_REPO_ACTORS = CustomPropertyValuesEditableByEnum("org_and_repo_actors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomPropertyValuesEditableByEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomPropertyValuesEditableByEnum(value)
     }
 }
 
-/**
- * Default value of the property
- */
+/** Default value of the property */
 @JsonDeserialize(using = CustomPropertyDefaultValue.Deserializer::class)
 sealed interface CustomPropertyDefaultValue {
     /** Chooses the branch this payload is shaped like. */
@@ -150,76 +134,71 @@ sealed interface CustomPropertyDefaultValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CustomPropertyDefaultValue::class.java,
-                    "no CustomPropertyDefaultValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CustomPropertyDefaultValue::class.java,
+                        "no CustomPropertyDefaultValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CustomPropertyDefaultValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<String>) : CustomPropertyDefaultValue
 
     companion object {
         fun of(value: String): CustomPropertyDefaultValue = StringValue(value)
+
         fun of(value: List<String>): CustomPropertyDefaultValue = ListValue(value)
     }
 }
 
-/**
- * Custom property set payload
- */
+/** Custom property set payload */
 data class CustomPropertySetPayload(
-    /**
-     * The type of the value for the property
-     */
+    /** The type of the value for the property */
     @JsonProperty("value_type") val valueType: CustomPropertySetPayloadValueTypeEnum,
-    /**
-     * Whether the property is required.
-     */
+    /** Whether the property is required. */
     val required: Boolean? = null,
-    /**
-     * Default value of the property
-     */
+    /** Default value of the property */
     @JsonProperty("default_value") val defaultValue: List<String>? = null,
-    /**
-     * Short description of the property
-     */
+    /** Short description of the property */
     val description: String? = null,
     /**
-     * An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
+     * An ordered list of the allowed values of the property. The property can have up to 200
+     * allowed values.
      */
     @JsonProperty("allowed_values") val allowedValues: List<String>? = null,
-    /**
-     * Who can edit the values of the property
-     */
-    @JsonProperty("values_editable_by") val valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
-    /**
-     * Whether setting properties values is mandatory
-     */
+    /** Who can edit the values of the property */
+    @JsonProperty("values_editable_by")
+    val valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
+    /** Whether setting properties values is mandatory */
     @JsonProperty("require_explicit_values") val requireExplicitValues: Boolean? = null,
-    /** The fields to send as null, such as `CustomPropertySetPayload::defaultValue`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CustomPropertySetPayload, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CustomPropertySetPayload::defaultValue`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CustomPropertySetPayload, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of the value for the property
- */
-class CustomPropertySetPayloadValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomPropertySetPayloadValueTypeEnum && value == other.value
+/** The type of the value for the property */
+class CustomPropertySetPayloadValueTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomPropertySetPayloadValueTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -231,27 +210,30 @@ class CustomPropertySetPayloadValueTypeEnum private constructor(
         @JvmField val URL = CustomPropertySetPayloadValueTypeEnum("url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomPropertySetPayloadValueTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomPropertySetPayloadValueTypeEnum(value)
     }
 }
 
-/**
- * Who can edit the values of the property
- */
-class CustomPropertySetPayloadValuesEditableByEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Who can edit the values of the property */
+class CustomPropertySetPayloadValuesEditableByEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CustomPropertySetPayloadValuesEditableByEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ORG_ACTORS = CustomPropertySetPayloadValuesEditableByEnum("org_actors")
-        @JvmField val ORG_AND_REPO_ACTORS = CustomPropertySetPayloadValuesEditableByEnum("org_and_repo_actors")
+        @JvmField
+        val ORG_AND_REPO_ACTORS =
+            CustomPropertySetPayloadValuesEditableByEnum("org_and_repo_actors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomPropertySetPayloadValuesEditableByEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomPropertySetPayloadValuesEditableByEnum(value)
     }
 }

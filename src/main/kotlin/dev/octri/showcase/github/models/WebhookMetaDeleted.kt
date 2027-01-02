@@ -12,15 +12,16 @@ data class WebhookMetaDeletedHookConfig(
     @JsonProperty("content_type") val contentType: WebhookMetaDeletedHookConfigContentTypeEnum,
     @JsonProperty("insecure_ssl") val insecureSsl: String,
     val url: String,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource()
 
-class WebhookMetaDeletedHookConfigContentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookMetaDeletedHookConfigContentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookMetaDeletedHookConfigContentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -29,13 +30,14 @@ class WebhookMetaDeletedHookConfigContentTypeEnum private constructor(
         @JvmField val FORM = WebhookMetaDeletedHookConfigContentTypeEnum("form")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMetaDeletedHookConfigContentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMetaDeletedHookConfigContentTypeEnum(value)
     }
 }
 
 /**
- * The deleted webhook. This will contain different keys based on the type of webhook it is: repository, organization,
- * business, app, or GitHub Marketplace.
+ * The deleted webhook. This will contain different keys based on the type of webhook it is:
+ * repository, organization, business, app, or GitHub Marketplace.
  */
 data class WebhookMetaDeletedHook(
     val active: Boolean,
@@ -45,23 +47,26 @@ data class WebhookMetaDeletedHook(
     val id: Long,
     val name: String,
     val type: String,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()
 
-class WebhookMetaDeletedHookEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMetaDeletedHookEventsItemEnum && value == other.value
+class WebhookMetaDeletedHookEventsItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMetaDeletedHookEventsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val UNKNOWN = WebhookMetaDeletedHookEventsItemEnum("*")
-        @JvmField val BRANCH_PROTECTION_RULE = WebhookMetaDeletedHookEventsItemEnum("branch_protection_rule")
+        @JvmField
+        val BRANCH_PROTECTION_RULE = WebhookMetaDeletedHookEventsItemEnum("branch_protection_rule")
         @JvmField val CHECK_RUN = WebhookMetaDeletedHookEventsItemEnum("check_run")
         @JvmField val CHECK_SUITE = WebhookMetaDeletedHookEventsItemEnum("check_suite")
-        @JvmField val CODE_SCANNING_ALERT = WebhookMetaDeletedHookEventsItemEnum("code_scanning_alert")
+        @JvmField
+        val CODE_SCANNING_ALERT = WebhookMetaDeletedHookEventsItemEnum("code_scanning_alert")
         @JvmField val COMMIT_COMMENT = WebhookMetaDeletedHookEventsItemEnum("commit_comment")
         @JvmField val CREATE = WebhookMetaDeletedHookEventsItemEnum("create")
         @JvmField val DELETE = WebhookMetaDeletedHookEventsItemEnum("delete")
@@ -69,7 +74,8 @@ class WebhookMetaDeletedHookEventsItemEnum private constructor(
         @JvmField val DEPLOYMENT_STATUS = WebhookMetaDeletedHookEventsItemEnum("deployment_status")
         @JvmField val DEPLOY_KEY = WebhookMetaDeletedHookEventsItemEnum("deploy_key")
         @JvmField val DISCUSSION = WebhookMetaDeletedHookEventsItemEnum("discussion")
-        @JvmField val DISCUSSION_COMMENT = WebhookMetaDeletedHookEventsItemEnum("discussion_comment")
+        @JvmField
+        val DISCUSSION_COMMENT = WebhookMetaDeletedHookEventsItemEnum("discussion_comment")
         @JvmField val FORK = WebhookMetaDeletedHookEventsItemEnum("fork")
         @JvmField val GOLLUM = WebhookMetaDeletedHookEventsItemEnum("gollum")
         @JvmField val ISSUES = WebhookMetaDeletedHookEventsItemEnum("issues")
@@ -88,20 +94,29 @@ class WebhookMetaDeletedHookEventsItemEnum private constructor(
         @JvmField val PROJECT_COLUMN = WebhookMetaDeletedHookEventsItemEnum("project_column")
         @JvmField val PUBLIC = WebhookMetaDeletedHookEventsItemEnum("public")
         @JvmField val PULL_REQUEST = WebhookMetaDeletedHookEventsItemEnum("pull_request")
-        @JvmField val PULL_REQUEST_REVIEW = WebhookMetaDeletedHookEventsItemEnum("pull_request_review")
-        @JvmField val PULL_REQUEST_REVIEW_COMMENT = WebhookMetaDeletedHookEventsItemEnum("pull_request_review_comment")
-        @JvmField val PULL_REQUEST_REVIEW_THREAD = WebhookMetaDeletedHookEventsItemEnum("pull_request_review_thread")
+        @JvmField
+        val PULL_REQUEST_REVIEW = WebhookMetaDeletedHookEventsItemEnum("pull_request_review")
+        @JvmField
+        val PULL_REQUEST_REVIEW_COMMENT =
+            WebhookMetaDeletedHookEventsItemEnum("pull_request_review_comment")
+        @JvmField
+        val PULL_REQUEST_REVIEW_THREAD =
+            WebhookMetaDeletedHookEventsItemEnum("pull_request_review_thread")
         @JvmField val PUSH = WebhookMetaDeletedHookEventsItemEnum("push")
         @JvmField val REGISTRY_PACKAGE = WebhookMetaDeletedHookEventsItemEnum("registry_package")
         @JvmField val RELEASE = WebhookMetaDeletedHookEventsItemEnum("release")
         @JvmField val REPOSITORY = WebhookMetaDeletedHookEventsItemEnum("repository")
         @JvmField val REPOSITORY_IMPORT = WebhookMetaDeletedHookEventsItemEnum("repository_import")
         @JvmField
-        val REPOSITORY_VULNERABILITY_ALERT = WebhookMetaDeletedHookEventsItemEnum("repository_vulnerability_alert")
-        @JvmField val SECRET_SCANNING_ALERT = WebhookMetaDeletedHookEventsItemEnum("secret_scanning_alert")
+        val REPOSITORY_VULNERABILITY_ALERT =
+            WebhookMetaDeletedHookEventsItemEnum("repository_vulnerability_alert")
         @JvmField
-        val SECRET_SCANNING_ALERT_LOCATION = WebhookMetaDeletedHookEventsItemEnum("secret_scanning_alert_location")
-        @JvmField val SECURITY_AND_ANALYSIS = WebhookMetaDeletedHookEventsItemEnum("security_and_analysis")
+        val SECRET_SCANNING_ALERT = WebhookMetaDeletedHookEventsItemEnum("secret_scanning_alert")
+        @JvmField
+        val SECRET_SCANNING_ALERT_LOCATION =
+            WebhookMetaDeletedHookEventsItemEnum("secret_scanning_alert_location")
+        @JvmField
+        val SECURITY_AND_ANALYSIS = WebhookMetaDeletedHookEventsItemEnum("security_and_analysis")
         @JvmField val STAR = WebhookMetaDeletedHookEventsItemEnum("star")
         @JvmField val STATUS = WebhookMetaDeletedHookEventsItemEnum("status")
         @JvmField val TEAM = WebhookMetaDeletedHookEventsItemEnum("team")
@@ -109,57 +124,58 @@ class WebhookMetaDeletedHookEventsItemEnum private constructor(
         @JvmField val WATCH = WebhookMetaDeletedHookEventsItemEnum("watch")
         @JvmField val WORKFLOW_JOB = WebhookMetaDeletedHookEventsItemEnum("workflow_job")
         @JvmField val WORKFLOW_RUN = WebhookMetaDeletedHookEventsItemEnum("workflow_run")
-        @JvmField val REPOSITORY_DISPATCH = WebhookMetaDeletedHookEventsItemEnum("repository_dispatch")
+        @JvmField
+        val REPOSITORY_DISPATCH = WebhookMetaDeletedHookEventsItemEnum("repository_dispatch")
         @JvmField val PROJECTS_V2_ITEM = WebhookMetaDeletedHookEventsItemEnum("projects_v2_item")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMetaDeletedHookEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMetaDeletedHookEventsItemEnum(value)
     }
 }
 
 data class WebhookMetaDeleted(
     val action: WebhookMetaDeletedActionEnum,
     /**
-     * The deleted webhook. This will contain different keys based on the type of webhook it is: repository,
-     * organization, business, app, or GitHub Marketplace.
+     * The deleted webhook. This will contain different keys based on the type of webhook it is:
+     * repository, organization, business, app, or GitHub Marketplace.
      */
     val hook: WebhookMetaDeletedHook,
-    /**
-     * The id of the modified webhook.
-     */
+    /** The id of the modified webhook. */
     @JsonProperty("hook_id") val hookId: Long,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: NullableRepositoryWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookMetaDeletedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookMetaDeletedActionEnum && value == other.value
+class WebhookMetaDeletedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookMetaDeletedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,6 +183,7 @@ class WebhookMetaDeletedActionEnum private constructor(
         @JvmField val DELETED = WebhookMetaDeletedActionEnum("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookMetaDeletedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookMetaDeletedActionEnum(value)
     }
 }

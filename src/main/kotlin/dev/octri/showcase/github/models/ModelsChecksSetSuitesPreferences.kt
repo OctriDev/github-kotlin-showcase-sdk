@@ -8,7 +8,7 @@ import dev.octri.showcase.github.SdkResource
 
 data class CheckSuitePreferencePreferencesAutoTriggerChecksItem(
     @JsonProperty("app_id") val appId: Long,
-    val setting: Boolean
+    val setting: Boolean,
 ) : SdkResource()
 
 data class CheckSuitePreferencePreferences(
@@ -16,13 +16,9 @@ data class CheckSuitePreferencePreferences(
     val autoTriggerChecks: List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>? = null
 ) : SdkResource()
 
-/**
- * Check suite configuration preferences for a repository.
- */
+/** Check suite configuration preferences for a repository. */
 data class CheckSuitePreference(
     val preferences: CheckSuitePreferencePreferences,
-    /**
-     * Minimal Repository
-     */
-    val repository: MinimalRepository
+    /** Minimal Repository */
+    val repository: MinimalRepository,
 ) : SdkResource()

@@ -14,73 +14,47 @@ import dev.octri.showcase.github.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-/**
- * A custom pattern for secret scanning.
- */
+/** A custom pattern for secret scanning. */
 data class SecretScanningCustomPattern(
-    /**
-     * The ID of the custom pattern.
-     */
+    /** The ID of the custom pattern. */
     val id: Long,
-    /**
-     * The name of the custom pattern.
-     */
+    /** The name of the custom pattern. */
     val name: String,
-    /**
-     * The regular expression of the custom pattern.
-     */
+    /** The regular expression of the custom pattern. */
     val pattern: String,
-    /**
-     * A URL-friendly identifier for the custom pattern, derived from its name.
-     */
+    /** A URL-friendly identifier for the custom pattern, derived from its name. */
     val slug: String,
-    /**
-     * The state of the custom pattern.
-     */
+    /** The state of the custom pattern. */
     val state: SecretScanningCustomPatternStateEnum,
-    /**
-     * Whether push protection is enabled for this custom pattern.
-     */
+    /** Whether push protection is enabled for this custom pattern. */
     @JsonProperty("push_protection_enabled") val pushProtectionEnabled: Boolean,
-    /**
-     * The start delimiter regex for the custom pattern.
-     */
+    /** The start delimiter regex for the custom pattern. */
     @JsonProperty("start_delimiter") val startDelimiter: String? = null,
-    /**
-     * The end delimiter regex for the custom pattern.
-     */
+    /** The end delimiter regex for the custom pattern. */
     @JsonProperty("end_delimiter") val endDelimiter: String? = null,
-    /**
-     * List of regexes that the secret must match.
-     */
+    /** List of regexes that the secret must match. */
     @JsonProperty("must_match") val mustMatch: List<String>? = null,
-    /**
-     * List of regexes that the secret must not match.
-     */
+    /** List of regexes that the secret must not match. */
     @JsonProperty("must_not_match") val mustNotMatch: List<String>? = null,
     /**
-     * The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
-     * unintentionally overriding someone else's update.
+     * The version of the entity. This is used to confirm you're updating the current version of the
+     * entity and mitigate unintentionally overriding someone else's update.
      */
-    @JsonProperty("custom_pattern_version") val customPatternVersion: SecretScanningRowVersion? = null,
-    /**
-     * The date and time the custom pattern was created in ISO 8601 format.
-     */
+    @JsonProperty("custom_pattern_version")
+    val customPatternVersion: SecretScanningRowVersion? = null,
+    /** The date and time the custom pattern was created in ISO 8601 format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The date and time the custom pattern was last updated in ISO 8601 format.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** The date and time the custom pattern was last updated in ISO 8601 format. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The state of the custom pattern.
- */
-class SecretScanningCustomPatternStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SecretScanningCustomPatternStateEnum && value == other.value
+/** The state of the custom pattern. */
+class SecretScanningCustomPatternStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SecretScanningCustomPatternStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,135 +63,115 @@ class SecretScanningCustomPatternStateEnum private constructor(
         @JvmField val UNPUBLISHED = SecretScanningCustomPatternStateEnum("unpublished")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecretScanningCustomPatternStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecretScanningCustomPatternStateEnum(value)
     }
 }
 
-/**
- * A custom pattern to create in a bulk operation.
- */
+/** A custom pattern to create in a bulk operation. */
 data class SecretScanningCustomPatternToCreate(
-    /**
-     * The name of the custom pattern.
-     */
+    /** The name of the custom pattern. */
     val name: String,
-    /**
-     * The regular expression of the custom pattern.
-     */
+    /** The regular expression of the custom pattern. */
     val pattern: String,
     /**
-     * The start delimiter regex for the custom pattern. Defaults to `\A|[^0-9A-Za-z]` when not specified.
+     * The start delimiter regex for the custom pattern. Defaults to `\A|[^0-9A-Za-z]` when not
+     * specified.
      */
     @JsonProperty("start_delimiter") val startDelimiter: String? = null,
     /**
-     * The end delimiter regex for the custom pattern. Defaults to `\z|[^0-9A-Za-z]` when not specified.
+     * The end delimiter regex for the custom pattern. Defaults to `\z|[^0-9A-Za-z]` when not
+     * specified.
      */
     @JsonProperty("end_delimiter") val endDelimiter: String? = null,
-    /**
-     * List of regexes that the secret must match.
-     */
+    /** List of regexes that the secret must match. */
     @JsonProperty("must_match") val mustMatch: List<String>? = null,
-    /**
-     * List of regexes that the secret must not match.
-     */
-    @JsonProperty("must_not_match") val mustNotMatch: List<String>? = null
+    /** List of regexes that the secret must not match. */
+    @JsonProperty("must_not_match") val mustNotMatch: List<String>? = null,
 ) : SdkResource()
 
-/**
- * A custom pattern to delete in a bulk operation.
- */
+/** A custom pattern to delete in a bulk operation. */
 data class SecretScanningCustomPatternToDelete(
-    /**
-     * The ID of the custom pattern to delete.
-     */
+    /** The ID of the custom pattern to delete. */
     @JsonProperty("pattern_id") val patternId: Long,
     /**
-     * The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
-     * unintentionally overriding someone else's update.
+     * The version of the entity. This is used to confirm you're updating the current version of the
+     * entity and mitigate unintentionally overriding someone else's update.
      */
-    @JsonProperty("custom_pattern_version") val customPatternVersion: SecretScanningRowVersion? = null,
+    @JsonProperty("custom_pattern_version")
+    val customPatternVersion: SecretScanningRowVersion? = null,
     /**
-     * The fields to send as null, such as `SecretScanningCustomPatternToDelete::customPatternVersion`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `SecretScanningCustomPatternToDelete::customPatternVersion`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<SecretScanningCustomPatternToDelete, Any?>> = emptySet()
+    val clear: Set<KProperty1<SecretScanningCustomPatternToDelete, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Fields to update on a custom pattern. At least one updatable field (`pattern`, `start_delimiter`, `end_delimiter`,
- * `must_match`, or `must_not_match`) must also be provided. Only provided fields will be updated.
+ * Fields to update on a custom pattern. At least one updatable field (`pattern`, `start_delimiter`,
+ * `end_delimiter`, `must_match`, or `must_not_match`) must also be provided. Only provided fields
+ * will be updated.
  */
 data class SecretScanningCustomPatternToUpdate(
     /**
-     * The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
-     * unintentionally overriding someone else's update.
+     * The version of the entity. This is used to confirm you're updating the current version of the
+     * entity and mitigate unintentionally overriding someone else's update.
      */
-    @get:JsonInclude @JsonProperty("custom_pattern_version") val customPatternVersion: SecretScanningRowVersion?,
-    /**
-     * The updated regular expression of the custom pattern.
-     */
+    @get:JsonInclude
+    @JsonProperty("custom_pattern_version")
+    val customPatternVersion: SecretScanningRowVersion?,
+    /** The updated regular expression of the custom pattern. */
     val pattern: String? = null,
-    /**
-     * The updated start delimiter regex for the custom pattern.
-     */
+    /** The updated start delimiter regex for the custom pattern. */
     @JsonProperty("start_delimiter") val startDelimiter: String? = null,
-    /**
-     * The updated end delimiter regex for the custom pattern.
-     */
+    /** The updated end delimiter regex for the custom pattern. */
     @JsonProperty("end_delimiter") val endDelimiter: String? = null,
-    /**
-     * Updated list of regexes that the secret must match.
-     */
+    /** Updated list of regexes that the secret must match. */
     @JsonProperty("must_match") val mustMatch: List<String>? = null,
-    /**
-     * Updated list of regexes that the secret must not match.
-     */
-    @JsonProperty("must_not_match") val mustNotMatch: List<String>? = null
+    /** Updated list of regexes that the secret must not match. */
+    @JsonProperty("must_not_match") val mustNotMatch: List<String>? = null,
 ) : SdkResource()
 
-/**
- * A validation error for a custom pattern in a batch operation.
- */
+/** A validation error for a custom pattern in a batch operation. */
 data class SecretScanningCustomPatternValidationError(
-    /**
-     * A machine-readable code describing the error.
-     */
+    /** A machine-readable code describing the error. */
     val code: SecretScanningCustomPatternValidationErrorCodeEnum? = null,
-    /**
-     * A human-readable description of the error.
-     */
-    val message: String? = null
+    /** A human-readable description of the error. */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * A machine-readable code describing the error.
- */
-class SecretScanningCustomPatternValidationErrorCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** A machine-readable code describing the error. */
+class SecretScanningCustomPatternValidationErrorCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecretScanningCustomPatternValidationErrorCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val INVALID = SecretScanningCustomPatternValidationErrorCodeEnum("invalid")
-        @JvmField val UNPROCESSABLE = SecretScanningCustomPatternValidationErrorCodeEnum("unprocessable")
-        @JvmField val START_DELIMITER = SecretScanningCustomPatternValidationErrorCodeEnum("start_delimiter")
-        @JvmField val END_DELIMITER = SecretScanningCustomPatternValidationErrorCodeEnum("end_delimiter")
+        @JvmField
+        val UNPROCESSABLE = SecretScanningCustomPatternValidationErrorCodeEnum("unprocessable")
+        @JvmField
+        val START_DELIMITER = SecretScanningCustomPatternValidationErrorCodeEnum("start_delimiter")
+        @JvmField
+        val END_DELIMITER = SecretScanningCustomPatternValidationErrorCodeEnum("end_delimiter")
         @JvmField val NAME = SecretScanningCustomPatternValidationErrorCodeEnum("name")
         @JvmField val MUST_MATCH = SecretScanningCustomPatternValidationErrorCodeEnum("must_match")
-        @JvmField val MUST_NOT_MATCH = SecretScanningCustomPatternValidationErrorCodeEnum("must_not_match")
+        @JvmField
+        val MUST_NOT_MATCH = SecretScanningCustomPatternValidationErrorCodeEnum("must_not_match")
         @JvmField
         val CUSTOM_PATTERN_VERSION_MISMATCH =
             SecretScanningCustomPatternValidationErrorCodeEnum("custom_pattern_version_mismatch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecretScanningCustomPatternValidationErrorCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecretScanningCustomPatternValidationErrorCodeEnum(value)
     }
 }

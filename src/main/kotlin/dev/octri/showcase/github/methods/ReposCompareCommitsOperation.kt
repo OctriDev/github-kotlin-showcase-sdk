@@ -19,25 +19,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposCompareCommitsOperation {
     /**
-     * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-     * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-     * repository network, including fork branches. For more information about how to view a repository's network, see
-     * "Understanding connections between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
-     * command, but it returns commits in a…
+     * Compares two commits against one another. You can compare refs (branches or tags) and commit
+     * SHAs in the same repository, or you can compare refs and commit SHAs that exist in different
+     * repositories within the same repository network, including fork branches. For more
+     * information about how to view a repository's network, see "Understanding connections between
+     * repositories." This endpoint is equivalent to running the `git log BASE..HEAD` command, but
+     * it returns commits in a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param basehead The base branch and head branch to compare. This parameter
-     *   expects the format `BASE...HEAD`. Both must be branch names in `repo`. To
-     *   compare with a branch that exists in a different repository in the same
-     *   network as `repo`, the `basehead` parameter expects the format
-     *   `USERNAME:BASE...USERNAME:HEAD`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param basehead The base branch and head branch to compare. This parameter expects the format
+     *   `BASE...HEAD`. Both must be branch names in `repo`. To compare with a branch that exists in
+     *   a different repository in the same network as `repo`, the `basehead` parameter expects the
+     *   format `USERNAME:BASE...USERNAME:HEAD`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposCompareCommits(
         clientConfig: ClientConfig,
@@ -46,12 +45,24 @@ internal object ReposCompareCommitsOperation {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComparison {
-        return reposCompareCommitsWithRawResponse(clientConfig, owner, repo, basehead, page, perPage, options).data
+        return reposCompareCommitsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                basehead,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [reposCompareCommits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCompareCommits], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposCompareCommitsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -59,7 +70,7 @@ internal object ReposCompareCommitsOperation {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommitComparison> {
         return SdkClient.request<CommitComparison>(
             SdkClient.RequestSpec(
@@ -68,39 +79,43 @@ internal object ReposCompareCommitsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/compare" +
                     "/${SdkClient.encodePathSegment(basehead, name = "basehead")}",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "reposCompareCommits",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-     * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-     * repository network, including fork branches. For more information about how to view a repository's network, see
-     * "Understanding connections between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
-     * command, but it returns commits in a…
+     * Compares two commits against one another. You can compare refs (branches or tags) and commit
+     * SHAs in the same repository, or you can compare refs and commit SHAs that exist in different
+     * repositories within the same repository network, including fork branches. For more
+     * information about how to view a repository's network, see "Understanding connections between
+     * repositories." This endpoint is equivalent to running the `git log BASE..HEAD` command, but
+     * it returns commits in a…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param basehead The base branch and head branch to compare. This parameter
-     *   expects the format `BASE...HEAD`. Both must be branch names in `repo`. To
-     *   compare with a branch that exists in a different repository in the same
-     *   network as `repo`, the `basehead` parameter expects the format
-     *   `USERNAME:BASE...USERNAME:HEAD`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param basehead The base branch and head branch to compare. This parameter expects the format
+     *   `BASE...HEAD`. Both must be branch names in `repo`. To compare with a branch that exists in
+     *   a different repository in the same network as `repo`, the `basehead` parameter expects the
+     *   format `USERNAME:BASE...USERNAME:HEAD`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposCompareCommitsPaginated(
         clientConfig: ClientConfig,
@@ -109,9 +124,11 @@ internal object ReposCompareCommitsOperation {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> =
-        sdkItems(reposCompareCommitsPages(clientConfig, owner, repo, basehead, page, perPage, options))
+        sdkItems(
+            reposCompareCommitsPages(clientConfig, owner, repo, basehead, page, perPage, options)
+        )
 
     /** The pages of [reposCompareCommitsPaginated], each with the answer it came in. */
     fun reposCompareCommitsPages(
@@ -121,13 +138,15 @@ internal object ReposCompareCommitsOperation {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<CommitComparison, Commit>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = reposCompareCommits(clientConfig, owner, repo, basehead, count, perPage, options)
-        val found = answer.commits.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<CommitComparison, Commit>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                reposCompareCommits(clientConfig, owner, repo, basehead, count, perPage, options)
+            val found = answer.commits.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

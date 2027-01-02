@@ -20,16 +20,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListSelfHostedRunnerGroupsForOrgOperation {
     /**
-     * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all self-hosted runner groups configured in an organization and inherited from an
+     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param visibleToRepository Only return runner groups that are allowed to be
-     *   used by this repository.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param visibleToRepository Only return runner groups that are allowed to be used by this
+     *   repository.
      */
     suspend fun actionsListSelfHostedRunnerGroupsForOrg(
         clientConfig: ClientConfig,
@@ -37,21 +38,22 @@ internal object ActionsListSelfHostedRunnerGroupsForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse {
         return actionsListSelfHostedRunnerGroupsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            visibleToRepository,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                visibleToRepository,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelfHostedRunnerGroupsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListSelfHostedRunnerGroupsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListSelfHostedRunnerGroupsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,35 +61,37 @@ internal object ActionsListSelfHostedRunnerGroupsForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse> {
         return SdkClient.request<Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runner-groups",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "visible_to_repository" to
-                            SdkClient.queryValue(visibleToRepository)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "visible_to_repository" to SdkClient.queryValue(visibleToRepository),
+                    ),
                 operationId = "actionsListSelfHostedRunnerGroupsForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all self-hosted runner groups configured in an organization and inherited from an
+     * enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param visibleToRepository Only return runner groups that are allowed to be
-     *   used by this repository.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param visibleToRepository Only return runner groups that are allowed to be used by this
+     *   repository.
      */
     fun actionsListSelfHostedRunnerGroupsForOrgPaginated(
         clientConfig: ClientConfig,
@@ -95,60 +99,67 @@ internal object ActionsListSelfHostedRunnerGroupsForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RunnerGroupsOrg> =
         sdkItems(
-            actionsListSelfHostedRunnerGroupsForOrgPages(clientConfig, org, perPage, page, visibleToRepository, options)
+            actionsListSelfHostedRunnerGroupsForOrgPages(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                visibleToRepository,
+                options,
+            )
         )
 
-    /** The pages of [actionsListSelfHostedRunnerGroupsForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelfHostedRunnerGroupsForOrgPaginated], each with the answer it came
+     * in.
+     */
     fun actionsListSelfHostedRunnerGroupsForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         visibleToRepository: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnerGroupsForOrgResponse, RunnerGroupsOrg>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelfHostedRunnerGroupsForOrg(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            visibleToRepository,
-            options
-        )
-        val found = answer.runnerGroups.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListSelfHostedRunnerGroupsForOrg(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    visibleToRepository,
+                    options,
+                )
+            val found = answer.runnerGroups.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateSelfHostedRunnerGroupForOrgOperation {
     /**
-     * Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Creates a new self-hosted runner group for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name Name of the runner group.
-     * @param visibility Visibility of a runner group. You can select all
-     *   repositories, select individual repositories, or limit access to private
-     *   repositories.
-     * @param selectedRepositoryIds List of repository IDs that can access the runner
-     *   group.
+     * @param visibility Visibility of a runner group. You can select all repositories, select
+     *   individual repositories, or limit access to private repositories.
+     * @param selectedRepositoryIds List of repository IDs that can access the runner group.
      * @param runners List of runner IDs to add to the runner group.
-     * @param allowsPublicRepositories Whether the runner group can be used by
-     *   `public` repositories.
-     * @param restrictedToWorkflows If `true`, the runner group will be restricted to
-     *   running only the workflows specified in the `selected_workflows` array.
-     * @param selectedWorkflows List of workflows the runner group should be allowed
-     *   to run. This setting will be ignored unless `restricted_to_workflows` is set
-     *   to `true`.
-     * @param networkConfigurationId The identifier of a hosted compute network
-     *   configuration.
+     * @param allowsPublicRepositories Whether the runner group can be used by `public`
+     *   repositories.
+     * @param restrictedToWorkflows If `true`, the runner group will be restricted to running only
+     *   the workflows specified in the `selected_workflows` array.
+     * @param selectedWorkflows List of workflows the runner group should be allowed to run. This
+     *   setting will be ignored unless `restricted_to_workflows` is set to `true`.
+     * @param networkConfigurationId The identifier of a hosted compute network configuration.
      */
     suspend fun actionsCreateSelfHostedRunnerGroupForOrg(
         clientConfig: ClientConfig,
@@ -161,26 +172,27 @@ internal object ActionsCreateSelfHostedRunnerGroupForOrgOperation {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
         return actionsCreateSelfHostedRunnerGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            visibility,
-            selectedRepositoryIds,
-            runners,
-            allowsPublicRepositories,
-            restrictedToWorkflows,
-            selectedWorkflows,
-            networkConfigurationId,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                visibility,
+                selectedRepositoryIds,
+                runners,
+                allowsPublicRepositories,
+                restrictedToWorkflows,
+                selectedWorkflows,
+                networkConfigurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsCreateSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsCreateSelfHostedRunnerGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -193,26 +205,27 @@ internal object ActionsCreateSelfHostedRunnerGroupForOrgOperation {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunnerGroupsOrg> {
         return SdkClient.request<RunnerGroupsOrg>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runner-groups",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "visibility" to SdkClient.omitIfNull(visibility),
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds),
-                            "runners" to SdkClient.omitIfNull(runners),
-                            "allows_public_repositories" to
-                            SdkClient.omitIfNull(allowsPublicRepositories), "restricted_to_workflows" to
-                            SdkClient.omitIfNull(restrictedToWorkflows), "selected_workflows" to
-                            SdkClient.omitIfNull(selectedWorkflows), "network_configuration_id" to
-                            SdkClient.omitIfNull(networkConfigurationId)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                        "runners" to SdkClient.omitIfNull(runners),
+                        "allows_public_repositories" to
+                            SdkClient.omitIfNull(allowsPublicRepositories),
+                        "restricted_to_workflows" to SdkClient.omitIfNull(restrictedToWorkflows),
+                        "selected_workflows" to SdkClient.omitIfNull(selectedWorkflows),
+                        "network_configuration_id" to SdkClient.omitIfNull(networkConfigurationId),
+                    ),
                 operationId = "actionsCreateSelfHostedRunnerGroupForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -220,8 +233,8 @@ internal object ActionsCreateSelfHostedRunnerGroupForOrgOperation {
 
 internal object ActionsGetSelfHostedRunnerGroupForOrgOperation {
     /**
-     * Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -230,20 +243,26 @@ internal object ActionsGetSelfHostedRunnerGroupForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
-        return actionsGetSelfHostedRunnerGroupForOrgWithRawResponse(clientConfig, org, runnerGroupId, options).data
+        return actionsGetSelfHostedRunnerGroupForOrgWithRawResponse(
+                clientConfig,
+                org,
+                runnerGroupId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetSelfHostedRunnerGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunnerGroupsOrg> {
         return SdkClient.request<RunnerGroupsOrg>(
             SdkClient.RequestSpec(
@@ -252,7 +271,7 @@ internal object ActionsGetSelfHostedRunnerGroupForOrgOperation {
                     "/${SdkClient.encodePathSegment(runnerGroupId, name = "runner_group_id")}",
                 config = clientConfig,
                 operationId = "actionsGetSelfHostedRunnerGroupForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -260,23 +279,22 @@ internal object ActionsGetSelfHostedRunnerGroupForOrgOperation {
 
 internal object ActionsUpdateSelfHostedRunnerGroupForOrgOperation {
     /**
-     * Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
      * @param name Name of the runner group.
-     * @param visibility Visibility of a runner group. You can select all
-     *   repositories, select individual repositories, or all private repositories.
-     * @param allowsPublicRepositories Whether the runner group can be used by
-     *   `public` repositories.
-     * @param restrictedToWorkflows If `true`, the runner group will be restricted to
-     *   running only the workflows specified in the `selected_workflows` array.
-     * @param selectedWorkflows List of workflows the runner group should be allowed
-     *   to run. This setting will be ignored unless `restricted_to_workflows` is set
-     *   to `true`.
-     * @param networkConfigurationId The identifier of a hosted compute network
-     *   configuration.
+     * @param visibility Visibility of a runner group. You can select all repositories, select
+     *   individual repositories, or all private repositories.
+     * @param allowsPublicRepositories Whether the runner group can be used by `public`
+     *   repositories.
+     * @param restrictedToWorkflows If `true`, the runner group will be restricted to running only
+     *   the workflows specified in the `selected_workflows` array.
+     * @param selectedWorkflows List of workflows the runner group should be allowed to run. This
+     *   setting will be ignored unless `restricted_to_workflows` is set to `true`.
+     * @param networkConfigurationId The identifier of a hosted compute network configuration.
      */
     suspend fun actionsUpdateSelfHostedRunnerGroupForOrg(
         clientConfig: ClientConfig,
@@ -288,25 +306,26 @@ internal object ActionsUpdateSelfHostedRunnerGroupForOrgOperation {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunnerGroupsOrg {
         return actionsUpdateSelfHostedRunnerGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            name,
-            visibility,
-            allowsPublicRepositories,
-            restrictedToWorkflows,
-            selectedWorkflows,
-            networkConfigurationId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                name,
+                visibility,
+                allowsPublicRepositories,
+                restrictedToWorkflows,
+                selectedWorkflows,
+                networkConfigurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsUpdateSelfHostedRunnerGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsUpdateSelfHostedRunnerGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -318,7 +337,7 @@ internal object ActionsUpdateSelfHostedRunnerGroupForOrgOperation {
         restrictedToWorkflows: Boolean? = null,
         selectedWorkflows: List<String>? = null,
         networkConfigurationId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunnerGroupsOrg> {
         return SdkClient.request<RunnerGroupsOrg>(
             SdkClient.RequestSpec(
@@ -326,16 +345,18 @@ internal object ActionsUpdateSelfHostedRunnerGroupForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runner-groups" +
                     "/${SdkClient.encodePathSegment(runnerGroupId, name = "runner_group_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "visibility" to SdkClient.omitIfNull(visibility),
-                    "allows_public_repositories" to
-                            SdkClient.omitIfNull(allowsPublicRepositories), "restricted_to_workflows" to
-                            SdkClient.omitIfNull(restrictedToWorkflows), "selected_workflows" to
-                            SdkClient.omitIfNull(selectedWorkflows), "network_configuration_id" to
-                            SdkClient.omitIfNull(networkConfigurationId)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                        "allows_public_repositories" to
+                            SdkClient.omitIfNull(allowsPublicRepositories),
+                        "restricted_to_workflows" to SdkClient.omitIfNull(restrictedToWorkflows),
+                        "selected_workflows" to SdkClient.omitIfNull(selectedWorkflows),
+                        "network_configuration_id" to SdkClient.omitIfNull(networkConfigurationId),
+                    ),
                 operationId = "actionsUpdateSelfHostedRunnerGroupForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -343,8 +364,8 @@ internal object ActionsUpdateSelfHostedRunnerGroupForOrgOperation {
 
 internal object ActionsDeleteSelfHostedRunnerGroupFromOrgOperation {
     /**
-     * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Deletes a self-hosted runner group for an organization. OAuth tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -353,20 +374,26 @@ internal object ActionsDeleteSelfHostedRunnerGroupFromOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteSelfHostedRunnerGroupFromOrgWithRawResponse(clientConfig, org, runnerGroupId, options).data
+        return actionsDeleteSelfHostedRunnerGroupFromOrgWithRawResponse(
+                clientConfig,
+                org,
+                runnerGroupId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteSelfHostedRunnerGroupFromOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsDeleteSelfHostedRunnerGroupFromOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsDeleteSelfHostedRunnerGroupFromOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -376,7 +403,7 @@ internal object ActionsDeleteSelfHostedRunnerGroupFromOrgOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteSelfHostedRunnerGroupFromOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -384,15 +411,15 @@ internal object ActionsDeleteSelfHostedRunnerGroupFromOrgOperation {
 
 internal object ActionsListGithubHostedRunnersInGroupForOrgOperation {
     /**
-     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListGithubHostedRunnersInGroupForOrg(
         clientConfig: ClientConfig,
@@ -400,21 +427,22 @@ internal object ActionsListGithubHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse {
         return actionsListGithubHostedRunnersInGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListGithubHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsListGithubHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListGithubHostedRunnersInGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -422,7 +450,7 @@ internal object ActionsListGithubHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse> {
         return SdkClient.request<Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse>(
             SdkClient.RequestSpec(
@@ -431,23 +459,27 @@ internal object ActionsListGithubHostedRunnersInGroupForOrgOperation {
                     "/${SdkClient.encodePathSegment(runnerGroupId, name = "runner_group_id")}" +
                     "/hosted-runners",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListGithubHostedRunnersInGroupForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListGithubHostedRunnersInGroupForOrgPaginated(
         clientConfig: ClientConfig,
@@ -455,49 +487,63 @@ internal object ActionsListGithubHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsHostedRunner> =
         sdkItems(
-            actionsListGithubHostedRunnersInGroupForOrgPages(clientConfig, org, runnerGroupId, perPage, page, options)
+            actionsListGithubHostedRunnersInGroupForOrgPages(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [actionsListGithubHostedRunnersInGroupForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListGithubHostedRunnersInGroupForOrgPaginated], each with the answer it
+     * came in.
+     */
     fun actionsListGithubHostedRunnersInGroupForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse, ActionsHostedRunner>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<Actions.ActionsListGithubHostedRunnersInGroupForOrgResponse, ActionsHostedRunner>
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListGithubHostedRunnersInGroupForOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.runners.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListGithubHostedRunnersInGroupForOrg(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.runners.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
     /**
-     * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the repositories with access to a self-hosted runner group configured in an
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
         clientConfig: ClientConfig,
@@ -505,21 +551,22 @@ internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
         return actionsListRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsListRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsListRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -527,7 +574,7 @@ internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse> {
         return SdkClient.request<Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>(
             SdkClient.RequestSpec(
@@ -536,23 +583,28 @@ internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
                     "/${SdkClient.encodePathSegment(runnerGroupId, name = "runner_group_id")}" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "actionsListRepoAccessToSelfHostedRunnerGroupInOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the repositories with access to a self-hosted runner group configured in an
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated(
         clientConfig: ClientConfig,
@@ -560,7 +612,7 @@ internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
         sdkItems(
             actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
@@ -569,72 +621,82 @@ internal object ActionsListRepoAccessToSelfHostedRunnerGroupInOrgOperation {
                 runnerGroupId,
                 page,
                 perPage,
-                options
+                options,
             )
         )
 
-    /** The pages of [actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated], each with the
+     * answer it came in.
+     */
     fun actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse, MinimalRepository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Actions.ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse,
+            MinimalRepository,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            count,
-            perPage,
-            options
-        )
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgOperation {
     /**
-     * Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of repositories that have access to a self-hosted runner group configured
+     * in an organization. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param selectedRepositoryIds List of repository IDs that can access the runner
-     *   group.
+     * @param selectedRepositoryIds List of repository IDs that can access the runner group.
      */
     suspend fun actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -646,7 +708,7 @@ internal object ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgOperation {
                 body = SdkClient.bodyMap("selected_repository_ids" to selectedRepositoryIds),
                 operationId = "actionsSetRepoAccessToSelfHostedRunnerGroupInOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -654,9 +716,10 @@ internal object ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgOperation {
 
 internal object ActionsAddRepoAccessToSelfHostedRunnerGroupInOrgOperation {
     /**
-     * Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must
-     * have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
-     * organization." OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to the list of repositories that can access a self-hosted runner group. The
+     * runner group must have `visibility` set to `selected`. For more information, see "Create a
+     * self-hosted runner group for an organization." OAuth tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -667,27 +730,28 @@ internal object ActionsAddRepoAccessToSelfHostedRunnerGroupInOrgOperation {
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsAddRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsAddRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsAddRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -699,7 +763,7 @@ internal object ActionsAddRepoAccessToSelfHostedRunnerGroupInOrgOperation {
                 config = clientConfig,
                 operationId = "actionsAddRepoAccessToSelfHostedRunnerGroupInOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -707,10 +771,10 @@ internal object ActionsAddRepoAccessToSelfHostedRunnerGroupInOrgOperation {
 
 internal object ActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgOperation {
     /**
-     * Removes a repository from the list of selected repositories that can access a self-hosted runner group. The
-     * runner group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner
-     * group for an organization." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint.
+     * Removes a repository from the list of selected repositories that can access a self-hosted
+     * runner group. The runner group must have `visibility` set to `selected`. For more
+     * information, see "Create a self-hosted runner group for an organization." OAuth app tokens
+     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -721,27 +785,28 @@ internal object ActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgOperation {
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -753,7 +818,7 @@ internal object ActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -761,15 +826,15 @@ internal object ActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgOperation {
 
 internal object ActionsListSelfHostedRunnersInGroupForOrgOperation {
     /**
-     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelfHostedRunnersInGroupForOrg(
         clientConfig: ClientConfig,
@@ -777,21 +842,22 @@ internal object ActionsListSelfHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse {
         return actionsListSelfHostedRunnersInGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelfHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsListSelfHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListSelfHostedRunnersInGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -799,7 +865,7 @@ internal object ActionsListSelfHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse> {
         return SdkClient.request<Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse>(
             SdkClient.RequestSpec(
@@ -807,23 +873,27 @@ internal object ActionsListSelfHostedRunnersInGroupForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runner-groups" +
                     "/${SdkClient.encodePathSegment(runnerGroupId, name = "runner_group_id")}/runners",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListSelfHostedRunnersInGroupForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists self-hosted runners that are in a specific organization group. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelfHostedRunnersInGroupForOrgPaginated(
         clientConfig: ClientConfig,
@@ -831,41 +901,54 @@ internal object ActionsListSelfHostedRunnersInGroupForOrgOperation {
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> =
         sdkItems(
-            actionsListSelfHostedRunnersInGroupForOrgPages(clientConfig, org, runnerGroupId, perPage, page, options)
+            actionsListSelfHostedRunnersInGroupForOrgPages(
+                clientConfig,
+                org,
+                runnerGroupId,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [actionsListSelfHostedRunnersInGroupForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelfHostedRunnersInGroupForOrgPaginated], each with the answer it
+     * came in.
+     */
     fun actionsListSelfHostedRunnersInGroupForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse, Runner>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelfHostedRunnersInGroupForOrg(
-            clientConfig,
-            org,
-            runnerGroupId,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.runners.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersInGroupForOrgResponse, Runner>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListSelfHostedRunnersInGroupForOrg(
+                    clientConfig,
+                    org,
+                    runnerGroupId,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.runners.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetSelfHostedRunnersInGroupForOrgOperation {
     /**
-     * Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces the list of self-hosted runners that are part of an organization runner group. OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -876,27 +959,28 @@ internal object ActionsSetSelfHostedRunnersInGroupForOrgOperation {
         org: String,
         runnerGroupId: Long,
         runners: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelfHostedRunnersInGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            runners,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                runners,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelfHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsSetSelfHostedRunnersInGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsSetSelfHostedRunnersInGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         runners: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -907,7 +991,7 @@ internal object ActionsSetSelfHostedRunnersInGroupForOrgOperation {
                 body = SdkClient.bodyMap("runners" to runners),
                 operationId = "actionsSetSelfHostedRunnersInGroupForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -915,8 +999,8 @@ internal object ActionsSetSelfHostedRunnersInGroupForOrgOperation {
 
 internal object ActionsAddSelfHostedRunnerToGroupForOrgOperation {
     /**
-     * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -927,27 +1011,28 @@ internal object ActionsAddSelfHostedRunnerToGroupForOrgOperation {
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsAddSelfHostedRunnerToGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            runnerId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddSelfHostedRunnerToGroupForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsAddSelfHostedRunnerToGroupForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsAddSelfHostedRunnerToGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -958,7 +1043,7 @@ internal object ActionsAddSelfHostedRunnerToGroupForOrgOperation {
                 config = clientConfig,
                 operationId = "actionsAddSelfHostedRunnerToGroupForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -966,9 +1051,9 @@ internal object ActionsAddSelfHostedRunnerToGroupForOrgOperation {
 
 internal object ActionsRemoveSelfHostedRunnerFromGroupForOrgOperation {
     /**
-     * Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the
-     * default group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Removes a self-hosted runner from a group configured in an organization. The runner is then
+     * returned to the default group. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerGroupId Unique identifier of the self-hosted runner group.
@@ -979,27 +1064,28 @@ internal object ActionsRemoveSelfHostedRunnerFromGroupForOrgOperation {
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsRemoveSelfHostedRunnerFromGroupForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerGroupId,
-            runnerId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerGroupId,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveSelfHostedRunnerFromGroupForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsRemoveSelfHostedRunnerFromGroupForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsRemoveSelfHostedRunnerFromGroupForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerGroupId: Long,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1010,7 +1096,7 @@ internal object ActionsRemoveSelfHostedRunnerFromGroupForOrgOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveSelfHostedRunnerFromGroupForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

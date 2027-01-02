@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import java.time.OffsetDateTime
 
 @JsonDeserialize(
-    using = WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt.Deserializer::class
+    using =
+        WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
+            .Deserializer::class
 )
 sealed interface WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt>() {
+    class Deserializer :
+        JsonDeserializer<
+            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,24 +32,35 @@ sealed interface WebhookPullRequestReviewRequestedWithRequestedReviewerPullReque
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class DateTimeValue(
-        @get:JsonValue val value: OffsetDateTime
-    ) : WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) :
+        WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt
 
     companion object {
-        fun of(value: Long): WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt =
+        fun of(
+            value: Long
+        ): WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt =
             LongValue(value)
-        fun of(value: OffsetDateTime): WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt =
+
+        fun of(
+            value: OffsetDateTime
+        ): WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt =
             DateTimeValue(value)
     }
 }

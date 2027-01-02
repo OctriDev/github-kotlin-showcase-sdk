@@ -24,9 +24,9 @@ import kotlinx.coroutines.flow.Flow
 
 object Migrations {
     /**
-     * Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
-     * (which cannot be started using the REST API).
-     * A list of `repositories` is only returned for export migrations.
+     * Lists the most recent migrations, including both exports (which can be started through the
+     * REST API) and imports (which cannot be started using the REST API). A list of `repositories`
+     * is only returned for export migrations.
      */
     suspend fun migrationsListForOrg(
         clientConfig: ClientConfig,
@@ -34,7 +34,7 @@ object Migrations {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Migration> =
         dev.octri.showcase.github.methods.MigrationsListForOrgOperation.migrationsListForOrg(
             clientConfig,
@@ -46,9 +46,9 @@ object Migrations {
         )
 
     /**
-     * Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
-     * (which cannot be started using the REST API).
-     * A list of `repositories` is only returned for export migrations.
+     * Lists the most recent migrations, including both exports (which can be started through the
+     * REST API) and imports (which cannot be started using the REST API). A list of `repositories`
+     * is only returned for export migrations.
      */
     suspend fun migrationsListForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,21 +56,22 @@ object Migrations {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Migration>> =
-        dev.octri.showcase.github.methods.MigrationsListForOrgOperation.migrationsListForOrgWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForOrgOperation
+            .migrationsListForOrgWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the most recent migrations, including both exports (which can be started
-     * through the REST API) and imports (which cannot be started using the REST API).
-     * A list of `repositories` is only returned for export migrations.
+     * Iterates through all pages: Lists the most recent migrations, including both exports (which
+     * can be started through the REST API) and imports (which cannot be started using the REST
+     * API). A list of `repositories` is only returned for export migrations.
      */
     fun migrationsListForOrgPaginated(
         clientConfig: ClientConfig,
@@ -78,21 +79,22 @@ object Migrations {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Migration> =
-        dev.octri.showcase.github.methods.MigrationsListForOrgOperation.migrationsListForOrgPaginated(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForOrgOperation
+            .migrationsListForOrgPaginated(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
-     * (which cannot be started using the REST API).
-     * A list of `repositories` is only returned for export migrations.
+     * Lists the most recent migrations, including both exports (which can be started through the
+     * REST API) and imports (which cannot be started using the REST API). A list of `repositories`
+     * is only returned for export migrations.
      */
     fun migrationsListForOrgPages(
         clientConfig: ClientConfig,
@@ -100,7 +102,7 @@ object Migrations {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Migration>, Migration>> =
         dev.octri.showcase.github.methods.MigrationsListForOrgOperation.migrationsListForOrgPages(
             clientConfig,
@@ -112,10 +114,10 @@ object Migrations {
         )
 
     /**
-     * Starts an organization migration to generate a migration archive. Supply `repositories` to select the
-     * repositories to include; the other boolean options default to false when omitted. Set `org_metadata_only` to true
-     * and provide an empty `repositories` list to include only organization metadata; a 201 response returns the
-     * migration record.
+     * Starts an organization migration to generate a migration archive. Supply `repositories` to
+     * select the repositories to include; the other boolean options default to false when omitted.
+     * Set `org_metadata_only` to true and provide an empty `repositories` list to include only
+     * organization metadata; a 201 response returns the migration record.
      */
     suspend fun migrationsStartForOrg(
         clientConfig: ClientConfig,
@@ -129,7 +131,7 @@ object Migrations {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForOrgExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration =
         dev.octri.showcase.github.methods.MigrationsStartForOrgOperation.migrationsStartForOrg(
             clientConfig,
@@ -147,10 +149,10 @@ object Migrations {
         )
 
     /**
-     * Starts an organization migration to generate a migration archive. Supply `repositories` to select the
-     * repositories to include; the other boolean options default to false when omitted. Set `org_metadata_only` to true
-     * and provide an empty `repositories` list to include only organization metadata; a 201 response returns the
-     * migration record.
+     * Starts an organization migration to generate a migration archive. Supply `repositories` to
+     * select the repositories to include; the other boolean options default to false when omitted.
+     * Set `org_metadata_only` to true and provide an empty `repositories` list to include only
+     * organization metadata; a 201 response returns the migration record.
      */
     suspend fun migrationsStartForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -164,310 +166,323 @@ object Migrations {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForOrgExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> =
-        dev.octri.showcase.github.methods.MigrationsStartForOrgOperation.migrationsStartForOrgWithRawResponse(
-            clientConfig,
-            org,
-            repositories,
-            lockRepositories,
-            excludeMetadata,
-            excludeGitData,
-            excludeAttachments,
-            excludeReleases,
-            excludeOwnerProjects,
-            orgMetadataOnly,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsStartForOrgOperation
+            .migrationsStartForOrgWithRawResponse(
+                clientConfig,
+                org,
+                repositories,
+                lockRepositories,
+                excludeMetadata,
+                excludeGitData,
+                excludeAttachments,
+                excludeReleases,
+                excludeOwnerProjects,
+                orgMetadataOnly,
+                exclude,
+                options,
+            )
 
     /**
-     * Fetches the status of a migration.
-     * The `state` of a migration can be one of the following values:
-     * *  `pending`, which means the migration hasn't started yet.
-     * *  `exporting`, which means the migration is in progress.
-     * *  `exported`, which means the migration finished successfully.
-     * *  `failed`, which means the migration failed.
+     * Fetches the status of a migration. The `state` of a migration can be one of the following
+     * values:
+     * * `pending`, which means the migration hasn't started yet.
+     * * `exporting`, which means the migration is in progress.
+     * * `exported`, which means the migration finished successfully.
+     * * `failed`, which means the migration failed.
      */
     suspend fun migrationsGetStatusForOrg(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         exclude: List<MigrationsGetStatusForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration =
-        dev.octri.showcase.github.methods.MigrationsGetStatusForOrgOperation.migrationsGetStatusForOrg(
-            clientConfig,
-            org,
-            migrationId,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetStatusForOrgOperation
+            .migrationsGetStatusForOrg(
+                clientConfig,
+                org,
+                migrationId,
+                exclude,
+                options,
+            )
 
     /**
-     * Fetches the status of a migration.
-     * The `state` of a migration can be one of the following values:
-     * *  `pending`, which means the migration hasn't started yet.
-     * *  `exporting`, which means the migration is in progress.
-     * *  `exported`, which means the migration finished successfully.
-     * *  `failed`, which means the migration failed.
+     * Fetches the status of a migration. The `state` of a migration can be one of the following
+     * values:
+     * * `pending`, which means the migration hasn't started yet.
+     * * `exporting`, which means the migration is in progress.
+     * * `exported`, which means the migration finished successfully.
+     * * `failed`, which means the migration failed.
      */
     suspend fun migrationsGetStatusForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         exclude: List<MigrationsGetStatusForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> =
-        dev.octri.showcase.github.methods.MigrationsGetStatusForOrgOperation.migrationsGetStatusForOrgWithRawResponse(
-            clientConfig,
-            org,
-            migrationId,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetStatusForOrgOperation
+            .migrationsGetStatusForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                exclude,
+                options,
+            )
 
     /**
-     * Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
-     * `migration_id`; the response redirects to the archive URL.
+     * Retrieves the download URL for an organization's migration archive. Identify the migration
+     * with `org` and `migration_id`; the response redirects to the archive URL.
      */
     suspend fun migrationsDownloadArchiveForOrg(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.github.methods.MigrationsDownloadArchiveForOrgOperation.migrationsDownloadArchiveForOrg(
-            clientConfig,
-            org,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDownloadArchiveForOrgOperation
+            .migrationsDownloadArchiveForOrg(
+                clientConfig,
+                org,
+                migrationId,
+                options,
+            )
 
     /**
-     * Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
-     * `migration_id`; the response redirects to the archive URL.
+     * Retrieves the download URL for an organization's migration archive. Identify the migration
+     * with `org` and `migration_id`; the response redirects to the archive URL.
      */
     suspend fun migrationsDownloadArchiveForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.github.methods.MigrationsDownloadArchiveForOrgOperation.migrationsDownloadArchiveForOrgWithRawResponse(
-            clientConfig,
-            org,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDownloadArchiveForOrgOperation
+            .migrationsDownloadArchiveForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                options,
+            )
 
     /**
-     * Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
+     * Deletes a previous migration archive. Migration archives are automatically deleted after
+     * seven days.
      */
     suspend fun migrationsDeleteArchiveForOrg(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForOrgOperation.migrationsDeleteArchiveForOrg(
-            clientConfig,
-            org,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForOrgOperation
+            .migrationsDeleteArchiveForOrg(
+                clientConfig,
+                org,
+                migrationId,
+                options,
+            )
 
     /**
-     * Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
+     * Deletes a previous migration archive. Migration archives are automatically deleted after
+     * seven days.
      */
     suspend fun migrationsDeleteArchiveForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForOrgOperation.migrationsDeleteArchiveForOrgWithRawResponse(
-            clientConfig,
-            org,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForOrgOperation
+            .migrationsDeleteArchiveForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                options,
+            )
 
     /**
-     * Unlocks a repository that was locked for migration. You should unlock each migrated repository and [delete
-     * them](https://docs.github.com/rest/repos/repos#delete-a-repository) when the migration is complete and you no
-     * longer need the source data.
+     * Unlocks a repository that was locked for migration. You should unlock each migrated
+     * repository and [delete them](https://docs.github.com/rest/repos/repos#delete-a-repository)
+     * when the migration is complete and you no longer need the source data.
      */
     suspend fun migrationsUnlockRepoForOrg(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.MigrationsUnlockRepoForOrgOperation.migrationsUnlockRepoForOrg(
-            clientConfig,
-            org,
-            migrationId,
-            repoName,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsUnlockRepoForOrgOperation
+            .migrationsUnlockRepoForOrg(
+                clientConfig,
+                org,
+                migrationId,
+                repoName,
+                options,
+            )
 
     /**
-     * Unlocks a repository that was locked for migration. You should unlock each migrated repository and [delete
-     * them](https://docs.github.com/rest/repos/repos#delete-a-repository) when the migration is complete and you no
-     * longer need the source data.
+     * Unlocks a repository that was locked for migration. You should unlock each migrated
+     * repository and [delete them](https://docs.github.com/rest/repos/repos#delete-a-repository)
+     * when the migration is complete and you no longer need the source data.
      */
     suspend fun migrationsUnlockRepoForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.MigrationsUnlockRepoForOrgOperation.migrationsUnlockRepoForOrgWithRawResponse(
-            clientConfig,
-            org,
-            migrationId,
-            repoName,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsUnlockRepoForOrgOperation
+            .migrationsUnlockRepoForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                repoName,
+                options,
+            )
 
-    /**
-     * List all the repositories for this organization migration.
-     */
+    /** List all the repositories for this organization migration. */
     suspend fun migrationsListReposForOrg(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
-        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation.migrationsListReposForOrg(
-            clientConfig,
-            org,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation
+            .migrationsListReposForOrg(
+                clientConfig,
+                org,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List all the repositories for this organization migration.
-     */
+    /** List all the repositories for this organization migration. */
     suspend fun migrationsListReposForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation.migrationsListReposForOrgWithRawResponse(
-            clientConfig,
-            org,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation
+            .migrationsListReposForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: List all the repositories for this organization migration.
-     */
+    /** Iterates through all pages: List all the repositories for this organization migration. */
     fun migrationsListReposForOrgPaginated(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation.migrationsListReposForOrgPaginated(
-            clientConfig,
-            org,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation
+            .migrationsListReposForOrgPaginated(
+                clientConfig,
+                org,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * List all the repositories for this organization migration.
-     */
+    /** List all the repositories for this organization migration. */
     fun migrationsListReposForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
-        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation.migrationsListReposForOrgPages(
-            clientConfig,
-            org,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForOrgOperation
+            .migrationsListReposForOrgPages(
+                clientConfig,
+                org,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * View the progress of an import.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
-     * **Import status**
-     * This section includes details about the possible values of the `status` field of the Import Progress response.
-     * An import that does not have errors will progress through these steps:
-     * *  `detecting` - the "detection" step of the import is in progress because the request did not include a `vcs`
-     *   parameter. The import is identifying the type of source control present at the URL.
-     * *  `importing` - the "raw" step of the import is in progress. This is where commit data is fetched from the
-     *   original repository. The import progress response will include `commit_count` (the total number of raw commits
-     *   that will be imported) and `percent` (0 - 100, the current progress through the import).
-     * *  `mapping` - the "rewrite" step of the import is in progress. This is where SVN branches are converted to Git
-     *   branches, and where author updates are applied. The import progress response does not include progress
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation). **Import status** This section
+     * > includes details about the possible values of the `status` field of the Import Progress
+     * > response. An import that does not have errors will progress through these steps:
+     * * `detecting` - the "detection" step of the import is in progress because the request did not
+     *   include a `vcs` parameter. The import is identifying the type of source control present at
+     *   the URL.
+     * * `importing` - the "raw" step of the import is in progress. This is where commit data is
+     *   fetched from the original repository. The import progress response will include
+     *   `commit_count` (the total number of raw commits that will be imported) and `percent` (0 -
+     *   100, the current progress through the import).
+     * * `mapping` - the "rewrite" step of the import is in progress. This is where SVN branches are
+     *   converted to Git branches, and where author updates are applied. The import progress
+     *   response does not include progress information.
+     * * `pushing` - the "push" step of the import is in progress. This is where the importer
+     *   updates the repository on GitHub. The import progress response will include `push_percent`,
+     *   which is the percent value reported by `git push` when it is "Writing objects".
+     * * `complete` - the import is complete, and the repository is ready on GitHub. If there are
+     *   problems, you will see one of these in the `status` field:
+     * * `auth_failed` - the import requires authentication in order to connect to the original
+     *   repository. To update authentication for the import, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section.
+     * * `error` - the import encountered an error. The import progress response will include the
+     *   `failed_step` and an error message. Contact
+     *   [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api) for more
      *   information.
-     * *  `pushing` - the "push" step of the import is in progress. This is where the importer updates the repository
-     *   on GitHub. The import progress response will include `push_percent`, which is the percent value reported by
-     *   `git push` when it is "Writing objects".
-     * *  `complete` - the import is complete, and the repository is ready on GitHub.
-     * If there are problems, you will see one of these in the `status` field:
-     * *  `auth_failed` - the import requires authentication in order to connect to the original repository. To update
-     *   authentication for the import, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * *  `error` - the import encountered an error. The import progress response will include the `failed_step` and
-     *   an error message. Contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api) for more
-     *   information.
-     * *  `detection_needs_auth` - the importer requires authentication for the originating repository to continue
-     *   detection. To update authentication for the import, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * *  `detection_found_nothing` - the importer didn't recognize any source control at the URL. To resolve, [Cancel
-     *   the import](https://docs.github.com/rest/migrations/source-imports#cancel-an-import) and
-     *   [retry](https://docs.github.com/rest/migrations/source-imports#start-an-import) with the correct URL.
-     * *  `detection_found_multiple` - the importer found several projects or repositories at the provided URL. When
-     *   this is the case, the Import Progress response will also include a `project_choices` field with the possible
-     *   project choices as values. To update project choice, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * **The project_choices field**
-     * When multiple projects are found at the provided URL, the response hash will include a `project_choices` field,
-     * the value of which is an array of hashes each representing a project choice. The exact key/value pairs of the
-     * project hashes will differ depending on the version control type.
-     * **Git LFS related fields**
-     * This section includes details about Git LFS related fields that may be present in the Import Progress response.
-     * *  `use_lfs` - describes whether the import has been opted in or out of using Git LFS. The value can be
-     *   `opt_in`, `opt_out`, or `undecided` if no action has been taken.
-     * *  `has_large_files` - the boolean value describing whether files larger than 100MB were found during the
-     *   `importing` step.
-     * *  `large_files_size` - the total size in gigabytes of files larger than 100MB found in the originating
-     *   repository.
-     * *  `large_files_count` - the total number of files larger than 100MB found in the originating repository. To
-     *   see a list of these files, make a "Get Large Files" request.
+     * * `detection_needs_auth` - the importer requires authentication for the originating
+     *   repository to continue detection. To update authentication for the import, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section.
+     * * `detection_found_nothing` - the importer didn't recognize any source control at the URL. To
+     *   resolve,
+     *   [Cancel the import](https://docs.github.com/rest/migrations/source-imports#cancel-an-import)
+     *   and [retry](https://docs.github.com/rest/migrations/source-imports#start-an-import) with
+     *   the correct URL.
+     * * `detection_found_multiple` - the importer found several projects or repositories at the
+     *   provided URL. When this is the case, the Import Progress response will also include a
+     *   `project_choices` field with the possible project choices as values. To update project
+     *   choice, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section. **The project_choices field** When multiple projects are found at the provided
+     *   URL, the response hash will include a `project_choices` field, the value of which is an
+     *   array of hashes each representing a project choice. The exact key/value pairs of the
+     *   project hashes will differ depending on the version control type. **Git LFS related
+     *   fields** This section includes details about Git LFS related fields that may be present in
+     *   the Import Progress response.
+     * * `use_lfs` - describes whether the import has been opted in or out of using Git LFS. The
+     *   value can be `opt_in`, `opt_out`, or `undecided` if no action has been taken.
+     * * `has_large_files` - the boolean value describing whether files larger than 100MB were found
+     *   during the `importing` step.
+     * * `large_files_size` - the total size in gigabytes of files larger than 100MB found in the
+     *   originating repository.
+     * * `large_files_count` - the total number of files larger than 100MB found in the originating
+     *   repository. To see a list of these files, make a "Get Large Files" request.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -475,70 +490,77 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import =
-        dev.octri.showcase.github.methods.MigrationsGetImportStatusOperation.migrationsGetImportStatus(
-            clientConfig,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetImportStatusOperation
+            .migrationsGetImportStatus(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
 
     /**
      * View the progress of an import.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
-     * **Import status**
-     * This section includes details about the possible values of the `status` field of the Import Progress response.
-     * An import that does not have errors will progress through these steps:
-     * *  `detecting` - the "detection" step of the import is in progress because the request did not include a `vcs`
-     *   parameter. The import is identifying the type of source control present at the URL.
-     * *  `importing` - the "raw" step of the import is in progress. This is where commit data is fetched from the
-     *   original repository. The import progress response will include `commit_count` (the total number of raw commits
-     *   that will be imported) and `percent` (0 - 100, the current progress through the import).
-     * *  `mapping` - the "rewrite" step of the import is in progress. This is where SVN branches are converted to Git
-     *   branches, and where author updates are applied. The import progress response does not include progress
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation). **Import status** This section
+     * > includes details about the possible values of the `status` field of the Import Progress
+     * > response. An import that does not have errors will progress through these steps:
+     * * `detecting` - the "detection" step of the import is in progress because the request did not
+     *   include a `vcs` parameter. The import is identifying the type of source control present at
+     *   the URL.
+     * * `importing` - the "raw" step of the import is in progress. This is where commit data is
+     *   fetched from the original repository. The import progress response will include
+     *   `commit_count` (the total number of raw commits that will be imported) and `percent` (0 -
+     *   100, the current progress through the import).
+     * * `mapping` - the "rewrite" step of the import is in progress. This is where SVN branches are
+     *   converted to Git branches, and where author updates are applied. The import progress
+     *   response does not include progress information.
+     * * `pushing` - the "push" step of the import is in progress. This is where the importer
+     *   updates the repository on GitHub. The import progress response will include `push_percent`,
+     *   which is the percent value reported by `git push` when it is "Writing objects".
+     * * `complete` - the import is complete, and the repository is ready on GitHub. If there are
+     *   problems, you will see one of these in the `status` field:
+     * * `auth_failed` - the import requires authentication in order to connect to the original
+     *   repository. To update authentication for the import, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section.
+     * * `error` - the import encountered an error. The import progress response will include the
+     *   `failed_step` and an error message. Contact
+     *   [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api) for more
      *   information.
-     * *  `pushing` - the "push" step of the import is in progress. This is where the importer updates the repository
-     *   on GitHub. The import progress response will include `push_percent`, which is the percent value reported by
-     *   `git push` when it is "Writing objects".
-     * *  `complete` - the import is complete, and the repository is ready on GitHub.
-     * If there are problems, you will see one of these in the `status` field:
-     * *  `auth_failed` - the import requires authentication in order to connect to the original repository. To update
-     *   authentication for the import, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * *  `error` - the import encountered an error. The import progress response will include the `failed_step` and
-     *   an error message. Contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api) for more
-     *   information.
-     * *  `detection_needs_auth` - the importer requires authentication for the originating repository to continue
-     *   detection. To update authentication for the import, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * *  `detection_found_nothing` - the importer didn't recognize any source control at the URL. To resolve, [Cancel
-     *   the import](https://docs.github.com/rest/migrations/source-imports#cancel-an-import) and
-     *   [retry](https://docs.github.com/rest/migrations/source-imports#start-an-import) with the correct URL.
-     * *  `detection_found_multiple` - the importer found several projects or repositories at the provided URL. When
-     *   this is the case, the Import Progress response will also include a `project_choices` field with the possible
-     *   project choices as values. To update project choice, please see the [Update an
-     *   import](https://docs.github.com/rest/migrations/source-imports#update-an-import) section.
-     * **The project_choices field**
-     * When multiple projects are found at the provided URL, the response hash will include a `project_choices` field,
-     * the value of which is an array of hashes each representing a project choice. The exact key/value pairs of the
-     * project hashes will differ depending on the version control type.
-     * **Git LFS related fields**
-     * This section includes details about Git LFS related fields that may be present in the Import Progress response.
-     * *  `use_lfs` - describes whether the import has been opted in or out of using Git LFS. The value can be
-     *   `opt_in`, `opt_out`, or `undecided` if no action has been taken.
-     * *  `has_large_files` - the boolean value describing whether files larger than 100MB were found during the
-     *   `importing` step.
-     * *  `large_files_size` - the total size in gigabytes of files larger than 100MB found in the originating
-     *   repository.
-     * *  `large_files_count` - the total number of files larger than 100MB found in the originating repository. To
-     *   see a list of these files, make a "Get Large Files" request.
+     * * `detection_needs_auth` - the importer requires authentication for the originating
+     *   repository to continue detection. To update authentication for the import, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section.
+     * * `detection_found_nothing` - the importer didn't recognize any source control at the URL. To
+     *   resolve,
+     *   [Cancel the import](https://docs.github.com/rest/migrations/source-imports#cancel-an-import)
+     *   and [retry](https://docs.github.com/rest/migrations/source-imports#start-an-import) with
+     *   the correct URL.
+     * * `detection_found_multiple` - the importer found several projects or repositories at the
+     *   provided URL. When this is the case, the Import Progress response will also include a
+     *   `project_choices` field with the possible project choices as values. To update project
+     *   choice, please see the
+     *   [Update an import](https://docs.github.com/rest/migrations/source-imports#update-an-import)
+     *   section. **The project_choices field** When multiple projects are found at the provided
+     *   URL, the response hash will include a `project_choices` field, the value of which is an
+     *   array of hashes each representing a project choice. The exact key/value pairs of the
+     *   project hashes will differ depending on the version control type. **Git LFS related
+     *   fields** This section includes details about Git LFS related fields that may be present in
+     *   the Import Progress response.
+     * * `use_lfs` - describes whether the import has been opted in or out of using Git LFS. The
+     *   value can be `opt_in`, `opt_out`, or `undecided` if no action has been taken.
+     * * `has_large_files` - the boolean value describing whether files larger than 100MB were found
+     *   during the `importing` step.
+     * * `large_files_size` - the total size in gigabytes of files larger than 100MB found in the
+     *   originating repository.
+     * * `large_files_count` - the total number of files larger than 100MB found in the originating
+     *   repository. To see a list of these files, make a "Get Large Files" request.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -546,26 +568,26 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> =
-        dev.octri.showcase.github.methods.MigrationsGetImportStatusOperation.migrationsGetImportStatusWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetImportStatusOperation
+            .migrationsGetImportStatusWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * Start a source import to a GitHub repository using GitHub Importer.
-     * Importing into a GitHub repository with GitHub Actions enabled is not supported and will
-     * return a status `422 Unprocessable Entity` response.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub
+     * repository with GitHub Actions enabled is not supported and will return a status `422
+     * Unprocessable Entity` response.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -578,7 +600,7 @@ object Migrations {
         vcsUsername: String? = null,
         vcsPassword: String? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import =
         dev.octri.showcase.github.methods.MigrationsStartImportOperation.migrationsStartImport(
             clientConfig,
@@ -593,16 +615,15 @@ object Migrations {
         )
 
     /**
-     * Start a source import to a GitHub repository using GitHub Importer.
-     * Importing into a GitHub repository with GitHub Actions enabled is not supported and will
-     * return a status `422 Unprocessable Entity` response.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub
+     * repository with GitHub Actions enabled is not supported and will return a status `422
+     * Unprocessable Entity` response.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -615,37 +636,34 @@ object Migrations {
         vcsUsername: String? = null,
         vcsPassword: String? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> =
-        dev.octri.showcase.github.methods.MigrationsStartImportOperation.migrationsStartImportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            vcsUrl,
-            vcs,
-            vcsUsername,
-            vcsPassword,
-            tfvcProject,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsStartImportOperation
+            .migrationsStartImportWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                vcsUrl,
+                vcs,
+                vcsUsername,
+                vcsPassword,
+                tfvcProject,
+                options,
+            )
 
     /**
-     * An import can be updated with credentials or a project choice by passing in the appropriate parameters in this
-     * API
-     * request. If no parameters are provided, the import will be restarted.
-     * Some servers (e.g. TFS servers) can have several projects at a single URL. In those cases the import progress
-     * will
-     * have the status `detection_found_multiple` and the Import Progress response will include a `project_choices`
-     * array.
-     * You can select the project to import by providing one of the objects in the `project_choices` array in the update
-     * request.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * An import can be updated with credentials or a project choice by passing in the appropriate
+     * parameters in this API request. If no parameters are provided, the import will be restarted.
+     * Some servers (e.g. TFS servers) can have several projects at a single URL. In those cases the
+     * import progress will have the status `detection_found_multiple` and the Import Progress
+     * response will include a `project_choices` array. You can select the project to import by
+     * providing one of the objects in the `project_choices` array in the update request.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -657,7 +675,7 @@ object Migrations {
         vcsPassword: String? = null,
         vcs: MigrationsUpdateImportVcsEnum? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import =
         dev.octri.showcase.github.methods.MigrationsUpdateImportOperation.migrationsUpdateImport(
             clientConfig,
@@ -671,22 +689,18 @@ object Migrations {
         )
 
     /**
-     * An import can be updated with credentials or a project choice by passing in the appropriate parameters in this
-     * API
-     * request. If no parameters are provided, the import will be restarted.
-     * Some servers (e.g. TFS servers) can have several projects at a single URL. In those cases the import progress
-     * will
-     * have the status `detection_found_multiple` and the Import Progress response will include a `project_choices`
-     * array.
-     * You can select the project to import by providing one of the objects in the `project_choices` array in the update
-     * request.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * An import can be updated with credentials or a project choice by passing in the appropriate
+     * parameters in this API request. If no parameters are provided, the import will be restarted.
+     * Some servers (e.g. TFS servers) can have several projects at a single URL. In those cases the
+     * import progress will have the status `detection_found_multiple` and the Import Progress
+     * response will include a `project_choices` array. You can select the project to import by
+     * providing one of the objects in the `project_choices` array in the update request.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -698,28 +712,28 @@ object Migrations {
         vcsPassword: String? = null,
         vcs: MigrationsUpdateImportVcsEnum? = null,
         tfvcProject: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> =
-        dev.octri.showcase.github.methods.MigrationsUpdateImportOperation.migrationsUpdateImportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            vcsUsername,
-            vcsPassword,
-            vcs,
-            tfvcProject,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsUpdateImportOperation
+            .migrationsUpdateImportWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                vcsUsername,
+                vcsPassword,
+                vcs,
+                tfvcProject,
+                options,
+            )
 
     /**
      * Stop an import for a repository.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -727,7 +741,7 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.MigrationsCancelImportOperation.migrationsCancelImport(
             clientConfig,
@@ -738,13 +752,12 @@ object Migrations {
 
     /**
      * Stop an import for a repository.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -752,30 +765,30 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.MigrationsCancelImportOperation.migrationsCancelImportWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsCancelImportOperation
+            .migrationsCancelImportWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * Each type of source control system represents authors in a different way. For example, a Git commit author has a
-     * display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
-     * make the author information valid, but the author might not be correct. For example, it will change the bare
-     * Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`.
-     * This endpoint and the [Map a commit
-     * author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author) endpoint allow you to provide
-     * correct Git author information.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Each type of source control system represents authors in a different way. For example, a Git
+     * commit author has a display name and an email address, but a Subversion commit author just
+     * has a username. The GitHub Importer will make the author information valid, but the author
+     * might not be correct. For example, it will change the bare Subversion username `hubot` into
+     * something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * [Map a commit author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author)
+     * endpoint allow you to provide correct Git author information.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -784,31 +797,31 @@ object Migrations {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PorterAuthor> =
-        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation.migrationsGetCommitAuthors(
-            clientConfig,
-            owner,
-            repo,
-            since,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation
+            .migrationsGetCommitAuthors(
+                clientConfig,
+                owner,
+                repo,
+                since,
+                options,
+            )
 
     /**
-     * Each type of source control system represents authors in a different way. For example, a Git commit author has a
-     * display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
-     * make the author information valid, but the author might not be correct. For example, it will change the bare
-     * Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`.
-     * This endpoint and the [Map a commit
-     * author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author) endpoint allow you to provide
-     * correct Git author information.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Each type of source control system represents authors in a different way. For example, a Git
+     * commit author has a display name and an email address, but a Subversion commit author just
+     * has a username. The GitHub Importer will make the author information valid, but the author
+     * might not be correct. For example, it will change the bare Subversion username `hubot` into
+     * something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * [Map a commit author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author)
+     * endpoint allow you to provide correct Git author information.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -817,32 +830,32 @@ object Migrations {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PorterAuthor>> =
-        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation.migrationsGetCommitAuthorsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            since,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation
+            .migrationsGetCommitAuthorsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                since,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Each type of source control system represents authors in a different way. For
-     * example, a Git commit author has a display name and an email address, but a Subversion commit author just has a
-     * username. The GitHub Importer will make the author information valid, but the author might not be correct. For
-     * example, it will change the bare Subversion username `hubot` into something like `hubot
-     * <hubot@12341234-abab-fefe-8787-fedcba987654>`.
-     * This endpoint and the [Map a commit
-     * author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author) endpoint allow you to provide
-     * correct Git author information.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Iterates through all pages: Each type of source control system represents authors in a
+     * different way. For example, a Git commit author has a display name and an email address, but
+     * a Subversion commit author just has a username. The GitHub Importer will make the author
+     * information valid, but the author might not be correct. For example, it will change the bare
+     * Subversion username `hubot` into something like `hubot
+     * <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * [Map a commit author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author)
+     * endpoint allow you to provide correct Git author information.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -851,31 +864,31 @@ object Migrations {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PorterAuthor> =
-        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation.migrationsGetCommitAuthorsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            since,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation
+            .migrationsGetCommitAuthorsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                since,
+                options,
+            )
 
     /**
-     * Each type of source control system represents authors in a different way. For example, a Git commit author has a
-     * display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
-     * make the author information valid, but the author might not be correct. For example, it will change the bare
-     * Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`.
-     * This endpoint and the [Map a commit
-     * author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author) endpoint allow you to provide
-     * correct Git author information.
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * Each type of source control system represents authors in a different way. For example, a Git
+     * commit author has a display name and an email address, but a Subversion commit author just
+     * has a username. The GitHub Importer will make the author information valid, but the author
+     * might not be correct. For example, it will change the bare Subversion username `hubot` into
+     * something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This endpoint and the
+     * [Map a commit author](https://docs.github.com/rest/migrations/source-imports#map-a-commit-author)
+     * endpoint allow you to provide correct Git author information.
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -884,22 +897,23 @@ object Migrations {
         owner: String,
         repo: String,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PorterAuthor>, PorterAuthor>> =
-        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation.migrationsGetCommitAuthorsPages(
-            clientConfig,
-            owner,
-            repo,
-            since,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetCommitAuthorsOperation
+            .migrationsGetCommitAuthorsPages(
+                clientConfig,
+                owner,
+                repo,
+                since,
+                options,
+            )
 
     /**
-     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and `name` to change
-     * the author's identity before pushing new commits. This operation is closing down and will be removed on April 12, 2024.
+     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and
+     * `name` to change the author's identity before pushing new commits. This operation is closing
+     * down and will be removed on April 12, 2024.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -910,24 +924,25 @@ object Migrations {
         authorId: Long,
         email: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PorterAuthor =
-        dev.octri.showcase.github.methods.MigrationsMapCommitAuthorOperation.migrationsMapCommitAuthor(
-            clientConfig,
-            owner,
-            repo,
-            authorId,
-            email,
-            name,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsMapCommitAuthorOperation
+            .migrationsMapCommitAuthor(
+                clientConfig,
+                owner,
+                repo,
+                authorId,
+                email,
+                name,
+                options,
+            )
 
     /**
-     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and `name` to change
-     * the author's identity before pushing new commits. This operation is closing down and will be removed on April 12, 2024.
+     * Updates the Git identity mapped to a commit author in an imported repository. Use `email` and
+     * `name` to change the author's identity before pushing new commits. This operation is closing
+     * down and will be removed on April 12, 2024.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -938,27 +953,27 @@ object Migrations {
         authorId: Long,
         email: String? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PorterAuthor> =
-        dev.octri.showcase.github.methods.MigrationsMapCommitAuthorOperation.migrationsMapCommitAuthorWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            authorId,
-            email,
-            name,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsMapCommitAuthorOperation
+            .migrationsMapCommitAuthorWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                authorId,
+                email,
+                name,
+                options,
+            )
 
     /**
      * List files larger than 100MB found during the import
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -966,7 +981,7 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PorterLargeFile> =
         dev.octri.showcase.github.methods.MigrationsGetLargeFilesOperation.migrationsGetLargeFiles(
             clientConfig,
@@ -977,13 +992,12 @@ object Migrations {
 
     /**
      * List files larger than 100MB found during the import
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -991,28 +1005,27 @@ object Migrations {
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PorterLargeFile>> =
-        dev.octri.showcase.github.methods.MigrationsGetLargeFilesOperation.migrationsGetLargeFilesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetLargeFilesOperation
+            .migrationsGetLargeFilesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * You can import repositories from Subversion, Mercurial, and TFS that include files larger than 100MB. This
-     * ability
-     * is powered by [Git LFS](https://git-lfs.com).
-     * You can learn more about our LFS feature and working with large files [on our help
-     * site](https://docs.github.com/repositories/working-with-files/managing-large-files).
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * You can import repositories from Subversion, Mercurial, and TFS that include files larger
+     * than 100MB. This ability is powered by [Git LFS](https://git-lfs.com). You can learn more
+     * about our LFS feature and working with large files
+     * [on our help site](https://docs.github.com/repositories/working-with-files/managing-large-files).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1021,29 +1034,28 @@ object Migrations {
         owner: String,
         repo: String,
         useLfs: MigrationsSetLfsPreferenceUseLfsEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Import =
-        dev.octri.showcase.github.methods.MigrationsSetLfsPreferenceOperation.migrationsSetLfsPreference(
-            clientConfig,
-            owner,
-            repo,
-            useLfs,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsSetLfsPreferenceOperation
+            .migrationsSetLfsPreference(
+                clientConfig,
+                owner,
+                repo,
+                useLfs,
+                options,
+            )
 
     /**
-     * You can import repositories from Subversion, Mercurial, and TFS that include files larger than 100MB. This
-     * ability
-     * is powered by [Git LFS](https://git-lfs.com).
-     * You can learn more about our LFS feature and working with large files [on our help
-     * site](https://docs.github.com/repositories/working-with-files/managing-large-files).
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
-     * closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and alternatives,
-     * see the [changelog](https://gh.io/source-imports-api-deprecation).
+     * You can import repositories from Subversion, Mercurial, and TFS that include files larger
+     * than 100MB. This ability is powered by [Git LFS](https://git-lfs.com). You can learn more
+     * about our LFS feature and working with large files
+     * [on our help site](https://docs.github.com/repositories/working-with-files/managing-large-files).
+     * > [!WARNING] **Endpoint closing down notice:** Due to very low levels of usage and available
+     * > alternatives, this endpoint is closing down and will no longer be available from 00:00 UTC
+     * > on April 12, 2024. For more details and alternatives, see the
+     * > [changelog](https://gh.io/source-imports-api-deprecation).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1052,89 +1064,98 @@ object Migrations {
         owner: String,
         repo: String,
         useLfs: MigrationsSetLfsPreferenceUseLfsEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Import> =
-        dev.octri.showcase.github.methods.MigrationsSetLfsPreferenceOperation.migrationsSetLfsPreferenceWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            useLfs,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsSetLfsPreferenceOperation
+            .migrationsSetLfsPreferenceWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                useLfs,
+                options,
+            )
 
     /**
-     * Lists migrations started by the authenticated user, including their state and repository details when available.
-     * Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
+     * Lists migrations started by the authenticated user, including their state and repository
+     * details when available. Use `page` and `per_page` to paginate the results; `per_page`
+     * defaults to 30 and is capped at 100.
      */
     suspend fun migrationsListForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Migration> =
-        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation.migrationsListForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation
+            .migrationsListForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists migrations started by the authenticated user, including their state and repository details when available.
-     * Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
+     * Lists migrations started by the authenticated user, including their state and repository
+     * details when available. Use `page` and `per_page` to paginate the results; `per_page`
+     * defaults to 30 and is capped at 100.
      */
     suspend fun migrationsListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Migration>> =
-        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation.migrationsListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation
+            .migrationsListForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists migrations started by the authenticated user, including their state and
-     * repository details when available. Use `page` and `per_page` to paginate the results; `per_page` defaults to 30
-     * and is capped at 100.
+     * Iterates through all pages: Lists migrations started by the authenticated user, including
+     * their state and repository details when available. Use `page` and `per_page` to paginate the
+     * results; `per_page` defaults to 30 and is capped at 100.
      */
     fun migrationsListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Migration> =
-        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation.migrationsListForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation
+            .migrationsListForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists migrations started by the authenticated user, including their state and repository details when available.
-     * Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
+     * Lists migrations started by the authenticated user, including their state and repository
+     * details when available. Use `page` and `per_page` to paginate the results; `per_page`
+     * defaults to 30 and is capped at 100.
      */
     fun migrationsListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Migration>, Migration>> =
-        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation.migrationsListForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListForAuthenticatedUserOperation
+            .migrationsListForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Starts a migration for the authenticated user using the specified repositories. Set `org_metadata_only` to true
-     * to include only organization metadata; in this mode, `repositories` must be empty and other flags are ignored. A
-     * 201 response returns the created migration record.
+     * Starts a migration for the authenticated user using the specified repositories. Set
+     * `org_metadata_only` to true to include only organization metadata; in this mode,
+     * `repositories` must be empty and other flags are ignored. A 201 response returns the created
+     * migration record.
      */
     suspend fun migrationsStartForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -1147,26 +1168,28 @@ object Migrations {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForAuthenticatedUserExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration =
-        dev.octri.showcase.github.methods.MigrationsStartForAuthenticatedUserOperation.migrationsStartForAuthenticatedUser(
-            clientConfig,
-            repositories,
-            lockRepositories,
-            excludeMetadata,
-            excludeGitData,
-            excludeAttachments,
-            excludeReleases,
-            excludeOwnerProjects,
-            orgMetadataOnly,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsStartForAuthenticatedUserOperation
+            .migrationsStartForAuthenticatedUser(
+                clientConfig,
+                repositories,
+                lockRepositories,
+                excludeMetadata,
+                excludeGitData,
+                excludeAttachments,
+                excludeReleases,
+                excludeOwnerProjects,
+                orgMetadataOnly,
+                exclude,
+                options,
+            )
 
     /**
-     * Starts a migration for the authenticated user using the specified repositories. Set `org_metadata_only` to true
-     * to include only organization metadata; in this mode, `repositories` must be empty and other flags are ignored. A
-     * 201 response returns the created migration record.
+     * Starts a migration for the authenticated user using the specified repositories. Set
+     * `org_metadata_only` to true to include only organization metadata; in this mode,
+     * `repositories` must be empty and other flags are ignored. A 201 response returns the created
+     * migration record.
      */
     suspend fun migrationsStartForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1179,271 +1202,284 @@ object Migrations {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForAuthenticatedUserExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> =
-        dev.octri.showcase.github.methods.MigrationsStartForAuthenticatedUserOperation.migrationsStartForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            repositories,
-            lockRepositories,
-            excludeMetadata,
-            excludeGitData,
-            excludeAttachments,
-            excludeReleases,
-            excludeOwnerProjects,
-            orgMetadataOnly,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsStartForAuthenticatedUserOperation
+            .migrationsStartForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                repositories,
+                lockRepositories,
+                excludeMetadata,
+                excludeGitData,
+                excludeAttachments,
+                excludeReleases,
+                excludeOwnerProjects,
+                orgMetadataOnly,
+                exclude,
+                options,
+            )
 
     /**
-     * Retrieves the status and details of a user migration. Use `migration_id` to identify the migration, and check
-     * `state` to see whether it is pending, exporting, exported, or failed. Once the migration is exported, download
-     * its archive using the user migration archive endpoint.
+     * Retrieves the status and details of a user migration. Use `migration_id` to identify the
+     * migration, and check `state` to see whether it is pending, exporting, exported, or failed.
+     * Once the migration is exported, download its archive using the user migration archive
+     * endpoint.
      */
     suspend fun migrationsGetStatusForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
         exclude: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration =
-        dev.octri.showcase.github.methods.MigrationsGetStatusForAuthenticatedUserOperation.migrationsGetStatusForAuthenticatedUser(
-            clientConfig,
-            migrationId,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetStatusForAuthenticatedUserOperation
+            .migrationsGetStatusForAuthenticatedUser(
+                clientConfig,
+                migrationId,
+                exclude,
+                options,
+            )
 
     /**
-     * Retrieves the status and details of a user migration. Use `migration_id` to identify the migration, and check
-     * `state` to see whether it is pending, exporting, exported, or failed. Once the migration is exported, download
-     * its archive using the user migration archive endpoint.
+     * Retrieves the status and details of a user migration. Use `migration_id` to identify the
+     * migration, and check `state` to see whether it is pending, exporting, exported, or failed.
+     * Once the migration is exported, download its archive using the user migration archive
+     * endpoint.
      */
     suspend fun migrationsGetStatusForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         exclude: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> =
-        dev.octri.showcase.github.methods.MigrationsGetStatusForAuthenticatedUserOperation.migrationsGetStatusForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetStatusForAuthenticatedUserOperation
+            .migrationsGetStatusForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                exclude,
+                options,
+            )
 
     /**
-     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the resources your repository
-     * uses, the migration archive can contain JSON files with data for these objects:
-     * *  attachments
-     * *  bases
-     * *  commit\_comments
-     * *  issue\_comments
-     * *  issue\_events
-     * *  issues
-     * *  milestones
-     * *  organizations
-     * *  projects
-     * *  protected\_branches
-     * *  pull\_request\_reviews
-     * *  pull\_requests
-     * *  releases
-     * *  repositories
-     * *  review\_comments
-     * *  schema
-     * *  users
-     * The archive will also contain an `attachments` directory that includes all attachment files uploaded to
-     * GitHub.com and a `repositories` directory that contains the repository's Git data.
+     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the
+     * resources your repository uses, the migration archive can contain JSON files with data for
+     * these objects:
+     * * attachments
+     * * bases
+     * * commit\_comments
+     * * issue\_comments
+     * * issue\_events
+     * * issues
+     * * milestones
+     * * organizations
+     * * projects
+     * * protected\_branches
+     * * pull\_request\_reviews
+     * * pull\_requests
+     * * releases
+     * * repositories
+     * * review\_comments
+     * * schema
+     * * users The archive will also contain an `attachments` directory that includes all attachment
+     *   files uploaded to GitHub.com and a `repositories` directory that contains the repository's
+     *   Git data.
      */
     suspend fun migrationsGetArchiveForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any =
-        dev.octri.showcase.github.methods.MigrationsGetArchiveForAuthenticatedUserOperation.migrationsGetArchiveForAuthenticatedUser(
-            clientConfig,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetArchiveForAuthenticatedUserOperation
+            .migrationsGetArchiveForAuthenticatedUser(
+                clientConfig,
+                migrationId,
+                options,
+            )
 
     /**
-     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the resources your repository
-     * uses, the migration archive can contain JSON files with data for these objects:
-     * *  attachments
-     * *  bases
-     * *  commit\_comments
-     * *  issue\_comments
-     * *  issue\_events
-     * *  issues
-     * *  milestones
-     * *  organizations
-     * *  projects
-     * *  protected\_branches
-     * *  pull\_request\_reviews
-     * *  pull\_requests
-     * *  releases
-     * *  repositories
-     * *  review\_comments
-     * *  schema
-     * *  users
-     * The archive will also contain an `attachments` directory that includes all attachment files uploaded to
-     * GitHub.com and a `repositories` directory that contains the repository's Git data.
+     * Fetches the URL to download the migration archive as a `tar.gz` file. Depending on the
+     * resources your repository uses, the migration archive can contain JSON files with data for
+     * these objects:
+     * * attachments
+     * * bases
+     * * commit\_comments
+     * * issue\_comments
+     * * issue\_events
+     * * issues
+     * * milestones
+     * * organizations
+     * * projects
+     * * protected\_branches
+     * * pull\_request\_reviews
+     * * pull\_requests
+     * * releases
+     * * repositories
+     * * review\_comments
+     * * schema
+     * * users The archive will also contain an `attachments` directory that includes all attachment
+     *   files uploaded to GitHub.com and a `repositories` directory that contains the repository's
+     *   Git data.
      */
     suspend fun migrationsGetArchiveForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> =
-        dev.octri.showcase.github.methods.MigrationsGetArchiveForAuthenticatedUserOperation.migrationsGetArchiveForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsGetArchiveForAuthenticatedUserOperation
+            .migrationsGetArchiveForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                options,
+            )
 
     /**
-     * Deletes a previous migration archive. Downloadable migration archives are automatically deleted after seven days.
-     * Migration metadata, which is returned in the [List user
-     * migrations](https://docs.github.com/rest/migrations/users#list-user-migrations) and [Get a user migration
-     * status](https://docs.github.com/rest/migrations/users#get-a-user-migration-status) endpoints, will continue to be
-     * available even after an archive is deleted.
+     * Deletes a previous migration archive. Downloadable migration archives are automatically
+     * deleted after seven days. Migration metadata, which is returned in the
+     * [List user migrations](https://docs.github.com/rest/migrations/users#list-user-migrations)
+     * and
+     * [Get a user migration status](https://docs.github.com/rest/migrations/users#get-a-user-migration-status)
+     * endpoints, will continue to be available even after an archive is deleted.
      */
     suspend fun migrationsDeleteArchiveForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForAuthenticatedUserOperation.migrationsDeleteArchiveForAuthenticatedUser(
-            clientConfig,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForAuthenticatedUserOperation
+            .migrationsDeleteArchiveForAuthenticatedUser(
+                clientConfig,
+                migrationId,
+                options,
+            )
 
     /**
-     * Deletes a previous migration archive. Downloadable migration archives are automatically deleted after seven days.
-     * Migration metadata, which is returned in the [List user
-     * migrations](https://docs.github.com/rest/migrations/users#list-user-migrations) and [Get a user migration
-     * status](https://docs.github.com/rest/migrations/users#get-a-user-migration-status) endpoints, will continue to be
-     * available even after an archive is deleted.
+     * Deletes a previous migration archive. Downloadable migration archives are automatically
+     * deleted after seven days. Migration metadata, which is returned in the
+     * [List user migrations](https://docs.github.com/rest/migrations/users#list-user-migrations)
+     * and
+     * [Get a user migration status](https://docs.github.com/rest/migrations/users#get-a-user-migration-status)
+     * endpoints, will continue to be available even after an archive is deleted.
      */
     suspend fun migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForAuthenticatedUserOperation.migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsDeleteArchiveForAuthenticatedUserOperation
+            .migrationsDeleteArchiveForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                options,
+            )
 
     /**
-     * Unlocks a repository. You can lock repositories when you [start a user
-     * migration](https://docs.github.com/rest/migrations/users#start-a-user-migration). Once the migration is complete
-     * you can unlock each repository to begin using it again or [delete the
-     * repository](https://docs.github.com/rest/repos/repos#delete-a-repository) if you no longer need the source data.
-     * Returns a status of `404 Not Found` if the repository is not locked.
+     * Unlocks a repository. You can lock repositories when you
+     * [start a user migration](https://docs.github.com/rest/migrations/users#start-a-user-migration).
+     * Once the migration is complete you can unlock each repository to begin using it again or
+     * [delete the repository](https://docs.github.com/rest/repos/repos#delete-a-repository) if you
+     * no longer need the source data. Returns a status of `404 Not Found` if the repository is not
+     * locked.
      */
     suspend fun migrationsUnlockRepoForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.MigrationsUnlockRepoForAuthenticatedUserOperation.migrationsUnlockRepoForAuthenticatedUser(
-            clientConfig,
-            migrationId,
-            repoName,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsUnlockRepoForAuthenticatedUserOperation
+            .migrationsUnlockRepoForAuthenticatedUser(
+                clientConfig,
+                migrationId,
+                repoName,
+                options,
+            )
 
     /**
-     * Unlocks a repository. You can lock repositories when you [start a user
-     * migration](https://docs.github.com/rest/migrations/users#start-a-user-migration). Once the migration is complete
-     * you can unlock each repository to begin using it again or [delete the
-     * repository](https://docs.github.com/rest/repos/repos#delete-a-repository) if you no longer need the source data.
-     * Returns a status of `404 Not Found` if the repository is not locked.
+     * Unlocks a repository. You can lock repositories when you
+     * [start a user migration](https://docs.github.com/rest/migrations/users#start-a-user-migration).
+     * Once the migration is complete you can unlock each repository to begin using it again or
+     * [delete the repository](https://docs.github.com/rest/repos/repos#delete-a-repository) if you
+     * no longer need the source data. Returns a status of `404 Not Found` if the repository is not
+     * locked.
      */
     suspend fun migrationsUnlockRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.MigrationsUnlockRepoForAuthenticatedUserOperation.migrationsUnlockRepoForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            repoName,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsUnlockRepoForAuthenticatedUserOperation
+            .migrationsUnlockRepoForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                repoName,
+                options,
+            )
 
-    /**
-     * Lists all the repositories for this user migration.
-     */
+    /** Lists all the repositories for this user migration. */
     suspend fun migrationsListReposForAuthenticatedUser(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
-        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation.migrationsListReposForAuthenticatedUser(
-            clientConfig,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation
+            .migrationsListReposForAuthenticatedUser(
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all the repositories for this user migration.
-     */
+    /** Lists all the repositories for this user migration. */
     suspend fun migrationsListReposForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation.migrationsListReposForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation
+            .migrationsListReposForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Lists all the repositories for this user migration.
-     */
+    /** Iterates through all pages: Lists all the repositories for this user migration. */
     fun migrationsListReposForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation.migrationsListReposForAuthenticatedUserPaginated(
-            clientConfig,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation
+            .migrationsListReposForAuthenticatedUserPaginated(
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists all the repositories for this user migration.
-     */
+    /** Lists all the repositories for this user migration. */
     fun migrationsListReposForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         migrationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
-        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation.migrationsListReposForAuthenticatedUserPages(
-            clientConfig,
-            migrationId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.MigrationsListReposForAuthenticatedUserOperation
+            .migrationsListReposForAuthenticatedUserPages(
+                clientConfig,
+                migrationId,
+                perPage,
+                page,
+                options,
+            )
 }

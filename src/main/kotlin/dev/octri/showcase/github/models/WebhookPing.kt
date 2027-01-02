@@ -11,65 +11,54 @@ import java.time.OffsetDateTime
 
 data class WebhookPingHookConfig(
     /**
-     * The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
+     * The media type used to serialize the payloads. Supported values include `json` and `form`.
+     * The default is `form`.
      */
     @JsonProperty("content_type") val contentType: WebhookConfigContentType? = null,
     @JsonProperty("insecure_ssl") val insecureSsl: WebhookConfigInsecureSsl? = null,
     /**
-     * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for delivery signature
-     * headers.
+     * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for
+     * delivery signature headers.
      */
     val secret: WebhookConfigSecret? = null,
-    /**
-     * The URL to which the payloads will be delivered.
-     */
-    val url: WebhookConfigUrl? = null
+    /** The URL to which the payloads will be delivered. */
+    val url: WebhookConfigUrl? = null,
 ) : SdkResource()
 
-/**
- * The webhook that is being pinged
- */
+/** The webhook that is being pinged */
 data class WebhookPingHook(
-    /**
-     * Determines whether the hook is actually triggered for the events it subscribes to.
-     */
+    /** Determines whether the hook is actually triggered for the events it subscribes to. */
     val active: Boolean,
     val config: WebhookPingHookConfig,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Determines what events the hook is triggered for. Default: \['push'\].
-     */
+    /** Determines what events the hook is triggered for. Default: \['push'\]. */
     val events: List<String>,
-    /**
-     * Unique identifier of the webhook.
-     */
+    /** Unique identifier of the webhook. */
     val id: Long,
-    /**
-     * The type of webhook. The only valid value is 'web'.
-     */
+    /** The type of webhook. The only valid value is 'web'. */
     val name: WebhookPingHookNameEnum,
     val type: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     /**
-     * Only included for GitHub Apps. When you register a new GitHub App, GitHub sends a ping event to the webhook URL
-     * you specified during registration. The GitHub App ID sent in this field is required for authenticating an app.
+     * Only included for GitHub Apps. When you register a new GitHub App, GitHub sends a ping event
+     * to the webhook URL you specified during registration. The GitHub App ID sent in this field is
+     * required for authenticating an app.
      */
     @JsonProperty("app_id") val appId: Long? = null,
     @JsonProperty("deliveries_url") val deliveriesUrl: String? = null,
     @JsonProperty("last_response") val lastResponse: HookResponse? = null,
     @JsonProperty("ping_url") val pingUrl: String? = null,
     @JsonProperty("test_url") val testUrl: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The type of webhook. The only valid value is 'web'.
- */
-class WebhookPingHookNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookPingHookNameEnum && value == other.value
+/** The type of webhook. The only valid value is 'web'. */
+class WebhookPingHookNameEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPingHookNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -77,35 +66,29 @@ class WebhookPingHookNameEnum private constructor(
         @JvmField val WEB = WebhookPingHookNameEnum("web")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPingHookNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPingHookNameEnum(value)
     }
 }
 
 data class WebhookPing(
-    /**
-     * The webhook that is being pinged
-     */
+    /** The webhook that is being pinged */
     val hook: WebhookPingHook? = null,
-    /**
-     * The ID of the webhook that triggered the ping.
-     */
+    /** The ID of the webhook that triggered the ping. */
     @JsonProperty("hook_id") val hookId: Long? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser? = null,
-    /**
-     * Random string of GitHub zen.
-     */
-    val zen: String? = null
+    /** Random string of GitHub zen. */
+    val zen: String? = null,
 ) : SdkResource()

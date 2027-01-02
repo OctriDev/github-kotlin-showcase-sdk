@@ -25,21 +25,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListBranchesOperation {
     /**
-     * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
-     * for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
-     * the results.
+     * Lists branches in a repository, including each branch's commit and protection status. Use
+     * `protected` to filter for protected or unprotected branches, or omit it to include all
+     * branches; use `page` and `per_page` to paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param protected Setting to `true` returns only branches protected by branch
-     *   protections or rulesets. When set to `false`, only unprotected branches are
-     *   returned. Omitting this parameter returns all branches.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param protected Setting to `true` returns only branches protected by branch protections or
+     *   rulesets. When set to `false`, only unprotected branches are returned. Omitting this
+     *   parameter returns all branches.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListBranches(
         clientConfig: ClientConfig,
@@ -48,12 +47,24 @@ internal object ReposListBranchesOperation {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ShortBranch> {
-        return reposListBranchesWithRawResponse(clientConfig, owner, repo, protected, perPage, page, options).data
+        return reposListBranchesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                protected,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListBranches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListBranches], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListBranchesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -61,7 +72,7 @@ internal object ReposListBranchesOperation {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ShortBranch>> {
         return SdkClient.request<List<ShortBranch>>(
             SdkClient.RequestSpec(
@@ -69,34 +80,34 @@ internal object ReposListBranchesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/branches",
                 config = clientConfig,
-                query = mapOf(
-                    "protected" to SdkClient.queryValue(protected),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "protected" to SdkClient.queryValue(protected),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListBranches",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
-     * for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
-     * the results.
+     * Lists branches in a repository, including each branch's commit and protection status. Use
+     * `protected` to filter for protected or unprotected branches, or omit it to include all
+     * branches; use `page` and `per_page` to paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param protected Setting to `true` returns only branches protected by branch
-     *   protections or rulesets. When set to `false`, only unprotected branches are
-     *   returned. Omitting this parameter returns all branches.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param protected Setting to `true` returns only branches protected by branch protections or
+     *   rulesets. When set to `false`, only unprotected branches are returned. Omitting this
+     *   parameter returns all branches.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListBranchesPaginated(
         clientConfig: ClientConfig,
@@ -105,9 +116,11 @@ internal object ReposListBranchesOperation {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ShortBranch> =
-        sdkItems(reposListBranchesPages(clientConfig, owner, repo, protected, perPage, page, options))
+        sdkItems(
+            reposListBranchesPages(clientConfig, owner, repo, protected, perPage, page, options)
+        )
 
     /** The pages of [reposListBranchesPaginated], each with the answer it came in. */
     fun reposListBranchesPages(
@@ -117,45 +130,49 @@ internal object ReposListBranchesOperation {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<ShortBranch>, ShortBranch>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListBranches(clientConfig, owner, repo, protected, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<ShortBranch>, ShortBranch>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposListBranches(clientConfig, owner, repo, protected, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposGetBranchOperation {
     /**
-     * Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its name
-     * cannot contain wildcard characters.
+     * Retrieves a branch and its protection details from a repository. Use `branch` to identify the
+     * branch; its name cannot contain wildcard characters.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetBranch(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchWithProtection {
         return reposGetBranchWithRawResponse(clientConfig, owner, repo, branch, options).data
     }
 
-    /** [reposGetBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetBranchWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchWithProtection> {
         return SdkClient.request<BranchWithProtection>(
             SdkClient.RequestSpec(
@@ -166,7 +183,7 @@ internal object ReposGetBranchOperation {
                 config = clientConfig,
                 operationId = "reposGetBranch",
                 options = options,
-                errors = mapOf("301" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("301" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -174,36 +191,38 @@ internal object ReposGetBranchOperation {
 
 internal object ReposGetBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetBranchProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchProtection {
-        return reposGetBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options)
+            .data
     }
 
     /**
-     * [reposGetBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetBranchProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchProtection> {
         return SdkClient.request<BranchProtection>(
             SdkClient.RequestSpec(
@@ -214,7 +233,7 @@ internal object ReposGetBranchProtectionOperation {
                 config = clientConfig,
                 operationId = "reposGetBranchProtection",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -222,57 +241,52 @@ internal object ReposGetBranchProtectionOperation {
 
 internal object ReposUpdateBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Protecting a branch
-     * requires admin or owner permissions to the repository. > \[!NOTE\] > Passing new arrays of `users` and `teams`
-     * replaces their previous values. >…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Protecting a branch requires admin or owner permissions to
+     * the repository. > \[!NOTE\] > Passing new arrays of `users` and `teams` replaces their
+     * previous values. >…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param requiredStatusChecks Require status checks to pass before merging. Set
-     *   to `null` to disable.
-     * @param enforceAdmins Enforce all configured restrictions for administrators.
-     *   Set to `true` to enforce required status checks for repository administrators.
-     *   Set to `null` to disable.
-     * @param requiredPullRequestReviews Require at least one approving review on a
-     *   pull request, before merging. Set to `null` to disable.
-     * @param restrictions Restrict who can push to the protected branch. User, app,
-     *   and team `restrictions` are only available for organization-owned
-     *   repositories. Set to `null` to disable.
-     * @param requiredLinearHistory Enforces a linear commit Git history, which
-     *   prevents anyone from pushing merge commits to a branch. Set to `true` to
-     *   enforce a linear commit history. Set to `false` to disable a linear commit Git
-     *   history. Your repository must allow squash merging or rebase merging before
-     *   you can enable a linear commit history. Default: `false`. For more
-     *   information, see "Requiring a linear commit history" in the GitHub Help
-     *   documentation.
-     * @param allowForcePushes Permits force pushes to the protected branch by anyone
-     *   with write access to the repository. Set to `true` to allow force pushes. Set
-     *   to `false` or `null` to block force pushes. Default: `false`. For more
-     *   information, see "Enabling force pushes to a protected branch" in the GitHub
-     *   Help documentation."
-     * @param allowDeletions Allows deletion of the protected branch by anyone with
-     *   write access to the repository. Set to `false` to prevent deletion of the
-     *   protected branch. Default: `false`. For more information, see "Enabling force
-     *   pushes to a protected branch" in the GitHub Help documentation.
-     * @param blockCreations If set to `true`, the `restrictions` branch protection
-     *   settings which limits who can push will also block pushes which create new
-     *   branches, unless the push is initiated by a user, team, or app which has the
-     *   ability to push. Set to `true` to restrict new branch creation. Default:
-     *   `false`.
-     * @param requiredConversationResolution Requires all conversations on code to be
-     *   resolved before a pull request can be merged into a branch that matches this
-     *   rule. Set to `false` to disable. Default: `false`.
-     * @param lockBranch Whether to set the branch as read-only. If this is true,
-     *   users will not be able to push to the branch. Default: `false`.
-     * @param allowForkSyncing Whether users can pull changes from upstream when the
-     *   branch is locked. Set to `true` to allow fork syncing. Set to `false` to
-     *   prevent fork syncing. Default: `false`.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param requiredStatusChecks Require status checks to pass before merging. Set to `null` to
+     *   disable.
+     * @param enforceAdmins Enforce all configured restrictions for administrators. Set to `true` to
+     *   enforce required status checks for repository administrators. Set to `null` to disable.
+     * @param requiredPullRequestReviews Require at least one approving review on a pull request,
+     *   before merging. Set to `null` to disable.
+     * @param restrictions Restrict who can push to the protected branch. User, app, and team
+     *   `restrictions` are only available for organization-owned repositories. Set to `null` to
+     *   disable.
+     * @param requiredLinearHistory Enforces a linear commit Git history, which prevents anyone from
+     *   pushing merge commits to a branch. Set to `true` to enforce a linear commit history. Set to
+     *   `false` to disable a linear commit Git history. Your repository must allow squash merging
+     *   or rebase merging before you can enable a linear commit history. Default: `false`. For more
+     *   information, see "Requiring a linear commit history" in the GitHub Help documentation.
+     * @param allowForcePushes Permits force pushes to the protected branch by anyone with write
+     *   access to the repository. Set to `true` to allow force pushes. Set to `false` or `null` to
+     *   block force pushes. Default: `false`. For more information, see "Enabling force pushes to a
+     *   protected branch" in the GitHub Help documentation."
+     * @param allowDeletions Allows deletion of the protected branch by anyone with write access to
+     *   the repository. Set to `false` to prevent deletion of the protected branch. Default:
+     *   `false`. For more information, see "Enabling force pushes to a protected branch" in the
+     *   GitHub Help documentation.
+     * @param blockCreations If set to `true`, the `restrictions` branch protection settings which
+     *   limits who can push will also block pushes which create new branches, unless the push is
+     *   initiated by a user, team, or app which has the ability to push. Set to `true` to restrict
+     *   new branch creation. Default: `false`.
+     * @param requiredConversationResolution Requires all conversations on code to be resolved
+     *   before a pull request can be merged into a branch that matches this rule. Set to `false` to
+     *   disable. Default: `false`.
+     * @param lockBranch Whether to set the branch as read-only. If this is true, users will not be
+     *   able to push to the branch. Default: `false`.
+     * @param allowForkSyncing Whether users can pull changes from upstream when the branch is
+     *   locked. Set to `true` to allow fork syncing. Set to `false` to prevent fork syncing.
+     *   Default: `false`.
      */
     suspend fun reposUpdateBranchProtection(
         clientConfig: ClientConfig,
@@ -290,31 +304,32 @@ internal object ReposUpdateBranchProtectionOperation {
         requiredConversationResolution: Boolean? = null,
         lockBranch: Boolean? = null,
         allowForkSyncing: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranch {
         return reposUpdateBranchProtectionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            branch,
-            requiredStatusChecks,
-            enforceAdmins,
-            requiredPullRequestReviews,
-            restrictions,
-            requiredLinearHistory,
-            allowForcePushes,
-            allowDeletions,
-            blockCreations,
-            requiredConversationResolution,
-            lockBranch,
-            allowForkSyncing,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                requiredStatusChecks,
+                enforceAdmins,
+                requiredPullRequestReviews,
+                restrictions,
+                requiredLinearHistory,
+                allowForcePushes,
+                allowDeletions,
+                blockCreations,
+                requiredConversationResolution,
+                lockBranch,
+                allowForkSyncing,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposUpdateBranchProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposUpdateBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -332,7 +347,7 @@ internal object ReposUpdateBranchProtectionOperation {
         requiredConversationResolution: Boolean? = null,
         lockBranch: Boolean? = null,
         allowForkSyncing: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranch> {
         return SdkClient.request<ProtectedBranch>(
             SdkClient.RequestSpec(
@@ -341,27 +356,29 @@ internal object ReposUpdateBranchProtectionOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/branches" +
                     "/${SdkClient.encodePathSegment(branch, name = "branch")}/protection",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "required_status_checks" to requiredStatusChecks,
-                    "enforce_admins" to enforceAdmins,
-                    "required_pull_request_reviews" to
-                            requiredPullRequestReviews, "restrictions" to restrictions, "required_linear_history" to
-                            SdkClient.omitIfNull(requiredLinearHistory), "allow_force_pushes" to
-                            SdkClient.omitIfNull(allowForcePushes),
-                            "allow_deletions" to SdkClient.omitIfNull(allowDeletions),
-                            "block_creations" to SdkClient.omitIfNull(blockCreations),
-                            "required_conversation_resolution" to
+                body =
+                    SdkClient.bodyMap(
+                        "required_status_checks" to requiredStatusChecks,
+                        "enforce_admins" to enforceAdmins,
+                        "required_pull_request_reviews" to requiredPullRequestReviews,
+                        "restrictions" to restrictions,
+                        "required_linear_history" to SdkClient.omitIfNull(requiredLinearHistory),
+                        "allow_force_pushes" to SdkClient.omitIfNull(allowForcePushes),
+                        "allow_deletions" to SdkClient.omitIfNull(allowDeletions),
+                        "block_creations" to SdkClient.omitIfNull(blockCreations),
+                        "required_conversation_resolution" to
                             SdkClient.omitIfNull(requiredConversationResolution),
-                            "lock_branch" to SdkClient.omitIfNull(lockBranch),
-                            "allow_fork_syncing" to
-                            SdkClient.omitIfNull(allowForkSyncing)),
+                        "lock_branch" to SdkClient.omitIfNull(lockBranch),
+                        "allow_fork_syncing" to SdkClient.omitIfNull(allowForkSyncing),
+                    ),
                 operationId = "reposUpdateBranchProtection",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -369,37 +386,44 @@ internal object ReposUpdateBranchProtectionOperation {
 
 internal object ReposDeleteBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposDeleteBranchProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposDeleteBranchProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDeleteBranchProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDeleteBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -411,7 +435,7 @@ internal object ReposDeleteBranchProtectionOperation {
                 operationId = "reposDeleteBranchProtection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -419,37 +443,44 @@ internal object ReposDeleteBranchProtectionOperation {
 
 internal object ReposGetAdminBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetAdminBranchProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
-        return reposGetAdminBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetAdminBranchProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetAdminBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetAdminBranchProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetAdminBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchAdminEnforced> {
         return SdkClient.request<ProtectedBranchAdminEnforced>(
             SdkClient.RequestSpec(
@@ -460,7 +491,7 @@ internal object ReposGetAdminBranchProtectionOperation {
                     "/enforce_admins",
                 config = clientConfig,
                 operationId = "reposGetAdminBranchProtection",
-                options = options
+                options = options,
             )
         )
     }
@@ -468,38 +499,45 @@ internal object ReposGetAdminBranchProtectionOperation {
 
 internal object ReposSetAdminBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Adding admin enforcement
-     * requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Adding admin enforcement requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposSetAdminBranchProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
-        return reposSetAdminBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposSetAdminBranchProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposSetAdminBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposSetAdminBranchProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposSetAdminBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchAdminEnforced> {
         return SdkClient.request<ProtectedBranchAdminEnforced>(
             SdkClient.RequestSpec(
@@ -510,7 +548,7 @@ internal object ReposSetAdminBranchProtectionOperation {
                     "/enforce_admins",
                 config = clientConfig,
                 operationId = "reposSetAdminBranchProtection",
-                options = options
+                options = options,
             )
         )
     }
@@ -518,38 +556,45 @@ internal object ReposSetAdminBranchProtectionOperation {
 
 internal object ReposDeleteAdminBranchProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removing admin enforcement
-     * requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removing admin enforcement requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposDeleteAdminBranchProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteAdminBranchProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposDeleteAdminBranchProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteAdminBranchProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDeleteAdminBranchProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDeleteAdminBranchProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -562,7 +607,7 @@ internal object ReposDeleteAdminBranchProtectionOperation {
                 operationId = "reposDeleteAdminBranchProtection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -570,37 +615,44 @@ internal object ReposDeleteAdminBranchProtectionOperation {
 
 internal object ReposGetPullRequestReviewProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetPullRequestReviewProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchPullRequestReview {
-        return reposGetPullRequestReviewProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetPullRequestReviewProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetPullRequestReviewProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetPullRequestReviewProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetPullRequestReviewProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchPullRequestReview> {
         return SdkClient.request<ProtectedBranchPullRequestReview>(
             SdkClient.RequestSpec(
@@ -611,7 +663,7 @@ internal object ReposGetPullRequestReviewProtectionOperation {
                     "/required_pull_request_reviews",
                 config = clientConfig,
                 operationId = "reposGetPullRequestReviewProtection",
-                options = options
+                options = options,
             )
         )
     }
@@ -619,79 +671,83 @@ internal object ReposGetPullRequestReviewProtectionOperation {
 
 internal object ReposUpdatePullRequestReviewProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Updating pull request
-     * review enforcement requires admin or owner permissions to the repository and branch protection to be enabled. >
-     * \[!NOTE\] > Passing new arrays of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Updating pull request review enforcement requires admin or
+     * owner permissions to the repository and branch protection to be enabled. > \[!NOTE\] >
+     * Passing new arrays of…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param dismissalRestrictions Specify which users, teams, and apps can dismiss
-     *   pull request reviews. Pass an empty `dismissal_restrictions` object to
-     *   disable. User and team `dismissal_restrictions` are only available for
-     *   organization-owned repositories. Omit this parameter for personal
-     *   repositories.
-     * @param dismissStaleReviews Set to `true` if you want to automatically dismiss
-     *   approving reviews when someone pushes a new commit.
-     * @param requireCodeOwnerReviews Blocks merging pull requests until code owners
-     *   have reviewed.
-     * @param requiredApprovingReviewCount Specifies the number of reviewers required
-     *   to approve pull requests. Use a number between 1 and 6 or 0 to not require
-     *   reviewers.
-     * @param requireLastPushApproval Whether the most recent push must be approved
-     *   by someone other than the person who pushed it. Default: `false`
-     * @param bypassPullRequestAllowances Allow specific users, teams, or apps to
-     *   bypass pull request requirements.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param dismissalRestrictions Specify which users, teams, and apps can dismiss pull request
+     *   reviews. Pass an empty `dismissal_restrictions` object to disable. User and team
+     *   `dismissal_restrictions` are only available for organization-owned repositories. Omit this
+     *   parameter for personal repositories.
+     * @param dismissStaleReviews Set to `true` if you want to automatically dismiss approving
+     *   reviews when someone pushes a new commit.
+     * @param requireCodeOwnerReviews Blocks merging pull requests until code owners have reviewed.
+     * @param requiredApprovingReviewCount Specifies the number of reviewers required to approve
+     *   pull requests. Use a number between 1 and 6 or 0 to not require reviewers.
+     * @param requireLastPushApproval Whether the most recent push must be approved by someone other
+     *   than the person who pushed it. Default: `false`
+     * @param bypassPullRequestAllowances Allow specific users, teams, or apps to bypass pull
+     *   request requirements.
      */
     suspend fun reposUpdatePullRequestReviewProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        dismissalRestrictions: Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? = null,
+        dismissalRestrictions: Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
+            null,
         dismissStaleReviews: Boolean? = null,
         requireCodeOwnerReviews: Boolean? = null,
         requiredApprovingReviewCount: Long? = null,
         requireLastPushApproval: Boolean? = null,
-        bypassPullRequestAllowances: Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? = null,
-        options: RequestOptions? = null
+        bypassPullRequestAllowances:
+            Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
+            null,
+        options: RequestOptions? = null,
     ): ProtectedBranchPullRequestReview {
         return reposUpdatePullRequestReviewProtectionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            branch,
-            dismissalRestrictions,
-            dismissStaleReviews,
-            requireCodeOwnerReviews,
-            requiredApprovingReviewCount,
-            requireLastPushApproval,
-            bypassPullRequestAllowances,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                dismissalRestrictions,
+                dismissStaleReviews,
+                requireCodeOwnerReviews,
+                requiredApprovingReviewCount,
+                requireLastPushApproval,
+                bypassPullRequestAllowances,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdatePullRequestReviewProtection], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposUpdatePullRequestReviewProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposUpdatePullRequestReviewProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        dismissalRestrictions: Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? = null,
+        dismissalRestrictions: Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
+            null,
         dismissStaleReviews: Boolean? = null,
         requireCodeOwnerReviews: Boolean? = null,
         requiredApprovingReviewCount: Long? = null,
         requireLastPushApproval: Boolean? = null,
-        bypassPullRequestAllowances: Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? = null,
-        options: RequestOptions? = null
+        bypassPullRequestAllowances:
+            Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
+            null,
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchPullRequestReview> {
         return SdkClient.request<ProtectedBranchPullRequestReview>(
             SdkClient.RequestSpec(
@@ -701,16 +757,22 @@ internal object ReposUpdatePullRequestReviewProtectionOperation {
                     "/${SdkClient.encodePathSegment(branch, name = "branch")}/protection" +
                     "/required_pull_request_reviews",
                 config = clientConfig,
-                body = SdkClient.bodyMap("dismissal_restrictions" to
-                        SdkClient.omitIfNull(dismissalRestrictions), "dismiss_stale_reviews" to
-                        SdkClient.omitIfNull(dismissStaleReviews), "require_code_owner_reviews" to
-                        SdkClient.omitIfNull(requireCodeOwnerReviews), "required_approving_review_count" to
-                        SdkClient.omitIfNull(requiredApprovingReviewCount), "require_last_push_approval" to
-                        SdkClient.omitIfNull(requireLastPushApproval), "bypass_pull_request_allowances" to
-                        SdkClient.omitIfNull(bypassPullRequestAllowances)),
+                body =
+                    SdkClient.bodyMap(
+                        "dismissal_restrictions" to SdkClient.omitIfNull(dismissalRestrictions),
+                        "dismiss_stale_reviews" to SdkClient.omitIfNull(dismissStaleReviews),
+                        "require_code_owner_reviews" to
+                            SdkClient.omitIfNull(requireCodeOwnerReviews),
+                        "required_approving_review_count" to
+                            SdkClient.omitIfNull(requiredApprovingReviewCount),
+                        "require_last_push_approval" to
+                            SdkClient.omitIfNull(requireLastPushApproval),
+                        "bypass_pull_request_allowances" to
+                            SdkClient.omitIfNull(bypassPullRequestAllowances),
+                    ),
                 operationId = "reposUpdatePullRequestReviewProtection",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -718,37 +780,44 @@ internal object ReposUpdatePullRequestReviewProtectionOperation {
 
 internal object ReposDeletePullRequestReviewProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposDeletePullRequestReviewProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeletePullRequestReviewProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposDeletePullRequestReviewProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeletePullRequestReviewProtection], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposDeletePullRequestReviewProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDeletePullRequestReviewProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -761,7 +830,7 @@ internal object ReposDeletePullRequestReviewProtectionOperation {
                 operationId = "reposDeletePullRequestReviewProtection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -769,39 +838,46 @@ internal object ReposDeletePullRequestReviewProtectionOperation {
 
 internal object ReposGetCommitSignatureProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to check whether a branch requires signed
-     * commits. An enabled status of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to check whether a branch requires signed commits. An
+     * enabled status of…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetCommitSignatureProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
-        return reposGetCommitSignatureProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetCommitSignatureProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetCommitSignatureProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetCommitSignatureProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetCommitSignatureProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchAdminEnforced> {
         return SdkClient.request<ProtectedBranchAdminEnforced>(
             SdkClient.RequestSpec(
@@ -813,7 +889,7 @@ internal object ReposGetCommitSignatureProtectionOperation {
                 config = clientConfig,
                 operationId = "reposGetCommitSignatureProtection",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -821,39 +897,46 @@ internal object ReposGetCommitSignatureProtectionOperation {
 
 internal object ReposCreateCommitSignatureProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to require signed commits on a branch.
-     * You must enable branch protection…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to require signed commits on a branch. You must enable
+     * branch protection…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposCreateCommitSignatureProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
-        return reposCreateCommitSignatureProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposCreateCommitSignatureProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateCommitSignatureProtection], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposCreateCommitSignatureProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposCreateCommitSignatureProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProtectedBranchAdminEnforced> {
         return SdkClient.request<ProtectedBranchAdminEnforced>(
             SdkClient.RequestSpec(
@@ -865,7 +948,7 @@ internal object ReposCreateCommitSignatureProtectionOperation {
                 config = clientConfig,
                 operationId = "reposCreateCommitSignatureProtection",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -873,39 +956,46 @@ internal object ReposCreateCommitSignatureProtectionOperation {
 
 internal object ReposDeleteCommitSignatureProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to disable required signed commits on a
-     * branch. You must enable branch…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to disable required signed commits on a branch. You
+     * must enable branch…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposDeleteCommitSignatureProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteCommitSignatureProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposDeleteCommitSignatureProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteCommitSignatureProtection], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposDeleteCommitSignatureProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposDeleteCommitSignatureProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -918,7 +1008,7 @@ internal object ReposDeleteCommitSignatureProtectionOperation {
                 operationId = "reposDeleteCommitSignatureProtection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -926,37 +1016,44 @@ internal object ReposDeleteCommitSignatureProtectionOperation {
 
 internal object ReposGetStatusChecksProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetStatusChecksProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusCheckPolicy {
-        return reposGetStatusChecksProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetStatusChecksProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetStatusChecksProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetStatusChecksProtection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetStatusChecksProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StatusCheckPolicy> {
         return SdkClient.request<StatusCheckPolicy>(
             SdkClient.RequestSpec(
@@ -968,7 +1065,7 @@ internal object ReposGetStatusChecksProtectionOperation {
                 config = clientConfig,
                 operationId = "reposGetStatusChecksProtection",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -976,25 +1073,23 @@ internal object ReposGetStatusChecksProtectionOperation {
 
 internal object ReposUpdateStatusCheckProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Updating required status
-     * checks requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Updating required status checks requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      * @param strict Require branches to be up to date before merging.
-     * @param contexts **Closing down notice**: The list of status checks to require
-     *   in order to merge into this branch. If any of these checks have recently been
-     *   set by a particular GitHub App, they will be required to come from that app in
-     *   future for the branch to merge. Use `checks` instead of `contexts` for more
-     *   fine-grained control.
-     * @param checks The list of status checks to require in order to merge into this
-     *   branch.
+     * @param contexts **Closing down notice**: The list of status checks to require in order to
+     *   merge into this branch. If any of these checks have recently been set by a particular
+     *   GitHub App, they will be required to come from that app in future for the branch to merge.
+     *   Use `checks` instead of `contexts` for more fine-grained control.
+     * @param checks The list of status checks to require in order to merge into this branch.
      */
     suspend fun reposUpdateStatusCheckProtection(
         clientConfig: ClientConfig,
@@ -1004,23 +1099,24 @@ internal object ReposUpdateStatusCheckProtectionOperation {
         strict: Boolean? = null,
         contexts: List<String>? = null,
         checks: List<Repos.ReposUpdateStatusCheckProtectionChecksItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusCheckPolicy {
         return reposUpdateStatusCheckProtectionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            branch,
-            strict,
-            contexts,
-            checks,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                strict,
+                contexts,
+                checks,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateStatusCheckProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposUpdateStatusCheckProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposUpdateStatusCheckProtectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -1030,7 +1126,7 @@ internal object ReposUpdateStatusCheckProtectionOperation {
         strict: Boolean? = null,
         contexts: List<String>? = null,
         checks: List<Repos.ReposUpdateStatusCheckProtectionChecksItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StatusCheckPolicy> {
         return SdkClient.request<StatusCheckPolicy>(
             SdkClient.RequestSpec(
@@ -1040,14 +1136,16 @@ internal object ReposUpdateStatusCheckProtectionOperation {
                     "/${SdkClient.encodePathSegment(branch, name = "branch")}/protection" +
                     "/required_status_checks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "strict" to SdkClient.omitIfNull(strict),
-                    "contexts" to SdkClient.omitIfNull(contexts),
-                    "checks" to SdkClient.omitIfNull(checks)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "strict" to SdkClient.omitIfNull(strict),
+                        "contexts" to SdkClient.omitIfNull(contexts),
+                        "checks" to SdkClient.omitIfNull(checks),
+                    ),
                 operationId = "reposUpdateStatusCheckProtection",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -1055,37 +1153,44 @@ internal object ReposUpdateStatusCheckProtectionOperation {
 
 internal object ReposRemoveStatusCheckProtectionOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposRemoveStatusCheckProtection(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposRemoveStatusCheckProtectionWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposRemoveStatusCheckProtectionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRemoveStatusCheckProtection], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRemoveStatusCheckProtection], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposRemoveStatusCheckProtectionWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1097,7 +1202,7 @@ internal object ReposRemoveStatusCheckProtectionOperation {
                 config = clientConfig,
                 operationId = "reposRemoveStatusCheckProtection",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1105,37 +1210,44 @@ internal object ReposRemoveStatusCheckProtectionOperation {
 
 internal object ReposGetAllStatusCheckContextsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetAllStatusCheckContexts(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
-        return reposGetAllStatusCheckContextsWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetAllStatusCheckContextsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetAllStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetAllStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetAllStatusCheckContextsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<String>> {
         return SdkClient.request<List<String>>(
             SdkClient.RequestSpec(
@@ -1147,7 +1259,7 @@ internal object ReposGetAllStatusCheckContextsOperation {
                 config = clientConfig,
                 operationId = "reposGetAllStatusCheckContexts",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -1155,20 +1267,20 @@ internal object ReposGetAllStatusCheckContextsOperation {
 
 internal object ReposAddStatusCheckContextsOperation {
     /**
-     * Adds status check contexts to a protected branch in a repository. Supply the context names in `contexts`, either
-     * in an object or as a top-level array; the request body can be omitted. The `branch` name cannot contain wildcard
-     * characters.
+     * Adds status check contexts to a protected branch in a repository. Supply the context names in
+     * `contexts`, either in an object or as a top-level array; the request body can be omitted. The
+     * `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposAddStatusCheckContexts(
         clientConfig: ClientConfig,
@@ -1176,14 +1288,22 @@ internal object ReposAddStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposAddStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
-        return reposAddStatusCheckContextsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposAddStatusCheckContextsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposAddStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposAddStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposAddStatusCheckContextsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1191,7 +1311,7 @@ internal object ReposAddStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposAddStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<String>> {
         return SdkClient.request<List<String>>(
             SdkClient.RequestSpec(
@@ -1204,11 +1324,12 @@ internal object ReposAddStatusCheckContextsOperation {
                 body = body,
                 operationId = "reposAddStatusCheckContexts",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

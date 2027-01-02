@@ -15,43 +15,29 @@ data class RepositoryPermissions(
     val pull: Boolean,
     val push: Boolean,
     val triage: Boolean? = null,
-    val maintain: Boolean? = null
+    val maintain: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The status of the code search index for this repository
- */
+/** The status of the code search index for this repository */
 data class RepositoryCodeSearchIndexStatus(
     @JsonProperty("lexical_search_ok") val lexicalSearchOk: Boolean? = null,
-    @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null
+    @JsonProperty("lexical_commit_sha") val lexicalCommitSha: String? = null,
 ) : SdkResource()
 
-/**
- * A repository on GitHub.
- */
+/** A repository on GitHub. */
 class Repository(
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * License Simple
-     */
+    /** License Simple */
     @get:JsonInclude val license: NullableLicenseSimple?,
     val forks: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
     @get:JsonInclude val description: String?,
@@ -104,39 +90,25 @@ class Repository(
     @JsonProperty("stargazers_count") val stargazersCount: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
     /**
-     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the
-     * size is 0.
+     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+     * initially created, the size is 0.
      */
     val size: Long,
-    /**
-     * The default branch of the repository.
-     */
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
-    /**
-     * Returns whether or not this repository disabled.
-     */
+    /** Returns whether or not this repository disabled. */
     val disabled: Boolean,
     @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
@@ -144,152 +116,138 @@ class Repository(
     @JsonProperty("open_issues") val openIssues: Long,
     val watchers: Long,
     val permissions: RepositoryPermissions? = null,
-    /**
-     * Whether this repository acts as a template that can be used to generate new repositories.
-     */
+    /** Whether this repository acts as a template that can be used to generate new repositories. */
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     val topics: List<String>? = null,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: RepositoryPullRequestCreationPolicyEnum? = null,
-    /**
-     * The repository visibility: public, private, or internal.
-     */
+    /** The repository visibility: public, private, or internal. */
     val visibility: String? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
     @JsonProperty("temp_clone_token") val tempCloneToken: String? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
-    /**
-     * Whether to allow Auto-merge to be used on pull requests.
-     */
+    /** Whether to allow Auto-merge to be used on pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     /**
-     * Whether or not a pull request head branch that is behind its base branch can always be updated even if it is not
-     * required to be up to date before merging.
+     * Whether or not a pull request head branch that is behind its base branch can always be
+     * updated even if it is not required to be up to date before merging.
      */
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
     /**
-     * Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please
-     * use `squash_merge_commit_title` instead.
+     * Whether a squash merge commit can use the pull request title as default. **This property is
+     * closing down. Please use `squash_merge_commit_title` instead.
      */
     @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
     /**
-     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-     * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
-     * than one commit).
+     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+     * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit)
+     * or the pull request's title (when more than one commit).
      */
-    @JsonProperty("squash_merge_commit_title") val squashMergeCommitTitle: RepositorySquashMergeCommitTitleEnum? = null,
+    @JsonProperty("squash_merge_commit_title")
+    val squashMergeCommitTitle: RepositorySquashMergeCommitTitleEnum? = null,
     /**
-     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-     * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+     * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` -
+     * default to a blank commit message.
      */
     @JsonProperty("squash_merge_commit_message")
     val squashMergeCommitMessage: RepositorySquashMergeCommitMessageEnum? = null,
     /**
-     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
-     * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+     * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull
+     * request #123 from branch-name).
      */
-    @JsonProperty("merge_commit_title") val mergeCommitTitle: RepositoryMergeCommitTitleEnum? = null,
+    @JsonProperty("merge_commit_title")
+    val mergeCommitTitle: RepositoryMergeCommitTitleEnum? = null,
     /**
-     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-     * default to the pull request's body. - `BLANK` - default to a blank commit message.
+     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+     * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank
+     * commit message.
      */
-    @JsonProperty("merge_commit_message") val mergeCommitMessage: RepositoryMergeCommitMessageEnum? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    @JsonProperty("merge_commit_message")
+    val mergeCommitMessage: RepositoryMergeCommitMessageEnum? = null,
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow forking this repo
-     */
+    /** Whether to allow forking this repo */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
+    /** Whether to require contributors to sign off on web-based commits */
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    /**
-     * Whether anonymous git access is enabled for this repository
-     */
+    /** Whether anonymous git access is enabled for this repository */
     @JsonProperty("anonymous_access_enabled") val anonymousAccessEnabled: Boolean? = null,
-    /**
-     * The status of the code search index for this repository
-     */
-    @JsonProperty("code_search_index_status") val codeSearchIndexStatus: RepositoryCodeSearchIndexStatus? = null
+    /** The status of the code search index for this repository */
+    @JsonProperty("code_search_index_status")
+    val codeSearchIndexStatus: RepositoryCodeSearchIndexStatus? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class RepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryPullRequestCreationPolicyEnum && value == other.value
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class RepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = RepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = RepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY = RepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class RepositorySquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositorySquashMergeCommitTitleEnum && value == other.value
+class RepositorySquashMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositorySquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = RepositorySquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = RepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = RepositorySquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositorySquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositorySquashMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class RepositorySquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositorySquashMergeCommitMessageEnum && value == other.value
+class RepositorySquashMergeCommitMessageEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositorySquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -299,19 +257,22 @@ class RepositorySquashMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = RepositorySquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositorySquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositorySquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
+ * from branch-name).
  */
-class RepositoryMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryMergeCommitTitleEnum && value == other.value
+class RepositoryMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -320,19 +281,22 @@ class RepositoryMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = RepositoryMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class RepositoryMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryMergeCommitMessageEnum && value == other.value
+class RepositoryMergeCommitMessageEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -342,74 +306,64 @@ class RepositoryMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = RepositoryMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryMergeCommitMessageEnum(value)
     }
 }
 
 data class RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
     /**
-     * The repository IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
+     * The repository IDs that the ruleset applies to. One of these IDs must match for the condition
+     * to pass.
      */
     @JsonProperty("repository_ids") val repositoryIds: List<Long>? = null
 ) : SdkResource()
 
-/**
- * Parameters for a repository ID condition
- */
+/** Parameters for a repository ID condition */
 data class RepositoryRulesetConditionsRepositoryIdTarget(
-    @JsonProperty("repository_id") val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+    @JsonProperty("repository_id")
+    val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
 ) : SdkResource()
 
 data class RepositoryRulesetConditionsRepositoryNameTargetRepositoryName(
     /**
-     * Array of repository names or patterns to include. One of these patterns must match for the condition to pass.
-     * Also accepts `~ALL` to include all repositories.
+     * Array of repository names or patterns to include. One of these patterns must match for the
+     * condition to pass. Also accepts `~ALL` to include all repositories.
      */
     val include: List<String>? = null,
     /**
-     * Array of repository names or patterns to exclude. The condition will not pass if any of these patterns match.
+     * Array of repository names or patterns to exclude. The condition will not pass if any of these
+     * patterns match.
      */
     val exclude: List<String>? = null,
-    /**
-     * Whether renaming of target repositories is prevented.
-     */
-    val protected: Boolean? = null
+    /** Whether renaming of target repositories is prevented. */
+    val protected: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Parameters for a repository name condition
- */
+/** Parameters for a repository name condition */
 data class RepositoryRulesetConditionsRepositoryNameTarget(
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
 ) : SdkResource()
 
-/**
- * Parameters for a targeting a repository property
- */
+/** Parameters for a targeting a repository property */
 data class RepositoryRulesetConditionsRepositoryPropertySpec(
-    /**
-     * The name of the repository property to target
-     */
+    /** The name of the repository property to target */
     val name: String,
-    /**
-     * The values to match for the repository property
-     */
+    /** The values to match for the repository property */
     @JsonProperty("property_values") val propertyValues: List<String>,
-    /**
-     * The source of the repository property. Defaults to 'custom' if not specified.
-     */
-    val source: RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum? = null
+    /** The source of the repository property. Defaults to 'custom' if not specified. */
+    val source: RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum? = null,
 ) : SdkResource()
 
-/**
- * The source of the repository property. Defaults to 'custom' if not specified.
- */
-class RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The source of the repository property. Defaults to 'custom' if not specified. */
+class RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -418,24 +372,26 @@ class RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum private constr
         @JvmField val SYSTEM = RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RepositoryRulesetConditionsRepositoryPropertySpecSourceEnum(value)
     }
 }
 
 data class RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
     /**
-     * The repository properties and values to include. All of these properties must match for the condition to pass.
+     * The repository properties and values to include. All of these properties must match for the
+     * condition to pass.
      */
     val include: List<RepositoryRulesetConditionsRepositoryPropertySpec>? = null,
     /**
-     * The repository properties and values to exclude. The condition will not pass if any of these properties match.
+     * The repository properties and values to exclude. The condition will not pass if any of these
+     * properties match.
      */
-    val exclude: List<RepositoryRulesetConditionsRepositoryPropertySpec>? = null
+    val exclude: List<RepositoryRulesetConditionsRepositoryPropertySpec>? = null,
 ) : SdkResource()
 
-/**
- * Parameters for a repository property condition
- */
+/** Parameters for a repository property condition */
 data class RepositoryRulesetConditionsRepositoryPropertyTarget(
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty

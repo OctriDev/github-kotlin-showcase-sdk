@@ -12,19 +12,20 @@ import dev.octri.showcase.github.models.Issue
 
 internal object IssuesGetParentOperation {
     /**
-     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
+     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the sub-issue; the selected media type controls which
+     * representation of the parent's Markdown body is included.
      *
-     * You can use the REST API to get the parent issue of a sub-issue. This endpoint supports the following custom
-     * media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to get the parent issue of a sub-issue. This endpoint supports the
+     * following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesGetParent(
@@ -32,18 +33,21 @@ internal object IssuesGetParentOperation {
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
         return issuesGetParentWithRawResponse(clientConfig, owner, repo, issueNumber, options).data
     }
 
-    /** [issuesGetParent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGetParent], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesGetParentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -54,11 +58,12 @@ internal object IssuesGetParentOperation {
                 config = clientConfig,
                 operationId = "issuesGetParent",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }

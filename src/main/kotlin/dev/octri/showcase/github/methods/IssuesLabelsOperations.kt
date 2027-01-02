@@ -19,20 +19,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListLabelsOnIssueOperation {
     /**
-     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all labels for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListLabelsOnIssue(
         clientConfig: ClientConfig,
@@ -41,21 +40,23 @@ internal object IssuesListLabelsOnIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
         return issuesListLabelsOnIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListLabelsOnIssue], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesListLabelsOnIssue], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListLabelsOnIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -64,7 +65,7 @@ internal object IssuesListLabelsOnIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -73,33 +74,37 @@ internal object IssuesListLabelsOnIssueOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/labels",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListLabelsOnIssue",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      *
      * Lists all labels for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListLabelsOnIssuePaginated(
         clientConfig: ClientConfig,
@@ -108,9 +113,19 @@ internal object IssuesListLabelsOnIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
-        sdkItems(issuesListLabelsOnIssuePages(clientConfig, owner, repo, issueNumber, perPage, page, options))
+        sdkItems(
+            issuesListLabelsOnIssuePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListLabelsOnIssuePaginated], each with the answer it came in. */
     fun issuesListLabelsOnIssuePages(
@@ -120,28 +135,38 @@ internal object IssuesListLabelsOnIssueOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Label>, Label>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListLabelsOnIssue(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Label>, Label>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListLabelsOnIssue(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesAddLabelsOperation {
     /**
-     * Adds labels to an issue without removing its existing labels. Supply label names directly or use an object
-     * payload with a `labels` array; label objects can include `rationale`, `suggest`, and `confidence`. A suggested
-     * label is stored for human review rather than applied directly.
+     * Adds labels to an issue without removing its existing labels. Supply label names directly or
+     * use an object payload with a `labels` array; label objects can include `rationale`,
+     * `suggest`, and `confidence`. A suggested label is stored for human review rather than applied
+     * directly.
      *
      * Adds labels to an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesAddLabels(
@@ -150,19 +175,23 @@ internal object IssuesAddLabelsOperation {
         repo: String,
         issueNumber: Long,
         body: IssuesAddLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
-        return issuesAddLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, body, options).data
+        return issuesAddLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, body, options)
+            .data
     }
 
-    /** [issuesAddLabels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesAddLabels], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesAddLabelsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         body: IssuesAddLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -174,12 +203,13 @@ internal object IssuesAddLabelsOperation {
                 body = body,
                 operationId = "issuesAddLabels",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -187,15 +217,15 @@ internal object IssuesAddLabelsOperation {
 
 internal object IssuesSetLabelsOperation {
     /**
-     * Replaces all labels on an issue with the labels in your request. Supply the label names in a `labels` array or as
-     * a direct array; unlike adding labels, this operation removes labels that are not included in the request.
+     * Replaces all labels on an issue with the labels in your request. Supply the label names in a
+     * `labels` array or as a direct array; unlike adding labels, this operation removes labels that
+     * are not included in the request.
      *
      * Removes any previous labels and sets the new labels for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesSetLabels(
@@ -204,19 +234,23 @@ internal object IssuesSetLabelsOperation {
         repo: String,
         issueNumber: Long,
         body: IssuesSetLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
-        return issuesSetLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, body, options).data
+        return issuesSetLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, body, options)
+            .data
     }
 
-    /** [issuesSetLabels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesSetLabels], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesSetLabelsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         body: IssuesSetLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -228,12 +262,13 @@ internal object IssuesSetLabelsOperation {
                 body = body,
                 operationId = "issuesSetLabels",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -241,15 +276,14 @@ internal object IssuesSetLabelsOperation {
 
 internal object IssuesRemoveAllLabelsOperation {
     /**
-     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue
-     * whose labels you want to clear.
+     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue whose labels you want to clear.
      *
      * Removes all labels from an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesRemoveAllLabels(
@@ -257,18 +291,22 @@ internal object IssuesRemoveAllLabelsOperation {
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return issuesRemoveAllLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, options).data
+        return issuesRemoveAllLabelsWithRawResponse(clientConfig, owner, repo, issueNumber, options)
+            .data
     }
 
-    /** [issuesRemoveAllLabels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesRemoveAllLabels], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesRemoveAllLabelsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -280,11 +318,12 @@ internal object IssuesRemoveAllLabelsOperation {
                 operationId = "issuesRemoveAllLabels",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -292,16 +331,15 @@ internal object IssuesRemoveAllLabelsOperation {
 
 internal object IssuesRemoveLabelOperation {
     /**
-     * Removes a specified label from an issue and returns the labels that remain. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and `name` to select the label to remove.
+     * Removes a specified label from an issue and returns the labels that remain. Use `owner`,
+     * `repo`, and `issue_number` to identify the issue, and `name` to select the label to remove.
      *
-     * Removes the specified label from the issue, and returns the remaining labels on the issue. This endpoint returns
-     * a `404 Not Found` status if the label does not exist.
+     * Removes the specified label from the issue, and returns the remaining labels on the issue.
+     * This endpoint returns a `404 Not Found` status if the label does not exist.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesRemoveLabel(
@@ -310,19 +348,30 @@ internal object IssuesRemoveLabelOperation {
         repo: String,
         issueNumber: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
-        return issuesRemoveLabelWithRawResponse(clientConfig, owner, repo, issueNumber, name, options).data
+        return issuesRemoveLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [issuesRemoveLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesRemoveLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesRemoveLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -334,11 +383,12 @@ internal object IssuesRemoveLabelOperation {
                 config = clientConfig,
                 operationId = "issuesRemoveLabel",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }

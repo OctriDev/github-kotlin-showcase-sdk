@@ -15,26 +15,32 @@ data class WebhookWorkflowJobInProgressWorkflowJobStepsItem(
     val name: String,
     val number: Long,
     @get:JsonInclude @JsonProperty("started_at") val startedAt: String?,
-    val status: WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum
+    val status: WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum,
 ) : SdkResource()
 
-class WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val IN_PROGRESS = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("in_progress")
-        @JvmField val COMPLETED = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("completed")
-        @JvmField val PENDING = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("pending")
+        @JvmField
+        val IN_PROGRESS = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("in_progress")
+        @JvmField
+        val COMPLETED = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("completed")
+        @JvmField
+        val PENDING = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("pending")
         @JvmField val QUEUED = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum("queued")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookWorkflowJobInProgressWorkflowJobStepsItemStatusEnum(value)
     }
 }
 
@@ -42,9 +48,7 @@ data class WebhookWorkflowJobInProgressWorkflowJob(
     @JsonProperty("check_run_url") val checkRunUrl: String,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: String?,
     @get:JsonInclude val conclusion: String?,
-    /**
-     * The time that the job created.
-     */
+    /** The time that the job created. */
     @JsonProperty("created_at") val createdAt: String,
     @JsonProperty("head_sha") val headSha: String,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -61,24 +65,21 @@ data class WebhookWorkflowJobInProgressWorkflowJob(
     @get:JsonInclude @JsonProperty("runner_name") val runnerName: String?,
     @JsonProperty("started_at") val startedAt: String,
     val status: WebhookWorkflowJobInProgressWorkflowJobStatusEnum,
-    /**
-     * The name of the current branch.
-     */
+    /** The name of the current branch. */
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
-    /**
-     * The name of the workflow.
-     */
+    /** The name of the workflow. */
     @get:JsonInclude @JsonProperty("workflow_name") val workflowName: String?,
     val steps: List<WebhookWorkflowJobInProgressWorkflowJobStepsItem>,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-class WebhookWorkflowJobInProgressWorkflowJobStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookWorkflowJobInProgressWorkflowJobStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookWorkflowJobInProgressWorkflowJobStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,49 +89,49 @@ class WebhookWorkflowJobInProgressWorkflowJobStatusEnum private constructor(
         @JvmField val QUEUED = WebhookWorkflowJobInProgressWorkflowJobStatusEnum("queued")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowJobInProgressWorkflowJobStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowJobInProgressWorkflowJobStatusEnum(value)
     }
 }
 
 data class WebhookWorkflowJobInProgress(
     val action: WebhookWorkflowJobInProgressActionEnum,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     @JsonProperty("workflow_job") val workflowJob: WebhookWorkflowJobInProgressWorkflowJob,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A request for a specific ref(branch,sha,tag) to be deployed
-     */
-    val deployment: Deployment? = null
+    /** A request for a specific ref(branch,sha,tag) to be deployed */
+    val deployment: Deployment? = null,
 ) : SdkResource()
 
-class WebhookWorkflowJobInProgressActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookWorkflowJobInProgressActionEnum && value == other.value
+class WebhookWorkflowJobInProgressActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookWorkflowJobInProgressActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,6 +139,7 @@ class WebhookWorkflowJobInProgressActionEnum private constructor(
         @JvmField val IN_PROGRESS = WebhookWorkflowJobInProgressActionEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookWorkflowJobInProgressActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookWorkflowJobInProgressActionEnum(value)
     }
 }

@@ -19,35 +19,28 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class PendingDeploymentEnvironment(
-    /**
-     * The id of the environment.
-     */
+    /** The id of the environment. */
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The name of the environment.
-     */
+    /** The name of the environment. */
     val name: String? = null,
     val url: String? = null,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
 data class PendingDeploymentReviewersItem(
-    /**
-     * The type of reviewer.
-     */
+    /** The type of reviewer. */
     val type: DeploymentReviewerType? = null,
-    val reviewer: PendingDeploymentReviewersItemReviewer? = null
+    val reviewer: PendingDeploymentReviewersItemReviewer? = null,
 ) : SdkResource()
 
-/**
- * The type of reviewer.
- */
-class DeploymentReviewerType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeploymentReviewerType && value == other.value
+/** The type of reviewer. */
+class DeploymentReviewerType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeploymentReviewerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,33 +49,26 @@ class DeploymentReviewerType private constructor(
         @JvmField val TEAM = DeploymentReviewerType("Team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeploymentReviewerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeploymentReviewerType(value)
     }
 }
 
-/**
- * Details of a deployment that is waiting for protection rules to pass
- */
+/** Details of a deployment that is waiting for protection rules to pass */
 data class PendingDeployment(
     val environment: PendingDeploymentEnvironment,
-    /**
-     * The set duration of the wait timer
-     */
+    /** The set duration of the wait timer */
     @JsonProperty("wait_timer") val waitTimer: Long,
-    /**
-     * The time that the wait timer began.
-     */
+    /** The time that the wait timer began. */
     @get:JsonInclude @JsonProperty("wait_timer_started_at") val waitTimerStartedAt: OffsetDateTime?,
-    /**
-     * Whether the currently authenticated user can approve the deployment
-     */
+    /** Whether the currently authenticated user can approve the deployment */
     @JsonProperty("current_user_can_approve") val currentUserCanApprove: Boolean,
     /**
-     * The people or teams that may approve jobs that reference the environment. You can list up to six users or teams
-     * as reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers
-     * needs to approve the job for it to proceed.
+     * The people or teams that may approve jobs that reference the environment. You can list up to
+     * six users or teams as reviewers. The reviewers must have at least read access to the
+     * repository. Only one of the required reviewers needs to approve the job for it to proceed.
      */
-    val reviewers: List<PendingDeploymentReviewersItem>
+    val reviewers: List<PendingDeploymentReviewersItem>,
 ) : SdkResource()
 
 @JsonDeserialize(using = PendingDeploymentReviewersItemReviewer.Deserializer::class)
@@ -95,68 +81,77 @@ sealed interface PendingDeploymentReviewersItemReviewer {
         ): PendingDeploymentReviewersItemReviewer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = PendingDeploymentReviewersItemReviewerOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out PendingDeploymentReviewersItemReviewer>> = listOf(
-                SimpleUser::class.java,
-                Team::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                PendingDeploymentReviewersItemReviewerOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out PendingDeploymentReviewersItemReviewer>> =
+                listOf(
+                    SimpleUser::class.java,
+                    Team::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PendingDeploymentReviewersItemReviewer::class.java,
-                    "no PendingDeploymentReviewersItemReviewer branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PendingDeploymentReviewersItemReviewer::class.java,
+                        "no PendingDeploymentReviewersItemReviewer branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val PendingDeploymentReviewersItemReviewerOwnedTypes: List<Pair<List<String>, Class<out PendingDeploymentReviewersItemReviewer>>> =
+internal val PendingDeploymentReviewersItemReviewerOwnedTypes:
+    List<Pair<List<String>, Class<out PendingDeploymentReviewersItemReviewer>>> =
     listOf(
-    listOf(
-        "email",
-        "login",
-        "avatar_url",
-        "gravatar_id",
-        "followers_url",
-        "following_url",
-        "gists_url",
-        "starred_url",
-        "subscriptions_url",
-        "organizations_url",
-        "repos_url",
-        "events_url",
-        "received_events_url",
-        "site_admin",
-        "starred_at",
-        "user_view_type"
-    ) to SimpleUser::class.java,
-    listOf(
-        "slug",
-        "description",
-        "privacy",
-        "notification_setting",
-        "permission",
-        "permissions",
-        "members_url",
-        "repositories_url",
-        "access_source",
-        "organization_id",
-        "enterprise_id",
-        "parent"
-    ) to Team::class.java,
-)
+        listOf(
+            "email",
+            "login",
+            "avatar_url",
+            "gravatar_id",
+            "followers_url",
+            "following_url",
+            "gists_url",
+            "starred_url",
+            "subscriptions_url",
+            "organizations_url",
+            "repos_url",
+            "events_url",
+            "received_events_url",
+            "site_admin",
+            "starred_at",
+            "user_view_type",
+        ) to SimpleUser::class.java,
+        listOf(
+            "slug",
+            "description",
+            "privacy",
+            "notification_setting",
+            "permission",
+            "permissions",
+            "members_url",
+            "repositories_url",
+            "access_source",
+            "organization_id",
+            "enterprise_id",
+            "parent",
+        ) to Team::class.java,
+    )
 
-/**
- * A GitHub user.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A GitHub user. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SimpleUser(
     val login: String,
     val id: Long,
@@ -179,30 +174,30 @@ data class SimpleUser(
     val name: String? = null,
     val email: String? = null,
     @JsonProperty("starred_at") val starredAt: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
-) : SdkResource(),
-IntegrationInstallationRequestAccount,
-NullableIntegrationOwner,
-CopilotSpaceOwner,
-PendingDeploymentReviewersItemReviewer,
-IntegrationOwner,
-CommitAuthor,
-CommitCommitter,
-InstallationAccount,
-EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer
+    @JsonProperty("user_view_type") val userViewType: String? = null,
+) :
+    SdkResource(),
+    IntegrationInstallationRequestAccount,
+    NullableIntegrationOwner,
+    CopilotSpaceOwner,
+    PendingDeploymentReviewersItemReviewer,
+    IntegrationOwner,
+    CommitAuthor,
+    CommitCommitter,
+    InstallationAccount,
+    EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer
 
 data class TeamPermissions(
     val pull: Boolean,
     val triage: Boolean,
     val push: Boolean,
     val maintain: Boolean,
-    val admin: Boolean
+    val admin: Boolean,
 ) : SdkResource()
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Groups of organization members that gives permissions on specified repositories. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Team(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
@@ -214,43 +209,34 @@ data class Team(
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("members_url") val membersUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: TeamTypeEnum,
-    /**
-     * Groups of organization members that gives permissions on specified repositories.
-     */
+    /** Groups of organization members that gives permissions on specified repositories. */
     @get:JsonInclude val parent: NullableTeamSimple?,
     val privacy: String? = null,
     @JsonProperty("notification_setting") val notificationSetting: String? = null,
     val permissions: TeamPermissions? = null,
     /**
-     * How the team's access to the repository was granted. This property is only present when the team is returned in a
-     * repository context, such as `GET /repos/{owner}/{repo}/teams`.
+     * How the team's access to the repository was granted. This property is only present when the
+     * team is returned in a repository context, such as `GET /repos/{owner}/{repo}/teams`.
      */
     @JsonProperty("access_source") val accessSource: TeamAccessSourceEnum? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
-) : SdkResource(),
-CopilotSeatDetailsAssigningTeam,
-PendingDeploymentReviewersItemReviewer,
-EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
+) :
+    SdkResource(),
+    CopilotSeatDetailsAssigningTeam,
+    PendingDeploymentReviewersItemReviewer,
+    EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer
 
-/**
- * The ownership type of the team
- */
-class TeamTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The ownership type of the team */
+class TeamTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -259,19 +245,21 @@ class TeamTypeEnum private constructor(
         @JvmField val ORGANIZATION = TeamTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamTypeEnum(value)
     }
 }
 
 /**
- * How the team's access to the repository was granted. This property is only present when the team is returned in a
- * repository context, such as `GET /repos/{owner}/{repo}/teams`.
+ * How the team's access to the repository was granted. This property is only present when the team
+ * is returned in a repository context, such as `GET /repos/{owner}/{repo}/teams`.
  */
-class TeamAccessSourceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamAccessSourceEnum && value == other.value
+class TeamAccessSourceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamAccessSourceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -281,6 +269,7 @@ class TeamAccessSourceEnum private constructor(
         @JvmField val ENTERPRISE = TeamAccessSourceEnum("enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamAccessSourceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamAccessSourceEnum(value)
     }
 }

@@ -97,19 +97,18 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object CodeSecurityGetConfigurationsForEnterpriseOperation {
     /**
-     * Lists all code security configurations available in an enterprise. The authenticated user must be an
-     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `read:enterprise` scope to use this endpoint.
+     * Lists all code security configurations available in an enterprise. The authenticated user
+     * must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun codeSecurityGetConfigurationsForEnterprise(
         clientConfig: ClientConfig,
@@ -117,21 +116,22 @@ internal object CodeSecurityGetConfigurationsForEnterpriseOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfiguration> {
         return codeSecurityGetConfigurationsForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            perPage,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                perPage,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetConfigurationsForEnterprise], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codeSecurityGetConfigurationsForEnterprise], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetConfigurationsForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
@@ -139,7 +139,7 @@ internal object CodeSecurityGetConfigurationsForEnterpriseOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeSecurityConfiguration>> {
         return SdkClient.request<List<CodeSecurityConfiguration>>(
             SdkClient.RequestSpec(
@@ -147,14 +147,15 @@ internal object CodeSecurityGetConfigurationsForEnterpriseOperation {
                 "/enterprises/${SdkClient.encodePathSegment(enterprise, name = "enterprise")}" +
                     "/code-security/configurations",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "codeSecurityGetConfigurationsForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -162,53 +163,44 @@ internal object CodeSecurityGetConfigurationsForEnterpriseOperation {
 
 internal object CodeSecurityCreateConfigurationForEnterpriseOperation {
     /**
-     * Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-     * enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint.
+     * Creates a code security configuration in an enterprise. The authenticated user must be an
+     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param name The name of the code security configuration. Must be unique within
-     *   the enterprise.
+     * @param name The name of the code security configuration. Must be unique within the
+     *   enterprise.
      * @param description A description of the code security configuration
-     * @param advancedSecurity The enablement status of GitHub Advanced Security
-     *   features. `enabled` will enable both Code Security and Secret Protection
-     *   features. > \[!WARNING\] > `code_security` and `secret_protection` are
-     *   deprecated values for this field. Prefer the individual `code_security` and
-     *   `secret_protection` fields to set the status of these features.
+     * @param advancedSecurity The enablement status of GitHub Advanced Security features. `enabled`
+     *   will enable both Code Security and Secret Protection features. > \[!WARNING\] >
+     *   `code_security` and `secret_protection` are deprecated values for this field. Prefer the
+     *   individual `code_security` and `secret_protection` fields to set the status of these
+     *   features.
      * @param codeSecurity The enablement status of GitHub Code Security features.
      * @param dependencyGraph The enablement status of Dependency Graph
-     * @param dependencyGraphAutosubmitAction The enablement status of Automatic
-     *   dependency submission
-     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic
-     *   dependency submission
+     * @param dependencyGraphAutosubmitAction The enablement status of Automatic dependency
+     *   submission
+     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic dependency
+     *   submission
      * @param dependabotAlerts The enablement status of Dependabot alerts
-     * @param dependabotSecurityUpdates The enablement status of Dependabot security
-     *   updates
-     * @param codeScanningOptions Security Configuration feature options for code
-     *   scanning
-     * @param codeScanningDefaultSetup The enablement status of code scanning default
-     *   setup
-     * @param codeScanningDefaultSetupOptions Feature options for code scanning
-     *   default setup
-     * @param codeScanningDelegatedAlertDismissal The enablement status of code
-     *   scanning delegated alert dismissal
-     * @param secretProtection The enablement status of GitHub Secret Protection
-     *   features.
+     * @param dependabotSecurityUpdates The enablement status of Dependabot security updates
+     * @param codeScanningOptions Security Configuration feature options for code scanning
+     * @param codeScanningDefaultSetup The enablement status of code scanning default setup
+     * @param codeScanningDefaultSetupOptions Feature options for code scanning default setup
+     * @param codeScanningDelegatedAlertDismissal The enablement status of code scanning delegated
+     *   alert dismissal
+     * @param secretProtection The enablement status of GitHub Secret Protection features.
      * @param secretScanning The enablement status of secret scanning
-     * @param secretScanningPushProtection The enablement status of secret scanning
-     *   push protection
-     * @param secretScanningValidityChecks The enablement status of secret scanning
-     *   validity checks
-     * @param secretScanningNonProviderPatterns The enablement status of secret
-     *   scanning non provider patterns
-     * @param secretScanningGenericSecrets The enablement status of Copilot secret
-     *   scanning
-     * @param secretScanningDelegatedAlertDismissal The enablement status of secret
-     *   scanning delegated alert dismissal
-     * @param secretScanningExtendedMetadata The enablement status of secret scanning
-     *   extended metadata
-     * @param privateVulnerabilityReporting The enablement status of private
-     *   vulnerability reporting
+     * @param secretScanningPushProtection The enablement status of secret scanning push protection
+     * @param secretScanningValidityChecks The enablement status of secret scanning validity checks
+     * @param secretScanningNonProviderPatterns The enablement status of secret scanning non
+     *   provider patterns
+     * @param secretScanningGenericSecrets The enablement status of Copilot secret scanning
+     * @param secretScanningDelegatedAlertDismissal The enablement status of secret scanning
+     *   delegated alert dismissal
+     * @param secretScanningExtendedMetadata The enablement status of secret scanning extended
+     *   metadata
+     * @param privateVulnerabilityReporting The enablement status of private vulnerability reporting
      * @param enforcement The enforcement status for a security configuration
      */
     suspend fun codeSecurityCreateConfigurationForEnterprise(
@@ -219,69 +211,84 @@ internal object CodeSecurityCreateConfigurationForEnterpriseOperation {
         advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationForEnterpriseCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationForEnterpriseSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationForEnterpriseSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
             null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
             null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityCreateConfigurationForEnterpriseEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return codeSecurityCreateConfigurationForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            codeScanningOptions,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                codeScanningOptions,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityCreateConfigurationForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecurityCreateConfigurationForEnterprise], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityCreateConfigurationForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
@@ -291,35 +298,49 @@ internal object CodeSecurityCreateConfigurationForEnterpriseOperation {
         advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationForEnterpriseCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationForEnterpriseDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityCreateConfigurationForEnterpriseDependabotSecurityUpdatesEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationForEnterpriseSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationForEnterpriseSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningValidityChecksEnum? =
             null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningNonProviderPatternsEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningGenericSecretsEnum? =
             null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningDelegatedAlertDismissalEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationForEnterpriseSecretScanningExtendedMetadataEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationForEnterprisePrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityCreateConfigurationForEnterpriseEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         if (description != null) {
             Validation.validateLength("description", description, Validation.LengthOpts(max = 255))
@@ -331,47 +352,54 @@ internal object CodeSecurityCreateConfigurationForEnterpriseOperation {
                 "/enterprises/${SdkClient.encodePathSegment(enterprise, name = "enterprise")}" +
                     "/code-security/configurations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "advanced_security" to
-                            SdkClient.omitIfNull(advancedSecurity),
-                            "code_security" to SdkClient.omitIfNull(codeSecurity),
-                            "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
-                            "dependency_graph_autosubmit_action" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "advanced_security" to SdkClient.omitIfNull(advancedSecurity),
+                        "code_security" to SdkClient.omitIfNull(codeSecurity),
+                        "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
+                        "dependency_graph_autosubmit_action" to
                             SdkClient.omitIfNull(dependencyGraphAutosubmitAction),
-                            "dependency_graph_autosubmit_action_options" to
-                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions), "dependabot_alerts" to
-                            SdkClient.omitIfNull(dependabotAlerts), "dependabot_security_updates" to
-                            SdkClient.omitIfNull(dependabotSecurityUpdates), "code_scanning_options" to
-                            SdkClient.omitIfNull(codeScanningOptions), "code_scanning_default_setup" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetup), "code_scanning_default_setup_options" to
+                        "dependency_graph_autosubmit_action_options" to
+                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions),
+                        "dependabot_alerts" to SdkClient.omitIfNull(dependabotAlerts),
+                        "dependabot_security_updates" to
+                            SdkClient.omitIfNull(dependabotSecurityUpdates),
+                        "code_scanning_options" to SdkClient.omitIfNull(codeScanningOptions),
+                        "code_scanning_default_setup" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetup),
+                        "code_scanning_default_setup_options" to
                             SdkClient.omitIfNull(codeScanningDefaultSetupOptions),
-                            "code_scanning_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal), "secret_protection" to
-                            SdkClient.omitIfNull(secretProtection),
-                            "secret_scanning" to SdkClient.omitIfNull(secretScanning),
-                            "secret_scanning_push_protection" to
-                            SdkClient.omitIfNull(secretScanningPushProtection), "secret_scanning_validity_checks" to
+                        "code_scanning_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal),
+                        "secret_protection" to SdkClient.omitIfNull(secretProtection),
+                        "secret_scanning" to SdkClient.omitIfNull(secretScanning),
+                        "secret_scanning_push_protection" to
+                            SdkClient.omitIfNull(secretScanningPushProtection),
+                        "secret_scanning_validity_checks" to
                             SdkClient.omitIfNull(secretScanningValidityChecks),
-                            "secret_scanning_non_provider_patterns" to
+                        "secret_scanning_non_provider_patterns" to
                             SdkClient.omitIfNull(secretScanningNonProviderPatterns),
-                            "secret_scanning_generic_secrets" to
+                        "secret_scanning_generic_secrets" to
                             SdkClient.omitIfNull(secretScanningGenericSecrets),
-                            "secret_scanning_delegated_alert_dismissal" to
+                        "secret_scanning_delegated_alert_dismissal" to
                             SdkClient.omitIfNull(secretScanningDelegatedAlertDismissal),
-                            "secret_scanning_extended_metadata" to
-                            SdkClient.omitIfNull(secretScanningExtendedMetadata), "private_vulnerability_reporting" to
+                        "secret_scanning_extended_metadata" to
+                            SdkClient.omitIfNull(secretScanningExtendedMetadata),
+                        "private_vulnerability_reporting" to
                             SdkClient.omitIfNull(privateVulnerabilityReporting),
-                            "enforcement" to SdkClient.omitIfNull(enforcement)),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                    ),
                 operationId = "codeSecurityCreateConfigurationForEnterprise",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -379,28 +407,33 @@ internal object CodeSecurityCreateConfigurationForEnterpriseOperation {
 
 internal object CodeSecurityGetDefaultConfigurationsForEnterpriseOperation {
     /**
-     * Lists the default code security configurations for an enterprise. The authenticated user must be an administrator
-     * of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `read:enterprise` scope to use this endpoint.
+     * Lists the default code security configurations for an enterprise. The authenticated user must
+     * be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
      */
     suspend fun codeSecurityGetDefaultConfigurationsForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityDefaultConfigurations {
-        return codeSecurityGetDefaultConfigurationsForEnterpriseWithRawResponse(clientConfig, enterprise, options).data
+        return codeSecurityGetDefaultConfigurationsForEnterpriseWithRawResponse(
+                clientConfig,
+                enterprise,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetDefaultConfigurationsForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecurityGetDefaultConfigurationsForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetDefaultConfigurationsForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityDefaultConfigurations> {
         return SdkClient.request<CodeSecurityDefaultConfigurations>(
             SdkClient.RequestSpec(
@@ -409,7 +442,7 @@ internal object CodeSecurityGetDefaultConfigurationsForEnterpriseOperation {
                     "/code-security/configurations/defaults",
                 config = clientConfig,
                 operationId = "codeSecurityGetDefaultConfigurationsForEnterprise",
-                options = options
+                options = options,
             )
         )
     }
@@ -417,37 +450,37 @@ internal object CodeSecurityGetDefaultConfigurationsForEnterpriseOperation {
 
 internal object CodeSecurityGetSingleConfigurationForEnterpriseOperation {
     /**
-     * Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
-     * the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `read:enterprise` scope to use this endpoint.
+     * Gets a code security configuration available in an enterprise. The authenticated user must be
+     * an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
+     * @param configurationId The unique identifier of the code security configuration.
      */
     suspend fun codeSecurityGetSingleConfigurationForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return codeSecurityGetSingleConfigurationForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetSingleConfigurationForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecurityGetSingleConfigurationForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetSingleConfigurationForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         return SdkClient.request<CodeSecurityConfiguration>(
             SdkClient.RequestSpec(
@@ -458,7 +491,7 @@ internal object CodeSecurityGetSingleConfigurationForEnterpriseOperation {
                 config = clientConfig,
                 operationId = "codeSecurityGetSingleConfigurationForEnterprise",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -466,55 +499,45 @@ internal object CodeSecurityGetSingleConfigurationForEnterpriseOperation {
 
 internal object CodeSecurityUpdateEnterpriseConfigurationOperation {
     /**
-     * Updates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-     * enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:enterprise` scope to use this endpoint.
+     * Updates a code security configuration in an enterprise. The authenticated user must be an
+     * administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param name The name of the code security configuration. Must be unique across
-     *   the enterprise.
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param name The name of the code security configuration. Must be unique across the
+     *   enterprise.
      * @param description A description of the code security configuration
-     * @param advancedSecurity The enablement status of GitHub Advanced Security
-     *   features. `enabled` will enable both Code Security and Secret Protection
-     *   features. > \[!WARNING\] > `code_security` and `secret_protection` are
-     *   deprecated values for this field. Prefer the individual `code_security` and
-     *   `secret_protection` fields to set the status of these features.
+     * @param advancedSecurity The enablement status of GitHub Advanced Security features. `enabled`
+     *   will enable both Code Security and Secret Protection features. > \[!WARNING\] >
+     *   `code_security` and `secret_protection` are deprecated values for this field. Prefer the
+     *   individual `code_security` and `secret_protection` fields to set the status of these
+     *   features.
      * @param codeSecurity The enablement status of GitHub Code Security features.
      * @param dependencyGraph The enablement status of Dependency Graph
-     * @param dependencyGraphAutosubmitAction The enablement status of Automatic
-     *   dependency submission
-     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic
-     *   dependency submission
+     * @param dependencyGraphAutosubmitAction The enablement status of Automatic dependency
+     *   submission
+     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic dependency
+     *   submission
      * @param dependabotAlerts The enablement status of Dependabot alerts
-     * @param dependabotSecurityUpdates The enablement status of Dependabot security
-     *   updates
-     * @param codeScanningDefaultSetup The enablement status of code scanning default
-     *   setup
-     * @param codeScanningDefaultSetupOptions Feature options for code scanning
-     *   default setup
-     * @param codeScanningOptions Security Configuration feature options for code
-     *   scanning
-     * @param codeScanningDelegatedAlertDismissal The enablement status of code
-     *   scanning delegated alert dismissal
-     * @param secretProtection The enablement status of GitHub Secret Protection
-     *   features.
+     * @param dependabotSecurityUpdates The enablement status of Dependabot security updates
+     * @param codeScanningDefaultSetup The enablement status of code scanning default setup
+     * @param codeScanningDefaultSetupOptions Feature options for code scanning default setup
+     * @param codeScanningOptions Security Configuration feature options for code scanning
+     * @param codeScanningDelegatedAlertDismissal The enablement status of code scanning delegated
+     *   alert dismissal
+     * @param secretProtection The enablement status of GitHub Secret Protection features.
      * @param secretScanning The enablement status of secret scanning
-     * @param secretScanningPushProtection The enablement status of secret scanning
-     *   push protection
-     * @param secretScanningValidityChecks The enablement status of secret scanning
-     *   validity checks
-     * @param secretScanningNonProviderPatterns The enablement status of secret
-     *   scanning non-provider patterns
-     * @param secretScanningGenericSecrets The enablement status of Copilot secret
-     *   scanning
-     * @param secretScanningDelegatedAlertDismissal The enablement status of secret
-     *   scanning delegated alert dismissal
-     * @param secretScanningExtendedMetadata The enablement status of secret scanning
-     *   extended metadata
-     * @param privateVulnerabilityReporting The enablement status of private
-     *   vulnerability reporting
+     * @param secretScanningPushProtection The enablement status of secret scanning push protection
+     * @param secretScanningValidityChecks The enablement status of secret scanning validity checks
+     * @param secretScanningNonProviderPatterns The enablement status of secret scanning
+     *   non-provider patterns
+     * @param secretScanningGenericSecrets The enablement status of Copilot secret scanning
+     * @param secretScanningDelegatedAlertDismissal The enablement status of secret scanning
+     *   delegated alert dismissal
+     * @param secretScanningExtendedMetadata The enablement status of secret scanning extended
+     *   metadata
+     * @param privateVulnerabilityReporting The enablement status of private vulnerability reporting
      * @param enforcement The enforcement status for a security configuration
      */
     suspend fun codeSecurityUpdateEnterpriseConfiguration(
@@ -526,67 +549,85 @@ internal object CodeSecurityUpdateEnterpriseConfigurationOperation {
         advancedSecurity: CodeSecurityUpdateEnterpriseConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateEnterpriseConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateEnterpriseConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        codeScanningDefaultSetup:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateEnterpriseConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateEnterpriseConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningValidityChecks: CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityUpdateEnterpriseConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return codeSecurityUpdateEnterpriseConfigurationWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityUpdateEnterpriseConfiguration], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codeSecurityUpdateEnterpriseConfiguration], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityUpdateEnterpriseConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -597,32 +638,49 @@ internal object CodeSecurityUpdateEnterpriseConfigurationOperation {
         advancedSecurity: CodeSecurityUpdateEnterpriseConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateEnterpriseConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionEnum? =
             null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityUpdateEnterpriseConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateEnterpriseConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates:
+            CodeSecurityUpdateEnterpriseConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        codeScanningDefaultSetup:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateEnterpriseConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateEnterpriseConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningValidityChecks: CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningGenericSecrets: CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningValidityChecks:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningValidityChecksEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningNonProviderPatternsEnum? =
             null,
-        privateVulnerabilityReporting: CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateEnterpriseConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateEnterpriseConfigurationPrivateVulnerabilityReportingEnum? =
             null,
         enforcement: CodeSecurityUpdateEnterpriseConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         if (description != null) {
             Validation.validateLength("description", description, Validation.LengthOpts(max = 255))
@@ -635,47 +693,55 @@ internal object CodeSecurityUpdateEnterpriseConfigurationOperation {
                     "/code-security/configurations" +
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "advanced_security" to
-                            SdkClient.omitIfNull(advancedSecurity),
-                            "code_security" to SdkClient.omitIfNull(codeSecurity),
-                            "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
-                            "dependency_graph_autosubmit_action" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "advanced_security" to SdkClient.omitIfNull(advancedSecurity),
+                        "code_security" to SdkClient.omitIfNull(codeSecurity),
+                        "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
+                        "dependency_graph_autosubmit_action" to
                             SdkClient.omitIfNull(dependencyGraphAutosubmitAction),
-                            "dependency_graph_autosubmit_action_options" to
-                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions), "dependabot_alerts" to
-                            SdkClient.omitIfNull(dependabotAlerts), "dependabot_security_updates" to
-                            SdkClient.omitIfNull(dependabotSecurityUpdates), "code_scanning_default_setup" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetup), "code_scanning_default_setup_options" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetupOptions), "code_scanning_options" to
-                            SdkClient.omitIfNull(codeScanningOptions), "code_scanning_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal), "secret_protection" to
-                            SdkClient.omitIfNull(secretProtection),
-                            "secret_scanning" to SdkClient.omitIfNull(secretScanning),
-                            "secret_scanning_push_protection" to
-                            SdkClient.omitIfNull(secretScanningPushProtection), "secret_scanning_validity_checks" to
+                        "dependency_graph_autosubmit_action_options" to
+                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions),
+                        "dependabot_alerts" to SdkClient.omitIfNull(dependabotAlerts),
+                        "dependabot_security_updates" to
+                            SdkClient.omitIfNull(dependabotSecurityUpdates),
+                        "code_scanning_default_setup" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetup),
+                        "code_scanning_default_setup_options" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetupOptions),
+                        "code_scanning_options" to SdkClient.omitIfNull(codeScanningOptions),
+                        "code_scanning_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal),
+                        "secret_protection" to SdkClient.omitIfNull(secretProtection),
+                        "secret_scanning" to SdkClient.omitIfNull(secretScanning),
+                        "secret_scanning_push_protection" to
+                            SdkClient.omitIfNull(secretScanningPushProtection),
+                        "secret_scanning_validity_checks" to
                             SdkClient.omitIfNull(secretScanningValidityChecks),
-                            "secret_scanning_non_provider_patterns" to
+                        "secret_scanning_non_provider_patterns" to
                             SdkClient.omitIfNull(secretScanningNonProviderPatterns),
-                            "secret_scanning_generic_secrets" to
+                        "secret_scanning_generic_secrets" to
                             SdkClient.omitIfNull(secretScanningGenericSecrets),
-                            "secret_scanning_delegated_alert_dismissal" to
+                        "secret_scanning_delegated_alert_dismissal" to
                             SdkClient.omitIfNull(secretScanningDelegatedAlertDismissal),
-                            "secret_scanning_extended_metadata" to
-                            SdkClient.omitIfNull(secretScanningExtendedMetadata), "private_vulnerability_reporting" to
+                        "secret_scanning_extended_metadata" to
+                            SdkClient.omitIfNull(secretScanningExtendedMetadata),
+                        "private_vulnerability_reporting" to
                             SdkClient.omitIfNull(privateVulnerabilityReporting),
-                            "enforcement" to SdkClient.omitIfNull(enforcement)),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                    ),
                 operationId = "codeSecurityUpdateEnterpriseConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -683,38 +749,39 @@ internal object CodeSecurityUpdateEnterpriseConfigurationOperation {
 
 internal object CodeSecurityDeleteConfigurationForEnterpriseOperation {
     /**
-     * Deletes a code security configuration from an enterprise. Repositories attached to the configuration will retain
-     * their settings but will no longer be associated with the configuration. The authenticated user must be an
-     * administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `admin:enterprise` scope to use this endpoint.
+     * Deletes a code security configuration from an enterprise. Repositories attached to the
+     * configuration will retain their settings but will no longer be associated with the
+     * configuration. The authenticated user must be an administrator for the enterprise to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise`
+     * scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
+     * @param configurationId The unique identifier of the code security configuration.
      */
     suspend fun codeSecurityDeleteConfigurationForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codeSecurityDeleteConfigurationForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityDeleteConfigurationForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecurityDeleteConfigurationForEnterprise], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityDeleteConfigurationForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -726,12 +793,13 @@ internal object CodeSecurityDeleteConfigurationForEnterpriseOperation {
                 operationId = "codeSecurityDeleteConfigurationForEnterprise",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -739,15 +807,15 @@ internal object CodeSecurityDeleteConfigurationForEnterpriseOperation {
 
 internal object CodeSecurityAttachEnterpriseConfigurationOperation {
     /**
-     * Attaches an enterprise code security configuration to repositories. If the repositories specified are already
-     * attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
-     * licenses are available to attach the configuration to a repository, only free features will be enabled. The
-     * authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the…
+     * Attaches an enterprise code security configuration to repositories. If the repositories
+     * specified are already attached to a configuration, they will be re-attached to the provided
+     * configuration. If insufficient GHAS licenses are available to attach the configuration to a
+     * repository, only free features will be enabled. The authenticated user must be an
+     * administrator for the enterprise to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the…
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
+     * @param configurationId The unique identifier of the code security configuration.
      * @param scope The type of repositories to attach the configuration to.
      */
     suspend fun codeSecurityAttachEnterpriseConfiguration(
@@ -755,27 +823,28 @@ internal object CodeSecurityAttachEnterpriseConfigurationOperation {
         enterprise: String,
         configurationId: Long,
         scope: CodeSecurityAttachEnterpriseConfigurationScopeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return codeSecurityAttachEnterpriseConfigurationWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            scope,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                scope,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityAttachEnterpriseConfiguration], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codeSecurityAttachEnterpriseConfiguration], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityAttachEnterpriseConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
         scope: CodeSecurityAttachEnterpriseConfigurationScopeEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -788,12 +857,13 @@ internal object CodeSecurityAttachEnterpriseConfigurationOperation {
                 body = SdkClient.bodyMap("scope" to scope),
                 operationId = "codeSecurityAttachEnterpriseConfiguration",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -801,46 +871,53 @@ internal object CodeSecurityAttachEnterpriseConfigurationOperation {
 
 internal object CodeSecuritySetConfigurationAsDefaultForEnterpriseOperation {
     /**
-     * Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
-     * configuration will be applied by default to the matching repository type when created, but only for organizations
-     * within the enterprise that do not already have a default code security configuration set. The authenticated user
-     * must be an administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the…
+     * Sets a code security configuration as a default to be applied to new repositories in your
+     * enterprise. This configuration will be applied by default to the matching repository type
+     * when created, but only for organizations within the enterprise that do not already have a
+     * default code security configuration set. The authenticated user must be an administrator for
+     * the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic)
+     * need the…
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param defaultForNewRepos Specify which types of repository this security
-     *   configuration should be applied to by default.
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param defaultForNewRepos Specify which types of repository this security configuration
+     *   should be applied to by default.
      */
     suspend fun codeSecuritySetConfigurationAsDefaultForEnterprise(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        defaultForNewRepos:
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? =
+            null,
+        options: RequestOptions? = null,
     ): CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
         return codeSecuritySetConfigurationAsDefaultForEnterpriseWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            defaultForNewRepos,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                defaultForNewRepos,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecuritySetConfigurationAsDefaultForEnterprise], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecuritySetConfigurationAsDefaultForEnterprise], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codeSecuritySetConfigurationAsDefaultForEnterpriseWithRawResponse(
         clientConfig: ClientConfig,
         enterprise: String,
         configurationId: Long,
-        defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        defaultForNewRepos:
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum? =
+            null,
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse> {
-        return SdkClient.request<CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>(
+        return SdkClient.request<
+            CodeSecurity.CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse
+        >(
             SdkClient.RequestSpec(
                 "PUT",
                 "/enterprises/${SdkClient.encodePathSegment(enterprise, name = "enterprise")}" +
@@ -848,15 +925,18 @@ internal object CodeSecuritySetConfigurationAsDefaultForEnterpriseOperation {
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}" +
                     "/defaults",
                 config = clientConfig,
-                body = SdkClient.bodyMap("default_for_new_repos" to
-                        SdkClient.omitIfNull(defaultForNewRepos)),
+                body =
+                    SdkClient.bodyMap(
+                        "default_for_new_repos" to SdkClient.omitIfNull(defaultForNewRepos)
+                    ),
                 operationId = "codeSecuritySetConfigurationAsDefaultForEnterprise",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -864,25 +944,23 @@ internal object CodeSecuritySetConfigurationAsDefaultForEnterpriseOperation {
 
 internal object CodeSecurityGetRepositoriesForEnterpriseConfigurationOperation {
     /**
-     * Lists the repositories associated with an enterprise code security configuration in an organization. The
-     * authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+     * Lists the repositories associated with an enterprise code security configuration in an
+     * organization. The authenticated user must be an administrator of the enterprise in order to
+     * use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `read:enterprise` scope to use this endpoint.
      *
      * @param enterprise The slug version of the enterprise name.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param status A comma-separated list of statuses. If specified, only
-     *   repositories with these attachment statuses will be returned. Can be: `all`,
-     *   `attached`, `attaching`, `removed`, `enforced`, `failed`, `updating`,
-     *   `removed_by_enterprise`, `enterprise_enforced`
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param status A comma-separated list of statuses. If specified, only repositories with these
+     *   attachment statuses will be returned. Can be: `all`, `attached`, `attaching`, `removed`,
+     *   `enforced`, `failed`, `updating`, `removed_by_enterprise`, `enterprise_enforced`
      */
     suspend fun codeSecurityGetRepositoriesForEnterpriseConfiguration(
         clientConfig: ClientConfig,
@@ -892,23 +970,24 @@ internal object CodeSecurityGetRepositoriesForEnterpriseConfigurationOperation {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfigurationRepositories> {
         return codeSecurityGetRepositoriesForEnterpriseConfigurationWithRawResponse(
-            clientConfig,
-            enterprise,
-            configurationId,
-            perPage,
-            before,
-            after,
-            status,
-            options
-        ).data
+                clientConfig,
+                enterprise,
+                configurationId,
+                perPage,
+                before,
+                after,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetRepositoriesForEnterpriseConfiguration], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codeSecurityGetRepositoriesForEnterpriseConfiguration], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetRepositoriesForEnterpriseConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -918,7 +997,7 @@ internal object CodeSecurityGetRepositoriesForEnterpriseConfigurationOperation {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeSecurityConfigurationRepositories>> {
         return SdkClient.request<List<CodeSecurityConfigurationRepositories>>(
             SdkClient.RequestSpec(
@@ -928,19 +1007,21 @@ internal object CodeSecurityGetRepositoriesForEnterpriseConfigurationOperation {
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "codeSecurityGetRepositoriesForEnterpriseConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -948,20 +1029,20 @@ internal object CodeSecurityGetRepositoriesForEnterpriseConfigurationOperation {
 
 internal object CodeSecurityGetConfigurationsForOrgOperation {
     /**
-     * Lists all code security configurations available in an organization. The authenticated user must be an
-     * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists all code security configurations available in an organization. The authenticated user
+     * must be an administrator or security manager for the organization to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `read:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param targetType The target type of the code security configuration
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun codeSecurityGetConfigurationsForOrg(
         clientConfig: ClientConfig,
@@ -970,22 +1051,23 @@ internal object CodeSecurityGetConfigurationsForOrgOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfiguration> {
         return codeSecurityGetConfigurationsForOrgWithRawResponse(
-            clientConfig,
-            org,
-            targetType,
-            perPage,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                org,
+                targetType,
+                perPage,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetConfigurationsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityGetConfigurationsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityGetConfigurationsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -994,7 +1076,7 @@ internal object CodeSecurityGetConfigurationsForOrgOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeSecurityConfiguration>> {
         return SdkClient.request<List<CodeSecurityConfiguration>>(
             SdkClient.RequestSpec(
@@ -1002,15 +1084,16 @@ internal object CodeSecurityGetConfigurationsForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/code-security" +
                     "/configurations",
                 config = clientConfig,
-                query = mapOf(
-                    "target_type" to SdkClient.queryValue(targetType),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "target_type" to SdkClient.queryValue(targetType),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "codeSecurityGetConfigurationsForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -1018,59 +1101,50 @@ internal object CodeSecurityGetConfigurationsForOrgOperation {
 
 internal object CodeSecurityCreateConfigurationOperation {
     /**
-     * Creates a code security configuration in an organization. The authenticated user must be an administrator or
-     * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `write:org` scope to use this endpoint.
+     * Creates a code security configuration in an organization. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param name The name of the code security configuration. Must be unique within
-     *   the organization.
+     * @param name The name of the code security configuration. Must be unique within the
+     *   organization.
      * @param description A description of the code security configuration
-     * @param advancedSecurity The enablement status of GitHub Advanced Security
-     *   features. `enabled` will enable both Code Security and Secret Protection
-     *   features. > \[!WARNING\] > `code_security` and `secret_protection` are
-     *   deprecated values for this field. Prefer the individual `code_security` and
-     *   `secret_protection` fields to set the status of these features.
+     * @param advancedSecurity The enablement status of GitHub Advanced Security features. `enabled`
+     *   will enable both Code Security and Secret Protection features. > \[!WARNING\] >
+     *   `code_security` and `secret_protection` are deprecated values for this field. Prefer the
+     *   individual `code_security` and `secret_protection` fields to set the status of these
+     *   features.
      * @param codeSecurity The enablement status of GitHub Code Security features.
      * @param dependencyGraph The enablement status of Dependency Graph
-     * @param dependencyGraphAutosubmitAction The enablement status of Automatic
-     *   dependency submission
-     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic
-     *   dependency submission
+     * @param dependencyGraphAutosubmitAction The enablement status of Automatic dependency
+     *   submission
+     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic dependency
+     *   submission
      * @param dependabotAlerts The enablement status of Dependabot alerts
-     * @param dependabotSecurityUpdates The enablement status of Dependabot security
-     *   updates
-     * @param dependabotDelegatedAlertDismissal The enablement status of Dependabot
-     *   delegated alert dismissal. Requires Dependabot alerts to be enabled.
-     * @param codeScanningOptions Security Configuration feature options for code
-     *   scanning
-     * @param codeScanningDefaultSetup The enablement status of code scanning default
-     *   setup
-     * @param codeScanningDefaultSetupOptions Feature options for code scanning
-     *   default setup
-     * @param codeScanningDelegatedAlertDismissal The enablement status of code
-     *   scanning delegated alert dismissal
-     * @param secretProtection The enablement status of GitHub Secret Protection
-     *   features.
+     * @param dependabotSecurityUpdates The enablement status of Dependabot security updates
+     * @param dependabotDelegatedAlertDismissal The enablement status of Dependabot delegated alert
+     *   dismissal. Requires Dependabot alerts to be enabled.
+     * @param codeScanningOptions Security Configuration feature options for code scanning
+     * @param codeScanningDefaultSetup The enablement status of code scanning default setup
+     * @param codeScanningDefaultSetupOptions Feature options for code scanning default setup
+     * @param codeScanningDelegatedAlertDismissal The enablement status of code scanning delegated
+     *   alert dismissal
+     * @param secretProtection The enablement status of GitHub Secret Protection features.
      * @param secretScanning The enablement status of secret scanning
-     * @param secretScanningPushProtection The enablement status of secret scanning
-     *   push protection
-     * @param secretScanningDelegatedBypass The enablement status of secret scanning
-     *   delegated bypass
-     * @param secretScanningDelegatedBypassOptions Feature options for secret
-     *   scanning delegated bypass
-     * @param secretScanningValidityChecks The enablement status of secret scanning
-     *   validity checks
-     * @param secretScanningNonProviderPatterns The enablement status of secret
-     *   scanning non provider patterns
-     * @param secretScanningGenericSecrets The enablement status of Copilot secret
-     *   scanning
-     * @param secretScanningDelegatedAlertDismissal The enablement status of secret
-     *   scanning delegated alert dismissal
-     * @param secretScanningExtendedMetadata The enablement status of secret scanning
-     *   extended metadata
-     * @param privateVulnerabilityReporting The enablement status of private
-     *   vulnerability reporting
+     * @param secretScanningPushProtection The enablement status of secret scanning push protection
+     * @param secretScanningDelegatedBypass The enablement status of secret scanning delegated
+     *   bypass
+     * @param secretScanningDelegatedBypassOptions Feature options for secret scanning delegated
+     *   bypass
+     * @param secretScanningValidityChecks The enablement status of secret scanning validity checks
+     * @param secretScanningNonProviderPatterns The enablement status of secret scanning non
+     *   provider patterns
+     * @param secretScanningGenericSecrets The enablement status of Copilot secret scanning
+     * @param secretScanningDelegatedAlertDismissal The enablement status of secret scanning
+     *   delegated alert dismissal
+     * @param secretScanningExtendedMetadata The enablement status of secret scanning extended
+     *   metadata
+     * @param privateVulnerabilityReporting The enablement status of private vulnerability reporting
      * @param enforcement The enforcement status for a security configuration
      */
     suspend fun codeSecurityCreateConfiguration(
@@ -1081,69 +1155,94 @@ internal object CodeSecurityCreateConfigurationOperation {
         advancedSecurity: CodeSecurityCreateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityCreateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return codeSecurityCreateConfigurationWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            dependabotDelegatedAlertDismissal,
-            codeScanningOptions,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningDelegatedBypass,
-            secretScanningDelegatedBypassOptions,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                dependabotDelegatedAlertDismissal,
+                codeScanningOptions,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningDelegatedBypass,
+                secretScanningDelegatedBypassOptions,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityCreateConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityCreateConfiguration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityCreateConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -1153,32 +1252,56 @@ internal object CodeSecurityCreateConfigurationOperation {
         advancedSecurity: CodeSecurityCreateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityCreateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityCreateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityCreateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityCreateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? = null,
+        codeScanningDefaultSetup: CodeSecurityCreateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityCreateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityCreateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityCreateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            CodeSecurity.CodeSecurityCreateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityCreateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityCreateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityCreateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityCreateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityCreateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityCreateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityCreateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         if (description != null) {
             Validation.validateLength("description", description, Validation.LengthOpts(max = 255))
@@ -1190,52 +1313,60 @@ internal object CodeSecurityCreateConfigurationOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/code-security" +
                     "/configurations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "advanced_security" to
-                            SdkClient.omitIfNull(advancedSecurity),
-                            "code_security" to SdkClient.omitIfNull(codeSecurity),
-                            "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
-                            "dependency_graph_autosubmit_action" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "advanced_security" to SdkClient.omitIfNull(advancedSecurity),
+                        "code_security" to SdkClient.omitIfNull(codeSecurity),
+                        "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
+                        "dependency_graph_autosubmit_action" to
                             SdkClient.omitIfNull(dependencyGraphAutosubmitAction),
-                            "dependency_graph_autosubmit_action_options" to
-                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions), "dependabot_alerts" to
-                            SdkClient.omitIfNull(dependabotAlerts), "dependabot_security_updates" to
-                            SdkClient.omitIfNull(dependabotSecurityUpdates), "dependabot_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(dependabotDelegatedAlertDismissal), "code_scanning_options" to
-                            SdkClient.omitIfNull(codeScanningOptions), "code_scanning_default_setup" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetup), "code_scanning_default_setup_options" to
+                        "dependency_graph_autosubmit_action_options" to
+                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions),
+                        "dependabot_alerts" to SdkClient.omitIfNull(dependabotAlerts),
+                        "dependabot_security_updates" to
+                            SdkClient.omitIfNull(dependabotSecurityUpdates),
+                        "dependabot_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(dependabotDelegatedAlertDismissal),
+                        "code_scanning_options" to SdkClient.omitIfNull(codeScanningOptions),
+                        "code_scanning_default_setup" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetup),
+                        "code_scanning_default_setup_options" to
                             SdkClient.omitIfNull(codeScanningDefaultSetupOptions),
-                            "code_scanning_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal), "secret_protection" to
-                            SdkClient.omitIfNull(secretProtection),
-                            "secret_scanning" to SdkClient.omitIfNull(secretScanning),
-                            "secret_scanning_push_protection" to
-                            SdkClient.omitIfNull(secretScanningPushProtection), "secret_scanning_delegated_bypass" to
+                        "code_scanning_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal),
+                        "secret_protection" to SdkClient.omitIfNull(secretProtection),
+                        "secret_scanning" to SdkClient.omitIfNull(secretScanning),
+                        "secret_scanning_push_protection" to
+                            SdkClient.omitIfNull(secretScanningPushProtection),
+                        "secret_scanning_delegated_bypass" to
                             SdkClient.omitIfNull(secretScanningDelegatedBypass),
-                            "secret_scanning_delegated_bypass_options" to
+                        "secret_scanning_delegated_bypass_options" to
                             SdkClient.omitIfNull(secretScanningDelegatedBypassOptions),
-                            "secret_scanning_validity_checks" to
+                        "secret_scanning_validity_checks" to
                             SdkClient.omitIfNull(secretScanningValidityChecks),
-                            "secret_scanning_non_provider_patterns" to
+                        "secret_scanning_non_provider_patterns" to
                             SdkClient.omitIfNull(secretScanningNonProviderPatterns),
-                            "secret_scanning_generic_secrets" to
+                        "secret_scanning_generic_secrets" to
                             SdkClient.omitIfNull(secretScanningGenericSecrets),
-                            "secret_scanning_delegated_alert_dismissal" to
+                        "secret_scanning_delegated_alert_dismissal" to
                             SdkClient.omitIfNull(secretScanningDelegatedAlertDismissal),
-                            "secret_scanning_extended_metadata" to
-                            SdkClient.omitIfNull(secretScanningExtendedMetadata), "private_vulnerability_reporting" to
+                        "secret_scanning_extended_metadata" to
+                            SdkClient.omitIfNull(secretScanningExtendedMetadata),
+                        "private_vulnerability_reporting" to
                             SdkClient.omitIfNull(privateVulnerabilityReporting),
-                            "enforcement" to SdkClient.omitIfNull(enforcement)),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                    ),
                 operationId = "codeSecurityCreateConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -1243,28 +1374,29 @@ internal object CodeSecurityCreateConfigurationOperation {
 
 internal object CodeSecurityGetDefaultConfigurationsOperation {
     /**
-     * Lists the default code security configurations for an organization. The authenticated user must be an
-     * administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists the default code security configurations for an organization. The authenticated user
+     * must be an administrator or security manager for the organization to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `read:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun codeSecurityGetDefaultConfigurations(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityDefaultConfigurations {
         return codeSecurityGetDefaultConfigurationsWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [codeSecurityGetDefaultConfigurations], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codeSecurityGetDefaultConfigurations], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityGetDefaultConfigurationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityDefaultConfigurations> {
         return SdkClient.request<CodeSecurityDefaultConfigurations>(
             SdkClient.RequestSpec(
@@ -1274,7 +1406,7 @@ internal object CodeSecurityGetDefaultConfigurationsOperation {
                 config = clientConfig,
                 operationId = "codeSecurityGetDefaultConfigurations",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -1282,39 +1414,46 @@ internal object CodeSecurityGetDefaultConfigurationsOperation {
 
 internal object CodeSecurityDetachConfigurationOperation {
     /**
-     * Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but
-     * will no longer be associated with the configuration. The authenticated user must be an administrator or security
-     * manager for the organization to use this endpoint. Repositories with active enterprise-enforced attachments are
-     * skipped unless the authenticated user can manage the enterprise's code security settings; the rest are detached.
-     * Inactive enterprise-enforced…
+     * Detach code security configuration(s) from a set of repositories. Repositories will retain
+     * their settings but will no longer be associated with the configuration. The authenticated
+     * user must be an administrator or security manager for the organization to use this endpoint.
+     * Repositories with active enterprise-enforced attachments are skipped unless the authenticated
+     * user can manage the enterprise's code security settings; the rest are detached. Inactive
+     * enterprise-enforced…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedRepositoryIds An array of repository IDs to detach from
-     *   configurations. Up to 250 IDs can be provided.
+     * @param selectedRepositoryIds An array of repository IDs to detach from configurations. Up to
+     *   250 IDs can be provided.
      */
     suspend fun codeSecurityDetachConfiguration(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codeSecurityDetachConfigurationWithRawResponse(clientConfig, org, selectedRepositoryIds, options).data
+        return codeSecurityDetachConfigurationWithRawResponse(
+                clientConfig,
+                org,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityDetachConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityDetachConfiguration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityDetachConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems(
             "selected_repository_ids",
             selectedRepositoryIds,
-            Validation.LengthOpts(min = 1, max = 250)
+            Validation.LengthOpts(min = 1, max = 250),
         )
 
         return SdkClient.request<Unit>(
@@ -1327,12 +1466,13 @@ internal object CodeSecurityDetachConfigurationOperation {
                 operationId = "codeSecurityDetachConfiguration",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -1340,32 +1480,37 @@ internal object CodeSecurityDetachConfigurationOperation {
 
 internal object CodeSecurityGetConfigurationOperation {
     /**
-     * Gets a code security configuration available in an organization. The authenticated user must be an administrator
-     * or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `write:org` scope to use this endpoint.
+     * Gets a code security configuration available in an organization. The authenticated user must
+     * be an administrator or security manager for the organization to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
+     * @param configurationId The unique identifier of the code security configuration.
      */
     suspend fun codeSecurityGetConfiguration(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
-        return codeSecurityGetConfigurationWithRawResponse(clientConfig, org, configurationId, options).data
+        return codeSecurityGetConfigurationWithRawResponse(
+                clientConfig,
+                org,
+                configurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityGetConfiguration], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeSecurityGetConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         return SdkClient.request<CodeSecurityConfiguration>(
             SdkClient.RequestSpec(
@@ -1376,7 +1521,7 @@ internal object CodeSecurityGetConfigurationOperation {
                 config = clientConfig,
                 operationId = "codeSecurityGetConfiguration",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -1384,61 +1529,51 @@ internal object CodeSecurityGetConfigurationOperation {
 
 internal object CodeSecurityUpdateConfigurationOperation {
     /**
-     * Updates a code security configuration in an organization. The authenticated user must be an administrator or
-     * security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-     * need the `write:org` scope to use this endpoint.
+     * Updates a code security configuration in an organization. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. OAuth app tokens
+     * and personal access tokens (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param name The name of the code security configuration. Must be unique within
-     *   the organization.
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param name The name of the code security configuration. Must be unique within the
+     *   organization.
      * @param description A description of the code security configuration
-     * @param advancedSecurity The enablement status of GitHub Advanced Security
-     *   features. `enabled` will enable both Code Security and Secret Protection
-     *   features. > \[!WARNING\] > `code_security` and `secret_protection` are
-     *   deprecated values for this field. Prefer the individual `code_security` and
-     *   `secret_protection` fields to set the status of these features.
+     * @param advancedSecurity The enablement status of GitHub Advanced Security features. `enabled`
+     *   will enable both Code Security and Secret Protection features. > \[!WARNING\] >
+     *   `code_security` and `secret_protection` are deprecated values for this field. Prefer the
+     *   individual `code_security` and `secret_protection` fields to set the status of these
+     *   features.
      * @param codeSecurity The enablement status of GitHub Code Security features.
      * @param dependencyGraph The enablement status of Dependency Graph
-     * @param dependencyGraphAutosubmitAction The enablement status of Automatic
-     *   dependency submission
-     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic
-     *   dependency submission
+     * @param dependencyGraphAutosubmitAction The enablement status of Automatic dependency
+     *   submission
+     * @param dependencyGraphAutosubmitActionOptions Feature options for Automatic dependency
+     *   submission
      * @param dependabotAlerts The enablement status of Dependabot alerts
-     * @param dependabotSecurityUpdates The enablement status of Dependabot security
-     *   updates
-     * @param dependabotDelegatedAlertDismissal The enablement status of Dependabot
-     *   delegated alert dismissal. Requires Dependabot alerts to be enabled.
-     * @param codeScanningDefaultSetup The enablement status of code scanning default
-     *   setup
-     * @param codeScanningDefaultSetupOptions Feature options for code scanning
-     *   default setup
-     * @param codeScanningOptions Security Configuration feature options for code
-     *   scanning
-     * @param codeScanningDelegatedAlertDismissal The enablement status of code
-     *   scanning delegated alert dismissal
-     * @param secretProtection The enablement status of GitHub Secret Protection
-     *   features.
+     * @param dependabotSecurityUpdates The enablement status of Dependabot security updates
+     * @param dependabotDelegatedAlertDismissal The enablement status of Dependabot delegated alert
+     *   dismissal. Requires Dependabot alerts to be enabled.
+     * @param codeScanningDefaultSetup The enablement status of code scanning default setup
+     * @param codeScanningDefaultSetupOptions Feature options for code scanning default setup
+     * @param codeScanningOptions Security Configuration feature options for code scanning
+     * @param codeScanningDelegatedAlertDismissal The enablement status of code scanning delegated
+     *   alert dismissal
+     * @param secretProtection The enablement status of GitHub Secret Protection features.
      * @param secretScanning The enablement status of secret scanning
-     * @param secretScanningPushProtection The enablement status of secret scanning
-     *   push protection
-     * @param secretScanningDelegatedBypass The enablement status of secret scanning
-     *   delegated bypass
-     * @param secretScanningDelegatedBypassOptions Feature options for secret
-     *   scanning delegated bypass
-     * @param secretScanningValidityChecks The enablement status of secret scanning
-     *   validity checks
-     * @param secretScanningNonProviderPatterns The enablement status of secret
-     *   scanning non-provider patterns
-     * @param secretScanningGenericSecrets The enablement status of Copilot secret
-     *   scanning
-     * @param secretScanningDelegatedAlertDismissal The enablement status of secret
-     *   scanning delegated alert dismissal
-     * @param secretScanningExtendedMetadata The enablement status of secret scanning
-     *   extended metadata
-     * @param privateVulnerabilityReporting The enablement status of private
-     *   vulnerability reporting
+     * @param secretScanningPushProtection The enablement status of secret scanning push protection
+     * @param secretScanningDelegatedBypass The enablement status of secret scanning delegated
+     *   bypass
+     * @param secretScanningDelegatedBypassOptions Feature options for secret scanning delegated
+     *   bypass
+     * @param secretScanningValidityChecks The enablement status of secret scanning validity checks
+     * @param secretScanningNonProviderPatterns The enablement status of secret scanning
+     *   non-provider patterns
+     * @param secretScanningGenericSecrets The enablement status of Copilot secret scanning
+     * @param secretScanningDelegatedAlertDismissal The enablement status of secret scanning
+     *   delegated alert dismissal
+     * @param secretScanningExtendedMetadata The enablement status of secret scanning extended
+     *   metadata
+     * @param privateVulnerabilityReporting The enablement status of private vulnerability reporting
      * @param enforcement The enforcement status for a security configuration
      */
     suspend fun codeSecurityUpdateConfiguration(
@@ -1450,70 +1585,95 @@ internal object CodeSecurityUpdateConfigurationOperation {
         advancedSecurity: CodeSecurityUpdateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
+        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityUpdateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfiguration {
         return codeSecurityUpdateConfigurationWithRawResponse(
-            clientConfig,
-            org,
-            configurationId,
-            name,
-            description,
-            advancedSecurity,
-            codeSecurity,
-            dependencyGraph,
-            dependencyGraphAutosubmitAction,
-            dependencyGraphAutosubmitActionOptions,
-            dependabotAlerts,
-            dependabotSecurityUpdates,
-            dependabotDelegatedAlertDismissal,
-            codeScanningDefaultSetup,
-            codeScanningDefaultSetupOptions,
-            codeScanningOptions,
-            codeScanningDelegatedAlertDismissal,
-            secretProtection,
-            secretScanning,
-            secretScanningPushProtection,
-            secretScanningDelegatedBypass,
-            secretScanningDelegatedBypassOptions,
-            secretScanningValidityChecks,
-            secretScanningNonProviderPatterns,
-            secretScanningGenericSecrets,
-            secretScanningDelegatedAlertDismissal,
-            secretScanningExtendedMetadata,
-            privateVulnerabilityReporting,
-            enforcement,
-            options
-        ).data
+                clientConfig,
+                org,
+                configurationId,
+                name,
+                description,
+                advancedSecurity,
+                codeSecurity,
+                dependencyGraph,
+                dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitActionOptions,
+                dependabotAlerts,
+                dependabotSecurityUpdates,
+                dependabotDelegatedAlertDismissal,
+                codeScanningDefaultSetup,
+                codeScanningDefaultSetupOptions,
+                codeScanningOptions,
+                codeScanningDelegatedAlertDismissal,
+                secretProtection,
+                secretScanning,
+                secretScanningPushProtection,
+                secretScanningDelegatedBypass,
+                secretScanningDelegatedBypassOptions,
+                secretScanningValidityChecks,
+                secretScanningNonProviderPatterns,
+                secretScanningGenericSecrets,
+                secretScanningDelegatedAlertDismissal,
+                secretScanningExtendedMetadata,
+                privateVulnerabilityReporting,
+                enforcement,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityUpdateConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityUpdateConfiguration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityUpdateConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -1524,32 +1684,56 @@ internal object CodeSecurityUpdateConfigurationOperation {
         advancedSecurity: CodeSecurityUpdateConfigurationAdvancedSecurityEnum? = null,
         codeSecurity: CodeSecurityUpdateConfigurationCodeSecurityEnum? = null,
         dependencyGraph: CodeSecurityUpdateConfigurationDependencyGraphEnum? = null,
-        dependencyGraphAutosubmitAction: CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? = null,
-        dependencyGraphAutosubmitActionOptions: CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
+        dependencyGraphAutosubmitAction:
+            CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionEnum? =
+            null,
+        dependencyGraphAutosubmitActionOptions:
+            CodeSecurity.CodeSecurityUpdateConfigurationDependencyGraphAutosubmitActionOptions? =
             null,
         dependabotAlerts: CodeSecurityUpdateConfigurationDependabotAlertsEnum? = null,
-        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? = null,
-        dependabotDelegatedAlertDismissal: CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? = null,
-        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? = null,
+        dependabotSecurityUpdates: CodeSecurityUpdateConfigurationDependabotSecurityUpdatesEnum? =
+            null,
+        dependabotDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationDependabotDelegatedAlertDismissalEnum? =
+            null,
+        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationCodeScanningDefaultSetupEnum? =
+            null,
         codeScanningDefaultSetupOptions: CodeScanningDefaultSetupOptions? = null,
         codeScanningOptions: CodeScanningOptions? = null,
-        codeScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        codeScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationCodeScanningDelegatedAlertDismissalEnum? =
             null,
         secretProtection: CodeSecurityUpdateConfigurationSecretProtectionEnum? = null,
         secretScanning: CodeSecurityUpdateConfigurationSecretScanningEnum? = null,
-        secretScanningPushProtection: CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? = null,
-        secretScanningDelegatedBypass: CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? = null,
-        secretScanningDelegatedBypassOptions: CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+        secretScanningPushProtection:
+            CodeSecurityUpdateConfigurationSecretScanningPushProtectionEnum? =
             null,
-        secretScanningValidityChecks: CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? = null,
-        secretScanningNonProviderPatterns: CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? = null,
-        secretScanningGenericSecrets: CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? = null,
-        secretScanningDelegatedAlertDismissal: CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        secretScanningDelegatedBypass:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassEnum? =
             null,
-        secretScanningExtendedMetadata: CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? = null,
-        privateVulnerabilityReporting: CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? = null,
+        secretScanningDelegatedBypassOptions:
+            CodeSecurity.CodeSecurityUpdateConfigurationSecretScanningDelegatedBypassOptions? =
+            null,
+        secretScanningValidityChecks:
+            CodeSecurityUpdateConfigurationSecretScanningValidityChecksEnum? =
+            null,
+        secretScanningNonProviderPatterns:
+            CodeSecurityUpdateConfigurationSecretScanningNonProviderPatternsEnum? =
+            null,
+        secretScanningGenericSecrets:
+            CodeSecurityUpdateConfigurationSecretScanningGenericSecretsEnum? =
+            null,
+        secretScanningDelegatedAlertDismissal:
+            CodeSecurityUpdateConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+            null,
+        secretScanningExtendedMetadata:
+            CodeSecurityUpdateConfigurationSecretScanningExtendedMetadataEnum? =
+            null,
+        privateVulnerabilityReporting:
+            CodeSecurityUpdateConfigurationPrivateVulnerabilityReportingEnum? =
+            null,
         enforcement: CodeSecurityUpdateConfigurationEnforcementEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfiguration> {
         if (description != null) {
             Validation.validateLength("description", description, Validation.LengthOpts(max = 255))
@@ -1562,52 +1746,61 @@ internal object CodeSecurityUpdateConfigurationOperation {
                     "/configurations" +
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "advanced_security" to
-                            SdkClient.omitIfNull(advancedSecurity),
-                            "code_security" to SdkClient.omitIfNull(codeSecurity),
-                            "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
-                            "dependency_graph_autosubmit_action" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "advanced_security" to SdkClient.omitIfNull(advancedSecurity),
+                        "code_security" to SdkClient.omitIfNull(codeSecurity),
+                        "dependency_graph" to SdkClient.omitIfNull(dependencyGraph),
+                        "dependency_graph_autosubmit_action" to
                             SdkClient.omitIfNull(dependencyGraphAutosubmitAction),
-                            "dependency_graph_autosubmit_action_options" to
-                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions), "dependabot_alerts" to
-                            SdkClient.omitIfNull(dependabotAlerts), "dependabot_security_updates" to
-                            SdkClient.omitIfNull(dependabotSecurityUpdates), "dependabot_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(dependabotDelegatedAlertDismissal), "code_scanning_default_setup" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetup), "code_scanning_default_setup_options" to
-                            SdkClient.omitIfNull(codeScanningDefaultSetupOptions), "code_scanning_options" to
-                            SdkClient.omitIfNull(codeScanningOptions), "code_scanning_delegated_alert_dismissal" to
-                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal), "secret_protection" to
-                            SdkClient.omitIfNull(secretProtection),
-                            "secret_scanning" to SdkClient.omitIfNull(secretScanning),
-                            "secret_scanning_push_protection" to
-                            SdkClient.omitIfNull(secretScanningPushProtection), "secret_scanning_delegated_bypass" to
+                        "dependency_graph_autosubmit_action_options" to
+                            SdkClient.omitIfNull(dependencyGraphAutosubmitActionOptions),
+                        "dependabot_alerts" to SdkClient.omitIfNull(dependabotAlerts),
+                        "dependabot_security_updates" to
+                            SdkClient.omitIfNull(dependabotSecurityUpdates),
+                        "dependabot_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(dependabotDelegatedAlertDismissal),
+                        "code_scanning_default_setup" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetup),
+                        "code_scanning_default_setup_options" to
+                            SdkClient.omitIfNull(codeScanningDefaultSetupOptions),
+                        "code_scanning_options" to SdkClient.omitIfNull(codeScanningOptions),
+                        "code_scanning_delegated_alert_dismissal" to
+                            SdkClient.omitIfNull(codeScanningDelegatedAlertDismissal),
+                        "secret_protection" to SdkClient.omitIfNull(secretProtection),
+                        "secret_scanning" to SdkClient.omitIfNull(secretScanning),
+                        "secret_scanning_push_protection" to
+                            SdkClient.omitIfNull(secretScanningPushProtection),
+                        "secret_scanning_delegated_bypass" to
                             SdkClient.omitIfNull(secretScanningDelegatedBypass),
-                            "secret_scanning_delegated_bypass_options" to
+                        "secret_scanning_delegated_bypass_options" to
                             SdkClient.omitIfNull(secretScanningDelegatedBypassOptions),
-                            "secret_scanning_validity_checks" to
+                        "secret_scanning_validity_checks" to
                             SdkClient.omitIfNull(secretScanningValidityChecks),
-                            "secret_scanning_non_provider_patterns" to
+                        "secret_scanning_non_provider_patterns" to
                             SdkClient.omitIfNull(secretScanningNonProviderPatterns),
-                            "secret_scanning_generic_secrets" to
+                        "secret_scanning_generic_secrets" to
                             SdkClient.omitIfNull(secretScanningGenericSecrets),
-                            "secret_scanning_delegated_alert_dismissal" to
+                        "secret_scanning_delegated_alert_dismissal" to
                             SdkClient.omitIfNull(secretScanningDelegatedAlertDismissal),
-                            "secret_scanning_extended_metadata" to
-                            SdkClient.omitIfNull(secretScanningExtendedMetadata), "private_vulnerability_reporting" to
+                        "secret_scanning_extended_metadata" to
+                            SdkClient.omitIfNull(secretScanningExtendedMetadata),
+                        "private_vulnerability_reporting" to
                             SdkClient.omitIfNull(privateVulnerabilityReporting),
-                            "enforcement" to SdkClient.omitIfNull(enforcement)),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                    ),
                 operationId = "codeSecurityUpdateConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -1615,33 +1808,39 @@ internal object CodeSecurityUpdateConfigurationOperation {
 
 internal object CodeSecurityDeleteConfigurationOperation {
     /**
-     * Deletes the desired code security configuration from an organization. Repositories attached to the configuration
-     * will retain their settings but will no longer be associated with the configuration. The authenticated user must
-     * be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `write:org` scope to use this endpoint.
+     * Deletes the desired code security configuration from an organization. Repositories attached
+     * to the configuration will retain their settings but will no longer be associated with the
+     * configuration. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
+     * @param configurationId The unique identifier of the code security configuration.
      */
     suspend fun codeSecurityDeleteConfiguration(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codeSecurityDeleteConfigurationWithRawResponse(clientConfig, org, configurationId, options).data
+        return codeSecurityDeleteConfigurationWithRawResponse(
+                clientConfig,
+                org,
+                configurationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityDeleteConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityDeleteConfiguration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityDeleteConfigurationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1653,12 +1852,13 @@ internal object CodeSecurityDeleteConfigurationOperation {
                 operationId = "codeSecurityDeleteConfiguration",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }

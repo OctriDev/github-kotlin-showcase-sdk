@@ -17,24 +17,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListRelatesToOperation {
     /**
-     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-     * then use `page` and `per_page` to paginate the results.
+     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue, then use `page` and `per_page` to paginate the results.
      *
-     * You can use the REST API to list the issues that are related to an issue. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the issues that are related to an issue. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListRelatesTo(
         clientConfig: ClientConfig,
@@ -43,12 +43,24 @@ internal object IssuesListRelatesToOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
-        return issuesListRelatesToWithRawResponse(clientConfig, owner, repo, issueNumber, perPage, page, options).data
+        return issuesListRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListRelatesTo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListRelatesTo], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListRelatesToWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -56,7 +68,7 @@ internal object IssuesListRelatesToOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         return SdkClient.request<List<Issue>>(
             SdkClient.RequestSpec(
@@ -65,37 +77,42 @@ internal object IssuesListRelatesToOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/relates_to",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListRelatesTo",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-     * then use `page` and `per_page` to paginate the results.
+     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue, then use `page` and `per_page` to paginate the results.
      *
-     * You can use the REST API to list the issues that are related to an issue. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the issues that are related to an issue. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListRelatesToPaginated(
         clientConfig: ClientConfig,
@@ -104,9 +121,11 @@ internal object IssuesListRelatesToOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        sdkItems(issuesListRelatesToPages(clientConfig, owner, repo, issueNumber, perPage, page, options))
+        sdkItems(
+            issuesListRelatesToPages(clientConfig, owner, repo, issueNumber, perPage, page, options)
+        )
 
     /** The pages of [issuesListRelatesToPaginated], each with the answer it came in. */
     fun issuesListRelatesToPages(
@@ -116,32 +135,35 @@ internal object IssuesListRelatesToOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListRelatesTo(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListRelatesTo(clientConfig, owner, repo, issueNumber, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesAddRelatesToOperation {
     /**
-     * Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with
-     * `owner`, `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating
-     * content too quickly with this operation may result in secondary rate limiting.
+     * Adds a relationship marking one issue as related to another issue in a repository. Identify
+     * the issue with `owner`, `repo`, and `issue_number`, and provide the related issue's
+     * `issue_id` in the request body. Creating content too quickly with this operation may result
+     * in secondary rate limiting.
      *
-     * You can use the REST API to mark an issue as related to another issue. Creating content too quickly using this
-     * endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and Best
-     * practices for using the REST API. This endpoint supports the following custom media types. For more information,
-     * see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * You can use the REST API to mark an issue as related to another issue. Creating content too
+     * quickly using this endpoint may result in secondary rate limiting. For more information, see
+     * Rate limits for the API and Best practices for using the REST API. This endpoint supports the
+     * following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
      * `body`. This is the default if you do…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param issueId The id of the issue to mark as related to the current issue
      */
@@ -151,19 +173,30 @@ internal object IssuesAddRelatesToOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
-        return issuesAddRelatesToWithRawResponse(clientConfig, owner, repo, issueNumber, issueId, options).data
+        return issuesAddRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
+            .data
     }
 
-    /** [issuesAddRelatesTo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesAddRelatesTo], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesAddRelatesToWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -175,13 +208,14 @@ internal object IssuesAddRelatesToOperation {
                 body = SdkClient.bodyMap("issue_id" to issueId),
                 operationId = "issuesAddRelatesTo",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -189,19 +223,20 @@ internal object IssuesAddRelatesToOperation {
 
 internal object IssuesRemoveRelatesToOperation {
     /**
-     * Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`,
-     * and `issue_id` to identify the issue pair whose relationship you want to remove.
+     * Removes the related-issue relationship between two issues in a repository. Use `owner`,
+     * `repo`, `issue_number`, and `issue_id` to identify the issue pair whose relationship you want
+     * to remove.
      *
-     * You can use the REST API to remove a 'relates to' relationship between two issues. Removing content too quickly
-     * using this endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and
-     * Best practices for using the REST API. This endpoint supports the following custom media types. For more
-     * information, see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response
-     * will include `body`. This is the…
+     * You can use the REST API to remove a 'relates to' relationship between two issues. Removing
+     * content too quickly using this endpoint may result in secondary rate limiting. For more
+     * information, see Rate limits for the API and Best practices for using the REST API. This
+     * endpoint supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param issueId The id of the related issue to remove
      */
@@ -211,19 +246,30 @@ internal object IssuesRemoveRelatesToOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
-        return issuesRemoveRelatesToWithRawResponse(clientConfig, owner, repo, issueNumber, issueId, options).data
+        return issuesRemoveRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
+            .data
     }
 
-    /** [issuesRemoveRelatesTo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesRemoveRelatesTo], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesRemoveRelatesToWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -235,13 +281,14 @@ internal object IssuesRemoveRelatesToOperation {
                 config = clientConfig,
                 operationId = "issuesRemoveRelatesTo",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }

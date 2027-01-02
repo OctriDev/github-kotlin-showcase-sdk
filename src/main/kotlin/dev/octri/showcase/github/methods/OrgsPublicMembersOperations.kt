@@ -19,37 +19,44 @@ internal object OrgsListPublicMembersOperation {
      * Members of an organization can choose to have their membership publicized or not.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListPublicMembers(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return orgsListPublicMembersWithRawResponse(clientConfig, org, perPage, page, options).data
     }
 
-    /** [orgsListPublicMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListPublicMembers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsListPublicMembersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/public_members",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListPublicMembers",
-                options = options
+                options = options,
             )
         )
     }
@@ -58,17 +65,17 @@ internal object OrgsListPublicMembersOperation {
      * Members of an organization can choose to have their membership publicized or not.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListPublicMembersPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(orgsListPublicMembersPages(clientConfig, org, perPage, page, options))
 
@@ -78,14 +85,15 @@ internal object OrgsListPublicMembersOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListPublicMembers(clientConfig, org, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListPublicMembers(clientConfig, org, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCheckPublicMembershipForUserOperation {
@@ -99,20 +107,21 @@ internal object OrgsCheckPublicMembershipForUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsCheckPublicMembershipForUserWithRawResponse(clientConfig, org, username, options).data
+        return orgsCheckPublicMembershipForUserWithRawResponse(clientConfig, org, username, options)
+            .data
     }
 
     /**
-     * [orgsCheckPublicMembershipForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsCheckPublicMembershipForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsCheckPublicMembershipForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -122,7 +131,7 @@ internal object OrgsCheckPublicMembershipForUserOperation {
                 config = clientConfig,
                 operationId = "orgsCheckPublicMembershipForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -130,9 +139,9 @@ internal object OrgsCheckPublicMembershipForUserOperation {
 
 internal object OrgsSetPublicMembershipForAuthenticatedUserOperation {
     /**
-     * The user can publicize their own membership. (A user cannot publicize the membership for another user.) Note that
-     * you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "HTTP
-     * method."
+     * The user can publicize their own membership. (A user cannot publicize the membership for
+     * another user.) Note that you'll need to set `Content-Length` to zero when calling out to this
+     * endpoint. For more information, see "HTTP method."
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -141,20 +150,26 @@ internal object OrgsSetPublicMembershipForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(clientConfig, org, username, options).data
+        return orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsSetPublicMembershipForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [orgsSetPublicMembershipForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun orgsSetPublicMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -165,7 +180,7 @@ internal object OrgsSetPublicMembershipForAuthenticatedUserOperation {
                 operationId = "orgsSetPublicMembershipForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -173,8 +188,8 @@ internal object OrgsSetPublicMembershipForAuthenticatedUserOperation {
 
 internal object OrgsRemovePublicMembershipForAuthenticatedUserOperation {
     /**
-     * Removes the public membership for the authenticated user from the specified organization, unless public
-     * visibility is enforced by default.
+     * Removes the public membership for the authenticated user from the specified organization,
+     * unless public visibility is enforced by default.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -183,20 +198,26 @@ internal object OrgsRemovePublicMembershipForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(clientConfig, org, username, options).data
+        return orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsRemovePublicMembershipForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [orgsRemovePublicMembershipForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun orgsRemovePublicMembershipForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -206,7 +227,7 @@ internal object OrgsRemovePublicMembershipForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "orgsRemovePublicMembershipForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

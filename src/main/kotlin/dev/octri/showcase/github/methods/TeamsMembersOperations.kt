@@ -19,19 +19,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object TeamsListMembersInOrgOperation {
     /**
-     * Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
-     * `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
-     * or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
-     * without additional requests. To list members in a team, the team must be visible to the authenticated user. >
-     * \[!NOTE\] > You can also specify a team…
+     * Team members will include the members of child teams. Each member includes their `role` on
+     * the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership
+     * is inherited from a child team (`true`) or is a direct membership (`false`). These fields let
+     * you read a member's role and direct/inherited status without additional requests. To list
+     * members in a team, the team must be visible to the authenticated user. > \[!NOTE\] > You can
+     * also specify a team…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
      * @param role Filters members returned by their role in the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun teamsListMembersInOrg(
         clientConfig: ClientConfig,
@@ -40,12 +41,24 @@ internal object TeamsListMembersInOrgOperation {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamMember> {
-        return teamsListMembersInOrgWithRawResponse(clientConfig, org, teamSlug, role, perPage, page, options).data
+        return teamsListMembersInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                role,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [teamsListMembersInOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsListMembersInOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun teamsListMembersInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -53,7 +66,7 @@ internal object TeamsListMembersInOrgOperation {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamMember>> {
         return SdkClient.request<List<TeamMember>>(
             SdkClient.RequestSpec(
@@ -61,31 +74,33 @@ internal object TeamsListMembersInOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/teams" +
                     "/${SdkClient.encodePathSegment(teamSlug, name = "team_slug")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "role" to SdkClient.queryValue(role),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "role" to SdkClient.queryValue(role),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListMembersInOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
-     * `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
-     * or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
-     * without additional requests. To list members in a team, the team must be visible to the authenticated user. >
-     * \[!NOTE\] > You can also specify a team…
+     * Team members will include the members of child teams. Each member includes their `role` on
+     * the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership
+     * is inherited from a child team (`true`) or is a direct membership (`false`). These fields let
+     * you read a member's role and direct/inherited status without additional requests. To list
+     * members in a team, the team must be visible to the authenticated user. > \[!NOTE\] > You can
+     * also specify a team…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
      * @param role Filters members returned by their role in the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun teamsListMembersInOrgPaginated(
         clientConfig: ClientConfig,
@@ -94,9 +109,11 @@ internal object TeamsListMembersInOrgOperation {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamMember> =
-        sdkItems(teamsListMembersInOrgPages(clientConfig, org, teamSlug, role, perPage, page, options))
+        sdkItems(
+            teamsListMembersInOrgPages(clientConfig, org, teamSlug, role, perPage, page, options)
+        )
 
     /** The pages of [teamsListMembersInOrgPaginated], each with the answer it came in. */
     fun teamsListMembersInOrgPages(
@@ -106,32 +123,34 @@ internal object TeamsListMembersInOrgOperation {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<TeamMember>, TeamMember>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListMembersInOrg(clientConfig, org, teamSlug, role, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<TeamMember>, TeamMember>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                teamsListMembersInOrg(clientConfig, org, teamSlug, role, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsListMembersLegacyOperation {
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List team members` endpoint. Team members
-     * will include the members of child teams. Each member includes their `role` on the team (`member` or `maintainer`)
-     * and an `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct
-     * membership (`false`).
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List team members` endpoint. Team members will include the members of child teams. Each
+     * > member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag
+     * > indicating whether the membership is inherited from a child team (`true`) or is a direct
+     * > membership (`false`).
      *
      * @param teamId The unique identifier of the team.
      * @param role Filters members returned by their role in the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -141,12 +160,23 @@ internal object TeamsListMembersLegacyOperation {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamMember> {
-        return teamsListMembersLegacyWithRawResponse(clientConfig, teamId, role, perPage, page, options).data
+        return teamsListMembersLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                role,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [teamsListMembersLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsListMembersLegacy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsListMembersLegacyWithRawResponse(
         clientConfig: ClientConfig,
@@ -154,40 +184,41 @@ internal object TeamsListMembersLegacyOperation {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamMember>> {
         return SdkClient.request<List<TeamMember>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/teams/${SdkClient.encodePathSegment(teamId, name = "team_id")}/members",
                 config = clientConfig,
-                query = mapOf(
-                    "role" to SdkClient.queryValue(role),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "role" to SdkClient.queryValue(role),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "teamsListMembersLegacy",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-     * Teams API. We recommend migrating your existing code to use the new \[`List team members` endpoint. Team members
-     * will include the members of child teams. Each member includes their `role` on the team (`member` or `maintainer`)
-     * and an `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct
-     * membership (`false`).
+     * > !WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > \[`List team members` endpoint. Team members will include the members of child teams. Each
+     * > member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag
+     * > indicating whether the membership is inherited from a child team (`true`) or is a direct
+     * > membership (`false`).
      *
      * @param teamId The unique identifier of the team.
      * @param role Filters members returned by their role in the team.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -197,7 +228,7 @@ internal object TeamsListMembersLegacyOperation {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamMember> =
         sdkItems(teamsListMembersLegacyPages(clientConfig, teamId, role, perPage, page, options))
 
@@ -210,26 +241,26 @@ internal object TeamsListMembersLegacyOperation {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<TeamMember>, TeamMember>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = teamsListMembersLegacy(clientConfig, teamId, role, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<TeamMember>, TeamMember>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = teamsListMembersLegacy(clientConfig, teamId, role, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object TeamsGetMemberLegacyOperation {
     /**
-     * The "Get team member" endpoint (described below) is closing down. We recommend using the Get team membership for
-     * a user endpoint instead. It allows you to get both active and pending memberships. To list members in a team, the
-     * team must be visible to the authenticated user.
+     * The "Get team member" endpoint (described below) is closing down. We recommend using the Get
+     * team membership for a user endpoint instead. It allows you to get both active and pending
+     * memberships. To list members in a team, the team must be visible to the authenticated user.
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -237,18 +268,21 @@ internal object TeamsGetMemberLegacyOperation {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return teamsGetMemberLegacyWithRawResponse(clientConfig, teamId, username, options).data
     }
 
-    /** [teamsGetMemberLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsGetMemberLegacy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsGetMemberLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -258,7 +292,7 @@ internal object TeamsGetMemberLegacyOperation {
                 config = clientConfig,
                 operationId = "teamsGetMemberLegacy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -266,16 +300,16 @@ internal object TeamsGetMemberLegacyOperation {
 
 internal object TeamsAddMemberLegacyOperation {
     /**
-     * The "Add team member" endpoint (described below) is closing down. We recommend using the Add or update team
-     * membership for a user endpoint instead. It allows you to invite new organization members to your teams. Team
-     * synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. To add someone to a team, the authenticated user must be an
-     * organization owner or a team maintainer in the…
+     * The "Add team member" endpoint (described below) is closing down. We recommend using the Add
+     * or update team membership for a user endpoint instead. It allows you to invite new
+     * organization members to your teams. Team synchronization is available for organizations using
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. To add someone to a team, the authenticated user must be an organization owner
+     * or a team maintainer in the…
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -283,18 +317,21 @@ internal object TeamsAddMemberLegacyOperation {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return teamsAddMemberLegacyWithRawResponse(clientConfig, teamId, username, options).data
     }
 
-    /** [teamsAddMemberLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [teamsAddMemberLegacy], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsAddMemberLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -305,7 +342,7 @@ internal object TeamsAddMemberLegacyOperation {
                 operationId = "teamsAddMemberLegacy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }
@@ -313,16 +350,16 @@ internal object TeamsAddMemberLegacyOperation {
 
 internal object TeamsRemoveMemberLegacyOperation {
     /**
-     * The "Remove team member" endpoint (described below) is closing down. We recommend using the Remove team
-     * membership for a user endpoint instead. It allows you to remove both active and pending memberships. Team
-     * synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. To remove a team member, the authenticated user must have 'admin'
-     * permissions to the team or be an owner of the…
+     * The "Remove team member" endpoint (described below) is closing down. We recommend using the
+     * Remove team membership for a user endpoint instead. It allows you to remove both active and
+     * pending memberships. Team synchronization is available for organizations using GitHub
+     * Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. To remove a team member, the authenticated user must have 'admin' permissions
+     * to the team or be an owner of the…
      *
      * @param teamId The unique identifier of the team.
      * @param username The handle for the GitHub user account.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -330,20 +367,21 @@ internal object TeamsRemoveMemberLegacyOperation {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return teamsRemoveMemberLegacyWithRawResponse(clientConfig, teamId, username, options).data
     }
 
     /**
-     * [teamsRemoveMemberLegacy], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [teamsRemoveMemberLegacy], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun teamsRemoveMemberLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -353,7 +391,7 @@ internal object TeamsRemoveMemberLegacyOperation {
                 config = clientConfig,
                 operationId = "teamsRemoveMemberLegacy",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

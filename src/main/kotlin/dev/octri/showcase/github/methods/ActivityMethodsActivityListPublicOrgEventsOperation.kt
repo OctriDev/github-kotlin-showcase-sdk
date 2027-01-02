@@ -15,64 +15,69 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActivityMethodsActivityListPublicOrgEventsOperation {
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListPublicOrgEvents(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Event> {
-        return activityListPublicOrgEventsWithRawResponse(clientConfig, org, perPage, page, options).data
+        return activityListPublicOrgEventsWithRawResponse(clientConfig, org, perPage, page, options)
+            .data
     }
 
     /**
-     * [activityListPublicOrgEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [activityListPublicOrgEvents], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun activityListPublicOrgEventsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Event>> {
         return SdkClient.request<List<Event>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/events",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListPublicOrgEvents",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListPublicOrgEventsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Event> =
         sdkItems(activityListPublicOrgEventsPages(clientConfig, org, perPage, page, options))
 
@@ -82,12 +87,13 @@ internal object ActivityMethodsActivityListPublicOrgEventsOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Event>, Event>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListPublicOrgEvents(clientConfig, org, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Event>, Event>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = activityListPublicOrgEvents(clientConfig, org, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

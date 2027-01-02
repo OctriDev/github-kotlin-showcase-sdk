@@ -7,15 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check. **Note:**
- * Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a check run
- * conclusion to `stale`, only GitHub can set this.
+ * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of
+ * the check. **Note:** Providing `conclusion` will automatically set the `status` parameter to
+ * `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set this.
  */
-class ChecksCreateConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksCreateConclusionEnum && value == other.value
+class ChecksCreateConclusionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksCreateConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -30,19 +31,19 @@ class ChecksCreateConclusionEnum private constructor(
         @JvmField val TIMED_OUT = ChecksCreateConclusionEnum("timed_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksCreateConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksCreateConclusionEnum(value)
     }
 }
 
-/**
- * The level of the annotation.
- */
-class ChecksCreateOutputAnnotationsItemAnnotationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of the annotation. */
+class ChecksCreateOutputAnnotationsItemAnnotationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ChecksCreateOutputAnnotationsItemAnnotationLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,18 +53,21 @@ class ChecksCreateOutputAnnotationsItemAnnotationLevelEnum private constructor(
         @JvmField val FAILURE = ChecksCreateOutputAnnotationsItemAnnotationLevelEnum("failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksCreateOutputAnnotationsItemAnnotationLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksCreateOutputAnnotationsItemAnnotationLevelEnum(value)
     }
 }
 
 /**
- * The current status of the check run. Only GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+ * The current status of the check run. Only GitHub Actions can set a status of `waiting`,
+ * `pending`, or `requested`.
  */
-class ChecksCreateStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksCreateStatusEnum && value == other.value
+class ChecksCreateStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksCreateStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,6 +80,7 @@ class ChecksCreateStatusEnum private constructor(
         @JvmField val PENDING = ChecksCreateStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksCreateStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksCreateStatusEnum(value)
     }
 }

@@ -26,79 +26,53 @@ data class PullRequestLabelsItem(
     @get:JsonInclude val description: String?,
     val color: String,
     val default: Boolean,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
 ) : SdkResource()
 
 data class PullRequestHead(
     val label: String,
     val ref: String,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repo: Repository,
     val sha: String,
-    /**
-     * A GitHub user.
-     */
-    val user: SimpleUser
+    /** A GitHub user. */
+    val user: SimpleUser,
 ) : SdkResource()
 
 data class PullRequestBase(
     val label: String,
     val ref: String,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repo: Repository,
     val sha: String,
-    /**
-     * A GitHub user.
-     */
-    val user: SimpleUser
+    /** A GitHub user. */
+    val user: SimpleUser,
 ) : SdkResource()
 
 data class PullRequestLinks(
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val comments: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val commits: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val statuses: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val html: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val issue: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     @JsonProperty("review_comments") val reviewComments: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     @JsonProperty("review_comment") val reviewComment: Link,
-    /**
-     * Hypermedia Link
-     */
-    val self: Link
+    /** Hypermedia Link */
+    val self: Link,
 ) : SdkResource()
 
 /**
- * Pull requests let you tell others about changes you've pushed to a repository on GitHub. Once a pull request is sent,
- * interested parties can review the set of changes, discuss potential modifications, and even push follow-up commits if
- * necessary.
+ * Pull requests let you tell others about changes you've pushed to a repository on GitHub. Once a
+ * pull request is sent, interested parties can review the set of changes, discuss potential
+ * modifications, and even push follow-up commits if necessary.
  */
 class PullRequest(
     val url: String,
@@ -113,61 +87,41 @@ class PullRequest(
     @JsonProperty("review_comment_url") val reviewCommentUrl: String,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("statuses_url") val statusesUrl: String,
-    /**
-     * Number uniquely identifying the pull request within its repository.
-     */
+    /** Number uniquely identifying the pull request within its repository. */
     val number: Long,
-    /**
-     * State of this Pull Request. Either `open` or `closed`.
-     */
+    /** State of this Pull Request. Either `open` or `closed`. */
     val state: PullRequestStateEnum,
     val locked: Boolean,
-    /**
-     * The title of the pull request.
-     */
+    /** The title of the pull request. */
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: SimpleUser,
     @get:JsonInclude val body: String?,
     val labels: List<PullRequestLabelsItem>,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merge_commit_sha") val mergeCommitSha: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
     val head: PullRequestHead,
     val base: PullRequestBase,
     @JsonProperty("_links") val links: PullRequestLinks,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
-    /**
-     * The status of auto merging a pull request.
-     */
+    /** The status of auto merging a pull request. */
     @get:JsonInclude @JsonProperty("auto_merge") val autoMerge: AutoMerge?,
     val merged: Boolean,
     @get:JsonInclude val mergeable: Boolean?,
     @JsonProperty("mergeable_state") val mergeableState: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("merged_by") val mergedBy: NullableSimpleUser?,
     val comments: Long,
     @JsonProperty("review_comments") val reviewComments: Long,
-    /**
-     * Indicates whether maintainers can modify the pull request.
-     */
+    /** Indicates whether maintainers can modify the pull request. */
     @JsonProperty("maintainer_can_modify") val maintainerCanModify: Boolean,
     val commits: Long,
     val additions: Long,
@@ -177,30 +131,25 @@ class PullRequest(
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("requested_reviewers") val requestedReviewers: List<SimpleUser>? = null,
     @JsonProperty("requested_teams") val requestedTeams: List<TeamSimple>? = null,
-    /**
-     * The stack information associated with a pull request.
-     */
+    /** The stack information associated with a pull request. */
     val stack: PullRequestStack? = null,
-    /**
-     * Indicates whether or not the pull request is a draft.
-     */
+    /** Indicates whether or not the pull request is a draft. */
     val draft: Boolean? = null,
-    val rebaseable: Boolean? = null
+    val rebaseable: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Pull Request Merge Async Result
- */
+/** Pull Request Merge Async Result */
 data class PullRequestMergeAsyncResult(
     val status: PullRequestMergeAsyncResultStatusEnum,
-    val details: PullRequestMergeAsyncResultDetails
+    val details: PullRequestMergeAsyncResultDetails,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-class PullRequestMergeAsyncResultStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestMergeAsyncResultStatusEnum && value == other.value
+class PullRequestMergeAsyncResultStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestMergeAsyncResultStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -211,33 +160,36 @@ class PullRequestMergeAsyncResultStatusEnum private constructor(
         @JvmField val FAILED = PullRequestMergeAsyncResultStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestMergeAsyncResultStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestMergeAsyncResultStatusEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PullRequestMergeAsyncResultDetailsWithUuid(
     val message: String,
     val uuid: String,
-    @JsonProperty("merge_method") val mergeMethod: PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum,
-    @JsonProperty("merge_action") val mergeAction: PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum,
-    /**
-     * SHA that the pull request head must match for the enqueued merge to proceed.
-     */
+    @JsonProperty("merge_method")
+    val mergeMethod: PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum,
+    @JsonProperty("merge_action")
+    val mergeAction: PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum,
+    /** SHA that the pull request head must match for the enqueued merge to proceed. */
     @JsonProperty("expected_head_sha") val expectedHeadSha: String,
     /**
-     * Whether the asynchronous merge request will attempt to bypass repository rules that the authenticated actor is
-     * permitted to bypass.
+     * Whether the asynchronous merge request will attempt to bypass repository rules that the
+     * authenticated actor is permitted to bypass.
      */
-    @JsonProperty("bypass_rules") val bypassRules: Boolean? = null
+    @JsonProperty("bypass_rules") val bypassRules: Boolean? = null,
 ) : SdkResource(), PullRequestMergeAsyncResultDetails
 
-class PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -248,38 +200,46 @@ class PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum private construc
         @JvmField val REBASE = PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            PullRequestMergeAsyncResultDetailsWithUuidMergeMethodEnum(value)
     }
 }
 
-class PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DEFAULT = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum("default")
-        @JvmField val MERGE_QUEUE = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum("merge_queue")
-        @JvmField val DIRECT_MERGE = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum("direct_merge")
+        @JvmField
+        val MERGE_QUEUE = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum("merge_queue")
+        @JvmField
+        val DIRECT_MERGE = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum("direct_merge")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            PullRequestMergeAsyncResultDetailsWithUuidMergeActionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class PullRequestMergeAsyncResultDetailsWithOnlyMessage(
-    val message: String
-) : SdkResource(), PullRequestMergeAsyncResultDetails
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class PullRequestMergeAsyncResultDetailsWithOnlyMessage(val message: String) :
+    SdkResource(), PullRequestMergeAsyncResultDetails
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PullRequestMergeAsyncResultDetailsWithSha(
     val message: String,
-    val sha: String
+    val sha: String,
 ) : SdkResource(), PullRequestMergeAsyncResultDetails
 
 @JsonDeserialize(using = PullRequestMergeAsyncResultDetails.Deserializer::class)
@@ -292,87 +252,83 @@ sealed interface PullRequestMergeAsyncResultDetails {
         ): PullRequestMergeAsyncResultDetails {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = PullRequestMergeAsyncResultDetailsOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out PullRequestMergeAsyncResultDetails>> = listOf(
-                PullRequestMergeAsyncResultDetailsWithUuid::class.java,
-                PullRequestMergeAsyncResultDetailsWithOnlyMessage::class.java,
-                PullRequestMergeAsyncResultDetailsWithSha::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                PullRequestMergeAsyncResultDetailsOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out PullRequestMergeAsyncResultDetails>> =
+                listOf(
+                    PullRequestMergeAsyncResultDetailsWithUuid::class.java,
+                    PullRequestMergeAsyncResultDetailsWithOnlyMessage::class.java,
+                    PullRequestMergeAsyncResultDetailsWithSha::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PullRequestMergeAsyncResultDetails::class.java,
-                    "no PullRequestMergeAsyncResultDetails branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PullRequestMergeAsyncResultDetails::class.java,
+                        "no PullRequestMergeAsyncResultDetails branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val PullRequestMergeAsyncResultDetailsOwnedTypes: List<Pair<List<String>, Class<out PullRequestMergeAsyncResultDetails>>> =
+internal val PullRequestMergeAsyncResultDetailsOwnedTypes:
+    List<Pair<List<String>, Class<out PullRequestMergeAsyncResultDetails>>> =
     listOf(
-    listOf(
-        "uuid",
-        "merge_method",
-        "merge_action",
-        "expected_head_sha",
-        "bypass_rules"
-    ) to PullRequestMergeAsyncResultDetailsWithUuid::class.java,
-    listOf("sha") to PullRequestMergeAsyncResultDetailsWithSha::class.java,
-)
+        listOf(
+            "uuid",
+            "merge_method",
+            "merge_action",
+            "expected_head_sha",
+            "bypass_rules",
+        ) to PullRequestMergeAsyncResultDetailsWithUuid::class.java,
+        listOf("sha") to PullRequestMergeAsyncResultDetailsWithSha::class.java,
+    )
 
-data class PullRequestReviewLinksHtml(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewLinksHtml(val href: String) : SdkResource()
 
-data class PullRequestReviewLinksPullRequest(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewLinksPullRequest(val href: String) : SdkResource()
 
 data class PullRequestReviewLinks(
     val html: PullRequestReviewLinksHtml,
-    @JsonProperty("pull_request") val pullRequest: PullRequestReviewLinksPullRequest
+    @JsonProperty("pull_request") val pullRequest: PullRequestReviewLinksPullRequest,
 ) : SdkResource()
 
-/**
- * Pull Request Reviews are reviews on pull requests.
- */
+/** Pull Request Reviews are reviews on pull requests. */
 data class PullRequestReview(
-    /**
-     * Unique identifier of the review
-     */
+    /** Unique identifier of the review */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
-    /**
-     * The text of the review.
-     */
+    /** The text of the review. */
     val body: String,
     val state: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("pull_request_url") val pullRequestUrl: String,
     @JsonProperty("_links") val links: PullRequestReviewLinks,
     /**
-     * A commit SHA for the review. If the commit object was garbage collected or forcibly deleted, then it no longer
-     * exists in Git and this value will be `null`.
+     * A commit SHA for the review. If the commit object was garbage collected or forcibly deleted,
+     * then it no longer exists in Git and this value will be `null`.
      */
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
     @JsonProperty("submitted_at") val submittedAt: OffsetDateTime? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
-    @JsonProperty("body_text") val bodyText: String? = null
+    @JsonProperty("body_text") val bodyText: String? = null,
 ) : SdkResource()
 
 data class PullRequestStackPullRequest(
@@ -387,17 +343,16 @@ data class PullRequestStackPullRequest(
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
     val draft: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val user: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val user: NullableSimpleUser?,
 ) : SdkResource()
 
-class PullRequestStackPullRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestStackPullRequestStateEnum && value == other.value
+class PullRequestStackPullRequestStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestStackPullRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -406,6 +361,7 @@ class PullRequestStackPullRequestStateEnum private constructor(
         @JvmField val CLOSED = PullRequestStackPullRequestStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestStackPullRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestStackPullRequestStateEnum(value)
     }
 }

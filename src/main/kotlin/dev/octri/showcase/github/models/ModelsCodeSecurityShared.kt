@@ -13,37 +13,32 @@ import dev.octri.showcase.github.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-/**
- * Feature options for code scanning default setup
- */
+/** Feature options for code scanning default setup */
 data class CodeScanningDefaultSetupOptions(
-    /**
-     * Whether to use labeled runners or standard GitHub runners.
-     */
-    @JsonProperty("runner_type") val runnerType: CodeScanningDefaultSetupOptionsRunnerTypeEnum? = null,
+    /** Whether to use labeled runners or standard GitHub runners. */
+    @JsonProperty("runner_type")
+    val runnerType: CodeScanningDefaultSetupOptionsRunnerTypeEnum? = null,
     /**
      * The label of the runner to use for code scanning default setup when runner_type is 'labeled'.
      */
     @JsonProperty("runner_label") val runnerLabel: String? = null,
     /**
-     * The fields to send as null, such as `CodeScanningDefaultSetupOptions::runnerLabel`. Any other null is left out.
+     * The fields to send as null, such as `CodeScanningDefaultSetupOptions::runnerLabel`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CodeScanningDefaultSetupOptions, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CodeScanningDefaultSetupOptions, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Whether to use labeled runners or standard GitHub runners.
- */
-class CodeScanningDefaultSetupOptionsRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether to use labeled runners or standard GitHub runners. */
+class CodeScanningDefaultSetupOptionsRunnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningDefaultSetupOptionsRunnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,310 +48,278 @@ class CodeScanningDefaultSetupOptionsRunnerTypeEnum private constructor(
         @JvmField val NOT_SET = CodeScanningDefaultSetupOptionsRunnerTypeEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningDefaultSetupOptionsRunnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningDefaultSetupOptionsRunnerTypeEnum(value)
     }
 }
 
-/**
- * Security Configuration feature options for code scanning
- */
+/** Security Configuration feature options for code scanning */
 data class CodeScanningOptions(
-    /**
-     * Whether to allow repos which use advanced setup
-     */
+    /** Whether to allow repos which use advanced setup */
     @JsonProperty("allow_advanced") val allowAdvanced: Boolean? = null,
-    /** The fields to send as null, such as `CodeScanningOptions::allowAdvanced`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CodeScanningOptions, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CodeScanningOptions::allowAdvanced`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CodeScanningOptions, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Feature options for Automatic dependency submission
- */
+/** Feature options for Automatic dependency submission */
 data class CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
-    /**
-     * Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
-     */
+    /** Whether to use runners labeled with 'dependency-submission' or standard GitHub runners. */
     @JsonProperty("labeled_runners") val labeledRunners: Boolean? = null
 ) : SdkResource()
 
-/**
- * Feature options for code scanning
- */
+/** Feature options for code scanning */
 data class CodeSecurityConfigurationCodeScanningOptions(
-    /**
-     * Whether to allow repos which use advanced setup
-     */
+    /** Whether to allow repos which use advanced setup */
     @JsonProperty("allow_advanced") val allowAdvanced: Boolean? = null
 ) : SdkResource()
 
-/**
- * Feature options for code scanning default setup
- */
+/** Feature options for code scanning default setup */
 data class CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
-    /**
-     * Whether to use labeled runners or standard GitHub runners.
-     */
+    /** Whether to use labeled runners or standard GitHub runners. */
     @JsonProperty("runner_type")
     val runnerType: CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum? = null,
-    /**
-     * The label of the runner to use for code scanning when runner_type is 'labeled'.
-     */
-    @JsonProperty("runner_label") val runnerLabel: String? = null
+    /** The label of the runner to use for code scanning when runner_type is 'labeled'. */
+    @JsonProperty("runner_label") val runnerLabel: String? = null,
 ) : SdkResource()
 
-/**
- * Whether to use labeled runners or standard GitHub runners.
- */
-class CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether to use labeled runners or standard GitHub runners. */
+class CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum && value == other.value
+        other is CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val STANDARD = CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("standard")
-        @JvmField val LABELED = CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("labeled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("not_set")
+        @JvmField
+        val STANDARD =
+            CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("standard")
+        @JvmField
+        val LABELED =
+            CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("labeled")
+        @JvmField
+        val NOT_SET =
+            CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum(value)
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerTypeEnum(value)
     }
 }
 
 data class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem(
-    /**
-     * The ID of the team or role selected as a bypass reviewer
-     */
+    /** The ID of the team or role selected as a bypass reviewer */
     @JsonProperty("reviewer_id") val reviewerId: Long,
-    /**
-     * The type of the bypass reviewer
-     */
+    /** The type of the bypass reviewer */
     @JsonProperty("reviewer_type")
-    val reviewerType: CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum,
-    /**
-     * The bypass mode for the reviewer
-     */
-    val mode: CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum? = null,
-    /**
-     * The ID of the security configuration associated with this bypass reviewer
-     */
-    @JsonProperty("security_configuration_id") val securityConfigurationId: Long? = null
+    val reviewerType:
+        CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum,
+    /** The bypass mode for the reviewer */
+    val mode: CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum? =
+        null,
+    /** The ID of the security configuration associated with this bypass reviewer */
+    @JsonProperty("security_configuration_id") val securityConfigurationId: Long? = null,
 ) : SdkResource()
 
-/**
- * The type of the bypass reviewer
- */
-class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the bypass reviewer */
+class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
+        other is
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TEAM = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("TEAM")
+        val TEAM =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "TEAM"
+            )
         @JvmField
-        val ROLE = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("ROLE")
+        val ROLE =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "ROLE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(value)
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                value
+            )
     }
 }
 
-/**
- * The bypass mode for the reviewer
- */
-class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The bypass mode for the reviewer */
+class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum &&
+        other is
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALWAYS = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("ALWAYS")
+        val ALWAYS =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                "ALWAYS"
+            )
         @JvmField
-        val EXEMPT = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("EXEMPT")
+        val EXEMPT =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                "EXEMPT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(value)
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                value
+            )
     }
 }
 
-/**
- * Feature options for secret scanning delegated bypass
- */
+/** Feature options for secret scanning delegated bypass */
 data class CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
-    /**
-     * The bypass reviewers for secret scanning delegated bypass
-     */
-    val reviewers: List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>? = null
+    /** The bypass reviewers for secret scanning delegated bypass */
+    val reviewers:
+        List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>? =
+        null
 ) : SdkResource()
 
-/**
- * A code security configuration
- */
+/** A code security configuration */
 data class CodeSecurityConfiguration(
-    /**
-     * The ID of the code security configuration
-     */
+    /** The ID of the code security configuration */
     val id: Long? = null,
-    /**
-     * The name of the code security configuration. Must be unique within the organization.
-     */
+    /** The name of the code security configuration. Must be unique within the organization. */
     val name: String? = null,
-    /**
-     * The type of the code security configuration.
-     */
+    /** The type of the code security configuration. */
     @JsonProperty("target_type") val targetType: CodeSecurityConfigurationTargetTypeEnum? = null,
-    /**
-     * A description of the code security configuration
-     */
+    /** A description of the code security configuration */
     val description: String? = null,
-    /**
-     * The enablement status of GitHub Advanced Security
-     */
-    @JsonProperty("advanced_security") val advancedSecurity: CodeSecurityConfigurationAdvancedSecurityEnum? = null,
-    /**
-     * The enablement status of Dependency Graph
-     */
-    @JsonProperty("dependency_graph") val dependencyGraph: CodeSecurityConfigurationDependencyGraphEnum? = null,
-    /**
-     * The enablement status of Automatic dependency submission
-     */
+    /** The enablement status of GitHub Advanced Security */
+    @JsonProperty("advanced_security")
+    val advancedSecurity: CodeSecurityConfigurationAdvancedSecurityEnum? = null,
+    /** The enablement status of Dependency Graph */
+    @JsonProperty("dependency_graph")
+    val dependencyGraph: CodeSecurityConfigurationDependencyGraphEnum? = null,
+    /** The enablement status of Automatic dependency submission */
     @JsonProperty("dependency_graph_autosubmit_action")
-    val dependencyGraphAutosubmitAction: CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum? = null,
-    /**
-     * Feature options for Automatic dependency submission
-     */
+    val dependencyGraphAutosubmitAction:
+        CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum? =
+        null,
+    /** Feature options for Automatic dependency submission */
     @JsonProperty("dependency_graph_autosubmit_action_options")
-    val dependencyGraphAutosubmitActionOptions: CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions? = null,
-    /**
-     * The enablement status of Dependabot alerts
-     */
-    @JsonProperty("dependabot_alerts") val dependabotAlerts: CodeSecurityConfigurationDependabotAlertsEnum? = null,
-    /**
-     * The enablement status of Dependabot security updates
-     */
+    val dependencyGraphAutosubmitActionOptions:
+        CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions? =
+        null,
+    /** The enablement status of Dependabot alerts */
+    @JsonProperty("dependabot_alerts")
+    val dependabotAlerts: CodeSecurityConfigurationDependabotAlertsEnum? = null,
+    /** The enablement status of Dependabot security updates */
     @JsonProperty("dependabot_security_updates")
     val dependabotSecurityUpdates: CodeSecurityConfigurationDependabotSecurityUpdatesEnum? = null,
-    /**
-     * The enablement status of Dependabot delegated alert dismissal
-     */
+    /** The enablement status of Dependabot delegated alert dismissal */
     @JsonProperty("dependabot_delegated_alert_dismissal")
-    val dependabotDelegatedAlertDismissal: CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum? = null,
-    /**
-     * Feature options for code scanning
-     */
+    val dependabotDelegatedAlertDismissal:
+        CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum? =
+        null,
+    /** Feature options for code scanning */
     @JsonProperty("code_scanning_options")
     val codeScanningOptions: CodeSecurityConfigurationCodeScanningOptions? = null,
-    /**
-     * The enablement status of code scanning default setup
-     */
+    /** The enablement status of code scanning default setup */
     @JsonProperty("code_scanning_default_setup")
     val codeScanningDefaultSetup: CodeSecurityConfigurationCodeScanningDefaultSetupEnum? = null,
-    /**
-     * Feature options for code scanning default setup
-     */
+    /** Feature options for code scanning default setup */
     @JsonProperty("code_scanning_default_setup_options")
-    val codeScanningDefaultSetupOptions: CodeSecurityConfigurationCodeScanningDefaultSetupOptions? = null,
-    /**
-     * The enablement status of code scanning delegated alert dismissal
-     */
-    @JsonProperty("code_scanning_delegated_alert_dismissal")
-    val codeScanningDelegatedAlertDismissal: CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum? = null,
-    /**
-     * The enablement status of secret scanning
-     */
-    @JsonProperty("secret_scanning") val secretScanning: CodeSecurityConfigurationSecretScanningEnum? = null,
-    /**
-     * The enablement status of secret scanning push protection
-     */
-    @JsonProperty("secret_scanning_push_protection")
-    val secretScanningPushProtection: CodeSecurityConfigurationSecretScanningPushProtectionEnum? = null,
-    /**
-     * The enablement status of secret scanning delegated bypass
-     */
-    @JsonProperty("secret_scanning_delegated_bypass")
-    val secretScanningDelegatedBypass: CodeSecurityConfigurationSecretScanningDelegatedBypassEnum? = null,
-    /**
-     * Feature options for secret scanning delegated bypass
-     */
-    @JsonProperty("secret_scanning_delegated_bypass_options")
-    val secretScanningDelegatedBypassOptions: CodeSecurityConfigurationSecretScanningDelegatedBypassOptions? = null,
-    /**
-     * The enablement status of secret scanning validity checks
-     */
-    @JsonProperty("secret_scanning_validity_checks")
-    val secretScanningValidityChecks: CodeSecurityConfigurationSecretScanningValidityChecksEnum? = null,
-    /**
-     * The enablement status of secret scanning non-provider patterns
-     */
-    @JsonProperty("secret_scanning_non_provider_patterns")
-    val secretScanningNonProviderPatterns: CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum? = null,
-    /**
-     * The enablement status of Copilot secret scanning
-     */
-    @JsonProperty("secret_scanning_generic_secrets")
-    val secretScanningGenericSecrets: CodeSecurityConfigurationSecretScanningGenericSecretsEnum? = null,
-    /**
-     * The enablement status of secret scanning delegated alert dismissal
-     */
-    @JsonProperty("secret_scanning_delegated_alert_dismissal")
-    val secretScanningDelegatedAlertDismissal: CodeSecurityConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+    val codeScanningDefaultSetupOptions: CodeSecurityConfigurationCodeScanningDefaultSetupOptions? =
         null,
-    /**
-     * The enablement status of secret scanning extended metadata
-     */
+    /** The enablement status of code scanning delegated alert dismissal */
+    @JsonProperty("code_scanning_delegated_alert_dismissal")
+    val codeScanningDelegatedAlertDismissal:
+        CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum? =
+        null,
+    /** The enablement status of secret scanning */
+    @JsonProperty("secret_scanning")
+    val secretScanning: CodeSecurityConfigurationSecretScanningEnum? = null,
+    /** The enablement status of secret scanning push protection */
+    @JsonProperty("secret_scanning_push_protection")
+    val secretScanningPushProtection: CodeSecurityConfigurationSecretScanningPushProtectionEnum? =
+        null,
+    /** The enablement status of secret scanning delegated bypass */
+    @JsonProperty("secret_scanning_delegated_bypass")
+    val secretScanningDelegatedBypass: CodeSecurityConfigurationSecretScanningDelegatedBypassEnum? =
+        null,
+    /** Feature options for secret scanning delegated bypass */
+    @JsonProperty("secret_scanning_delegated_bypass_options")
+    val secretScanningDelegatedBypassOptions:
+        CodeSecurityConfigurationSecretScanningDelegatedBypassOptions? =
+        null,
+    /** The enablement status of secret scanning validity checks */
+    @JsonProperty("secret_scanning_validity_checks")
+    val secretScanningValidityChecks: CodeSecurityConfigurationSecretScanningValidityChecksEnum? =
+        null,
+    /** The enablement status of secret scanning non-provider patterns */
+    @JsonProperty("secret_scanning_non_provider_patterns")
+    val secretScanningNonProviderPatterns:
+        CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum? =
+        null,
+    /** The enablement status of Copilot secret scanning */
+    @JsonProperty("secret_scanning_generic_secrets")
+    val secretScanningGenericSecrets: CodeSecurityConfigurationSecretScanningGenericSecretsEnum? =
+        null,
+    /** The enablement status of secret scanning delegated alert dismissal */
+    @JsonProperty("secret_scanning_delegated_alert_dismissal")
+    val secretScanningDelegatedAlertDismissal:
+        CodeSecurityConfigurationSecretScanningDelegatedAlertDismissalEnum? =
+        null,
+    /** The enablement status of secret scanning extended metadata */
     @JsonProperty("secret_scanning_extended_metadata")
-    val secretScanningExtendedMetadata: CodeSecurityConfigurationSecretScanningExtendedMetadataEnum? = null,
-    /**
-     * The enablement status of private vulnerability reporting
-     */
+    val secretScanningExtendedMetadata:
+        CodeSecurityConfigurationSecretScanningExtendedMetadataEnum? =
+        null,
+    /** The enablement status of private vulnerability reporting */
     @JsonProperty("private_vulnerability_reporting")
-    val privateVulnerabilityReporting: CodeSecurityConfigurationPrivateVulnerabilityReportingEnum? = null,
-    /**
-     * The enforcement status for a security configuration
-     */
+    val privateVulnerabilityReporting: CodeSecurityConfigurationPrivateVulnerabilityReportingEnum? =
+        null,
+    /** The enforcement status for a security configuration */
     val enforcement: CodeSecurityConfigurationEnforcementEnum? = null,
-    /**
-     * The URL of the configuration
-     */
+    /** The URL of the configuration */
     val url: String? = null,
-    /**
-     * The URL of the configuration
-     */
+    /** The URL of the configuration */
     @JsonProperty("html_url") val htmlUrl: String? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The type of the code security configuration.
- */
-class CodeSecurityConfigurationTargetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeSecurityConfigurationTargetTypeEnum && value == other.value
+/** The type of the code security configuration. */
+class CodeSecurityConfigurationTargetTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeSecurityConfigurationTargetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -366,19 +329,19 @@ class CodeSecurityConfigurationTargetTypeEnum private constructor(
         @JvmField val ENTERPRISE = CodeSecurityConfigurationTargetTypeEnum("enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationTargetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationTargetTypeEnum(value)
     }
 }
 
-/**
- * The enablement status of GitHub Advanced Security
- */
-class CodeSecurityConfigurationAdvancedSecurityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of GitHub Advanced Security */
+class CodeSecurityConfigurationAdvancedSecurityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationAdvancedSecurityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -386,22 +349,23 @@ class CodeSecurityConfigurationAdvancedSecurityEnum private constructor(
         @JvmField val ENABLED = CodeSecurityConfigurationAdvancedSecurityEnum("enabled")
         @JvmField val DISABLED = CodeSecurityConfigurationAdvancedSecurityEnum("disabled")
         @JvmField val CODE_SECURITY = CodeSecurityConfigurationAdvancedSecurityEnum("code_security")
-        @JvmField val SECRET_PROTECTION = CodeSecurityConfigurationAdvancedSecurityEnum("secret_protection")
+        @JvmField
+        val SECRET_PROTECTION = CodeSecurityConfigurationAdvancedSecurityEnum("secret_protection")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationAdvancedSecurityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationAdvancedSecurityEnum(value)
     }
 }
 
-/**
- * The enablement status of Dependency Graph
- */
-class CodeSecurityConfigurationDependencyGraphEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Dependency Graph */
+class CodeSecurityConfigurationDependencyGraphEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationDependencyGraphEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -411,41 +375,46 @@ class CodeSecurityConfigurationDependencyGraphEnum private constructor(
         @JvmField val NOT_SET = CodeSecurityConfigurationDependencyGraphEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationDependencyGraphEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationDependencyGraphEnum(value)
     }
 }
 
-/**
- * The enablement status of Automatic dependency submission
- */
-class CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Automatic dependency submission */
+class CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum && value == other.value
+        other is CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("disabled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("not_set")
+        @JvmField
+        val ENABLED = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("enabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("disabled")
+        @JvmField
+        val NOT_SET = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationDependencyGraphAutosubmitActionEnum(value)
     }
 }
 
-/**
- * The enablement status of Dependabot alerts
- */
-class CodeSecurityConfigurationDependabotAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Dependabot alerts */
+class CodeSecurityConfigurationDependabotAlertsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationDependabotAlertsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -455,19 +424,19 @@ class CodeSecurityConfigurationDependabotAlertsEnum private constructor(
         @JvmField val NOT_SET = CodeSecurityConfigurationDependabotAlertsEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationDependabotAlertsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationDependabotAlertsEnum(value)
     }
 }
 
-/**
- * The enablement status of Dependabot security updates
- */
-class CodeSecurityConfigurationDependabotSecurityUpdatesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Dependabot security updates */
+class CodeSecurityConfigurationDependabotSecurityUpdatesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationDependabotSecurityUpdatesEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -477,41 +446,46 @@ class CodeSecurityConfigurationDependabotSecurityUpdatesEnum private constructor
         @JvmField val NOT_SET = CodeSecurityConfigurationDependabotSecurityUpdatesEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationDependabotSecurityUpdatesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationDependabotSecurityUpdatesEnum(value)
     }
 }
 
-/**
- * The enablement status of Dependabot delegated alert dismissal
- */
-class CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of Dependabot delegated alert dismissal */
+class CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum && value == other.value
+        other is CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("disabled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("not_set")
+        @JvmField
+        val ENABLED = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("enabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("disabled")
+        @JvmField
+        val NOT_SET = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationDependabotDelegatedAlertDismissalEnum(value)
     }
 }
 
-/**
- * The enablement status of code scanning default setup
- */
-class CodeSecurityConfigurationCodeScanningDefaultSetupEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of code scanning default setup */
+class CodeSecurityConfigurationCodeScanningDefaultSetupEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationCodeScanningDefaultSetupEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -521,42 +495,46 @@ class CodeSecurityConfigurationCodeScanningDefaultSetupEnum private constructor(
         @JvmField val NOT_SET = CodeSecurityConfigurationCodeScanningDefaultSetupEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationCodeScanningDefaultSetupEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationCodeScanningDefaultSetupEnum(value)
     }
 }
 
-/**
- * The enablement status of code scanning delegated alert dismissal
- */
-class CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of code scanning delegated alert dismissal */
+class CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum && value == other.value
+        other is CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("disabled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("not_set")
+        @JvmField
+        val ENABLED = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("enabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("disabled")
+        @JvmField
+        val NOT_SET = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum(value)
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationCodeScanningDelegatedAlertDismissalEnum(value)
     }
 }
 
-/**
- * The enablement status of secret scanning
- */
-class CodeSecurityConfigurationSecretScanningEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of secret scanning */
+class CodeSecurityConfigurationSecretScanningEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationSecretScanningEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -566,94 +544,108 @@ class CodeSecurityConfigurationSecretScanningEnum private constructor(
         @JvmField val NOT_SET = CodeSecurityConfigurationSecretScanningEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningEnum(value)
     }
 }
 
-/**
- * The enablement status of secret scanning push protection
- */
-class CodeSecurityConfigurationSecretScanningPushProtectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of secret scanning push protection */
+class CodeSecurityConfigurationSecretScanningPushProtectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationSecretScanningPushProtectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENABLED = CodeSecurityConfigurationSecretScanningPushProtectionEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationSecretScanningPushProtectionEnum("disabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationSecretScanningPushProtectionEnum("disabled")
         @JvmField val NOT_SET = CodeSecurityConfigurationSecretScanningPushProtectionEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningPushProtectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningPushProtectionEnum(value)
     }
 }
 
-/**
- * The enablement status of secret scanning delegated bypass
- */
-class CodeSecurityConfigurationSecretScanningDelegatedBypassEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of secret scanning delegated bypass */
+class CodeSecurityConfigurationSecretScanningDelegatedBypassEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationSecretScanningDelegatedBypassEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("disabled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("not_set")
+        @JvmField
+        val ENABLED = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("enabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("disabled")
+        @JvmField
+        val NOT_SET = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningDelegatedBypassEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningDelegatedBypassEnum(value)
     }
 }
 
-/**
- * The enablement status of secret scanning validity checks
- */
-class CodeSecurityConfigurationSecretScanningValidityChecksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of secret scanning validity checks */
+class CodeSecurityConfigurationSecretScanningValidityChecksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityConfigurationSecretScanningValidityChecksEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ENABLED = CodeSecurityConfigurationSecretScanningValidityChecksEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationSecretScanningValidityChecksEnum("disabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationSecretScanningValidityChecksEnum("disabled")
         @JvmField val NOT_SET = CodeSecurityConfigurationSecretScanningValidityChecksEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningValidityChecksEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningValidityChecksEnum(value)
     }
 }
 
-/**
- * The enablement status of secret scanning non-provider patterns
- */
-class CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The enablement status of secret scanning non-provider patterns */
+class CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum && value == other.value
+        other is CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENABLED = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("enabled")
-        @JvmField val DISABLED = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("disabled")
-        @JvmField val NOT_SET = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("not_set")
+        @JvmField
+        val ENABLED = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("enabled")
+        @JvmField
+        val DISABLED = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("disabled")
+        @JvmField
+        val NOT_SET = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum("not_set")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            CodeSecurityConfigurationSecretScanningNonProviderPatternsEnum(value)
     }
 }

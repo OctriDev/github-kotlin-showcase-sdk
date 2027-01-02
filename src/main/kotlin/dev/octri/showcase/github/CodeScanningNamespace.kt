@@ -52,45 +52,52 @@ import kotlinx.coroutines.flow.Flow
 
 class CodeScanningNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
-     * Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
-     * `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
-     * managers need `write:org`.
+     * Gets the AI Scan setting stored on an organization. The response reports the value stored on
+     * the organization. Organization respects enterprise policy. The authenticated user must be an
+     * owner or security manager for the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org`, `repo`, or `write:org` scope to use
+     * this endpoint. Organization owners can use `admin:org` or `repo`; security managers need
+     * `write:org`.
      */
-    suspend fun getAiScanEnablementForOrg(org: String, options: RequestOptions? = null): CodeScanningAiScanOrgSettings {
+    suspend fun getAiScanEnablementForOrg(
+        org: String,
+        options: RequestOptions? = null,
+    ): CodeScanningAiScanOrgSettings {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAiScanEnablementForOrg(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so
-     * enabling is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org`
-     * or `repo`; security managers need `write:org`.
+     * Updates the AI Scan setting stored on an organization. The organization respects the
+     * enterprise policy, so enabling is rejected when the enterprise disallows AI Scan. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org`, `repo`, or `write:org`
+     * scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
+     * managers need `write:org`.
      */
     suspend fun updateAiScanEnablementForOrg(
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanOrgSettings {
-        return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAiScanEnablementForOrg(
-            clientConfig,
-            org,
-            prScan,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeScanning
+            .codeScanningUpdateAiScanEnablementForOrg(
+                clientConfig,
+                org,
+                prScan,
+                options,
+            )
     }
 
     /**
-     * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-     * repositories are repositories that are owned by organizations that you own or for which you are a security
-     * manager. For more information, see "Managing security managers in your organization." The authenticated user must
-     * be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the…
+     * Lists code scanning alerts for the default branch for all eligible repositories in an
+     * organization. Eligible repositories are repositories that are owned by organizations that you
+     * own or for which you are a security manager. For more information, see "Managing security
+     * managers in your organization." The authenticated user must be an owner or security manager
+     * for the organization to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the…
      */
     suspend fun listAlertsForOrg(
         org: String,
@@ -105,7 +112,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningOrganizationAlertItems> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForOrg(
             clientConfig,
@@ -121,16 +128,17 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sort,
             severity,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-     * repositories are repositories that are owned by organizations that you own or for which you are a security
-     * manager. For more information, see "Managing security managers in your organization." The authenticated user must
-     * be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the…
+     * Lists code scanning alerts for the default branch for all eligible repositories in an
+     * organization. Eligible repositories are repositories that are owned by organizations that you
+     * own or for which you are a security manager. For more information, see "Managing security
+     * managers in your organization." The authenticated user must be an owner or security manager
+     * for the organization to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the…
      */
     fun listAlertsForOrgPaginated(
         org: String,
@@ -145,7 +153,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningOrganizationAlertItems> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForOrgPaginated(
             clientConfig,
@@ -161,16 +169,17 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sort,
             severity,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-     * repositories are repositories that are owned by organizations that you own or for which you are a security
-     * manager. For more information, see "Managing security managers in your organization." The authenticated user must
-     * be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-     * tokens (classic) need the…
+     * Lists code scanning alerts for the default branch for all eligible repositories in an
+     * organization. Eligible repositories are repositories that are owned by organizations that you
+     * own or for which you are a security manager. For more information, see "Managing security
+     * managers in your organization." The authenticated user must be an owner or security manager
+     * for the organization to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the…
      */
     fun listAlertsForOrgPages(
         org: String,
@@ -185,7 +194,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sort: CodeScanningListAlertsForOrgSort? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CodeScanningOrganizationAlertItems>, CodeScanningOrganizationAlertItems>> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForOrgPages(
             clientConfig,
@@ -201,54 +210,55 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sort,
             severity,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens
+     * (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getAiScanEnablement(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanEnablement {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAiScanEnablement(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun updateAiScanEnablement(
         owner: String,
         repo: String,
         prScan: CodeScanningAiScanEnablementUpdatePrScanEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAiScanEnablement {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAiScanEnablement(
             clientConfig,
             owner,
             repo,
             prScan,
-            options
+            options,
         )
     }
 
     /**
-     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
-     * most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
-     * in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-     * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-     * public repositories.
+     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+     * provides details of the most recent instance of this alert for the default branch (or for the
+     * specified Git reference if you used `ref` in the request). OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     suspend fun listAlertsForRepo(
         owner: String,
@@ -266,7 +276,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAlertItems> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForRepo(
             clientConfig,
@@ -285,16 +295,17 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             state,
             severity,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
-     * most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
-     * in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-     * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-     * public repositories.
+     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+     * provides details of the most recent instance of this alert for the default branch (or for the
+     * specified Git reference if you used `ref` in the request). OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     fun listAlertsForRepoPaginated(
         owner: String,
@@ -312,35 +323,37 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAlertItems> {
-        return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            page,
-            perPage,
-            ref,
-            pr,
-            direction,
-            before,
-            after,
-            sort,
-            state,
-            severity,
-            assignees,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeScanning
+            .codeScanningListAlertsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                toolName,
+                toolGuid,
+                page,
+                perPage,
+                ref,
+                pr,
+                direction,
+                before,
+                after,
+                sort,
+                state,
+                severity,
+                assignees,
+                options,
+            )
     }
 
     /**
-     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
-     * most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
-     * in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-     * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-     * public repositories.
+     * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+     * provides details of the most recent instance of this alert for the default branch (or for the
+     * specified Git reference if you used `ref` in the request). OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     fun listAlertsForRepoPages(
         owner: String,
@@ -358,7 +371,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         state: CodeScanningAlertStateQuery? = null,
         severity: CodeScanningAlertSeverity? = null,
         assignees: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CodeScanningAlertItems>, CodeScanningAlertItems>> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForRepoPages(
             clientConfig,
@@ -377,34 +390,34 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             state,
             severity,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
+     * the `security_events` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAlert {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAlert(
             clientConfig,
             owner,
             repo,
             alertNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
-     * the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
-     * to use this endpoint with only public repositories.
+     * Updates the status of a single code scanning alert. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun updateAlert(
         owner: String,
@@ -415,7 +428,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         dismissedComment: CodeScanningAlertDismissedComment? = null,
         createRequest: CodeScanningAlertCreateRequest? = null,
         assignees: CodeScanningAlertAssignees? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAlert {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAlert(
             clientConfig,
@@ -427,62 +440,66 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             dismissedComment,
             createRequest,
             assignees,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the status and description of an autofix for a code scanning alert on the repository's default branch. OAuth
-     * app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
-     * private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+     * Gets the status and description of an autofix for a code scanning alert on the repository's
+     * default branch. OAuth app tokens and personal access tokens (classic) need the
+     * `security_events` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofix {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAutofix(
             clientConfig,
             owner,
             repo,
             alertNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already exists,
-     * the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app
-     * tokens and personal access tokens (classic) require the `security_events` scope for public or private
-     * repositories, or the `public_repo` scope for public repositories only.
+     * Creates an autofix for a code scanning alert using the repository's default branch. If an
+     * autofix already exists, the response returns it; if one is being generated, the response
+     * confirms the request was accepted. OAuth app tokens and personal access tokens (classic)
+     * require the `security_events` scope for public or private repositories, or the `public_repo`
+     * scope for public repositories only.
      *
-     * Creates an autofix for a code scanning alert from the repository's default branch. If a new autofix is to be
-     * created as a result of this request or is currently being generated, then this endpoint will return a 202
-     * Accepted response. If an autofix already exists for a given alert, then this endpoint will return a 200 OK
-     * response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
-     * endpoint with private or public repositories, or…
+     * Creates an autofix for a code scanning alert from the repository's default branch. If a new
+     * autofix is to be created as a result of this request or is currently being generated, then
+     * this endpoint will return a 202 Accepted response. If an autofix already exists for a given
+     * alert, then this endpoint will return a 200 OK response. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or…
      */
     suspend fun createAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofix {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningCreateAutofix(
             clientConfig,
             owner,
             repo,
             alertNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as
-     * a result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
-     * `public_repo` scope to use this endpoint with only public repositories.
+     * Commits an autofix for a code scanning alert from the repository's default branch. If an
+     * autofix is committed as a result of this request, then this endpoint will return a 201
+     * Created response. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint with private or public repositories, or the `public_repo` scope to use
+     * this endpoint with only public repositories.
      */
     suspend fun commitAutofix(
         owner: String,
@@ -490,7 +507,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         alertNumber: AlertNumber,
         targetRef: String? = null,
         message: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAutofixCommitsResponse {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningCommitAutofix(
             clientConfig,
@@ -499,14 +516,15 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             alertNumber,
             targetRef,
             message,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
-     * need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     suspend fun listAlertInstances(
         owner: String,
@@ -516,7 +534,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAlertInstanceList> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertInstances(
             clientConfig,
@@ -527,14 +545,15 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             perPage,
             ref,
             pr,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
-     * need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     fun listAlertInstancesPaginated(
         owner: String,
@@ -544,25 +563,27 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAlertInstanceList> {
-        return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertInstancesPaginated(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            page,
-            perPage,
-            ref,
-            pr,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeScanning
+            .codeScanningListAlertInstancesPaginated(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                ref,
+                pr,
+                options,
+            )
     }
 
     /**
-     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
-     * need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint with private or
+     * public repositories, or the `public_repo` scope to use this endpoint with only public
+     * repositories.
      */
     fun listAlertInstancesPages(
         owner: String,
@@ -572,7 +593,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         ref: CodeScanningRef? = null,
         pr: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CodeScanningAlertInstanceList>, CodeScanningAlertInstanceList>> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertInstancesPages(
             clientConfig,
@@ -583,15 +604,16 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             perPage,
             ref,
             pr,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-     * paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
-     * default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
-     * were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+     * Lists the details of all code scanning analyses for a repository, starting with the most
+     * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+     * list the analyses you're interested in. By default 30 analyses are listed per page. The
+     * `rules_count` field in the response give the number of rules that were run in the analysis.
+     * For very old analyses this data is not available, and `0` is returned in this field. >
      * \[!WARNING\] > **Closing down…
      */
     suspend fun listRecentAnalyses(
@@ -606,7 +628,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAnalysis> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListRecentAnalyses(
             clientConfig,
@@ -621,15 +643,16 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sarifId,
             direction,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-     * paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
-     * default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
-     * were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+     * Lists the details of all code scanning analyses for a repository, starting with the most
+     * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+     * list the analyses you're interested in. By default 30 analyses are listed per page. The
+     * `rules_count` field in the response give the number of rules that were run in the analysis.
+     * For very old analyses this data is not available, and `0` is returned in this field. >
      * \[!WARNING\] > **Closing down…
      */
     fun listRecentAnalysesPaginated(
@@ -644,30 +667,32 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAnalysis> {
-        return dev.octri.showcase.github.methods.CodeScanning.codeScanningListRecentAnalysesPaginated(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            page,
-            perPage,
-            pr,
-            ref,
-            sarifId,
-            direction,
-            sort,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeScanning
+            .codeScanningListRecentAnalysesPaginated(
+                clientConfig,
+                owner,
+                repo,
+                toolName,
+                toolGuid,
+                page,
+                perPage,
+                pr,
+                ref,
+                sarifId,
+                direction,
+                sort,
+                options,
+            )
     }
 
     /**
-     * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-     * paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
-     * default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
-     * were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+     * Lists the details of all code scanning analyses for a repository, starting with the most
+     * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+     * list the analyses you're interested in. By default 30 analyses are listed per page. The
+     * `rules_count` field in the response give the number of rules that were run in the analysis.
+     * For very old analyses this data is not available, and `0` is returned in this field. >
      * \[!WARNING\] > **Closing down…
      */
     fun listRecentAnalysesPages(
@@ -682,7 +707,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CodeScanningAnalysis>, CodeScanningAnalysis>> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListRecentAnalysesPages(
             clientConfig,
@@ -697,45 +722,47 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sarifId,
             direction,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specified code scanning analysis for a repository. The default JSON response contains fields that describe
-     * the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
-     * analysis, the name of the code scanning tool, and the number of alerts. The `rules_count` field in the default
-     * response give the number of rules that were run in the analysis. For very old analyses this data is not
-     * available, and `0` is returned in this…
+     * Gets a specified code scanning analysis for a repository. The default JSON response contains
+     * fields that describe the analysis. This includes the Git reference and commit SHA to which
+     * the analysis relates, the datetime of the analysis, the name of the code scanning tool, and
+     * the number of alerts. The `rules_count` field in the default response give the number of
+     * rules that were run in the analysis. For very old analyses this data is not available, and
+     * `0` is returned in this…
      */
     suspend fun getAnalysis(
         owner: String,
         repo: String,
         analysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAnalysis {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAnalysis(
             clientConfig,
             owner,
             repo,
             analysisId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
-     * series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar
-     * to the undo function in a text editor. When you list the analyses for a repository, one or more will be
-     * identified as deletable in the response: ``` "deletable": true ``` An analysis is deletable when it's the most
-     * recent in a set of analyses.…
+     * Deletes a specified code scanning analysis from a repository. You can delete one analysis at
+     * a time. To delete a series of analyses, start with the most recent analysis and work
+     * backwards. Conceptually, the process is similar to the undo function in a text editor. When
+     * you list the analyses for a repository, one or more will be identified as deletable in the
+     * response: ``` "deletable": true ``` An analysis is deletable when it's the most recent in a
+     * set of analyses.…
      */
     suspend fun deleteAnalysis(
         owner: String,
         repo: String,
         analysisId: Long,
         confirmDelete: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAnalysisDeletion {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningDeleteAnalysis(
             clientConfig,
@@ -743,76 +770,78 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             repo,
             analysisId,
             confirmDelete,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo`
-     * scope to use this endpoint with only public repositories.
+     * Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun listCodeqlDatabases(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningCodeqlDatabase> {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningListCodeqlDatabases(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
-     * CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
-     * `application/zip`, and make sure your HTTP client is configured to follow redirects or use the `Location` header
-     * to make a second request to get the redirect URL. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint…
+     * Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON
+     * metadata about the CodeQL database. To download the CodeQL database binary content, set the
+     * `Accept` header of the request to `application/zip`, and make sure your HTTP client is
+     * configured to follow redirects or use the `Location` header to make a second request to get
+     * the redirect URL. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint…
      */
     suspend fun getCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningCodeqlDatabase {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetCodeqlDatabase(
             clientConfig,
             owner,
             repo,
             language,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-     * this endpoint with only public repositories.
+     * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun deleteCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningDeleteCodeqlDatabase(
             clientConfig,
             owner,
             repo,
             language,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get
-     * started by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use the
-     * `owner` and `repo` parameters in the URL to specify the controller repository that will be used for running
-     * GitHub Actions workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and personal
-     * access tokens (classic) need the `repo`…
+     * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more
+     * repositories. Get started by learning more about running CodeQL queries at scale with
+     * Multi-Repository Variant Analysis. Use the `owner` and `repo` parameters in the URL to
+     * specify the controller repository that will be used for running GitHub Actions workflows and
+     * storing the results of the CodeQL variant analysis. OAuth app tokens and personal access
+     * tokens (classic) need the `repo`…
      */
     suspend fun createVariantAnalysis(
         owner: String,
@@ -822,7 +851,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         repositories: List<String>? = null,
         repositoryLists: List<String>? = null,
         repositoryOwners: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysis {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningCreateVariantAnalysis(
             clientConfig,
@@ -833,34 +862,35 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             repositories,
             repositoryLists,
             repositoryOwners,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-     * use this endpoint with only public repositories.
+     * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens
+     * (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getVariantAnalysis(
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysis {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetVariantAnalysis(
             clientConfig,
             owner,
             repo,
             codeqlVariantAnalysisId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access
-     * tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or
-     * the `public_repo` scope to use this endpoint with only public repositories.
+     * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and
+     * personal access tokens (classic) need the `security_events` scope to use this endpoint with
+     * private or public repositories, or the `public_repo` scope to use this endpoint with only
+     * public repositories.
      */
     suspend fun getVariantAnalysisRepoTask(
         owner: String,
@@ -868,41 +898,42 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         codeqlVariantAnalysisId: Long,
         repoOwner: String,
         repoName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningVariantAnalysisRepoTask {
-        return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetVariantAnalysisRepoTask(
-            clientConfig,
-            owner,
-            repo,
-            codeqlVariantAnalysisId,
-            repoOwner,
-            repoName,
-            options
-        )
+        return dev.octri.showcase.github.methods.CodeScanning
+            .codeScanningGetVariantAnalysisRepoTask(
+                clientConfig,
+                owner,
+                repo,
+                codeqlVariantAnalysisId,
+                repoOwner,
+                repoName,
+                options,
+            )
     }
 
     /**
-     * Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getDefaultSetup(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningDefaultSetup {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetDefaultSetup(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Updates a code scanning default setup configuration. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun updateDefaultSetup(
         owner: String,
@@ -913,7 +944,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
         threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
         languages: List<CodeScanningDefaultSetupUpdateLanguagesItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateDefaultSetup(
             clientConfig,
@@ -925,16 +956,17 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             querySuite,
             threatModel,
             languages,
-            options
+            options,
         )
     }
 
     /**
-     * Uploads SARIF data containing the results of a code scanning analysis to make the results available in a
-     * repository. For troubleshooting information, see "Troubleshooting SARIF uploads." There are two places where you
-     * can upload code scanning results. - If you upload to a pull request, for example `--ref refs/pull/42/merge` or
-     * `--ref refs/pull/42/head`, then the results appear as alerts in a pull request check. For more information, see
-     * "Triaging code scanning alerts in pull…
+     * Uploads SARIF data containing the results of a code scanning analysis to make the results
+     * available in a repository. For troubleshooting information, see "Troubleshooting SARIF
+     * uploads." There are two places where you can upload code scanning results. - If you upload to
+     * a pull request, for example `--ref refs/pull/42/merge` or `--ref refs/pull/42/head`, then the
+     * results appear as alerts in a pull request check. For more information, see "Triaging code
+     * scanning alerts in pull…
      */
     suspend fun uploadSarif(
         owner: String,
@@ -946,7 +978,7 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
         startedAt: OffsetDateTime? = null,
         toolName: String? = null,
         validate: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningSarifsReceipt {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningUploadSarif(
             clientConfig,
@@ -959,79 +991,90 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             startedAt,
             toolName,
             validate,
-            options
+            options,
         )
     }
 
     /**
-     * Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so that
-     * you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a
-     * repository." OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
-     * endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
-     * repositories.
+     * Gets information about a SARIF upload, including the status and the URL of the analysis that
+     * was uploaded so that you can retrieve details of the analysis. For more information, see "Get
+     * a code scanning analysis for a repository." OAuth app tokens and personal access tokens
+     * (classic) need the `security_events` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getSarif(
         owner: String,
         repo: String,
         sarifId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningSarifsStatus {
         return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetSarif(
             clientConfig,
             owner,
             repo,
             sarifId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CodeScanningNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CodeScanningNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Gets the AI Scan setting stored on an organization. The response reports the value stored on the
-         * organization. Organization respects enterprise policy. The authenticated user must be an owner or security
-         * manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-         * the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org`
-         * or `repo`; security managers need `write:org`.
+         * Gets the AI Scan setting stored on an organization. The response reports the value stored
+         * on the organization. Organization respects enterprise policy. The authenticated user must
+         * be an owner or security manager for the organization to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org`, `repo`, or `write:org`
+         * scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
+         * managers need `write:org`.
          */
         suspend fun getAiScanEnablementForOrg(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAiScanOrgSettings> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAiScanEnablementForOrgWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetAiScanEnablementForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so
-         * enabling is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can
-         * use `admin:org` or `repo`; security managers need `write:org`.
+         * Updates the AI Scan setting stored on an organization. The organization respects the
+         * enterprise policy, so enabling is rejected when the enterprise disallows AI Scan. OAuth
+         * app tokens and personal access tokens (classic) need the `admin:org`, `repo`, or
+         * `write:org` scope to use this endpoint. Organization owners can use `admin:org` or
+         * `repo`; security managers need `write:org`.
          */
         suspend fun updateAiScanEnablementForOrg(
             org: String,
             prScan: CodeScanningAiScanOrgEnablementUpdatePrScanEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAiScanOrgSettings> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAiScanEnablementForOrgWithRawResponse(
-                clientConfig,
-                org,
-                prScan,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningUpdateAiScanEnablementForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    prScan,
+                    options,
+                )
         }
 
         /**
-         * Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-         * repositories are repositories that are owned by organizations that you own or for which you are a security
-         * manager. For more information, see "Managing security managers in your organization." The authenticated user
-         * must be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal
+         * Lists code scanning alerts for the default branch for all eligible repositories in an
+         * organization. Eligible repositories are repositories that are owned by organizations that
+         * you own or for which you are a security manager. For more information, see "Managing
+         * security managers in your organization." The authenticated user must be an owner or
+         * security manager for the organization to use this endpoint. OAuth app tokens and personal
          * access tokens (classic) need the…
          */
         suspend fun listAlertsForOrg(
@@ -1047,70 +1090,76 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sort: CodeScanningListAlertsForOrgSort? = null,
             severity: CodeScanningAlertSeverity? = null,
             assignees: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeScanningOrganizationAlertItems>> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                toolName,
-                toolGuid,
-                before,
-                after,
-                page,
-                perPage,
-                direction,
-                state,
-                sort,
-                severity,
-                assignees,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningListAlertsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    toolName,
+                    toolGuid,
+                    before,
+                    after,
+                    page,
+                    perPage,
+                    direction,
+                    state,
+                    sort,
+                    severity,
+                    assignees,
+                    options,
+                )
         }
 
         /**
-         * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need
-         * the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
-         * scope to use this endpoint with only public repositories.
+         * Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint with private or
+         * public repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun getAiScanEnablement(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAiScanEnablement> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAiScanEnablementWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetAiScanEnablementWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-         * use this endpoint with only public repositories.
+         * Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with private or public
+         * repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun updateAiScanEnablement(
             owner: String,
             repo: String,
             prScan: CodeScanningAiScanEnablementUpdatePrScanEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAiScanEnablement> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAiScanEnablementWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                prScan,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningUpdateAiScanEnablementWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    prScan,
+                    options,
+                )
         }
 
         /**
-         * Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of
-         * the most recent instance of this alert for the default branch (or for the specified Git reference if you used
-         * `ref` in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope
-         * to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
-         * with only public repositories.
+         * Lists code scanning alerts. The response includes a `most_recent_instance` object. This
+         * provides details of the most recent instance of this alert for the default branch (or for
+         * the specified Git reference if you used `ref` in the request). OAuth app tokens and
+         * personal access tokens (classic) need the `security_events` scope to use this endpoint
+         * with private or public repositories, or the `public_repo` scope to use this endpoint with
+         * only public repositories.
          */
         suspend fun listAlertsForRepo(
             owner: String,
@@ -1128,53 +1177,57 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             state: CodeScanningAlertStateQuery? = null,
             severity: CodeScanningAlertSeverity? = null,
             assignees: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeScanningAlertItems>> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                toolName,
-                toolGuid,
-                page,
-                perPage,
-                ref,
-                pr,
-                direction,
-                before,
-                after,
-                sort,
-                state,
-                severity,
-                assignees,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningListAlertsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    toolName,
+                    toolGuid,
+                    page,
+                    perPage,
+                    ref,
+                    pr,
+                    direction,
+                    before,
+                    after,
+                    sort,
+                    state,
+                    severity,
+                    assignees,
+                    options,
+                )
         }
 
         /**
-         * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
-         * to use this endpoint with only public repositories.
+         * Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic)
+         * need the `security_events` scope to use this endpoint with private or public
+         * repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun getAlert(
             owner: String,
             repo: String,
             alertNumber: AlertNumber,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAlert> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    options,
+                )
         }
 
         /**
-         * Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic)
-         * need the `security_events` scope to use this endpoint with private or public repositories, or the
-         * `public_repo` scope to use this endpoint with only public repositories.
+         * Updates the status of a single code scanning alert. OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint with private or
+         * public repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun updateAlert(
             owner: String,
@@ -1185,75 +1238,81 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             dismissedComment: CodeScanningAlertDismissedComment? = null,
             createRequest: CodeScanningAlertCreateRequest? = null,
             assignees: CodeScanningAlertAssignees? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAlert> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                state,
-                dismissedReason,
-                dismissedComment,
-                createRequest,
-                assignees,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningUpdateAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    state,
+                    dismissedReason,
+                    dismissedComment,
+                    createRequest,
+                    assignees,
+                    options,
+                )
         }
 
         /**
-         * Gets the status and description of an autofix for a code scanning alert on the repository's default branch.
-         * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint
-         * with private or public repositories, or the `public_repo` scope to use this endpoint with only public
-         * repositories.
+         * Gets the status and description of an autofix for a code scanning alert on the
+         * repository's default branch. OAuth app tokens and personal access tokens (classic) need
+         * the `security_events` scope to use this endpoint with private or public repositories, or
+         * the `public_repo` scope to use this endpoint with only public repositories.
          */
         suspend fun getAutofix(
             owner: String,
             repo: String,
             alertNumber: AlertNumber,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAutofix> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAutofixWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetAutofixWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    options,
+                )
         }
 
         /**
-         * Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already
-         * exists, the response returns it; if one is being generated, the response confirms the request was accepted.
-         * OAuth app tokens and personal access tokens (classic) require the `security_events` scope for public or
-         * private repositories, or the `public_repo` scope for public repositories only.
+         * Creates an autofix for a code scanning alert using the repository's default branch. If an
+         * autofix already exists, the response returns it; if one is being generated, the response
+         * confirms the request was accepted. OAuth app tokens and personal access tokens (classic)
+         * require the `security_events` scope for public or private repositories, or the
+         * `public_repo` scope for public repositories only.
          *
-         * Creates an autofix for a code scanning alert from the repository's default branch. If a new autofix is to be
-         * created as a result of this request or is currently being generated, then this endpoint will return a 202
-         * Accepted response. If an autofix already exists for a given alert, then this endpoint will return a 200 OK
-         * response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
-         * endpoint with private or public repositories, or…
+         * Creates an autofix for a code scanning alert from the repository's default branch. If a
+         * new autofix is to be created as a result of this request or is currently being generated,
+         * then this endpoint will return a 202 Accepted response. If an autofix already exists for
+         * a given alert, then this endpoint will return a 200 OK response. OAuth app tokens and
+         * personal access tokens (classic) need the `security_events` scope to use this endpoint
+         * with private or public repositories, or…
          */
         suspend fun createAutofix(
             owner: String,
             repo: String,
             alertNumber: AlertNumber,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAutofix> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningCreateAutofixWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningCreateAutofixWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    options,
+                )
         }
 
         /**
-         * Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed
-         * as a result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint with private or public
-         * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+         * Commits an autofix for a code scanning alert from the repository's default branch. If an
+         * autofix is committed as a result of this request, then this endpoint will return a 201
+         * Created response. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with private or public repositories, or the `public_repo`
+         * scope to use this endpoint with only public repositories.
          */
         suspend fun commitAutofix(
             owner: String,
@@ -1261,23 +1320,25 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             alertNumber: AlertNumber,
             targetRef: String? = null,
             message: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAutofixCommitsResponse> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningCommitAutofixWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                targetRef,
-                message,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningCommitAutofixWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    targetRef,
+                    message,
+                    options,
+                )
         }
 
         /**
-         * Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens
-         * (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
-         * `public_repo` scope to use this endpoint with only public repositories.
+         * Lists all instances of the specified code scanning alert. OAuth app tokens and personal
+         * access tokens (classic) need the `security_events` scope to use this endpoint with
+         * private or public repositories, or the `public_repo` scope to use this endpoint with only
+         * public repositories.
          */
         suspend fun listAlertInstances(
             owner: String,
@@ -1287,26 +1348,28 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             ref: CodeScanningRef? = null,
             pr: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeScanningAlertInstanceList>> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningListAlertInstancesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                page,
-                perPage,
-                ref,
-                pr,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningListAlertInstancesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    page,
+                    perPage,
+                    ref,
+                    pr,
+                    options,
+                )
         }
 
         /**
-         * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response
-         * is paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in.
-         * By default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules
-         * that were run in the analysis. For very old analyses this data is not available, and `0` is returned in this
+         * Lists the details of all code scanning analyses for a repository, starting with the most
+         * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+         * list the analyses you're interested in. By default 30 analyses are listed per page. The
+         * `rules_count` field in the response give the number of rules that were run in the
+         * analysis. For very old analyses this data is not available, and `0` is returned in this
          * field. > \[!WARNING\] > **Closing down…
          */
         suspend fun listRecentAnalyses(
@@ -1321,137 +1384,149 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             sarifId: CodeScanningAnalysisSarifId? = null,
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
             sort: CodeScanningListRecentAnalysesSort? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeScanningAnalysis>> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningListRecentAnalysesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                toolName,
-                toolGuid,
-                page,
-                perPage,
-                pr,
-                ref,
-                sarifId,
-                direction,
-                sort,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningListRecentAnalysesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    toolName,
+                    toolGuid,
+                    page,
+                    perPage,
+                    pr,
+                    ref,
+                    sarifId,
+                    direction,
+                    sort,
+                    options,
+                )
         }
 
         /**
-         * Gets a specified code scanning analysis for a repository. The default JSON response contains fields that
-         * describe the analysis. This includes the Git reference and commit SHA to which the analysis relates, the
-         * datetime of the analysis, the name of the code scanning tool, and the number of alerts. The `rules_count`
-         * field in the default response give the number of rules that were run in the analysis. For very old analyses
-         * this data is not available, and `0` is returned in this…
+         * Gets a specified code scanning analysis for a repository. The default JSON response
+         * contains fields that describe the analysis. This includes the Git reference and commit
+         * SHA to which the analysis relates, the datetime of the analysis, the name of the code
+         * scanning tool, and the number of alerts. The `rules_count` field in the default response
+         * give the number of rules that were run in the analysis. For very old analyses this data
+         * is not available, and `0` is returned in this…
          */
         suspend fun getAnalysis(
             owner: String,
             repo: String,
             analysisId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAnalysis> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetAnalysisWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                analysisId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetAnalysisWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    analysisId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To
-         * delete a series of analyses, start with the most recent analysis and work backwards. Conceptually, the
-         * process is similar to the undo function in a text editor. When you list the analyses for a repository, one or
-         * more will be identified as deletable in the response: ``` "deletable": true ``` An analysis is deletable when
-         * it's the most recent in a set of analyses.…
+         * Deletes a specified code scanning analysis from a repository. You can delete one analysis
+         * at a time. To delete a series of analyses, start with the most recent analysis and work
+         * backwards. Conceptually, the process is similar to the undo function in a text editor.
+         * When you list the analyses for a repository, one or more will be identified as deletable
+         * in the response: ``` "deletable": true ``` An analysis is deletable when it's the most
+         * recent in a set of analyses.…
          */
         suspend fun deleteAnalysis(
             owner: String,
             repo: String,
             analysisId: Long,
             confirmDelete: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningAnalysisDeletion> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningDeleteAnalysisWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                analysisId,
-                confirmDelete,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningDeleteAnalysisWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    analysisId,
+                    confirmDelete,
+                    options,
+                )
         }
 
         /**
-         * Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
-         * `public_repo` scope to use this endpoint with only public repositories.
+         * Lists the CodeQL databases that are available in a repository. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint with private
+         * or public repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun listCodeqlDatabases(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeScanningCodeqlDatabase>> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningListCodeqlDatabasesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningListCodeqlDatabasesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about
-         * the CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request
-         * to `application/zip`, and make sure your HTTP client is configured to follow redirects or use the `Location`
-         * header to make a second request to get the redirect URL. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint…
+         * Gets a CodeQL database for a language in a repository. By default this endpoint returns
+         * JSON metadata about the CodeQL database. To download the CodeQL database binary content,
+         * set the `Accept` header of the request to `application/zip`, and make sure your HTTP
+         * client is configured to follow redirects or use the `Location` header to make a second
+         * request to get the redirect URL. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint…
          */
         suspend fun getCodeqlDatabase(
             owner: String,
             repo: String,
             language: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningCodeqlDatabase> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetCodeqlDatabaseWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                language,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetCodeqlDatabaseWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    language,
+                    options,
+                )
         }
 
         /**
-         * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
-         * `public_repo` scope to use this endpoint with only public repositories.
+         * Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint with private or public
+         * repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun deleteCodeqlDatabase(
             owner: String,
             repo: String,
             language: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningDeleteCodeqlDatabaseWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                language,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningDeleteCodeqlDatabaseWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    language,
+                    options,
+                )
         }
 
         /**
-         * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get
-         * started by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use
-         * the `owner` and `repo` parameters in the URL to specify the controller repository that will be used for
-         * running GitHub Actions workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and
-         * personal access tokens (classic) need the `repo`…
+         * Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more
+         * repositories. Get started by learning more about running CodeQL queries at scale with
+         * Multi-Repository Variant Analysis. Use the `owner` and `repo` parameters in the URL to
+         * specify the controller repository that will be used for running GitHub Actions workflows
+         * and storing the results of the CodeQL variant analysis. OAuth app tokens and personal
+         * access tokens (classic) need the `repo`…
          */
         suspend fun createVariantAnalysis(
             owner: String,
@@ -1461,45 +1536,49 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             repositories: List<String>? = null,
             repositoryLists: List<String>? = null,
             repositoryOwners: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningVariantAnalysis> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningCreateVariantAnalysisWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                language,
-                queryPack,
-                repositories,
-                repositoryLists,
-                repositoryOwners,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningCreateVariantAnalysisWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    language,
+                    queryPack,
+                    repositories,
+                    repositoryLists,
+                    repositoryOwners,
+                    options,
+                )
         }
 
         /**
-         * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
-         * to use this endpoint with only public repositories.
+         * Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint with private or
+         * public repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun getVariantAnalysis(
             owner: String,
             repo: String,
             codeqlVariantAnalysisId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningVariantAnalysis> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetVariantAnalysisWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                codeqlVariantAnalysisId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetVariantAnalysisWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    codeqlVariantAnalysisId,
+                    options,
+                )
         }
 
         /**
-         * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access
-         * tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories,
-         * or the `public_repo` scope to use this endpoint with only public repositories.
+         * Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens
+         * and personal access tokens (classic) need the `security_events` scope to use this
+         * endpoint with private or public repositories, or the `public_repo` scope to use this
+         * endpoint with only public repositories.
          */
         suspend fun getVariantAnalysisRepoTask(
             owner: String,
@@ -1507,41 +1586,45 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             codeqlVariantAnalysisId: Long,
             repoOwner: String,
             repoName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningVariantAnalysisRepoTask> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetVariantAnalysisRepoTaskWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                codeqlVariantAnalysisId,
-                repoOwner,
-                repoName,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetVariantAnalysisRepoTaskWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    codeqlVariantAnalysisId,
+                    repoOwner,
+                    repoName,
+                    options,
+                )
         }
 
         /**
-         * Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need
-         * the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-         * this endpoint with only public repositories.
+         * Gets a code scanning default setup configuration. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with private or public
+         * repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun getDefaultSetup(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningDefaultSetup> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetDefaultSetupWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetDefaultSetupWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-         * use this endpoint with only public repositories.
+         * Updates a code scanning default setup configuration. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use this endpoint with private or public
+         * repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun updateDefaultSetup(
             owner: String,
@@ -1552,28 +1635,30 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
             threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
             languages: List<CodeScanningDefaultSetupUpdateLanguagesItemEnum>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningUpdateDefaultSetupWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                state,
-                runnerType,
-                runnerLabel,
-                querySuite,
-                threatModel,
-                languages,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningUpdateDefaultSetupWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    runnerType,
+                    runnerLabel,
+                    querySuite,
+                    threatModel,
+                    languages,
+                    options,
+                )
         }
 
         /**
-         * Uploads SARIF data containing the results of a code scanning analysis to make the results available in a
-         * repository. For troubleshooting information, see "Troubleshooting SARIF uploads." There are two places where
-         * you can upload code scanning results. - If you upload to a pull request, for example `--ref
-         * refs/pull/42/merge` or `--ref refs/pull/42/head`, then the results appear as alerts in a pull request check.
-         * For more information, see "Triaging code scanning alerts in pull…
+         * Uploads SARIF data containing the results of a code scanning analysis to make the results
+         * available in a repository. For troubleshooting information, see "Troubleshooting SARIF
+         * uploads." There are two places where you can upload code scanning results. - If you
+         * upload to a pull request, for example `--ref refs/pull/42/merge` or `--ref
+         * refs/pull/42/head`, then the results appear as alerts in a pull request check. For more
+         * information, see "Triaging code scanning alerts in pull…
          */
         suspend fun uploadSarif(
             owner: String,
@@ -1585,44 +1670,46 @@ class CodeScanningNamespace(private val clientConfig: ClientConfig) {
             startedAt: OffsetDateTime? = null,
             toolName: String? = null,
             validate: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningSarifsReceipt> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningUploadSarifWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commitSha,
-                ref,
-                sarif,
-                checkoutUri,
-                startedAt,
-                toolName,
-                validate,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningUploadSarifWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commitSha,
+                    ref,
+                    sarif,
+                    checkoutUri,
+                    startedAt,
+                    toolName,
+                    validate,
+                    options,
+                )
         }
 
         /**
-         * Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so
-         * that you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a
-         * repository." OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-         * this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-         * public repositories.
+         * Gets information about a SARIF upload, including the status and the URL of the analysis
+         * that was uploaded so that you can retrieve details of the analysis. For more information,
+         * see "Get a code scanning analysis for a repository." OAuth app tokens and personal access
+         * tokens (classic) need the `security_events` scope to use this endpoint with private or
+         * public repositories, or the `public_repo` scope to use this endpoint with only public
+         * repositories.
          */
         suspend fun getSarif(
             owner: String,
             repo: String,
             sarifId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeScanningSarifsStatus> {
-            return dev.octri.showcase.github.methods.CodeScanning.codeScanningGetSarifWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                sarifId,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeScanning
+                .codeScanningGetSarifWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    sarifId,
+                    options,
+                )
         }
-
     }
 }

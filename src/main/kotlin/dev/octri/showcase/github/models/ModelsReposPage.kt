@@ -19,64 +19,44 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The configuration for GitHub Pages for a repository.
- */
+/** The configuration for GitHub Pages for a repository. */
 data class Page(
-    /**
-     * The API address for accessing this Page resource.
-     */
+    /** The API address for accessing this Page resource. */
     val url: String,
-    /**
-     * The status of the most recent build of the Page.
-     */
+    /** The status of the most recent build of the Page. */
     @get:JsonInclude val status: PageStatusEnum?,
-    /**
-     * The Pages site's custom domain
-     */
+    /** The Pages site's custom domain */
     @get:JsonInclude val cname: String?,
-    /**
-     * Whether the Page has a custom 404 page.
-     */
+    /** Whether the Page has a custom 404 page. */
     @JsonProperty("custom_404") val custom404: Boolean,
     /**
-     * Whether the GitHub Pages site is publicly visible. If set to `true`, the site is accessible to anyone on the
-     * internet. If set to `false`, the site will only be accessible to users who have at least `read` access to the
-     * repository that published the site.
+     * Whether the GitHub Pages site is publicly visible. If set to `true`, the site is accessible
+     * to anyone on the internet. If set to `false`, the site will only be accessible to users who
+     * have at least `read` access to the repository that published the site.
      */
     val public: Boolean,
-    /**
-     * The state if the domain is verified
-     */
-    @JsonProperty("protected_domain_state") val protectedDomainState: PageProtectedDomainStateEnum? = null,
-    /**
-     * The timestamp when a pending domain becomes unverified.
-     */
-    @JsonProperty("pending_domain_unverified_at") val pendingDomainUnverifiedAt: OffsetDateTime? = null,
-    /**
-     * The web address the Page can be accessed from.
-     */
+    /** The state if the domain is verified */
+    @JsonProperty("protected_domain_state")
+    val protectedDomainState: PageProtectedDomainStateEnum? = null,
+    /** The timestamp when a pending domain becomes unverified. */
+    @JsonProperty("pending_domain_unverified_at")
+    val pendingDomainUnverifiedAt: OffsetDateTime? = null,
+    /** The web address the Page can be accessed from. */
     @JsonProperty("html_url") val htmlUrl: String? = null,
-    /**
-     * The process in which the Page will be built.
-     */
+    /** The process in which the Page will be built. */
     @JsonProperty("build_type") val buildType: PageBuildTypeEnum? = null,
     val source: PagesSourceHash? = null,
     @JsonProperty("https_certificate") val httpsCertificate: PagesHttpsCertificate? = null,
-    /**
-     * Whether https is enabled on the domain
-     */
-    @JsonProperty("https_enforced") val httpsEnforced: Boolean? = null
+    /** Whether https is enabled on the domain */
+    @JsonProperty("https_enforced") val httpsEnforced: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The status of the most recent build of the Page.
- */
-class PageStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the most recent build of the Page. */
+class PageStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PageStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,18 +66,18 @@ class PageStatusEnum private constructor(
         @JvmField val ERRORED = PageStatusEnum("errored")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PageStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PageStatusEnum(value)
     }
 }
 
-/**
- * The state if the domain is verified
- */
-class PageProtectedDomainStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PageProtectedDomainStateEnum && value == other.value
+/** The state if the domain is verified */
+class PageProtectedDomainStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PageProtectedDomainStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -107,18 +87,17 @@ class PageProtectedDomainStateEnum private constructor(
         @JvmField val UNVERIFIED = PageProtectedDomainStateEnum("unverified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PageProtectedDomainStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PageProtectedDomainStateEnum(value)
     }
 }
 
-/**
- * The process in which the Page will be built.
- */
-class PageBuildTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The process in which the Page will be built. */
+class PageBuildTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PageBuildTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,64 +106,45 @@ class PageBuildTypeEnum private constructor(
         @JvmField val WORKFLOW = PageBuildTypeEnum("workflow")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PageBuildTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PageBuildTypeEnum(value)
     }
 }
 
-data class PageBuildError(
-    @get:JsonInclude val message: String?
-) : SdkResource()
+data class PageBuildError(@get:JsonInclude val message: String?) : SdkResource()
 
-/**
- * Page Build
- */
+/** Page Build */
 data class PageBuild(
     val url: String,
     val status: String,
     val error: PageBuildError,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val pusher: NullableSimpleUser?,
     val commit: String,
     val duration: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Page Build Status
- */
+/** Page Build Status */
 data class PageBuildStatus(
     val url: String,
-    val status: String
+    val status: String,
 ) : SdkResource()
 
-/**
- * The GitHub Pages deployment status.
- */
+/** The GitHub Pages deployment status. */
 data class PageDeployment(
-    /**
-     * The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit.
-     */
+    /** The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit. */
     val id: PageDeploymentId,
-    /**
-     * The URI to monitor GitHub Pages deployment status.
-     */
+    /** The URI to monitor GitHub Pages deployment status. */
     @JsonProperty("status_url") val statusUrl: String,
-    /**
-     * The URI to the deployed GitHub Pages.
-     */
+    /** The URI to the deployed GitHub Pages. */
     @JsonProperty("page_url") val pageUrl: String,
-    /**
-     * The URI to the deployed GitHub Pages preview.
-     */
-    @JsonProperty("preview_url") val previewUrl: String? = null
+    /** The URI to the deployed GitHub Pages preview. */
+    @JsonProperty("preview_url") val previewUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit.
- */
+/** The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit. */
 @JsonDeserialize(using = PageDeploymentId.Deserializer::class)
 sealed interface PageDeploymentId {
     /** Chooses the branch this payload is shaped like. */
@@ -196,22 +156,31 @@ sealed interface PageDeploymentId {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, PageDeploymentId::class.java, "no PageDeploymentId branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PageDeploymentId::class.java,
+                        "no PageDeploymentId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : PageDeploymentId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : PageDeploymentId
 
     companion object {
         fun of(value: Long): PageDeploymentId = LongValue(value)
+
         fun of(value: String): PageDeploymentId = StringValue(value)
     }
 }

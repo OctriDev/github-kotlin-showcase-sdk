@@ -16,103 +16,129 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListInvitationsForAuthenticatedUserOperation {
     /**
-     * When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+     * When authenticating as a user, this endpoint will list all currently open repository
+     * invitations for that user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListInvitationsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryInvitation> {
-        return reposListInvitationsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return reposListInvitationsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposListInvitationsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposListInvitationsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposListInvitationsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryInvitation>> {
         return SdkClient.request<List<RepositoryInvitation>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/repository_invitations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListInvitationsForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+     * When authenticating as a user, this endpoint will list all currently open repository
+     * invitations for that user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListInvitationsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryInvitation> =
-        sdkItems(reposListInvitationsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            reposListInvitationsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [reposListInvitationsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [reposListInvitationsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun reposListInvitationsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListInvitationsForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposListInvitationsForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposAcceptInvitationForAuthenticatedUserOperation {
     /**
-     * Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-     * accept. A 204 response confirms acceptance without returning a response body.
+     * Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify
+     * the invitation to accept. A 204 response confirms acceptance without returning a response
+     * body.
      *
      * @param invitationId The unique identifier of the invitation.
      */
     suspend fun reposAcceptInvitationForAuthenticatedUser(
         clientConfig: ClientConfig,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposAcceptInvitationForAuthenticatedUserWithRawResponse(clientConfig, invitationId, options).data
+        return reposAcceptInvitationForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                invitationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposAcceptInvitationForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposAcceptInvitationForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposAcceptInvitationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -123,11 +149,12 @@ internal object ReposAcceptInvitationForAuthenticatedUserOperation {
                 operationId = "reposAcceptInvitationForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -135,27 +162,33 @@ internal object ReposAcceptInvitationForAuthenticatedUserOperation {
 
 internal object ReposDeclineInvitationForAuthenticatedUserOperation {
     /**
-     * Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-     * decline. A 204 response confirms the invitation was declined without returning a response body.
+     * Declines a repository invitation for the authenticated user. Use `invitation_id` to identify
+     * the invitation to decline. A 204 response confirms the invitation was declined without
+     * returning a response body.
      *
      * @param invitationId The unique identifier of the invitation.
      */
     suspend fun reposDeclineInvitationForAuthenticatedUser(
         clientConfig: ClientConfig,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeclineInvitationForAuthenticatedUserWithRawResponse(clientConfig, invitationId, options).data
+        return reposDeclineInvitationForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                invitationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeclineInvitationForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposDeclineInvitationForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposDeclineInvitationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -166,11 +199,12 @@ internal object ReposDeclineInvitationForAuthenticatedUserOperation {
                 operationId = "reposDeclineInvitationForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }

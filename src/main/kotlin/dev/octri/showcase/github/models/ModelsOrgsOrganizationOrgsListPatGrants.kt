@@ -9,79 +9,66 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Permissions requested, categorized by type of permission.
- */
+/** Permissions requested, categorized by type of permission. */
 data class OrganizationProgrammaticAccessGrantPermissions(
     val organization: Map<String, String>? = null,
     val repository: Map<String, String>? = null,
-    val other: Map<String, String>? = null
+    val other: Map<String, String>? = null,
 ) : SdkResource()
 
-/**
- * Minimal representation of an organization programmatic access grant for enumerations
- */
+/** Minimal representation of an organization programmatic access grant for enumerations */
 data class OrganizationProgrammaticAccessGrant(
     /**
-     * Unique identifier of the fine-grained personal access token grant. The `pat_id` used to get details about an
-     * approved fine-grained personal access token.
+     * Unique identifier of the fine-grained personal access token grant. The `pat_id` used to get
+     * details about an approved fine-grained personal access token.
      */
     val id: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
-    /**
-     * Type of repository selection requested.
-     */
+    /** Type of repository selection requested. */
     @JsonProperty("repository_selection")
     val repositorySelection: OrganizationProgrammaticAccessGrantRepositorySelectionEnum,
     /**
-     * URL to the list of repositories the fine-grained personal access token can access. Only follow when
-     * `repository_selection` is `subset`.
+     * URL to the list of repositories the fine-grained personal access token can access. Only
+     * follow when `repository_selection` is `subset`.
      */
     @JsonProperty("repositories_url") val repositoriesUrl: String,
-    /**
-     * Permissions requested, categorized by type of permission.
-     */
+    /** Permissions requested, categorized by type of permission. */
     val permissions: OrganizationProgrammaticAccessGrantPermissions,
     /**
-     * Date and time when the fine-grained personal access token was approved to access the organization.
+     * Date and time when the fine-grained personal access token was approved to access the
+     * organization.
      */
     @JsonProperty("access_granted_at") val accessGrantedAt: String,
     /**
-     * Unique identifier of the user's token. This field can also be found in audit log events and the organization's
-     * settings for their PAT grants.
+     * Unique identifier of the user's token. This field can also be found in audit log events and
+     * the organization's settings for their PAT grants.
      */
     @JsonProperty("token_id") val tokenId: Long,
     /**
-     * The name given to the user's token. This field can also be found in an organization's settings page for Active
-     * Tokens.
+     * The name given to the user's token. This field can also be found in an organization's
+     * settings page for Active Tokens.
      */
     @JsonProperty("token_name") val tokenName: String,
-    /**
-     * Whether the associated fine-grained personal access token has expired.
-     */
+    /** Whether the associated fine-grained personal access token has expired. */
     @JsonProperty("token_expired") val tokenExpired: Boolean,
-    /**
-     * Date and time when the associated fine-grained personal access token expires.
-     */
+    /** Date and time when the associated fine-grained personal access token expires. */
     @get:JsonInclude @JsonProperty("token_expires_at") val tokenExpiresAt: String?,
     /**
-     * Date and time when the associated fine-grained personal access token was last used for authentication.
+     * Date and time when the associated fine-grained personal access token was last used for
+     * authentication.
      */
-    @get:JsonInclude @JsonProperty("token_last_used_at") val tokenLastUsedAt: String?
+    @get:JsonInclude @JsonProperty("token_last_used_at") val tokenLastUsedAt: String?,
 ) : SdkResource()
 
-/**
- * Type of repository selection requested.
- */
-class OrganizationProgrammaticAccessGrantRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of repository selection requested. */
+class OrganizationProgrammaticAccessGrantRepositorySelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationProgrammaticAccessGrantRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,6 +78,8 @@ class OrganizationProgrammaticAccessGrantRepositorySelectionEnum private constru
         @JvmField val SUBSET = OrganizationProgrammaticAccessGrantRepositorySelectionEnum("subset")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationProgrammaticAccessGrantRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrganizationProgrammaticAccessGrantRepositorySelectionEnum(value)
     }
 }

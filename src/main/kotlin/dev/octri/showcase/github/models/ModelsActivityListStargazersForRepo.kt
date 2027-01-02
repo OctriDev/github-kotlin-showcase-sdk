@@ -30,43 +30,50 @@ sealed interface ActivityListStargazersForRepoResponse {
             val node: JsonNode = parser.readValueAsTree()
             if (node.isArray) {
                 try {
-                    return ListValue(mapper.convertValue(node, object : TypeReference<List<SimpleUser>>() {}))
+                    return ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<SimpleUser>>() {})
+                    )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> StargazerListValue(
-                    mapper.convertValue(node, object : TypeReference<List<Stargazer>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActivityListStargazersForRepoResponse::class.java,
-                    "no ActivityListStargazersForRepoResponse branch accepts this payload")
+                node.isArray ->
+                    StargazerListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Stargazer>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActivityListStargazersForRepoResponse::class.java,
+                        "no ActivityListStargazersForRepoResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<SimpleUser>) : ActivityListStargazersForRepoResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<SimpleUser>) :
+        ActivityListStargazersForRepoResponse
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StargazerListValue(@get:JsonValue val value: List<Stargazer>) : ActivityListStargazersForRepoResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StargazerListValue(@get:JsonValue val value: List<Stargazer>) :
+        ActivityListStargazersForRepoResponse
 
     companion object {
         fun of(value: List<SimpleUser>): ActivityListStargazersForRepoResponse = ListValue(value)
+
         @JvmName("ofStargazerListValue")
-        fun of(value: List<Stargazer>): ActivityListStargazersForRepoResponse = StargazerListValue(value)
+        fun of(value: List<Stargazer>): ActivityListStargazersForRepoResponse =
+            StargazerListValue(value)
     }
 }
 
-/**
- * Stargazer
- */
+/** Stargazer */
 data class Stargazer(
     @JsonProperty("starred_at") val starredAt: OffsetDateTime,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val user: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val user: NullableSimpleUser?,
 ) : SdkResource()

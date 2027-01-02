@@ -32,14 +32,15 @@ data class WebhooksProjectCreator(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksProjectCreatorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksProjectCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksProjectCreatorTypeEnum && value == other.value
+class WebhooksProjectCreatorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksProjectCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,43 +50,37 @@ class WebhooksProjectCreatorTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksProjectCreatorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksProjectCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksProjectCreatorTypeEnum(value)
     }
 }
 
 data class WebhooksProject(
-    /**
-     * Body of the project
-     */
+    /** Body of the project */
     @get:JsonInclude val body: String?,
     @JsonProperty("columns_url") val columnsUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude val creator: WebhooksProjectCreator?,
     @JsonProperty("html_url") val htmlUrl: String,
     val id: Long,
-    /**
-     * Name of the project
-     */
+    /** Name of the project */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     val number: Long,
     @JsonProperty("owner_url") val ownerUrl: String,
-    /**
-     * State of the project; either 'open' or 'closed'
-     */
+    /** State of the project; either 'open' or 'closed' */
     val state: WebhooksProjectStateEnum,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * State of the project; either 'open' or 'closed'
- */
-class WebhooksProjectStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksProjectStateEnum && value == other.value
+/** State of the project; either 'open' or 'closed' */
+class WebhooksProjectStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksProjectStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,7 +89,8 @@ class WebhooksProjectStateEnum private constructor(
         @JvmField val CLOSED = WebhooksProjectStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksProjectStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksProjectStateEnum(value)
     }
 }
 
@@ -120,14 +116,15 @@ data class WebhooksProjectCardCreator(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhooksProjectCardCreatorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhooksProjectCardCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksProjectCardCreatorTypeEnum && value == other.value
+class WebhooksProjectCardCreatorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksProjectCardCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -137,22 +134,19 @@ class WebhooksProjectCardCreatorTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhooksProjectCardCreatorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksProjectCardCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksProjectCardCreatorTypeEnum(value)
     }
 }
 
 data class WebhooksProjectCard(
-    /**
-     * Whether or not the card is archived
-     */
+    /** Whether or not the card is archived */
     val archived: Boolean,
     @JsonProperty("column_id") val columnId: Long,
     @JsonProperty("column_url") val columnUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude val creator: WebhooksProjectCardCreator?,
-    /**
-     * The project card's ID
-     */
+    /** The project card's ID */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude val note: String?,
@@ -160,12 +154,12 @@ data class WebhooksProjectCard(
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
     @JsonProperty("after_id") val afterId: Long? = null,
-    @JsonProperty("content_url") val contentUrl: String? = null
+    @JsonProperty("content_url") val contentUrl: String? = null,
 ) : SdkResource()
 
 data class WebhooksProjectChangesArchivedAt(
     val from: OffsetDateTime? = null,
-    val to: OffsetDateTime? = null
+    val to: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class WebhooksProjectChanges(
@@ -175,17 +169,13 @@ data class WebhooksProjectChanges(
 data class WebhooksProjectColumn(
     @JsonProperty("cards_url") val cardsUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The unique identifier of the project column
-     */
+    /** The unique identifier of the project column */
     val id: Long,
-    /**
-     * Name of the project column
-     */
+    /** Name of the project column */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("project_url") val projectUrl: String,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
-    @JsonProperty("after_id") val afterId: Long? = null
+    @JsonProperty("after_id") val afterId: Long? = null,
 ) : SdkResource()

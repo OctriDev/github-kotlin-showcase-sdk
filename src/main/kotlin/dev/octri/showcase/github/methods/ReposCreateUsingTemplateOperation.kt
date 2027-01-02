@@ -11,26 +11,26 @@ import dev.octri.showcase.github.models.FullRepository
 
 internal object ReposCreateUsingTemplateOperation {
     /**
-     * Creates a new repository using a repository template. Use the `template_owner` and `template_repo` route
-     * parameters to specify the repository to use as the template. If the repository is not public, the authenticated
-     * user must own or be a member of an organization that owns the repository. To check if a repository is available
-     * to use as a template, get the repository's information using the Get a repository endpoint and check that the
-     * `is_template` key is `true`. OAuth app…
+     * Creates a new repository using a repository template. Use the `template_owner` and
+     * `template_repo` route parameters to specify the repository to use as the template. If the
+     * repository is not public, the authenticated user must own or be a member of an organization
+     * that owns the repository. To check if a repository is available to use as a template, get the
+     * repository's information using the Get a repository endpoint and check that the `is_template`
+     * key is `true`. OAuth app…
      *
-     * @param templateOwner The account owner of the template repository. The name is
-     *   not case sensitive.
-     * @param templateRepo The name of the template repository without the `.git`
-     *   extension. The name is not case sensitive.
+     * @param templateOwner The account owner of the template repository. The name is not case
+     *   sensitive.
+     * @param templateRepo The name of the template repository without the `.git` extension. The
+     *   name is not case sensitive.
      * @param name The name of the new repository.
-     * @param owner The organization or person who will own the new repository. To
-     *   create a new repository in an organization, the authenticated user must be a
-     *   member of the specified organization.
+     * @param owner The organization or person who will own the new repository. To create a new
+     *   repository in an organization, the authenticated user must be a member of the specified
+     *   organization.
      * @param description A short description of the new repository.
-     * @param includeAllBranches Set to `true` to include the directory structure and
-     *   files from all branches in the template repository, and not just the default
-     *   branch. Default: `false`.
-     * @param private Either `true` to create a new private repository or `false` to
-     *   create a new public one.
+     * @param includeAllBranches Set to `true` to include the directory structure and files from all
+     *   branches in the template repository, and not just the default branch. Default: `false`.
+     * @param private Either `true` to create a new private repository or `false` to create a new
+     *   public one.
      */
     suspend fun reposCreateUsingTemplate(
         clientConfig: ClientConfig,
@@ -41,23 +41,25 @@ internal object ReposCreateUsingTemplateOperation {
         description: String? = null,
         includeAllBranches: Boolean? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return reposCreateUsingTemplateWithRawResponse(
-            clientConfig,
-            templateOwner,
-            templateRepo,
-            name,
-            owner,
-            description,
-            includeAllBranches,
-            private,
-            options
-        ).data
+                clientConfig,
+                templateOwner,
+                templateRepo,
+                name,
+                owner,
+                description,
+                includeAllBranches,
+                private,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposCreateUsingTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposCreateUsingTemplate], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposCreateUsingTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -68,7 +70,7 @@ internal object ReposCreateUsingTemplateOperation {
         description: String? = null,
         includeAllBranches: Boolean? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FullRepository> {
         return SdkClient.request<FullRepository>(
             SdkClient.RequestSpec(
@@ -76,14 +78,16 @@ internal object ReposCreateUsingTemplateOperation {
                 "/repos/${SdkClient.encodePathSegment(templateOwner, name = "template_owner")}" +
                     "/${SdkClient.encodePathSegment(templateRepo, name = "template_repo")}/generate",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "owner" to SdkClient.omitIfNull(owner),
-                    "description" to SdkClient.omitIfNull(description),
-                    "include_all_branches" to
-                            SdkClient.omitIfNull(includeAllBranches), "private" to SdkClient.omitIfNull(private)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "owner" to SdkClient.omitIfNull(owner),
+                        "description" to SdkClient.omitIfNull(description),
+                        "include_all_branches" to SdkClient.omitIfNull(includeAllBranches),
+                        "private" to SdkClient.omitIfNull(private),
+                    ),
                 operationId = "reposCreateUsingTemplate",
-                options = options
+                options = options,
             )
         )
     }

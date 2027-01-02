@@ -25,25 +25,35 @@ sealed interface SecurityAdvisoriesListGlobalAdvisoriesAffects {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SecurityAdvisoriesListGlobalAdvisoriesAffects::class.java,
-                    "no SecurityAdvisoriesListGlobalAdvisoriesAffects branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SecurityAdvisoriesListGlobalAdvisoriesAffects::class.java,
+                        "no SecurityAdvisoriesListGlobalAdvisoriesAffects branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : SecurityAdvisoriesListGlobalAdvisoriesAffects
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        SecurityAdvisoriesListGlobalAdvisoriesAffects
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : SecurityAdvisoriesListGlobalAdvisoriesAffects
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        SecurityAdvisoriesListGlobalAdvisoriesAffects
 
     companion object {
         fun of(value: String): SecurityAdvisoriesListGlobalAdvisoriesAffects = StringValue(value)
-        fun of(value: List<String>): SecurityAdvisoriesListGlobalAdvisoriesAffects = ListValue(value)
+
+        fun of(value: List<String>): SecurityAdvisoriesListGlobalAdvisoriesAffects =
+            ListValue(value)
     }
 }
 
@@ -58,24 +68,33 @@ sealed interface SecurityAdvisoriesListGlobalAdvisoriesCwes {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SecurityAdvisoriesListGlobalAdvisoriesCwes::class.java,
-                    "no SecurityAdvisoriesListGlobalAdvisoriesCwes branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SecurityAdvisoriesListGlobalAdvisoriesCwes::class.java,
+                        "no SecurityAdvisoriesListGlobalAdvisoriesCwes branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : SecurityAdvisoriesListGlobalAdvisoriesCwes
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        SecurityAdvisoriesListGlobalAdvisoriesCwes
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : SecurityAdvisoriesListGlobalAdvisoriesCwes
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        SecurityAdvisoriesListGlobalAdvisoriesCwes
 
     companion object {
         fun of(value: String): SecurityAdvisoriesListGlobalAdvisoriesCwes = StringValue(value)
+
         fun of(value: List<String>): SecurityAdvisoriesListGlobalAdvisoriesCwes = ListValue(value)
     }
 }

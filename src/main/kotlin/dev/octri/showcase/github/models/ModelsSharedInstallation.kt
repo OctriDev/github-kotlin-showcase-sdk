@@ -17,56 +17,44 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Installation
- */
+/** Installation */
 data class Installation(
-    /**
-     * The ID of the installation.
-     */
+    /** The ID of the installation. */
     val id: Long,
     @get:JsonInclude val account: InstallationAccount?,
-    /**
-     * Describe whether all repositories have been selected or there's a selection involved
-     */
-    @JsonProperty("repository_selection") val repositorySelection: InstallationRepositorySelectionEnum,
+    /** Describe whether all repositories have been selected or there's a selection involved */
+    @JsonProperty("repository_selection")
+    val repositorySelection: InstallationRepositorySelectionEnum,
     @JsonProperty("access_tokens_url") val accessTokensUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("app_id") val appId: Long,
-    /**
-     * The ID of the user or organization this token is being scoped to.
-     */
+    /** The ID of the user or organization this token is being scoped to. */
     @JsonProperty("target_id") val targetId: Long,
     @JsonProperty("target_type") val targetType: String,
-    /**
-     * The permissions granted to the fine-grained access token.
-     */
+    /** The permissions granted to the fine-grained access token. */
     val permissions: AppPermissions,
     val events: List<String>,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("single_file_name") val singleFileName: String?,
     @JsonProperty("app_slug") val appSlug: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("suspended_by") val suspendedBy: NullableSimpleUser?,
     @get:JsonInclude @JsonProperty("suspended_at") val suspendedAt: OffsetDateTime?,
     @JsonProperty("client_id") val clientId: String? = null,
     @JsonProperty("has_multiple_single_files") val hasMultipleSingleFiles: Boolean? = null,
     @JsonProperty("single_file_paths") val singleFilePaths: List<String>? = null,
-    @JsonProperty("contact_email") val contactEmail: String? = null
+    @JsonProperty("contact_email") val contactEmail: String? = null,
 ) : SdkResource()
 
-/**
- * Describe whether all repositories have been selected or there's a selection involved
- */
-class InstallationRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InstallationRepositorySelectionEnum && value == other.value
+/** Describe whether all repositories have been selected or there's a selection involved */
+class InstallationRepositorySelectionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InstallationRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,7 +63,8 @@ class InstallationRepositorySelectionEnum private constructor(
         @JvmField val SELECTED = InstallationRepositorySelectionEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstallationRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstallationRepositorySelectionEnum(value)
     }
 }
 
@@ -89,43 +78,57 @@ sealed interface InstallationAccount {
         ): InstallationAccount {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = InstallationAccountOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out InstallationAccount>> = listOf(
-                SimpleUser::class.java,
-                Enterprise::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                InstallationAccountOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out InstallationAccount>> =
+                listOf(
+                    SimpleUser::class.java,
+                    Enterprise::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, InstallationAccount::class.java, "no InstallationAccount branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        InstallationAccount::class.java,
+                        "no InstallationAccount branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val InstallationAccountOwnedTypes: List<Pair<List<String>, Class<out InstallationAccount>>> = listOf(
+internal val InstallationAccountOwnedTypes:
+    List<Pair<List<String>, Class<out InstallationAccount>>> =
     listOf(
-        "email",
-        "login",
-        "gravatar_id",
-        "url",
-        "followers_url",
-        "following_url",
-        "gists_url",
-        "starred_url",
-        "subscriptions_url",
-        "organizations_url",
-        "repos_url",
-        "events_url",
-        "received_events_url",
-        "type",
-        "site_admin",
-        "starred_at",
-        "user_view_type"
-    ) to SimpleUser::class.java,
-    listOf("description", "website_url", "slug", "created_at", "updated_at") to Enterprise::class.java,
-)
+        listOf(
+            "email",
+            "login",
+            "gravatar_id",
+            "url",
+            "followers_url",
+            "following_url",
+            "gists_url",
+            "starred_url",
+            "subscriptions_url",
+            "organizations_url",
+            "repos_url",
+            "events_url",
+            "received_events_url",
+            "type",
+            "site_admin",
+            "starred_at",
+            "user_view_type",
+        ) to SimpleUser::class.java,
+        listOf("description", "website_url", "slug", "created_at", "updated_at") to
+            Enterprise::class.java,
+    )

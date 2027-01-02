@@ -21,27 +21,26 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListCollaboratorsOperation {
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. The `permissions` hash
-     * returned in the response contains the base role permissions of the collaborator. The `role_name` is the highest
-     * role assigned to the collaborator…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. The `permissions` hash returned in the
+     * response contains the base role permissions of the collaborator. The `role_name` is the
+     * highest role assigned to the collaborator…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param affiliation Filter collaborators returned by their affiliation.
-     *   `outside` means all outside collaborators of an organization-owned repository.
-     *   `direct` means all collaborators with permissions to an organization-owned
-     *   repository, regardless of organization membership status. `all` means all
-     *   collaborators the authenticated user can see.
-     * @param permission Filter collaborators by the permissions they have on the
-     *   repository. If not specified, all collaborators will be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param affiliation Filter collaborators returned by their affiliation. `outside` means all
+     *   outside collaborators of an organization-owned repository. `direct` means all collaborators
+     *   with permissions to an organization-owned repository, regardless of organization membership
+     *   status. `all` means all collaborators the authenticated user can see.
+     * @param permission Filter collaborators by the permissions they have on the repository. If not
+     *   specified, all collaborators will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListCollaborators(
         clientConfig: ClientConfig,
@@ -51,21 +50,25 @@ internal object ReposListCollaboratorsOperation {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Collaborator> {
         return reposListCollaboratorsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            affiliation,
-            permission,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                affiliation,
+                permission,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListCollaborators], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListCollaborators], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposListCollaboratorsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -74,7 +77,7 @@ internal object ReposListCollaboratorsOperation {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Collaborator>> {
         return SdkClient.request<List<Collaborator>>(
             SdkClient.RequestSpec(
@@ -82,41 +85,41 @@ internal object ReposListCollaboratorsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/collaborators",
                 config = clientConfig,
-                query = mapOf(
-                    "affiliation" to SdkClient.queryValue(affiliation),
-                    "permission" to SdkClient.queryValue(permission),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "affiliation" to SdkClient.queryValue(affiliation),
+                        "permission" to SdkClient.queryValue(permission),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListCollaborators",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. The `permissions` hash
-     * returned in the response contains the base role permissions of the collaborator. The `role_name` is the highest
-     * role assigned to the collaborator…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. The `permissions` hash returned in the
+     * response contains the base role permissions of the collaborator. The `role_name` is the
+     * highest role assigned to the collaborator…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param affiliation Filter collaborators returned by their affiliation.
-     *   `outside` means all outside collaborators of an organization-owned repository.
-     *   `direct` means all collaborators with permissions to an organization-owned
-     *   repository, regardless of organization membership status. `all` means all
-     *   collaborators the authenticated user can see.
-     * @param permission Filter collaborators by the permissions they have on the
-     *   repository. If not specified, all collaborators will be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param affiliation Filter collaborators returned by their affiliation. `outside` means all
+     *   outside collaborators of an organization-owned repository. `direct` means all collaborators
+     *   with permissions to an organization-owned repository, regardless of organization membership
+     *   status. `all` means all collaborators the authenticated user can see.
+     * @param permission Filter collaborators by the permissions they have on the repository. If not
+     *   specified, all collaborators will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListCollaboratorsPaginated(
         clientConfig: ClientConfig,
@@ -126,10 +129,19 @@ internal object ReposListCollaboratorsOperation {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Collaborator> =
         sdkItems(
-            reposListCollaboratorsPages(clientConfig, owner, repo, affiliation, permission, perPage, page, options)
+            reposListCollaboratorsPages(
+                clientConfig,
+                owner,
+                repo,
+                affiliation,
+                permission,
+                perPage,
+                page,
+                options,
+            )
         )
 
     /** The pages of [reposListCollaboratorsPaginated], each with the answer it came in. */
@@ -141,28 +153,39 @@ internal object ReposListCollaboratorsOperation {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Collaborator>, Collaborator>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListCollaborators(clientConfig, owner, repo, affiliation, permission, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Collaborator>, Collaborator>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposListCollaborators(
+                    clientConfig,
+                    owner,
+                    repo,
+                    affiliation,
+                    permission,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCheckCollaboratorOperation {
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. Team members will include
-     * the members of child teams. The authenticated user must have push access to the repository to use this endpoint.
-     * OAuth app tokens and personal…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. Team members will include the members of
+     * child teams. The authenticated user must have push access to the repository to use this
+     * endpoint. OAuth app tokens and personal…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param username The handle for the GitHub user account.
      */
     suspend fun reposCheckCollaborator(
@@ -170,18 +193,22 @@ internal object ReposCheckCollaboratorOperation {
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposCheckCollaboratorWithRawResponse(clientConfig, owner, repo, username, options).data
+        return reposCheckCollaboratorWithRawResponse(clientConfig, owner, repo, username, options)
+            .data
     }
 
-    /** [reposCheckCollaborator], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCheckCollaborator], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCheckCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -192,7 +219,7 @@ internal object ReposCheckCollaboratorOperation {
                 config = clientConfig,
                 operationId = "reposCheckCollaborator",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -200,22 +227,21 @@ internal object ReposCheckCollaboratorOperation {
 
 internal object ReposAddCollaboratorOperation {
     /**
-     * Add a user to a repository with a specified level of access. If the repository is owned by an organization, this
-     * API does not add the user to the organization - a user that has repository access without being an organization
-     * member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a "repository
-     * collaborator" if they are an Enterprise Managed User. These users are exempt from some organization policies -
-     * see "Adding outside collaborators to…
+     * Add a user to a repository with a specified level of access. If the repository is owned by an
+     * organization, this API does not add the user to the organization - a user that has repository
+     * access without being an organization member is called an "outside collaborator" (if they are
+     * not an Enterprise Managed User) or a "repository collaborator" if they are an Enterprise
+     * Managed User. These users are exempt from some organization policies - see "Adding outside
+     * collaborators to…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param username The handle for the GitHub user account.
      * @param permission The permission to grant the collaborator. **Only valid on
-     *   organization-owned repositories.** We accept the following permissions to be
-     *   set: `pull`, `triage`, `triage_plus`, `push`, `maintain`, `admin` and you can
-     *   also specify a custom repository role name, if the owning organization has
-     *   defined any.
+     *   organization-owned repositories.** We accept the following permissions to be set: `pull`,
+     *   `triage`, `triage_plus`, `push`, `maintain`, `admin` and you can also specify a custom
+     *   repository role name, if the owning organization has defined any.
      */
     suspend fun reposAddCollaborator(
         clientConfig: ClientConfig,
@@ -223,19 +249,30 @@ internal object ReposAddCollaboratorOperation {
         repo: String,
         username: String,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryInvitation {
-        return reposAddCollaboratorWithRawResponse(clientConfig, owner, repo, username, permission, options).data
+        return reposAddCollaboratorWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                username,
+                permission,
+                options,
+            )
+            .data
     }
 
-    /** [reposAddCollaborator], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposAddCollaborator], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposAddCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         username: String,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryInvitation> {
         return SdkClient.request<RepositoryInvitation>(
             SdkClient.RequestSpec(
@@ -247,7 +284,8 @@ internal object ReposAddCollaboratorOperation {
                 body = SdkClient.bodyMap("permission" to SdkClient.omitIfNull(permission)),
                 operationId = "reposAddCollaborator",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -255,16 +293,16 @@ internal object ReposAddCollaboratorOperation {
 
 internal object ReposRemoveCollaboratorOperation {
     /**
-     * Removes a collaborator from a repository. To use this endpoint, the authenticated user must either be an
-     * administrator of the repository or target themselves for removal. This endpoint also: - Cancels any outstanding
-     * invitations sent by the collaborator - Unassigns the user from any issues - Removes access to organization
-     * projects if the user is not an organization member and is not a collaborator on any other organization
-     * repositories. - Unstars the repository - Updates…
+     * Removes a collaborator from a repository. To use this endpoint, the authenticated user must
+     * either be an administrator of the repository or target themselves for removal. This endpoint
+     * also: - Cancels any outstanding invitations sent by the collaborator - Unassigns the user
+     * from any issues - Removes access to organization projects if the user is not an organization
+     * member and is not a collaborator on any other organization repositories. - Unstars the
+     * repository - Updates…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param username The handle for the GitHub user account.
      */
     suspend fun reposRemoveCollaborator(
@@ -272,20 +310,22 @@ internal object ReposRemoveCollaboratorOperation {
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposRemoveCollaboratorWithRawResponse(clientConfig, owner, repo, username, options).data
+        return reposRemoveCollaboratorWithRawResponse(clientConfig, owner, repo, username, options)
+            .data
     }
 
     /**
-     * [reposRemoveCollaborator], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposRemoveCollaborator], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposRemoveCollaboratorWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -297,7 +337,8 @@ internal object ReposRemoveCollaboratorOperation {
                 operationId = "reposRemoveCollaborator",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -305,16 +346,16 @@ internal object ReposRemoveCollaboratorOperation {
 
 internal object ReposGetCollaboratorPermissionLevelOperation {
     /**
-     * Checks the repository permission and role of a collaborator. The `permission` attribute provides the legacy base
-     * roles of `admin`, `write`, `read`, and `none`, where the `maintain` role is mapped to `write` and the `triage`
-     * role is mapped to `read`. The `role_name` attribute provides the name of the assigned role, including custom
-     * roles. The `permission` can also be used to determine which base level of access the collaborator has to the
+     * Checks the repository permission and role of a collaborator. The `permission` attribute
+     * provides the legacy base roles of `admin`, `write`, `read`, and `none`, where the `maintain`
+     * role is mapped to `write` and the `triage` role is mapped to `read`. The `role_name`
+     * attribute provides the name of the assigned role, including custom roles. The `permission`
+     * can also be used to determine which base level of access the collaborator has to the
      * repository. The calculated…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param username The handle for the GitHub user account.
      */
     suspend fun reposGetCollaboratorPermissionLevel(
@@ -322,21 +363,28 @@ internal object ReposGetCollaboratorPermissionLevelOperation {
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryCollaboratorPermission {
-        return reposGetCollaboratorPermissionLevelWithRawResponse(clientConfig, owner, repo, username, options).data
+        return reposGetCollaboratorPermissionLevelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetCollaboratorPermissionLevel], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposGetCollaboratorPermissionLevel], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetCollaboratorPermissionLevelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryCollaboratorPermission> {
         return SdkClient.request<RepositoryCollaboratorPermission>(
             SdkClient.RequestSpec(
@@ -347,7 +395,7 @@ internal object ReposGetCollaboratorPermissionLevelOperation {
                 config = clientConfig,
                 operationId = "reposGetCollaboratorPermissionLevel",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

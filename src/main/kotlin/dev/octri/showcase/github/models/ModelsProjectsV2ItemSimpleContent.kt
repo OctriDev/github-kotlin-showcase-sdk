@@ -20,9 +20,7 @@ import dev.octri.showcase.github.SdkResource
 import java.time.LocalDate
 import java.time.OffsetDateTime
 
-/**
- * The content represented by the item.
- */
+/** The content represented by the item. */
 @JsonDeserialize(using = ProjectsV2ItemSimpleContent.Deserializer::class)
 sealed interface ProjectsV2ItemSimpleContent {
     /** Chooses the branch this payload is shaped like. */
@@ -33,248 +31,183 @@ sealed interface ProjectsV2ItemSimpleContent {
         ): ProjectsV2ItemSimpleContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ProjectsV2ItemSimpleContentOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out ProjectsV2ItemSimpleContent>> = listOf(
-                Issue::class.java,
-                PullRequestSimple::class.java,
-                ProjectsV2DraftIssue::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ProjectsV2ItemSimpleContentOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out ProjectsV2ItemSimpleContent>> =
+                listOf(
+                    Issue::class.java,
+                    PullRequestSimple::class.java,
+                    ProjectsV2DraftIssue::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsV2ItemSimpleContent::class.java,
-                    "no ProjectsV2ItemSimpleContent branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsV2ItemSimpleContent::class.java,
+                        "no ProjectsV2ItemSimpleContent branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ProjectsV2ItemSimpleContentOwnedTypes: List<Pair<List<String>, Class<out ProjectsV2ItemSimpleContent>>> =
+internal val ProjectsV2ItemSimpleContentOwnedTypes:
+    List<Pair<List<String>, Class<out ProjectsV2ItemSimpleContent>>> =
     listOf(
-    listOf(
-        "repository_url",
-        "labels_url",
-        "events_url",
-        "state_reason",
-        "comments",
-        "pull_request",
-        "closed_by",
-        "body_html",
-        "body_text",
-        "timeline_url",
-        "type",
-        "repository",
-        "performed_via_github_app",
-        "reactions",
-        "sub_issues_summary",
-        "parent_issue_url",
-        "pinned_comment",
-        "issue_dependencies_summary",
-        "issue_field_values"
-    ) to Issue::class.java,
-    listOf(
-        "diff_url",
-        "patch_url",
-        "issue_url",
-        "commits_url",
-        "review_comments_url",
-        "review_comment_url",
-        "statuses_url",
-        "merged_at",
-        "merge_commit_sha",
-        "requested_reviewers",
-        "requested_teams",
-        "head",
-        "base",
-        "_links",
-        "auto_merge",
-        "stack"
-    ) to PullRequestSimple::class.java,
-)
+        listOf(
+            "repository_url",
+            "labels_url",
+            "events_url",
+            "state_reason",
+            "comments",
+            "pull_request",
+            "closed_by",
+            "body_html",
+            "body_text",
+            "timeline_url",
+            "type",
+            "repository",
+            "performed_via_github_app",
+            "reactions",
+            "sub_issues_summary",
+            "parent_issue_url",
+            "pinned_comment",
+            "issue_dependencies_summary",
+            "issue_field_values",
+        ) to Issue::class.java,
+        listOf(
+            "diff_url",
+            "patch_url",
+            "issue_url",
+            "commits_url",
+            "review_comments_url",
+            "review_comment_url",
+            "statuses_url",
+            "merged_at",
+            "merge_commit_sha",
+            "requested_reviewers",
+            "requested_teams",
+            "head",
+            "base",
+            "_links",
+            "auto_merge",
+            "stack",
+        ) to PullRequestSimple::class.java,
+    )
 
-/**
- * An item belonging to a project
- */
+/** An item belonging to a project */
 data class ProjectsV2ItemWithContent(
-    /**
-     * The unique identifier of the project item.
-     */
+    /** The unique identifier of the project item. */
     val id: Double,
-    /**
-     * The type of content tracked in a project item
-     */
+    /** The type of content tracked in a project item */
     @JsonProperty("content_type") val contentType: ProjectsV2ItemContentType,
-    /**
-     * The time when the item was created.
-     */
+    /** The time when the item was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the item was last updated.
-     */
+    /** The time when the item was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The time when the item was archived.
-     */
+    /** The time when the item was archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: OffsetDateTime?,
-    /**
-     * The node ID of the project item.
-     */
+    /** The node ID of the project item. */
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The API URL of the project that contains this item.
-     */
+    /** The API URL of the project that contains this item. */
     @JsonProperty("project_url") val projectUrl: String? = null,
-    /**
-     * The content of the item, which varies by content type.
-     */
+    /** The content of the item, which varies by content type. */
     val content: Map<String, Any>? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser? = null,
-    /**
-     * The API URL of this item.
-     */
+    /** The API URL of this item. */
     @JsonProperty("item_url") val itemUrl: String? = null,
-    /**
-     * The fields and values associated with this item.
-     */
-    val fields: List<Map<String, Any>>? = null
+    /** The fields and values associated with this item. */
+    val fields: List<Map<String, Any>>? = null,
 ) : SdkResource()
 
-/**
- * The iteration title, in raw text and HTML formats.
- */
+/** The iteration title, in raw text and HTML formats. */
 data class ProjectsV2IterationSettingsTitle(
     val raw: String,
-    val html: String
+    val html: String,
 ) : SdkResource()
 
-/**
- * An iteration setting for an iteration field
- */
+/** An iteration setting for an iteration field */
 data class ProjectsV2IterationSettings(
-    /**
-     * The unique identifier of the iteration setting.
-     */
+    /** The unique identifier of the iteration setting. */
     val id: String,
-    /**
-     * The start date of the iteration.
-     */
+    /** The start date of the iteration. */
     @JsonProperty("start_date") val startDate: LocalDate,
-    /**
-     * The duration of the iteration in days.
-     */
+    /** The duration of the iteration in days. */
     val duration: Long,
-    /**
-     * The iteration title, in raw text and HTML formats.
-     */
+    /** The iteration title, in raw text and HTML formats. */
     val title: ProjectsV2IterationSettingsTitle,
-    /**
-     * Whether the iteration has been completed.
-     */
-    val completed: Boolean
+    /** Whether the iteration has been completed. */
+    val completed: Boolean,
 ) : SdkResource()
 
-/**
- * The display name of the option, in raw text and HTML formats.
- */
+/** The display name of the option, in raw text and HTML formats. */
 data class ProjectsV2SingleSelectOptionsName(
     val raw: String,
-    val html: String
+    val html: String,
 ) : SdkResource()
 
-/**
- * The description of the option, in raw text and HTML formats.
- */
+/** The description of the option, in raw text and HTML formats. */
 data class ProjectsV2SingleSelectOptionsDescription(
     val raw: String,
-    val html: String
+    val html: String,
 ) : SdkResource()
 
-/**
- * An option for a single select field
- */
+/** An option for a single select field */
 data class ProjectsV2SingleSelectOptions(
-    /**
-     * The unique identifier of the option.
-     */
+    /** The unique identifier of the option. */
     val id: String,
-    /**
-     * The display name of the option, in raw text and HTML formats.
-     */
+    /** The display name of the option, in raw text and HTML formats. */
     val name: ProjectsV2SingleSelectOptionsName,
-    /**
-     * The description of the option, in raw text and HTML formats.
-     */
+    /** The description of the option, in raw text and HTML formats. */
     val description: ProjectsV2SingleSelectOptionsDescription,
-    /**
-     * The color associated with the option.
-     */
-    val color: String
+    /** The color associated with the option. */
+    val color: String,
 ) : SdkResource()
 
-/**
- * An status update belonging to a project
- */
+/** An status update belonging to a project */
 data class ProjectsV2StatusUpdate(
-    /**
-     * The unique identifier of the status update.
-     */
+    /** The unique identifier of the status update. */
     val id: Double,
-    /**
-     * The node ID of the status update.
-     */
+    /** The node ID of the status update. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The time when the status update was created.
-     */
+    /** The time when the status update was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the status update was last updated.
-     */
+    /** The time when the status update was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The node ID of the project that this status update belongs to.
-     */
+    /** The node ID of the project that this status update belongs to. */
     @JsonProperty("project_node_id") val projectNodeId: String? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser? = null,
-    /**
-     * The current status.
-     */
+    /** The current status. */
     val status: ProjectsV2StatusUpdateStatusEnum? = null,
-    /**
-     * The start date of the period covered by the update.
-     */
+    /** The start date of the period covered by the update. */
     @JsonProperty("start_date") val startDate: LocalDate? = null,
-    /**
-     * The target date associated with the update.
-     */
+    /** The target date associated with the update. */
     @JsonProperty("target_date") val targetDate: LocalDate? = null,
-    /**
-     * Body of the status update
-     */
-    val body: String? = null
+    /** Body of the status update */
+    val body: String? = null,
 ) : SdkResource()
 
-/**
- * The current status.
- */
-class ProjectsV2StatusUpdateStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsV2StatusUpdateStatusEnum && value == other.value
+/** The current status. */
+class ProjectsV2StatusUpdateStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsV2StatusUpdateStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -286,85 +219,55 @@ class ProjectsV2StatusUpdateStatusEnum private constructor(
         @JvmField val COMPLETE = ProjectsV2StatusUpdateStatusEnum("COMPLETE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2StatusUpdateStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2StatusUpdateStatusEnum(value)
     }
 }
 
-/**
- * A view inside a projects v2 project
- */
+/** A view inside a projects v2 project */
 data class ProjectsV2View(
-    /**
-     * The unique identifier of the view.
-     */
+    /** The unique identifier of the view. */
     val id: Long,
-    /**
-     * The number of the view within the project.
-     */
+    /** The number of the view within the project. */
     val number: Long,
-    /**
-     * The name of the view.
-     */
+    /** The name of the view. */
     val name: String,
-    /**
-     * The layout of the view.
-     */
+    /** The layout of the view. */
     val layout: ProjectsV2ViewLayoutEnum,
-    /**
-     * The node ID of the view.
-     */
+    /** The node ID of the view. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The API URL of the project that contains the view.
-     */
+    /** The API URL of the project that contains the view. */
     @JsonProperty("project_url") val projectUrl: String,
-    /**
-     * The web URL of the view.
-     */
+    /** The web URL of the view. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val creator: SimpleUser,
-    /**
-     * The time when the view was created.
-     */
+    /** The time when the view was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The time when the view was last updated.
-     */
+    /** The time when the view was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The list of field IDs that are visible in the view.
-     */
+    /** The list of field IDs that are visible in the view. */
     @JsonProperty("visible_fields") val visibleFields: List<Long>,
     /**
-     * The sorting configuration for the view. Each element is a tuple of \[field_id, direction\] where direction is
-     * "asc" or "desc".
+     * The sorting configuration for the view. Each element is a tuple of \[field_id, direction\]
+     * where direction is "asc" or "desc".
      */
     @JsonProperty("sort_by") val sortBy: List<List<ProjectsV2ViewSortByItemItem>>,
-    /**
-     * The list of field IDs used for horizontal grouping.
-     */
+    /** The list of field IDs used for horizontal grouping. */
     @JsonProperty("group_by") val groupBy: List<Long>,
-    /**
-     * The list of field IDs used for vertical grouping (board layout).
-     */
+    /** The list of field IDs used for vertical grouping (board layout). */
     @JsonProperty("vertical_group_by") val verticalGroupBy: List<Long>,
-    /**
-     * The filter query for the view.
-     */
-    val filter: String? = null
+    /** The filter query for the view. */
+    val filter: String? = null,
 ) : SdkResource()
 
-/**
- * The layout of the view.
- */
-class ProjectsV2ViewLayoutEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectsV2ViewLayoutEnum && value == other.value
+/** The layout of the view. */
+class ProjectsV2ViewLayoutEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectsV2ViewLayoutEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -374,7 +277,8 @@ class ProjectsV2ViewLayoutEnum private constructor(
         @JvmField val ROADMAP = ProjectsV2ViewLayoutEnum("roadmap")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectsV2ViewLayoutEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectsV2ViewLayoutEnum(value)
     }
 }
 
@@ -389,24 +293,31 @@ sealed interface ProjectsV2ViewSortByItemItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsV2ViewSortByItemItem::class.java,
-                    "no ProjectsV2ViewSortByItemItem branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsV2ViewSortByItemItem::class.java,
+                        "no ProjectsV2ViewSortByItemItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : ProjectsV2ViewSortByItemItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ProjectsV2ViewSortByItemItem
 
     companion object {
         fun of(value: Long): ProjectsV2ViewSortByItemItem = LongValue(value)
+
         fun of(value: String): ProjectsV2ViewSortByItemItem = StringValue(value)
     }
 }
@@ -419,79 +330,52 @@ data class PullRequestSimpleLabelsItem(
     val description: String,
     val color: String,
     val default: Boolean,
-    /**
-     * The user who archived the label, or `null` if it has not been archived.
-     */
-    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?
+    /** The user who archived the label, or `null` if it has not been archived. */
+    @get:JsonInclude @JsonProperty("archived_by") val archivedBy: SimpleUser?,
 ) : SdkResource()
 
 data class PullRequestSimpleHead(
     val label: String,
     val ref: String,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repo: Repository,
     val sha: String,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val user: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val user: NullableSimpleUser?,
 ) : SdkResource()
 
 data class PullRequestSimpleBase(
     val label: String,
     val ref: String,
-    /**
-     * A repository on GitHub.
-     */
+    /** A repository on GitHub. */
     val repo: Repository,
     val sha: String,
-    /**
-     * A GitHub user.
-     */
-    @get:JsonInclude val user: NullableSimpleUser?
+    /** A GitHub user. */
+    @get:JsonInclude val user: NullableSimpleUser?,
 ) : SdkResource()
 
 data class PullRequestSimpleLinks(
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val comments: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val commits: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val statuses: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val html: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     val issue: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     @JsonProperty("review_comments") val reviewComments: Link,
-    /**
-     * Hypermedia Link
-     */
+    /** Hypermedia Link */
     @JsonProperty("review_comment") val reviewComment: Link,
-    /**
-     * Hypermedia Link
-     */
-    val self: Link
+    /** Hypermedia Link */
+    val self: Link,
 ) : SdkResource()
 
-/**
- * Pull Request Simple
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Pull Request Simple */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class PullRequestSimple(
     val url: String,
     val id: Long,
@@ -509,46 +393,32 @@ class PullRequestSimple(
     val state: String,
     val locked: Boolean,
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
     @get:JsonInclude val body: String?,
     val labels: List<PullRequestSimpleLabelsItem>,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merge_commit_sha") val mergeCommitSha: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
     val head: PullRequestSimpleHead,
     val base: PullRequestSimpleBase,
     @JsonProperty("_links") val links: PullRequestSimpleLinks,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
-    /**
-     * The status of auto merging a pull request.
-     */
+    /** The status of auto merging a pull request. */
     @get:JsonInclude @JsonProperty("auto_merge") val autoMerge: AutoMerge?,
     @JsonProperty("active_lock_reason") val activeLockReason: String? = null,
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("requested_reviewers") val requestedReviewers: List<SimpleUser>? = null,
     @JsonProperty("requested_teams") val requestedTeams: List<Team>? = null,
-    /**
-     * The stack information associated with a pull request.
-     */
+    /** The stack information associated with a pull request. */
     val stack: PullRequestStack? = null,
-    /**
-     * Indicates whether or not the pull request is a draft.
-     */
-    val draft: Boolean? = null
+    /** Indicates whether or not the pull request is a draft. */
+    val draft: Boolean? = null,
 ) : SdkResource(), ProjectsV2ItemSimpleContent

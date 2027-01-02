@@ -10,37 +10,26 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
 data class WebhookGollumPagesItem(
-    /**
-     * The action that was performed on the page. Can be `created` or `edited`.
-     */
+    /** The action that was performed on the page. Can be `created` or `edited`. */
     val action: WebhookGollumPagesItemActionEnum,
-    /**
-     * Points to the HTML wiki page.
-     */
+    /** Points to the HTML wiki page. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The name of the page.
-     */
+    /** The name of the page. */
     @JsonProperty("page_name") val pageName: String,
-    /**
-     * The latest commit SHA of the page.
-     */
+    /** The latest commit SHA of the page. */
     val sha: String,
     @get:JsonInclude val summary: String?,
-    /**
-     * The current page title.
-     */
-    val title: String
+    /** The current page title. */
+    val title: String,
 ) : SdkResource()
 
-/**
- * The action that was performed on the page. Can be `created` or `edited`.
- */
-class WebhookGollumPagesItemActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookGollumPagesItemActionEnum && value == other.value
+/** The action that was performed on the page. Can be `created` or `edited`. */
+class WebhookGollumPagesItemActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookGollumPagesItemActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,38 +38,37 @@ class WebhookGollumPagesItemActionEnum private constructor(
         @JvmField val EDITED = WebhookGollumPagesItemActionEnum("edited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookGollumPagesItemActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookGollumPagesItemActionEnum(value)
     }
 }
 
 data class WebhookGollum(
-    /**
-     * The pages that were updated.
-     */
+    /** The pages that were updated. */
     val pages: List<WebhookGollumPagesItem>,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()

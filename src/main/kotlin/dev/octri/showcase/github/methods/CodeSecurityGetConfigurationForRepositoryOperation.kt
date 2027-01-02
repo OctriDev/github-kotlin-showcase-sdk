@@ -12,33 +12,39 @@ import dev.octri.showcase.github.models.CodeSecurityConfigurationForRepository
 
 internal object CodeSecurityGetConfigurationForRepositoryOperation {
     /**
-     * Get the code security configuration that manages a repository's code security settings. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Get the code security configuration that manages a repository's code security settings. The
+     * authenticated user must be an administrator or security manager for the organization to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codeSecurityGetConfigurationForRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurityConfigurationForRepository {
-        return codeSecurityGetConfigurationForRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return codeSecurityGetConfigurationForRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetConfigurationForRepository], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codeSecurityGetConfigurationForRepository], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetConfigurationForRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurityConfigurationForRepository> {
         return SdkClient.request<CodeSecurityConfigurationForRepository>(
             SdkClient.RequestSpec(
@@ -48,7 +54,7 @@ internal object CodeSecurityGetConfigurationForRepositoryOperation {
                 config = clientConfig,
                 operationId = "codeSecurityGetConfigurationForRepository",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

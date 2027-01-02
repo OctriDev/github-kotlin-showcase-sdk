@@ -10,38 +10,38 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookPersonalAccessTokenRequestDenied(
     val action: WebhookPersonalAccessTokenRequestDeniedActionEnum,
+    /** Details of a Personal Access Token Request. */
+    @JsonProperty("personal_access_token_request")
+    val personalAccessTokenRequest: PersonalAccessTokenRequest,
     /**
-     * Details of a Personal Access Token Request.
-     */
-    @JsonProperty("personal_access_token_request") val personalAccessTokenRequest: PersonalAccessTokenRequest,
-    /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
-    val enterprise: EnterpriseWebhooks? = null
+    val enterprise: EnterpriseWebhooks? = null,
 ) : SdkResource()
 
-class WebhookPersonalAccessTokenRequestDeniedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPersonalAccessTokenRequestDeniedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPersonalAccessTokenRequestDeniedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,6 +49,7 @@ class WebhookPersonalAccessTokenRequestDeniedActionEnum private constructor(
         @JvmField val DENIED = WebhookPersonalAccessTokenRequestDeniedActionEnum("denied")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPersonalAccessTokenRequestDeniedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPersonalAccessTokenRequestDeniedActionEnum(value)
     }
 }

@@ -15,21 +15,21 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposGetBranchRulesOperation {
     /**
-     * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
-     * apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
-     * the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
-     * "disabled" enforcement statuses are not returned.
+     * Returns all active rules that apply to the specified branch. The branch does not need to
+     * exist; rules that would apply to a branch with that name will be returned. All active rules
+     * that apply will be returned, regardless of the level at which they are configured (e.g.
+     * repository or organization). Rules in rulesets with "evaluate" or "disabled" enforcement
+     * statuses are not returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetBranchRules(
         clientConfig: ClientConfig,
@@ -38,12 +38,24 @@ internal object ReposGetBranchRulesOperation {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleDetailed> {
-        return reposGetBranchRulesWithRawResponse(clientConfig, owner, repo, branch, perPage, page, options).data
+        return reposGetBranchRulesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetBranchRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetBranchRules], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetBranchRulesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -51,7 +63,7 @@ internal object ReposGetBranchRulesOperation {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryRuleDetailed>> {
         return SdkClient.request<List<RepositoryRuleDetailed>>(
             SdkClient.RequestSpec(
@@ -60,29 +72,33 @@ internal object ReposGetBranchRulesOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/rules/branches" +
                     "/${SdkClient.encodePathSegment(branch, name = "branch")}",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposGetBranchRules",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
-     * apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
-     * the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
-     * "disabled" enforcement statuses are not returned.
+     * Returns all active rules that apply to the specified branch. The branch does not need to
+     * exist; rules that would apply to a branch with that name will be returned. All active rules
+     * that apply will be returned, regardless of the level at which they are configured (e.g.
+     * repository or organization). Rules in rulesets with "evaluate" or "disabled" enforcement
+     * statuses are not returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetBranchRulesPaginated(
         clientConfig: ClientConfig,
@@ -91,9 +107,11 @@ internal object ReposGetBranchRulesOperation {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleDetailed> =
-        sdkItems(reposGetBranchRulesPages(clientConfig, owner, repo, branch, perPage, page, options))
+        sdkItems(
+            reposGetBranchRulesPages(clientConfig, owner, repo, branch, perPage, page, options)
+        )
 
     /** The pages of [reposGetBranchRulesPaginated], each with the answer it came in. */
     fun reposGetBranchRulesPages(
@@ -103,12 +121,14 @@ internal object ReposGetBranchRulesOperation {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RepositoryRuleDetailed>, RepositoryRuleDetailed>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetBranchRules(clientConfig, owner, repo, branch, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RepositoryRuleDetailed>, RepositoryRuleDetailed>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposGetBranchRules(clientConfig, owner, repo, branch, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

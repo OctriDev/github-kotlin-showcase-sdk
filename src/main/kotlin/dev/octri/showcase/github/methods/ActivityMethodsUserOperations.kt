@@ -19,18 +19,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActivityMethodsActivityListReposStarredByAuthenticatedUserOperation {
     /**
-     * Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
-     * For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
-     * the star was created.
+     * Lists repositories the authenticated user has starred. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.star+json`**: Includes a timestamp of when the star was created.
      *
-     * @param sort The property to sort the results by. `created` means when the
-     *   repository was starred. `updated` means when the repository was last pushed
-     *   to.
+     * @param sort The property to sort the results by. `created` means when the repository was
+     *   starred. `updated` means when the repository was last pushed to.
      * @param direction The direction to sort the results by.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListReposStarredByAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -38,21 +37,22 @@ internal object ActivityMethodsActivityListReposStarredByAuthenticatedUserOperat
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Repository> {
         return activityListReposStarredByAuthenticatedUserWithRawResponse(
-            clientConfig,
-            sort,
-            direction,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListReposStarredByAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityListReposStarredByAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun activityListReposStarredByAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -60,39 +60,39 @@ internal object ActivityMethodsActivityListReposStarredByAuthenticatedUserOperat
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Repository>> {
         return SdkClient.request<List<Repository>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/starred",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListReposStarredByAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
-     * For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
-     * the star was created.
+     * Lists repositories the authenticated user has starred. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github.star+json`**: Includes a timestamp of when the star was created.
      *
-     * @param sort The property to sort the results by. `created` means when the
-     *   repository was starred. `updated` means when the repository was last pushed
-     *   to.
+     * @param sort The property to sort the results by. `created` means when the repository was
+     *   starred. `updated` means when the repository was last pushed to.
      * @param direction The direction to sort the results by.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListReposStarredByAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -100,56 +100,80 @@ internal object ActivityMethodsActivityListReposStarredByAuthenticatedUserOperat
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> =
         sdkItems(
-            activityListReposStarredByAuthenticatedUserPages(clientConfig, sort, direction, perPage, page, options)
+            activityListReposStarredByAuthenticatedUserPages(
+                clientConfig,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [activityListReposStarredByAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityListReposStarredByAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun activityListReposStarredByAuthenticatedUserPages(
         clientConfig: ClientConfig,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Repository>, Repository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListReposStarredByAuthenticatedUser(clientConfig, sort, direction, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Repository>, Repository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListReposStarredByAuthenticatedUser(
+                    clientConfig,
+                    sort,
+                    direction,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ActivityMethodsActivityCheckRepoIsStarredByAuthenticatedUserOperation {
     /**
      * Whether the authenticated user has starred the repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityCheckRepoIsStarredByAuthenticatedUser(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return activityCheckRepoIsStarredByAuthenticatedUserWithRawResponse(clientConfig, owner, repo, options).data
+        return activityCheckRepoIsStarredByAuthenticatedUserWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityCheckRepoIsStarredByAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityCheckRepoIsStarredByAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun activityCheckRepoIsStarredByAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -160,11 +184,12 @@ internal object ActivityMethodsActivityCheckRepoIsStarredByAuthenticatedUserOper
                 operationId = "activityCheckRepoIsStarredByAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -172,32 +197,37 @@ internal object ActivityMethodsActivityCheckRepoIsStarredByAuthenticatedUserOper
 
 internal object ActivityMethodsActivityStarRepoForAuthenticatedUserOperation {
     /**
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "HTTP method."
+     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For
+     * more information, see "HTTP method."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityStarRepoForAuthenticatedUser(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return activityStarRepoForAuthenticatedUserWithRawResponse(clientConfig, owner, repo, options).data
+        return activityStarRepoForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityStarRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [activityStarRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityStarRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -208,11 +238,12 @@ internal object ActivityMethodsActivityStarRepoForAuthenticatedUserOperation {
                 operationId = "activityStarRepoForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -222,29 +253,34 @@ internal object ActivityMethodsActivityUnstarRepoForAuthenticatedUserOperation {
     /**
      * Unstar a repository that the authenticated user has previously starred.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun activityUnstarRepoForAuthenticatedUser(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return activityUnstarRepoForAuthenticatedUserWithRawResponse(clientConfig, owner, repo, options).data
+        return activityUnstarRepoForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityUnstarRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [activityUnstarRepoForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityUnstarRepoForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -255,11 +291,12 @@ internal object ActivityMethodsActivityUnstarRepoForAuthenticatedUserOperation {
                 operationId = "activityUnstarRepoForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -269,39 +306,49 @@ internal object ActivityMethodsActivityListWatchedReposForAuthenticatedUserOpera
     /**
      * Lists repositories the authenticated user is watching.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListWatchedReposForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
-        return activityListWatchedReposForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return activityListWatchedReposForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListWatchedReposForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [activityListWatchedReposForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun activityListWatchedReposForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/subscriptions",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListWatchedReposForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -309,30 +356,37 @@ internal object ActivityMethodsActivityListWatchedReposForAuthenticatedUserOpera
     /**
      * Lists repositories the authenticated user is watching.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListWatchedReposForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(activityListWatchedReposForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            activityListWatchedReposForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [activityListWatchedReposForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityListWatchedReposForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun activityListWatchedReposForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListWatchedReposForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListWatchedReposForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

@@ -7,41 +7,37 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
 data class SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue(
-    /**
-     * List of validation errors for this pattern.
-     */
+    /** List of validation errors for this pattern. */
     val errors: List<SecretScanningCustomPatternValidationError>? = null
 ) : SdkResource()
 
 data class SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError(
-    /**
-     * A summary message describing the error.
-     */
+    /** A summary message describing the error. */
     val message: String? = null,
-    /**
-     * A map of validation errors keyed by the zero-based index of the pattern that failed.
-     */
+    /** A map of validation errors keyed by the zero-based index of the pattern that failed. */
     @JsonProperty("validation_errors")
-    val validationErrors: Map<String, SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue>? =
-        null
+    val validationErrors:
+        Map<
+            String,
+            SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue,
+        >? =
+        null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
 data class SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue(
-    /**
-     * List of validation errors for this pattern.
-     */
+    /** List of validation errors for this pattern. */
     val errors: List<SecretScanningCustomPatternValidationError>? = null
 ) : SdkResource()
 
 data class SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError(
-    /**
-     * A summary message describing the error.
-     */
+    /** A summary message describing the error. */
     val message: String? = null,
-    /**
-     * A map of validation errors keyed by the zero-based index of the pattern that failed.
-     */
+    /** A map of validation errors keyed by the zero-based index of the pattern that failed. */
     @JsonProperty("validation_errors")
-    val validationErrors: Map<String, SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue>? =
-        null
+    val validationErrors:
+        Map<
+            String,
+            SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue,
+        >? =
+        null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody

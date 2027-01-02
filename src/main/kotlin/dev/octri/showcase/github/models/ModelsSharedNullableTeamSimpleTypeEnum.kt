@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The ownership type of the team
- */
-class NullableTeamSimpleTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NullableTeamSimpleTypeEnum && value == other.value
+/** The ownership type of the team */
+class NullableTeamSimpleTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NullableTeamSimpleTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,6 +21,7 @@ class NullableTeamSimpleTypeEnum private constructor(
         @JvmField val ORGANIZATION = NullableTeamSimpleTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableTeamSimpleTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableTeamSimpleTypeEnum(value)
     }
 }

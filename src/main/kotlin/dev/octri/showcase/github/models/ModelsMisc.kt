@@ -15,68 +15,59 @@ data class CheckRunWithSimpleCheckSuiteOutput(
     @JsonProperty("annotations_url") val annotationsUrl: String,
     @get:JsonInclude val summary: String?,
     @get:JsonInclude val text: String?,
-    @get:JsonInclude val title: String?
+    @get:JsonInclude val title: String?,
 ) : SdkResource()
 
-/**
- * A check performed on the code of a given code change
- */
+/** A check performed on the code of a given code change */
 data class CheckRunWithSimpleCheckSuite(
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     @get:JsonInclude val app: Integration?,
-    /**
-     * A suite of checks performed on the code of a given code change
-     */
+    /** A suite of checks performed on the code of a given code change */
     @JsonProperty("check_suite") val checkSuite: SimpleCheckSuite,
     @get:JsonInclude @JsonProperty("completed_at") val completedAt: OffsetDateTime?,
     @get:JsonInclude val conclusion: CheckRunWithSimpleCheckSuiteConclusionEnum?,
     @JsonProperty("details_url") val detailsUrl: String,
     @JsonProperty("external_id") val externalId: String,
-    /**
-     * The SHA of the commit that is being checked.
-     */
+    /** The SHA of the commit that is being checked. */
     @JsonProperty("head_sha") val headSha: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The id of the check.
-     */
+    /** The id of the check. */
     val id: Long,
-    /**
-     * The name of the check.
-     */
+    /** The name of the check. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     val output: CheckRunWithSimpleCheckSuiteOutput,
     @JsonProperty("pull_requests") val pullRequests: List<PullRequestMinimal>,
     @JsonProperty("started_at") val startedAt: OffsetDateTime,
-    /**
-     * The phase of the lifecycle that the check is currently in.
-     */
+    /** The phase of the lifecycle that the check is currently in. */
     val status: CheckRunWithSimpleCheckSuiteStatusEnum,
     val url: String,
     /**
-     * A deployment created as the result of an Actions check run from a workflow that references an environment
+     * A deployment created as the result of an Actions check run from a workflow that references an
+     * environment
      */
-    val deployment: DeploymentSimple? = null
+    val deployment: DeploymentSimple? = null,
 ) : SdkResource()
 
-class CheckRunWithSimpleCheckSuiteConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CheckRunWithSimpleCheckSuiteConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CheckRunWithSimpleCheckSuiteConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val WAITING = CheckRunWithSimpleCheckSuiteConclusionEnum("waiting")
         @JvmField val PENDING = CheckRunWithSimpleCheckSuiteConclusionEnum("pending")
-        @JvmField val STARTUP_FAILURE = CheckRunWithSimpleCheckSuiteConclusionEnum("startup_failure")
+        @JvmField
+        val STARTUP_FAILURE = CheckRunWithSimpleCheckSuiteConclusionEnum("startup_failure")
         @JvmField val STALE = CheckRunWithSimpleCheckSuiteConclusionEnum("stale")
         @JvmField val SUCCESS = CheckRunWithSimpleCheckSuiteConclusionEnum("success")
         @JvmField val FAILURE = CheckRunWithSimpleCheckSuiteConclusionEnum("failure")
@@ -84,21 +75,22 @@ class CheckRunWithSimpleCheckSuiteConclusionEnum private constructor(
         @JvmField val CANCELLED = CheckRunWithSimpleCheckSuiteConclusionEnum("cancelled")
         @JvmField val SKIPPED = CheckRunWithSimpleCheckSuiteConclusionEnum("skipped")
         @JvmField val TIMED_OUT = CheckRunWithSimpleCheckSuiteConclusionEnum("timed_out")
-        @JvmField val ACTION_REQUIRED = CheckRunWithSimpleCheckSuiteConclusionEnum("action_required")
+        @JvmField
+        val ACTION_REQUIRED = CheckRunWithSimpleCheckSuiteConclusionEnum("action_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckRunWithSimpleCheckSuiteConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckRunWithSimpleCheckSuiteConclusionEnum(value)
     }
 }
 
-/**
- * The phase of the lifecycle that the check is currently in.
- */
-class CheckRunWithSimpleCheckSuiteStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CheckRunWithSimpleCheckSuiteStatusEnum && value == other.value
+/** The phase of the lifecycle that the check is currently in. */
+class CheckRunWithSimpleCheckSuiteStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CheckRunWithSimpleCheckSuiteStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,124 +101,83 @@ class CheckRunWithSimpleCheckSuiteStatusEnum private constructor(
         @JvmField val PENDING = CheckRunWithSimpleCheckSuiteStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CheckRunWithSimpleCheckSuiteStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CheckRunWithSimpleCheckSuiteStatusEnum(value)
     }
 }
 
 /**
- * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
- * enterprise account or an organization that's part of an enterprise account. For more information, see "About
- * enterprise accounts."
+ * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is
+ * configured on an enterprise account or an organization that's part of an enterprise account. For
+ * more information, see "About enterprise accounts."
  */
 data class EnterpriseWebhooks(
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the enterprise
-     */
+    /** Unique identifier of the enterprise */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the enterprise.
-     */
+    /** The name of the enterprise. */
     val name: String,
-    /**
-     * The slug url identifier for the enterprise.
-     */
+    /** The slug url identifier for the enterprise. */
     val slug: String,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
     @JsonProperty("avatar_url") val avatarUrl: String,
-    /**
-     * A short description of the enterprise.
-     */
+    /** A short description of the enterprise. */
     val description: String? = null,
-    /**
-     * The enterprise's website URL.
-     */
-    @JsonProperty("website_url") val websiteUrl: String? = null
+    /** The enterprise's website URL. */
+    @JsonProperty("website_url") val websiteUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the referenced issue.
- */
+/** The type of the referenced issue. */
 data class IssueReferenceIssueType(
-    /**
-     * The unique identifier of the issue type.
-     */
+    /** The unique identifier of the issue type. */
     val id: Long,
-    /**
-     * The node identifier of the issue type.
-     */
+    /** The node identifier of the issue type. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the issue type.
-     */
+    /** The name of the issue type. */
     val name: String,
-    /**
-     * The color of the issue type.
-     */
-    val color: String? = null
+    /** The color of the issue type. */
+    val color: String? = null,
 ) : SdkResource()
 
 /**
- * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
+ * A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or
+ * dependency events).
  */
 data class IssueReference(
-    /**
-     * The number of the referenced issue.
-     */
+    /** The number of the referenced issue. */
     val number: Long,
-    /**
-     * The title of the referenced issue.
-     */
+    /** The title of the referenced issue. */
     val title: String,
-    /**
-     * The state of the referenced issue.
-     */
+    /** The state of the referenced issue. */
     val state: String,
-    /**
-     * A GitHub repository.
-     */
+    /** A GitHub repository. */
     val repository: SimpleRepository,
-    /**
-     * The type of the referenced issue.
-     */
+    /** The type of the referenced issue. */
     @get:JsonInclude @JsonProperty("issue_type") val issueType: IssueReferenceIssueType?,
-    /**
-     * The reason for the referenced issue's state.
-     */
-    @JsonProperty("state_reason") val stateReason: String? = null
+    /** The reason for the referenced issue's state. */
+    @JsonProperty("state_reason") val stateReason: String? = null,
 ) : SdkResource()
 
-/**
- * A group of pull requests that the merge queue has grouped together to be merged.
- */
+/** A group of pull requests that the merge queue has grouped together to be merged. */
 data class MergeGroup(
-    /**
-     * The SHA of the merge group.
-     */
+    /** The SHA of the merge group. */
     @JsonProperty("head_sha") val headSha: String,
-    /**
-     * The full ref of the merge group.
-     */
+    /** The full ref of the merge group. */
     @JsonProperty("head_ref") val headRef: String,
-    /**
-     * The SHA of the merge group's parent commit.
-     */
+    /** The SHA of the merge group's parent commit. */
     @JsonProperty("base_sha") val baseSha: String,
-    /**
-     * The full ref of the branch the merge group will be merged into.
-     */
+    /** The full ref of the branch the merge group will be merged into. */
     @JsonProperty("base_ref") val baseRef: String,
-    /**
-     * A commit.
-     */
-    @JsonProperty("head_commit") val headCommit: SimpleCommit
+    /** A commit. */
+    @JsonProperty("head_commit") val headCommit: SimpleCommit,
 ) : SdkResource()
 
 /**
- * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
- * organization, or when the event occurs from activity in a repository owned by an organization.
+ * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is
+ * configured for an organization, or when the event occurs from activity in a repository owned by
+ * an organization.
  */
 data class OrganizationSimpleWebhooks(
     val login: String,
@@ -240,133 +191,115 @@ data class OrganizationSimpleWebhooks(
     @JsonProperty("members_url") val membersUrl: String,
     @JsonProperty("public_members_url") val publicMembersUrl: String,
     @JsonProperty("avatar_url") val avatarUrl: String,
-    @get:JsonInclude val description: String?
+    @get:JsonInclude val description: String?,
 ) : SdkResource()
 
-/**
- * New requested permissions, categorized by type of permission.
- */
+/** New requested permissions, categorized by type of permission. */
 data class PersonalAccessTokenRequestPermissionsAdded(
     val organization: Map<String, String>? = null,
     val repository: Map<String, String>? = null,
-    val other: Map<String, String>? = null
+    val other: Map<String, String>? = null,
 ) : SdkResource()
 
 /**
- * Requested permissions that elevate access for a previously approved request for access, categorized by type of
- * permission.
+ * Requested permissions that elevate access for a previously approved request for access,
+ * categorized by type of permission.
  */
 data class PersonalAccessTokenRequestPermissionsUpgraded(
     val organization: Map<String, String>? = null,
     val repository: Map<String, String>? = null,
-    val other: Map<String, String>? = null
+    val other: Map<String, String>? = null,
 ) : SdkResource()
 
 /**
- * Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
- * `permissions_upgraded`.
+ * Permissions requested, categorized by type of permission. This field incorporates
+ * `permissions_added` and `permissions_upgraded`.
  */
 data class PersonalAccessTokenRequestPermissionsResult(
     val organization: Map<String, String>? = null,
     val repository: Map<String, String>? = null,
-    val other: Map<String, String>? = null
+    val other: Map<String, String>? = null,
 ) : SdkResource()
 
 data class PersonalAccessTokenRequestRepositoriesItem(
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether the repository is private or public.
-     */
-    val private: Boolean
+    /** Whether the repository is private or public. */
+    val private: Boolean,
 ) : SdkResource()
 
-/**
- * Details of a Personal Access Token Request.
- */
+/** Details of a Personal Access Token Request. */
 data class PersonalAccessTokenRequest(
     /**
-     * Unique identifier of the request for access via fine-grained personal access token. Used as the `pat_request_id`
-     * parameter in the list and review API calls.
+     * Unique identifier of the request for access via fine-grained personal access token. Used as
+     * the `pat_request_id` parameter in the list and review API calls.
      */
     val id: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
+    /** New requested permissions, categorized by type of permission. */
+    @JsonProperty("permissions_added")
+    val permissionsAdded: PersonalAccessTokenRequestPermissionsAdded,
     /**
-     * New requested permissions, categorized by type of permission.
+     * Requested permissions that elevate access for a previously approved request for access,
+     * categorized by type of permission.
      */
-    @JsonProperty("permissions_added") val permissionsAdded: PersonalAccessTokenRequestPermissionsAdded,
+    @JsonProperty("permissions_upgraded")
+    val permissionsUpgraded: PersonalAccessTokenRequestPermissionsUpgraded,
     /**
-     * Requested permissions that elevate access for a previously approved request for access, categorized by type of
-     * permission.
+     * Permissions requested, categorized by type of permission. This field incorporates
+     * `permissions_added` and `permissions_upgraded`.
      */
-    @JsonProperty("permissions_upgraded") val permissionsUpgraded: PersonalAccessTokenRequestPermissionsUpgraded,
+    @JsonProperty("permissions_result")
+    val permissionsResult: PersonalAccessTokenRequestPermissionsResult,
+    /** Type of repository selection requested. */
+    @JsonProperty("repository_selection")
+    val repositorySelection: PersonalAccessTokenRequestRepositorySelectionEnum,
     /**
-     * Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
-     * `permissions_upgraded`.
-     */
-    @JsonProperty("permissions_result") val permissionsResult: PersonalAccessTokenRequestPermissionsResult,
-    /**
-     * Type of repository selection requested.
-     */
-    @JsonProperty("repository_selection") val repositorySelection: PersonalAccessTokenRequestRepositorySelectionEnum,
-    /**
-     * The number of repositories the token is requesting access to. This field is only populated when
-     * `repository_selection` is `subset`.
+     * The number of repositories the token is requesting access to. This field is only populated
+     * when `repository_selection` is `subset`.
      */
     @get:JsonInclude @JsonProperty("repository_count") val repositoryCount: Long?,
     /**
-     * An array of repository objects the token is requesting access to. This field is only populated when
-     * `repository_selection` is `subset`.
+     * An array of repository objects the token is requesting access to. This field is only
+     * populated when `repository_selection` is `subset`.
      */
     @get:JsonInclude val repositories: List<PersonalAccessTokenRequestRepositoriesItem>?,
-    /**
-     * Date and time when the request for access was created.
-     */
+    /** Date and time when the request for access was created. */
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * Unique identifier of the user's token. This field can also be found in audit log events and the organization's
-     * settings for their PAT grants.
+     * Unique identifier of the user's token. This field can also be found in audit log events and
+     * the organization's settings for their PAT grants.
      */
     @JsonProperty("token_id") val tokenId: Long,
     /**
-     * The name given to the user's token. This field can also be found in an organization's settings page for Active
-     * Tokens.
+     * The name given to the user's token. This field can also be found in an organization's
+     * settings page for Active Tokens.
      */
     @JsonProperty("token_name") val tokenName: String,
-    /**
-     * Whether the associated fine-grained personal access token has expired.
-     */
+    /** Whether the associated fine-grained personal access token has expired. */
     @JsonProperty("token_expired") val tokenExpired: Boolean,
-    /**
-     * Date and time when the associated fine-grained personal access token expires.
-     */
+    /** Date and time when the associated fine-grained personal access token expires. */
     @get:JsonInclude @JsonProperty("token_expires_at") val tokenExpiresAt: String?,
     /**
-     * Date and time when the associated fine-grained personal access token was last used for authentication.
+     * Date and time when the associated fine-grained personal access token was last used for
+     * authentication.
      */
-    @get:JsonInclude @JsonProperty("token_last_used_at") val tokenLastUsedAt: String?
+    @get:JsonInclude @JsonProperty("token_last_used_at") val tokenLastUsedAt: String?,
 ) : SdkResource()
 
-/**
- * Type of repository selection requested.
- */
-class PersonalAccessTokenRequestRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of repository selection requested. */
+class PersonalAccessTokenRequestRepositorySelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PersonalAccessTokenRequestRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -376,7 +309,8 @@ class PersonalAccessTokenRequestRepositorySelectionEnum private constructor(
         @JvmField val SUBSET = PersonalAccessTokenRequestRepositorySelectionEnum("subset")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PersonalAccessTokenRequestRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PersonalAccessTokenRequestRepositorySelectionEnum(value)
     }
 }
 
@@ -393,61 +327,41 @@ class PullRequestWebhook(
     @JsonProperty("review_comment_url") val reviewCommentUrl: String,
     @JsonProperty("comments_url") val commentsUrl: String,
     @JsonProperty("statuses_url") val statusesUrl: String,
-    /**
-     * Number uniquely identifying the pull request within its repository.
-     */
+    /** Number uniquely identifying the pull request within its repository. */
     val number: Long,
-    /**
-     * State of this Pull Request. Either `open` or `closed`.
-     */
+    /** State of this Pull Request. Either `open` or `closed`. */
     val state: PullRequestStateEnum,
     val locked: Boolean,
-    /**
-     * The title of the pull request.
-     */
+    /** The title of the pull request. */
     val title: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: SimpleUser,
     @get:JsonInclude val body: String?,
     val labels: List<PullRequestLabelsItem>,
-    /**
-     * A collection of related issues and pull requests.
-     */
+    /** A collection of related issues and pull requests. */
     @get:JsonInclude val milestone: NullableMilestone?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merged_at") val mergedAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("merge_commit_sha") val mergeCommitSha: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val assignee: NullableSimpleUser?,
     val head: PullRequestHead,
     val base: PullRequestBase,
     @JsonProperty("_links") val links: PullRequestLinks,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
-    /**
-     * The status of auto merging a pull request.
-     */
+    /** The status of auto merging a pull request. */
     @get:JsonInclude @JsonProperty("auto_merge") val autoMerge: AutoMerge?,
     val merged: Boolean,
     @get:JsonInclude val mergeable: Boolean?,
     @JsonProperty("mergeable_state") val mergeableState: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("merged_by") val mergedBy: NullableSimpleUser?,
     val comments: Long,
     @JsonProperty("review_comments") val reviewComments: Long,
-    /**
-     * Indicates whether maintainers can modify the pull request.
-     */
+    /** Indicates whether maintainers can modify the pull request. */
     @JsonProperty("maintainer_can_modify") val maintainerCanModify: Boolean,
     val commits: Long,
     val additions: Long,
@@ -457,65 +371,59 @@ class PullRequestWebhook(
     val assignees: List<SimpleUser>? = null,
     @JsonProperty("requested_reviewers") val requestedReviewers: List<SimpleUser>? = null,
     @JsonProperty("requested_teams") val requestedTeams: List<TeamSimple>? = null,
-    /**
-     * The stack information associated with a pull request.
-     */
+    /** The stack information associated with a pull request. */
     val stack: PullRequestStack? = null,
-    /**
-     * Indicates whether or not the pull request is a draft.
-     */
+    /** Indicates whether or not the pull request is a draft. */
     val draft: Boolean? = null,
     val rebaseable: Boolean? = null,
-    /**
-     * Whether to allow auto-merge for pull requests.
-     */
+    /** Whether to allow auto-merge for pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to allow updating the pull request's branch.
-     */
+    /** Whether to allow updating the pull request's branch. */
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged.
-     */
+    /** Whether to delete head branches when pull requests are merged. */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     /**
-     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
-     * default to the pull request's body. - `BLANK` - default to a blank commit message.
+     * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+     * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank
+     * commit message.
      */
-    @JsonProperty("merge_commit_message") val mergeCommitMessage: PullRequestWebhookMergeCommitMessageEnum? = null,
+    @JsonProperty("merge_commit_message")
+    val mergeCommitMessage: PullRequestWebhookMergeCommitMessageEnum? = null,
     /**
-     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
-     * default to the classic title for a merge message (e.g., "Merge pull request #123 from branch-name").
+     * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's
+     * title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., "Merge
+     * pull request #123 from branch-name").
      */
-    @JsonProperty("merge_commit_title") val mergeCommitTitle: PullRequestWebhookMergeCommitTitleEnum? = null,
+    @JsonProperty("merge_commit_title")
+    val mergeCommitTitle: PullRequestWebhookMergeCommitTitleEnum? = null,
     /**
-     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
-     * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+     * The default value for a squash merge commit message: - `PR_BODY` - default to the pull
+     * request's body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` -
+     * default to a blank commit message.
      */
     @JsonProperty("squash_merge_commit_message")
     val squashMergeCommitMessage: PullRequestWebhookSquashMergeCommitMessageEnum? = null,
     /**
-     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
-     * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
-     * than one commit).
+     * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull
+     * request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit)
+     * or the pull request's title (when more than one commit).
      */
     @JsonProperty("squash_merge_commit_title")
     val squashMergeCommitTitle: PullRequestWebhookSquashMergeCommitTitleEnum? = null,
     /**
-     * Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please
-     * use `squash_merge_commit_title` instead.**
+     * Whether a squash merge commit can use the pull request title as default. **This property is
+     * closing down. Please use `squash_merge_commit_title` instead.**
      */
-    @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null
+    @JsonProperty("use_squash_pr_title_as_default") val useSquashPrTitleAsDefault: Boolean? = null,
 ) : SdkResource()
 
-/**
- * State of this Pull Request. Either `open` or `closed`.
- */
-class PullRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestStateEnum && value == other.value
+/** State of this Pull Request. Either `open` or `closed`. */
+class PullRequestStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -524,20 +432,23 @@ class PullRequestStateEnum private constructor(
         @JvmField val CLOSED = PullRequestStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestStateEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class PullRequestWebhookMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestWebhookMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestWebhookMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -547,19 +458,22 @@ class PullRequestWebhookMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = PullRequestWebhookMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestWebhookMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestWebhookMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` -
- * default to the classic title for a merge message (e.g., "Merge pull request #123 from branch-name").
+ * The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+ * `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., "Merge pull
+ * request #123 from branch-name").
  */
-class PullRequestWebhookMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestWebhookMergeCommitTitleEnum && value == other.value
+class PullRequestWebhookMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestWebhookMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -568,52 +482,60 @@ class PullRequestWebhookMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = PullRequestWebhookMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestWebhookMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestWebhookMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class PullRequestWebhookSquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestWebhookSquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestWebhookSquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_BODY = PullRequestWebhookSquashMergeCommitMessageEnum("PR_BODY")
-        @JvmField val COMMIT_MESSAGES = PullRequestWebhookSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
+        @JvmField
+        val COMMIT_MESSAGES = PullRequestWebhookSquashMergeCommitMessageEnum("COMMIT_MESSAGES")
         @JvmField val BLANK = PullRequestWebhookSquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestWebhookSquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestWebhookSquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
- * `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than
- * one commit).
+ * The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's
+ * title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull
+ * request's title (when more than one commit).
  */
-class PullRequestWebhookSquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PullRequestWebhookSquashMergeCommitTitleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is PullRequestWebhookSquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = PullRequestWebhookSquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = PullRequestWebhookSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = PullRequestWebhookSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestWebhookSquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestWebhookSquashMergeCommitTitleEnum(value)
     }
 }

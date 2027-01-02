@@ -12,11 +12,12 @@ import dev.octri.showcase.github.models.CopilotSeatDetails
 
 internal object CopilotGetCopilotSeatDetailsForUserOperation {
     /**
-     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets the GitHub Copilot seat details for
-     * a member of an organization who currently has access to GitHub Copilot. The seat object contains information
-     * about the user's most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the
-     * IDE activity to be reflected in `last_activity_at`. For more information about activity data, see \[Metrics data
-     * properties for GitHub Copilot.…
+     * > !NOTE] > This endpoint is in public preview and is subject to change. Gets the GitHub
+     * > Copilot seat details for a member of an organization who currently has access to GitHub
+     * > Copilot. The seat object contains information about the user's most recent Copilot
+     * > activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to
+     * > be reflected in `last_activity_at`. For more information about activity data, see \[Metrics
+     * > data properties for GitHub Copilot.…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -25,20 +26,26 @@ internal object CopilotGetCopilotSeatDetailsForUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSeatDetails {
-        return copilotGetCopilotSeatDetailsForUserWithRawResponse(clientConfig, org, username, options).data
+        return copilotGetCopilotSeatDetailsForUserWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotGetCopilotSeatDetailsForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotGetCopilotSeatDetailsForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotGetCopilotSeatDetailsForUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSeatDetails> {
         return SdkClient.request<CopilotSeatDetails>(
             SdkClient.RequestSpec(
@@ -48,12 +55,13 @@ internal object CopilotGetCopilotSeatDetailsForUserOperation {
                 config = clientConfig,
                 operationId = "copilotGetCopilotSeatDetailsForUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

@@ -21,154 +21,120 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class ChecksUpdateBodyCompletedOutputAnnotationsItem(
-    /**
-     * The path of the file to add an annotation to. For example, `assets/css/main.css`.
-     */
+    /** The path of the file to add an annotation to. For example, `assets/css/main.css`. */
     val path: String,
-    /**
-     * The start line of the annotation. Line numbers start at 1.
-     */
+    /** The start line of the annotation. Line numbers start at 1. */
     @JsonProperty("start_line") val startLine: Long,
-    /**
-     * The end line of the annotation.
-     */
+    /** The end line of the annotation. */
     @JsonProperty("end_line") val endLine: Long,
-    /**
-     * The level of the annotation.
-     */
+    /** The level of the annotation. */
     @JsonProperty("annotation_level")
     val annotationLevel: ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum,
-    /**
-     * A short description of the feedback for these lines of code. The maximum size is 64 KB.
-     */
+    /** A short description of the feedback for these lines of code. The maximum size is 64 KB. */
     val message: String,
     /**
-     * The start column of the annotation. Annotations only support `start_column` and `end_column` on the same line.
-     * Omit this parameter if `start_line` and `end_line` have different values. Column numbers start at 1.
+     * The start column of the annotation. Annotations only support `start_column` and `end_column`
+     * on the same line. Omit this parameter if `start_line` and `end_line` have different values.
+     * Column numbers start at 1.
      */
     @JsonProperty("start_column") val startColumn: Long? = null,
     /**
-     * The end column of the annotation. Annotations only support `start_column` and `end_column` on the same line. Omit
-     * this parameter if `start_line` and `end_line` have different values.
+     * The end column of the annotation. Annotations only support `start_column` and `end_column` on
+     * the same line. Omit this parameter if `start_line` and `end_line` have different values.
      */
     @JsonProperty("end_column") val endColumn: Long? = null,
-    /**
-     * The title that represents the annotation. The maximum size is 255 characters.
-     */
+    /** The title that represents the annotation. The maximum size is 255 characters. */
     val title: String? = null,
-    /**
-     * Details about this annotation. The maximum size is 64 KB.
-     */
-    @JsonProperty("raw_details") val rawDetails: String? = null
+    /** Details about this annotation. The maximum size is 64 KB. */
+    @JsonProperty("raw_details") val rawDetails: String? = null,
 ) : SdkResource()
 
-/**
- * The level of the annotation.
- */
-class ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of the annotation. */
+class ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum && value == other.value
+        other is ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTICE = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("notice")
-        @JvmField val WARNING = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("warning")
-        @JvmField val FAILURE = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("failure")
+        @JvmField
+        val NOTICE = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("notice")
+        @JvmField
+        val WARNING = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("warning")
+        @JvmField
+        val FAILURE = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum("failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum(value)
+        fun fromValue(value: String) =
+            ChecksUpdateBodyCompletedOutputAnnotationsItemAnnotationLevelEnum(value)
     }
 }
 
 data class ChecksUpdateBodyCompletedOutputImagesItem(
-    /**
-     * The alternative text for the image.
-     */
+    /** The alternative text for the image. */
     val alt: String,
-    /**
-     * The full URL of the image.
-     */
+    /** The full URL of the image. */
     @JsonProperty("image_url") val imageUrl: String,
-    /**
-     * A short image description.
-     */
-    val caption: String? = null
+    /** A short image description. */
+    val caption: String? = null,
 ) : SdkResource()
 
 /**
- * Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally
- * provide descriptive details about the run.
+ * Check runs can accept a variety of data in the `output` object, including a `title` and `summary`
+ * and can optionally provide descriptive details about the run.
  */
 data class ChecksUpdateBodyCompletedOutput(
-    /**
-     * Can contain Markdown.
-     */
+    /** Can contain Markdown. */
     val summary: String,
-    /**
-     * **Required**.
-     */
+    /** **Required**. */
     val title: String? = null,
-    /**
-     * Can contain Markdown.
-     */
+    /** Can contain Markdown. */
     val text: String? = null,
     /**
-     * Adds information from your analysis to specific lines of code. Annotations are visible in GitHub's pull request
-     * UI. Annotations are visible in GitHub's pull request UI. The Checks API limits the number of annotations to a
-     * maximum of 50 per API request. To create more than 50 annotations, you have to make multiple requests to the
-     * Update a check run endpoint. Each time you update the check run, annotations are appended to the list of
-     * annotations that already exist for the…
+     * Adds information from your analysis to specific lines of code. Annotations are visible in
+     * GitHub's pull request UI. Annotations are visible in GitHub's pull request UI. The Checks API
+     * limits the number of annotations to a maximum of 50 per API request. To create more than 50
+     * annotations, you have to make multiple requests to the Update a check run endpoint. Each time
+     * you update the check run, annotations are appended to the list of annotations that already
+     * exist for the…
      */
     val annotations: List<ChecksUpdateBodyCompletedOutputAnnotationsItem>? = null,
-    /**
-     * Adds images to the output displayed in the GitHub pull request UI.
-     */
-    val images: List<ChecksUpdateBodyCompletedOutputImagesItem>? = null
+    /** Adds images to the output displayed in the GitHub pull request UI. */
+    val images: List<ChecksUpdateBodyCompletedOutputImagesItem>? = null,
 ) : SdkResource()
 
 data class ChecksUpdateBodyCompletedActionsItem(
-    /**
-     * The text to be displayed on a button in the web UI. The maximum size is 20 characters.
-     */
+    /** The text to be displayed on a button in the web UI. The maximum size is 20 characters. */
     val label: String,
-    /**
-     * A short explanation of what this action would do. The maximum size is 40 characters.
-     */
+    /** A short explanation of what this action would do. The maximum size is 40 characters. */
     val description: String,
-    /**
-     * A reference for the action on the integrator's system. The maximum size is 20 characters.
-     */
-    val identifier: String
+    /** A reference for the action on the integrator's system. The maximum size is 20 characters. */
+    val identifier: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChecksUpdateBodyCompleted(
     /**
-     * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
-     * **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change
-     * a check run conclusion to `stale`, only GitHub can set this.
+     * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion
+     * of the check. **Note:** Providing `conclusion` will automatically set the `status` parameter
+     * to `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set
+     * this.
      */
     val conclusion: ChecksUpdateBodyCompletedConclusionEnum,
-    /**
-     * The name of the check. For example, "code-coverage".
-     */
+    /** The name of the check. For example, "code-coverage". */
     val name: String? = null,
-    /**
-     * The URL of the integrator's site that has the full details of the check.
-     */
+    /** The URL of the integrator's site that has the full details of the check. */
     @JsonProperty("details_url") val detailsUrl: String? = null,
-    /**
-     * A reference for the run on the integrator's system.
-     */
+    /** A reference for the run on the integrator's system. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     val status: ChecksUpdateBodyCompletedStatusEnum? = null,
     /**
@@ -176,16 +142,16 @@ data class ChecksUpdateBodyCompleted(
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
     /**
-     * Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
-     * optionally provide descriptive details about the run.
+     * Check runs can accept a variety of data in the `output` object, including a `title` and
+     * `summary` and can optionally provide descriptive details about the run.
      */
     val output: ChecksUpdateBodyCompletedOutput? = null,
     /**
-     * Possible further actions the integrator can perform, which a user may trigger. Each action includes a `label`,
-     * `identifier` and `description`. A maximum of three actions are accepted. To learn more about check runs and
-     * requested actions, see "Check runs and requested actions."
+     * Possible further actions the integrator can perform, which a user may trigger. Each action
+     * includes a `label`, `identifier` and `description`. A maximum of three actions are accepted.
+     * To learn more about check runs and requested actions, see "Check runs and requested actions."
      */
-    val actions: List<ChecksUpdateBodyCompletedActionsItem>? = null
+    val actions: List<ChecksUpdateBodyCompletedActionsItem>? = null,
 ) : SdkResource(), SdkOpenBranch, ChecksUpdateBody {
     @field:JsonAnySetter
     @get:JsonAnyGetter
@@ -193,15 +159,17 @@ data class ChecksUpdateBodyCompleted(
 }
 
 /**
- * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check. **Note:**
- * Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a check run
- * conclusion to `stale`, only GitHub can set this.
+ * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of
+ * the check. **Note:** Providing `conclusion` will automatically set the `status` parameter to
+ * `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set this.
  */
-class ChecksUpdateBodyCompletedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksUpdateBodyCompletedConclusionEnum && value == other.value
+class ChecksUpdateBodyCompletedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksUpdateBodyCompletedConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,15 +184,17 @@ class ChecksUpdateBodyCompletedConclusionEnum private constructor(
         @JvmField val TIMED_OUT = ChecksUpdateBodyCompletedConclusionEnum("timed_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksUpdateBodyCompletedConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksUpdateBodyCompletedConclusionEnum(value)
     }
 }
 
-class ChecksUpdateBodyCompletedStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ChecksUpdateBodyCompletedStatusEnum && value == other.value
+class ChecksUpdateBodyCompletedStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ChecksUpdateBodyCompletedStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -232,159 +202,129 @@ class ChecksUpdateBodyCompletedStatusEnum private constructor(
         @JvmField val COMPLETED = ChecksUpdateBodyCompletedStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksUpdateBodyCompletedStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksUpdateBodyCompletedStatusEnum(value)
     }
 }
 
 data class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem(
-    /**
-     * The path of the file to add an annotation to. For example, `assets/css/main.css`.
-     */
+    /** The path of the file to add an annotation to. For example, `assets/css/main.css`. */
     val path: String,
-    /**
-     * The start line of the annotation. Line numbers start at 1.
-     */
+    /** The start line of the annotation. Line numbers start at 1. */
     @JsonProperty("start_line") val startLine: Long,
-    /**
-     * The end line of the annotation.
-     */
+    /** The end line of the annotation. */
     @JsonProperty("end_line") val endLine: Long,
-    /**
-     * The level of the annotation.
-     */
+    /** The level of the annotation. */
     @JsonProperty("annotation_level")
     val annotationLevel: ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum,
-    /**
-     * A short description of the feedback for these lines of code. The maximum size is 64 KB.
-     */
+    /** A short description of the feedback for these lines of code. The maximum size is 64 KB. */
     val message: String,
     /**
-     * The start column of the annotation. Annotations only support `start_column` and `end_column` on the same line.
-     * Omit this parameter if `start_line` and `end_line` have different values. Column numbers start at 1.
+     * The start column of the annotation. Annotations only support `start_column` and `end_column`
+     * on the same line. Omit this parameter if `start_line` and `end_line` have different values.
+     * Column numbers start at 1.
      */
     @JsonProperty("start_column") val startColumn: Long? = null,
     /**
-     * The end column of the annotation. Annotations only support `start_column` and `end_column` on the same line. Omit
-     * this parameter if `start_line` and `end_line` have different values.
+     * The end column of the annotation. Annotations only support `start_column` and `end_column` on
+     * the same line. Omit this parameter if `start_line` and `end_line` have different values.
      */
     @JsonProperty("end_column") val endColumn: Long? = null,
-    /**
-     * The title that represents the annotation. The maximum size is 255 characters.
-     */
+    /** The title that represents the annotation. The maximum size is 255 characters. */
     val title: String? = null,
-    /**
-     * Details about this annotation. The maximum size is 64 KB.
-     */
-    @JsonProperty("raw_details") val rawDetails: String? = null
+    /** Details about this annotation. The maximum size is 64 KB. */
+    @JsonProperty("raw_details") val rawDetails: String? = null,
 ) : SdkResource()
 
-/**
- * The level of the annotation.
- */
-class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The level of the annotation. */
+class ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum && value == other.value
+        other is ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NOTICE = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("notice")
-        @JvmField val WARNING = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("warning")
-        @JvmField val FAILURE = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("failure")
+        @JvmField
+        val NOTICE =
+            ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("notice")
+        @JvmField
+        val WARNING =
+            ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("warning")
+        @JvmField
+        val FAILURE =
+            ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum("failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum(value)
+        fun fromValue(value: String) =
+            ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItemAnnotationLevelEnum(value)
     }
 }
 
 data class ChecksUpdateBodyWithStatusQueuedOutputImagesItem(
-    /**
-     * The alternative text for the image.
-     */
+    /** The alternative text for the image. */
     val alt: String,
-    /**
-     * The full URL of the image.
-     */
+    /** The full URL of the image. */
     @JsonProperty("image_url") val imageUrl: String,
-    /**
-     * A short image description.
-     */
-    val caption: String? = null
+    /** A short image description. */
+    val caption: String? = null,
 ) : SdkResource()
 
 /**
- * Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally
- * provide descriptive details about the run.
+ * Check runs can accept a variety of data in the `output` object, including a `title` and `summary`
+ * and can optionally provide descriptive details about the run.
  */
 data class ChecksUpdateBodyWithStatusQueuedOutput(
-    /**
-     * Can contain Markdown.
-     */
+    /** Can contain Markdown. */
     val summary: String,
-    /**
-     * **Required**.
-     */
+    /** **Required**. */
     val title: String? = null,
-    /**
-     * Can contain Markdown.
-     */
+    /** Can contain Markdown. */
     val text: String? = null,
     /**
-     * Adds information from your analysis to specific lines of code. Annotations are visible in GitHub's pull request
-     * UI. Annotations are visible in GitHub's pull request UI. The Checks API limits the number of annotations to a
-     * maximum of 50 per API request. To create more than 50 annotations, you have to make multiple requests to the
-     * Update a check run endpoint. Each time you update the check run, annotations are appended to the list of
-     * annotations that already exist for the…
+     * Adds information from your analysis to specific lines of code. Annotations are visible in
+     * GitHub's pull request UI. Annotations are visible in GitHub's pull request UI. The Checks API
+     * limits the number of annotations to a maximum of 50 per API request. To create more than 50
+     * annotations, you have to make multiple requests to the Update a check run endpoint. Each time
+     * you update the check run, annotations are appended to the list of annotations that already
+     * exist for the…
      */
     val annotations: List<ChecksUpdateBodyWithStatusQueuedOutputAnnotationsItem>? = null,
-    /**
-     * Adds images to the output displayed in the GitHub pull request UI.
-     */
-    val images: List<ChecksUpdateBodyWithStatusQueuedOutputImagesItem>? = null
+    /** Adds images to the output displayed in the GitHub pull request UI. */
+    val images: List<ChecksUpdateBodyWithStatusQueuedOutputImagesItem>? = null,
 ) : SdkResource()
 
 data class ChecksUpdateBodyWithStatusQueuedActionsItem(
-    /**
-     * The text to be displayed on a button in the web UI. The maximum size is 20 characters.
-     */
+    /** The text to be displayed on a button in the web UI. The maximum size is 20 characters. */
     val label: String,
-    /**
-     * A short explanation of what this action would do. The maximum size is 40 characters.
-     */
+    /** A short explanation of what this action would do. The maximum size is 40 characters. */
     val description: String,
-    /**
-     * A reference for the action on the integrator's system. The maximum size is 20 characters.
-     */
-    val identifier: String
+    /** A reference for the action on the integrator's system. The maximum size is 20 characters. */
+    val identifier: String,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ChecksUpdateBodyWithStatusQueued(
-    /**
-     * The name of the check. For example, "code-coverage".
-     */
+    /** The name of the check. For example, "code-coverage". */
     val name: String? = null,
-    /**
-     * The URL of the integrator's site that has the full details of the check.
-     */
+    /** The URL of the integrator's site that has the full details of the check. */
     @JsonProperty("details_url") val detailsUrl: String? = null,
-    /**
-     * A reference for the run on the integrator's system.
-     */
+    /** A reference for the run on the integrator's system. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
     val status: ChecksUpdateBodyWithStatusQueuedStatusEnum? = null,
     /**
-     * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
-     * **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change
-     * a check run conclusion to `stale`, only GitHub can set this.
+     * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion
+     * of the check. **Note:** Providing `conclusion` will automatically set the `status` parameter
+     * to `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set
+     * this.
      */
     val conclusion: ChecksUpdateBodyWithStatusQueuedConclusionEnum? = null,
     /**
@@ -392,28 +332,29 @@ data class ChecksUpdateBodyWithStatusQueued(
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
     /**
-     * Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
-     * optionally provide descriptive details about the run.
+     * Check runs can accept a variety of data in the `output` object, including a `title` and
+     * `summary` and can optionally provide descriptive details about the run.
      */
     val output: ChecksUpdateBodyWithStatusQueuedOutput? = null,
     /**
-     * Possible further actions the integrator can perform, which a user may trigger. Each action includes a `label`,
-     * `identifier` and `description`. A maximum of three actions are accepted. To learn more about check runs and
-     * requested actions, see "Check runs and requested actions."
+     * Possible further actions the integrator can perform, which a user may trigger. Each action
+     * includes a `label`, `identifier` and `description`. A maximum of three actions are accepted.
+     * To learn more about check runs and requested actions, see "Check runs and requested actions."
      */
-    val actions: List<ChecksUpdateBodyWithStatusQueuedActionsItem>? = null
+    val actions: List<ChecksUpdateBodyWithStatusQueuedActionsItem>? = null,
 ) : SdkResource(), SdkOpenBranch, ChecksUpdateBody {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     override val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class ChecksUpdateBodyWithStatusQueuedStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ChecksUpdateBodyWithStatusQueuedStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ChecksUpdateBodyWithStatusQueuedStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -422,26 +363,29 @@ class ChecksUpdateBodyWithStatusQueuedStatusEnum private constructor(
         @JvmField val IN_PROGRESS = ChecksUpdateBodyWithStatusQueuedStatusEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksUpdateBodyWithStatusQueuedStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksUpdateBodyWithStatusQueuedStatusEnum(value)
     }
 }
 
 /**
- * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check. **Note:**
- * Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a check run
- * conclusion to `stale`, only GitHub can set this.
+ * **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of
+ * the check. **Note:** Providing `conclusion` will automatically set the `status` parameter to
+ * `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set this.
  */
-class ChecksUpdateBodyWithStatusQueuedConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ChecksUpdateBodyWithStatusQueuedConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ChecksUpdateBodyWithStatusQueuedConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ACTION_REQUIRED = ChecksUpdateBodyWithStatusQueuedConclusionEnum("action_required")
+        @JvmField
+        val ACTION_REQUIRED = ChecksUpdateBodyWithStatusQueuedConclusionEnum("action_required")
         @JvmField val CANCELLED = ChecksUpdateBodyWithStatusQueuedConclusionEnum("cancelled")
         @JvmField val FAILURE = ChecksUpdateBodyWithStatusQueuedConclusionEnum("failure")
         @JvmField val NEUTRAL = ChecksUpdateBodyWithStatusQueuedConclusionEnum("neutral")
@@ -451,7 +395,8 @@ class ChecksUpdateBodyWithStatusQueuedConclusionEnum private constructor(
         @JvmField val TIMED_OUT = ChecksUpdateBodyWithStatusQueuedConclusionEnum("timed_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ChecksUpdateBodyWithStatusQueuedConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ChecksUpdateBodyWithStatusQueuedConclusionEnum(value)
     }
 }
 
@@ -465,14 +410,21 @@ sealed interface ChecksUpdateBody {
         ): ChecksUpdateBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ChecksUpdateBody>> = listOf(
-                ChecksUpdateBodyCompleted::class.java,
-                ChecksUpdateBodyWithStatusQueued::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ChecksUpdateBody>> =
+                listOf(
+                    ChecksUpdateBodyCompleted::class.java,
+                    ChecksUpdateBodyWithStatusQueued::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, ChecksUpdateBody::class.java, "no ChecksUpdateBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ChecksUpdateBody::class.java,
+                        "no ChecksUpdateBody branch accepts this payload",
+                    )
             }
         }
     }

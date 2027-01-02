@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
 data class ActionsArtifactAndLogRetention(
-    /**
-     * The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs
-     */
+    /** The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs */
     val days: Long
 ) : SdkResource()
 
@@ -18,8 +16,6 @@ data class ActionsArtifactAndLogRetentionResponse(
      * The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained
      */
     val days: Long,
-    /**
-     * The maximum number of days that can be configured
-     */
-    @JsonProperty("maximum_allowed_days") val maximumAllowedDays: Long
+    /** The maximum number of days that can be configured */
+    @JsonProperty("maximum_allowed_days") val maximumAllowedDays: Long,
 ) : SdkResource()

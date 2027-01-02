@@ -6,15 +6,14 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The type of repositories to attach the configuration to.
- */
-class CodeSecurityAttachEnterpriseConfigurationScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of repositories to attach the configuration to. */
+class CodeSecurityAttachEnterpriseConfigurationScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityAttachEnterpriseConfigurationScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,6 +24,7 @@ class CodeSecurityAttachEnterpriseConfigurationScopeEnum private constructor(
             CodeSecurityAttachEnterpriseConfigurationScopeEnum("all_without_configurations")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityAttachEnterpriseConfigurationScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityAttachEnterpriseConfigurationScopeEnum(value)
     }
 }

@@ -10,61 +10,50 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
 data class WebhookCreate(
-    /**
-     * The repository's current description.
-     */
+    /** The repository's current description. */
     @get:JsonInclude val description: String?,
-    /**
-     * The name of the repository's default branch (usually `main`).
-     */
+    /** The name of the repository's default branch (usually `main`). */
     @JsonProperty("master_branch") val masterBranch: String,
-    /**
-     * The pusher type for the event. Can be either `user` or a deploy key.
-     */
+    /** The pusher type for the event. Can be either `user` or a deploy key. */
     @JsonProperty("pusher_type") val pusherType: WebhooksDeployPusherType,
-    /**
-     * The `git ref` resource.
-     */
+    /** The `git ref` resource. */
     val ref: WebhooksRef0,
-    /**
-     * The type of Git ref object created in the repository.
-     */
+    /** The type of Git ref object created in the repository. */
     @JsonProperty("ref_type") val refType: WebhookCreateRefTypeEnum,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-/**
- * The type of Git ref object created in the repository.
- */
-class WebhookCreateRefTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookCreateRefTypeEnum && value == other.value
+/** The type of Git ref object created in the repository. */
+class WebhookCreateRefTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCreateRefTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,6 +62,7 @@ class WebhookCreateRefTypeEnum private constructor(
         @JvmField val BRANCH = WebhookCreateRefTypeEnum("branch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCreateRefTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCreateRefTypeEnum(value)
     }
 }

@@ -18,30 +18,26 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Limit interactions to a specific type of user for a specified duration
- */
+/** Limit interactions to a specific type of user for a specified duration */
 data class InteractionLimit(
     /**
-     * The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
-     * effect.
+     * The type of GitHub user that can comment, open issues, or create pull requests while the
+     * interaction limit is in effect.
      */
     val limit: InteractionGroup,
-    /**
-     * The duration of the interaction restriction. Default: `one_day`.
-     */
-    val expiry: InteractionExpiry? = null
+    /** The duration of the interaction restriction. Default: `one_day`. */
+    val expiry: InteractionExpiry? = null,
 ) : SdkResource()
 
 /**
- * The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
- * effect.
+ * The type of GitHub user that can comment, open issues, or create pull requests while the
+ * interaction limit is in effect.
  */
-class InteractionGroup private constructor(
-    @get:JsonValue val value: String,
-) {
+class InteractionGroup private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InteractionGroup && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,18 +47,17 @@ class InteractionGroup private constructor(
         @JvmField val COLLABORATORS_ONLY = InteractionGroup("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InteractionGroup(value)
+        @JvmStatic
+        fun fromValue(value: String) = InteractionGroup(value)
     }
 }
 
-/**
- * The duration of the interaction restriction. Default: `one_day`.
- */
-class InteractionExpiry private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The duration of the interaction restriction. Default: `one_day`. */
+class InteractionExpiry private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InteractionExpiry && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,48 +69,49 @@ class InteractionExpiry private constructor(
         @JvmField val SIX_MONTHS = InteractionExpiry("six_months")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InteractionExpiry(value)
+        @JvmStatic
+        fun fromValue(value: String) = InteractionExpiry(value)
     }
 }
 
-/**
- * A list of user logins to add or remove from the pull request creation cap bypass list.
- */
+/** A list of user logins to add or remove from the pull request creation cap bypass list. */
 data class InteractionLimitPullRequestBypassList(
-    /**
-     * A list of user logins to add or remove from the bypass list.
-     */
+    /** A list of user logins to add or remove from the bypass list. */
     val users: List<String>
 ) : SdkResource()
 
-/**
- * Interaction limit settings.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Interaction limit settings. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InteractionLimitResponse(
     /**
-     * The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit is in
-     * effect.
+     * The type of GitHub user that can comment, open issues, or create pull requests while the
+     * interaction limit is in effect.
      */
     val limit: InteractionGroup,
     val origin: String,
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime
-) : SdkResource(),
-InteractionsGetRestrictionsForOrgResponse,
-InteractionsGetRestrictionsForRepoResponse,
-InteractionsGetRestrictionsForAuthenticatedUserResponse
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
+) :
+    SdkResource(),
+    InteractionsGetRestrictionsForOrgResponse,
+    InteractionsGetRestrictionsForRepoResponse,
+    InteractionsGetRestrictionsForAuthenticatedUserResponse
 
-@JsonDeserialize(using = InteractionsGetRestrictionsForAuthenticatedUserResponse.Deserializer::class)
+@JsonDeserialize(
+    using = InteractionsGetRestrictionsForAuthenticatedUserResponse.Deserializer::class
+)
 sealed interface InteractionsGetRestrictionsForAuthenticatedUserResponse {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<InteractionsGetRestrictionsForAuthenticatedUserResponse>() {
+    class Deserializer :
+        JsonDeserializer<InteractionsGetRestrictionsForAuthenticatedUserResponse>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): InteractionsGetRestrictionsForAuthenticatedUserResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out InteractionsGetRestrictionsForAuthenticatedUserResponse>> =
+            val objectTypes:
+                List<Class<out InteractionsGetRestrictionsForAuthenticatedUserResponse>> =
                 listOf(InteractionLimitResponse::class.java)
             for (objectType in objectTypes) {
                 try {
@@ -125,22 +121,28 @@ sealed interface InteractionsGetRestrictionsForAuthenticatedUserResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    InteractionsGetRestrictionsForAuthenticatedUserResponse::class.java,
-                    "no InteractionsGetRestrictionsForAuthenticatedUserResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        InteractionsGetRestrictionsForAuthenticatedUserResponse::class.java,
+                        "no InteractionsGetRestrictionsForAuthenticatedUserResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(
-        @get:JsonValue val value: Map<String, Any>
-    ) : InteractionsGetRestrictionsForAuthenticatedUserResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        InteractionsGetRestrictionsForAuthenticatedUserResponse
 
     companion object {
-        fun of(value: Map<String, Any>): InteractionsGetRestrictionsForAuthenticatedUserResponse = MapValue(value)
+        fun of(value: Map<String, Any>): InteractionsGetRestrictionsForAuthenticatedUserResponse =
+            MapValue(value)
     }
 }
 
@@ -164,17 +166,24 @@ sealed interface InteractionsGetRestrictionsForOrgResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    InteractionsGetRestrictionsForOrgResponse::class.java,
-                    "no InteractionsGetRestrictionsForOrgResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        InteractionsGetRestrictionsForOrgResponse::class.java,
+                        "no InteractionsGetRestrictionsForOrgResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : InteractionsGetRestrictionsForOrgResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        InteractionsGetRestrictionsForOrgResponse
 
     companion object {
         fun of(value: Map<String, Any>): InteractionsGetRestrictionsForOrgResponse = MapValue(value)
@@ -201,19 +210,27 @@ sealed interface InteractionsGetRestrictionsForRepoResponse {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    InteractionsGetRestrictionsForRepoResponse::class.java,
-                    "no InteractionsGetRestrictionsForRepoResponse branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        InteractionsGetRestrictionsForRepoResponse::class.java,
+                        "no InteractionsGetRestrictionsForRepoResponse branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : InteractionsGetRestrictionsForRepoResponse
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        InteractionsGetRestrictionsForRepoResponse
 
     companion object {
-        fun of(value: Map<String, Any>): InteractionsGetRestrictionsForRepoResponse = MapValue(value)
+        fun of(value: Map<String, Any>): InteractionsGetRestrictionsForRepoResponse =
+            MapValue(value)
     }
 }

@@ -10,37 +10,30 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksComments(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksComments(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksCommits(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksCommits(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksHtml(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksHtml(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksIssue(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksIssue(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksReviewComment(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksReviewComment(val href: String) :
+    SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksReviewComments(
     val href: String
 ) : SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksSelf(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksSelf(val href: String) :
+    SdkResource()
 
-data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksStatuses(
-    val href: String
-) : SdkResource()
+data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinksStatuses(val href: String) :
+    SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinks(
     val comments: WebhookPullRequestReviewThreadUnresolvedPullRequestLinksComments,
@@ -52,7 +45,7 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestLinks(
     @JsonProperty("review_comments")
     val reviewComments: WebhookPullRequestReviewThreadUnresolvedPullRequestLinksReviewComments,
     val self: WebhookPullRequestReviewThreadUnresolvedPullRequestLinksSelf,
-    val statuses: WebhookPullRequestReviewThreadUnresolvedPullRequestLinksStatuses
+    val statuses: WebhookPullRequestReviewThreadUnresolvedPullRequestLinksStatuses,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestAssignee(
@@ -77,26 +70,33 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestAssignee(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("Organization")
+        @JvmField
+        val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneeTypeEnum(value)
     }
 }
 
@@ -121,27 +121,33 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItem(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("Organization")
+        val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemTypeEnum(value)
     }
 }
 
@@ -167,71 +173,81 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledBy
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum("Organization")
+        val BOT =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum("Bot")
+        @JvmField
+        val USER =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum(
+                "Organization"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledByTypeEnum(value)
     }
 }
 
-/**
- * The status of auto merging a pull request.
- */
+/** The status of auto merging a pull request. */
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMerge(
-    /**
-     * Commit message for the merge commit.
-     */
+    /** Commit message for the merge commit. */
     @get:JsonInclude @JsonProperty("commit_message") val commitMessage: String?,
-    /**
-     * Title for the merge commit message.
-     */
+    /** Title for the merge commit message. */
     @JsonProperty("commit_title") val commitTitle: String,
     @get:JsonInclude
-    @JsonProperty("enabled_by") val enabledBy: WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledBy?,
-    /**
-     * The merge method to use.
-     */
+    @JsonProperty("enabled_by")
+    val enabledBy: WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeEnabledBy?,
+    /** The merge method to use. */
     @JsonProperty("merge_method")
-    val mergeMethod: WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum
+    val mergeMethod: WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum,
 ) : SdkResource()
 
-/**
- * The merge method to use.
- */
-class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The merge method to use. */
+class WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MERGE = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("merge")
-        @JvmField val SQUASH = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("squash")
-        @JvmField val REBASE = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("rebase")
+        @JvmField
+        val MERGE =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("merge")
+        @JvmField
+        val SQUASH =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("squash")
+        @JvmField
+        val REBASE =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum("rebase")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeMergeMethodEnum(value)
     }
 }
 
@@ -240,7 +256,7 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoLicense(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("spdx_id") val spdxId: String,
-    @get:JsonInclude val url: String?
+    @get:JsonInclude val url: String?,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwner(
@@ -265,27 +281,33 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("Organization")
+        val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwnerTypeEnum(value)
     }
 }
 
@@ -294,17 +316,13 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPermission
     val pull: Boolean,
     val push: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A git repository
- */
+/** A git repository */
 class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     @JsonProperty("archive_url") val archiveUrl: String,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
     @JsonProperty("assignees_url") val assigneesUrl: String,
     @JsonProperty("blobs_url") val blobsUrl: String,
@@ -316,10 +334,9 @@ class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     @JsonProperty("compare_url") val compareUrl: String,
     @JsonProperty("contents_url") val contentsUrl: String,
     @JsonProperty("contributors_url") val contributorsUrl: String,
-    @JsonProperty("created_at") val createdAt: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoCreatedAt,
-    /**
-     * The default branch of the repository.
-     */
+    @JsonProperty("created_at")
+    val createdAt: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoCreatedAt,
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("deployments_url") val deploymentsUrl: String,
     @get:JsonInclude val description: String?,
@@ -334,33 +351,21 @@ class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     @JsonProperty("git_refs_url") val gitRefsUrl: String,
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("git_url") val gitUrl: String,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean,
     @get:JsonInclude val homepage: String?,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -369,26 +374,24 @@ class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     @JsonProperty("labels_url") val labelsUrl: String,
     @get:JsonInclude val language: String?,
     @JsonProperty("languages_url") val languagesUrl: String,
-    @get:JsonInclude val license: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoLicense?,
+    @get:JsonInclude
+    val license: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoLicense?,
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
     @get:JsonInclude @JsonProperty("mirror_url") val mirrorUrl: String?,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
     @get:JsonInclude val owner: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
     @get:JsonInclude
-    @JsonProperty("pushed_at") val pushedAt: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPushedAt?,
+    @JsonProperty("pushed_at")
+    val pushedAt: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPushedAt?,
     @JsonProperty("releases_url") val releasesUrl: String,
     val size: Long,
     @JsonProperty("ssh_url") val sshUrl: String,
@@ -407,44 +410,27 @@ class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     val visibility: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum,
     val watchers: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
-    /**
-     * Whether to allow auto-merge for pull requests.
-     */
+    /** Whether to allow auto-merge for pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to allow private forks
-     */
+    /** Whether to allow private forks */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
-    /**
-     * Returns whether or not this repository is disabled.
-     */
+    /** Returns whether or not this repository is disabled. */
     val disabled: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
-    val pullRequestCreationPolicy: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum? =
+    val pullRequestCreationPolicy:
+        WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum? =
         null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
     @JsonProperty("master_branch") val masterBranch: String? = null,
@@ -453,54 +439,70 @@ class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo(
     val public: Boolean? = null,
     @JsonProperty("role_name") val roleName: String? = null,
     val stargazers: Long? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    /** Whether to require contributors to sign off on web-based commits */
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PUBLIC = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("public")
-        @JvmField val PRIVATE = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("private")
-        @JvmField val INTERNAL = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("internal")
+        @JvmField
+        val PUBLIC =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("public")
+        @JvmField
+        val PRIVATE =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("private")
+        @JvmField
+        val INTERNAL =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoVisibilityEnum(value)
     }
 }
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum &&
+        other is
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALL = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum("all")
+        val ALL =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum(
+                "all"
+            )
         @JvmField
-        val COLLABORATORS_ONLY = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum("collaborators_only")
+        val COLLABORATORS_ONLY =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum(
+                "collaborators_only"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepoPullRequestCreationPolicyEnum(
+                value
+            )
     }
 }
 
@@ -526,38 +528,43 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUser(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("Organization")
+        @JvmField
+        val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUserTypeEnum(value)
     }
 }
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestBase(
     val label: String,
     val ref: String,
-    /**
-     * A git repository
-     */
+    /** A git repository */
     val repo: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseRepo,
     val sha: String,
-    @get:JsonInclude val user: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUser?
+    @get:JsonInclude val user: WebhookPullRequestReviewThreadUnresolvedPullRequestBaseUser?,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoLicense(
@@ -565,7 +572,7 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoLicense(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("spdx_id") val spdxId: String,
-    @get:JsonInclude val url: String?
+    @get:JsonInclude val url: String?,
 ) : SdkResource()
 
 data class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwner(
@@ -590,27 +597,33 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum && value == other.value
+        other is WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("Bot")
-        @JvmField val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("User")
         @JvmField
-        val ORGANIZATION = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("Organization")
+        val BOT = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("Bot")
+        @JvmField
+        val USER = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("User")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum(value)
+        fun fromValue(value: String) =
+            WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwnerTypeEnum(value)
     }
 }
 
@@ -619,5 +632,5 @@ data class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPermission
     val pull: Boolean,
     val push: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()

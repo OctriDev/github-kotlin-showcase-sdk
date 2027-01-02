@@ -25,24 +25,33 @@ sealed interface ProjectsCreateViewForUserBodySortByItemItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ProjectsCreateViewForUserBodySortByItemItem::class.java,
-                    "no ProjectsCreateViewForUserBodySortByItemItem branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ProjectsCreateViewForUserBodySortByItemItem::class.java,
+                        "no ProjectsCreateViewForUserBodySortByItemItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : ProjectsCreateViewForUserBodySortByItemItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        ProjectsCreateViewForUserBodySortByItemItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : ProjectsCreateViewForUserBodySortByItemItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        ProjectsCreateViewForUserBodySortByItemItem
 
     companion object {
         fun of(value: Long): ProjectsCreateViewForUserBodySortByItemItem = LongValue(value)
+
         fun of(value: String): ProjectsCreateViewForUserBodySortByItemItem = StringValue(value)
     }
 }

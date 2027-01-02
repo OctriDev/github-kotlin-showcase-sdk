@@ -8,53 +8,37 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * A self hosted runner
- */
+/** A self hosted runner */
 data class Runner(
-    /**
-     * The ID of the runner.
-     */
+    /** The ID of the runner. */
     val id: Long,
-    /**
-     * The name of the runner.
-     */
+    /** The name of the runner. */
     val name: String,
-    /**
-     * The Operating System of the runner.
-     */
+    /** The Operating System of the runner. */
     val os: String,
-    /**
-     * The status of the runner.
-     */
+    /** The status of the runner. */
     val status: String,
     val busy: Boolean,
     val labels: List<RunnerLabel>,
-    /**
-     * The ID of the runner group.
-     */
+    /** The ID of the runner group. */
     @JsonProperty("runner_group_id") val runnerGroupId: Long? = null,
     val ephemeral: Boolean? = null,
     /**
-     * The version of the GitHub Actions Runner software. This is only set if the runner has connected to the service at
-     * least once.
+     * The version of the GitHub Actions Runner software. This is only set if the runner has
+     * connected to the service at least once.
      */
-    val version: String? = null
+    val version: String? = null,
 ) : SdkResource()
 
-/**
- * Runner Application
- */
+/** Runner Application */
 data class RunnerApplication(
     val os: String,
     val architecture: String,
     @JsonProperty("download_url") val downloadUrl: String,
     val filename: String,
-    /**
-     * A short lived bearer token used to download the runner, if needed.
-     */
+    /** A short lived bearer token used to download the runner, if needed. */
     @JsonProperty("temp_download_token") val tempDownloadToken: String? = null,
-    @JsonProperty("sha256_checksum") val sha256Checksum: String? = null
+    @JsonProperty("sha256_checksum") val sha256Checksum: String? = null,
 ) : SdkResource()
 
 data class RunnerGroupsOrg(
@@ -66,58 +50,50 @@ data class RunnerGroupsOrg(
     val inherited: Boolean,
     @JsonProperty("allows_public_repositories") val allowsPublicRepositories: Boolean,
     /**
-     * Link to the selected repositories resource for this runner group. Not present unless visibility was set to
-     * `selected`
+     * Link to the selected repositories resource for this runner group. Not present unless
+     * visibility was set to `selected`
      */
     @JsonProperty("selected_repositories_url") val selectedRepositoriesUrl: String? = null,
     @JsonProperty("hosted_runners_url") val hostedRunnersUrl: String? = null,
-    /**
-     * The identifier of a hosted compute network configuration.
-     */
+    /** The identifier of a hosted compute network configuration. */
     @JsonProperty("network_configuration_id") val networkConfigurationId: String? = null,
-    @JsonProperty("inherited_allows_public_repositories") val inheritedAllowsPublicRepositories: Boolean? = null,
+    @JsonProperty("inherited_allows_public_repositories")
+    val inheritedAllowsPublicRepositories: Boolean? = null,
     /**
      * If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified.
      */
-    @JsonProperty("workflow_restrictions_read_only") val workflowRestrictionsReadOnly: Boolean? = null,
+    @JsonProperty("workflow_restrictions_read_only")
+    val workflowRestrictionsReadOnly: Boolean? = null,
     /**
      * If `true`, the runner group will be restricted to running only the workflows specified in the
      * `selected_workflows` array.
      */
     @JsonProperty("restricted_to_workflows") val restrictedToWorkflows: Boolean? = null,
     /**
-     * List of workflows the runner group should be allowed to run. This setting will be ignored unless
-     * `restricted_to_workflows` is set to `true`.
+     * List of workflows the runner group should be allowed to run. This setting will be ignored
+     * unless `restricted_to_workflows` is set to `true`.
      */
-    @JsonProperty("selected_workflows") val selectedWorkflows: List<String>? = null
+    @JsonProperty("selected_workflows") val selectedWorkflows: List<String>? = null,
 ) : SdkResource()
 
-/**
- * A label for a self hosted runner
- */
+/** A label for a self hosted runner */
 data class RunnerLabel(
-    /**
-     * Name of the label.
-     */
+    /** Name of the label. */
     val name: String,
-    /**
-     * Unique identifier of the label.
-     */
+    /** Unique identifier of the label. */
     val id: Long? = null,
     /**
      * The type of label. Read-only labels are applied automatically when the runner is configured.
      */
-    val type: RunnerLabelTypeEnum? = null
+    val type: RunnerLabelTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of label. Read-only labels are applied automatically when the runner is configured.
- */
-class RunnerLabelTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of label. Read-only labels are applied automatically when the runner is configured. */
+class RunnerLabelTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RunnerLabelTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,6 +102,7 @@ class RunnerLabelTypeEnum private constructor(
         @JvmField val CUSTOM = RunnerLabelTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunnerLabelTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunnerLabelTypeEnum(value)
     }
 }

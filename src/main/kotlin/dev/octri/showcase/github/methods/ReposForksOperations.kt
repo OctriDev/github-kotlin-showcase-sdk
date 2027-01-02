@@ -19,18 +19,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListForksOperation {
     /**
-     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+     * watchers. Use `page` and `per_page` to paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param sort The sort order. `stargazers` will sort by star count.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListForks(
         clientConfig: ClientConfig,
@@ -39,12 +38,24 @@ internal object ReposListForksOperation {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
-        return reposListForksWithRawResponse(clientConfig, owner, repo, sort, perPage, page, options).data
+        return reposListForksWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposListForks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListForks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposListForksWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -52,7 +63,7 @@ internal object ReposListForksOperation {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
@@ -60,31 +71,31 @@ internal object ReposListForksOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/forks",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListForks",
                 options = options,
-                errors = mapOf("400" to BasicError::class.java)
+                errors = mapOf("400" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+     * watchers. Use `page` and `per_page` to paginate the results.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param sort The sort order. `stargazers` will sort by star count.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListForksPaginated(
         clientConfig: ClientConfig,
@@ -93,7 +104,7 @@ internal object ReposListForksOperation {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
         sdkItems(reposListForksPages(clientConfig, owner, repo, sort, perPage, page, options))
 
@@ -105,33 +116,34 @@ internal object ReposListForksOperation {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListForks(clientConfig, owner, repo, sort, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListForks(clientConfig, owner, repo, sort, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateForkOperation {
     /**
-     * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens asynchronously. You may have to
-     * wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure
-     * to contact \[GitHub Support. > \[!NOTE\] > Although this endpoint works with GitHub Apps, the GitHub App must be
-     * installed on the destination account with access to all repositories and on the source account with access to the
-     * source repository.
+     * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens
+     * asynchronously. You may have to wait a short period of time before you can access the git
+     * objects. If this takes longer than 5 minutes, be sure to contact \[GitHub Support. >
+     * \[!NOTE\] > Although this endpoint works with GitHub Apps, the GitHub App must be installed
+     * on the destination account with access to all repositories and on the source account with
+     * access to the source repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param organization Optional parameter to specify the organization name if
-     *   forking into an organization.
+     * @param organization Optional parameter to specify the organization name if forking into an
+     *   organization.
      * @param name When forking from an existing repository, a new name for the fork.
-     * @param defaultBranchOnly When forking from an existing repository, fork with
-     *   only the default branch.
+     * @param defaultBranchOnly When forking from an existing repository, fork with only the default
+     *   branch.
      */
     suspend fun reposCreateFork(
         clientConfig: ClientConfig,
@@ -140,20 +152,24 @@ internal object ReposCreateForkOperation {
         organization: String? = null,
         name: String? = null,
         defaultBranchOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return reposCreateForkWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            organization,
-            name,
-            defaultBranchOnly,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                organization,
+                name,
+                defaultBranchOnly,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateFork], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateFork], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposCreateForkWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -161,7 +177,7 @@ internal object ReposCreateForkOperation {
         organization: String? = null,
         name: String? = null,
         defaultBranchOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<FullRepository> {
         return SdkClient.request<FullRepository>(
             SdkClient.RequestSpec(
@@ -169,19 +185,21 @@ internal object ReposCreateForkOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/forks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "organization" to SdkClient.omitIfNull(organization),
-                    "name" to SdkClient.omitIfNull(name),
-                    "default_branch_only" to
-                            SdkClient.omitIfNull(defaultBranchOnly)),
+                body =
+                    SdkClient.bodyMap(
+                        "organization" to SdkClient.omitIfNull(organization),
+                        "name" to SdkClient.omitIfNull(name),
+                        "default_branch_only" to SdkClient.omitIfNull(defaultBranchOnly),
+                    ),
                 operationId = "reposCreateFork",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

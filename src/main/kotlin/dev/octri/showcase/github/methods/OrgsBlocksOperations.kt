@@ -22,37 +22,44 @@ internal object OrgsListBlockedUsersOperation {
      * List the users blocked by an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListBlockedUsers(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return orgsListBlockedUsersWithRawResponse(clientConfig, org, perPage, page, options).data
     }
 
-    /** [orgsListBlockedUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListBlockedUsers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsListBlockedUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/blocks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListBlockedUsers",
-                options = options
+                options = options,
             )
         )
     }
@@ -63,17 +70,17 @@ internal object OrgsListBlockedUsersOperation {
      * List the users blocked by an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListBlockedUsersPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(orgsListBlockedUsersPages(clientConfig, org, perPage, page, options))
 
@@ -83,20 +90,22 @@ internal object OrgsListBlockedUsersOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListBlockedUsers(clientConfig, org, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListBlockedUsers(clientConfig, org, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCheckBlockedUserOperation {
     /**
-     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
-     * blocking the user, or if the user account has been identified as spam by GitHub.
+     * Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the
+     * organization is not blocking the user, or if the user account has been identified as spam by
+     * GitHub.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -105,17 +114,20 @@ internal object OrgsCheckBlockedUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsCheckBlockedUserWithRawResponse(clientConfig, org, username, options).data
     }
 
-    /** [orgsCheckBlockedUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsCheckBlockedUser], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsCheckBlockedUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -126,7 +138,7 @@ internal object OrgsCheckBlockedUserOperation {
                 operationId = "orgsCheckBlockedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -134,8 +146,8 @@ internal object OrgsCheckBlockedUserOperation {
 
 internal object OrgsBlockUserOperation {
     /**
-     * Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
-     * the given user a 422 is returned.
+     * Blocks the given user on behalf of the specified organization and returns a 204. If the
+     * organization cannot block the given user a 422 is returned.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -144,17 +156,20 @@ internal object OrgsBlockUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsBlockUserWithRawResponse(clientConfig, org, username, options).data
     }
 
-    /** [orgsBlockUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsBlockUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsBlockUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -165,7 +180,7 @@ internal object OrgsBlockUserOperation {
                 operationId = "orgsBlockUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -182,17 +197,20 @@ internal object OrgsUnblockUserOperation {
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsUnblockUserWithRawResponse(clientConfig, org, username, options).data
     }
 
-    /** [orgsUnblockUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUnblockUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun orgsUnblockUserWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -202,7 +220,7 @@ internal object OrgsUnblockUserOperation {
                 config = clientConfig,
                 operationId = "orgsUnblockUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

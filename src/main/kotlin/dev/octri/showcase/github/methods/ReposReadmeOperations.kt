@@ -13,35 +13,37 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposGetReadmeOperation {
     /**
-     * Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
-     * the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
-     * HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+     * Gets the preferred README for a repository. This endpoint supports the following custom media
+     * types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+     * Returns the raw file contents. This is the default if you do not specify a media type. -
+     * **`application/vnd.github.html+json`**: Returns the README in HTML. Markup languages are
+     * rendered to HTML using GitHub's open-source Markup library.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param ref The name of the commit/branch/tag. Default: the repository’s
-     *   default branch.
+     * @param ref The name of the commit/branch/tag. Default: the repository’s default branch.
      */
     suspend fun reposGetReadme(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentFile {
         return reposGetReadmeWithRawResponse(clientConfig, owner, repo, ref, options).data
     }
 
-    /** [reposGetReadme], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetReadme], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposGetReadmeWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentFile> {
         return SdkClient.request<ContentFile>(
             SdkClient.RequestSpec(
@@ -52,7 +54,8 @@ internal object ReposGetReadmeOperation {
                 query = mapOf("ref" to SdkClient.queryValue(ref)),
                 operationId = "reposGetReadme",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -60,18 +63,17 @@ internal object ReposGetReadmeOperation {
 
 internal object ReposGetReadmeInDirectoryOperation {
     /**
-     * Gets the README from a repository directory. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
-     * the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
-     * HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+     * Gets the README from a repository directory. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the default if
+     * you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README
+     * in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param dir The alternate path to look for a README file
-     * @param ref The name of the commit/branch/tag. Default: the repository’s
-     *   default branch.
+     * @param ref The name of the commit/branch/tag. Default: the repository’s default branch.
      */
     suspend fun reposGetReadmeInDirectory(
         clientConfig: ClientConfig,
@@ -79,13 +81,22 @@ internal object ReposGetReadmeInDirectoryOperation {
         repo: String,
         dir: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentFile {
-        return reposGetReadmeInDirectoryWithRawResponse(clientConfig, owner, repo, dir, ref, options).data
+        return reposGetReadmeInDirectoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                dir,
+                ref,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetReadmeInDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetReadmeInDirectory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetReadmeInDirectoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -93,7 +104,7 @@ internal object ReposGetReadmeInDirectoryOperation {
         repo: String,
         dir: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentFile> {
         return SdkClient.request<ContentFile>(
             SdkClient.RequestSpec(
@@ -105,7 +116,8 @@ internal object ReposGetReadmeInDirectoryOperation {
                 query = mapOf("ref" to SdkClient.queryValue(ref)),
                 operationId = "reposGetReadmeInDirectory",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }

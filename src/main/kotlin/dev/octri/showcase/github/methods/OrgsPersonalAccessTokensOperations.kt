@@ -24,25 +24,23 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListPatGrantsOperation {
     /**
-     * Lists approved fine-grained personal access tokens owned by organization members that can access organization
-     * resources. Only GitHub Apps can use this endpoint.
+     * Lists approved fine-grained personal access tokens owned by organization members that can
+     * access organization resources. Only GitHub Apps can use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param sort The property by which to sort the results.
      * @param direction The direction to sort the results by.
      * @param owner A list of owner usernames to use to filter the results.
      * @param repository The name of the repository to use to filter the results.
      * @param permission The permission to use to filter the results.
-     * @param lastUsedBefore Only show fine-grained personal access tokens used
-     *   before the given time. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param lastUsedAfter Only show fine-grained personal access tokens used after
-     *   the given time. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param lastUsedBefore Only show fine-grained personal access tokens used before the given
+     *   time. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param lastUsedAfter Only show fine-grained personal access tokens used after the given time.
+     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      * @param tokenId The ID of the token
      */
     suspend fun orgsListPatGrants(
@@ -58,26 +56,30 @@ internal object OrgsListPatGrantsOperation {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationProgrammaticAccessGrant> {
         return orgsListPatGrantsWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                sort,
+                direction,
+                owner,
+                repository,
+                permission,
+                lastUsedBefore,
+                lastUsedAfter,
+                tokenId,
+                options,
+            )
+            .data
     }
 
-    /** [orgsListPatGrants], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsListPatGrants], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsListPatGrantsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -91,7 +93,7 @@ internal object OrgsListPatGrantsOperation {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationProgrammaticAccessGrant>> {
         if (owner != null) {
             Validation.validateItems("owner", owner, Validation.LengthOpts(max = 10))
@@ -114,50 +116,52 @@ internal object OrgsListPatGrantsOperation {
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/personal-access-tokens",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "owner" to SdkClient.queryValue(owner),
-                    "repository" to SdkClient.queryValue(repository),
-                    "permission" to SdkClient.queryValue(permission),
-                    "last_used_before" to
-                            SdkClient.queryValue(lastUsedBefore, format = "date-time"), "last_used_after" to
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "owner" to SdkClient.queryValue(owner),
+                        "repository" to SdkClient.queryValue(repository),
+                        "permission" to SdkClient.queryValue(permission),
+                        "last_used_before" to
+                            SdkClient.queryValue(lastUsedBefore, format = "date-time"),
+                        "last_used_after" to
                             SdkClient.queryValue(lastUsedAfter, format = "date-time"),
-                            "token_id" to SdkClient.queryValue(tokenId)),
+                        "token_id" to SdkClient.queryValue(tokenId),
+                    ),
                 operationId = "orgsListPatGrants",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists approved fine-grained personal access tokens owned by organization members that can access organization
-     * resources. Only GitHub Apps can use this endpoint.
+     * Lists approved fine-grained personal access tokens owned by organization members that can
+     * access organization resources. Only GitHub Apps can use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param sort The property by which to sort the results.
      * @param direction The direction to sort the results by.
      * @param owner A list of owner usernames to use to filter the results.
      * @param repository The name of the repository to use to filter the results.
      * @param permission The permission to use to filter the results.
-     * @param lastUsedBefore Only show fine-grained personal access tokens used
-     *   before the given time. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param lastUsedAfter Only show fine-grained personal access tokens used after
-     *   the given time. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param lastUsedBefore Only show fine-grained personal access tokens used before the given
+     *   time. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param lastUsedAfter Only show fine-grained personal access tokens used after the given time.
+     *   This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      * @param tokenId The ID of the token
      */
     fun orgsListPatGrantsPaginated(
@@ -173,7 +177,7 @@ internal object OrgsListPatGrantsOperation {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationProgrammaticAccessGrant> =
         sdkItems(
             orgsListPatGrantsPages(
@@ -189,7 +193,7 @@ internal object OrgsListPatGrantsOperation {
                 lastUsedBefore,
                 lastUsedAfter,
                 tokenId,
-                options
+                options,
             )
         )
 
@@ -207,35 +211,39 @@ internal object OrgsListPatGrantsOperation {
         lastUsedBefore: OffsetDateTime? = null,
         lastUsedAfter: OffsetDateTime? = null,
         tokenId: List<String>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationProgrammaticAccessGrant>, OrganizationProgrammaticAccessGrant>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<List<OrganizationProgrammaticAccessGrant>, OrganizationProgrammaticAccessGrant>
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListPatGrants(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            sort,
-            direction,
-            owner,
-            repository,
-            permission,
-            lastUsedBefore,
-            lastUsedAfter,
-            tokenId,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+            val count = position ?: 1L
+            val found =
+                orgsListPatGrants(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    sort,
+                    direction,
+                    owner,
+                    repository,
+                    permission,
+                    lastUsedBefore,
+                    lastUsedAfter,
+                    tokenId,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsUpdatePatAccessesOperation {
     /**
-     * Updates the access organization members have to organization resources via fine-grained personal access tokens.
-     * Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
+     * Updates the access organization members have to organization resources via fine-grained
+     * personal access tokens. Limited to revoking a token's existing access. Only GitHub Apps can
+     * use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param action Action to apply to the fine-grained personal access token.
@@ -246,18 +254,21 @@ internal object OrgsUpdatePatAccessesOperation {
         org: String,
         action: OrgsUpdatePatAccessesActionEnum,
         patIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return orgsUpdatePatAccessesWithRawResponse(clientConfig, org, action, patIds, options).data
     }
 
-    /** [orgsUpdatePatAccesses], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUpdatePatAccesses], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun orgsUpdatePatAccessesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         action: OrgsUpdatePatAccessesActionEnum,
         patIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         Validation.validateItems("pat_ids", patIds, Validation.LengthOpts(min = 1, max = 100))
 
@@ -269,12 +280,13 @@ internal object OrgsUpdatePatAccessesOperation {
                 body = SdkClient.bodyMap("action" to action, "pat_ids" to patIds),
                 operationId = "orgsUpdatePatAccesses",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -282,9 +294,9 @@ internal object OrgsUpdatePatAccessesOperation {
 
 internal object OrgsUpdatePatAccessOperation {
     /**
-     * Updates the access an organization member has to organization resources via a fine-grained personal access token.
-     * Limited to revoking the token's existing access. Limited to revoking a token's existing access. Only GitHub Apps
-     * can use this endpoint.
+     * Updates the access an organization member has to organization resources via a fine-grained
+     * personal access token. Limited to revoking the token's existing access. Limited to revoking a
+     * token's existing access. Only GitHub Apps can use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patId The unique identifier of the fine-grained personal access token.
@@ -295,18 +307,21 @@ internal object OrgsUpdatePatAccessOperation {
         org: String,
         patId: Long,
         action: OrgsUpdatePatAccessActionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsUpdatePatAccessWithRawResponse(clientConfig, org, patId, action, options).data
     }
 
-    /** [orgsUpdatePatAccess], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [orgsUpdatePatAccess], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun orgsUpdatePatAccessWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         patId: Long,
         action: OrgsUpdatePatAccessActionEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -318,12 +333,13 @@ internal object OrgsUpdatePatAccessOperation {
                 operationId = "orgsUpdatePatAccess",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -331,15 +347,15 @@ internal object OrgsUpdatePatAccessOperation {
 
 internal object OrgsListPatGrantRepositoriesOperation {
     /**
-     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
-     * endpoint.
+     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps
+     * can use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patId Unique identifier of the fine-grained personal access token.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListPatGrantRepositories(
         clientConfig: ClientConfig,
@@ -347,14 +363,22 @@ internal object OrgsListPatGrantRepositoriesOperation {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
-        return orgsListPatGrantRepositoriesWithRawResponse(clientConfig, org, patId, perPage, page, options).data
+        return orgsListPatGrantRepositoriesWithRawResponse(
+                clientConfig,
+                org,
+                patId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListPatGrantRepositories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListPatGrantRepositories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListPatGrantRepositoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -362,7 +386,7 @@ internal object OrgsListPatGrantRepositoriesOperation {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
@@ -370,28 +394,33 @@ internal object OrgsListPatGrantRepositoriesOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/personal-access-tokens" +
                     "/${SdkClient.encodePathSegment(patId, name = "pat_id")}/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListPatGrantRepositories",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
-     * endpoint.
+     * Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps
+     * can use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patId Unique identifier of the fine-grained personal access token.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListPatGrantRepositoriesPaginated(
         clientConfig: ClientConfig,
@@ -399,9 +428,11 @@ internal object OrgsListPatGrantRepositoriesOperation {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(orgsListPatGrantRepositoriesPages(clientConfig, org, patId, perPage, page, options))
+        sdkItems(
+            orgsListPatGrantRepositoriesPages(clientConfig, org, patId, perPage, page, options)
+        )
 
     /** The pages of [orgsListPatGrantRepositoriesPaginated], each with the answer it came in. */
     fun orgsListPatGrantRepositoriesPages(
@@ -410,12 +441,14 @@ internal object OrgsListPatGrantRepositoriesOperation {
         patId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListPatGrantRepositories(clientConfig, org, patId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsListPatGrantRepositories(clientConfig, org, patId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

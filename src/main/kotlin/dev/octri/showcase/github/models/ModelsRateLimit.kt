@@ -10,7 +10,7 @@ data class RateLimit(
     val limit: Long,
     val remaining: Long,
     val reset: Long,
-    val used: Long
+    val used: Long,
 ) : SdkResource()
 
 data class RateLimitOverviewResources(
@@ -25,15 +25,16 @@ data class RateLimitOverviewResources(
     @JsonProperty("dependency_snapshots") val dependencySnapshots: RateLimit? = null,
     @JsonProperty("dependency_sbom") val dependencySbom: RateLimit? = null,
     @JsonProperty("code_scanning_autofix") val codeScanningAutofix: RateLimit? = null,
-    @JsonProperty("copilot_usage_records") val copilotUsageRecords: RateLimit? = null
+    @JsonProperty("copilot_usage_records") val copilotUsageRecords: RateLimit? = null,
 ) : SdkResource()
 
 /**
- * Rate limit status for the applicable requester and resource category. Requests authenticated as a user share the
- * user's rate limit across credentials. Requests without authentication use the requesting IP address. API requests
- * routed through either an API hostname or a web hostname can count against the same applicable limit.
+ * Rate limit status for the applicable requester and resource category. Requests authenticated as a
+ * user share the user's rate limit across credentials. Requests without authentication use the
+ * requesting IP address. API requests routed through either an API hostname or a web hostname can
+ * count against the same applicable limit.
  */
 data class RateLimitOverview(
     val resources: RateLimitOverviewResources,
-    val rate: RateLimit
+    val rate: RateLimit,
 ) : SdkResource()

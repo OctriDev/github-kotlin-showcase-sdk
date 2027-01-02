@@ -9,42 +9,38 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
 data class CodeScanningSarifsReceipt(
-    /**
-     * An identifier for the upload.
-     */
+    /** An identifier for the upload. */
     val id: CodeScanningAnalysisSarifId? = null,
-    /**
-     * The REST API URL for checking the status of the upload.
-     */
-    val url: String? = null
+    /** The REST API URL for checking the status of the upload. */
+    val url: String? = null,
 ) : SdkResource()
 
 data class CodeScanningSarifsStatus(
     /**
-     * `pending` files have not yet been processed, while `complete` means results from the SARIF have been stored.
-     * `failed` files have either not been processed at all, or could only be partially processed.
+     * `pending` files have not yet been processed, while `complete` means results from the SARIF
+     * have been stored. `failed` files have either not been processed at all, or could only be
+     * partially processed.
      */
-    @JsonProperty("processing_status") val processingStatus: CodeScanningSarifsStatusProcessingStatusEnum? = null,
-    /**
-     * The REST API URL for getting the analyses associated with the upload.
-     */
+    @JsonProperty("processing_status")
+    val processingStatus: CodeScanningSarifsStatusProcessingStatusEnum? = null,
+    /** The REST API URL for getting the analyses associated with the upload. */
     @JsonProperty("analyses_url") val analysesUrl: String? = null,
-    /**
-     * Any errors that ocurred during processing of the delivery.
-     */
-    val errors: List<String>? = null
+    /** Any errors that ocurred during processing of the delivery. */
+    val errors: List<String>? = null,
 ) : SdkResource()
 
 /**
- * `pending` files have not yet been processed, while `complete` means results from the SARIF have been stored. `failed`
- * files have either not been processed at all, or could only be partially processed.
+ * `pending` files have not yet been processed, while `complete` means results from the SARIF have
+ * been stored. `failed` files have either not been processed at all, or could only be partially
+ * processed.
  */
-class CodeScanningSarifsStatusProcessingStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningSarifsStatusProcessingStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningSarifsStatusProcessingStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,6 +50,7 @@ class CodeScanningSarifsStatusProcessingStatusEnum private constructor(
         @JvmField val FAILED = CodeScanningSarifsStatusProcessingStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningSarifsStatusProcessingStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningSarifsStatusProcessingStatusEnum(value)
     }
 }

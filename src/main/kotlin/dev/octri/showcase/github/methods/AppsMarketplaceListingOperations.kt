@@ -21,29 +21,31 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AppsGetSubscriptionPlanForAccountOperation {
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
-     * basic authentication with their client ID and client secret to access this endpoint.
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a JWT to access this endpoint. OAuth apps must use basic authentication with their
+     * client ID and client secret to access this endpoint.
      *
      * @param accountId account_id parameter
      */
     suspend fun appsGetSubscriptionPlanForAccount(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MarketplacePurchase {
-        return appsGetSubscriptionPlanForAccountWithRawResponse(clientConfig, accountId, options).data
+        return appsGetSubscriptionPlanForAccountWithRawResponse(clientConfig, accountId, options)
+            .data
     }
 
     /**
-     * [appsGetSubscriptionPlanForAccount], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsGetSubscriptionPlanForAccount], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun appsGetSubscriptionPlanForAccountWithRawResponse(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MarketplacePurchase> {
         return SdkClient.request<MarketplacePurchase>(
             SdkClient.RequestSpec(
@@ -53,7 +55,7 @@ internal object AppsGetSubscriptionPlanForAccountOperation {
                 config = clientConfig,
                 operationId = "appsGetSubscriptionPlanForAccount",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -61,59 +63,66 @@ internal object AppsGetSubscriptionPlanForAccountOperation {
 
 internal object AppsListPlansOperation {
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-     * endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
-     * endpoint.
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT
+     * to access this endpoint. OAuth apps must use basic authentication with their client ID and
+     * client secret to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListPlans(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplaceListingPlan> {
         return appsListPlansWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [appsListPlans], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListPlans], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun appsListPlansWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplaceListingPlan>> {
         return SdkClient.request<List<MarketplaceListingPlan>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/marketplace_listing/plans",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListPlans",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-     * endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
-     * endpoint.
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT
+     * to access this endpoint. OAuth apps must use basic authentication with their client ID and
+     * client secret to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListPlansPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplaceListingPlan> =
         sdkItems(appsListPlansPages(clientConfig, perPage, page, options))
 
@@ -122,32 +131,34 @@ internal object AppsListPlansOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListPlans(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = appsListPlans(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsListAccountsForPlanOperation {
     /**
-     * Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-     * pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-     * someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-     * upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+     * Returns user and organization accounts associated with the specified plan, including free
+     * plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
      * authentication with their client ID…
      *
      * @param planId The unique identifier of the plan.
      * @param sort The property to sort the results by.
-     * @param direction To return the oldest accounts first, set to `asc`. Ignored
-     *   without the `sort` parameter.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction To return the oldest accounts first, set to `asc`. Ignored without the
+     *   `sort` parameter.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListAccountsForPlan(
         clientConfig: ClientConfig,
@@ -156,21 +167,23 @@ internal object AppsListAccountsForPlanOperation {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplacePurchase> {
         return appsListAccountsForPlanWithRawResponse(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListAccountsForPlan], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [appsListAccountsForPlan], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsListAccountsForPlanWithRawResponse(
         clientConfig: ClientConfig,
@@ -179,7 +192,7 @@ internal object AppsListAccountsForPlanOperation {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplacePurchase>> {
         return SdkClient.request<List<MarketplacePurchase>>(
             SdkClient.RequestSpec(
@@ -187,38 +200,41 @@ internal object AppsListAccountsForPlanOperation {
                 "/marketplace_listing/plans" +
                     "/${SdkClient.encodePathSegment(planId, name = "plan_id")}/accounts",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListAccountsForPlan",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-     * pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-     * someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-     * upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+     * Returns user and organization accounts associated with the specified plan, including free
+     * plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
      * authentication with their client ID…
      *
      * @param planId The unique identifier of the plan.
      * @param sort The property to sort the results by.
-     * @param direction To return the oldest accounts first, set to `asc`. Ignored
-     *   without the `sort` parameter.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction To return the oldest accounts first, set to `asc`. Ignored without the
+     *   `sort` parameter.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListAccountsForPlanPaginated(
         clientConfig: ClientConfig,
@@ -227,9 +243,19 @@ internal object AppsListAccountsForPlanOperation {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplacePurchase> =
-        sdkItems(appsListAccountsForPlanPages(clientConfig, planId, sort, direction, perPage, page, options))
+        sdkItems(
+            appsListAccountsForPlanPages(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [appsListAccountsForPlanPaginated], each with the answer it came in. */
     fun appsListAccountsForPlanPages(
@@ -239,41 +265,57 @@ internal object AppsListAccountsForPlanOperation {
         direction: AppsListAccountsForPlanDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListAccountsForPlan(clientConfig, planId, sort, direction, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                appsListAccountsForPlan(
+                    clientConfig,
+                    planId,
+                    sort,
+                    direction,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsGetSubscriptionPlanForAccountStubbedOperation {
     /**
-     * Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
-     * App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
-     * also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
-     * basic authentication with their client ID and client secret to access this endpoint.
+     * Shows whether the user or organization account actively subscribes to a plan listed by the
+     * authenticated GitHub App. When someone submits a plan change that won't be processed until
+     * the end of their billing cycle, you will also see the upcoming pending change. GitHub Apps
+     * must use a JWT to access this endpoint. OAuth apps must use basic authentication with their
+     * client ID and client secret to access this endpoint.
      *
      * @param accountId account_id parameter
      */
     suspend fun appsGetSubscriptionPlanForAccountStubbed(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MarketplacePurchase {
-        return appsGetSubscriptionPlanForAccountStubbedWithRawResponse(clientConfig, accountId, options).data
+        return appsGetSubscriptionPlanForAccountStubbedWithRawResponse(
+                clientConfig,
+                accountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsGetSubscriptionPlanForAccountStubbed], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [appsGetSubscriptionPlanForAccountStubbed], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun appsGetSubscriptionPlanForAccountStubbedWithRawResponse(
         clientConfig: ClientConfig,
         accountId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MarketplacePurchase> {
         return SdkClient.request<MarketplacePurchase>(
             SdkClient.RequestSpec(
@@ -283,7 +325,7 @@ internal object AppsGetSubscriptionPlanForAccountStubbedOperation {
                 config = clientConfig,
                 operationId = "appsGetSubscriptionPlanForAccountStubbed",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java),
             )
         )
     }
@@ -291,59 +333,66 @@ internal object AppsGetSubscriptionPlanForAccountStubbedOperation {
 
 internal object AppsListPlansStubbedOperation {
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-     * endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
-     * endpoint.
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT
+     * to access this endpoint. OAuth apps must use basic authentication with their client ID and
+     * client secret to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListPlansStubbed(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplaceListingPlan> {
         return appsListPlansStubbedWithRawResponse(clientConfig, perPage, page, options).data
     }
 
-    /** [appsListPlansStubbed], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [appsListPlansStubbed], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun appsListPlansStubbedWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplaceListingPlan>> {
         return SdkClient.request<List<MarketplaceListingPlan>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/marketplace_listing/stubbed/plans",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListPlansStubbed",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-     * endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
-     * endpoint.
+     * Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT
+     * to access this endpoint. OAuth apps must use basic authentication with their client ID and
+     * client secret to access this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListPlansStubbedPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplaceListingPlan> =
         sdkItems(appsListPlansStubbedPages(clientConfig, perPage, page, options))
 
@@ -352,32 +401,34 @@ internal object AppsListPlansStubbedOperation {
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListPlansStubbed(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MarketplaceListingPlan>, MarketplaceListingPlan>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = appsListPlansStubbed(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsListAccountsForPlanStubbedOperation {
     /**
-     * Returns repository and organization accounts associated with the specified plan, including free plans. For
-     * per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-     * purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-     * will also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must
-     * use basic authentication with their client…
+     * Returns repository and organization accounts associated with the specified plan, including
+     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+     * authentication with their client…
      *
      * @param planId The unique identifier of the plan.
      * @param sort The property to sort the results by.
-     * @param direction To return the oldest accounts first, set to `asc`. Ignored
-     *   without the `sort` parameter.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction To return the oldest accounts first, set to `asc`. Ignored without the
+     *   `sort` parameter.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListAccountsForPlanStubbed(
         clientConfig: ClientConfig,
@@ -386,22 +437,23 @@ internal object AppsListAccountsForPlanStubbedOperation {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MarketplacePurchase> {
         return appsListAccountsForPlanStubbedWithRawResponse(
-            clientConfig,
-            planId,
-            sort,
-            direction,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListAccountsForPlanStubbed], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsListAccountsForPlanStubbed], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun appsListAccountsForPlanStubbedWithRawResponse(
         clientConfig: ClientConfig,
@@ -410,7 +462,7 @@ internal object AppsListAccountsForPlanStubbedOperation {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MarketplacePurchase>> {
         return SdkClient.request<List<MarketplacePurchase>>(
             SdkClient.RequestSpec(
@@ -418,34 +470,36 @@ internal object AppsListAccountsForPlanStubbedOperation {
                 "/marketplace_listing/stubbed/plans" +
                     "/${SdkClient.encodePathSegment(planId, name = "plan_id")}/accounts",
                 config = clientConfig,
-                query = mapOf(
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListAccountsForPlanStubbed",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Returns repository and organization accounts associated with the specified plan, including free plans. For
-     * per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-     * purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-     * will also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must
-     * use basic authentication with their client…
+     * Returns repository and organization accounts associated with the specified plan, including
+     * free plans. For per-seat pricing, you see the list of accounts that have purchased the plan,
+     * including the number of seats purchased. When someone submits a plan change that won't be
+     * processed until the end of their billing cycle, you will also see the upcoming pending
+     * change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+     * authentication with their client…
      *
      * @param planId The unique identifier of the plan.
      * @param sort The property to sort the results by.
-     * @param direction To return the oldest accounts first, set to `asc`. Ignored
-     *   without the `sort` parameter.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param direction To return the oldest accounts first, set to `asc`. Ignored without the
+     *   `sort` parameter.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListAccountsForPlanStubbedPaginated(
         clientConfig: ClientConfig,
@@ -454,9 +508,19 @@ internal object AppsListAccountsForPlanStubbedOperation {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MarketplacePurchase> =
-        sdkItems(appsListAccountsForPlanStubbedPages(clientConfig, planId, sort, direction, perPage, page, options))
+        sdkItems(
+            appsListAccountsForPlanStubbedPages(
+                clientConfig,
+                planId,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [appsListAccountsForPlanStubbedPaginated], each with the answer it came in. */
     fun appsListAccountsForPlanStubbedPages(
@@ -466,12 +530,22 @@ internal object AppsListAccountsForPlanStubbedOperation {
         direction: AppsListAccountsForPlanStubbedDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListAccountsForPlanStubbed(clientConfig, planId, sort, direction, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MarketplacePurchase>, MarketplacePurchase>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                appsListAccountsForPlanStubbed(
+                    clientConfig,
+                    planId,
+                    sort,
+                    direction,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

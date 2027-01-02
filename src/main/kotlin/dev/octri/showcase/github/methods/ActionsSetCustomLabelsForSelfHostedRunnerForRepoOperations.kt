@@ -15,17 +15,17 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object ActionsSetCustomLabelsForSelfHostedRunnerForRepoOperation {
     /**
-     * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in a
-     * repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove all previous custom labels and set the new custom labels for a specific self-hosted
+     * runner configured in a repository. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
-     * @param labels The names of the custom labels to set for the runner. You can
-     *   pass an empty array to remove all custom labels.
+     * @param labels The names of the custom labels to set for the runner. You can pass an empty
+     *   array to remove all custom labels.
      */
     suspend fun actionsSetCustomLabelsForSelfHostedRunnerForRepo(
         clientConfig: ClientConfig,
@@ -33,21 +33,22 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsSetCustomLabelsForSelfHostedRunnerForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            labels,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                labels,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetCustomLabelsForSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetCustomLabelsForSelfHostedRunnerForRepo], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetCustomLabelsForSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,7 +56,7 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 0, max = 100))
 
@@ -69,7 +70,11 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForRepoOperation {
                 body = SdkClient.bodyMap("labels" to labels),
                 operationId = "actionsSetCustomLabelsForSelfHostedRunnerForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -77,14 +82,14 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForRepoOperation {
 
 internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoOperation {
     /**
-     * Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining read-only
-     * labels from the runner. Authenticated users must have admin access to the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove all custom labels from a self-hosted runner configured in a repository. Returns the
+     * remaining read-only labels from the runner. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      */
     suspend fun actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
@@ -92,27 +97,28 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoOperation
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabelsReadonly {
         return actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabelsReadonly> {
         return SdkClient.request<ActionsRunnerLabelsReadonly>(
             SdkClient.RequestSpec(
@@ -123,7 +129,7 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoOperation
                 config = clientConfig,
                 operationId = "actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -131,15 +137,15 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepoOperation
 
 internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForRepoOperation {
     /**
-     * Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from the
-     * runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-     * Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Remove a custom label from a self-hosted runner configured in a repository. Returns the
+     * remaining labels from the runner. This endpoint returns a `404 Not Found` status if the
+     * custom label is not present on the runner. Authenticated users must have admin access to the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      * @param name The name of a self-hosted runner's custom label.
      */
@@ -149,21 +155,22 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsRemoveCustomLabelFromSelfHostedRunnerForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            name,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveCustomLabelFromSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsRemoveCustomLabelFromSelfHostedRunnerForRepo], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsRemoveCustomLabelFromSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -171,7 +178,7 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         return SdkClient.request<ActionsRunnerLabels>(
             SdkClient.RequestSpec(
@@ -183,7 +190,11 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForRepoOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveCustomLabelFromSelfHostedRunnerForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

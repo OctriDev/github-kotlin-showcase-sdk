@@ -26,26 +26,26 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsApiInsightsGetRouteStatsByActorOperation {
     /**
-     * Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
-     * conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
-     * periods of unusually high volume, it may take longer to show up.
+     * Get API request count statistics for an actor broken down by route within a specified time
+     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after
+     * making a request. During incidents or periods of unusually high volume, it may take longer to
+     * show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param actorType The type of the actor
      * @param actorId The ID of the actor
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param apiRouteSubstring Providing a substring will filter results where the
-     *   API route contains the substring. This is a case-insensitive search.
+     * @param apiRouteSubstring Providing a substring will filter results where the API route
+     *   contains the substring. This is a case-insensitive search.
      */
     suspend fun apiInsightsGetRouteStatsByActor(
         clientConfig: ClientConfig,
@@ -59,27 +59,28 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsRouteStats {
         return apiInsightsGetRouteStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options
-        ).data
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                apiRouteSubstring,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetRouteStatsByActor], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [apiInsightsGetRouteStatsByActor], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun apiInsightsGetRouteStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -93,7 +94,7 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsRouteStats> {
         return SdkClient.request<ApiInsightsRouteStats>(
             SdkClient.RequestSpec(
@@ -102,42 +103,43 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
                     "/${SdkClient.encodePathSegment(actorType, name = "actor_type")}" +
                     "/${SdkClient.encodePathSegment(actorId, name = "actor_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort),
-                    "api_route_substring" to
-                            SdkClient.queryValue(apiRouteSubstring)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                        "api_route_substring" to SdkClient.queryValue(apiRouteSubstring),
+                    ),
                 operationId = "apiInsightsGetRouteStatsByActor",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
-     * conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
-     * periods of unusually high volume, it may take longer to show up.
+     * Get API request count statistics for an actor broken down by route within a specified time
+     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after
+     * making a request. During incidents or periods of unusually high volume, it may take longer to
+     * show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param actorType The type of the actor
      * @param actorId The ID of the actor
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param apiRouteSubstring Providing a substring will filter results where the
-     *   API route contains the substring. This is a case-insensitive search.
+     * @param apiRouteSubstring Providing a substring will filter results where the API route
+     *   contains the substring. This is a case-insensitive search.
      */
     fun apiInsightsGetRouteStatsByActorPaginated(
         clientConfig: ClientConfig,
@@ -151,7 +153,7 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsRouteStatsItem> =
         sdkItems(
             apiInsightsGetRouteStatsByActorPages(
@@ -166,7 +168,7 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
                 direction,
                 sort,
                 apiRouteSubstring,
-                options
+                options,
             )
         )
 
@@ -183,49 +185,51 @@ internal object OrgsApiInsightsGetRouteStatsByActorOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetRouteStatsByActorSort>? = null,
         apiRouteSubstring: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiInsightsRouteStats, ApiInsightsRouteStatsItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = apiInsightsGetRouteStatsByActor(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            count,
-            perPage,
-            direction,
-            sort,
-            apiRouteSubstring,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiInsightsRouteStats, ApiInsightsRouteStatsItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                apiInsightsGetRouteStatsByActor(
+                    clientConfig,
+                    org,
+                    actorType,
+                    actorId,
+                    minTimestamp,
+                    maxTimestamp,
+                    count,
+                    perPage,
+                    direction,
+                    sort,
+                    apiRouteSubstring,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsApiInsightsGetSubjectStatsOperation {
     /**
-     * Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
-     * users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
-     * request. During incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request statistics for all subjects within an organization within a specified time
+     * frame. Subjects can be users or GitHub Apps. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param subjectNameSubstring Providing a substring will filter results where
-     *   the subject name contains the substring. This is a case-insensitive search.
+     * @param subjectNameSubstring Providing a substring will filter results where the subject name
+     *   contains the substring. This is a case-insensitive search.
      */
     suspend fun apiInsightsGetSubjectStats(
         clientConfig: ClientConfig,
@@ -237,24 +241,26 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSubjectStats {
         return apiInsightsGetSubjectStatsWithRawResponse(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options
-        ).data
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                subjectNameSubstring,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetSubjectStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [apiInsightsGetSubjectStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetSubjectStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -266,7 +272,7 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSubjectStats> {
         return SdkClient.request<ApiInsightsSubjectStats>(
             SdkClient.RequestSpec(
@@ -274,40 +280,41 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api" +
                     "/subject-stats",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort),
-                    "subject_name_substring" to
-                            SdkClient.queryValue(subjectNameSubstring)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                        "subject_name_substring" to SdkClient.queryValue(subjectNameSubstring),
+                    ),
                 operationId = "apiInsightsGetSubjectStats",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Get API request statistics for all subjects within an organization within a specified time frame. Subjects can be
-     * users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
-     * request. During incidents or periods of unusually high volume, it may take longer to show up.
+     * Get API request statistics for all subjects within an organization within a specified time
+     * frame. Subjects can be users or GitHub Apps. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param subjectNameSubstring Providing a substring will filter results where
-     *   the subject name contains the substring. This is a case-insensitive search.
+     * @param subjectNameSubstring Providing a substring will filter results where the subject name
+     *   contains the substring. This is a case-insensitive search.
      */
     fun apiInsightsGetSubjectStatsPaginated(
         clientConfig: ClientConfig,
@@ -319,7 +326,7 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsSubjectStatsItem> =
         sdkItems(
             apiInsightsGetSubjectStatsPages(
@@ -332,7 +339,7 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
                 direction,
                 sort,
                 subjectNameSubstring,
-                options
+                options,
             )
         )
 
@@ -347,59 +354,69 @@ internal object OrgsApiInsightsGetSubjectStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         subjectNameSubstring: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiInsightsSubjectStats, ApiInsightsSubjectStatsItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = apiInsightsGetSubjectStats(
-            clientConfig,
-            org,
-            minTimestamp,
-            maxTimestamp,
-            count,
-            perPage,
-            direction,
-            sort,
-            subjectNameSubstring,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiInsightsSubjectStats, ApiInsightsSubjectStatsItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                apiInsightsGetSubjectStats(
+                    clientConfig,
+                    org,
+                    minTimestamp,
+                    maxTimestamp,
+                    count,
+                    perPage,
+                    direction,
+                    sort,
+                    subjectNameSubstring,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsApiInsightsGetSummaryStatsOperation {
     /**
-     * Get overall statistics of API requests made within an organization by all users and apps within a specified time
-     * frame. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request. During
-     * incidents or periods of unusually high volume, it may take longer to show up.
+     * Get overall statistics of API requests made within an organization by all users and apps
+     * within a specified time frame. Under normal conditions, you can expect API data to appear
+     * within 4–6 hours after making a request. During incidents or periods of unusually high
+     * volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetSummaryStats(
         clientConfig: ClientConfig,
         org: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats {
-        return apiInsightsGetSummaryStatsWithRawResponse(clientConfig, org, minTimestamp, maxTimestamp, options).data
+        return apiInsightsGetSummaryStatsWithRawResponse(
+                clientConfig,
+                org,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetSummaryStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [apiInsightsGetSummaryStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetSummaryStatsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> {
         return SdkClient.request<ApiInsightsSummaryStats>(
             SdkClient.RequestSpec(
@@ -407,12 +424,13 @@ internal object OrgsApiInsightsGetSummaryStatsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api" +
                     "/summary-stats",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp)
-                ),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetSummaryStats",
-                options = options
+                options = options,
             )
         )
     }
@@ -420,17 +438,16 @@ internal object OrgsApiInsightsGetSummaryStatsOperation {
 
 internal object OrgsApiInsightsGetSummaryStatsByUserOperation {
     /**
-     * Get overall statistics of API requests within the organization for a user. Under normal conditions, you can
-     * expect API data to appear within 4–6 hours after making a request. During incidents or periods of unusually high
-     * volume, it may take longer to show up.
+     * Get overall statistics of API requests within the organization for a user. Under normal
+     * conditions, you can expect API data to appear within 4–6 hours after making a request. During
+     * incidents or periods of unusually high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param userId The ID of the user to query for stats
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetSummaryStatsByUser(
         clientConfig: ClientConfig,
@@ -438,21 +455,22 @@ internal object OrgsApiInsightsGetSummaryStatsByUserOperation {
         userId: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats {
         return apiInsightsGetSummaryStatsByUserWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            options
-        ).data
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetSummaryStatsByUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [apiInsightsGetSummaryStatsByUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun apiInsightsGetSummaryStatsByUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -460,7 +478,7 @@ internal object OrgsApiInsightsGetSummaryStatsByUserOperation {
         userId: String,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> {
         return SdkClient.request<ApiInsightsSummaryStats>(
             SdkClient.RequestSpec(
@@ -468,12 +486,13 @@ internal object OrgsApiInsightsGetSummaryStatsByUserOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api" +
                     "/summary-stats/users/${SdkClient.encodePathSegment(userId, name = "user_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp)
-                ),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetSummaryStatsByUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -481,19 +500,18 @@ internal object OrgsApiInsightsGetSummaryStatsByUserOperation {
 
 internal object OrgsApiInsightsGetSummaryStatsByActorOperation {
     /**
-     * Get overall statistics of API requests within the organization made by a specific actor. Actors can be GitHub App
-     * installations, OAuth apps or other tokens on behalf of a user. Under normal conditions, you can expect API data
-     * to appear within 4–6 hours after making a request. During incidents or periods of unusually high volume, it may
-     * take longer to show up.
+     * Get overall statistics of API requests within the organization made by a specific actor.
+     * Actors can be GitHub App installations, OAuth apps or other tokens on behalf of a user. Under
+     * normal conditions, you can expect API data to appear within 4–6 hours after making a request.
+     * During incidents or periods of unusually high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param actorType The type of the actor
      * @param actorId The ID of the actor
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetSummaryStatsByActor(
         clientConfig: ClientConfig,
@@ -502,22 +520,23 @@ internal object OrgsApiInsightsGetSummaryStatsByActorOperation {
         actorId: Long,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsSummaryStats {
         return apiInsightsGetSummaryStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            maxTimestamp,
-            options
-        ).data
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetSummaryStatsByActor], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [apiInsightsGetSummaryStatsByActor], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun apiInsightsGetSummaryStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -526,7 +545,7 @@ internal object OrgsApiInsightsGetSummaryStatsByActorOperation {
         actorId: Long,
         minTimestamp: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsSummaryStats> {
         return SdkClient.request<ApiInsightsSummaryStats>(
             SdkClient.RequestSpec(
@@ -535,12 +554,13 @@ internal object OrgsApiInsightsGetSummaryStatsByActorOperation {
                     "/summary-stats/${SdkClient.encodePathSegment(actorType, name = "actor_type")}" +
                     "/${SdkClient.encodePathSegment(actorId, name = "actor_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp)
-                ),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetSummaryStatsByActor",
-                options = options
+                options = options,
             )
         )
     }
@@ -548,18 +568,18 @@ internal object OrgsApiInsightsGetSummaryStatsByActorOperation {
 
 internal object OrgsApiInsightsGetTimeStatsOperation {
     /**
-     * Get the number of API requests and rate-limited requests made within an organization over a specified time
-     * period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request.
-     * During incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization over a
+     * specified time period. Under normal conditions, you can expect API data to appear within 4–6
+     * hours after making a request. During incidents or periods of unusually high volume, it may
+     * take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param timestampIncrement The increment of time used to breakdown the query
-     *   results (5m, 10m, 1h, etc.)
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param timestampIncrement The increment of time used to breakdown the query results (5m, 10m,
+     *   1h, etc.)
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetTimeStats(
         clientConfig: ClientConfig,
@@ -567,20 +587,22 @@ internal object OrgsApiInsightsGetTimeStatsOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats {
         return apiInsightsGetTimeStatsWithRawResponse(
-            clientConfig,
-            org,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options
-        ).data
+                clientConfig,
+                org,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetTimeStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [apiInsightsGetTimeStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetTimeStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -588,18 +610,21 @@ internal object OrgsApiInsightsGetTimeStatsOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> {
         return SdkClient.request<ApiInsightsTimeStats>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api/time-stats",
                 config = clientConfig,
-                query = mapOf("min_timestamp" to SdkClient.queryValue(minTimestamp), "timestamp_increment" to
-                        SdkClient.queryValue(timestampIncrement),
-                        "max_timestamp" to SdkClient.queryValue(maxTimestamp)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "timestamp_increment" to SdkClient.queryValue(timestampIncrement),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetTimeStats",
-                options = options
+                options = options,
             )
         )
     }
@@ -607,19 +632,19 @@ internal object OrgsApiInsightsGetTimeStatsOperation {
 
 internal object OrgsApiInsightsGetTimeStatsByUserOperation {
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific user over a
-     * specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
-     * request. During incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific user over a specified time period. Under normal conditions, you can expect API data
+     * to appear within 4–6 hours after making a request. During incidents or periods of unusually
+     * high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param userId The ID of the user to query for stats
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param timestampIncrement The increment of time used to breakdown the query
-     *   results (5m, 10m, 1h, etc.)
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param timestampIncrement The increment of time used to breakdown the query results (5m, 10m,
+     *   1h, etc.)
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetTimeStatsByUser(
         clientConfig: ClientConfig,
@@ -628,22 +653,23 @@ internal object OrgsApiInsightsGetTimeStatsByUserOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats {
         return apiInsightsGetTimeStatsByUserWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options
-        ).data
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetTimeStatsByUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [apiInsightsGetTimeStatsByUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetTimeStatsByUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -652,7 +678,7 @@ internal object OrgsApiInsightsGetTimeStatsByUserOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> {
         return SdkClient.request<ApiInsightsTimeStats>(
             SdkClient.RequestSpec(
@@ -660,11 +686,14 @@ internal object OrgsApiInsightsGetTimeStatsByUserOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api/time-stats" +
                     "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}",
                 config = clientConfig,
-                query = mapOf("min_timestamp" to SdkClient.queryValue(minTimestamp), "timestamp_increment" to
-                        SdkClient.queryValue(timestampIncrement),
-                        "max_timestamp" to SdkClient.queryValue(maxTimestamp)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "timestamp_increment" to SdkClient.queryValue(timestampIncrement),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetTimeStatsByUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -672,20 +701,20 @@ internal object OrgsApiInsightsGetTimeStatsByUserOperation {
 
 internal object OrgsApiInsightsGetTimeStatsByActorOperation {
     /**
-     * Get the number of API requests and rate-limited requests made within an organization by a specific actor within a
-     * specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a
-     * request. During incidents or periods of unusually high volume, it may take longer to show up.
+     * Get the number of API requests and rate-limited requests made within an organization by a
+     * specific actor within a specified time period. Under normal conditions, you can expect API
+     * data to appear within 4–6 hours after making a request. During incidents or periods of
+     * unusually high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param actorType The type of the actor
      * @param actorId The ID of the actor
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param timestampIncrement The increment of time used to breakdown the query
-     *   results (5m, 10m, 1h, etc.)
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param timestampIncrement The increment of time used to breakdown the query results (5m, 10m,
+     *   1h, etc.)
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     suspend fun apiInsightsGetTimeStatsByActor(
         clientConfig: ClientConfig,
@@ -695,23 +724,24 @@ internal object OrgsApiInsightsGetTimeStatsByActorOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsTimeStats {
         return apiInsightsGetTimeStatsByActorWithRawResponse(
-            clientConfig,
-            org,
-            actorType,
-            actorId,
-            minTimestamp,
-            timestampIncrement,
-            maxTimestamp,
-            options
-        ).data
+                clientConfig,
+                org,
+                actorType,
+                actorId,
+                minTimestamp,
+                timestampIncrement,
+                maxTimestamp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetTimeStatsByActor], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [apiInsightsGetTimeStatsByActor], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetTimeStatsByActorWithRawResponse(
         clientConfig: ClientConfig,
@@ -721,7 +751,7 @@ internal object OrgsApiInsightsGetTimeStatsByActorOperation {
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsTimeStats> {
         return SdkClient.request<ApiInsightsTimeStats>(
             SdkClient.RequestSpec(
@@ -730,11 +760,14 @@ internal object OrgsApiInsightsGetTimeStatsByActorOperation {
                     "/${SdkClient.encodePathSegment(actorType, name = "actor_type")}" +
                     "/${SdkClient.encodePathSegment(actorId, name = "actor_id")}",
                 config = clientConfig,
-                query = mapOf("min_timestamp" to SdkClient.queryValue(minTimestamp), "timestamp_increment" to
-                        SdkClient.queryValue(timestampIncrement),
-                        "max_timestamp" to SdkClient.queryValue(maxTimestamp)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "timestamp_increment" to SdkClient.queryValue(timestampIncrement),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                    ),
                 operationId = "apiInsightsGetTimeStatsByActor",
-                options = options
+                options = options,
             )
         )
     }
@@ -742,25 +775,24 @@ internal object OrgsApiInsightsGetTimeStatsByActorOperation {
 
 internal object OrgsApiInsightsGetUserStatsOperation {
     /**
-     * Get API usage statistics within an organization for a user broken down by the type of access. Under normal
-     * conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
-     * periods of unusually high volume, it may take longer to show up.
+     * Get API usage statistics within an organization for a user broken down by the type of access.
+     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a
+     * request. During incidents or periods of unusually high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param userId The ID of the user to query for stats
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param actorNameSubstring Providing a substring will filter results where the
-     *   actor name contains the substring. This is a case-insensitive search.
+     * @param actorNameSubstring Providing a substring will filter results where the actor name
+     *   contains the substring. This is a case-insensitive search.
      */
     suspend fun apiInsightsGetUserStats(
         clientConfig: ClientConfig,
@@ -773,25 +805,27 @@ internal object OrgsApiInsightsGetUserStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ApiInsightsUserStats {
         return apiInsightsGetUserStatsWithRawResponse(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            page,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options
-        ).data
+                clientConfig,
+                org,
+                userId,
+                minTimestamp,
+                maxTimestamp,
+                page,
+                perPage,
+                direction,
+                sort,
+                actorNameSubstring,
+                options,
+            )
+            .data
     }
 
     /**
-     * [apiInsightsGetUserStats], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [apiInsightsGetUserStats], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun apiInsightsGetUserStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -804,7 +838,7 @@ internal object OrgsApiInsightsGetUserStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ApiInsightsUserStats> {
         return SdkClient.request<ApiInsightsUserStats>(
             SdkClient.RequestSpec(
@@ -812,41 +846,41 @@ internal object OrgsApiInsightsGetUserStatsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/insights/api/user-stats" +
                     "/${SdkClient.encodePathSegment(userId, name = "user_id")}",
                 config = clientConfig,
-                query = mapOf(
-                    "min_timestamp" to SdkClient.queryValue(minTimestamp),
-                    "max_timestamp" to SdkClient.queryValue(maxTimestamp),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort),
-                    "actor_name_substring" to
-                            SdkClient.queryValue(actorNameSubstring)),
+                query =
+                    mapOf(
+                        "min_timestamp" to SdkClient.queryValue(minTimestamp),
+                        "max_timestamp" to SdkClient.queryValue(maxTimestamp),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                        "actor_name_substring" to SdkClient.queryValue(actorNameSubstring),
+                    ),
                 operationId = "apiInsightsGetUserStats",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Get API usage statistics within an organization for a user broken down by the type of access. Under normal
-     * conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
-     * periods of unusually high volume, it may take longer to show up.
+     * Get API usage statistics within an organization for a user broken down by the type of access.
+     * Under normal conditions, you can expect API data to appear within 4–6 hours after making a
+     * request. During incidents or periods of unusually high volume, it may take longer to show up.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param userId The ID of the user to query for stats
-     * @param minTimestamp The minimum timestamp to query for stats. This is a
-     *   timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the
-     *   time 30 days ago. This is a timestamp in ISO 8601 format:
-     *   `YYYY-MM-DDTHH:MM:SSZ`.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param minTimestamp The minimum timestamp to query for stats. This is a timestamp in ISO 8601
+     *   format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param maxTimestamp The maximum timestamp to query for stats. Defaults to the time 30 days
+     *   ago. This is a timestamp in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param sort The property to sort the results by.
-     * @param actorNameSubstring Providing a substring will filter results where the
-     *   actor name contains the substring. This is a case-insensitive search.
+     * @param actorNameSubstring Providing a substring will filter results where the actor name
+     *   contains the substring. This is a case-insensitive search.
      */
     fun apiInsightsGetUserStatsPaginated(
         clientConfig: ClientConfig,
@@ -859,7 +893,7 @@ internal object OrgsApiInsightsGetUserStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ApiInsightsUserStatsItem> =
         sdkItems(
             apiInsightsGetUserStatsPages(
@@ -873,7 +907,7 @@ internal object OrgsApiInsightsGetUserStatsOperation {
                 direction,
                 sort,
                 actorNameSubstring,
-                options
+                options,
             )
         )
 
@@ -889,24 +923,26 @@ internal object OrgsApiInsightsGetUserStatsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: List<ApiInsightsGetSubjectStatsSort>? = null,
         actorNameSubstring: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ApiInsightsUserStats, ApiInsightsUserStatsItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = apiInsightsGetUserStats(
-            clientConfig,
-            org,
-            userId,
-            minTimestamp,
-            maxTimestamp,
-            count,
-            perPage,
-            direction,
-            sort,
-            actorNameSubstring,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ApiInsightsUserStats, ApiInsightsUserStatsItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                apiInsightsGetUserStats(
+                    clientConfig,
+                    org,
+                    userId,
+                    minTimestamp,
+                    maxTimestamp,
+                    count,
+                    perPage,
+                    direction,
+                    sort,
+                    actorNameSubstring,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

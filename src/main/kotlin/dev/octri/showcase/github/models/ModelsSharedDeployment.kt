@@ -18,34 +18,22 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A request for a specific ref(branch,sha,tag) to be deployed
- */
+/** A request for a specific ref(branch,sha,tag) to be deployed */
 data class Deployment(
     val url: String,
-    /**
-     * Unique identifier of the deployment
-     */
+    /** Unique identifier of the deployment */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val sha: String,
-    /**
-     * The ref to deploy. This can be a branch, tag, or sha.
-     */
+    /** The ref to deploy. This can be a branch, tag, or sha. */
     val ref: String,
-    /**
-     * Parameter to specify a task to execute
-     */
+    /** Parameter to specify a task to execute */
     val task: String,
     val payload: DeploymentPayload,
-    /**
-     * Name for the target deployment environment.
-     */
+    /** Name for the target deployment environment. */
     val environment: String,
     @get:JsonInclude val description: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val creator: NullableSimpleUser?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
@@ -53,19 +41,22 @@ data class Deployment(
     @JsonProperty("repository_url") val repositoryUrl: String,
     @JsonProperty("original_environment") val originalEnvironment: String? = null,
     /**
-     * Specifies if the given environment is will no longer exist at some point in the future. Default: false.
+     * Specifies if the given environment is will no longer exist at some point in the future.
+     * Default: false.
      */
     @JsonProperty("transient_environment") val transientEnvironment: Boolean? = null,
     /**
-     * Specifies if the given environment is one that end-users directly interact with. Default: false.
+     * Specifies if the given environment is one that end-users directly interact with. Default:
+     * false.
      */
     @JsonProperty("production_environment") val productionEnvironment: Boolean? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = DeploymentPayload.Deserializer::class)
@@ -79,22 +70,33 @@ sealed interface DeploymentPayload {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, DeploymentPayload::class.java, "no DeploymentPayload branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DeploymentPayload::class.java,
+                        "no DeploymentPayload branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : DeploymentPayload
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : DeploymentPayload
 
     companion object {
         fun of(value: Map<String, Any>): DeploymentPayload = MapValue(value)
+
         fun of(value: String): DeploymentPayload = StringValue(value)
     }
 }

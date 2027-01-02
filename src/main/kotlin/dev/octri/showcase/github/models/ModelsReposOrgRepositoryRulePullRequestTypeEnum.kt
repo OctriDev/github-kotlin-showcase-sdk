@@ -19,26 +19,27 @@ enum class RepositoryRulePullRequestTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RepositoryRuleRequiredDeploymentsParameters(
-    /**
-     * The environments that must be successfully deployed to before branches can be merged.
-     */
-    @JsonProperty("required_deployment_environments") val requiredDeploymentEnvironments: List<String>
+    /** The environments that must be successfully deployed to before branches can be merged. */
+    @JsonProperty("required_deployment_environments")
+    val requiredDeploymentEnvironments: List<String>
 ) : SdkResource()
 
 /**
- * Choose which environments must be successfully deployed to before refs can be pushed into a ref that matches this
- * rule.
+ * Choose which environments must be successfully deployed to before refs can be pushed into a ref
+ * that matches this rule.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleRequiredDeployments(
     val type: RepositoryRuleRequiredDeploymentsTypeEnum,
-    val parameters: RepositoryRuleRequiredDeploymentsParameters? = null
+    val parameters: RepositoryRuleRequiredDeploymentsParameters? = null,
 ) : SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleRequiredDeploymentsTypeEnum(@JsonValue val value: String) {
@@ -49,15 +50,15 @@ enum class RepositoryRuleRequiredDeploymentsTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Prevent merge commits from being pushed to matching refs.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Prevent merge commits from being pushed to matching refs. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleRequiredLinearHistory(
     val type: RepositoryRuleRequiredLinearHistoryTypeEnum
 ) : SdkResource(), RepositoryRule, OrgRules
@@ -70,18 +71,17 @@ enum class RepositoryRuleRequiredLinearHistoryTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Commits pushed to matching refs must have verified signatures.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class RepositoryRuleRequiredSignatures(
-    val type: RepositoryRuleRequiredSignaturesTypeEnum
-) : SdkResource(), RepositoryRule, OrgRules
+/** Commits pushed to matching refs must have verified signatures. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class RepositoryRuleRequiredSignatures(val type: RepositoryRuleRequiredSignaturesTypeEnum) :
+    SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleRequiredSignaturesTypeEnum(@JsonValue val value: String) {
     REQUIRED_SIGNATURES("required_signatures");
@@ -91,36 +91,35 @@ enum class RepositoryRuleRequiredSignaturesTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RepositoryRuleRequiredStatusChecksParameters(
-    /**
-     * Status checks that are required.
-     */
+    /** Status checks that are required. */
     @JsonProperty("required_status_checks")
     val requiredStatusChecks: List<RepositoryRuleParamsStatusCheckConfiguration>,
     /**
-     * Whether pull requests targeting a matching branch must be tested with the latest code. This setting will not take
-     * effect unless at least one status check is enabled.
+     * Whether pull requests targeting a matching branch must be tested with the latest code. This
+     * setting will not take effect unless at least one status check is enabled.
      */
-    @JsonProperty("strict_required_status_checks_policy") val strictRequiredStatusChecksPolicy: Boolean,
-    /**
-     * Allow repositories and branches to be created if a check would otherwise prohibit it.
-     */
-    @JsonProperty("do_not_enforce_on_create") val doNotEnforceOnCreate: Boolean? = null
+    @JsonProperty("strict_required_status_checks_policy")
+    val strictRequiredStatusChecksPolicy: Boolean,
+    /** Allow repositories and branches to be created if a check would otherwise prohibit it. */
+    @JsonProperty("do_not_enforce_on_create") val doNotEnforceOnCreate: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to another
- * ref where the checks pass.
+ * Choose which status checks must pass before the ref is updated. When enabled, commits must first
+ * be pushed to another ref where the checks pass.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleRequiredStatusChecks(
     val type: RepositoryRuleRequiredStatusChecksTypeEnum,
-    val parameters: RepositoryRuleRequiredStatusChecksParameters? = null
+    val parameters: RepositoryRuleRequiredStatusChecksParameters? = null,
 ) : SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleRequiredStatusChecksTypeEnum(@JsonValue val value: String) {
@@ -131,60 +130,53 @@ enum class RepositoryRuleRequiredStatusChecksTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RepositoryRuleTagNamePatternParameters(
-    /**
-     * The operator to use for matching.
-     */
+    /** The operator to use for matching. */
     val operator: RepositoryRuleTagNamePatternParametersOperatorEnum,
-    /**
-     * The pattern to match with.
-     */
+    /** The pattern to match with. */
     val pattern: String,
-    /**
-     * How this rule appears when configuring it.
-     */
+    /** How this rule appears when configuring it. */
     val name: String? = null,
-    /**
-     * If true, the rule will fail if the pattern matches.
-     */
-    val negate: Boolean? = null
+    /** If true, the rule will fail if the pattern matches. */
+    val negate: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The operator to use for matching.
- */
-class RepositoryRuleTagNamePatternParametersOperatorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The operator to use for matching. */
+class RepositoryRuleTagNamePatternParametersOperatorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RepositoryRuleTagNamePatternParametersOperatorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val STARTS_WITH = RepositoryRuleTagNamePatternParametersOperatorEnum("starts_with")
+        @JvmField
+        val STARTS_WITH = RepositoryRuleTagNamePatternParametersOperatorEnum("starts_with")
         @JvmField val ENDS_WITH = RepositoryRuleTagNamePatternParametersOperatorEnum("ends_with")
         @JvmField val CONTAINS = RepositoryRuleTagNamePatternParametersOperatorEnum("contains")
         @JvmField val REGEX = RepositoryRuleTagNamePatternParametersOperatorEnum("regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRuleTagNamePatternParametersOperatorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRuleTagNamePatternParametersOperatorEnum(value)
     }
 }
 
-/**
- * Parameters to be used for the tag_name_pattern rule
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters to be used for the tag_name_pattern rule */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleTagNamePattern(
     val type: RepositoryRuleTagNamePatternTypeEnum,
-    val parameters: RepositoryRuleTagNamePatternParameters? = null
+    val parameters: RepositoryRuleTagNamePatternParameters? = null,
 ) : SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleTagNamePatternTypeEnum(@JsonValue val value: String) {
@@ -195,25 +187,23 @@ enum class RepositoryRuleTagNamePatternTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RepositoryRuleUpdateParameters(
-    /**
-     * Branch can pull changes from its upstream repository
-     */
+    /** Branch can pull changes from its upstream repository */
     @JsonProperty("update_allows_fetch_and_merge") val updateAllowsFetchAndMerge: Boolean
 ) : SdkResource()
 
-/**
- * Only allow users with bypass permission to update matching refs.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Only allow users with bypass permission to update matching refs. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleUpdate(
     val type: RepositoryRuleUpdateTypeEnum,
-    val parameters: RepositoryRuleUpdateParameters? = null
+    val parameters: RepositoryRuleUpdateParameters? = null,
 ) : SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleUpdateTypeEnum(@JsonValue val value: String) {
@@ -224,29 +214,28 @@ enum class RepositoryRuleUpdateTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class RepositoryRuleWorkflowsParameters(
-    /**
-     * Workflows that must pass for this rule to pass.
-     */
+    /** Workflows that must pass for this rule to pass. */
     val workflows: List<RepositoryRuleParamsWorkflowFileReference>,
-    /**
-     * Allow repositories and branches to be created if a check would otherwise prohibit it.
-     */
-    @JsonProperty("do_not_enforce_on_create") val doNotEnforceOnCreate: Boolean? = null
+    /** Allow repositories and branches to be created if a check would otherwise prohibit it. */
+    @JsonProperty("do_not_enforce_on_create") val doNotEnforceOnCreate: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Require all changes made to a targeted branch to pass the specified workflows before they can be merged.
+ * Require all changes made to a targeted branch to pass the specified workflows before they can be
+ * merged.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RepositoryRuleWorkflows(
     val type: RepositoryRuleWorkflowsTypeEnum,
-    val parameters: RepositoryRuleWorkflowsParameters? = null
+    val parameters: RepositoryRuleWorkflowsParameters? = null,
 ) : SdkResource(), RepositoryRule, OrgRules
 
 enum class RepositoryRuleWorkflowsTypeEnum(@JsonValue val value: String) {
@@ -257,7 +246,8 @@ enum class RepositoryRuleWorkflowsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

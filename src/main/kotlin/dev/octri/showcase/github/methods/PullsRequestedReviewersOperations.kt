@@ -15,14 +15,13 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object PullsListRequestedReviewersOperation {
     /**
-     * Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-     * they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews for
-     * a pull request operation.
+     * Gets the users or teams whose review is requested for a pull request. Once a requested
+     * reviewer submits a review, they are no longer considered a requested reviewer. Their review
+     * will instead be returned by the List reviews for a pull request operation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      */
     suspend fun pullsListRequestedReviewers(
@@ -30,21 +29,28 @@ internal object PullsListRequestedReviewersOperation {
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestReviewRequest {
-        return pullsListRequestedReviewersWithRawResponse(clientConfig, owner, repo, pullNumber, options).data
+        return pullsListRequestedReviewersWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsListRequestedReviewers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [pullsListRequestedReviewers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsListRequestedReviewersWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestReviewRequest> {
         return SdkClient.request<PullRequestReviewRequest>(
             SdkClient.RequestSpec(
@@ -55,7 +61,7 @@ internal object PullsListRequestedReviewersOperation {
                     "/requested_reviewers",
                 config = clientConfig,
                 operationId = "pullsListRequestedReviewers",
-                options = options
+                options = options,
             )
         )
     }
@@ -63,14 +69,14 @@ internal object PullsListRequestedReviewersOperation {
 
 internal object PullsRequestReviewersOperation {
     /**
-     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "Rate limits for the API" and "Best practices for using the REST API."
+     * Requests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param reviewers An array of user `login`s that will be requested.
      * @param teamReviewers An array of team `slug`s that will be requested.
@@ -82,20 +88,24 @@ internal object PullsRequestReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return pullsRequestReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
+            .data
     }
 
-    /** [pullsRequestReviewers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsRequestReviewers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun pullsRequestReviewersWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -103,7 +113,7 @@ internal object PullsRequestReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> {
         return SdkClient.request<PullRequestSimple>(
             SdkClient.RequestSpec(
@@ -113,13 +123,15 @@ internal object PullsRequestReviewersOperation {
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}" +
                     "/requested_reviewers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "reviewers" to SdkClient.omitIfNull(reviewers),
-                    "team_reviewers" to SdkClient.omitIfNull(teamReviewers)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "reviewers" to SdkClient.omitIfNull(reviewers),
+                        "team_reviewers" to SdkClient.omitIfNull(teamReviewers),
+                    ),
                 operationId = "pullsRequestReviewers",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
@@ -129,10 +141,9 @@ internal object PullsRemoveRequestedReviewersOperation {
     /**
      * Removes review requests from a pull request for a given set of users and/or teams.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param reviewers An array of user `login`s that will be removed.
      * @param teamReviewers An array of team `slug`s that will be removed.
@@ -144,22 +155,23 @@ internal object PullsRemoveRequestedReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return pullsRemoveRequestedReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsRemoveRequestedReviewers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [pullsRemoveRequestedReviewers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsRemoveRequestedReviewersWithRawResponse(
         clientConfig: ClientConfig,
@@ -168,7 +180,7 @@ internal object PullsRemoveRequestedReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> {
         return SdkClient.request<PullRequestSimple>(
             SdkClient.RequestSpec(
@@ -178,13 +190,14 @@ internal object PullsRemoveRequestedReviewersOperation {
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}" +
                     "/requested_reviewers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "reviewers" to reviewers,
-                    "team_reviewers" to SdkClient.omitIfNull(teamReviewers)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "reviewers" to reviewers,
+                        "team_reviewers" to SdkClient.omitIfNull(teamReviewers),
+                    ),
                 operationId = "pullsRemoveRequestedReviewers",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -192,18 +205,17 @@ internal object PullsRemoveRequestedReviewersOperation {
 
 internal object PullsRerequestReviewersOperation {
     /**
-     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
-     * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-     * information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint
+     * triggers notifications. Creating content too quickly using this endpoint may result in
+     * secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+     * practices for using the REST API."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param reviewers An array of user `login`s whose reviews will be rerequested.
-     * @param teamReviewers An array of team `slug`s whose reviews will be
-     *   rerequested.
+     * @param teamReviewers An array of team `slug`s whose reviews will be rerequested.
      */
     suspend fun pullsRerequestReviewers(
         clientConfig: ClientConfig,
@@ -212,21 +224,23 @@ internal object PullsRerequestReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestSimple {
         return pullsRerequestReviewersWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            reviewers,
-            teamReviewers,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                reviewers,
+                teamReviewers,
+                options,
+            )
+            .data
     }
 
     /**
-     * [pullsRerequestReviewers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pullsRerequestReviewers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun pullsRerequestReviewersWithRawResponse(
         clientConfig: ClientConfig,
@@ -235,7 +249,7 @@ internal object PullsRerequestReviewersOperation {
         pullNumber: Long,
         reviewers: List<String>? = null,
         teamReviewers: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestSimple> {
         return SdkClient.request<PullRequestSimple>(
             SdkClient.RequestSpec(
@@ -245,13 +259,14 @@ internal object PullsRerequestReviewersOperation {
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}" +
                     "/requested_reviewers/rerequest",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "reviewers" to SdkClient.omitIfNull(reviewers),
-                    "team_reviewers" to SdkClient.omitIfNull(teamReviewers)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "reviewers" to SdkClient.omitIfNull(reviewers),
+                        "team_reviewers" to SdkClient.omitIfNull(teamReviewers),
+                    ),
                 operationId = "pullsRerequestReviewers",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java),
             )
         )
     }

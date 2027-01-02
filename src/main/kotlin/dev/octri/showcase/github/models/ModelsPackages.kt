@@ -15,7 +15,7 @@ data class NullableMinimalRepositoryPermissions(
     val maintain: Boolean? = null,
     val push: Boolean? = null,
     val triage: Boolean? = null,
-    val pull: Boolean? = null
+    val pull: Boolean? = null,
 ) : SdkResource()
 
 data class NullableMinimalRepositoryLicense(
@@ -23,20 +23,16 @@ data class NullableMinimalRepositoryLicense(
     val name: String? = null,
     @JsonProperty("spdx_id") val spdxId: String? = null,
     val url: String? = null,
-    @JsonProperty("node_id") val nodeId: String? = null
+    @JsonProperty("node_id") val nodeId: String? = null,
 ) : SdkResource()
 
-/**
- * Minimal Repository
- */
+/** Minimal Repository */
 class NullableMinimalRepository(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val name: String,
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: SimpleUser,
     val private: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -90,8 +86,8 @@ class NullableMinimalRepository(
     @JsonProperty("stargazers_count") val stargazersCount: Long? = null,
     @JsonProperty("watchers_count") val watchersCount: Long? = null,
     /**
-     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the
-     * size is 0.
+     * The size of the repository, in kilobytes. Size is calculated hourly. When a repository is
+     * initially created, the size is 0.
      */
     val size: Long? = null,
     @JsonProperty("default_branch") val defaultBranch: String? = null,
@@ -105,9 +101,7 @@ class NullableMinimalRepository(
     @JsonProperty("has_downloads") val hasDownloads: Boolean? = null,
     @JsonProperty("has_discussions") val hasDiscussions: Boolean? = null,
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: NullableMinimalRepositoryPullRequestCreationPolicyEnum? = null,
     val archived: Boolean? = null,
@@ -122,9 +116,7 @@ class NullableMinimalRepository(
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
     @JsonProperty("subscribers_count") val subscribersCount: Long? = null,
     @JsonProperty("network_count") val networkCount: Long? = null,
-    /**
-     * Code Of Conduct
-     */
+    /** Code Of Conduct */
     @JsonProperty("code_of_conduct") val codeOfConduct: CodeOfConduct? = null,
     val license: NullableMinimalRepositoryLicense? = null,
     val forks: Long? = null,
@@ -134,70 +126,61 @@ class NullableMinimalRepository(
     @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
     @JsonProperty("security_and_analysis") val securityAndAnalysis: SecurityAndAnalysis? = null,
     /**
-     * The custom properties that were defined for the repository. The keys are the custom property names, and the
-     * values are the corresponding custom property values.
+     * The custom properties that were defined for the repository. The keys are the custom property
+     * names, and the values are the corresponding custom property values.
      */
-    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null
+    @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class NullableMinimalRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class NullableMinimalRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableMinimalRepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = NullableMinimalRepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = NullableMinimalRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            NullableMinimalRepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableMinimalRepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableMinimalRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
-/**
- * A software package
- */
+/** A software package */
 data class Package(
-    /**
-     * Unique identifier of the package.
-     */
+    /** Unique identifier of the package. */
     val id: Long,
-    /**
-     * The name of the package.
-     */
+    /** The name of the package. */
     val name: String,
     @JsonProperty("package_type") val packageType: PackagePackageTypeEnum,
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * The number of versions of the package.
-     */
+    /** The number of versions of the package. */
     @JsonProperty("version_count") val versionCount: Long,
     val visibility: PackageVisibilityEnum,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val owner: NullableSimpleUser? = null,
-    /**
-     * Minimal Repository
-     */
-    val repository: NullableMinimalRepository? = null
+    /** Minimal Repository */
+    val repository: NullableMinimalRepository? = null,
 ) : SdkResource()
 
-class PackagePackageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PackagePackageTypeEnum && value == other.value
+class PackagePackageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PackagePackageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -210,15 +193,17 @@ class PackagePackageTypeEnum private constructor(
         @JvmField val CONTAINER = PackagePackageTypeEnum("container")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PackagePackageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PackagePackageTypeEnum(value)
     }
 }
 
-class PackageVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PackageVisibilityEnum && value == other.value
+class PackageVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PackageVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -227,29 +212,27 @@ class PackageVisibilityEnum private constructor(
         @JvmField val PUBLIC = PackageVisibilityEnum("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PackageVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PackageVisibilityEnum(value)
     }
 }
 
-data class PackageVersionMetadataContainer(
-    val tags: List<String>
-) : SdkResource()
+data class PackageVersionMetadataContainer(val tags: List<String>) : SdkResource()
 
-data class PackageVersionMetadataDocker(
-    val tag: List<String>? = null
-) : SdkResource()
+data class PackageVersionMetadataDocker(val tag: List<String>? = null) : SdkResource()
 
 data class PackageVersionMetadata(
     @JsonProperty("package_type") val packageType: PackageVersionMetadataPackageTypeEnum,
     val container: PackageVersionMetadataContainer? = null,
-    val docker: PackageVersionMetadataDocker? = null
+    val docker: PackageVersionMetadataDocker? = null,
 ) : SdkResource()
 
-class PackageVersionMetadataPackageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PackageVersionMetadataPackageTypeEnum && value == other.value
+class PackageVersionMetadataPackageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PackageVersionMetadataPackageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -262,21 +245,16 @@ class PackageVersionMetadataPackageTypeEnum private constructor(
         @JvmField val CONTAINER = PackageVersionMetadataPackageTypeEnum("container")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PackageVersionMetadataPackageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PackageVersionMetadataPackageTypeEnum(value)
     }
 }
 
-/**
- * A version of a software package
- */
+/** A version of a software package */
 data class PackageVersion(
-    /**
-     * Unique identifier of the package version.
-     */
+    /** Unique identifier of the package version. */
     val id: Long,
-    /**
-     * The name of the package version.
-     */
+    /** The name of the package version. */
     val name: String,
     val url: String,
     @JsonProperty("package_html_url") val packageHtmlUrl: String,
@@ -286,5 +264,5 @@ data class PackageVersion(
     val license: String? = null,
     val description: String? = null,
     @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
-    val metadata: PackageVersionMetadata? = null
+    val metadata: PackageVersionMetadata? = null,
 ) : SdkResource()

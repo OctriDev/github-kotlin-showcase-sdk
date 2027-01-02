@@ -13,25 +13,25 @@ import java.time.OffsetDateTime
 data class PullRequestMinimalHeadRepo(
     val id: Long,
     val url: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class PullRequestMinimalHead(
     val ref: String,
     val sha: String,
-    val repo: PullRequestMinimalHeadRepo
+    val repo: PullRequestMinimalHeadRepo,
 ) : SdkResource()
 
 data class PullRequestMinimalBaseRepo(
     val id: Long,
     val url: String,
-    val name: String
+    val name: String,
 ) : SdkResource()
 
 data class PullRequestMinimalBase(
     val ref: String,
     val sha: String,
-    val repo: PullRequestMinimalBaseRepo
+    val repo: PullRequestMinimalBaseRepo,
 ) : SdkResource()
 
 data class PullRequestMinimal(
@@ -39,141 +39,99 @@ data class PullRequestMinimal(
     val number: Long,
     val url: String,
     val head: PullRequestMinimalHead,
-    val base: PullRequestMinimalBase
+    val base: PullRequestMinimalBase,
 ) : SdkResource()
 
-data class PullRequestReviewCommentLinksSelf(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentLinksSelf(val href: String) : SdkResource()
 
-data class PullRequestReviewCommentLinksHtml(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentLinksHtml(val href: String) : SdkResource()
 
-data class PullRequestReviewCommentLinksPullRequest(
-    val href: String
-) : SdkResource()
+data class PullRequestReviewCommentLinksPullRequest(val href: String) : SdkResource()
 
 data class PullRequestReviewCommentLinks(
     val self: PullRequestReviewCommentLinksSelf,
     val html: PullRequestReviewCommentLinksHtml,
-    @JsonProperty("pull_request") val pullRequest: PullRequestReviewCommentLinksPullRequest
+    @JsonProperty("pull_request") val pullRequest: PullRequestReviewCommentLinksPullRequest,
 ) : SdkResource()
 
-/**
- * Pull Request Review Comments are comments on a portion of the Pull Request's diff.
- */
+/** Pull Request Review Comments are comments on a portion of the Pull Request's diff. */
 data class PullRequestReviewComment(
-    /**
-     * URL for the pull request review comment
-     */
+    /** URL for the pull request review comment */
     val url: String,
-    /**
-     * The ID of the pull request review to which the comment belongs.
-     */
+    /** The ID of the pull request review to which the comment belongs. */
     @get:JsonInclude @JsonProperty("pull_request_review_id") val pullRequestReviewId: Long?,
-    /**
-     * The ID of the pull request review comment.
-     */
+    /** The ID of the pull request review comment. */
     val id: Long,
-    /**
-     * The node ID of the pull request review comment.
-     */
+    /** The node ID of the pull request review comment. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The diff of the line that the comment refers to.
-     */
+    /** The diff of the line that the comment refers to. */
     @JsonProperty("diff_hunk") val diffHunk: String,
-    /**
-     * The relative path of the file to which the comment applies.
-     */
+    /** The relative path of the file to which the comment applies. */
     val path: String,
-    /**
-     * The SHA of the commit to which the comment applies.
-     */
+    /** The SHA of the commit to which the comment applies. */
     @JsonProperty("commit_id") val commitId: String,
-    /**
-     * The SHA of the original commit to which the comment applies.
-     */
+    /** The SHA of the original commit to which the comment applies. */
     @JsonProperty("original_commit_id") val originalCommitId: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
-    /**
-     * The text of the comment.
-     */
+    /** The text of the comment. */
     val body: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * HTML URL for the pull request review comment.
-     */
+    /** HTML URL for the pull request review comment. */
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * URL for the pull request that the review comment belongs to.
-     */
+    /** URL for the pull request that the review comment belongs to. */
     @JsonProperty("pull_request_url") val pullRequestUrl: String,
-    /**
-     * How the author is associated with the repository.
-     */
+    /** How the author is associated with the repository. */
     @JsonProperty("author_association") val authorAssociation: AuthorAssociation,
     @JsonProperty("_links") val links: PullRequestReviewCommentLinks,
     /**
-     * The line index in the diff to which the comment applies. This field is closing down; use `line` instead.
+     * The line index in the diff to which the comment applies. This field is closing down; use
+     * `line` instead.
      */
     val position: Long? = null,
     /**
-     * The index of the original line in the diff to which the comment applies. This field is closing down; use
-     * `original_line` instead.
+     * The index of the original line in the diff to which the comment applies. This field is
+     * closing down; use `original_line` instead.
      */
     @JsonProperty("original_position") val originalPosition: Long? = null,
-    /**
-     * The comment ID to reply to.
-     */
+    /** The comment ID to reply to. */
     @JsonProperty("in_reply_to_id") val inReplyToId: Long? = null,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @JsonProperty("start_line") val startLine: Long? = null,
-    /**
-     * The first line of the range for a multi-line comment.
-     */
+    /** The first line of the range for a multi-line comment. */
     @JsonProperty("original_start_line") val originalStartLine: Long? = null,
-    /**
-     * The side of the first line of the range for a multi-line comment.
-     */
+    /** The side of the first line of the range for a multi-line comment. */
     @JsonProperty("start_side") val startSide: PullRequestReviewCommentStartSideEnum? = null,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     val line: Long? = null,
     /**
-     * The line of the blob to which the comment applies. The last line of the range for a multi-line comment
+     * The line of the blob to which the comment applies. The last line of the range for a
+     * multi-line comment
      */
     @JsonProperty("original_line") val originalLine: Long? = null,
     /**
-     * The side of the diff to which the comment applies. The side of the last line of the range for a multi-line
-     * comment
+     * The side of the diff to which the comment applies. The side of the last line of the range for
+     * a multi-line comment
      */
     val side: PullRequestReviewCommentSideEnum? = null,
-    /**
-     * The level at which the comment is targeted, can be a diff line or a file.
-     */
+    /** The level at which the comment is targeted, can be a diff line or a file. */
     @JsonProperty("subject_type") val subjectType: PullRequestReviewCommentSubjectTypeEnum? = null,
     val reactions: ReactionRollup? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
-    @JsonProperty("body_text") val bodyText: String? = null
+    @JsonProperty("body_text") val bodyText: String? = null,
 ) : SdkResource()
 
-/**
- * The side of the first line of the range for a multi-line comment.
- */
-class PullRequestReviewCommentStartSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestReviewCommentStartSideEnum && value == other.value
+/** The side of the first line of the range for a multi-line comment. */
+class PullRequestReviewCommentStartSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestReviewCommentStartSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -182,18 +140,21 @@ class PullRequestReviewCommentStartSideEnum private constructor(
         @JvmField val RIGHT = PullRequestReviewCommentStartSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestReviewCommentStartSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestReviewCommentStartSideEnum(value)
     }
 }
 
 /**
- * The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment
+ * The side of the diff to which the comment applies. The side of the last line of the range for a
+ * multi-line comment
  */
-class PullRequestReviewCommentSideEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestReviewCommentSideEnum && value == other.value
+class PullRequestReviewCommentSideEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestReviewCommentSideEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,18 +163,19 @@ class PullRequestReviewCommentSideEnum private constructor(
         @JvmField val RIGHT = PullRequestReviewCommentSideEnum("RIGHT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestReviewCommentSideEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestReviewCommentSideEnum(value)
     }
 }
 
-/**
- * The level at which the comment is targeted, can be a diff line or a file.
- */
-class PullRequestReviewCommentSubjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PullRequestReviewCommentSubjectTypeEnum && value == other.value
+/** The level at which the comment is targeted, can be a diff line or a file. */
+class PullRequestReviewCommentSubjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PullRequestReviewCommentSubjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -222,40 +184,30 @@ class PullRequestReviewCommentSubjectTypeEnum private constructor(
         @JvmField val FILE = PullRequestReviewCommentSubjectTypeEnum("file")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PullRequestReviewCommentSubjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PullRequestReviewCommentSubjectTypeEnum(value)
     }
 }
 
 data class PullRequestStackBase(
-    /**
-     * The base ref of the stack this pull request belongs to.
-     */
+    /** The base ref of the stack this pull request belongs to. */
     val ref: String,
-    /**
-     * The base SHA of the stack this pull request belongs to.
-     */
-    val sha: String
+    /** The base SHA of the stack this pull request belongs to. */
+    val sha: String,
 ) : SdkResource()
 
-/**
- * The stack information associated with a pull request.
- */
+/** The stack information associated with a pull request. */
 data class PullRequestStack(
     val base: PullRequestStackBase,
-    /**
-     * The total number of pull requests in the stack.
-     */
+    /** The total number of pull requests in the stack. */
     val size: Long? = null,
     /**
-     * The one-based position of this pull request within the stack, where 1 is the bottom of the stack.
+     * The one-based position of this pull request within the stack, where 1 is the bottom of the
+     * stack.
      */
     val position: Long? = null,
-    /**
-     * The ID of the stack that this pull request belongs to.
-     */
+    /** The ID of the stack that this pull request belongs to. */
     val id: Long? = null,
-    /**
-     * The number of the stack that this pull request belongs to.
-     */
-    val number: Long? = null
+    /** The number of the stack that this pull request belongs to. */
+    val number: Long? = null,
 ) : SdkResource()

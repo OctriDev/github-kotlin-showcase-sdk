@@ -12,75 +12,82 @@ import dev.octri.showcase.github.models.MarkdownRenderModeEnum
 object Markdown {
 
     /**
-     * Depending on what is rendered in the Markdown, you may need to provide additional token scopes for labels, such
-     * as `issues:read` or `pull_requests:read`.
+     * Depending on what is rendered in the Markdown, you may need to provide additional token
+     * scopes for labels, such as `issues:read` or `pull_requests:read`.
      *
      * @param text The Markdown text to render in HTML.
      * @param mode The rendering mode.
-     * @param context The repository context to use when creating references in `gfm`
-     *   mode. For example, setting `context` to `octo-org/octo-repo` will change the
-     *   text `#42` into an HTML link to issue 42 in the `octo-org/octo-repo`
-     *   repository.
+     * @param context The repository context to use when creating references in `gfm` mode. For
+     *   example, setting `context` to `octo-org/octo-repo` will change the text `#42` into an HTML
+     *   link to issue 42 in the `octo-org/octo-repo` repository.
      */
     suspend fun markdownRender(
         clientConfig: ClientConfig,
         text: String,
         mode: MarkdownRenderModeEnum? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
         return markdownRenderWithRawResponse(clientConfig, text, mode, context, options).data
     }
 
-    /** [markdownRender], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [markdownRender], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun markdownRenderWithRawResponse(
         clientConfig: ClientConfig,
         text: String,
         mode: MarkdownRenderModeEnum? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<String> {
         return SdkClient.request<String>(
             SdkClient.RequestSpec(
                 "POST",
                 "/markdown",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "text" to text,
-                    "mode" to SdkClient.omitIfNull(mode),
-                    "context" to SdkClient.omitIfNull(context)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "text" to text,
+                        "mode" to SdkClient.omitIfNull(mode),
+                        "context" to SdkClient.omitIfNull(context),
+                    ),
                 operationId = "markdownRender",
                 decoder = SdkClient.ResponseDecoder.TEXT,
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body with a `Content-Type`
-     * of `text/plain` or `text/x-markdown`; raw mode does not support GitHub Flavored Markdown, and the content must be
-     * 400 KB or less.
+     * Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body
+     * with a `Content-Type` of `text/plain` or `text/x-markdown`; raw mode does not support GitHub
+     * Flavored Markdown, and the content must be 400 KB or less.
      *
-     * You must send Markdown as plain text (using a `Content-Type` header of `text/plain` or `text/x-markdown`) to this
-     * endpoint, rather than using JSON format. In raw mode, GitHub Flavored Markdown is not supported and Markdown will
-     * be rendered in plain format like a README.md file. Markdown content must be 400 KB or less.
+     * You must send Markdown as plain text (using a `Content-Type` header of `text/plain` or
+     * `text/x-markdown`) to this endpoint, rather than using JSON format. In raw mode, GitHub
+     * Flavored Markdown is not supported and Markdown will be rendered in plain format like a
+     * README.md file. Markdown content must be 400 KB or less.
      */
     suspend fun markdownRenderRaw(
         clientConfig: ClientConfig,
         body: String? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
         return markdownRenderRawWithRawResponse(clientConfig, body, contentType, options).data
     }
 
-    /** [markdownRenderRaw], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [markdownRenderRaw], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun markdownRenderRawWithRawResponse(
         clientConfig: ClientConfig,
         body: String? = null,
         contentType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<String> {
         return SdkClient.request<String>(
             SdkClient.RequestSpec(
@@ -91,9 +98,8 @@ object Markdown {
                 contentType = contentType ?: "text/plain",
                 operationId = "markdownRenderRaw",
                 decoder = SdkClient.ResponseDecoder.TEXT,
-                options = options
+                options = options,
             )
         )
     }
-
 }

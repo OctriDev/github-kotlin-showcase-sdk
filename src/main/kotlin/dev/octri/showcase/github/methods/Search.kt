@@ -40,13 +40,13 @@ object Search {
     data class SearchCodeResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<CodeSearchResultItem>
+        val items: List<CodeSearchResultItem>,
     ) : SdkResource()
 
     data class SearchCommitsResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<CommitSearchResultItem>
+        val items: List<CommitSearchResultItem>,
     ) : SdkResource()
 
     data class SearchIssuesAndPullRequestsResponse(
@@ -54,64 +54,67 @@ object Search {
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
         val items: List<IssueSearchResultItem>,
         /**
-         * The type of search that was performed. Possible values are `lexical`, `semantic`, or `hybrid`.
+         * The type of search that was performed. Possible values are `lexical`, `semantic`, or
+         * `hybrid`.
          */
-        @JsonProperty("search_type") val searchType: SearchIssuesAndPullRequestsResponseSearchTypeEnum,
+        @JsonProperty("search_type")
+        val searchType: SearchIssuesAndPullRequestsResponseSearchTypeEnum,
         /**
-         * When a semantic or hybrid search falls back to lexical search, this field contains the reasons for the
-         * fallback. Only present when a fallback occurred.
+         * When a semantic or hybrid search falls back to lexical search, this field contains the
+         * reasons for the fallback. Only present when a fallback occurred.
          */
         @JsonProperty("lexical_fallback_reason")
-        val lexicalFallbackReason: List<SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum>? = null
+        val lexicalFallbackReason:
+            List<SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItemEnum>? =
+            null,
     ) : SdkResource()
 
     data class SearchLabelsResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<LabelSearchResultItem>
+        val items: List<LabelSearchResultItem>,
     ) : SdkResource()
 
     data class SearchReposResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<RepoSearchResultItem>
+        val items: List<RepoSearchResultItem>,
     ) : SdkResource()
 
     data class SearchTopicsResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<TopicSearchResultItem>
+        val items: List<TopicSearchResultItem>,
     ) : SdkResource()
 
     data class SearchUsersResponse(
         @JsonProperty("total_count") val totalCount: Long,
         @JsonProperty("incomplete_results") val incompleteResults: Boolean,
-        val items: List<UserSearchResultItem>
+        val items: List<UserSearchResultItem>,
     ) : SdkResource()
 
     /**
-     * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-     * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery repository,
-     * your query would look something like this:…
+     * Searches for query terms inside of a file. This method returns up to 100 results per page.
+     * When searching for code, you can get text match metadata for the file **content** and file
+     * **path** fields when you pass the `text-match` media type. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you want to find
+     * the definition of the `addClass` function inside jQuery repository, your query would look
+     * something like this:…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching code" for a detailed list of qualifiers.
-     * @param sort **This field is closing down.** Sorts the results of your query.
-     *   Can only be `indexed`, which indicates how recently a file has been indexed by
-     *   the GitHub search infrastructure. Default: best match
-     * @param order **This field is closing down.** Determines whether the first
-     *   search result returned is the highest number of matches (`desc`) or lowest
-     *   number of matches (`asc`). This parameter is ignored unless you provide
-     *   `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching code" for a detailed list of qualifiers.
+     * @param sort **This field is closing down.** Sorts the results of your query. Can only be
+     *   `indexed`, which indicates how recently a file has been indexed by the GitHub search
+     *   infrastructure. Default: best match
+     * @param order **This field is closing down.** Determines whether the first search result
+     *   returned is the highest number of matches (`desc`) or lowest number of matches (`asc`).
+     *   This parameter is ignored unless you provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchCode(
         clientConfig: ClientConfig,
@@ -120,12 +123,15 @@ object Search {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchCodeResponse {
         return searchCodeWithRawResponse(clientConfig, q, sort, order, perPage, page, options).data
     }
 
-    /** [searchCode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchCode], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchCodeWithRawResponse(
         clientConfig: ClientConfig,
         q: String,
@@ -133,54 +139,55 @@ object Search {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchCodeResponse> {
         return SdkClient.request<SearchCodeResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/code",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchCode",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Searches for query terms inside of a file. This method returns up to 100 results per page. When searching for
-     * code, you can get text match metadata for the file **content** and file **path** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find the definition of the `addClass` function inside jQuery repository,
-     * your query would look something like this:…
+     * Searches for query terms inside of a file. This method returns up to 100 results per page.
+     * When searching for code, you can get text match metadata for the file **content** and file
+     * **path** fields when you pass the `text-match` media type. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you want to find
+     * the definition of the `addClass` function inside jQuery repository, your query would look
+     * something like this:…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching code" for a detailed list of qualifiers.
-     * @param sort **This field is closing down.** Sorts the results of your query.
-     *   Can only be `indexed`, which indicates how recently a file has been indexed by
-     *   the GitHub search infrastructure. Default: best match
-     * @param order **This field is closing down.** Determines whether the first
-     *   search result returned is the highest number of matches (`desc`) or lowest
-     *   number of matches (`asc`). This parameter is ignored unless you provide
-     *   `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching code" for a detailed list of qualifiers.
+     * @param sort **This field is closing down.** Sorts the results of your query. Can only be
+     *   `indexed`, which indicates how recently a file has been indexed by the GitHub search
+     *   infrastructure. Default: best match
+     * @param order **This field is closing down.** Determines whether the first search result
+     *   returned is the highest number of matches (`desc`) or lowest number of matches (`asc`).
+     *   This parameter is ignored unless you provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchCodePaginated(
         clientConfig: ClientConfig,
@@ -189,7 +196,7 @@ object Search {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeSearchResultItem> =
         sdkItems(searchCodePages(clientConfig, q, sort, order, perPage, page, options))
 
@@ -201,37 +208,38 @@ object Search {
         order: SearchCodeOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchCodeResponse, CodeSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchCode(clientConfig, q, sort, order, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchCodeResponse, CodeSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = searchCode(clientConfig, q, sort, order, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
-     * per page. When searching for commits, you can get text match metadata for the **message** field when you provide
-     * the `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your
-     * query would look something like…
+     * Find commits via various criteria on the default branch (usually `main`). This method returns
+     * up to 100 results per page. When searching for commits, you can get text match metadata for
+     * the **message** field when you provide the `text-match` media type. For more details about
+     * how to receive highlighted search results, see Text match metadata. For example, if you want
+     * to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look
+     * something like…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching commits" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by `author-date` or
-     *   `committer-date`. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching commits" for a detailed list of qualifiers.
+     * @param sort Sorts the results of your query by `author-date` or `committer-date`. Default:
+     *   best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchCommits(
         clientConfig: ClientConfig,
@@ -240,12 +248,16 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchCommitsResponse {
-        return searchCommitsWithRawResponse(clientConfig, q, sort, order, perPage, page, options).data
+        return searchCommitsWithRawResponse(clientConfig, q, sort, order, perPage, page, options)
+            .data
     }
 
-    /** [searchCommits], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchCommits], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchCommitsWithRawResponse(
         clientConfig: ClientConfig,
         q: String,
@@ -253,47 +265,48 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchCommitsResponse> {
         return SdkClient.request<SearchCommitsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/commits",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchCommits",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
-     * per page. When searching for commits, you can get text match metadata for the **message** field when you provide
-     * the `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your
-     * query would look something like…
+     * Find commits via various criteria on the default branch (usually `main`). This method returns
+     * up to 100 results per page. When searching for commits, you can get text match metadata for
+     * the **message** field when you provide the `text-match` media type. For more details about
+     * how to receive highlighted search results, see Text match metadata. For example, if you want
+     * to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look
+     * something like…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching commits" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by `author-date` or
-     *   `committer-date`. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching commits" for a detailed list of qualifiers.
+     * @param sort Sorts the results of your query by `author-date` or `committer-date`. Default:
+     *   best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchCommitsPaginated(
         clientConfig: ClientConfig,
@@ -302,7 +315,7 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitSearchResultItem> =
         sdkItems(searchCommitsPages(clientConfig, q, sort, order, perPage, page, options))
 
@@ -314,48 +327,47 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchCommitsResponse, CommitSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchCommits(clientConfig, q, sort, order, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchCommitsResponse, CommitSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = searchCommits(clientConfig, q, sort, order, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues, you
-     * can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
+     * Find issues by state and keyword. This method returns up to 100 results per page. When
+     * searching for issues, you can get text match metadata for the issue **title**, issue
+     * **body**, and issue **comment body** fields when you pass the `text-match` media type. For
+     * more details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
      * look something like this.…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching issues and pull requests" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by the number of `comments`,
-     *   `reactions`, `reactions-+1`, `reactions--1`, `reactions-smile`,
-     *   `reactions-thinking_face`, `reactions-heart`, `reactions-tada`, or
-     *   `interactions`. You can also sort results by how recently the items were
-     *   `created` or `updated`, Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param advancedSearch Set to `true` to use advanced search. Example:
-     *   `api.github.com
-     * @param searchType The type of search to perform on issues. When not specified,
-     *   the default is lexical search. - `semantic` — performs a pure semantic
-     *   (vector) search using embedding-based understanding. - `hybrid` — combines
-     *   semantic search with lexical search for best results. Semantic and hybrid
-     *   search require authentication and are rate limited to 10 requests per minute.
-     *   Only applies to issue searches (`/search/issues`).
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching issues and pull requests" for a detailed list
+     *   of qualifiers.
+     * @param sort Sorts the results of your query by the number of `comments`, `reactions`,
+     *   `reactions-+1`, `reactions--1`, `reactions-smile`, `reactions-thinking_face`,
+     *   `reactions-heart`, `reactions-tada`, or `interactions`. You can also sort results by how
+     *   recently the items were `created` or `updated`, Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param advancedSearch Set to `true` to use advanced search. Example: `api.github.com
+     * @param searchType The type of search to perform on issues. When not specified, the default is
+     *   lexical search. - `semantic` — performs a pure semantic (vector) search using
+     *   embedding-based understanding. - `hybrid` — combines semantic search with lexical search
+     *   for best results. Semantic and hybrid search require authentication and are rate limited to
+     *   10 requests per minute. Only applies to issue searches (`/search/issues`).
      */
     suspend fun searchIssuesAndPullRequests(
         clientConfig: ClientConfig,
@@ -366,24 +378,25 @@ object Search {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchIssuesAndPullRequestsResponse {
         return searchIssuesAndPullRequestsWithRawResponse(
-            clientConfig,
-            q,
-            sort,
-            order,
-            perPage,
-            page,
-            advancedSearch,
-            searchType,
-            options
-        ).data
+                clientConfig,
+                q,
+                sort,
+                order,
+                perPage,
+                page,
+                advancedSearch,
+                searchType,
+                options,
+            )
+            .data
     }
 
     /**
-     * [searchIssuesAndPullRequests], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [searchIssuesAndPullRequests], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun searchIssuesAndPullRequestsWithRawResponse(
         clientConfig: ClientConfig,
@@ -394,66 +407,66 @@ object Search {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchIssuesAndPullRequestsResponse> {
         return SdkClient.request<SearchIssuesAndPullRequestsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/issues",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "advanced_search" to SdkClient.queryValue(advancedSearch),
-                    "search_type" to SdkClient.queryValue(searchType)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "advanced_search" to SdkClient.queryValue(advancedSearch),
+                        "search_type" to SdkClient.queryValue(searchType),
+                    ),
                 operationId = "searchIssuesAndPullRequests",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Find issues by state and keyword. This method returns up to 100 results per page. When searching for issues, you
-     * can get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
+     * Find issues by state and keyword. This method returns up to 100 results per page. When
+     * searching for issues, you can get text match metadata for the issue **title**, issue
+     * **body**, and issue **comment body** fields when you pass the `text-match` media type. For
+     * more details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find the oldest unresolved Python bugs on Windows. Your query might
      * look something like this.…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching issues and pull requests" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by the number of `comments`,
-     *   `reactions`, `reactions-+1`, `reactions--1`, `reactions-smile`,
-     *   `reactions-thinking_face`, `reactions-heart`, `reactions-tada`, or
-     *   `interactions`. You can also sort results by how recently the items were
-     *   `created` or `updated`, Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param advancedSearch Set to `true` to use advanced search. Example:
-     *   `api.github.com
-     * @param searchType The type of search to perform on issues. When not specified,
-     *   the default is lexical search. - `semantic` — performs a pure semantic
-     *   (vector) search using embedding-based understanding. - `hybrid` — combines
-     *   semantic search with lexical search for best results. Semantic and hybrid
-     *   search require authentication and are rate limited to 10 requests per minute.
-     *   Only applies to issue searches (`/search/issues`).
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching issues and pull requests" for a detailed list
+     *   of qualifiers.
+     * @param sort Sorts the results of your query by the number of `comments`, `reactions`,
+     *   `reactions-+1`, `reactions--1`, `reactions-smile`, `reactions-thinking_face`,
+     *   `reactions-heart`, `reactions-tada`, or `interactions`. You can also sort results by how
+     *   recently the items were `created` or `updated`, Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param advancedSearch Set to `true` to use advanced search. Example: `api.github.com
+     * @param searchType The type of search to perform on issues. When not specified, the default is
+     *   lexical search. - `semantic` — performs a pure semantic (vector) search using
+     *   embedding-based understanding. - `hybrid` — combines semantic search with lexical search
+     *   for best results. Semantic and hybrid search require authentication and are rate limited to
+     *   10 requests per minute. Only applies to issue searches (`/search/issues`).
      */
     fun searchIssuesAndPullRequestsPaginated(
         clientConfig: ClientConfig,
@@ -464,7 +477,7 @@ object Search {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueSearchResultItem> =
         sdkItems(
             searchIssuesAndPullRequestsPages(
@@ -476,7 +489,7 @@ object Search {
                 page,
                 advancedSearch,
                 searchType,
-                options
+                options,
             )
         )
 
@@ -490,46 +503,48 @@ object Search {
         page: Long? = null,
         advancedSearch: String? = null,
         searchType: SearchIssuesAndPullRequestsSearchType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchIssuesAndPullRequestsResponse, IssueSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchIssuesAndPullRequests(
-            clientConfig,
-            q,
-            sort,
-            order,
-            perPage,
-            count,
-            advancedSearch,
-            searchType,
-            options
-        )
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchIssuesAndPullRequestsResponse, IssueSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                searchIssuesAndPullRequests(
+                    clientConfig,
+                    q,
+                    sort,
+                    order,
+                    perPage,
+                    count,
+                    advancedSearch,
+                    searchType,
+                    options,
+                )
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per
-     * page. When searching for labels, you can get text match metadata for the label **name** and **description**
-     * fields when you pass the `text-match` media type. For more details about how to receive highlighted search
-     * results, see Text match metadata. For example, if you want to find labels in the `linguist` repository that match
-     * `bug`, `defect`, or `enhancement`.…
+     * Find labels in a repository with names or descriptions that match search keywords. Returns up
+     * to 100 results per page. When searching for labels, you can get text match metadata for the
+     * label **name** and **description** fields when you pass the `text-match` media type. For more
+     * details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find labels in the `linguist` repository that match `bug`, `defect`,
+     * or `enhancement`.…
      *
      * @param repositoryId The id of the repository.
-     * @param q The search keywords. This endpoint does not accept qualifiers in the
-     *   query. To learn more about the format of the query, see Constructing a search
-     *   query.
-     * @param sort Sorts the results of your query by when the label was `created` or
-     *   `updated`. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The search keywords. This endpoint does not accept qualifiers in the query. To learn
+     *   more about the format of the query, see Constructing a search query.
+     * @param sort Sorts the results of your query by when the label was `created` or `updated`.
+     *   Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchLabels(
         clientConfig: ClientConfig,
@@ -539,12 +554,25 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchLabelsResponse {
-        return searchLabelsWithRawResponse(clientConfig, repositoryId, q, sort, order, perPage, page, options).data
+        return searchLabelsWithRawResponse(
+                clientConfig,
+                repositoryId,
+                q,
+                sort,
+                order,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [searchLabels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchLabels], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchLabelsWithRawResponse(
         clientConfig: ClientConfig,
         repositoryId: Long,
@@ -553,52 +581,54 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchLabelsResponse> {
         return SdkClient.request<SearchLabelsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/labels",
                 config = clientConfig,
-                query = mapOf(
-                    "repository_id" to SdkClient.queryValue(repositoryId),
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "repository_id" to SdkClient.queryValue(repositoryId),
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchLabels",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per
-     * page. When searching for labels, you can get text match metadata for the label **name** and **description**
-     * fields when you pass the `text-match` media type. For more details about how to receive highlighted search
-     * results, see Text match metadata. For example, if you want to find labels in the `linguist` repository that match
-     * `bug`, `defect`, or `enhancement`.…
+     * Find labels in a repository with names or descriptions that match search keywords. Returns up
+     * to 100 results per page. When searching for labels, you can get text match metadata for the
+     * label **name** and **description** fields when you pass the `text-match` media type. For more
+     * details about how to receive highlighted search results, see Text match metadata. For
+     * example, if you want to find labels in the `linguist` repository that match `bug`, `defect`,
+     * or `enhancement`.…
      *
      * @param repositoryId The id of the repository.
-     * @param q The search keywords. This endpoint does not accept qualifiers in the
-     *   query. To learn more about the format of the query, see Constructing a search
-     *   query.
-     * @param sort Sorts the results of your query by when the label was `created` or
-     *   `updated`. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The search keywords. This endpoint does not accept qualifiers in the query. To learn
+     *   more about the format of the query, see Constructing a search query.
+     * @param sort Sorts the results of your query by when the label was `created` or `updated`.
+     *   Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchLabelsPaginated(
         clientConfig: ClientConfig,
@@ -608,9 +638,11 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<LabelSearchResultItem> =
-        sdkItems(searchLabelsPages(clientConfig, repositoryId, q, sort, order, perPage, page, options))
+        sdkItems(
+            searchLabelsPages(clientConfig, repositoryId, q, sort, order, perPage, page, options)
+        )
 
     /** The pages of [searchLabelsPaginated], each with the answer it came in. */
     fun searchLabelsPages(
@@ -621,38 +653,40 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchLabelsResponse, LabelSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchLabels(clientConfig, repositoryId, q, sort, order, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchLabelsResponse, LabelSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                searchLabels(clientConfig, repositoryId, q, sort, order, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-     * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your query
-     * might look like this:…
+     * Find repositories via various criteria. This method returns up to 100 results per page. When
+     * searching for repositories, you can get text match metadata for the **name** and
+     * **description** fields when you pass the `text-match` media type. For more details about how
+     * to receive highlighted search results, see Text match metadata. For example, if you want to
+     * search for popular Tetris repositories written in assembly code, your query might look like
+     * this:…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching for repositories" for a detailed list of qualifiers.
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching for repositories" for a detailed list of
+     *   qualifiers.
      * @param sort Sorts the results of your query by number of `stars`, `forks`, or
-     *   `help-wanted-issues` or how recently the items were `updated`. Default: best
-     *   match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     *   `help-wanted-issues` or how recently the items were `updated`. Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchRepos(
         clientConfig: ClientConfig,
@@ -661,12 +695,15 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchReposResponse {
         return searchReposWithRawResponse(clientConfig, q, sort, order, perPage, page, options).data
     }
 
-    /** [searchRepos], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchRepos], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchReposWithRawResponse(
         clientConfig: ClientConfig,
         q: String,
@@ -674,49 +711,54 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchReposResponse> {
         return SdkClient.request<SearchReposResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/repositories",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchRepos",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf(
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Find repositories via various criteria. This method returns up to 100 results per page. When searching for
-     * repositories, you can get text match metadata for the **name** and **description** fields when you pass the
-     * `text-match` media type. For more details about how to receive highlighted search results, see Text match
-     * metadata. For example, if you want to search for popular Tetris repositories written in assembly code, your query
-     * might look like this:…
+     * Find repositories via various criteria. This method returns up to 100 results per page. When
+     * searching for repositories, you can get text match metadata for the **name** and
+     * **description** fields when you pass the `text-match` media type. For more details about how
+     * to receive highlighted search results, see Text match metadata. For example, if you want to
+     * search for popular Tetris repositories written in assembly code, your query might look like
+     * this:…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching for repositories" for a detailed list of qualifiers.
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching for repositories" for a detailed list of
+     *   qualifiers.
      * @param sort Sorts the results of your query by number of `stars`, `forks`, or
-     *   `help-wanted-issues` or how recently the items were `updated`. Default: best
-     *   match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     *   `help-wanted-issues` or how recently the items were `updated`. Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchReposPaginated(
         clientConfig: ClientConfig,
@@ -725,7 +767,7 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepoSearchResultItem> =
         sdkItems(searchReposPages(clientConfig, q, sort, order, perPage, page, options))
 
@@ -737,88 +779,95 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchReposResponse, RepoSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchRepos(clientConfig, q, sort, order, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchReposResponse, RepoSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = searchRepos(clientConfig, q, sort, order, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-     * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text match
-     * metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if…
+     * Find topics via various criteria. Results are sorted by best match. This method returns up to
+     * 100 results per page. See "Searching topics" for a detailed list of qualifiers. When
+     * searching for topics, you can get text match metadata for the topic's **short\_description**,
+     * **description**, **name**, or **display\_name** field when you pass the `text-match` media
+     * type. For more details about how to receive highlighted search results, see Text match
+     * metadata. For example, if…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchTopics(
         clientConfig: ClientConfig,
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchTopicsResponse {
         return searchTopicsWithRawResponse(clientConfig, q, perPage, page, options).data
     }
 
-    /** [searchTopics], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchTopics], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchTopicsWithRawResponse(
         clientConfig: ClientConfig,
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchTopicsResponse> {
         return SdkClient.request<SearchTopicsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/topics",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchTopics",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per
-     * page. See "Searching topics" for a detailed list of qualifiers. When searching for topics, you can get text match
-     * metadata for the topic's **short\_description**, **description**, **name**, or **display\_name** field when you
-     * pass the `text-match` media type. For more details about how to receive highlighted search results, see Text
-     * match metadata. For example, if…
+     * Find topics via various criteria. Results are sorted by best match. This method returns up to
+     * 100 results per page. See "Searching topics" for a detailed list of qualifiers. When
+     * searching for topics, you can get text match metadata for the topic's **short\_description**,
+     * **description**, **name**, or **display\_name** field when you pass the `text-match` media
+     * type. For more details about how to receive highlighted search results, see Text match
+     * metadata. For example, if…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchTopicsPaginated(
         clientConfig: ClientConfig,
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TopicSearchResultItem> =
         sdkItems(searchTopicsPages(clientConfig, q, perPage, page, options))
 
@@ -828,37 +877,38 @@ object Search {
         q: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchTopicsResponse, TopicSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchTopics(clientConfig, q, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchTopicsResponse, TopicSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = searchTopics(clientConfig, q, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Find users via various criteria. This method returns up to 100 results per page. When searching for users, you
-     * can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
-     * `text-match` media type. For more details about highlighting search results, see Text match metadata. For more
-     * details about how to receive highlighted search results, see Text match metadata. For example, if you're looking
+     * Find users via various criteria. This method returns up to 100 results per page. When
+     * searching for users, you can get text match metadata for the issue **login**, public
+     * **email**, and **name** fields when you pass the `text-match` media type. For more details
+     * about highlighting search results, see Text match metadata. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you're looking
      * for a list of popular users, you…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching users" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by number of `followers` or
-     *   `repositories`, or when the person `joined` GitHub. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching users" for a detailed list of qualifiers.
+     * @param sort Sorts the results of your query by number of `followers` or `repositories`, or
+     *   when the person `joined` GitHub. Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun searchUsers(
         clientConfig: ClientConfig,
@@ -867,12 +917,15 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SearchUsersResponse {
         return searchUsersWithRawResponse(clientConfig, q, sort, order, perPage, page, options).data
     }
 
-    /** [searchUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchUsersWithRawResponse(
         clientConfig: ClientConfig,
         q: String,
@@ -880,48 +933,53 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SearchUsersResponse> {
         return SdkClient.request<SearchUsersResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/search/users",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "sort" to SdkClient.queryValue(sort),
-                    "order" to SdkClient.queryValue(order),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "sort" to SdkClient.queryValue(sort),
+                        "order" to SdkClient.queryValue(order),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "searchUsers",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf(
+                        "422" to ValidationError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Find users via various criteria. This method returns up to 100 results per page. When searching for users, you
-     * can get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
-     * `text-match` media type. For more details about highlighting search results, see Text match metadata. For more
-     * details about how to receive highlighted search results, see Text match metadata. For example, if you're looking
+     * Find users via various criteria. This method returns up to 100 results per page. When
+     * searching for users, you can get text match metadata for the issue **login**, public
+     * **email**, and **name** fields when you pass the `text-match` media type. For more details
+     * about highlighting search results, see Text match metadata. For more details about how to
+     * receive highlighted search results, see Text match metadata. For example, if you're looking
      * for a list of popular users, you…
      *
-     * @param q The query contains one or more search keywords and qualifiers.
-     *   Qualifiers allow you to limit your search to specific areas of GitHub. The
-     *   REST API supports the same qualifiers as the web interface for GitHub. To
-     *   learn more about the format of the query, see Constructing a search query. See
-     *   "Searching users" for a detailed list of qualifiers.
-     * @param sort Sorts the results of your query by number of `followers` or
-     *   `repositories`, or when the person `joined` GitHub. Default: best match
-     * @param order Determines whether the first search result returned is the
-     *   highest number of matches (`desc`) or lowest number of matches (`asc`). This
-     *   parameter is ignored unless you provide `sort`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param q The query contains one or more search keywords and qualifiers. Qualifiers allow you
+     *   to limit your search to specific areas of GitHub. The REST API supports the same qualifiers
+     *   as the web interface for GitHub. To learn more about the format of the query, see
+     *   Constructing a search query. See "Searching users" for a detailed list of qualifiers.
+     * @param sort Sorts the results of your query by number of `followers` or `repositories`, or
+     *   when the person `joined` GitHub. Default: best match
+     * @param order Determines whether the first search result returned is the highest number of
+     *   matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you
+     *   provide `sort`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun searchUsersPaginated(
         clientConfig: ClientConfig,
@@ -930,7 +988,7 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserSearchResultItem> =
         sdkItems(searchUsersPages(clientConfig, q, sort, order, perPage, page, options))
 
@@ -942,14 +1000,14 @@ object Search {
         order: SearchCommitsOrder? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SearchUsersResponse, UserSearchResultItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = searchUsers(clientConfig, q, sort, order, perPage, count, options)
-        val found = answer.items.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SearchUsersResponse, UserSearchResultItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = searchUsers(clientConfig, q, sort, order, perPage, count, options)
+            val found = answer.items.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

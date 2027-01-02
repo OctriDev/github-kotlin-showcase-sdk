@@ -17,96 +17,107 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersListOperation {
     /**
-     * Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
-     * organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
-     * get the URL for the next page of users.
+     * Lists all users, in the order that they signed up on GitHub. This list includes personal user
+     * accounts and organization accounts. Note: Pagination is powered exclusively by the `since`
+     * parameter. Use the Link header to get the URL for the next page of users.
      *
      * @param since A user ID. Only return users with an ID greater than this ID.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersList(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return usersListWithRawResponse(clientConfig, since, perPage, options).data
     }
 
-    /** [usersList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersListWithRawResponse(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users",
                 config = clientConfig,
-                query = mapOf("since" to SdkClient.queryValue(since), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "usersList",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
-     * organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
-     * get the URL for the next page of users.
+     * Lists all users, in the order that they signed up on GitHub. This list includes personal user
+     * accounts and organization accounts. Note: Pagination is powered exclusively by the `since`
+     * parameter. Use the Link header to get the URL for the next page of users.
      *
      * @param since A user ID. Only return users with an ID greater than this ID.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListPaginated(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SimpleUser> =
-        sdkItems(usersListPages(clientConfig, since, perPage, options))
+        options: RequestOptions? = null,
+    ): Flow<SimpleUser> = sdkItems(usersListPages(clientConfig, since, perPage, options))
 
     /** The pages of [usersListPaginated], each with the answer it came in. */
     fun usersListPages(
         clientConfig: ClientConfig,
         since: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(since) { position ->
-        val found = usersList(clientConfig, position, perPage, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next = found.last().id
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(since) { position ->
+            val found = usersList(clientConfig, position, perPage, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next = found.last().id
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersGetByUsernameOperation {
     /**
-     * Provides publicly available information about someone with a GitHub account. If the specified user has a private
-     * profile, the `followers` and `following` values are `0` unless the request is authenticated as that user. A
-     * request authenticated as the specified user returns the actual values even if the token has no OAuth scopes. The
-     * `events_url` value is a URI template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit it
-     * to retrieve public events and,…
+     * Provides publicly available information about someone with a GitHub account. If the specified
+     * user has a private profile, the `followers` and `following` values are `0` unless the request
+     * is authenticated as that user. A request authenticated as the specified user returns the
+     * actual values even if the token has no OAuth scopes. The `events_url` value is a URI
+     * template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit it to
+     * retrieve public events and,…
      *
      * @param username The handle for the GitHub user account.
      */
     suspend fun usersGetByUsername(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsersGetByUsernameResponse {
         return usersGetByUsernameWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersGetByUsername], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersGetByUsername], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun usersGetByUsernameWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsersGetByUsernameResponse> {
         return SdkClient.request<UsersGetByUsernameResponse>(
             SdkClient.RequestSpec(
@@ -115,7 +126,7 @@ internal object UsersGetByUsernameOperation {
                 config = clientConfig,
                 operationId = "usersGetByUsername",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

@@ -25,24 +25,36 @@ sealed interface WebhookPackagePublishedPackagePackageVersionBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookPackagePublishedPackagePackageVersionBody::class.java,
-                    "no WebhookPackagePublishedPackagePackageVersionBody branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookPackagePublishedPackagePackageVersionBody::class.java,
+                        "no WebhookPackagePublishedPackagePackageVersionBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookPackagePublishedPackagePackageVersionBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookPackagePublishedPackagePackageVersionBody
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class MapValue(@get:JsonValue val value: Map<String, Any>) : WebhookPackagePublishedPackagePackageVersionBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class MapValue(@get:JsonValue val value: Map<String, Any>) :
+        WebhookPackagePublishedPackagePackageVersionBody
 
     companion object {
         fun of(value: String): WebhookPackagePublishedPackagePackageVersionBody = StringValue(value)
-        fun of(value: Map<String, Any>): WebhookPackagePublishedPackagePackageVersionBody = MapValue(value)
+
+        fun of(value: Map<String, Any>): WebhookPackagePublishedPackagePackageVersionBody =
+            MapValue(value)
     }
 }

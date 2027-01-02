@@ -19,33 +19,32 @@ import dev.octri.showcase.github.models.ServiceUnavailable
 
 internal object CodeScanningGetDefaultSetupOperation {
     /**
-     * Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codeScanningGetDefaultSetup(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningDefaultSetup {
         return codeScanningGetDefaultSetupWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [codeScanningGetDefaultSetup], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningGetDefaultSetup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningGetDefaultSetupWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningDefaultSetup> {
         return SdkClient.request<CodeScanningDefaultSetup>(
             SdkClient.RequestSpec(
@@ -55,11 +54,12 @@ internal object CodeScanningGetDefaultSetupOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetDefaultSetup",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -67,22 +67,21 @@ internal object CodeScanningGetDefaultSetupOperation {
 
 internal object CodeScanningUpdateDefaultSetupOperation {
     /**
-     * Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Updates a code scanning default setup configuration. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with private or public
+     * repositories, or the `public_repo` scope to use this endpoint with only public repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state The desired state of code scanning default setup.
      * @param runnerType Runner type to be used.
      * @param runnerLabel Runner label to be used if the runner type is labeled.
      * @param querySuite CodeQL query suite to be used.
-     * @param threatModel Threat model to be used for code scanning analysis. Use
-     *   `remote` to analyze only network sources and `remote_and_local` to include
-     *   local sources like filesystem access, command-line arguments, database reads,
-     *   environment variable and standard input.
+     * @param threatModel Threat model to be used for code scanning analysis. Use `remote` to
+     *   analyze only network sources and `remote_and_local` to include local sources like
+     *   filesystem access, command-line arguments, database reads, environment variable and
+     *   standard input.
      * @param languages CodeQL languages to be analyzed.
      */
     suspend fun codeScanningUpdateDefaultSetup(
@@ -95,25 +94,26 @@ internal object CodeScanningUpdateDefaultSetupOperation {
         querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
         threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
         languages: List<CodeScanningDefaultSetupUpdateLanguagesItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return codeScanningUpdateDefaultSetupWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            runnerType,
-            runnerLabel,
-            querySuite,
-            threatModel,
-            languages,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                runnerType,
+                runnerLabel,
+                querySuite,
+                threatModel,
+                languages,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningUpdateDefaultSetup], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningUpdateDefaultSetup], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningUpdateDefaultSetupWithRawResponse(
         clientConfig: ClientConfig,
@@ -125,7 +125,7 @@ internal object CodeScanningUpdateDefaultSetupOperation {
         querySuite: CodeScanningDefaultSetupUpdateQuerySuiteEnum? = null,
         threatModel: CodeScanningDefaultSetupUpdateThreatModelEnum? = null,
         languages: List<CodeScanningDefaultSetupUpdateLanguagesItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -133,23 +133,25 @@ internal object CodeScanningUpdateDefaultSetupOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/default-setup",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "state" to SdkClient.omitIfNull(state),
-                    "runner_type" to SdkClient.omitIfNull(runnerType),
-                    "runner_label" to SdkClient.omitIfNull(runnerLabel),
-                    "query_suite" to SdkClient.omitIfNull(querySuite),
-                    "threat_model" to SdkClient.omitIfNull(threatModel),
-                    "languages" to SdkClient.omitIfNull(languages)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "state" to SdkClient.omitIfNull(state),
+                        "runner_type" to SdkClient.omitIfNull(runnerType),
+                        "runner_label" to SdkClient.omitIfNull(runnerLabel),
+                        "query_suite" to SdkClient.omitIfNull(querySuite),
+                        "threat_model" to SdkClient.omitIfNull(threatModel),
+                        "languages" to SdkClient.omitIfNull(languages),
+                    ),
                 operationId = "codeScanningUpdateDefaultSetup",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }

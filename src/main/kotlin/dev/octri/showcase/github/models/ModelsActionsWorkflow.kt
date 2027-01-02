@@ -10,9 +10,7 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A GitHub Actions workflow
- */
+/** A GitHub Actions workflow */
 data class Workflow(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
@@ -24,14 +22,14 @@ data class Workflow(
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("badge_url") val badgeUrl: String,
-    @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null
+    @JsonProperty("deleted_at") val deletedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-class WorkflowStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WorkflowStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is WorkflowStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,217 +41,153 @@ class WorkflowStateEnum private constructor(
         @JvmField val DISABLED_MANUALLY = WorkflowStateEnum("disabled_manually")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkflowStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkflowStateEnum(value)
     }
 }
 
-/**
- * Response containing the workflow run ID and URLs.
- */
+/** Response containing the workflow run ID and URLs. */
 data class WorkflowDispatchResponse(
-    /**
-     * The ID of the workflow run.
-     */
+    /** The ID of the workflow run. */
     @JsonProperty("workflow_run_id") val workflowRunId: WorkflowRunId,
-    /**
-     * The URL to the workflow run.
-     */
+    /** The URL to the workflow run. */
     @JsonProperty("run_url") val runUrl: String,
-    @JsonProperty("html_url") val htmlUrl: String
+    @JsonProperty("html_url") val htmlUrl: String,
 ) : SdkResource()
 
-/**
- * An invocation of a workflow
- */
+/** An invocation of a workflow */
 class WorkflowRun(
-    /**
-     * The ID of the workflow run.
-     */
+    /** The ID of the workflow run. */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
-    /**
-     * The SHA of the head commit that points to the version of the workflow being run.
-     */
+    /** The SHA of the head commit that points to the version of the workflow being run. */
     @JsonProperty("head_sha") val headSha: String,
-    /**
-     * The full path of the workflow
-     */
+    /** The full path of the workflow */
     val path: String,
-    /**
-     * The auto incrementing run number for the workflow run.
-     */
+    /** The auto incrementing run number for the workflow run. */
     @JsonProperty("run_number") val runNumber: Long,
     val event: String,
     @get:JsonInclude val status: String?,
     @get:JsonInclude val conclusion: String?,
-    /**
-     * The ID of the parent workflow.
-     */
+    /** The ID of the parent workflow. */
     @JsonProperty("workflow_id") val workflowId: Long,
-    /**
-     * The URL to the workflow run.
-     */
+    /** The URL to the workflow run. */
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     /**
-     * Pull requests that are open with a `head_sha` or `head_branch` that matches the workflow run. The returned pull
-     * requests do not necessarily indicate pull requests that triggered the run.
+     * Pull requests that are open with a `head_sha` or `head_branch` that matches the workflow run.
+     * The returned pull requests do not necessarily indicate pull requests that triggered the run.
      */
     @get:JsonInclude @JsonProperty("pull_requests") val pullRequests: List<PullRequestMinimal>?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The URL to the jobs for the workflow run.
-     */
+    /** The URL to the jobs for the workflow run. */
     @JsonProperty("jobs_url") val jobsUrl: String,
-    /**
-     * The URL to download the logs for the workflow run.
-     */
+    /** The URL to download the logs for the workflow run. */
     @JsonProperty("logs_url") val logsUrl: String,
-    /**
-     * The URL to the associated check suite.
-     */
+    /** The URL to the associated check suite. */
     @JsonProperty("check_suite_url") val checkSuiteUrl: String,
-    /**
-     * The URL to the artifacts for the workflow run.
-     */
+    /** The URL to the artifacts for the workflow run. */
     @JsonProperty("artifacts_url") val artifactsUrl: String,
-    /**
-     * The URL to cancel the workflow run.
-     */
+    /** The URL to cancel the workflow run. */
     @JsonProperty("cancel_url") val cancelUrl: String,
-    /**
-     * The URL to rerun the workflow run.
-     */
+    /** The URL to rerun the workflow run. */
     @JsonProperty("rerun_url") val rerunUrl: String,
-    /**
-     * The URL to the workflow.
-     */
+    /** The URL to the workflow. */
     @JsonProperty("workflow_url") val workflowUrl: String,
-    /**
-     * A commit.
-     */
+    /** A commit. */
     @get:JsonInclude @JsonProperty("head_commit") val headCommit: NullableSimpleCommit?,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     @JsonProperty("head_repository") val headRepository: MinimalRepository,
     /**
-     * The event-specific title associated with the run or the run-name if set, or the value of `run-name` if it is set
-     * in the workflow.
+     * The event-specific title associated with the run or the run-name if set, or the value of
+     * `run-name` if it is set in the workflow.
      */
     @JsonProperty("display_title") val displayTitle: String,
-    /**
-     * The name of the workflow run.
-     */
+    /** The name of the workflow run. */
     val name: String? = null,
-    /**
-     * The ID of the associated check suite.
-     */
+    /** The ID of the associated check suite. */
     @JsonProperty("check_suite_id") val checkSuiteId: Long? = null,
-    /**
-     * The node ID of the associated check suite.
-     */
+    /** The node ID of the associated check suite. */
     @JsonProperty("check_suite_node_id") val checkSuiteNodeId: String? = null,
-    /**
-     * Attempt number of the run, 1 for first attempt and higher if the workflow was re-run.
-     */
+    /** Attempt number of the run, 1 for first attempt and higher if the workflow was re-run. */
     @JsonProperty("run_attempt") val runAttempt: Long? = null,
     @JsonProperty("referenced_workflows") val referencedWorkflows: List<ReferencedWorkflow>? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser? = null,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @JsonProperty("triggering_actor") val triggeringActor: SimpleUser? = null,
-    /**
-     * The start time of the latest run. Resets on re-run.
-     */
+    /** The start time of the latest run. Resets on re-run. */
     @JsonProperty("run_started_at") val runStartedAt: OffsetDateTime? = null,
-    /**
-     * The URL to the previous attempted run of this workflow, if one exists.
-     */
+    /** The URL to the previous attempted run of this workflow, if one exists. */
     @JsonProperty("previous_attempt_url") val previousAttemptUrl: String? = null,
-    @JsonProperty("head_repository_id") val headRepositoryId: Long? = null
+    @JsonProperty("head_repository_id") val headRepositoryId: Long? = null,
 ) : SdkResource()
 
 typealias WorkflowRunId = Long
 
 data class WorkflowRunUsageBillableUBUNTUJobRunsItem(
     @JsonProperty("job_id") val jobId: Long,
-    @JsonProperty("duration_ms") val durationMs: Long
+    @JsonProperty("duration_ms") val durationMs: Long,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillableUBUNTU(
     @JsonProperty("total_ms") val totalMs: Long,
     val jobs: Long,
-    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableUBUNTUJobRunsItem>? = null
+    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableUBUNTUJobRunsItem>? = null,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillableMACOSJobRunsItem(
     @JsonProperty("job_id") val jobId: Long,
-    @JsonProperty("duration_ms") val durationMs: Long
+    @JsonProperty("duration_ms") val durationMs: Long,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillableMACOS(
     @JsonProperty("total_ms") val totalMs: Long,
     val jobs: Long,
-    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableMACOSJobRunsItem>? = null
+    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableMACOSJobRunsItem>? = null,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillableWINDOWSJobRunsItem(
     @JsonProperty("job_id") val jobId: Long,
-    @JsonProperty("duration_ms") val durationMs: Long
+    @JsonProperty("duration_ms") val durationMs: Long,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillableWINDOWS(
     @JsonProperty("total_ms") val totalMs: Long,
     val jobs: Long,
-    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableWINDOWSJobRunsItem>? = null
+    @JsonProperty("job_runs") val jobRuns: List<WorkflowRunUsageBillableWINDOWSJobRunsItem>? = null,
 ) : SdkResource()
 
 data class WorkflowRunUsageBillable(
     @JsonProperty("UBUNTU") val ubuntu: WorkflowRunUsageBillableUBUNTU? = null,
     @JsonProperty("MACOS") val macos: WorkflowRunUsageBillableMACOS? = null,
-    @JsonProperty("WINDOWS") val windows: WorkflowRunUsageBillableWINDOWS? = null
+    @JsonProperty("WINDOWS") val windows: WorkflowRunUsageBillableWINDOWS? = null,
 ) : SdkResource()
 
-/**
- * Workflow Run Usage
- */
+/** Workflow Run Usage */
 data class WorkflowRunUsage(
     val billable: WorkflowRunUsageBillable,
-    @JsonProperty("run_duration_ms") val runDurationMs: Long? = null
+    @JsonProperty("run_duration_ms") val runDurationMs: Long? = null,
 ) : SdkResource()
 
-data class WorkflowUsageBillableUBUNTU(
-    @JsonProperty("total_ms") val totalMs: Long? = null
-) : SdkResource()
+data class WorkflowUsageBillableUBUNTU(@JsonProperty("total_ms") val totalMs: Long? = null) :
+    SdkResource()
 
-data class WorkflowUsageBillableMACOS(
-    @JsonProperty("total_ms") val totalMs: Long? = null
-) : SdkResource()
+data class WorkflowUsageBillableMACOS(@JsonProperty("total_ms") val totalMs: Long? = null) :
+    SdkResource()
 
-data class WorkflowUsageBillableWINDOWS(
-    @JsonProperty("total_ms") val totalMs: Long? = null
-) : SdkResource()
+data class WorkflowUsageBillableWINDOWS(@JsonProperty("total_ms") val totalMs: Long? = null) :
+    SdkResource()
 
 data class WorkflowUsageBillable(
     @JsonProperty("UBUNTU") val ubuntu: WorkflowUsageBillableUBUNTU? = null,
     @JsonProperty("MACOS") val macos: WorkflowUsageBillableMACOS? = null,
-    @JsonProperty("WINDOWS") val windows: WorkflowUsageBillableWINDOWS? = null
+    @JsonProperty("WINDOWS") val windows: WorkflowUsageBillableWINDOWS? = null,
 ) : SdkResource()
 
-/**
- * Workflow Usage
- */
-data class WorkflowUsage(
-    val billable: WorkflowUsageBillable
-) : SdkResource()
+/** Workflow Usage */
+data class WorkflowUsage(val billable: WorkflowUsageBillable) : SdkResource()

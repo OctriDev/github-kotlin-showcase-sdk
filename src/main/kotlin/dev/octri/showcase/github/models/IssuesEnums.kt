@@ -6,15 +6,14 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The confidence level for this field value choice.
- */
-class IssuesUpdateIssueFieldValuesItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The confidence level for this field value choice. */
+class IssuesUpdateIssueFieldValuesItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateIssueFieldValuesItemConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,18 +23,18 @@ class IssuesUpdateIssueFieldValuesItemConfidenceEnum private constructor(
         @JvmField val HIGH = IssuesUpdateIssueFieldValuesItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateIssueFieldValuesItemConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateIssueFieldValuesItemConfidenceEnum(value)
     }
 }
 
-/**
- * The open or closed state of the issue.
- */
-class IssuesUpdateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssuesUpdateStateEnum && value == other.value
+/** The open or closed state of the issue. */
+class IssuesUpdateStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssuesUpdateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,18 +43,18 @@ class IssuesUpdateStateEnum private constructor(
         @JvmField val CLOSED = IssuesUpdateStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateStateEnum(value)
     }
 }
 
-/**
- * The reason for the state change. Ignored unless `state` is changed.
- */
-class IssuesUpdateStateReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssuesUpdateStateReasonEnum && value == other.value
+/** The reason for the state change. Ignored unless `state` is changed. */
+class IssuesUpdateStateReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssuesUpdateStateReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,16 +65,18 @@ class IssuesUpdateStateReasonEnum private constructor(
         @JvmField val REOPENED = IssuesUpdateStateReasonEnum("reopened")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateStateReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateStateReasonEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -85,76 +86,98 @@ class IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum private constru
         @JvmField val HIGH = IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum && value == other.value
+        other is IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALREADY_APPLIED = IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum("already_applied")
         @JvmField
-        val ISSUE_ALREADY_CLOSED = IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum("issue_already_closed")
+        val ALREADY_APPLIED =
+            IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum("already_applied")
+        @JvmField
+        val ISSUE_ALREADY_CLOSED =
+            IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum("issue_already_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum && value == other.value
+        other is IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val LOW = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum("low")
-        @JvmField val MEDIUM = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum("medium")
-        @JvmField val HIGH = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum("high")
+        @JvmField
+        val MEDIUM = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum("medium")
+        @JvmField
+        val HIGH = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum(value)
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum && value == other.value
+        other is IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALREADY_APPLIED = IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum("already_applied")
+        val ALREADY_APPLIED =
+            IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum("already_applied")
         @JvmField
-        val ISSUE_ALREADY_CLOSED = IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum("issue_already_closed")
+        val ISSUE_ALREADY_CLOSED =
+            IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum(
+                "issue_already_closed"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum(value)
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -164,35 +187,44 @@ class IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum private constructo
         @JvmField val HIGH = IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALREADY_APPLIED = IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum("already_applied")
         @JvmField
-        val ISSUE_ALREADY_CLOSED = IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum("issue_already_closed")
+        val ALREADY_APPLIED =
+            IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum("already_applied")
+        @JvmField
+        val ISSUE_ALREADY_CLOSED =
+            IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum("issue_already_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsStateItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsStateItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsStateItemConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,35 +234,43 @@ class IssuesUpdateResponseSuggestionsStateItemConfidenceEnum private constructor
         @JvmField val HIGH = IssuesUpdateResponseSuggestionsStateItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsStateItemConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateResponseSuggestionsStateItemConfidenceEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALREADY_APPLIED = IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum("already_applied")
         @JvmField
-        val ISSUE_ALREADY_CLOSED = IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum("issue_already_closed")
+        val ALREADY_APPLIED =
+            IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum("already_applied")
+        @JvmField
+        val ISSUE_ALREADY_CLOSED =
+            IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum("issue_already_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -240,38 +280,46 @@ class IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum private constructor(
         @JvmField val HIGH = IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum(value)
     }
 }
 
-class IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALREADY_APPLIED = IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum("already_applied")
         @JvmField
-        val ISSUE_ALREADY_CLOSED = IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum("issue_already_closed")
+        val ALREADY_APPLIED =
+            IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum("already_applied")
+        @JvmField
+        val ISSUE_ALREADY_CLOSED =
+            IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum("issue_already_closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum(value)
     }
 }
 
 /**
- * The reason for locking the issue or pull request conversation. Lock will fail if you don't use one of these reasons: *
- * `off-topic` * `too heated` * `resolved` * `spam`
+ * The reason for locking the issue or pull request conversation. Lock will fail if you don't use
+ * one of these reasons: * `off-topic` * `too heated` * `resolved` * `spam`
  */
-class IssuesLockLockReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssuesLockLockReasonEnum && value == other.value
+class IssuesLockLockReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssuesLockLockReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -282,18 +330,18 @@ class IssuesLockLockReasonEnum private constructor(
         @JvmField val SPAM = IssuesLockLockReasonEnum("spam")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesLockLockReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesLockLockReasonEnum(value)
     }
 }
 
-/**
- * The state of the milestone. Either `open` or `closed`.
- */
-class IssuesCreateMilestoneStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssuesCreateMilestoneStateEnum && value == other.value
+/** The state of the milestone. Either `open` or `closed`. */
+class IssuesCreateMilestoneStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssuesCreateMilestoneStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -302,18 +350,18 @@ class IssuesCreateMilestoneStateEnum private constructor(
         @JvmField val CLOSED = IssuesCreateMilestoneStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesCreateMilestoneStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesCreateMilestoneStateEnum(value)
     }
 }
 
-/**
- * The state of the milestone. Either `open` or `closed`.
- */
-class IssuesUpdateMilestoneStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is IssuesUpdateMilestoneStateEnum && value == other.value
+/** The state of the milestone. Either `open` or `closed`. */
+class IssuesUpdateMilestoneStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is IssuesUpdateMilestoneStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -322,6 +370,7 @@ class IssuesUpdateMilestoneStateEnum private constructor(
         @JvmField val CLOSED = IssuesUpdateMilestoneStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesUpdateMilestoneStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = IssuesUpdateMilestoneStateEnum(value)
     }
 }

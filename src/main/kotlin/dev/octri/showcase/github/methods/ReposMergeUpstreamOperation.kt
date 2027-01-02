@@ -13,30 +13,31 @@ internal object ReposMergeUpstreamOperation {
     /**
      * Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch which should be updated to match
-     *   upstream.
+     * @param branch The name of the branch which should be updated to match upstream.
      */
     suspend fun reposMergeUpstream(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MergedUpstream {
         return reposMergeUpstreamWithRawResponse(clientConfig, owner, repo, branch, options).data
     }
 
-    /** [reposMergeUpstream], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposMergeUpstream], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposMergeUpstreamWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MergedUpstream> {
         return SdkClient.request<MergedUpstream>(
             SdkClient.RequestSpec(
@@ -46,7 +47,7 @@ internal object ReposMergeUpstreamOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("branch" to branch),
                 operationId = "reposMergeUpstream",
-                options = options
+                options = options,
             )
         )
     }

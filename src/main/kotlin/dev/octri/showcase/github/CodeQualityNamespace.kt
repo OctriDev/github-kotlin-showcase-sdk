@@ -15,9 +15,9 @@ import dev.octri.showcase.github.models.SecurityAdvisoriesListGlobalAdvisoriesDi
 
 class CodeQualityNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-     * endpoint with only public repositories.
+     * Lists code quality findings for a repository. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun listFindingsForRepo(
         owner: String,
@@ -27,7 +27,7 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         state: CodeQualityListFindingsForRepoState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeQualityFinding> {
         return dev.octri.showcase.github.methods.CodeQuality.codeQualityListFindingsForRepo(
             clientConfig,
@@ -38,43 +38,52 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             state,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-     * only public repositories.
+     * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint with private or public repositories, or the
+     * `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun getFinding(
         owner: String,
         repo: String,
         findingNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeQualityFinding {
         return dev.octri.showcase.github.methods.CodeQuality.codeQualityGetFinding(
             clientConfig,
             owner,
             repo,
             findingNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
-     * with only public repositories.
+     * Gets a code quality setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      */
-    suspend fun getSetup(owner: String, repo: String, options: RequestOptions? = null): CodeQualitySetup {
-        return dev.octri.showcase.github.methods.CodeQuality.codeQualityGetSetup(clientConfig, owner, repo, options)
+    suspend fun getSetup(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): CodeQualitySetup {
+        return dev.octri.showcase.github.methods.CodeQuality.codeQualityGetSetup(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
-     * with only public repositories.
+     * Updates a code quality setup configuration. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with private or public repositories, or
+     * the `public_repo` scope to use this endpoint with only public repositories.
      */
     suspend fun updateSetup(
         owner: String,
@@ -84,7 +93,7 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
         runnerLabel: String? = null,
         languages: List<CodeQualitySetupUpdateLanguagesItemEnum>? = null,
         aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.CodeQuality.codeQualityUpdateSetup(
             clientConfig,
@@ -95,19 +104,25 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
             runnerLabel,
             languages,
             aiFindingsOption,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CodeQualityNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CodeQualityNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-         * endpoint with only public repositories.
+         * Lists code quality findings for a repository. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint with private or public repositories,
+         * or the `public_repo` scope to use this endpoint with only public repositories.
          */
         suspend fun listFindingsForRepo(
             owner: String,
@@ -117,63 +132,65 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             state: CodeQualityListFindingsForRepoState? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeQualityFinding>> {
-            return dev.octri.showcase.github.methods.CodeQuality.codeQualityListFindingsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                direction,
-                before,
-                after,
-                state,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeQuality
+                .codeQualityListFindingsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    direction,
+                    before,
+                    after,
+                    state,
+                    options,
+                )
         }
 
         /**
-         * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-         * endpoint with only public repositories.
+         * Gets a single code quality finding. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint with private or public repositories, or the
+         * `public_repo` scope to use this endpoint with only public repositories.
          */
         suspend fun getFinding(
             owner: String,
             repo: String,
             findingNumber: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeQualityFinding> {
-            return dev.octri.showcase.github.methods.CodeQuality.codeQualityGetFindingWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                findingNumber,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeQuality
+                .codeQualityGetFindingWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    findingNumber,
+                    options,
+                )
         }
 
         /**
-         * Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-         * endpoint with only public repositories.
+         * Gets a code quality setup configuration. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint with private or public repositories,
+         * or the `public_repo` scope to use this endpoint with only public repositories.
          */
         suspend fun getSetup(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeQualitySetup> {
             return dev.octri.showcase.github.methods.CodeQuality.codeQualityGetSetupWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-         * endpoint with only public repositories.
+         * Updates a code quality setup configuration. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint with private or public repositories,
+         * or the `public_repo` scope to use this endpoint with only public repositories.
          */
         suspend fun updateSetup(
             owner: String,
@@ -183,20 +200,20 @@ class CodeQualityNamespace(private val clientConfig: ClientConfig) {
             runnerLabel: String? = null,
             languages: List<CodeQualitySetupUpdateLanguagesItemEnum>? = null,
             aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.CodeQuality.codeQualityUpdateSetupWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                state,
-                runnerType,
-                runnerLabel,
-                languages,
-                aiFindingsOption,
-                options
-            )
+            return dev.octri.showcase.github.methods.CodeQuality
+                .codeQualityUpdateSetupWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    runnerType,
+                    runnerLabel,
+                    languages,
+                    aiFindingsOption,
+                    options,
+                )
         }
-
     }
 }

@@ -8,9 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A release.
- */
+/** A release. */
 data class Release(
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
@@ -20,56 +18,36 @@ data class Release(
     @get:JsonInclude @JsonProperty("zipball_url") val zipballUrl: String?,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the tag.
-     */
+    /** The name of the tag. */
     @JsonProperty("tag_name") val tagName: String,
-    /**
-     * Specifies the commitish value that determines where the Git tag is created from.
-     */
+    /** Specifies the commitish value that determines where the Git tag is created from. */
     @JsonProperty("target_commitish") val targetCommitish: String,
     @get:JsonInclude val name: String?,
-    /**
-     * true to create a draft (unpublished) release, false to create a published one.
-     */
+    /** true to create a draft (unpublished) release, false to create a published one. */
     val draft: Boolean,
-    /**
-     * Whether to identify the release as a prerelease or a full release.
-     */
+    /** Whether to identify the release as a prerelease or a full release. */
     val prerelease: Boolean,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("published_at") val publishedAt: OffsetDateTime?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val author: SimpleUser,
     val assets: List<ReleaseAsset>,
     val body: String? = null,
-    /**
-     * Whether or not the release is immutable.
-     */
+    /** Whether or not the release is immutable. */
     val immutable: Boolean? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     @JsonProperty("body_html") val bodyHtml: String? = null,
     @JsonProperty("body_text") val bodyText: String? = null,
     @JsonProperty("mentions_count") val mentionsCount: Long? = null,
-    /**
-     * The URL of the release discussion.
-     */
+    /** The URL of the release discussion. */
     @JsonProperty("discussion_url") val discussionUrl: String? = null,
-    val reactions: ReactionRollup? = null
+    val reactions: ReactionRollup? = null,
 ) : SdkResource()
 
-/**
- * Generated name and body describing a release
- */
+/** Generated name and body describing a release */
 data class ReleaseNotesContent(
-    /**
-     * The generated name of the release
-     */
+    /** The generated name of the release */
     val name: String,
-    /**
-     * The generated body describing the contents of the release supporting markdown formatting
-     */
-    val body: String
+    /** The generated body describing the contents of the release supporting markdown formatting */
+    val body: String,
 ) : SdkResource()

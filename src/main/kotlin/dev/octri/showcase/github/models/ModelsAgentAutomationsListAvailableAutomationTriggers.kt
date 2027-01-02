@@ -12,16 +12,18 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(
-    val type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringTypeEnum,
-    /**
-     * The minimum accepted string length.
-     */
-    val minLength: Long? = null
+    val type:
+        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringTypeEnum,
+    /** The minimum accepted string length. */
+    val minLength: Long? = null,
 ) : SdkResource(), AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
 
-enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringTypeEnum(@JsonValue val value: String) {
+enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringTypeEnum(
+    @JsonValue val value: String
+) {
     STRING("string");
 
     override fun toString() = value
@@ -29,58 +31,65 @@ enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems(
-    val type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum,
-    /**
-     * The minimum accepted string item length.
-     */
-    val minLength: Long? = null
+    val type:
+        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum,
+    /** The minimum accepted string item length. */
+    val minLength: Long? = null,
 ) : SdkResource()
 
-class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum &&
+        other is
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val STRING = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum("string")
+        val STRING =
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum(
+                "string"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsTypeEnum(
+                value
+            )
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(
-    val type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayTypeEnum,
-    val items: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems,
-    /**
-     * The minimum accepted number of array items.
-     */
+    val type:
+        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayTypeEnum,
+    val items:
+        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems,
+    /** The minimum accepted number of array items. */
     val minItems: Long? = null,
-    /**
-     * The maximum accepted number of array items.
-     */
+    /** The maximum accepted number of array items. */
     val maxItems: Long? = null,
-    /**
-     * Whether duplicate array items are rejected.
-     */
-    val uniqueItems: Boolean? = null
+    /** Whether duplicate array items are rejected. */
+    val uniqueItems: Boolean? = null,
 ) : SdkResource(), AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
 
-enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayTypeEnum(@JsonValue val value: String) {
+enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayTypeEnum(
+    @JsonValue val value: String
+) {
     ARRAY("array");
 
     override fun toString() = value
@@ -88,17 +97,22 @@ enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(
-    val type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerTypeEnum
+    val type:
+        AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerTypeEnum
 ) : SdkResource(), AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
 
-enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerTypeEnum(@JsonValue val value: String) {
+enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerTypeEnum(
+    @JsonValue val value: String
+) {
     INTEGER("integer");
 
     override fun toString() = value
@@ -106,93 +120,109 @@ enum class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A restricted JSON Schema fragment describing the field value accepted by Automation create and update requests.
+ * A restricted JSON Schema fragment describing the field value accepted by Automation create and
+ * update requests.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true)
 @JsonSubTypes(
     JsonSubTypes.Type(
-        value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString::class,
-        name = "string"
+        value =
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString::class,
+        name = "string",
     ),
     JsonSubTypes.Type(
-        value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray::class,
-        name = "array"
+        value =
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray::class,
+        name = "array",
     ),
     JsonSubTypes.Type(
-        value = AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger::class,
-        name = "integer"
-    )
+        value =
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger::class,
+        name = "integer",
+    ),
 )
 sealed interface AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
 
-/**
- * A single validation error
- */
+/** A single validation error */
 data class AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem(
-    /**
-     * Machine-readable error code
-     */
+    /** Machine-readable error code */
     val code: AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum,
-    /**
-     * Human-readable message (populated when code is "custom")
-     */
-    val message: String? = null
+    /** Human-readable message (populated when code is "custom") */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * Machine-readable error code
- */
-class AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Machine-readable error code */
+class AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum &&
+        other is
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val MISSING = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("missing")
+        val MISSING =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "missing"
+            )
         @JvmField
-        val MISSING_FIELD = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("missing_field")
+        val MISSING_FIELD =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "missing_field"
+            )
         @JvmField
-        val INVALID = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("invalid")
+        val INVALID =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "invalid"
+            )
         @JvmField
-        val ALREADY_EXISTS = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("already_exists")
+        val ALREADY_EXISTS =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "already_exists"
+            )
         @JvmField
-        val UNPROCESSABLE = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("unprocessable")
+        val UNPROCESSABLE =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "unprocessable"
+            )
         @JvmField
-        val CUSTOM = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum("custom")
+        val CUSTOM =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                "custom"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCodeEnum(
+                value
+            )
     }
 }
 
 /**
- * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
- * contains validation details; for other error status codes only message and documentation_url are returned.
+ * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the
+ * errors array contains validation details; for other error status codes only message and
+ * documentation_url are returned.
  */
 data class AgentAutomationsListAvailableAutomationTriggersUnauthorizedError(
-    /**
-     * Summary message (e.g. "Validation Failed", "Not Found")
-     */
+    /** Summary message (e.g. "Validation Failed", "Not Found") */
     val message: String,
-    /**
-     * URL to relevant API documentation
-     */
+    /** URL to relevant API documentation */
     @JsonProperty("documentation_url") val documentationUrl: String,
-    /**
-     * List of validation errors (present only for 422 responses)
-     */
-    val errors: List<AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem>? = null
+    /** List of validation errors (present only for 422 responses) */
+    val errors: List<AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem>? =
+        null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody

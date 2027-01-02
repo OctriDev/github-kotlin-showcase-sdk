@@ -13,29 +13,31 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposListAutolinksOperation {
     /**
-     * Gets all autolinks that are configured for a repository. Information about autolinks are only available to
-     * repository administrators.
+     * Gets all autolinks that are configured for a repository. Information about autolinks are only
+     * available to repository administrators.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposListAutolinks(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Autolink> {
         return reposListAutolinksWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposListAutolinks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListAutolinks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListAutolinksWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Autolink>> {
         return SdkClient.request<List<Autolink>>(
             SdkClient.RequestSpec(
@@ -44,7 +46,7 @@ internal object ReposListAutolinksOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/autolinks",
                 config = clientConfig,
                 operationId = "reposListAutolinks",
-                options = options
+                options = options,
             )
         )
     }
@@ -54,19 +56,17 @@ internal object ReposCreateAutolinkOperation {
     /**
      * Users with admin access to the repository can create an autolink.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param keyPrefix This prefix appended by certain characters will generate a
-     *   link any time it is found in an issue, pull request, or commit.
-     * @param urlTemplate The URL must contain `<num>` for the reference number.
-     *   `<num>` matches different characters depending on the value of
-     *   `is_alphanumeric`.
-     * @param isAlphanumeric Whether this autolink reference matches alphanumeric
-     *   characters. If true, the `<num>` parameter of the `url_template` matches
-     *   alphanumeric characters `A-Z` (case insensitive), `0-9`, and `-`. If false,
-     *   this autolink reference only matches numeric characters.
+     * @param keyPrefix This prefix appended by certain characters will generate a link any time it
+     *   is found in an issue, pull request, or commit.
+     * @param urlTemplate The URL must contain `<num>` for the reference number. `<num>` matches
+     *   different characters depending on the value of `is_alphanumeric`.
+     * @param isAlphanumeric Whether this autolink reference matches alphanumeric characters. If
+     *   true, the `<num>` parameter of the `url_template` matches alphanumeric characters `A-Z`
+     *   (case insensitive), `0-9`, and `-`. If false, this autolink reference only matches numeric
+     *   characters.
      */
     suspend fun reposCreateAutolink(
         clientConfig: ClientConfig,
@@ -75,20 +75,24 @@ internal object ReposCreateAutolinkOperation {
         keyPrefix: String,
         urlTemplate: String,
         isAlphanumeric: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Autolink {
         return reposCreateAutolinkWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            keyPrefix,
-            urlTemplate,
-            isAlphanumeric,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                keyPrefix,
+                urlTemplate,
+                isAlphanumeric,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateAutolink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateAutolink], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposCreateAutolinkWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -96,7 +100,7 @@ internal object ReposCreateAutolinkOperation {
         keyPrefix: String,
         urlTemplate: String,
         isAlphanumeric: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Autolink> {
         return SdkClient.request<Autolink>(
             SdkClient.RequestSpec(
@@ -104,14 +108,15 @@ internal object ReposCreateAutolinkOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/autolinks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "key_prefix" to keyPrefix,
-                    "url_template" to urlTemplate,
-                    "is_alphanumeric" to SdkClient.omitIfNull(isAlphanumeric)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "key_prefix" to keyPrefix,
+                        "url_template" to urlTemplate,
+                        "is_alphanumeric" to SdkClient.omitIfNull(isAlphanumeric),
+                    ),
                 operationId = "reposCreateAutolink",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -119,13 +124,12 @@ internal object ReposCreateAutolinkOperation {
 
 internal object ReposGetAutolinkOperation {
     /**
-     * This returns a single autolink reference by ID that was configured for the given repository. Information about
-     * autolinks are only available to repository administrators.
+     * This returns a single autolink reference by ID that was configured for the given repository.
+     * Information about autolinks are only available to repository administrators.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param autolinkId The unique identifier of the autolink.
      */
     suspend fun reposGetAutolink(
@@ -133,18 +137,21 @@ internal object ReposGetAutolinkOperation {
         owner: String,
         repo: String,
         autolinkId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Autolink {
         return reposGetAutolinkWithRawResponse(clientConfig, owner, repo, autolinkId, options).data
     }
 
-    /** [reposGetAutolink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetAutolink], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetAutolinkWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         autolinkId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Autolink> {
         return SdkClient.request<Autolink>(
             SdkClient.RequestSpec(
@@ -155,7 +162,7 @@ internal object ReposGetAutolinkOperation {
                 config = clientConfig,
                 operationId = "reposGetAutolink",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -163,13 +170,12 @@ internal object ReposGetAutolinkOperation {
 
 internal object ReposDeleteAutolinkOperation {
     /**
-     * This deletes a single autolink reference by ID that was configured for the given repository. Information about
-     * autolinks are only available to repository administrators.
+     * This deletes a single autolink reference by ID that was configured for the given repository.
+     * Information about autolinks are only available to repository administrators.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param autolinkId The unique identifier of the autolink.
      */
     suspend fun reposDeleteAutolink(
@@ -177,18 +183,22 @@ internal object ReposDeleteAutolinkOperation {
         owner: String,
         repo: String,
         autolinkId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteAutolinkWithRawResponse(clientConfig, owner, repo, autolinkId, options).data
+        return reposDeleteAutolinkWithRawResponse(clientConfig, owner, repo, autolinkId, options)
+            .data
     }
 
-    /** [reposDeleteAutolink], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteAutolink], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposDeleteAutolinkWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         autolinkId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -200,7 +210,7 @@ internal object ReposDeleteAutolinkOperation {
                 operationId = "reposDeleteAutolink",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

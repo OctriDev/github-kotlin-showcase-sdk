@@ -11,150 +11,178 @@ import kotlinx.coroutines.flow.Flow
 
 class LicensesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to
+     * featured licenses, and use `page` and `per_page` to paginate the results.
      *
-     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
+     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a
+     * repository ."
      */
     suspend fun getAllCommonlyUsed(
         featured: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<LicenseSimple> {
         return dev.octri.showcase.github.methods.Licenses.licensesGetAllCommonlyUsed(
             clientConfig,
             featured,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to
+     * featured licenses, and use `page` and `per_page` to paginate the results.
      *
-     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
+     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a
+     * repository ."
      */
     fun getAllCommonlyUsedPaginated(
         featured: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<LicenseSimple> {
         return dev.octri.showcase.github.methods.Licenses.licensesGetAllCommonlyUsedPaginated(
             clientConfig,
             featured,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to
+     * featured licenses, and use `page` and `per_page` to paginate the results.
      *
-     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
+     * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a
+     * repository ."
      */
     fun getAllCommonlyUsedPages(
         featured: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<LicenseSimple>, LicenseSimple>> {
         return dev.octri.showcase.github.methods.Licenses.licensesGetAllCommonlyUsedPages(
             clientConfig,
             featured,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves information about a specific license. Use `license` to identify the license whose details you need,
-     * including its permissions, conditions, limitations, and license text.
+     * Retrieves information about a specific license. Use `license` to identify the license whose
+     * details you need, including its permissions, conditions, limitations, and license text.
      *
-     * Gets information about a specific license. For more information, see "Licensing a repository ."
+     * Gets information about a specific license. For more information, see "Licensing a repository
+     * ."
      */
     suspend fun get(license: String, options: RequestOptions? = null): License {
-        return dev.octri.showcase.github.methods.Licenses.licensesGet(clientConfig, license, options)
+        return dev.octri.showcase.github.methods.Licenses.licensesGet(
+            clientConfig,
+            license,
+            options,
+        )
     }
 
     /**
-     * This method returns the contents of the repository's license file, if one is detected. This endpoint supports the
-     * following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
-     * Returns the raw contents of the license. - **`application/vnd.github.html+json`**: Returns the license contents
-     * in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+     * This method returns the contents of the repository's license file, if one is detected. This
+     * endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github.raw+json`**: Returns the raw contents of the license. -
+     * **`application/vnd.github.html+json`**: Returns the license contents in HTML. Markup
+     * languages are rendered to HTML using GitHub's open-source Markup library.
      */
     suspend fun getForRepo(
         owner: String,
         repo: String,
         ref: CodeScanningRef? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): LicenseContent {
-        return dev.octri.showcase.github.methods.Licenses.licensesGetForRepo(clientConfig, owner, repo, ref, options)
+        return dev.octri.showcase.github.methods.Licenses.licensesGetForRepo(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [LicensesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [LicensesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses,
-         * and use `page` and `per_page` to paginate the results.
+         * Lists commonly used licenses available on GitHub. Use `featured` to filter the results to
+         * featured licenses, and use `page` and `per_page` to paginate the results.
          *
-         * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
+         * Lists the most commonly used licenses on GitHub. For more information, see "Licensing a
+         * repository ."
          */
         suspend fun getAllCommonlyUsed(
             featured: Boolean? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<LicenseSimple>> {
-            return dev.octri.showcase.github.methods.Licenses.licensesGetAllCommonlyUsedWithRawResponse(
+            return dev.octri.showcase.github.methods.Licenses
+                .licensesGetAllCommonlyUsedWithRawResponse(
+                    clientConfig,
+                    featured,
+                    perPage,
+                    page,
+                    options,
+                )
+        }
+
+        /**
+         * Retrieves information about a specific license. Use `license` to identify the license
+         * whose details you need, including its permissions, conditions, limitations, and license
+         * text.
+         *
+         * Gets information about a specific license. For more information, see "Licensing a
+         * repository ."
+         */
+        suspend fun get(license: String, options: RequestOptions? = null): SdkResponse<License> {
+            return dev.octri.showcase.github.methods.Licenses.licensesGetWithRawResponse(
                 clientConfig,
-                featured,
-                perPage,
-                page,
-                options
+                license,
+                options,
             )
         }
 
         /**
-         * Retrieves information about a specific license. Use `license` to identify the license whose details you need,
-         * including its permissions, conditions, limitations, and license text.
-         *
-         * Gets information about a specific license. For more information, see "Licensing a repository ."
-         */
-        suspend fun get(license: String, options: RequestOptions? = null): SdkResponse<License> {
-            return dev.octri.showcase.github.methods.Licenses.licensesGetWithRawResponse(clientConfig, license, options)
-        }
-
-        /**
-         * This method returns the contents of the repository's license file, if one is detected. This endpoint supports
-         * the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github.raw+json`**: Returns the raw contents of the license. -
-         * **`application/vnd.github.html+json`**: Returns the license contents in HTML. Markup languages are rendered
-         * to HTML using GitHub's open-source Markup library.
+         * This method returns the contents of the repository's license file, if one is detected.
+         * This endpoint supports the following custom media types. For more information, see "Media
+         * types." - **`application/vnd.github.raw+json`**: Returns the raw contents of the
+         * license. - **`application/vnd.github.html+json`**: Returns the license contents in HTML.
+         * Markup languages are rendered to HTML using GitHub's open-source Markup library.
          */
         suspend fun getForRepo(
             owner: String,
             repo: String,
             ref: CodeScanningRef? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<LicenseContent> {
             return dev.octri.showcase.github.methods.Licenses.licensesGetForRepoWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
-
     }
 }

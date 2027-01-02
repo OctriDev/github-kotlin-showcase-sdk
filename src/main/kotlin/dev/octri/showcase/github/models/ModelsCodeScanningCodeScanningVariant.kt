@@ -11,36 +11,31 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class CodeScanningVariantAnalysisScannedRepositoriesItem(
-    /**
-     * Repository Identifier
-     */
+    /** Repository Identifier */
     val repository: CodeScanningVariantAnalysisRepository,
-    /**
-     * The new status of the CodeQL variant analysis repository task.
-     */
+    /** The new status of the CodeQL variant analysis repository task. */
     @JsonProperty("analysis_status") val analysisStatus: CodeScanningVariantAnalysisStatus,
     /**
-     * The number of results in the case of a successful analysis. This is only available for successful analyses.
+     * The number of results in the case of a successful analysis. This is only available for
+     * successful analyses.
      */
     @JsonProperty("result_count") val resultCount: Long? = null,
-    /**
-     * The size of the artifact. This is only available for successful analyses.
-     */
+    /** The size of the artifact. This is only available for successful analyses. */
     @JsonProperty("artifact_size_in_bytes") val artifactSizeInBytes: Long? = null,
     /**
-     * The reason of the failure of this repo task. This is only available if the repository task has failed.
+     * The reason of the failure of this repo task. This is only available if the repository task
+     * has failed.
      */
-    @JsonProperty("failure_message") val failureMessage: String? = null
+    @JsonProperty("failure_message") val failureMessage: String? = null,
 ) : SdkResource()
 
-/**
- * The new status of the CodeQL variant analysis repository task.
- */
-class CodeScanningVariantAnalysisStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningVariantAnalysisStatus && value == other.value
+/** The new status of the CodeQL variant analysis repository task. */
+class CodeScanningVariantAnalysisStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningVariantAnalysisStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,97 +48,93 @@ class CodeScanningVariantAnalysisStatus private constructor(
         @JvmField val TIMED_OUT = CodeScanningVariantAnalysisStatus("timed_out")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningVariantAnalysisStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningVariantAnalysisStatus(value)
     }
 }
 
 data class CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos(
-    /**
-     * The total number of repositories that were skipped for this reason.
-     */
+    /** The total number of repositories that were skipped for this reason. */
     @JsonProperty("repository_count") val repositoryCount: Long,
     /**
-     * A list of full repository names that were skipped. This list may not include all repositories that were skipped.
+     * A list of full repository names that were skipped. This list may not include all repositories
+     * that were skipped.
      */
-    @JsonProperty("repository_full_names") val repositoryFullNames: List<String>
+    @JsonProperty("repository_full_names") val repositoryFullNames: List<String>,
 ) : SdkResource()
 
 /**
- * Information about repositories that were skipped from processing. This information is only available to the user that
- * initiated the variant analysis.
+ * Information about repositories that were skipped from processing. This information is only
+ * available to the user that initiated the variant analysis.
  */
 data class CodeScanningVariantAnalysisSkippedRepositories(
-    @JsonProperty("access_mismatch_repos") val accessMismatchRepos: CodeScanningVariantAnalysisSkippedRepoGroup,
-    @JsonProperty("not_found_repos") val notFoundRepos: CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos,
-    @JsonProperty("no_codeql_db_repos") val noCodeqlDbRepos: CodeScanningVariantAnalysisSkippedRepoGroup,
-    @JsonProperty("over_limit_repos") val overLimitRepos: CodeScanningVariantAnalysisSkippedRepoGroup
+    @JsonProperty("access_mismatch_repos")
+    val accessMismatchRepos: CodeScanningVariantAnalysisSkippedRepoGroup,
+    @JsonProperty("not_found_repos")
+    val notFoundRepos: CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos,
+    @JsonProperty("no_codeql_db_repos")
+    val noCodeqlDbRepos: CodeScanningVariantAnalysisSkippedRepoGroup,
+    @JsonProperty("over_limit_repos")
+    val overLimitRepos: CodeScanningVariantAnalysisSkippedRepoGroup,
 ) : SdkResource()
 
-/**
- * A run of a CodeQL query against one or more repositories.
- */
+/** A run of a CodeQL query against one or more repositories. */
 data class CodeScanningVariantAnalysis(
-    /**
-     * The ID of the variant analysis.
-     */
+    /** The ID of the variant analysis. */
     val id: Long,
-    /**
-     * A GitHub repository.
-     */
+    /** A GitHub repository. */
     @JsonProperty("controller_repo") val controllerRepo: SimpleRepository,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
-    /**
-     * The language targeted by the CodeQL query
-     */
+    /** The language targeted by the CodeQL query */
     @JsonProperty("query_language") val queryLanguage: CodeScanningVariantAnalysisLanguage,
-    /**
-     * The download url for the query pack.
-     */
+    /** The download url for the query pack. */
     @JsonProperty("query_pack_url") val queryPackUrl: String,
     val status: CodeScanningVariantAnalysisStatusEnum,
     /**
-     * The date and time at which the variant analysis was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variant analysis was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     /**
-     * The date and time at which the variant analysis was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variant analysis was last updated, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
     /**
-     * The date and time at which the variant analysis was completed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will
-     * be null if the variant analysis has not yet completed or this information is not available.
+     * The date and time at which the variant analysis was completed, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ. Will be null if the variant analysis has not yet completed or this
+     * information is not available.
      */
     @JsonProperty("completed_at") val completedAt: OffsetDateTime? = null,
     /**
-     * The GitHub Actions workflow run used to execute this variant analysis. This is only available if the workflow run
-     * has started.
+     * The GitHub Actions workflow run used to execute this variant analysis. This is only available
+     * if the workflow run has started.
      */
     @JsonProperty("actions_workflow_run_id") val actionsWorkflowRunId: Long? = null,
     /**
-     * The reason for a failure of the variant analysis. This is only available if the variant analysis has failed.
+     * The reason for a failure of the variant analysis. This is only available if the variant
+     * analysis has failed.
      */
-    @JsonProperty("failure_reason") val failureReason: CodeScanningVariantAnalysisFailureReasonEnum? = null,
+    @JsonProperty("failure_reason")
+    val failureReason: CodeScanningVariantAnalysisFailureReasonEnum? = null,
     @JsonProperty("scanned_repositories")
     val scannedRepositories: List<CodeScanningVariantAnalysisScannedRepositoriesItem>? = null,
     /**
-     * Information about repositories that were skipped from processing. This information is only available to the user
-     * that initiated the variant analysis.
+     * Information about repositories that were skipped from processing. This information is only
+     * available to the user that initiated the variant analysis.
      */
     @JsonProperty("skipped_repositories")
-    val skippedRepositories: CodeScanningVariantAnalysisSkippedRepositories? = null
+    val skippedRepositories: CodeScanningVariantAnalysisSkippedRepositories? = null,
 ) : SdkResource()
 
-/**
- * The language targeted by the CodeQL query
- */
-class CodeScanningVariantAnalysisLanguage private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningVariantAnalysisLanguage && value == other.value
+/** The language targeted by the CodeQL query */
+class CodeScanningVariantAnalysisLanguage private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningVariantAnalysisLanguage && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -160,15 +151,17 @@ class CodeScanningVariantAnalysisLanguage private constructor(
         @JvmField val SWIFT = CodeScanningVariantAnalysisLanguage("swift")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningVariantAnalysisLanguage(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningVariantAnalysisLanguage(value)
     }
 }
 
-class CodeScanningVariantAnalysisStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningVariantAnalysisStatusEnum && value == other.value
+class CodeScanningVariantAnalysisStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningVariantAnalysisStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,100 +172,89 @@ class CodeScanningVariantAnalysisStatusEnum private constructor(
         @JvmField val CANCELLED = CodeScanningVariantAnalysisStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningVariantAnalysisStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningVariantAnalysisStatusEnum(value)
     }
 }
 
 /**
- * The reason for a failure of the variant analysis. This is only available if the variant analysis has failed.
+ * The reason for a failure of the variant analysis. This is only available if the variant analysis
+ * has failed.
  */
-class CodeScanningVariantAnalysisFailureReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningVariantAnalysisFailureReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningVariantAnalysisFailureReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val NO_REPOS_QUERIED = CodeScanningVariantAnalysisFailureReasonEnum("no_repos_queried")
         @JvmField
-        val ACTIONS_WORKFLOW_RUN_FAILED = CodeScanningVariantAnalysisFailureReasonEnum("actions_workflow_run_failed")
-        @JvmField val INTERNAL_ERROR = CodeScanningVariantAnalysisFailureReasonEnum("internal_error")
+        val NO_REPOS_QUERIED = CodeScanningVariantAnalysisFailureReasonEnum("no_repos_queried")
+        @JvmField
+        val ACTIONS_WORKFLOW_RUN_FAILED =
+            CodeScanningVariantAnalysisFailureReasonEnum("actions_workflow_run_failed")
+        @JvmField
+        val INTERNAL_ERROR = CodeScanningVariantAnalysisFailureReasonEnum("internal_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningVariantAnalysisFailureReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningVariantAnalysisFailureReasonEnum(value)
     }
 }
 
-/**
- * Repository Identifier
- */
+/** Repository Identifier */
 data class CodeScanningVariantAnalysisRepository(
-    /**
-     * A unique identifier of the repository.
-     */
+    /** A unique identifier of the repository. */
     val id: Long,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
-    /**
-     * The full, globally unique, name of the repository.
-     */
+    /** The full, globally unique, name of the repository. */
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * Whether the repository is private.
-     */
+    /** Whether the repository is private. */
     val private: Boolean,
     @JsonProperty("stargazers_count") val stargazersCount: Long,
-    @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?
+    @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
 ) : SdkResource()
 
 data class CodeScanningVariantAnalysisRepoTask(
-    /**
-     * A GitHub repository.
-     */
+    /** A GitHub repository. */
     val repository: SimpleRepository,
-    /**
-     * The new status of the CodeQL variant analysis repository task.
-     */
+    /** The new status of the CodeQL variant analysis repository task. */
     @JsonProperty("analysis_status") val analysisStatus: CodeScanningVariantAnalysisStatus,
-    /**
-     * The size of the artifact. This is only available for successful analyses.
-     */
+    /** The size of the artifact. This is only available for successful analyses. */
     @JsonProperty("artifact_size_in_bytes") val artifactSizeInBytes: Long? = null,
     /**
-     * The number of results in the case of a successful analysis. This is only available for successful analyses.
+     * The number of results in the case of a successful analysis. This is only available for
+     * successful analyses.
      */
     @JsonProperty("result_count") val resultCount: Long? = null,
     /**
-     * The reason of the failure of this repo task. This is only available if the repository task has failed.
+     * The reason of the failure of this repo task. This is only available if the repository task
+     * has failed.
      */
     @JsonProperty("failure_message") val failureMessage: String? = null,
     /**
-     * The SHA of the commit the CodeQL database was built against. This is only available for successful analyses.
+     * The SHA of the commit the CodeQL database was built against. This is only available for
+     * successful analyses.
      */
     @JsonProperty("database_commit_sha") val databaseCommitSha: String? = null,
-    /**
-     * The source location prefix to use. This is only available for successful analyses.
-     */
+    /** The source location prefix to use. This is only available for successful analyses. */
     @JsonProperty("source_location_prefix") val sourceLocationPrefix: String? = null,
-    /**
-     * The URL of the artifact. This is only available for successful analyses.
-     */
-    @JsonProperty("artifact_url") val artifactUrl: String? = null
+    /** The URL of the artifact. This is only available for successful analyses. */
+    @JsonProperty("artifact_url") val artifactUrl: String? = null,
 ) : SdkResource()
 
 data class CodeScanningVariantAnalysisSkippedRepoGroup(
-    /**
-     * The total number of repositories that were skipped for this reason.
-     */
+    /** The total number of repositories that were skipped for this reason. */
     @JsonProperty("repository_count") val repositoryCount: Long,
     /**
-     * A list of repositories that were skipped. This list may not include all repositories that were skipped. This is
-     * only available when the repository was found and the user has access to it.
+     * A list of repositories that were skipped. This list may not include all repositories that
+     * were skipped. This is only available when the repository was found and the user has access to
+     * it.
      */
-    val repositories: List<CodeScanningVariantAnalysisRepository>
+    val repositories: List<CodeScanningVariantAnalysisRepository>,
 ) : SdkResource()

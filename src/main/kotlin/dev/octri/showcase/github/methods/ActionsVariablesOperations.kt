@@ -20,65 +20,73 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListOrgVariablesOperation {
     /**
-     * Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all organization variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListOrgVariables(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListOrgVariablesResponse {
-        return actionsListOrgVariablesWithRawResponse(clientConfig, org, perPage, page, options).data
+        return actionsListOrgVariablesWithRawResponse(clientConfig, org, perPage, page, options)
+            .data
     }
 
     /**
-     * [actionsListOrgVariables], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsListOrgVariables], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListOrgVariablesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListOrgVariablesResponse> {
         return SdkClient.request<Actions.ActionsListOrgVariablesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/variables",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListOrgVariables",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all organization variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListOrgVariablesPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationActionsVariable> =
         sdkItems(actionsListOrgVariablesPages(clientConfig, org, perPage, page, options))
 
@@ -88,34 +96,35 @@ internal object ActionsListOrgVariablesOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Actions.ActionsListOrgVariablesResponse, OrganizationActionsVariable>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListOrgVariables(clientConfig, org, perPage, count, options)
-        val found = answer.variables.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer = actionsListOrgVariables(clientConfig, org, perPage, count, options)
+            val found = answer.variables.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateOrgVariableOperation {
     /**
-     * Creates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
-     * tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Creates an organization variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use
+     * this endpoint. If the repository is private, OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
      * @param value The value of the variable.
-     * @param visibility The type of repositories in the organization that can access
-     *   the variable. `selected` means only the repositories specified by
-     *   `selected_repository_ids` can access the variable.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   organization variable. You can only provide a list of repository ids when the
-     *   `visibility` is set to `selected`.
+     * @param visibility The type of repositories in the organization that can access the variable.
+     *   `selected` means only the repositories specified by `selected_repository_ids` can access
+     *   the variable.
+     * @param selectedRepositoryIds An array of repository ids that can access the organization
+     *   variable. You can only provide a list of repository ids when the `visibility` is set to
+     *   `selected`.
      */
     suspend fun actionsCreateOrgVariable(
         clientConfig: ClientConfig,
@@ -124,21 +133,23 @@ internal object ActionsCreateOrgVariableOperation {
         value: String,
         visibility: ActionsCreateOrgVariableVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return actionsCreateOrgVariableWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            value,
-            visibility,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                value,
+                visibility,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsCreateOrgVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -147,21 +158,22 @@ internal object ActionsCreateOrgVariableOperation {
         value: String,
         visibility: ActionsCreateOrgVariableVisibilityEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/variables",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "value" to value,
-                    "visibility" to visibility,
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "value" to value,
+                        "visibility" to visibility,
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "actionsCreateOrgVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -169,10 +181,11 @@ internal object ActionsCreateOrgVariableOperation {
 
 internal object ActionsGetOrgVariableOperation {
     /**
-     * Gets a specific variable in an organization. The authenticated user must have collaborator access to a repository
-     * to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the`admin:org` scope
-     * to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets a specific variable in an organization. The authenticated user must have collaborator
+     * access to a repository to create, update, or read variables. OAuth tokens and personal access
+     * tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
@@ -181,17 +194,20 @@ internal object ActionsGetOrgVariableOperation {
         clientConfig: ClientConfig,
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationActionsVariable {
         return actionsGetOrgVariableWithRawResponse(clientConfig, org, name, options).data
     }
 
-    /** [actionsGetOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetOrgVariable], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsGetOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationActionsVariable> {
         return SdkClient.request<OrganizationActionsVariable>(
             SdkClient.RequestSpec(
@@ -200,7 +216,7 @@ internal object ActionsGetOrgVariableOperation {
                     "/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
                 operationId = "actionsGetOrgVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -208,21 +224,21 @@ internal object ActionsGetOrgVariableOperation {
 
 internal object ActionsUpdateOrgVariableOperation {
     /**
-     * Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
-     * have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
-     * scope is also required.
+     * Updates an organization variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint. If the repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
      * @param name2 The name of the variable.
      * @param value The value of the variable.
-     * @param visibility The type of repositories in the organization that can access
-     *   the variable. `selected` means only the repositories specified by
-     *   `selected_repository_ids` can access the variable.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   organization variable. You can only provide a list of repository ids when the
-     *   `visibility` is set to `selected`.
+     * @param visibility The type of repositories in the organization that can access the variable.
+     *   `selected` means only the repositories specified by `selected_repository_ids` can access
+     *   the variable.
+     * @param selectedRepositoryIds An array of repository ids that can access the organization
+     *   variable. You can only provide a list of repository ids when the `visibility` is set to
+     *   `selected`.
      */
     suspend fun actionsUpdateOrgVariable(
         clientConfig: ClientConfig,
@@ -232,22 +248,24 @@ internal object ActionsUpdateOrgVariableOperation {
         value: String? = null,
         visibility: ActionsUpdateOrgVariableVisibilityEnum? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsUpdateOrgVariableWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            name2,
-            value,
-            visibility,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                name2,
+                value,
+                visibility,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsUpdateOrgVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsUpdateOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -257,7 +275,7 @@ internal object ActionsUpdateOrgVariableOperation {
         value: String? = null,
         visibility: ActionsUpdateOrgVariableVisibilityEnum? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -265,15 +283,16 @@ internal object ActionsUpdateOrgVariableOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/variables" +
                     "/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name2),
-                    "value" to SdkClient.omitIfNull(value),
-                    "visibility" to SdkClient.omitIfNull(visibility),
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name2),
+                        "value" to SdkClient.omitIfNull(value),
+                        "visibility" to SdkClient.omitIfNull(visibility),
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "actionsUpdateOrgVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -281,10 +300,11 @@ internal object ActionsUpdateOrgVariableOperation {
 
 internal object ActionsDeleteOrgVariableOperation {
     /**
-     * Deletes an organization variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need
-     * the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes an organization variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
@@ -293,19 +313,20 @@ internal object ActionsDeleteOrgVariableOperation {
         clientConfig: ClientConfig,
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsDeleteOrgVariableWithRawResponse(clientConfig, org, name, options).data
     }
 
     /**
-     * [actionsDeleteOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsDeleteOrgVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -315,7 +336,7 @@ internal object ActionsDeleteOrgVariableOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteOrgVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -323,17 +344,18 @@ internal object ActionsDeleteOrgVariableOperation {
 
 internal object ActionsListSelectedReposForOrgVariableOperation {
     /**
-     * Lists all repositories that can access an organization variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization variable that is available to selected
+     * repositories. Authenticated users must have collaborator access to a repository to create,
+     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelectedReposForOrgVariable(
         clientConfig: ClientConfig,
@@ -341,21 +363,22 @@ internal object ActionsListSelectedReposForOrgVariableOperation {
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelectedReposForOrgVariableResponse {
         return actionsListSelectedReposForOrgVariableWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelectedReposForOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListSelectedReposForOrgVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListSelectedReposForOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -363,7 +386,7 @@ internal object ActionsListSelectedReposForOrgVariableOperation {
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelectedReposForOrgVariableResponse> {
         return SdkClient.request<Actions.ActionsListSelectedReposForOrgVariableResponse>(
             SdkClient.RequestSpec(
@@ -371,25 +394,30 @@ internal object ActionsListSelectedReposForOrgVariableOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/variables" +
                     "/${SdkClient.encodePathSegment(name, name = "name")}/repositories",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "actionsListSelectedReposForOrgVariable",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all repositories that can access an organization variable that is available to selected repositories.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Lists all repositories that can access an organization variable that is available to selected
+     * repositories. Authenticated users must have collaborator access to a repository to create,
+     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelectedReposForOrgVariablePaginated(
         clientConfig: ClientConfig,
@@ -397,68 +425,90 @@ internal object ActionsListSelectedReposForOrgVariableOperation {
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(actionsListSelectedReposForOrgVariablePages(clientConfig, org, name, page, perPage, options))
+        sdkItems(
+            actionsListSelectedReposForOrgVariablePages(
+                clientConfig,
+                org,
+                name,
+                page,
+                perPage,
+                options,
+            )
+        )
 
-    /** The pages of [actionsListSelectedReposForOrgVariablePaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelectedReposForOrgVariablePaginated], each with the answer it came
+     * in.
+     */
     fun actionsListSelectedReposForOrgVariablePages(
         clientConfig: ClientConfig,
         org: String,
         name: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Actions.ActionsListSelectedReposForOrgVariableResponse, MinimalRepository>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelectedReposForOrgVariable(clientConfig, org, name, count, perPage, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                actionsListSelectedReposForOrgVariable(
+                    clientConfig,
+                    org,
+                    name,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsSetSelectedReposForOrgVariableOperation {
     /**
-     * Replaces all repositories for an organization variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also…
+     * Replaces all repositories for an organization variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
-     * @param selectedRepositoryIds The IDs of the repositories that can access the
-     *   organization variable.
+     * @param selectedRepositoryIds The IDs of the repositories that can access the organization
+     *   variable.
      */
     suspend fun actionsSetSelectedReposForOrgVariable(
         clientConfig: ClientConfig,
         org: String,
         name: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetSelectedReposForOrgVariableWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetSelectedReposForOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsSetSelectedReposForOrgVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsSetSelectedReposForOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         name: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -469,7 +519,7 @@ internal object ActionsSetSelectedReposForOrgVariableOperation {
                 body = SdkClient.bodyMap("selected_repository_ids" to selectedRepositoryIds),
                 operationId = "actionsSetSelectedReposForOrgVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -477,16 +527,17 @@ internal object ActionsSetSelectedReposForOrgVariableOperation {
 
 internal object ActionsAddSelectedRepoToOrgVariableOperation {
     /**
-     * Adds a repository to an organization variable configured for selected repositories. Use `name` and
-     * `repository_id` to identify the variable and repository to include; the variable must have `visibility` set to
-     * `selected`. The authenticated user must have collaborator access to the repository, and the token must have the
-     * required organization scope.
+     * Adds a repository to an organization variable configured for selected repositories. Use
+     * `name` and `repository_id` to identify the variable and repository to include; the variable
+     * must have `visibility` set to `selected`. The authenticated user must have collaborator
+     * access to the repository, and the token must have the required organization scope.
      *
-     * Adds a repository to an organization variable that is available to selected repositories. Organization variables
-     * that are available to selected repositories have their `visibility` field set to `selected`. Authenticated users
-     * must have collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
-     * tokens and personal access tokens…
+     * Adds a repository to an organization variable that is available to selected repositories.
+     * Organization variables that are available to selected repositories have their `visibility`
+     * field set to `selected`. Authenticated users must have collaborator access to a repository to
+     * create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
+     * personal access tokens…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
@@ -496,21 +547,28 @@ internal object ActionsAddSelectedRepoToOrgVariableOperation {
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsAddSelectedRepoToOrgVariableWithRawResponse(clientConfig, org, name, repositoryId, options).data
+        return actionsAddSelectedRepoToOrgVariableWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddSelectedRepoToOrgVariable], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsAddSelectedRepoToOrgVariable], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsAddSelectedRepoToOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -521,7 +579,7 @@ internal object ActionsAddSelectedRepoToOrgVariableOperation {
                 config = clientConfig,
                 operationId = "actionsAddSelectedRepoToOrgVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -529,16 +587,17 @@ internal object ActionsAddSelectedRepoToOrgVariableOperation {
 
 internal object ActionsRemoveSelectedRepoFromOrgVariableOperation {
     /**
-     * Removes a repository from an organization variable configured for selected repositories. Use `name` and
-     * `repository_id` to identify the variable and repository to remove; the variable must have `visibility` set to
-     * `selected`. The authenticated user must have collaborator access to the repository, and the token must have the
-     * required organization scope.
+     * Removes a repository from an organization variable configured for selected repositories. Use
+     * `name` and `repository_id` to identify the variable and repository to remove; the variable
+     * must have `visibility` set to `selected`. The authenticated user must have collaborator
+     * access to the repository, and the token must have the required organization scope.
      *
-     * Removes a repository from an organization variable that is available to selected repositories. Organization
-     * variables that are available to selected repositories have their `visibility` field set to `selected`.
-     * Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also…
+     * Removes a repository from an organization variable that is available to selected
+     * repositories. Organization variables that are available to selected repositories have their
+     * `visibility` field set to `selected`. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+     * `repo` scope is also…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the variable.
@@ -548,27 +607,28 @@ internal object ActionsRemoveSelectedRepoFromOrgVariableOperation {
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsRemoveSelectedRepoFromOrgVariableWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveSelectedRepoFromOrgVariable], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsRemoveSelectedRepoFromOrgVariable], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsRemoveSelectedRepoFromOrgVariableWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         name: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -579,7 +639,7 @@ internal object ActionsRemoveSelectedRepoFromOrgVariableOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveSelectedRepoFromOrgVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -587,18 +647,17 @@ internal object ActionsRemoveSelectedRepoFromOrgVariableOperation {
 
 internal object ActionsListRepoVariablesOperation {
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListRepoVariables(
         clientConfig: ClientConfig,
@@ -606,13 +665,22 @@ internal object ActionsListRepoVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListRepoVariablesResponse {
-        return actionsListRepoVariablesWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return actionsListRepoVariablesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListRepoVariables], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsListRepoVariables], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListRepoVariablesWithRawResponse(
         clientConfig: ClientConfig,
@@ -620,7 +688,7 @@ internal object ActionsListRepoVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListRepoVariablesResponse> {
         return SdkClient.request<Actions.ActionsListRepoVariablesResponse>(
             SdkClient.RequestSpec(
@@ -628,26 +696,29 @@ internal object ActionsListRepoVariablesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/variables",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListRepoVariables",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
-     * update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Lists all repository variables. Authenticated users must have collaborator access to a
+     * repository to create, update, or read variables. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 30). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 30). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListRepoVariablesPaginated(
         clientConfig: ClientConfig,
@@ -655,7 +726,7 @@ internal object ActionsListRepoVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ActionsVariable> =
         sdkItems(actionsListRepoVariablesPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -666,27 +737,29 @@ internal object ActionsListRepoVariablesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListRepoVariablesResponse, ActionsVariable>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListRepoVariables(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.variables.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListRepoVariablesResponse, ActionsVariable>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListRepoVariables(clientConfig, owner, repo, perPage, count, options)
+            val found = answer.variables.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsCreateRepoVariableOperation {
     /**
-     * Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Creates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
      * @param value The value of the variable.
      */
@@ -696,13 +769,22 @@ internal object ActionsCreateRepoVariableOperation {
         repo: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
-        return actionsCreateRepoVariableWithRawResponse(clientConfig, owner, repo, name, value, options).data
+        return actionsCreateRepoVariableWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                value,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateRepoVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsCreateRepoVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateRepoVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -710,7 +792,7 @@ internal object ActionsCreateRepoVariableOperation {
         repo: String,
         name: String,
         value: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -720,7 +802,7 @@ internal object ActionsCreateRepoVariableOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("name" to name, "value" to value),
                 operationId = "actionsCreateRepoVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -728,14 +810,13 @@ internal object ActionsCreateRepoVariableOperation {
 
 internal object ActionsGetRepoVariableOperation {
     /**
-     * Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository
-     * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Gets a specific variable in a repository. The authenticated user must have collaborator
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
      */
     suspend fun actionsGetRepoVariable(
@@ -743,18 +824,21 @@ internal object ActionsGetRepoVariableOperation {
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsVariable {
         return actionsGetRepoVariableWithRawResponse(clientConfig, owner, repo, name, options).data
     }
 
-    /** [actionsGetRepoVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetRepoVariable], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsGetRepoVariableWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsVariable> {
         return SdkClient.request<ActionsVariable>(
             SdkClient.RequestSpec(
@@ -764,7 +848,7 @@ internal object ActionsGetRepoVariableOperation {
                     "/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
                 operationId = "actionsGetRepoVariable",
-                options = options
+                options = options,
             )
         )
     }
@@ -772,14 +856,14 @@ internal object ActionsGetRepoVariableOperation {
 
 internal object ActionsUpdateRepoVariableOperation {
     /**
-     * Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
-     * collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates a repository variable that you can reference in a GitHub Actions workflow.
+     * Authenticated users must have collaborator access to a repository to create, update, or read
+     * variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
      * @param name2 The name of the variable.
      * @param value The value of the variable.
@@ -791,13 +875,23 @@ internal object ActionsUpdateRepoVariableOperation {
         name: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsUpdateRepoVariableWithRawResponse(clientConfig, owner, repo, name, name2, value, options).data
+        return actionsUpdateRepoVariableWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                name2,
+                value,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsUpdateRepoVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsUpdateRepoVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsUpdateRepoVariableWithRawResponse(
         clientConfig: ClientConfig,
@@ -806,7 +900,7 @@ internal object ActionsUpdateRepoVariableOperation {
         name: String,
         name2: String? = null,
         value: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -815,10 +909,14 @@ internal object ActionsUpdateRepoVariableOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/variables" +
                     "/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name2), "value" to SdkClient.omitIfNull(value)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name2),
+                        "value" to SdkClient.omitIfNull(value),
+                    ),
                 operationId = "actionsUpdateRepoVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -826,14 +924,13 @@ internal object ActionsUpdateRepoVariableOperation {
 
 internal object ActionsDeleteRepoVariableOperation {
     /**
-     * Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
-     * repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Deletes a repository variable using the variable name. Authenticated users must have
+     * collaborator access to a repository to create, update, or read variables. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the variable.
      */
     suspend fun actionsDeleteRepoVariable(
@@ -841,20 +938,22 @@ internal object ActionsDeleteRepoVariableOperation {
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteRepoVariableWithRawResponse(clientConfig, owner, repo, name, options).data
+        return actionsDeleteRepoVariableWithRawResponse(clientConfig, owner, repo, name, options)
+            .data
     }
 
     /**
-     * [actionsDeleteRepoVariable], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsDeleteRepoVariable], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteRepoVariableWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -865,7 +964,7 @@ internal object ActionsDeleteRepoVariableOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteRepoVariable",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

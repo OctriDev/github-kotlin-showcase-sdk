@@ -10,11 +10,12 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-class WebhooksIssueCommentUserTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhooksIssueCommentUserTypeEnum && value == other.value
+class WebhooksIssueCommentUserTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhooksIssueCommentUserTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,62 +26,51 @@ class WebhooksIssueCommentUserTypeEnum private constructor(
         @JvmField val MANNEQUIN = WebhooksIssueCommentUserTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssueCommentUserTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssueCommentUserTypeEnum(value)
     }
 }
 
-/**
- * The comment itself.
- */
+/** The comment itself. */
 data class WebhooksIssueComment(
-    /**
-     * How the author is associated with the repository.
-     */
-    @JsonProperty("author_association") val authorAssociation: WebhooksIssueCommentAuthorAssociationEnum,
-    /**
-     * Contents of the issue comment
-     */
+    /** How the author is associated with the repository. */
+    @JsonProperty("author_association")
+    val authorAssociation: WebhooksIssueCommentAuthorAssociationEnum,
+    /** Contents of the issue comment */
     val body: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the issue comment
-     */
+    /** Unique identifier of the issue comment */
     val id: Long,
     @JsonProperty("issue_url") val issueUrl: String,
     @JsonProperty("node_id") val nodeId: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: Integration?,
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: Integration?,
     val reactions: WebhooksIssueCommentReactions,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * URL for the issue comment
-     */
+    /** URL for the issue comment */
     val url: String,
     @get:JsonInclude val user: WebhooksIssueCommentUser?,
-    /**
-     * Context around who pinned an issue comment and when it was pinned.
-     */
+    /** Context around who pinned an issue comment and when it was pinned. */
     val pin: NullablePinnedIssueComment? = null,
-    /**
-     * Details about why an issue comment was minimized.
-     */
-    val minimized: NullableIssueCommentMinimized? = null
+    /** Details about why an issue comment was minimized. */
+    val minimized: NullableIssueCommentMinimized? = null,
 ) : SdkResource()
 
-/**
- * How the author is associated with the repository.
- */
-class WebhooksIssueCommentAuthorAssociationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** How the author is associated with the repository. */
+class WebhooksIssueCommentAuthorAssociationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhooksIssueCommentAuthorAssociationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,13 +78,16 @@ class WebhooksIssueCommentAuthorAssociationEnum private constructor(
         @JvmField val COLLABORATOR = WebhooksIssueCommentAuthorAssociationEnum("COLLABORATOR")
         @JvmField val CONTRIBUTOR = WebhooksIssueCommentAuthorAssociationEnum("CONTRIBUTOR")
         @JvmField val FIRST_TIMER = WebhooksIssueCommentAuthorAssociationEnum("FIRST_TIMER")
-        @JvmField val FIRST_TIME_CONTRIBUTOR = WebhooksIssueCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
+        @JvmField
+        val FIRST_TIME_CONTRIBUTOR =
+            WebhooksIssueCommentAuthorAssociationEnum("FIRST_TIME_CONTRIBUTOR")
         @JvmField val MANNEQUIN = WebhooksIssueCommentAuthorAssociationEnum("MANNEQUIN")
         @JvmField val MEMBER = WebhooksIssueCommentAuthorAssociationEnum("MEMBER")
         @JvmField val NONE = WebhooksIssueCommentAuthorAssociationEnum("NONE")
         @JvmField val OWNER = WebhooksIssueCommentAuthorAssociationEnum("OWNER")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhooksIssueCommentAuthorAssociationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhooksIssueCommentAuthorAssociationEnum(value)
     }
 }

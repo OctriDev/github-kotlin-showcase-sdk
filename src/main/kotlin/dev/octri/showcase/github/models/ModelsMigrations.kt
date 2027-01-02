@@ -13,17 +13,13 @@ import java.time.OffsetDateTime
 data class ImportProjectChoicesItem(
     val vcs: String? = null,
     @JsonProperty("tfvc_project") val tfvcProject: String? = null,
-    @JsonProperty("human_name") val humanName: String? = null
+    @JsonProperty("human_name") val humanName: String? = null,
 ) : SdkResource()
 
-/**
- * A repository import from an external source.
- */
+/** A repository import from an external source. */
 data class Import(
     @get:JsonInclude val vcs: String?,
-    /**
-     * The URL of the originating repository.
-     */
+    /** The URL of the originating repository. */
     @JsonProperty("vcs_url") val vcsUrl: String,
     val status: ImportStatusEnum,
     val url: String,
@@ -45,14 +41,14 @@ data class Import(
     @JsonProperty("project_choices") val projectChoices: List<ImportProjectChoicesItem>? = null,
     val message: String? = null,
     @JsonProperty("authors_count") val authorsCount: Long? = null,
-    @JsonProperty("svn_root") val svnRoot: String? = null
+    @JsonProperty("svn_root") val svnRoot: String? = null,
 ) : SdkResource()
 
-class ImportStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ImportStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ImportStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,18 +71,15 @@ class ImportStatusEnum private constructor(
         @JvmField val DETECTION_NEEDS_AUTH = ImportStatusEnum("detection_needs_auth")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ImportStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ImportStatusEnum(value)
     }
 }
 
-/**
- * A migration.
- */
+/** A migration. */
 data class Migration(
     val id: Long,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val owner: NullableSimpleUser?,
     val guid: String,
     val state: String,
@@ -97,9 +90,7 @@ data class Migration(
     @JsonProperty("exclude_releases") val excludeReleases: Boolean,
     @JsonProperty("exclude_owner_projects") val excludeOwnerProjects: Boolean,
     @JsonProperty("org_metadata_only") val orgMetadataOnly: Boolean,
-    /**
-     * The repositories included in the migration. Only returned for export migrations.
-     */
+    /** The repositories included in the migration. Only returned for export migrations. */
     val repositories: List<Repository>,
     val url: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
@@ -107,15 +98,13 @@ data class Migration(
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("archive_url") val archiveUrl: String? = null,
     /**
-     * Exclude related items from being returned in the response in order to improve performance of the request. The
-     * array can include any of: `"repositories"`.
+     * Exclude related items from being returned in the response in order to improve performance of
+     * the request. The array can include any of: `"repositories"`.
      */
-    val exclude: List<String>? = null
+    val exclude: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Porter Author
- */
+/** Porter Author */
 data class PorterAuthor(
     val id: Long,
     @JsonProperty("remote_id") val remoteId: String,
@@ -123,15 +112,13 @@ data class PorterAuthor(
     val email: String,
     val name: String,
     val url: String,
-    @JsonProperty("import_url") val importUrl: String
+    @JsonProperty("import_url") val importUrl: String,
 ) : SdkResource()
 
-/**
- * Porter Large File
- */
+/** Porter Large File */
 data class PorterLargeFile(
     @JsonProperty("ref_name") val refName: String,
     val path: String,
     val oid: String,
-    val size: Long
+    val size: Long,
 ) : SdkResource()

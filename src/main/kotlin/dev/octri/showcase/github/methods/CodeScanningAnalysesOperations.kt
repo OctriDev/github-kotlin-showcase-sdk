@@ -24,31 +24,29 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CodeScanningListRecentAnalysesOperation {
     /**
-     * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-     * paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
-     * default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
-     * were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+     * Lists the details of all code scanning analyses for a repository, starting with the most
+     * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+     * list the analyses you're interested in. By default 30 analyses are listed per page. The
+     * `rules_count` field in the response give the number of rules that were run in the analysis.
+     * For very old analyses this data is not available, and `0` is returned in this field. >
      * \[!WARNING\] > **Closing down…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param pr The number of the pull request for the results you want to list.
-     * @param ref The Git reference for the analyses you want to list. The `ref` for
-     *   a branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param ref The Git reference for the analyses you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param sarifId Filter analyses belonging to the same SARIF upload.
      * @param direction The direction to sort the results by.
      * @param sort The property by which to sort the results.
@@ -66,28 +64,29 @@ internal object CodeScanningListRecentAnalysesOperation {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeScanningAnalysis> {
         return codeScanningListRecentAnalysesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            page,
-            perPage,
-            pr,
-            ref,
-            sarifId,
-            direction,
-            sort,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                toolName,
+                toolGuid,
+                page,
+                perPage,
+                pr,
+                ref,
+                sarifId,
+                direction,
+                sort,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningListRecentAnalyses], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeScanningListRecentAnalyses], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningListRecentAnalysesWithRawResponse(
         clientConfig: ClientConfig,
@@ -102,7 +101,7 @@ internal object CodeScanningListRecentAnalysesOperation {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeScanningAnalysis>> {
         return SdkClient.request<List<CodeScanningAnalysis>>(
             SdkClient.RequestSpec(
@@ -110,54 +109,54 @@ internal object CodeScanningListRecentAnalysesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/code-scanning/analyses",
                 config = clientConfig,
-                query = mapOf(
-                    "tool_name" to SdkClient.queryValue(toolName),
-                    "tool_guid" to SdkClient.queryValue(toolGuid),
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "pr" to SdkClient.queryValue(pr),
-                    "ref" to SdkClient.queryValue(ref),
-                    "sarif_id" to SdkClient.queryValue(sarifId),
-                    "direction" to SdkClient.queryValue(direction),
-                    "sort" to SdkClient.queryValue(sort)
-                ),
+                query =
+                    mapOf(
+                        "tool_name" to SdkClient.queryValue(toolName),
+                        "tool_guid" to SdkClient.queryValue(toolGuid),
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "pr" to SdkClient.queryValue(pr),
+                        "ref" to SdkClient.queryValue(ref),
+                        "sarif_id" to SdkClient.queryValue(sarifId),
+                        "direction" to SdkClient.queryValue(direction),
+                        "sort" to SdkClient.queryValue(sort),
+                    ),
                 operationId = "codeScanningListRecentAnalyses",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-     * paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
-     * default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
-     * were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+     * Lists the details of all code scanning analyses for a repository, starting with the most
+     * recent. The response is paginated and you can use the `page` and `per_page` parameters to
+     * list the analyses you're interested in. By default 30 analyses are listed per page. The
+     * `rules_count` field in the response give the number of rules that were run in the analysis.
+     * For very old analyses this data is not available, and `0` is returned in this field. >
      * \[!WARNING\] > **Closing down…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param toolName The name of a code scanning tool. Only results by this tool
-     *   will be listed. You can specify the tool by using either `tool_name` or
-     *   `tool_guid`, but not both.
-     * @param toolGuid The GUID of a code scanning tool. Only results by this tool
-     *   will be listed. Note that some code scanning tools may not include a GUID in
-     *   their analysis data. You can specify the tool by using either `tool_guid` or
-     *   `tool_name`, but not both.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param toolName The name of a code scanning tool. Only results by this tool will be listed.
+     *   You can specify the tool by using either `tool_name` or `tool_guid`, but not both.
+     * @param toolGuid The GUID of a code scanning tool. Only results by this tool will be listed.
+     *   Note that some code scanning tools may not include a GUID in their analysis data. You can
+     *   specify the tool by using either `tool_guid` or `tool_name`, but not both.
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param pr The number of the pull request for the results you want to list.
-     * @param ref The Git reference for the analyses you want to list. The `ref` for
-     *   a branch can be formatted either as `refs/heads/<branch name>` or simply
-     *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+     * @param ref The Git reference for the analyses you want to list. The `ref` for a branch can be
+     *   formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a
+     *   pull request use `refs/pull/<number>/merge`.
      * @param sarifId Filter analyses belonging to the same SARIF upload.
      * @param direction The direction to sort the results by.
      * @param sort The property by which to sort the results.
@@ -175,7 +174,7 @@ internal object CodeScanningListRecentAnalysesOperation {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodeScanningAnalysis> =
         sdkItems(
             codeScanningListRecentAnalysesPages(
@@ -191,7 +190,7 @@ internal object CodeScanningListRecentAnalysesOperation {
                 sarifId,
                 direction,
                 sort,
-                options
+                options,
             )
         )
 
@@ -209,42 +208,44 @@ internal object CodeScanningListRecentAnalysesOperation {
         sarifId: CodeScanningAnalysisSarifId? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         sort: CodeScanningListRecentAnalysesSort? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<CodeScanningAnalysis>, CodeScanningAnalysis>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = codeScanningListRecentAnalyses(
-            clientConfig,
-            owner,
-            repo,
-            toolName,
-            toolGuid,
-            count,
-            perPage,
-            pr,
-            ref,
-            sarifId,
-            direction,
-            sort,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<CodeScanningAnalysis>, CodeScanningAnalysis>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                codeScanningListRecentAnalyses(
+                    clientConfig,
+                    owner,
+                    repo,
+                    toolName,
+                    toolGuid,
+                    count,
+                    perPage,
+                    pr,
+                    ref,
+                    sarifId,
+                    direction,
+                    sort,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object CodeScanningGetAnalysisOperation {
     /**
-     * Gets a specified code scanning analysis for a repository. The default JSON response contains fields that describe
-     * the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
-     * analysis, the name of the code scanning tool, and the number of alerts. The `rules_count` field in the default
-     * response give the number of rules that were run in the analysis. For very old analyses this data is not
-     * available, and `0` is returned in this…
+     * Gets a specified code scanning analysis for a repository. The default JSON response contains
+     * fields that describe the analysis. This includes the Git reference and commit SHA to which
+     * the analysis relates, the datetime of the analysis, the name of the code scanning tool, and
+     * the number of alerts. The `rules_count` field in the default response give the number of
+     * rules that were run in the analysis. For very old analyses this data is not available, and
+     * `0` is returned in this…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param analysisId The ID of the analysis, as returned from the `GET
      *   /repos/{owner}/{repo}/code-scanning/analyses` operation.
      */
@@ -253,20 +254,28 @@ internal object CodeScanningGetAnalysisOperation {
         owner: String,
         repo: String,
         analysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAnalysis {
-        return codeScanningGetAnalysisWithRawResponse(clientConfig, owner, repo, analysisId, options).data
+        return codeScanningGetAnalysisWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                analysisId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningGetAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codeScanningGetAnalysis], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningGetAnalysisWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         analysisId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAnalysis> {
         return SdkClient.request<CodeScanningAnalysis>(
             SdkClient.RequestSpec(
@@ -277,12 +286,13 @@ internal object CodeScanningGetAnalysisOperation {
                 config = clientConfig,
                 operationId = "codeScanningGetAnalysis",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -290,23 +300,22 @@ internal object CodeScanningGetAnalysisOperation {
 
 internal object CodeScanningDeleteAnalysisOperation {
     /**
-     * Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
-     * series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar
-     * to the undo function in a text editor. When you list the analyses for a repository, one or more will be
-     * identified as deletable in the response: ``` "deletable": true ``` An analysis is deletable when it's the most
-     * recent in a set of analyses.…
+     * Deletes a specified code scanning analysis from a repository. You can delete one analysis at
+     * a time. To delete a series of analyses, start with the most recent analysis and work
+     * backwards. Conceptually, the process is similar to the undo function in a text editor. When
+     * you list the analyses for a repository, one or more will be identified as deletable in the
+     * response: ``` "deletable": true ``` An analysis is deletable when it's the most recent in a
+     * set of analyses.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param analysisId The ID of the analysis, as returned from the `GET
      *   /repos/{owner}/{repo}/code-scanning/analyses` operation.
-     * @param confirmDelete Allow deletion if the specified analysis is the last in a
-     *   set. If you attempt to delete the final analysis in a set without setting this
-     *   parameter to `true`, you'll get a 400 response with the message: `Analysis is
-     *   last of its type and deletion may result in the loss of historical alert data.
-     *   Please specify confirm_delete.`
+     * @param confirmDelete Allow deletion if the specified analysis is the last in a set. If you
+     *   attempt to delete the final analysis in a set without setting this parameter to `true`,
+     *   you'll get a 400 response with the message: `Analysis is last of its type and deletion may
+     *   result in the loss of historical alert data. Please specify confirm_delete.`
      */
     suspend fun codeScanningDeleteAnalysis(
         clientConfig: ClientConfig,
@@ -314,20 +323,22 @@ internal object CodeScanningDeleteAnalysisOperation {
         repo: String,
         analysisId: Long,
         confirmDelete: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeScanningAnalysisDeletion {
         return codeScanningDeleteAnalysisWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            analysisId,
-            confirmDelete,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                analysisId,
+                confirmDelete,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeScanningDeleteAnalysis], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codeScanningDeleteAnalysis], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codeScanningDeleteAnalysisWithRawResponse(
         clientConfig: ClientConfig,
@@ -335,7 +346,7 @@ internal object CodeScanningDeleteAnalysisOperation {
         repo: String,
         analysisId: Long,
         confirmDelete: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeScanningAnalysisDeletion> {
         return SdkClient.request<CodeScanningAnalysisDeletion>(
             SdkClient.RequestSpec(
@@ -347,12 +358,13 @@ internal object CodeScanningDeleteAnalysisOperation {
                 query = mapOf("confirm_delete" to SdkClient.queryValue(confirmDelete)),
                 operationId = "codeScanningDeleteAnalysis",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }

@@ -6,15 +6,14 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The reaction type to add to the commit comment.
- */
-class ReactionsCreateForCommitCommentContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reaction type to add to the commit comment. */
+class ReactionsCreateForCommitCommentContentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReactionsCreateForCommitCommentContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -29,18 +28,18 @@ class ReactionsCreateForCommitCommentContentEnum private constructor(
         @JvmField val EYES = ReactionsCreateForCommitCommentContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionsCreateForCommitCommentContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionsCreateForCommitCommentContentEnum(value)
     }
 }
 
-/**
- * The reaction type to add to the issue.
- */
-class ReactionsCreateForIssueContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReactionsCreateForIssueContentEnum && value == other.value
+/** The reaction type to add to the issue. */
+class ReactionsCreateForIssueContentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReactionsCreateForIssueContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,19 +54,19 @@ class ReactionsCreateForIssueContentEnum private constructor(
         @JvmField val EYES = ReactionsCreateForIssueContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionsCreateForIssueContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionsCreateForIssueContentEnum(value)
     }
 }
 
-/**
- * The reaction type to add to the issue comment.
- */
-class ReactionsCreateForIssueCommentContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reaction type to add to the issue comment. */
+class ReactionsCreateForIssueCommentContentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReactionsCreateForIssueCommentContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,19 +81,19 @@ class ReactionsCreateForIssueCommentContentEnum private constructor(
         @JvmField val EYES = ReactionsCreateForIssueCommentContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionsCreateForIssueCommentContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionsCreateForIssueCommentContentEnum(value)
     }
 }
 
-/**
- * The reaction type to add to the pull request review comment.
- */
-class ReactionsCreateForPullRequestReviewCommentContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The reaction type to add to the pull request review comment. */
+class ReactionsCreateForPullRequestReviewCommentContentEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReactionsCreateForPullRequestReviewCommentContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,18 +108,18 @@ class ReactionsCreateForPullRequestReviewCommentContentEnum private constructor(
         @JvmField val EYES = ReactionsCreateForPullRequestReviewCommentContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionsCreateForPullRequestReviewCommentContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionsCreateForPullRequestReviewCommentContentEnum(value)
     }
 }
 
-/**
- * The reaction type to add to the release.
- */
-class ReactionsCreateForReleaseContentEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReactionsCreateForReleaseContentEnum && value == other.value
+/** The reaction type to add to the release. */
+class ReactionsCreateForReleaseContentEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReactionsCreateForReleaseContentEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,6 +132,7 @@ class ReactionsCreateForReleaseContentEnum private constructor(
         @JvmField val EYES = ReactionsCreateForReleaseContentEnum("eyes")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReactionsCreateForReleaseContentEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReactionsCreateForReleaseContentEnum(value)
     }
 }

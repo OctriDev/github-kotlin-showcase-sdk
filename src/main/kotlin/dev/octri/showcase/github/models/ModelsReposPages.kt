@@ -10,38 +10,39 @@ import dev.octri.showcase.github.SdkResource
 import java.time.LocalDate
 
 data class PagesDeploymentStatus(
-    /**
-     * The current status of the deployment.
-     */
+    /** The current status of the deployment. */
     val status: PagesDeploymentStatusStatusEnum? = null
 ) : SdkResource()
 
-/**
- * The current status of the deployment.
- */
-class PagesDeploymentStatusStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PagesDeploymentStatusStatusEnum && value == other.value
+/** The current status of the deployment. */
+class PagesDeploymentStatusStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PagesDeploymentStatusStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEPLOYMENT_IN_PROGRESS = PagesDeploymentStatusStatusEnum("deployment_in_progress")
+        @JvmField
+        val DEPLOYMENT_IN_PROGRESS = PagesDeploymentStatusStatusEnum("deployment_in_progress")
         @JvmField val SYNCING_FILES = PagesDeploymentStatusStatusEnum("syncing_files")
         @JvmField val FINISHED_FILE_SYNC = PagesDeploymentStatusStatusEnum("finished_file_sync")
         @JvmField val UPDATING_PAGES = PagesDeploymentStatusStatusEnum("updating_pages")
         @JvmField val PURGING_CDN = PagesDeploymentStatusStatusEnum("purging_cdn")
         @JvmField val DEPLOYMENT_CANCELLED = PagesDeploymentStatusStatusEnum("deployment_cancelled")
         @JvmField val DEPLOYMENT_FAILED = PagesDeploymentStatusStatusEnum("deployment_failed")
-        @JvmField val DEPLOYMENT_CONTENT_FAILED = PagesDeploymentStatusStatusEnum("deployment_content_failed")
-        @JvmField val DEPLOYMENT_ATTEMPT_ERROR = PagesDeploymentStatusStatusEnum("deployment_attempt_error")
+        @JvmField
+        val DEPLOYMENT_CONTENT_FAILED = PagesDeploymentStatusStatusEnum("deployment_content_failed")
+        @JvmField
+        val DEPLOYMENT_ATTEMPT_ERROR = PagesDeploymentStatusStatusEnum("deployment_attempt_error")
         @JvmField val DEPLOYMENT_LOST = PagesDeploymentStatusStatusEnum("deployment_lost")
         @JvmField val SUCCEED = PagesDeploymentStatusStatusEnum("succeed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PagesDeploymentStatusStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PagesDeploymentStatusStatusEnum(value)
     }
 }
 
@@ -61,7 +62,8 @@ data class PagesHealthCheckDomain(
     @JsonProperty("is_apex_domain") val isApexDomain: Boolean? = null,
     @JsonProperty("should_be_a_record") val shouldBeARecord: Boolean? = null,
     @JsonProperty("is_cname_to_github_user_domain") val isCnameToGithubUserDomain: Boolean? = null,
-    @JsonProperty("is_cname_to_pages_dot_github_dot_com") val isCnameToPagesDotGithubDotCom: Boolean? = null,
+    @JsonProperty("is_cname_to_pages_dot_github_dot_com")
+    val isCnameToPagesDotGithubDotCom: Boolean? = null,
     @JsonProperty("is_cname_to_fastly") val isCnameToFastly: Boolean? = null,
     @JsonProperty("is_pointed_to_github_pages_ip") val isPointedToGithubPagesIp: Boolean? = null,
     @JsonProperty("is_non_github_pages_ip_present") val isNonGithubPagesIpPresent: Boolean? = null,
@@ -73,7 +75,7 @@ data class PagesHealthCheckDomain(
     @JsonProperty("enforces_https") val enforcesHttps: Boolean? = null,
     @JsonProperty("https_error") val httpsError: String? = null,
     @JsonProperty("is_https_eligible") val isHttpsEligible: Boolean? = null,
-    @JsonProperty("caa_error") val caaError: String? = null
+    @JsonProperty("caa_error") val caaError: String? = null,
 ) : SdkResource()
 
 data class PagesHealthCheckAltDomain(
@@ -92,7 +94,8 @@ data class PagesHealthCheckAltDomain(
     @JsonProperty("is_apex_domain") val isApexDomain: Boolean? = null,
     @JsonProperty("should_be_a_record") val shouldBeARecord: Boolean? = null,
     @JsonProperty("is_cname_to_github_user_domain") val isCnameToGithubUserDomain: Boolean? = null,
-    @JsonProperty("is_cname_to_pages_dot_github_dot_com") val isCnameToPagesDotGithubDotCom: Boolean? = null,
+    @JsonProperty("is_cname_to_pages_dot_github_dot_com")
+    val isCnameToPagesDotGithubDotCom: Boolean? = null,
     @JsonProperty("is_cname_to_fastly") val isCnameToFastly: Boolean? = null,
     @JsonProperty("is_pointed_to_github_pages_ip") val isPointedToGithubPagesIp: Boolean? = null,
     @JsonProperty("is_non_github_pages_ip_present") val isNonGithubPagesIpPresent: Boolean? = null,
@@ -104,41 +107,41 @@ data class PagesHealthCheckAltDomain(
     @JsonProperty("enforces_https") val enforcesHttps: Boolean? = null,
     @JsonProperty("https_error") val httpsError: String? = null,
     @JsonProperty("is_https_eligible") val isHttpsEligible: Boolean? = null,
-    @JsonProperty("caa_error") val caaError: String? = null
+    @JsonProperty("caa_error") val caaError: String? = null,
 ) : SdkResource()
 
-/**
- * Pages Health Check Status
- */
+/** Pages Health Check Status */
 data class PagesHealthCheck(
     val domain: PagesHealthCheckDomain? = null,
-    @JsonProperty("alt_domain") val altDomain: PagesHealthCheckAltDomain? = null
+    @JsonProperty("alt_domain") val altDomain: PagesHealthCheckAltDomain? = null,
 ) : SdkResource()
 
 data class PagesHttpsCertificate(
     val state: PagesHttpsCertificateStateEnum,
     val description: String,
-    /**
-     * Array of the domain set and its alternate name (if it is configured)
-     */
+    /** Array of the domain set and its alternate name (if it is configured) */
     val domains: List<String>,
-    @JsonProperty("expires_at") val expiresAt: LocalDate? = null
+    @JsonProperty("expires_at") val expiresAt: LocalDate? = null,
 ) : SdkResource()
 
-class PagesHttpsCertificateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PagesHttpsCertificateStateEnum && value == other.value
+class PagesHttpsCertificateStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PagesHttpsCertificateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val NEW = PagesHttpsCertificateStateEnum("new")
-        @JvmField val AUTHORIZATION_CREATED = PagesHttpsCertificateStateEnum("authorization_created")
-        @JvmField val AUTHORIZATION_PENDING = PagesHttpsCertificateStateEnum("authorization_pending")
+        @JvmField
+        val AUTHORIZATION_CREATED = PagesHttpsCertificateStateEnum("authorization_created")
+        @JvmField
+        val AUTHORIZATION_PENDING = PagesHttpsCertificateStateEnum("authorization_pending")
         @JvmField val AUTHORIZED = PagesHttpsCertificateStateEnum("authorized")
-        @JvmField val AUTHORIZATION_REVOKED = PagesHttpsCertificateStateEnum("authorization_revoked")
+        @JvmField
+        val AUTHORIZATION_REVOKED = PagesHttpsCertificateStateEnum("authorization_revoked")
         @JvmField val ISSUED = PagesHttpsCertificateStateEnum("issued")
         @JvmField val UPLOADED = PagesHttpsCertificateStateEnum("uploaded")
         @JvmField val APPROVED = PagesHttpsCertificateStateEnum("approved")
@@ -148,11 +151,12 @@ class PagesHttpsCertificateStateEnum private constructor(
         @JvmField val DNS_CHANGED = PagesHttpsCertificateStateEnum("dns_changed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PagesHttpsCertificateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PagesHttpsCertificateStateEnum(value)
     }
 }
 
 data class PagesSourceHash(
     val branch: String,
-    val path: String
+    val path: String,
 ) : SdkResource()

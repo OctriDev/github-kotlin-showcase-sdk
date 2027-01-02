@@ -6,12 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class SecurityAdvisoriesListRepositoryAdvisoriesState private constructor(
-    @get:JsonValue val value: String,
-) {
+class SecurityAdvisoriesListRepositoryAdvisoriesState
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is SecurityAdvisoriesListRepositoryAdvisoriesState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,15 +23,17 @@ class SecurityAdvisoriesListRepositoryAdvisoriesState private constructor(
         @JvmField val CLOSED = SecurityAdvisoriesListRepositoryAdvisoriesState("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SecurityAdvisoriesListRepositoryAdvisoriesState(value)
+        @JvmStatic
+        fun fromValue(value: String) = SecurityAdvisoriesListRepositoryAdvisoriesState(value)
     }
 }
 
-class TeamsListMembersInOrgRole private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsListMembersInOrgRole && value == other.value
+class TeamsListMembersInOrgRole private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsListMembersInOrgRole && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,15 +43,17 @@ class TeamsListMembersInOrgRole private constructor(
         @JvmField val ALL = TeamsListMembersInOrgRole("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsListMembersInOrgRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsListMembersInOrgRole(value)
     }
 }
 
-class TeamsListMembersLegacyRole private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeamsListMembersLegacyRole && value == other.value
+class TeamsListMembersLegacyRole private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeamsListMembersLegacyRole && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,15 +63,16 @@ class TeamsListMembersLegacyRole private constructor(
         @JvmField val ALL = TeamsListMembersLegacyRole("all")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsListMembersLegacyRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsListMembersLegacyRole(value)
     }
 }
 
-class TeamsListTeamType private constructor(
-    @get:JsonValue val value: String,
-) {
+class TeamsListTeamType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamsListTeamType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,15 +82,17 @@ class TeamsListTeamType private constructor(
         @JvmField val ORGANIZATION = TeamsListTeamType("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamsListTeamType(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamsListTeamType(value)
     }
 }
 
-class UsersGetContextForUserSubjectType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsersGetContextForUserSubjectType && value == other.value
+class UsersGetContextForUserSubjectType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsersGetContextForUserSubjectType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,6 +103,7 @@ class UsersGetContextForUserSubjectType private constructor(
         @JvmField val PULL_REQUEST = UsersGetContextForUserSubjectType("pull_request")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsersGetContextForUserSubjectType(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsersGetContextForUserSubjectType(value)
     }
 }

@@ -14,8 +14,8 @@ import java.time.OffsetDateTime
 typealias NullableAlertUpdatedAt = OffsetDateTime
 
 /**
- * Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion,
- * pull request.
+ * Details on the location where the token was initially detected. This can be a commit, wiki
+ * commit, issue, discussion, pull request.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
@@ -31,262 +31,211 @@ typealias NullableAlertUpdatedAt = OffsetDateTime
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestBody::class),
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestComment::class),
     JsonSubTypes.Type(value = SecretScanningLocationPullRequestReview::class),
-    JsonSubTypes.Type(value = SecretScanningLocationPullRequestReviewComment::class)
+    JsonSubTypes.Type(value = SecretScanningLocationPullRequestReviewComment::class),
 )
 sealed interface NullableSecretScanningFirstDetectedLocation
 
 /**
- * Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a
- * commit to a repository.
+ * Represents a 'commit' secret scanning location type. This location type shows that a secret was
+ * detected inside a commit to a repository.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationCommit(
-    /**
-     * The file path in the repository
-     */
+    /** The file path in the repository */
     val path: String,
-    /**
-     * Line number at which the secret starts in the file
-     */
+    /** Line number at which the secret starts in the file */
     @JsonProperty("start_line") val startLine: Double,
-    /**
-     * Line number at which the secret ends in the file
-     */
+    /** Line number at which the secret ends in the file */
     @JsonProperty("end_line") val endLine: Double,
     /**
-     * The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII
+     * The column at which the secret starts within the start line when the file is interpreted as
+     * 8BIT ASCII
      */
     @JsonProperty("start_column") val startColumn: Double,
     /**
-     * The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII
+     * The column at which the secret ends within the end line when the file is interpreted as 8BIT
+     * ASCII
      */
     @JsonProperty("end_column") val endColumn: Double,
-    /**
-     * SHA-1 hash ID of the associated blob
-     */
+    /** SHA-1 hash ID of the associated blob */
     @JsonProperty("blob_sha") val blobSha: String,
-    /**
-     * The API URL to get the associated blob resource
-     */
+    /** The API URL to get the associated blob resource */
     @JsonProperty("blob_url") val blobUrl: String,
-    /**
-     * SHA-1 hash ID of the associated commit
-     */
+    /** SHA-1 hash ID of the associated commit */
     @JsonProperty("commit_sha") val commitSha: String,
-    /**
-     * The API URL to get the associated commit resource
-     */
+    /** The API URL to get the associated commit resource */
     @JsonProperty("commit_url") val commitUrl: String,
-    /**
-     * The GitHub URL to get the associated commit resource.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL to get the associated commit resource. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was detected in
- * the body of a discussion.
+ * Represents a 'discussion_body' secret scanning location type. This location type shows that a
+ * secret was detected in the body of a discussion.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationDiscussionBody(
-    /**
-     * The URL to the discussion where the secret was detected.
-     */
+    /** The URL to the discussion where the secret was detected. */
     @JsonProperty("discussion_body_url") val discussionBodyUrl: String
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected
- * in a comment on a discussion.
+ * Represents a 'discussion_comment' secret scanning location type. This location type shows that a
+ * secret was detected in a comment on a discussion.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationDiscussionComment(
-    /**
-     * The API URL to get the discussion comment where the secret was detected.
-     */
+    /** The API URL to get the discussion comment where the secret was detected. */
     @JsonProperty("discussion_comment_url") val discussionCommentUrl: String
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was detected in
- * the title of a discussion.
+ * Represents a 'discussion_title' secret scanning location type. This location type shows that a
+ * secret was detected in the title of a discussion.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationDiscussionTitle(
-    /**
-     * The URL to the discussion where the secret was detected.
-     */
+    /** The URL to the discussion where the secret was detected. */
     @JsonProperty("discussion_title_url") val discussionTitleUrl: String
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the
- * body of an issue.
+ * Represents an 'issue_body' secret scanning location type. This location type shows that a secret
+ * was detected in the body of an issue.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationIssueBody(
-    /**
-     * The API URL to get the issue where the secret was detected.
-     */
+    /** The API URL to get the issue where the secret was detected. */
     @JsonProperty("issue_body_url") val issueBodyUrl: String,
-    /**
-     * The GitHub URL for the issue where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the issue where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected in a
- * comment on an issue.
+ * Represents an 'issue_comment' secret scanning location type. This location type shows that a
+ * secret was detected in a comment on an issue.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationIssueComment(
-    /**
-     * The API URL to get the issue comment where the secret was detected.
-     */
+    /** The API URL to get the issue comment where the secret was detected. */
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
-    /**
-     * The GitHub URL for the issue comment where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the issue comment where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected in the
- * title of an issue.
+ * Represents an 'issue_title' secret scanning location type. This location type shows that a secret
+ * was detected in the title of an issue.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationIssueTitle(
-    /**
-     * The API URL to get the issue where the secret was detected.
-     */
+    /** The API URL to get the issue where the secret was detected. */
     @JsonProperty("issue_title_url") val issueTitleUrl: String,
-    /**
-     * The GitHub URL for the issue where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the issue where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was detected
- * in the body of a pull request.
+ * Represents a 'pull_request_body' secret scanning location type. This location type shows that a
+ * secret was detected in the body of a pull request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationPullRequestBody(
-    /**
-     * The API URL to get the pull request where the secret was detected.
-     */
+    /** The API URL to get the pull request where the secret was detected. */
     @JsonProperty("pull_request_body_url") val pullRequestBodyUrl: String,
-    /**
-     * The GitHub URL for the pull request where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the pull request where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was
- * detected in a comment on a pull request.
+ * Represents a 'pull_request_comment' secret scanning location type. This location type shows that
+ * a secret was detected in a comment on a pull request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationPullRequestComment(
-    /**
-     * The API URL to get the pull request comment where the secret was detected.
-     */
+    /** The API URL to get the pull request comment where the secret was detected. */
     @JsonProperty("pull_request_comment_url") val pullRequestCommentUrl: String,
-    /**
-     * The GitHub URL for the pull request comment where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the pull request comment where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was detected
- * in a review on a pull request.
+ * Represents a 'pull_request_review' secret scanning location type. This location type shows that a
+ * secret was detected in a review on a pull request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationPullRequestReview(
-    /**
-     * The API URL to get the pull request review where the secret was detected.
-     */
+    /** The API URL to get the pull request review where the secret was detected. */
     @JsonProperty("pull_request_review_url") val pullRequestReviewUrl: String,
-    /**
-     * The GitHub URL for the pull request review where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the pull request review where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret was
- * detected in a review comment on a pull request.
+ * Represents a 'pull_request_review_comment' secret scanning location type. This location type
+ * shows that a secret was detected in a review comment on a pull request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationPullRequestReviewComment(
-    /**
-     * The API URL to get the pull request review comment where the secret was detected.
-     */
+    /** The API URL to get the pull request review comment where the secret was detected. */
     @JsonProperty("pull_request_review_comment_url") val pullRequestReviewCommentUrl: String,
-    /**
-     * The GitHub URL for the pull request review comment where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the pull request review comment where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected
- * in the title of a pull request.
+ * Represents a 'pull_request_title' secret scanning location type. This location type shows that a
+ * secret was detected in the title of a pull request.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationPullRequestTitle(
-    /**
-     * The API URL to get the pull request where the secret was detected.
-     */
+    /** The API URL to get the pull request where the secret was detected. */
     @JsonProperty("pull_request_title_url") val pullRequestTitleUrl: String,
-    /**
-     * The GitHub URL for the pull request where the secret was detected.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The GitHub URL for the pull request where the secret was detected. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails
 
 /**
- * Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside
- * a commit to a repository wiki.
+ * Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret
+ * was detected inside a commit to a repository wiki.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SecretScanningLocationWikiCommit(
-    /**
-     * The file path of the wiki page
-     */
+    /** The file path of the wiki page */
     val path: String,
-    /**
-     * Line number at which the secret starts in the file
-     */
+    /** Line number at which the secret starts in the file */
     @JsonProperty("start_line") val startLine: Double,
-    /**
-     * Line number at which the secret ends in the file
-     */
+    /** Line number at which the secret ends in the file */
     @JsonProperty("end_line") val endLine: Double,
     /**
-     * The column at which the secret starts within the start line when the file is interpreted as 8-bit ASCII.
+     * The column at which the secret starts within the start line when the file is interpreted as
+     * 8-bit ASCII.
      */
     @JsonProperty("start_column") val startColumn: Double,
     /**
-     * The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII.
+     * The column at which the secret ends within the end line when the file is interpreted as 8-bit
+     * ASCII.
      */
     @JsonProperty("end_column") val endColumn: Double,
-    /**
-     * SHA-1 hash ID of the associated blob
-     */
+    /** SHA-1 hash ID of the associated blob */
     @JsonProperty("blob_sha") val blobSha: String,
-    /**
-     * The GitHub URL to get the associated wiki page
-     */
+    /** The GitHub URL to get the associated wiki page */
     @JsonProperty("page_url") val pageUrl: String,
-    /**
-     * SHA-1 hash ID of the associated commit
-     */
+    /** SHA-1 hash ID of the associated commit */
     @JsonProperty("commit_sha") val commitSha: String,
-    /**
-     * The GitHub URL to get the associated wiki commit
-     */
-    @JsonProperty("commit_url") val commitUrl: String
+    /** The GitHub URL to get the associated wiki commit */
+    @JsonProperty("commit_url") val commitUrl: String,
 ) : SdkResource(), NullableSecretScanningFirstDetectedLocation, SecretScanningLocationDetails

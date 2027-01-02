@@ -28,11 +28,12 @@ import kotlinx.coroutines.flow.Flow
 
 class DependabotNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must
-     * be a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise
-     * for which you are an organization owner or a security manager. For more information about security managers, see
-     * "Managing security managers in your organization." OAuth app tokens and personal access tokens (classic) need the
-     * `repo` or…
+     * Lists Dependabot alerts for repositories that are owned by the specified enterprise. The
+     * authenticated user must be a member of the enterprise to use this endpoint. Alerts are only
+     * returned for organizations in the enterprise for which you are an organization owner or a
+     * security manager. For more information about security managers, see "Managing security
+     * managers in your organization." OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or…
      */
     suspend fun listAlertsForEnterprise(
         enterprise: String,
@@ -51,7 +52,7 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DependabotAlertWithRepository> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForEnterprise(
             clientConfig,
@@ -71,120 +72,130 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
-     * organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
-     * \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
-     * you must use an OAuth app token or a personal access token (classic).
+     * Lists repositories that enterprise admins have allowed Dependabot to access when updating
+     * dependencies across organizations in the enterprise. The authenticated user must be an
+     * enterprise owner to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      */
     suspend fun repositoryAccessForEnterprise(
         enterprise: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DependabotRepositoryAccessDetails {
         return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForEnterprise(
             clientConfig,
             enterprise,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
-     * organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
-     * \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
-     * you must use an OAuth app token or a personal access token (classic).
+     * Lists repositories that enterprise admins have allowed Dependabot to access when updating
+     * dependencies across organizations in the enterprise. The authenticated user must be an
+     * enterprise owner to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      */
     fun repositoryAccessForEnterprisePaginated(
         enterprise: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NullableSimpleRepository?> {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForEnterprisePaginated(
-            clientConfig,
-            enterprise,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotRepositoryAccessForEnterprisePaginated(
+                clientConfig,
+                enterprise,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
-     * organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
-     * \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
-     * you must use an OAuth app token or a personal access token (classic).
+     * Lists repositories that enterprise admins have allowed Dependabot to access when updating
+     * dependencies across organizations in the enterprise. The authenticated user must be an
+     * enterprise owner to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use this API, you must use an OAuth
+     * app token or a personal access token (classic).
      */
     fun repositoryAccessForEnterprisePages(
         enterprise: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<DependabotRepositoryAccessDetails, NullableSimpleRepository?>> {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForEnterprisePages(
-            clientConfig,
-            enterprise,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotRepositoryAccessForEnterprisePages(
+                clientConfig,
+                enterprise,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Updates repositories according to the list of repositories that enterprise admins have given Dependabot access to
-     * when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
-     * enterprise owner to use this endpoint. **Example request body:** ```json { "repository_ids_to_add": [123, 456],
-     * "repository_ids_to_remove": [789] } ``` > \[!NOTE\] > The "Enterprise administration" fine-grained permission is
-     * not available to callers. To use…
+     * Updates repositories according to the list of repositories that enterprise admins have given
+     * Dependabot access to when they've updated dependencies across organizations in the
+     * enterprise. The authenticated user must be an enterprise owner to use this endpoint.
+     * **Example request body:** ```json { "repository_ids_to_add": [123, 456],
+     * "repository_ids_to_remove": [789] } ``` > \[!NOTE\] > The "Enterprise administration"
+     * fine-grained permission is not available to callers. To use…
      */
     suspend fun updateRepositoryAccessForEnterprise(
         enterprise: String,
         repositoryIdsToAdd: List<Long>? = null,
         repositoryIdsToRemove: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateRepositoryAccessForEnterprise(
-            clientConfig,
-            enterprise,
-            repositoryIdsToAdd,
-            repositoryIdsToRemove,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotUpdateRepositoryAccessForEnterprise(
+                clientConfig,
+                enterprise,
+                repositoryIdsToAdd,
+                repositoryIdsToRemove,
+                options,
+            )
     }
 
     /**
-     * Sets the default level of repository access Dependabot will have while performing an update across organizations
-     * in the enterprise. Available values are: - 'public' - Dependabot will only have access to public repositories,
-     * unless access is explicitly granted to non-public repositories. - 'internal' - Dependabot will only have access
-     * to public and internal repositories, unless access is explicitly granted to private repositories. The
-     * authenticated user must be an enterprise…
+     * Sets the default level of repository access Dependabot will have while performing an update
+     * across organizations in the enterprise. Available values are: - 'public' - Dependabot will
+     * only have access to public repositories, unless access is explicitly granted to non-public
+     * repositories. - 'internal' - Dependabot will only have access to public and internal
+     * repositories, unless access is explicitly granted to private repositories. The authenticated
+     * user must be an enterprise…
      */
     suspend fun setRepositoryAccessDefaultLevelForEnterprise(
         enterprise: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
-            clientConfig,
-            enterprise,
-            defaultLevel,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+                clientConfig,
+                enterprise,
+                defaultLevel,
+                options,
+            )
     }
 
     /**
-     * Lists Dependabot alerts for an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token
-     * can use the `public_repo` scope instead.
+     * Lists Dependabot alerts for an organization. The authenticated user must be an owner or
+     * security manager for the organization to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `security_events` scope to use this endpoint. If this
+     * endpoint is only used with public repositories, the token can use the `public_repo` scope
+     * instead.
      */
     suspend fun listAlertsForOrg(
         org: String,
@@ -206,7 +217,7 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DependabotAlertWithRepository> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForOrg(
             clientConfig,
@@ -229,199 +240,216 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
-     * \[!NOTE\] > This operation supports both server-to-server and user-to-server access. Unauthorized users will not
-     * see the existence of this endpoint.
+     * Lists repositories that organization admins have allowed Dependabot to access when updating
+     * dependencies. > \[!NOTE\] > This operation supports both server-to-server and user-to-server
+     * access. Unauthorized users will not see the existence of this endpoint.
      */
     suspend fun repositoryAccessForOrg(
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DependabotRepositoryAccessDetails {
         return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForOrg(
             clientConfig,
             org,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
-     * \[!NOTE\] > This operation supports both server-to-server and user-to-server access. Unauthorized users will not
-     * see the existence of this endpoint.
+     * Lists repositories that organization admins have allowed Dependabot to access when updating
+     * dependencies. > \[!NOTE\] > This operation supports both server-to-server and user-to-server
+     * access. Unauthorized users will not see the existence of this endpoint.
      */
     fun repositoryAccessForOrgPaginated(
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<NullableSimpleRepository?> {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForOrgPaginated(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotRepositoryAccessForOrgPaginated(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
-     * \[!NOTE\] > This operation supports both server-to-server and user-to-server access. Unauthorized users will not
-     * see the existence of this endpoint.
+     * Lists repositories that organization admins have allowed Dependabot to access when updating
+     * dependencies. > \[!NOTE\] > This operation supports both server-to-server and user-to-server
+     * access. Unauthorized users will not see the existence of this endpoint.
      */
     fun repositoryAccessForOrgPages(
         org: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<DependabotRepositoryAccessDetails, NullableSimpleRepository?>> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForOrgPages(
             clientConfig,
             org,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Updates repositories according to the list of repositories that organization admins have given Dependabot access
-     * to when they've updated dependencies. > \[!NOTE\] > This operation supports both server-to-server and
-     * user-to-server access. Unauthorized users will not see the existence of this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `write:org` scope to use this endpoint. **Example request body:**
+     * Updates repositories according to the list of repositories that organization admins have
+     * given Dependabot access to when they've updated dependencies. > \[!NOTE\] > This operation
+     * supports both server-to-server and user-to-server access. Unauthorized users will not see the
+     * existence of this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `write:org` scope to use this endpoint. **Example request body:**
+     *
      * ```json { "repository_ids_to_add": [123, 456],…
      */
     suspend fun updateRepositoryAccessForOrg(
         org: String,
         repositoryIdsToAdd: List<Long>? = null,
         repositoryIdsToRemove: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateRepositoryAccessForOrg(
             clientConfig,
             org,
             repositoryIdsToAdd,
             repositoryIdsToRemove,
-            options
+            options,
         )
     }
 
     /**
-     * Sets the default level of repository access Dependabot will have while performing an update. Available values
-     * are: - 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to
-     * non-public repositories. - 'internal' - Dependabot will only have access to public and internal repositories,
-     * unless access is explicitly granted to private repositories. Unauthorized users will not see the existence of
-     * this endpoint. This operation…
+     * Sets the default level of repository access Dependabot will have while performing an update.
+     * Available values are: - 'public' - Dependabot will only have access to public repositories,
+     * unless access is explicitly granted to non-public repositories. - 'internal' - Dependabot
+     * will only have access to public and internal repositories, unless access is explicitly
+     * granted to private repositories. Unauthorized users will not see the existence of this
+     * endpoint. This operation…
      */
     suspend fun setRepositoryAccessDefaultLevel(
         org: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotSetRepositoryAccessDefaultLevel(
-            clientConfig,
-            org,
-            defaultLevel,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotSetRepositoryAccessDefaultLevel(
+                clientConfig,
+                org,
+                defaultLevel,
+                options,
+            )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun listOrgSecrets(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Dependabot.DependabotListOrgSecretsResponse {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListOrgSecrets(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     fun listOrgSecretsPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationDependabotSecret> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListOrgSecretsPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists all secrets available in an organization without revealing their encrypted values.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     fun listOrgSecretsPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Dependabot.DependabotListOrgSecretsResponse, OrganizationDependabotSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListOrgSecretsResponse,
+            OrganizationDependabotSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListOrgSecretsPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint.
      */
     suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): DependabotPublicKey {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotGetOrgPublicKey(clientConfig, org, options)
+        return dev.octri.showcase.github.methods.Dependabot.dependabotGetOrgPublicKey(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets a single organization secret without revealing its encrypted value. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun getOrgSecret(
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDependabotSecret {
         return dev.octri.showcase.github.methods.Dependabot.dependabotGetOrgSecret(
             clientConfig,
             org,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Creates or updates an organization secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens
+     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun createOrUpdateOrgSecret(
         org: String,
@@ -429,8 +457,10 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         visibility: DependabotCreateOrUpdateOrgSecretVisibilityEnum,
         encryptedValue: String? = null,
         keyId: String? = null,
-        selectedRepositoryIds: List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? = null,
-        options: RequestOptions? = null
+        selectedRepositoryIds:
+            List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? =
+            null,
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Dependabot.dependabotCreateOrUpdateOrgSecret(
             clientConfig,
@@ -440,34 +470,38 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             encryptedValue,
             keyId,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Deletes a secret in an organization using the secret name. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
-    suspend fun deleteOrgSecret(org: String, secretName: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteOrgSecret(
+        org: String,
+        secretName: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Dependabot.dependabotDeleteOrgSecret(
             clientConfig,
             org,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Dependabot.DependabotListSelectedReposForOrgSecretResponse {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListSelectedReposForOrgSecret(
             clientConfig,
@@ -475,125 +509,137 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     fun listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotListSelectedReposForOrgSecretPaginated(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotListSelectedReposForOrgSecretPaginated(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     fun listSelectedReposForOrgSecretPages(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Dependabot.DependabotListSelectedReposForOrgSecretResponse, MinimalRepository>> {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotListSelectedReposForOrgSecretPages(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListSelectedReposForOrgSecretResponse,
+            MinimalRepository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotListSelectedReposForOrgSecretPages(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces all repositories for an organization secret when the `visibility` for repository
+     * access is set to `selected`. The visibility is set when you Create or update an organization
+     * secret. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+     * use this endpoint.
      */
     suspend fun setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Dependabot.dependabotSetSelectedReposForOrgSecret(
             clientConfig,
             org,
             secretName,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-     * repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope.
+     * Adds a repository to an organization secret's selected repository list. Use this operation
+     * when the secret's repository `visibility` is set to `selected`; OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope.
      *
-     * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`. The
-     * visibility is set when you Create or update an organization secret. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to an organization secret when the `visibility` for repository access is
+     * set to `selected`. The visibility is set when you Create or update an organization secret.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Dependabot.dependabotAddSelectedRepoToOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
-     * repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope.
+     * Removes a repository from an organization secret's selected repository list. Use this
+     * operation when the secret's repository `visibility` is set to `selected`; OAuth app tokens
+     * and personal access tokens (classic) need the `admin:org` scope.
      *
-     * Removes a repository from an organization secret when the `visibility` for repository access is set to
-     * `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from an organization secret when the `visibility` for repository access
+     * is set to `selected`. The visibility is set when you Create or update an organization secret.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
     suspend fun removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Dependabot.dependabotRemoveSelectedRepoFromOrgSecret(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Dependabot
+            .dependabotRemoveSelectedRepoFromOrgSecret(
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
+     * this endpoint. If this endpoint is only used with public repositories, the token can use the
+     * `public_repo` scope instead.
      */
     suspend fun listAlertsForRepo(
         owner: String,
@@ -614,7 +660,7 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DependabotAlert> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForRepo(
             clientConfig,
@@ -636,44 +682,47 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by the
-     * repository's Dependabot alerts listing, and provide a token with the required scope for the repository's
-     * visibility.
+     * Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number`
+     * value returned by the repository's Dependabot alerts listing, and provide a token with the
+     * required scope for the repository's visibility.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
+     * this endpoint. If this endpoint is only used with public repositories, the token can use the
+     * `public_repo` scope instead.
      */
     suspend fun getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DependabotAlert {
         return dev.octri.showcase.github.methods.Dependabot.dependabotGetAlert(
             clientConfig,
             owner,
             repo,
             alertNumber,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees, or agent
-     * assignment. Provide `state` or `assignees` at minimum; when dismissing an alert, include `dismissed_reason`, and
-     * use `assignees` to replace or clear the existing assignments. The authenticated user needs access to repository
-     * security alerts, and OAuth app tokens or classic personal access tokens need the `security_events` scope, or
-     * `public_repo` for public repositories.
+     * Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees,
+     * or agent assignment. Provide `state` or `assignees` at minimum; when dismissing an alert,
+     * include `dismissed_reason`, and use `assignees` to replace or clear the existing assignments.
+     * The authenticated user needs access to repository security alerts, and OAuth app tokens or
+     * classic personal access tokens need the `security_events` scope, or `public_repo` for public
+     * repositories.
      *
-     * The authenticated user must have access to security alerts for the repository to use this endpoint. For more
-     * information, see "Granting access to security alerts." OAuth app tokens and personal access tokens (classic) need
-     * the `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the
-     * token can use the `public_repo` scope instead.
+     * The authenticated user must have access to security alerts for the repository to use this
+     * endpoint. For more information, see "Granting access to security alerts." OAuth app tokens
+     * and personal access tokens (classic) need the `security_events` scope to use this endpoint.
+     * If this endpoint is only used with public repositories, the token can use the `public_repo`
+     * scope instead.
      */
     suspend fun updateAlert(
         owner: String,
@@ -683,8 +732,10 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         dismissedReason: DependabotUpdateAlertDismissedReasonEnum? = null,
         dismissedComment: String? = null,
         assignees: List<String>? = null,
-        agentAssignment: dev.octri.showcase.github.methods.Dependabot.DependabotUpdateAlertAgentAssignment? = null,
-        options: RequestOptions? = null
+        agentAssignment:
+            dev.octri.showcase.github.methods.Dependabot.DependabotUpdateAlertAgentAssignment? =
+            null,
+        options: RequestOptions? = null,
     ): DependabotAlert {
         return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateAlert(
             clientConfig,
@@ -696,20 +747,20 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             dismissedComment,
             assignees,
             agentAssignment,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values. OAuth
+     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Dependabot.DependabotListRepoSecretsResponse {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListRepoSecrets(
             clientConfig,
@@ -717,20 +768,20 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values. OAuth
+     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DependabotSecret> {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListRepoSecretsPaginated(
             clientConfig,
@@ -738,68 +789,78 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all secrets available in a repository without revealing their encrypted values. OAuth
+     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     fun listRepoSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Dependabot.DependabotListRepoSecretsResponse, DependabotSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListRepoSecretsResponse,
+            DependabotSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Dependabot.dependabotListRepoSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint if the repository is private.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint if the repository is private.
      */
-    suspend fun getRepoPublicKey(owner: String, repo: String, options: RequestOptions? = null): DependabotPublicKey {
+    suspend fun getRepoPublicKey(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): DependabotPublicKey {
         return dev.octri.showcase.github.methods.Dependabot.dependabotGetRepoPublicKey(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a single repository secret without revealing its encrypted value. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single repository secret without revealing its encrypted value. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DependabotSecret {
         return dev.octri.showcase.github.methods.Dependabot.dependabotGetRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-     * information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+     * LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createOrUpdateRepoSecret(
         owner: String,
@@ -807,7 +868,7 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
         secretName: String,
         encryptedValue: String? = null,
         keyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Dependabot.dependabotCreateOrUpdateRepoSecret(
             clientConfig,
@@ -816,39 +877,46 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             secretName,
             encryptedValue,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a secret in a repository using the secret name. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Deletes a secret in a repository using the secret name. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Dependabot.dependabotDeleteRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DependabotNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DependabotNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user
-         * must be a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the
-         * enterprise for which you are an organization owner or a security manager. For more information about security
-         * managers, see "Managing security managers in your organization." OAuth app tokens and personal access tokens
+         * Lists Dependabot alerts for repositories that are owned by the specified enterprise. The
+         * authenticated user must be a member of the enterprise to use this endpoint. Alerts are
+         * only returned for organizations in the enterprise for which you are an organization owner
+         * or a security manager. For more information about security managers, see "Managing
+         * security managers in your organization." OAuth app tokens and personal access tokens
          * (classic) need the `repo` or…
          */
         suspend fun listAlertsForEnterprise(
@@ -868,98 +936,106 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DependabotAlertWithRepository>> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                classification,
-                state,
-                severity,
-                ecosystem,
-                `package`,
-                epssPercentage,
-                has,
-                assignee,
-                scope,
-                relationship,
-                sort,
-                direction,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListAlertsForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    classification,
+                    state,
+                    severity,
+                    ecosystem,
+                    `package`,
+                    epssPercentage,
+                    has,
+                    assignee,
+                    scope,
+                    relationship,
+                    sort,
+                    direction,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
-         * organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
-         * \[!NOTE\] > The "Enterprise administration" fine-grained permission is not available to callers. To use this
-         * API, you must use an OAuth app token or a personal access token (classic).
+         * Lists repositories that enterprise admins have allowed Dependabot to access when updating
+         * dependencies across organizations in the enterprise. The authenticated user must be an
+         * enterprise owner to use this endpoint. > \[!NOTE\] > The "Enterprise administration"
+         * fine-grained permission is not available to callers. To use this API, you must use an
+         * OAuth app token or a personal access token (classic).
          */
         suspend fun repositoryAccessForEnterprise(
             enterprise: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotRepositoryAccessDetails> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                page,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotRepositoryAccessForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Updates repositories according to the list of repositories that enterprise admins have given Dependabot
-         * access to when they've updated dependencies across organizations in the enterprise. The authenticated user
-         * must be an enterprise owner to use this endpoint. **Example request body:** ```json {
-         * "repository_ids_to_add": [123, 456], "repository_ids_to_remove": [789] } ``` > \[!NOTE\] > The "Enterprise
-         * administration" fine-grained permission is not available to callers. To use…
+         * Updates repositories according to the list of repositories that enterprise admins have
+         * given Dependabot access to when they've updated dependencies across organizations in the
+         * enterprise. The authenticated user must be an enterprise owner to use this endpoint.
+         * **Example request body:** ```json { "repository_ids_to_add": [123, 456],
+         * "repository_ids_to_remove": [789] } ``` > \[!NOTE\] > The "Enterprise administration"
+         * fine-grained permission is not available to callers. To use…
          */
         suspend fun updateRepositoryAccessForEnterprise(
             enterprise: String,
             repositoryIdsToAdd: List<Long>? = null,
             repositoryIdsToRemove: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateRepositoryAccessForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                repositoryIdsToAdd,
-                repositoryIdsToRemove,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotUpdateRepositoryAccessForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    repositoryIdsToAdd,
+                    repositoryIdsToRemove,
+                    options,
+                )
         }
 
         /**
-         * Sets the default level of repository access Dependabot will have while performing an update across
-         * organizations in the enterprise. Available values are: - 'public' - Dependabot will only have access to
-         * public repositories, unless access is explicitly granted to non-public repositories. - 'internal' -
-         * Dependabot will only have access to public and internal repositories, unless access is explicitly granted to
-         * private repositories. The authenticated user must be an enterprise…
+         * Sets the default level of repository access Dependabot will have while performing an
+         * update across organizations in the enterprise. Available values are: - 'public' -
+         * Dependabot will only have access to public repositories, unless access is explicitly
+         * granted to non-public repositories. - 'internal' - Dependabot will only have access to
+         * public and internal repositories, unless access is explicitly granted to private
+         * repositories. The authenticated user must be an enterprise…
          */
         suspend fun setRepositoryAccessDefaultLevelForEnterprise(
             enterprise: String,
             defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseDefaultLevelEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotSetRepositoryAccessDefaultLevelForEnterpriseWithRawResponse(
-                clientConfig,
-                enterprise,
-                defaultLevel,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotSetRepositoryAccessDefaultLevelForEnterpriseWithRawResponse(
+                    clientConfig,
+                    enterprise,
+                    defaultLevel,
+                    options,
+                )
         }
 
         /**
-         * Lists Dependabot alerts for an organization. The authenticated user must be an owner or security manager for
-         * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the
-         * token can use the `public_repo` scope instead.
+         * Lists Dependabot alerts for an organization. The authenticated user must be an owner or
+         * security manager for the organization to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `security_events` scope to use this endpoint. If this
+         * endpoint is only used with public repositories, the token can use the `public_repo` scope
+         * instead.
          */
         suspend fun listAlertsForOrg(
             org: String,
@@ -981,148 +1057,165 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DependabotAlertWithRepository>> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                classification,
-                state,
-                severity,
-                ecosystem,
-                `package`,
-                epssPercentage,
-                artifactRegistryUrl,
-                artifactRegistry,
-                has,
-                assignee,
-                runtimeRisk,
-                scope,
-                relationship,
-                sort,
-                direction,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListAlertsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    classification,
+                    state,
+                    severity,
+                    ecosystem,
+                    `package`,
+                    epssPercentage,
+                    artifactRegistryUrl,
+                    artifactRegistry,
+                    has,
+                    assignee,
+                    runtimeRisk,
+                    scope,
+                    relationship,
+                    sort,
+                    direction,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
-         * \[!NOTE\] > This operation supports both server-to-server and user-to-server access. Unauthorized users will
-         * not see the existence of this endpoint.
+         * Lists repositories that organization admins have allowed Dependabot to access when
+         * updating dependencies. > \[!NOTE\] > This operation supports both server-to-server and
+         * user-to-server access. Unauthorized users will not see the existence of this endpoint.
          */
         suspend fun repositoryAccessForOrg(
             org: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotRepositoryAccessDetails> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotRepositoryAccessForOrgWithRawResponse(
-                clientConfig,
-                org,
-                page,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotRepositoryAccessForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Updates repositories according to the list of repositories that organization admins have given Dependabot
-         * access to when they've updated dependencies. > \[!NOTE\] > This operation supports both server-to-server and
-         * user-to-server access. Unauthorized users will not see the existence of this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `write:org` scope to use this endpoint. **Example request body:**
+         * Updates repositories according to the list of repositories that organization admins have
+         * given Dependabot access to when they've updated dependencies. > \[!NOTE\] > This
+         * operation supports both server-to-server and user-to-server access. Unauthorized users
+         * will not see the existence of this endpoint. OAuth app tokens and personal access tokens
+         * (classic) need the `write:org` scope to use this endpoint. **Example request body:**
+         *
          * ```json { "repository_ids_to_add": [123, 456],…
          */
         suspend fun updateRepositoryAccessForOrg(
             org: String,
             repositoryIdsToAdd: List<Long>? = null,
             repositoryIdsToRemove: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateRepositoryAccessForOrgWithRawResponse(
-                clientConfig,
-                org,
-                repositoryIdsToAdd,
-                repositoryIdsToRemove,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotUpdateRepositoryAccessForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    repositoryIdsToAdd,
+                    repositoryIdsToRemove,
+                    options,
+                )
         }
 
         /**
-         * Sets the default level of repository access Dependabot will have while performing an update. Available values
-         * are: - 'public' - Dependabot will only have access to public repositories, unless access is explicitly
-         * granted to non-public repositories. - 'internal' - Dependabot will only have access to public and internal
-         * repositories, unless access is explicitly granted to private repositories. Unauthorized users will not see
-         * the existence of this endpoint. This operation…
+         * Sets the default level of repository access Dependabot will have while performing an
+         * update. Available values are: - 'public' - Dependabot will only have access to public
+         * repositories, unless access is explicitly granted to non-public repositories. -
+         * 'internal' - Dependabot will only have access to public and internal repositories, unless
+         * access is explicitly granted to private repositories. Unauthorized users will not see the
+         * existence of this endpoint. This operation…
          */
         suspend fun setRepositoryAccessDefaultLevel(
             org: String,
             defaultLevel: DependabotSetRepositoryAccessDefaultLevelDefaultLevelEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotSetRepositoryAccessDefaultLevelWithRawResponse(
-                clientConfig,
-                org,
-                defaultLevel,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotSetRepositoryAccessDefaultLevelWithRawResponse(
+                    clientConfig,
+                    org,
+                    defaultLevel,
+                    options,
+                )
         }
 
         /**
-         * Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists all secrets available in an organization without revealing their encrypted values.
+         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+         * this endpoint.
          */
         suspend fun listOrgSecrets(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Dependabot.DependabotListOrgSecretsResponse> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListOrgSecretsWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListOrgSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListOrgSecretsWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-         * this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
-        suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): SdkResponse<DependabotPublicKey> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotGetOrgPublicKeyWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+        suspend fun getOrgPublicKey(
+            org: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DependabotPublicKey> {
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotGetOrgPublicKeyWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Gets a single organization secret without revealing its encrypted value. OAuth app tokens
+         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun getOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDependabotSecret> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotGetOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotGetOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates an organization secret with an encrypted value. Encrypt your secret using LibSodium. For
-         * more information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Creates or updates an organization secret with an encrypted value. Encrypt your secret
+         * using LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth
+         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * endpoint.
          */
         suspend fun createOrUpdateOrgSecret(
             org: String,
@@ -1130,131 +1223,145 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             visibility: DependabotCreateOrUpdateOrgSecretVisibilityEnum,
             encryptedValue: String? = null,
             keyId: String? = null,
-            selectedRepositoryIds: List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? = null,
-            options: RequestOptions? = null
+            selectedRepositoryIds:
+                List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotCreateOrUpdateOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                visibility,
-                encryptedValue,
-                keyId,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotCreateOrUpdateOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    visibility,
+                    encryptedValue,
+                    keyId,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Deletes a secret in an organization using the secret name. OAuth app tokens and personal
+         * access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun deleteOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotDeleteOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotDeleteOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set
-         * to `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Lists all repositories that have been selected when the `visibility` for repository
+         * access to a secret is set to `selected`. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Dependabot.DependabotListSelectedReposForOrgSecretResponse> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListSelectedReposForOrgSecretResponse
+        > {
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Replaces all repositories for an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun setSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotSetSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotSetSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-         * repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
-         * `admin:org` scope.
+         * Adds a repository to an organization secret's selected repository list. Use this
+         * operation when the secret's repository `visibility` is set to `selected`; OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope.
          *
-         * Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`.
-         * The visibility is set when you Create or update an organization secret. OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Adds a repository to an organization secret when the `visibility` for repository access
+         * is set to `selected`. The visibility is set when you Create or update an organization
+         * secret. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+         * to use this endpoint.
          */
         suspend fun addSelectedRepoToOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotAddSelectedRepoToOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotAddSelectedRepoToOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization secret's selected repository list. Use this operation when the
-         * secret's repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic)
-         * need the `admin:org` scope.
+         * Removes a repository from an organization secret's selected repository list. Use this
+         * operation when the secret's repository `visibility` is set to `selected`; OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope.
          *
-         * Removes a repository from an organization secret when the `visibility` for repository access is set to
-         * `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Removes a repository from an organization secret when the `visibility` for repository
+         * access is set to `selected`. The visibility is set when you Create or update an
+         * organization secret. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun removeSelectedRepoFromOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotRemoveSelectedRepoFromOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotRemoveSelectedRepoFromOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
-         * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+         * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to
+         * use this endpoint. If this endpoint is only used with public repositories, the token can
+         * use the `public_repo` scope instead.
          */
         suspend fun listAlertsForRepo(
             owner: String,
@@ -1275,66 +1382,70 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DependabotAlert>> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListAlertsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                classification,
-                state,
-                severity,
-                ecosystem,
-                `package`,
-                manifest,
-                epssPercentage,
-                has,
-                assignee,
-                scope,
-                relationship,
-                sort,
-                direction,
-                before,
-                after,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListAlertsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    classification,
+                    state,
+                    severity,
+                    ecosystem,
+                    `package`,
+                    manifest,
+                    epssPercentage,
+                    has,
+                    assignee,
+                    scope,
+                    relationship,
+                    sort,
+                    direction,
+                    before,
+                    after,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by
-         * the repository's Dependabot alerts listing, and provide a token with the required scope for the repository's
-         * visibility.
+         * Retrieves a Dependabot alert from a repository by its alert number. Use the
+         * `alert_number` value returned by the repository's Dependabot alerts listing, and provide
+         * a token with the required scope for the repository's visibility.
          *
-         * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint.
-         * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+         * OAuth app tokens and personal access tokens (classic) need the `security_events` scope to
+         * use this endpoint. If this endpoint is only used with public repositories, the token can
+         * use the `public_repo` scope instead.
          */
         suspend fun getAlert(
             owner: String,
             repo: String,
             alertNumber: AlertNumber,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotAlert> {
             return dev.octri.showcase.github.methods.Dependabot.dependabotGetAlertWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 alertNumber,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees, or agent
-         * assignment. Provide `state` or `assignees` at minimum; when dismissing an alert, include `dismissed_reason`,
-         * and use `assignees` to replace or clear the existing assignments. The authenticated user needs access to
-         * repository security alerts, and OAuth app tokens or classic personal access tokens need the `security_events`
+         * Updates a Dependabot alert in a repository, changing its state, dismissal details,
+         * assignees, or agent assignment. Provide `state` or `assignees` at minimum; when
+         * dismissing an alert, include `dismissed_reason`, and use `assignees` to replace or clear
+         * the existing assignments. The authenticated user needs access to repository security
+         * alerts, and OAuth app tokens or classic personal access tokens need the `security_events`
          * scope, or `public_repo` for public repositories.
          *
-         * The authenticated user must have access to security alerts for the repository to use this endpoint. For more
-         * information, see "Granting access to security alerts." OAuth app tokens and personal access tokens (classic)
-         * need the `security_events` scope to use this endpoint. If this endpoint is only used with public
-         * repositories, the token can use the `public_repo` scope instead.
+         * The authenticated user must have access to security alerts for the repository to use this
+         * endpoint. For more information, see "Granting access to security alerts." OAuth app
+         * tokens and personal access tokens (classic) need the `security_events` scope to use this
+         * endpoint. If this endpoint is only used with public repositories, the token can use the
+         * `public_repo` scope instead.
          */
         suspend fun updateAlert(
             owner: String,
@@ -1344,85 +1455,95 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             dismissedReason: DependabotUpdateAlertDismissedReasonEnum? = null,
             dismissedComment: String? = null,
             assignees: List<String>? = null,
-            agentAssignment: dev.octri.showcase.github.methods.Dependabot.DependabotUpdateAlertAgentAssignment? = null,
-            options: RequestOptions? = null
+            agentAssignment:
+                dev.octri.showcase.github.methods.Dependabot.DependabotUpdateAlertAgentAssignment? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotAlert> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotUpdateAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                state,
-                dismissedReason,
-                dismissedComment,
-                assignees,
-                agentAssignment,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotUpdateAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    state,
+                    dismissedReason,
+                    dismissedComment,
+                    assignees,
+                    agentAssignment,
+                    options,
+                )
         }
 
         /**
-         * Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all secrets available in a repository without revealing their encrypted values.
+         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun listRepoSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Dependabot.DependabotListRepoSecretsResponse> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotListRepoSecretsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Dependabot.DependabotListRepoSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotListRepoSecretsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint if the repository is private.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. Anyone with read access to the repository can
+         * use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint if the repository is private.
          */
         suspend fun getRepoPublicKey(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotPublicKey> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotGetRepoPublicKeyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotGetRepoPublicKeyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Gets a single repository secret without revealing its encrypted value. OAuth app tokens and personal access
-         * tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a single repository secret without revealing its encrypted value. OAuth app tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DependabotSecret> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotGetRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotGetRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using LibSodium. For more
-         * information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+         * LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun createOrUpdateRepoSecret(
             owner: String,
@@ -1430,37 +1551,38 @@ class DependabotNamespace(private val clientConfig: ClientConfig) {
             secretName: String,
             encryptedValue: String? = null,
             keyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotCreateOrUpdateRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                encryptedValue,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotCreateOrUpdateRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a secret in a repository using the secret name. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint.
+         * Deletes a secret in a repository using the secret name. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Dependabot.dependabotDeleteRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Dependabot
+                .dependabotDeleteRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    options,
+                )
         }
-
     }
 }

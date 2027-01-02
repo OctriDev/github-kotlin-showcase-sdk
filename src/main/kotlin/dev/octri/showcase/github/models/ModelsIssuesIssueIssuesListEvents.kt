@@ -15,48 +15,41 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Assigned Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Assigned Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssignedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: Integration?,
-    /**
-     * A GitHub user.
-     */
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: Integration?,
+    /** A GitHub user. */
     val assignee: SimpleUser,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val assigner: SimpleUser,
     /**
-     * The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
-     * the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for
-     * the repository; the property is omitted entirely when the feature is disabled or the event type does not support
-     * intent.
+     * The intent behind an agent's action on an issue, including the rationale and confidence.
+     * Present (and `null` when the event carried no agent intent) on supported event types while
+     * the issue suggestions feature is enabled for the repository; the property is omitted entirely
+     * when the feature is disabled or the event type does not support intent.
      */
-    val intent: NullableIssueEventIntent? = null
+    val intent: NullableIssueEventIntent? = null,
 ) : SdkResource(), IssueEventForIssue
 
-/**
- * Issue Event for Issue
- */
+/** Issue Event for Issue */
 @JsonDeserialize(using = IssueEventForIssue.Deserializer::class)
 sealed interface IssueEventForIssue {
     /** Chooses the branch this payload is shaped like. */
@@ -67,82 +60,89 @@ sealed interface IssueEventForIssue {
         ): IssueEventForIssue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = IssueEventForIssueOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out IssueEventForIssue>> = listOf(
-                LabeledIssueEvent::class.java,
-                UnlabeledIssueEvent::class.java,
-                AssignedIssueEvent::class.java,
-                UnassignedIssueEvent::class.java,
-                MilestonedIssueEvent::class.java,
-                DemilestonedIssueEvent::class.java,
-                RenamedIssueEvent::class.java,
-                ReviewRequestedIssueEvent::class.java,
-                ReviewRequestRemovedIssueEvent::class.java,
-                ReviewDismissedIssueEvent::class.java,
-                LockedIssueEvent::class.java,
-                AddedToProjectIssueEvent::class.java,
-                MovedColumnInProjectIssueEvent::class.java,
-                RemovedFromProjectIssueEvent::class.java,
-                ConvertedNoteToIssueIssueEvent::class.java,
-                IssueTypeAddedIssueEvent::class.java,
-                IssueTypeRemovedIssueEvent::class.java,
-                IssueTypeChangedIssueEvent::class.java,
-                SubIssueAddedIssueEvent::class.java,
-                SubIssueRemovedIssueEvent::class.java,
-                ParentIssueAddedIssueEvent::class.java,
-                ParentIssueRemovedIssueEvent::class.java,
-                BlockedByAddedIssueEvent::class.java,
-                BlockedByRemovedIssueEvent::class.java,
-                BlockingAddedIssueEvent::class.java,
-                BlockingRemovedIssueEvent::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                IssueEventForIssueOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out IssueEventForIssue>> =
+                listOf(
+                    LabeledIssueEvent::class.java,
+                    UnlabeledIssueEvent::class.java,
+                    AssignedIssueEvent::class.java,
+                    UnassignedIssueEvent::class.java,
+                    MilestonedIssueEvent::class.java,
+                    DemilestonedIssueEvent::class.java,
+                    RenamedIssueEvent::class.java,
+                    ReviewRequestedIssueEvent::class.java,
+                    ReviewRequestRemovedIssueEvent::class.java,
+                    ReviewDismissedIssueEvent::class.java,
+                    LockedIssueEvent::class.java,
+                    AddedToProjectIssueEvent::class.java,
+                    MovedColumnInProjectIssueEvent::class.java,
+                    RemovedFromProjectIssueEvent::class.java,
+                    ConvertedNoteToIssueIssueEvent::class.java,
+                    IssueTypeAddedIssueEvent::class.java,
+                    IssueTypeRemovedIssueEvent::class.java,
+                    IssueTypeChangedIssueEvent::class.java,
+                    SubIssueAddedIssueEvent::class.java,
+                    SubIssueRemovedIssueEvent::class.java,
+                    ParentIssueAddedIssueEvent::class.java,
+                    ParentIssueRemovedIssueEvent::class.java,
+                    BlockedByAddedIssueEvent::class.java,
+                    BlockedByRemovedIssueEvent::class.java,
+                    BlockingAddedIssueEvent::class.java,
+                    BlockingRemovedIssueEvent::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, IssueEventForIssue::class.java, "no IssueEventForIssue branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssueEventForIssue::class.java,
+                        "no IssueEventForIssue branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val IssueEventForIssueOwnedTypes: List<Pair<List<String>, Class<out IssueEventForIssue>>> = listOf(
-    listOf("rename") to RenamedIssueEvent::class.java,
-    listOf("dismissed_review") to ReviewDismissedIssueEvent::class.java,
-    listOf("lock_reason") to LockedIssueEvent::class.java,
-)
+internal val IssueEventForIssueOwnedTypes: List<Pair<List<String>, Class<out IssueEventForIssue>>> =
+    listOf(
+        listOf("rename") to RenamedIssueEvent::class.java,
+        listOf("dismissed_review") to ReviewDismissedIssueEvent::class.java,
+        listOf("lock_reason") to LockedIssueEvent::class.java,
+    )
 
-/**
- * Unassigned Issue Event
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Unassigned Issue Event */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UnassignedIssueEvent(
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     val url: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val actor: SimpleUser,
     val event: String,
     @get:JsonInclude @JsonProperty("commit_id") val commitId: String?,
     @get:JsonInclude @JsonProperty("commit_url") val commitUrl: String?,
     @JsonProperty("created_at") val createdAt: String,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @get:JsonInclude @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration?,
-    /**
-     * A GitHub user.
-     */
+    @get:JsonInclude
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration?,
+    /** A GitHub user. */
     val assignee: SimpleUser,
-    /**
-     * A GitHub user.
-     */
-    val assigner: SimpleUser
+    /** A GitHub user. */
+    val assigner: SimpleUser,
 ) : SdkResource(), IssueEventForIssue

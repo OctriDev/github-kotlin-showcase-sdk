@@ -16,35 +16,30 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class IssuesAddAssigneesRequestAssigneesItemObject(
-    /**
-     * The login of the user to assign.
-     */
+    /** The login of the user to assign. */
     val login: String,
-    /**
-     * Optional reasoning for adding this assignee.
-     */
+    /** Optional reasoning for adding this assignee. */
     val rationale: String? = null,
     /**
-     * If `true`, the assignee is stored as a pending suggestion for human review rather than applied directly.
+     * If `true`, the assignee is stored as a pending suggestion for human review rather than
+     * applied directly.
      */
     val suggest: Boolean? = null,
-    /**
-     * The confidence level for this assignee choice.
-     */
-    val confidence: IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum? = null
+    /** The confidence level for this assignee choice. */
+    val confidence: IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum? = null,
 ) : SdkResource(), IssuesAddAssigneesRequestAssigneesItem
 
-/**
- * The confidence level for this assignee choice.
- */
-class IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The confidence level for this assignee choice. */
+class IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,7 +49,9 @@ class IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum private constru
         @JvmField val HIGH = IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum("high")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            IssuesAddAssigneesRequestAssigneesItemObjectConfidenceEnum(value)
     }
 }
 
@@ -68,9 +65,8 @@ sealed interface IssuesAddAssigneesRequestAssigneesItem {
         ): IssuesAddAssigneesRequestAssigneesItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out IssuesAddAssigneesRequestAssigneesItem>> = listOf(
-                IssuesAddAssigneesRequestAssigneesItemObject::class.java
-            )
+            val objectTypes: List<Class<out IssuesAddAssigneesRequestAssigneesItem>> =
+                listOf(IssuesAddAssigneesRequestAssigneesItemObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -79,17 +75,22 @@ sealed interface IssuesAddAssigneesRequestAssigneesItem {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IssuesAddAssigneesRequestAssigneesItem::class.java,
-                    "no IssuesAddAssigneesRequestAssigneesItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IssuesAddAssigneesRequestAssigneesItem::class.java,
+                        "no IssuesAddAssigneesRequestAssigneesItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : IssuesAddAssigneesRequestAssigneesItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        IssuesAddAssigneesRequestAssigneesItem
 
     companion object {
         fun of(value: String): IssuesAddAssigneesRequestAssigneesItem = StringValue(value)

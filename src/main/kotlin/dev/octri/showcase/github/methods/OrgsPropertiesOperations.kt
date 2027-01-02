@@ -25,33 +25,35 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOperation {
     /**
-     * Gets the registered GitHub App installations used to read and write external custom properties for an
-     * organization. A GitHub App installation token will only be able to see its own registration info, whereas an
-     * authenticated user will be able to see all registrations for the organization. To use this endpoint, the
-     * authenticated caller must have the `organization_external_properties_for_repos:admin` permission.
+     * Gets the registered GitHub App installations used to read and write external custom
+     * properties for an organization. A GitHub App installation token will only be able to see its
+     * own registration info, whereas an authenticated user will be able to see all registrations
+     * for the organization. To use this endpoint, the authenticated caller must have the
+     * `organization_external_properties_for_repos:admin` permission.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationAppInstallations(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationExternalPropertyInstallation> {
         return orgsExternalPropertiesForReposGetOrganizationAppInstallationsWithRawResponse(
-            clientConfig,
-            org,
-            options
-        ).data
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposGetOrganizationAppInstallations], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsExternalPropertiesForReposGetOrganizationAppInstallations], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationAppInstallationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationExternalPropertyInstallation>> {
         return SdkClient.request<List<OrganizationExternalPropertyInstallation>>(
             SdkClient.RequestSpec(
@@ -60,11 +62,12 @@ internal object OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOpe
                 config = clientConfig,
                 operationId = "orgsExternalPropertiesForReposGetOrganizationAppInstallations",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -72,51 +75,56 @@ internal object OrgsExternalPropertiesForReposGetOrganizationAppInstallationsOpe
 
 internal object OrgsExternalPropertiesForReposOrganizationAppInstallationOperation {
     /**
-     * Registers a GitHub App installation so it can read and write external custom properties for an organization, and
-     * assigns it a display name. The display name must be 1 to 15 characters and contain only letters and numbers.
-     * Capitalization is preserved as entered. An app installation can only be registered once, and its display name
-     * can't be changed afterward. Calling with an app installation that has already been registered returns a `422`
-     * response with an `already_exists`…
+     * Registers a GitHub App installation so it can read and write external custom properties for
+     * an organization, and assigns it a display name. The display name must be 1 to 15 characters
+     * and contain only letters and numbers. Capitalization is preserved as entered. An app
+     * installation can only be registered once, and its display name can't be changed afterward.
+     * Calling with an app installation that has already been registered returns a `422` response
+     * with an `already_exists`…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param displayName The display name for this app installation's external
-     *   custom properties in the organization. Must be 1 to 15 characters and contain
-     *   only letters and numbers. Capitalization is preserved as entered. This can't
-     *   be changed after the app installation is registered.
-     * @param installationId The unique identifier of the GitHub App installation to
-     *   register for managing external custom properties. When authenticating as a
-     *   GitHub App installation, this defaults to the authenticated installation and
-     *   can be omitted. It is required for all other callers (users and fine-grained
-     *   personal access tokens).
+     * @param displayName The display name for this app installation's external custom properties in
+     *   the organization. Must be 1 to 15 characters and contain only letters and numbers.
+     *   Capitalization is preserved as entered. This can't be changed after the app installation is
+     *   registered.
+     * @param installationId The unique identifier of the GitHub App installation to register for
+     *   managing external custom properties. When authenticating as a GitHub App installation, this
+     *   defaults to the authenticated installation and can be omitted. It is required for all other
+     *   callers (users and fine-grained personal access tokens).
      */
     suspend fun orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
         clientConfig: ClientConfig,
         org: String,
         displayName: String,
         installationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationExternalPropertyInstallation {
         return orgsExternalPropertiesForReposRegisterOrganizationAppInstallationWithRawResponse(
-            clientConfig,
-            org,
-            displayName,
-            installationId,
-            options
-        ).data
+                clientConfig,
+                org,
+                displayName,
+                installationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposRegisterOrganizationAppInstallation], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsExternalPropertiesForReposRegisterOrganizationAppInstallation], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposRegisterOrganizationAppInstallationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         displayName: String,
         installationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationExternalPropertyInstallation> {
-        Validation.validateLength("display_name", displayName, Validation.LengthOpts(min = 1, max = 15))
+        Validation.validateLength(
+            "display_name",
+            displayName,
+            Validation.LengthOpts(min = 1, max = 15),
+        )
         Validation.validatePattern("display_name", displayName, "^[a-zA-Z0-9]+$")
 
         return SdkClient.request<OrganizationExternalPropertyInstallation>(
@@ -124,17 +132,19 @@ internal object OrgsExternalPropertiesForReposOrganizationAppInstallationOperati
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/properties/installations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "display_name" to displayName,
-                    "installation_id" to SdkClient.omitIfNull(installationId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "display_name" to displayName,
+                        "installation_id" to SdkClient.omitIfNull(installationId),
+                    ),
                 operationId = "orgsExternalPropertiesForReposRegisterOrganizationAppInstallation",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -142,28 +152,33 @@ internal object OrgsExternalPropertiesForReposOrganizationAppInstallationOperati
 
 internal object OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperation {
     /**
-     * Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To
-     * use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
-     * permission.
+     * Gets all external custom properties defined for the authenticated GitHub App installation on
+     * an organization. To use this endpoint, the authenticated GitHub App must have the
+     * `organization_external_properties_for_repos:read` permission.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationDefinitions(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ExternalProperty> {
-        return orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(clientConfig, org, options).data
+        return orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposGetOrganizationDefinitions], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [orgsExternalPropertiesForReposGetOrganizationDefinitions], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ExternalProperty>> {
         return SdkClient.request<List<ExternalProperty>>(
             SdkClient.RequestSpec(
@@ -173,11 +188,12 @@ internal object OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperatio
                 config = clientConfig,
                 operationId = "orgsExternalPropertiesForReposGetOrganizationDefinitions",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -185,46 +201,52 @@ internal object OrgsExternalPropertiesForReposGetOrganizationDefinitionsOperatio
 
 internal object OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOperation {
     /**
-     * Create new or update existing external custom property values for repositories in a batch that belong to an
-     * organization. Each target repository will have its external custom property values updated to match the values
-     * provided in the request. A maximum of 30 repositories can be updated in a single request. Using a value of `null`
-     * for an external custom property will remove or 'unset' the property value from the repository. To use this
-     * endpoint, the authenticated GitHub App…
+     * Create new or update existing external custom property values for repositories in a batch
+     * that belong to an organization. Each target repository will have its external custom property
+     * values updated to match the values provided in the request. A maximum of 30 repositories can
+     * be updated in a single request. Using a value of `null` for an external custom property will
+     * remove or 'unset' the property value from the repository. To use this endpoint, the
+     * authenticated GitHub App…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param repositoryNames The names of repositories that the external custom
-     *   property values will be applied to.
-     * @param properties List of external custom property names and associated values
-     *   to apply to the repositories.
+     * @param repositoryNames The names of repositories that the external custom property values
+     *   will be applied to.
+     * @param properties List of external custom property names and associated values to apply to
+     *   the repositories.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("repository_names", repositoryNames, Validation.LengthOpts(min = 1, max = 30))
+        Validation.validateItems(
+            "repository_names",
+            repositoryNames,
+            Validation.LengthOpts(min = 1, max = 30),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -232,15 +254,20 @@ internal object OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOp
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/properties/installations" +
                     "/values",
                 config = clientConfig,
-                body = SdkClient.bodyMap("repository_names" to repositoryNames, "properties" to properties),
+                body =
+                    SdkClient.bodyMap(
+                        "repository_names" to repositoryNames,
+                        "properties" to properties,
+                    ),
                 operationId = "orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -248,45 +275,51 @@ internal object OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesOp
 
 internal object OrgsExternalPropertiesForReposValuesForOrganizationPropertyOperation {
     /**
-     * Create new or update existing external custom property values for a single named property across repositories
-     * that belong to an organization. Up to 100 repository values can be updated in a single request. Repositories not
-     * included in the request are left unchanged. Using a value of `null` for a repository will remove or 'unset' the
-     * property value for that repository. A request that only contains `null` values for a property that does not yet
-     * exist is a no-op. To use this…
+     * Create new or update existing external custom property values for a single named property
+     * across repositories that belong to an organization. Up to 100 repository values can be
+     * updated in a single request. Repositories not included in the request are left unchanged.
+     * Using a value of `null` for a repository will remove or 'unset' the property value for that
+     * repository. A request that only contains `null` values for a property that does not yet exist
+     * is a no-op. To use this…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param propertyName The name of the external custom property
-     * @param repositoryValues The names of repositories and the values that the
-     *   named external custom property will be set to.
+     * @param repositoryValues The names of repositories and the values that the named external
+     *   custom property will be set to.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
         repositoryValues: List<RepositoryExternalPropertyPayload>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyWithRawResponse(
-            clientConfig,
-            org,
-            propertyName,
-            repositoryValues,
-            options
-        ).data
+                clientConfig,
+                org,
+                propertyName,
+                repositoryValues,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty], returning the [SdkResponse]
-     * envelope: status code, headers, request ID and latency.
+     * [orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
         repositoryValues: List<RepositoryExternalPropertyPayload>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("repository_values", repositoryValues, Validation.LengthOpts(min = 1, max = 100))
+        Validation.validateItems(
+            "repository_values",
+            repositoryValues,
+            Validation.LengthOpts(min = 1, max = 100),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -295,14 +328,16 @@ internal object OrgsExternalPropertiesForReposValuesForOrganizationPropertyOpera
                     "/values/${SdkClient.encodePathSegment(propertyName, name = "property_name")}",
                 config = clientConfig,
                 body = SdkClient.bodyMap("repository_values" to repositoryValues),
-                operationId = "orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty",
+                operationId =
+                    "orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -310,9 +345,9 @@ internal object OrgsExternalPropertiesForReposValuesForOrganizationPropertyOpera
 
 internal object OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation {
     /**
-     * Removes all external custom property values for a specified property name across all repositories that belong to
-     * an organization. To use this endpoint, the authenticated GitHub App must have the
-     * `organization_external_properties_for_repos:write` permission.
+     * Removes all external custom property values for a specified property name across all
+     * repositories that belong to an organization. To use this endpoint, the authenticated GitHub
+     * App must have the `organization_external_properties_for_repos:write` permission.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param propertyName The name of the external custom property
@@ -321,25 +356,26 @@ internal object OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation 
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsExternalPropertiesForReposDeleteOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            propertyName,
-            options
-        ).data
+                clientConfig,
+                org,
+                propertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsExternalPropertiesForReposDeleteOrganizationValues], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [orgsExternalPropertiesForReposDeleteOrganizationValues], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsExternalPropertiesForReposDeleteOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         propertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -350,11 +386,12 @@ internal object OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation 
                 operationId = "orgsExternalPropertiesForReposDeleteOrganizationValues",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -362,26 +399,32 @@ internal object OrgsExternalPropertiesForReposDeleteOrganizationValuesOperation 
 
 internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation {
     /**
-     * Gets all custom properties defined for an organization. Organization members can read these properties.
+     * Gets all custom properties defined for an organization. Organization members can read these
+     * properties.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitions(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomProperty> {
-        return orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(clientConfig, org, options).data
+        return orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
+                clientConfig,
+                org,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposGetOrganizationDefinitions], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [orgsCustomPropertiesForReposGetOrganizationDefinitions], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CustomProperty>> {
         return SdkClient.request<List<CustomProperty>>(
             SdkClient.RequestSpec(
@@ -390,7 +433,7 @@ internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation 
                 config = clientConfig,
                 operationId = "orgsCustomPropertiesForReposGetOrganizationDefinitions",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -398,11 +441,12 @@ internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionsOperation 
 
 internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOperation {
     /**
-     * Creates new or updates existing custom properties defined for an organization in a batch. If the property already
-     * exists, the existing property will be replaced with the new values. Missing optional values will fall back to
-     * default values, previous values will be overwritten. E.g. if a property exists with `values_editable_by:
-     * org_and_repo_actors` and it's updated without specifying `values_editable_by`, it will be updated to default
-     * value `org_actors`. To use this endpoint,…
+     * Creates new or updates existing custom properties defined for an organization in a batch. If
+     * the property already exists, the existing property will be replaced with the new values.
+     * Missing optional values will fall back to default values, previous values will be
+     * overwritten. E.g. if a property exists with `values_editable_by: org_and_repo_actors` and
+     * it's updated without specifying `values_editable_by`, it will be updated to default value
+     * `org_actors`. To use this endpoint,…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param properties The array of custom properties to create or update.
@@ -411,27 +455,32 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOpera
         clientConfig: ClientConfig,
         org: String,
         properties: List<CustomProperty>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomProperty> {
         return orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsWithRawResponse(
-            clientConfig,
-            org,
-            properties,
-            options
-        ).data
+                clientConfig,
+                org,
+                properties,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         properties: List<CustomProperty>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CustomProperty>> {
-        Validation.validateItems("properties", properties, Validation.LengthOpts(min = 1, max = 100))
+        Validation.validateItems(
+            "properties",
+            properties,
+            Validation.LengthOpts(min = 1, max = 100),
+        )
 
         return SdkClient.request<List<CustomProperty>>(
             SdkClient.RequestSpec(
@@ -441,7 +490,7 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOpera
                 body = SdkClient.bodyMap("properties" to properties),
                 operationId = "orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -449,7 +498,8 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionsOpera
 
 internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation {
     /**
-     * Gets a custom property that is defined for an organization. Organization members can read these properties.
+     * Gets a custom property that is defined for an organization. Organization members can read
+     * these properties.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param customPropertyName The custom property name
@@ -458,25 +508,26 @@ internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation {
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomProperty {
         return orgsCustomPropertiesForReposGetOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposGetOrganizationDefinition], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [orgsCustomPropertiesForReposGetOrganizationDefinition], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomProperty> {
         return SdkClient.request<CustomProperty>(
             SdkClient.RequestSpec(
@@ -486,7 +537,7 @@ internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation {
                 config = clientConfig,
                 operationId = "orgsCustomPropertiesForReposGetOrganizationDefinition",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -494,9 +545,10 @@ internal object OrgsCustomPropertiesForReposGetOrganizationDefinitionOperation {
 
 internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperation {
     /**
-     * Creates a new or updates an existing custom property that is defined for an organization. To use this endpoint,
-     * the authenticated user must be one of: - An administrator for the organization. - A user, or a user on a team,
-     * with the fine-grained permission of `custom_properties_org_definitions_manager` in the organization.
+     * Creates a new or updates an existing custom property that is defined for an organization. To
+     * use this endpoint, the authenticated user must be one of: - An administrator for the
+     * organization. - A user, or a user on a team, with the fine-grained permission of
+     * `custom_properties_org_definitions_manager` in the organization.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param customPropertyName The custom property name
@@ -504,8 +556,8 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperat
      * @param required Whether the property is required.
      * @param defaultValue Default value of the property
      * @param description Short description of the property
-     * @param allowedValues An ordered list of the allowed values of the property.
-     *   The property can have up to 200 allowed values.
+     * @param allowedValues An ordered list of the allowed values of the property. The property can
+     *   have up to 200 allowed values.
      * @param valuesEditableBy Who can edit the values of the property
      * @param requireExplicitValues Whether setting properties values is mandatory
      */
@@ -520,26 +572,27 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperat
         allowedValues: List<String>? = null,
         valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
         requireExplicitValues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomProperty {
         return orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            valueType,
-            required,
-            defaultValue,
-            description,
-            allowedValues,
-            valuesEditableBy,
-            requireExplicitValues,
-            options
-        ).data
+                clientConfig,
+                org,
+                customPropertyName,
+                valueType,
+                required,
+                defaultValue,
+                description,
+                allowedValues,
+                valuesEditableBy,
+                requireExplicitValues,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition], returning the
+     * [SdkResponse] envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
@@ -552,7 +605,7 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperat
         allowedValues: List<String>? = null,
         valuesEditableBy: CustomPropertySetPayloadValuesEditableByEnum? = null,
         requireExplicitValues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomProperty> {
         return SdkClient.request<CustomProperty>(
             SdkClient.RequestSpec(
@@ -560,18 +613,19 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperat
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/properties/schema" +
                     "/${SdkClient.encodePathSegment(customPropertyName, name = "custom_property_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "value_type" to valueType,
-                    "required" to SdkClient.omitIfNull(required),
-                    "default_value" to SdkClient.omitIfNull(defaultValue),
-                    "description" to SdkClient.omitIfNull(description),
-                    "allowed_values" to SdkClient.omitIfNull(allowedValues),
-                    "values_editable_by" to
-                            SdkClient.omitIfNull(valuesEditableBy), "require_explicit_values" to
-                            SdkClient.omitIfNull(requireExplicitValues)),
+                body =
+                    SdkClient.bodyMap(
+                        "value_type" to valueType,
+                        "required" to SdkClient.omitIfNull(required),
+                        "default_value" to SdkClient.omitIfNull(defaultValue),
+                        "description" to SdkClient.omitIfNull(description),
+                        "allowed_values" to SdkClient.omitIfNull(allowedValues),
+                        "values_editable_by" to SdkClient.omitIfNull(valuesEditableBy),
+                        "require_explicit_values" to SdkClient.omitIfNull(requireExplicitValues),
+                    ),
                 operationId = "orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -579,9 +633,10 @@ internal object OrgsCustomPropertiesForReposOrUpdateOrganizationDefinitionOperat
 
 internal object OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperation {
     /**
-     * Removes a custom property that is defined for an organization. To use this endpoint, the authenticated user must
-     * be one of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained
-     * permission of `custom_properties_org_definitions_manager` in the organization.
+     * Removes a custom property that is defined for an organization. To use this endpoint, the
+     * authenticated user must be one of: - An administrator for the organization. - A user, or a
+     * user on a team, with the fine-grained permission of
+     * `custom_properties_org_definitions_manager` in the organization.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param customPropertyName The custom property name
@@ -590,25 +645,26 @@ internal object OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperatio
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsCustomPropertiesForReposDeleteOrganizationDefinitionWithRawResponse(
-            clientConfig,
-            org,
-            customPropertyName,
-            options
-        ).data
+                clientConfig,
+                org,
+                customPropertyName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposDeleteOrganizationDefinition], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [orgsCustomPropertiesForReposDeleteOrganizationDefinition], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposDeleteOrganizationDefinitionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         customPropertyName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -619,7 +675,7 @@ internal object OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperatio
                 operationId = "orgsCustomPropertiesForReposDeleteOrganizationDefinition",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -627,20 +683,19 @@ internal object OrgsCustomPropertiesForReposDeleteOrganizationDefinitionOperatio
 
 internal object OrgsCustomPropertiesForReposGetOrganizationValuesOperation {
     /**
-     * Lists organization repositories with all of their custom property values. Organization members can read these
-     * properties.
+     * Lists organization repositories with all of their custom property values. Organization
+     * members can read these properties.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param repositoryQuery Finds repositories in the organization with a query
-     *   containing one or more search keywords and qualifiers. Qualifiers allow you to
-     *   limit your search to specific areas of GitHub. The REST API supports the same
-     *   qualifiers as the web interface for GitHub. To learn more about the format of
-     *   the query, see Constructing a search query. See "Searching for repositories"
-     *   for a detailed list of qualifiers.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param repositoryQuery Finds repositories in the organization with a query containing one or
+     *   more search keywords and qualifiers. Qualifiers allow you to limit your search to specific
+     *   areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub.
+     *   To learn more about the format of the query, see Constructing a search query. See
+     *   "Searching for repositories" for a detailed list of qualifiers.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationValues(
         clientConfig: ClientConfig,
@@ -648,21 +703,22 @@ internal object OrgsCustomPropertiesForReposGetOrganizationValuesOperation {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrgRepoCustomPropertyValues> {
         return orgsCustomPropertiesForReposGetOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            perPage,
-            page,
-            repositoryQuery,
-            options
-        ).data
+                clientConfig,
+                org,
+                perPage,
+                page,
+                repositoryQuery,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposGetOrganizationValues], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [orgsCustomPropertiesForReposGetOrganizationValues], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposGetOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -670,40 +726,40 @@ internal object OrgsCustomPropertiesForReposGetOrganizationValuesOperation {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrgRepoCustomPropertyValues>> {
         return SdkClient.request<List<OrgRepoCustomPropertyValues>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/properties/values",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "repository_query" to SdkClient.queryValue(repositoryQuery)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "repository_query" to SdkClient.queryValue(repositoryQuery),
+                    ),
                 operationId = "orgsCustomPropertiesForReposGetOrganizationValues",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists organization repositories with all of their custom property values. Organization members can read these
-     * properties.
+     * Lists organization repositories with all of their custom property values. Organization
+     * members can read these properties.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param repositoryQuery Finds repositories in the organization with a query
-     *   containing one or more search keywords and qualifiers. Qualifiers allow you to
-     *   limit your search to specific areas of GitHub. The REST API supports the same
-     *   qualifiers as the web interface for GitHub. To learn more about the format of
-     *   the query, see Constructing a search query. See "Searching for repositories"
-     *   for a detailed list of qualifiers.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param repositoryQuery Finds repositories in the organization with a query containing one or
+     *   more search keywords and qualifiers. Qualifiers allow you to limit your search to specific
+     *   areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub.
+     *   To learn more about the format of the query, see Constructing a search query. See
+     *   "Searching for repositories" for a detailed list of qualifiers.
      */
     fun orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
         clientConfig: ClientConfig,
@@ -711,7 +767,7 @@ internal object OrgsCustomPropertiesForReposGetOrganizationValuesOperation {
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrgRepoCustomPropertyValues> =
         sdkItems(
             orgsCustomPropertiesForReposGetOrganizationValuesPages(
@@ -720,91 +776,107 @@ internal object OrgsCustomPropertiesForReposGetOrganizationValuesOperation {
                 perPage,
                 page,
                 repositoryQuery,
-                options
+                options,
             )
         )
 
-    /** The pages of [orgsCustomPropertiesForReposGetOrganizationValuesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [orgsCustomPropertiesForReposGetOrganizationValuesPaginated], each with the
+     * answer it came in.
+     */
     fun orgsCustomPropertiesForReposGetOrganizationValuesPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         repositoryQuery: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrgRepoCustomPropertyValues>, OrgRepoCustomPropertyValues>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsCustomPropertiesForReposGetOrganizationValues(
-            clientConfig,
-            org,
-            perPage,
-            count,
-            repositoryQuery,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrgRepoCustomPropertyValues>, OrgRepoCustomPropertyValues>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsCustomPropertiesForReposGetOrganizationValues(
+                    clientConfig,
+                    org,
+                    perPage,
+                    count,
+                    repositoryQuery,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesOperation {
     /**
-     * Create new or update existing custom property values for repositories in a batch that belong to an organization.
-     * Each target repository will have its custom property values updated to match the values provided in the request.
-     * A maximum of 30 repositories can be updated in a single request. Using a value of `null` for a custom property
-     * will remove or 'unset' the property value from the repository. To use this endpoint, the authenticated user must
-     * be one of: - An administrator…
+     * Create new or update existing custom property values for repositories in a batch that belong
+     * to an organization. Each target repository will have its custom property values updated to
+     * match the values provided in the request. A maximum of 30 repositories can be updated in a
+     * single request. Using a value of `null` for a custom property will remove or 'unset' the
+     * property value from the repository. To use this endpoint, the authenticated user must be one
+     * of: - An administrator…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param repositoryNames The names of repositories that the custom property
-     *   values will be applied to.
-     * @param properties List of custom property names and associated values to apply
-     *   to the repositories.
+     * @param repositoryNames The names of repositories that the custom property values will be
+     *   applied to.
+     * @param properties List of custom property names and associated values to apply to the
+     *   repositories.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
-            clientConfig,
-            org,
-            repositoryNames,
-            properties,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositoryNames,
+                properties,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues], returning the [SdkResponse] envelope: status
-     * code, headers, request ID and latency.
+     * [orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun orgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         repositoryNames: List<String>,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("repository_names", repositoryNames, Validation.LengthOpts(min = 1, max = 30))
+        Validation.validateItems(
+            "repository_names",
+            repositoryNames,
+            Validation.LengthOpts(min = 1, max = 30),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/properties/values",
                 config = clientConfig,
-                body = SdkClient.bodyMap("repository_names" to repositoryNames, "properties" to properties),
+                body =
+                    SdkClient.bodyMap(
+                        "repository_names" to repositoryNames,
+                        "properties" to properties,
+                    ),
                 operationId = "orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

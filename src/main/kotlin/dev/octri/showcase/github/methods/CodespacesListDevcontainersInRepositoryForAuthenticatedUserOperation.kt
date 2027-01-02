@@ -15,18 +15,18 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOperation {
     /**
-     * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-     * specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the devcontainer.json files associated with a specified repository and the
+     * authenticated user. These files specify launchpoint configurations for codespaces created
+     * within the repository. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListDevcontainersInRepositoryForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -34,21 +34,22 @@ internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOpera
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
         return codespacesListDevcontainersInRepositoryForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListDevcontainersInRepositoryForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codespacesListDevcontainersInRepositoryForAuthenticatedUser], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun codespacesListDevcontainersInRepositoryForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,41 +57,48 @@ internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOpera
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse> {
-        return SdkClient.request<Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>(
+        return SdkClient.request<
+            Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces/devcontainers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListDevcontainersInRepositoryForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-     * specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the devcontainer.json files associated with a specified repository and the
+     * authenticated user. These files specify launchpoint configurations for codespaces created
+     * within the repository. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -98,8 +106,10 @@ internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOpera
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem> =
+        options: RequestOptions? = null,
+    ): Flow<
+        Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem
+    > =
         sdkItems(
             codespacesListDevcontainersInRepositoryForAuthenticatedUserPages(
                 clientConfig,
@@ -107,13 +117,13 @@ internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOpera
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
     /**
-     * The pages of [codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated], each with the answer it came
-     * in.
+     * The pages of [codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated], each
+     * with the answer it came in.
      */
     fun codespacesListDevcontainersInRepositoryForAuthenticatedUserPages(
         clientConfig: ClientConfig,
@@ -121,21 +131,27 @@ internal object CodespacesListDevcontainersInRepositoryForAuthenticatedUserOpera
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse, Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse,
+            Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListDevcontainersInRepositoryForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.devcontainers.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.devcontainers.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

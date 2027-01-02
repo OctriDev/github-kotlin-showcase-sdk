@@ -15,14 +15,12 @@ internal object IssuesAddAssigneesOperation {
     /**
      * Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param assignees Usernames of people to assign this issue to. _NOTE: Only
-     *   users with push access can add assignees to an issue. Assignees are silently
-     *   ignored otherwise._
+     * @param assignees Usernames of people to assign this issue to. _NOTE: Only users with push
+     *   access can add assignees to an issue. Assignees are silently ignored otherwise._
      */
     suspend fun issuesAddAssignees(
         clientConfig: ClientConfig,
@@ -30,19 +28,30 @@ internal object IssuesAddAssigneesOperation {
         repo: String,
         issueNumber: Long,
         assignees: List<IssuesAddAssigneesRequestAssigneesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
-        return issuesAddAssigneesWithRawResponse(clientConfig, owner, repo, issueNumber, assignees, options).data
+        return issuesAddAssigneesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignees,
+                options,
+            )
+            .data
     }
 
-    /** [issuesAddAssignees], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesAddAssignees], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesAddAssigneesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         assignees: List<IssuesAddAssigneesRequestAssigneesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -53,7 +62,7 @@ internal object IssuesAddAssigneesOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("assignees" to SdkClient.omitIfNull(assignees)),
                 operationId = "issuesAddAssignees",
-                options = options
+                options = options,
             )
         )
     }
@@ -61,19 +70,18 @@ internal object IssuesAddAssigneesOperation {
 
 internal object IssuesRemoveAssigneesOperation {
     /**
-     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
-     * users without push access cannot remove assignees, and those changes are silently ignored.
+     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the
+     * usernames to remove; users without push access cannot remove assignees, and those changes are
+     * silently ignored.
      *
      * Removes one or more assignees from an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param assignees Usernames of assignees to remove from an issue. _NOTE: Only
-     *   users with push access can remove assignees from an issue. Assignees are
-     *   silently ignored otherwise._
+     * @param assignees Usernames of assignees to remove from an issue. _NOTE: Only users with push
+     *   access can remove assignees from an issue. Assignees are silently ignored otherwise._
      */
     suspend fun issuesRemoveAssignees(
         clientConfig: ClientConfig,
@@ -81,19 +89,30 @@ internal object IssuesRemoveAssigneesOperation {
         repo: String,
         issueNumber: Long,
         assignees: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
-        return issuesRemoveAssigneesWithRawResponse(clientConfig, owner, repo, issueNumber, assignees, options).data
+        return issuesRemoveAssigneesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignees,
+                options,
+            )
+            .data
     }
 
-    /** [issuesRemoveAssignees], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesRemoveAssignees], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesRemoveAssigneesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         assignees: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -104,7 +123,7 @@ internal object IssuesRemoveAssigneesOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("assignees" to SdkClient.omitIfNull(assignees)),
                 operationId = "issuesRemoveAssignees",
-                options = options
+                options = options,
             )
         )
     }
@@ -112,16 +131,17 @@ internal object IssuesRemoveAssigneesOperation {
 
 internal object IssuesCheckUserCanBeAssignedToIssueOperation {
     /**
-     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user
-     * and the repository and issue parameters to specify where you want to assign them.
+     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to
+     * identify the user and the repository and issue parameters to specify where you want to assign
+     * them.
      *
-     * Checks if a user has permission to be assigned to a specific issue. If the `assignee` can be assigned to this
-     * issue, a `204` status code with no content is returned. Otherwise a `404` status code is returned.
+     * Checks if a user has permission to be assigned to a specific issue. If the `assignee` can be
+     * assigned to this issue, a `204` status code with no content is returned. Otherwise a `404`
+     * status code is returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      */
     suspend fun issuesCheckUserCanBeAssignedToIssue(
@@ -130,21 +150,22 @@ internal object IssuesCheckUserCanBeAssignedToIssueOperation {
         repo: String,
         issueNumber: Long,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return issuesCheckUserCanBeAssignedToIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            assignee,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignee,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesCheckUserCanBeAssignedToIssue], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesCheckUserCanBeAssignedToIssue], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun issuesCheckUserCanBeAssignedToIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -152,7 +173,7 @@ internal object IssuesCheckUserCanBeAssignedToIssueOperation {
         repo: String,
         issueNumber: Long,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -165,7 +186,7 @@ internal object IssuesCheckUserCanBeAssignedToIssueOperation {
                 operationId = "issuesCheckUserCanBeAssignedToIssue",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

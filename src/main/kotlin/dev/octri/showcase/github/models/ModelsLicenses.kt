@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * License
- */
+/** License */
 data class License(
     val key: String,
     val name: String,
@@ -23,18 +21,16 @@ data class License(
     val conditions: List<String>,
     val limitations: List<String>,
     val body: String,
-    val featured: Boolean
+    val featured: Boolean,
 ) : SdkResource()
 
 data class LicenseContentLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
-/**
- * License Content
- */
+/** License Content */
 data class LicenseContent(
     val name: String,
     val path: String,
@@ -48,20 +44,16 @@ data class LicenseContent(
     val content: String,
     val encoding: String,
     @JsonProperty("_links") val links: LicenseContentLinks,
-    /**
-     * License Simple
-     */
-    @get:JsonInclude val license: NullableLicenseSimple?
+    /** License Simple */
+    @get:JsonInclude val license: NullableLicenseSimple?,
 ) : SdkResource()
 
-/**
- * License Simple
- */
+/** License Simple */
 data class LicenseSimple(
     val key: String,
     val name: String,
     @get:JsonInclude val url: String?,
     @get:JsonInclude @JsonProperty("spdx_id") val spdxId: String?,
     @JsonProperty("node_id") val nodeId: String,
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()

@@ -22,20 +22,20 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ReposSetStatusCheckContextsOperation {
     /**
-     * Replaces the status check contexts configured for a protected branch in a repository. Supply the complete set of
-     * context names in `contexts`, either in an object or as a top-level array; the request body can be omitted. The
-     * `branch` name cannot contain wildcard characters.
+     * Replaces the status check contexts configured for a protected branch in a repository. Supply
+     * the complete set of context names in `contexts`, either in an object or as a top-level array;
+     * the request body can be omitted. The `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposSetStatusCheckContexts(
         clientConfig: ClientConfig,
@@ -43,14 +43,22 @@ internal object ReposSetStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposSetStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
-        return reposSetStatusCheckContextsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposSetStatusCheckContextsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposSetStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposSetStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposSetStatusCheckContextsWithRawResponse(
         clientConfig: ClientConfig,
@@ -58,7 +66,7 @@ internal object ReposSetStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposSetStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<String>> {
         return SdkClient.request<List<String>>(
             SdkClient.RequestSpec(
@@ -71,7 +79,8 @@ internal object ReposSetStatusCheckContextsOperation {
                 body = body,
                 operationId = "reposSetStatusCheckContexts",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -79,20 +88,20 @@ internal object ReposSetStatusCheckContextsOperation {
 
 internal object ReposRemoveStatusCheckContextsOperation {
     /**
-     * Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
-     * `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name
-     * cannot contain wildcard characters.
+     * Removes status check contexts from a protected branch in a repository. Supply the context
+     * names to remove in `contexts`, either in an object or as a top-level array; the request body
+     * can be omitted. The `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposRemoveStatusCheckContexts(
         clientConfig: ClientConfig,
@@ -100,14 +109,22 @@ internal object ReposRemoveStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposRemoveStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
-        return reposRemoveStatusCheckContextsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposRemoveStatusCheckContextsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRemoveStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRemoveStatusCheckContexts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposRemoveStatusCheckContextsWithRawResponse(
         clientConfig: ClientConfig,
@@ -115,7 +132,7 @@ internal object ReposRemoveStatusCheckContextsOperation {
         repo: String,
         branch: String,
         body: ReposRemoveStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<String>> {
         return SdkClient.request<List<String>>(
             SdkClient.RequestSpec(
@@ -128,7 +145,8 @@ internal object ReposRemoveStatusCheckContextsOperation {
                 body = body,
                 operationId = "reposRemoveStatusCheckContexts",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -136,38 +154,40 @@ internal object ReposRemoveStatusCheckContextsOperation {
 
 internal object ReposGetAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists who has access to
-     * this protected branch. > \[!NOTE\] > Users, apps, and teams `restrictions` are only available for
-     * organization-owned repositories.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists who has access to this protected branch. >
+     * \[!NOTE\] > Users, apps, and teams `restrictions` are only available for organization-owned
+     * repositories.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetAccessRestrictions(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchRestrictionPolicy {
-        return reposGetAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, options)
+            .data
     }
 
     /**
-     * [reposGetAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposGetAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposGetAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchRestrictionPolicy> {
         return SdkClient.request<BranchRestrictionPolicy>(
             SdkClient.RequestSpec(
@@ -178,7 +198,7 @@ internal object ReposGetAccessRestrictionsOperation {
                 config = clientConfig,
                 operationId = "reposGetAccessRestrictions",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -186,38 +206,45 @@ internal object ReposGetAccessRestrictionsOperation {
 
 internal object ReposDeleteAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Disables the ability to
-     * restrict who can push to this branch.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Disables the ability to restrict who can push to this
+     * branch.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposDeleteAccessRestrictions(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposDeleteAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposDeleteAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDeleteAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -228,7 +255,7 @@ internal object ReposDeleteAccessRestrictionsOperation {
                 config = clientConfig,
                 operationId = "reposDeleteAccessRestrictions",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -236,39 +263,46 @@ internal object ReposDeleteAccessRestrictionsOperation {
 
 internal object ReposGetAppsWithAccessToProtectedBranchOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the GitHub Apps that
-     * have push access to this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the GitHub Apps that have push access to this branch.
+     * Only GitHub Apps that are installed on the repository and that have been granted write access
+     * to the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetAppsWithAccessToProtectedBranch(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
-        return reposGetAppsWithAccessToProtectedBranchWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetAppsWithAccessToProtectedBranchWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetAppsWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [reposGetAppsWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposGetAppsWithAccessToProtectedBranchWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Integration?>> {
         return SdkClient.request<List<Integration?>>(
             SdkClient.RequestSpec(
@@ -280,7 +314,7 @@ internal object ReposGetAppsWithAccessToProtectedBranchOperation {
                 config = clientConfig,
                 operationId = "reposGetAppsWithAccessToProtectedBranch",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -288,21 +322,21 @@ internal object ReposGetAppsWithAccessToProtectedBranchOperation {
 
 internal object ReposAddAppAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified apps
-     * push access for this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the repository…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified apps push access for this branch. Only
+     * GitHub Apps that are installed on the repository and that have been granted write access to
+     * the repository…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param apps The GitHub Apps that have push access to this branch. Use the
-     *   slugified version of the app name. **Note**: The list of users, apps, and
-     *   teams in total is limited to 100 items.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param apps The GitHub Apps that have push access to this branch. Use the slugified version
+     *   of the app name. **Note**: The list of users, apps, and teams in total is limited to 100
+     *   items.
      */
     suspend fun reposAddAppAccessRestrictions(
         clientConfig: ClientConfig,
@@ -310,14 +344,22 @@ internal object ReposAddAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
-        return reposAddAppAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, apps, options).data
+        return reposAddAppAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                apps,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposAddAppAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposAddAppAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposAddAppAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -325,7 +367,7 @@ internal object ReposAddAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Integration?>> {
         return SdkClient.request<List<Integration?>>(
             SdkClient.RequestSpec(
@@ -338,7 +380,7 @@ internal object ReposAddAppAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("apps" to apps),
                 operationId = "reposAddAppAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -346,21 +388,21 @@ internal object ReposAddAppAccessRestrictionsOperation {
 
 internal object ReposSetAppAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of apps
-     * that have push access to this branch. This removes all apps that previously had push access and grants push
-     * access to the new list of apps.…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of apps that have push access to this
+     * branch. This removes all apps that previously had push access and grants push access to the
+     * new list of apps.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param apps The GitHub Apps that have push access to this branch. Use the
-     *   slugified version of the app name. **Note**: The list of users, apps, and
-     *   teams in total is limited to 100 items.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param apps The GitHub Apps that have push access to this branch. Use the slugified version
+     *   of the app name. **Note**: The list of users, apps, and teams in total is limited to 100
+     *   items.
      */
     suspend fun reposSetAppAccessRestrictions(
         clientConfig: ClientConfig,
@@ -368,14 +410,22 @@ internal object ReposSetAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
-        return reposSetAppAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, apps, options).data
+        return reposSetAppAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                apps,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposSetAppAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposSetAppAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposSetAppAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -383,7 +433,7 @@ internal object ReposSetAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Integration?>> {
         return SdkClient.request<List<Integration?>>(
             SdkClient.RequestSpec(
@@ -396,7 +446,7 @@ internal object ReposSetAppAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("apps" to apps),
                 operationId = "reposSetAppAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -404,21 +454,21 @@ internal object ReposSetAppAccessRestrictionsOperation {
 
 internal object ReposRemoveAppAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of an
-     * app to push to this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the repository…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of an app to push to this branch. Only
+     * GitHub Apps that are installed on the repository and that have been granted write access to
+     * the repository…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
-     * @param apps The GitHub Apps that have push access to this branch. Use the
-     *   slugified version of the app name. **Note**: The list of users, apps, and
-     *   teams in total is limited to 100 items.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
+     * @param apps The GitHub Apps that have push access to this branch. Use the slugified version
+     *   of the app name. **Note**: The list of users, apps, and teams in total is limited to 100
+     *   items.
      */
     suspend fun reposRemoveAppAccessRestrictions(
         clientConfig: ClientConfig,
@@ -426,14 +476,22 @@ internal object ReposRemoveAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
-        return reposRemoveAppAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, apps, options).data
+        return reposRemoveAppAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                apps,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRemoveAppAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRemoveAppAccessRestrictions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposRemoveAppAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -441,7 +499,7 @@ internal object ReposRemoveAppAccessRestrictionsOperation {
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Integration?>> {
         return SdkClient.request<List<Integration?>>(
             SdkClient.RequestSpec(
@@ -454,7 +512,7 @@ internal object ReposRemoveAppAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("apps" to apps),
                 operationId = "reposRemoveAppAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -462,38 +520,45 @@ internal object ReposRemoveAppAccessRestrictionsOperation {
 
 internal object ReposGetTeamsWithAccessToProtectedBranchOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the teams who have
-     * push access to this branch. The list includes child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the teams who have push access to this branch. The
+     * list includes child teams.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetTeamsWithAccessToProtectedBranch(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return reposGetTeamsWithAccessToProtectedBranchWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetTeamsWithAccessToProtectedBranchWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetTeamsWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposGetTeamsWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposGetTeamsWithAccessToProtectedBranchWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -505,7 +570,7 @@ internal object ReposGetTeamsWithAccessToProtectedBranchOperation {
                 config = clientConfig,
                 operationId = "reposGetTeamsWithAccessToProtectedBranch",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -513,20 +578,20 @@ internal object ReposGetTeamsWithAccessToProtectedBranchOperation {
 
 internal object ReposAddTeamAccessRestrictionsOperation {
     /**
-     * Grants the specified teams push access to a protected branch, including access for child teams. Provide team
-     * slugs in `teams` to add those teams to the branch's access restrictions.
+     * Grants the specified teams push access to a protected branch, including access for child
+     * teams. Provide team slugs in `teams` to add those teams to the branch's access restrictions.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified teams
-     * push access for this branch. You can also give push access to child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified teams push access for this branch. You
+     * can also give push access to child teams.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposAddTeamAccessRestrictions(
         clientConfig: ClientConfig,
@@ -534,14 +599,22 @@ internal object ReposAddTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposAddTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return reposAddTeamAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposAddTeamAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposAddTeamAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposAddTeamAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposAddTeamAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -549,7 +622,7 @@ internal object ReposAddTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposAddTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -562,7 +635,7 @@ internal object ReposAddTeamAccessRestrictionsOperation {
                 body = body,
                 operationId = "reposAddTeamAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -570,21 +643,22 @@ internal object ReposAddTeamAccessRestrictionsOperation {
 
 internal object ReposSetTeamAccessRestrictionsOperation {
     /**
-     * Replaces the list of teams that have push access to a protected branch, including access for child teams. Provide
-     * the complete list in `teams`; teams not included in the new list lose push access.
+     * Replaces the list of teams that have push access to a protected branch, including access for
+     * child teams. Provide the complete list in `teams`; teams not included in the new list lose
+     * push access.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of teams
-     * that have push access to this branch. This removes all teams that previously had push access and grants push
-     * access to the new list of teams.…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of teams that have push access to this
+     * branch. This removes all teams that previously had push access and grants push access to the
+     * new list of teams.…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposSetTeamAccessRestrictions(
         clientConfig: ClientConfig,
@@ -592,14 +666,22 @@ internal object ReposSetTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposSetTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return reposSetTeamAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposSetTeamAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposSetTeamAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposSetTeamAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposSetTeamAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -607,7 +689,7 @@ internal object ReposSetTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposSetTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -620,7 +702,7 @@ internal object ReposSetTeamAccessRestrictionsOperation {
                 body = body,
                 operationId = "reposSetTeamAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -628,20 +710,20 @@ internal object ReposSetTeamAccessRestrictionsOperation {
 
 internal object ReposRemoveTeamAccessRestrictionsOperation {
     /**
-     * Removes the specified team's push access to a protected branch, including access for child teams. Provide team
-     * slugs in `teams` to identify the teams whose access you want to remove.
+     * Removes the specified team's push access to a protected branch, including access for child
+     * teams. Provide team slugs in `teams` to identify the teams whose access you want to remove.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
-     * team to push to this branch. You can also remove push access for child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of a team to push to this branch. You
+     * can also remove push access for child teams.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposRemoveTeamAccessRestrictions(
         clientConfig: ClientConfig,
@@ -649,14 +731,22 @@ internal object ReposRemoveTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposRemoveTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return reposRemoveTeamAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, body, options).data
+        return reposRemoveTeamAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRemoveTeamAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRemoveTeamAccessRestrictions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposRemoveTeamAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -664,7 +754,7 @@ internal object ReposRemoveTeamAccessRestrictionsOperation {
         repo: String,
         branch: String,
         body: ReposRemoveTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -677,7 +767,7 @@ internal object ReposRemoveTeamAccessRestrictionsOperation {
                 body = body,
                 operationId = "reposRemoveTeamAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -685,38 +775,44 @@ internal object ReposRemoveTeamAccessRestrictionsOperation {
 
 internal object ReposGetUsersWithAccessToProtectedBranchOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the people who have
-     * push access to this branch.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the people who have push access to this branch.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      */
     suspend fun reposGetUsersWithAccessToProtectedBranch(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return reposGetUsersWithAccessToProtectedBranchWithRawResponse(clientConfig, owner, repo, branch, options).data
+        return reposGetUsersWithAccessToProtectedBranchWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposGetUsersWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [reposGetUsersWithAccessToProtectedBranch], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun reposGetUsersWithAccessToProtectedBranchWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -728,7 +824,7 @@ internal object ReposGetUsersWithAccessToProtectedBranchOperation {
                 config = clientConfig,
                 operationId = "reposGetUsersWithAccessToProtectedBranch",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -736,17 +832,17 @@ internal object ReposGetUsersWithAccessToProtectedBranchOperation {
 
 internal object ReposAddUserAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified people
-     * push access for this branch. | Type | Description | | ------- |…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified people push access for this branch. |
+     * Type | Description | | ------- |…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      * @param users The username for users
      */
     suspend fun reposAddUserAccessRestrictions(
@@ -755,14 +851,22 @@ internal object ReposAddUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return reposAddUserAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, users, options).data
+        return reposAddUserAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                users,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposAddUserAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposAddUserAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposAddUserAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -770,7 +874,7 @@ internal object ReposAddUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -783,7 +887,7 @@ internal object ReposAddUserAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("users" to users),
                 operationId = "reposAddUserAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -791,18 +895,18 @@ internal object ReposAddUserAccessRestrictionsOperation {
 
 internal object ReposSetUserAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of people
-     * that have push access to this branch. This removes all people that previously had push access and grants push
-     * access to the new list of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of people that have push access to this
+     * branch. This removes all people that previously had push access and grants push access to the
+     * new list of…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      * @param users The username for users
      */
     suspend fun reposSetUserAccessRestrictions(
@@ -811,14 +915,22 @@ internal object ReposSetUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return reposSetUserAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, users, options).data
+        return reposSetUserAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                users,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposSetUserAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposSetUserAccessRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposSetUserAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -826,7 +938,7 @@ internal object ReposSetUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -839,7 +951,7 @@ internal object ReposSetUserAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("users" to users),
                 operationId = "reposSetUserAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -847,17 +959,17 @@ internal object ReposSetUserAccessRestrictionsOperation {
 
 internal object ReposRemoveUserAccessRestrictionsOperation {
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
-     * user to push to this branch. | Type | Description | | ------- |…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of a user to push to this branch. |
+     * Type | Description | | ------- |…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      * @param users The username for users
      */
     suspend fun reposRemoveUserAccessRestrictions(
@@ -866,14 +978,22 @@ internal object ReposRemoveUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return reposRemoveUserAccessRestrictionsWithRawResponse(clientConfig, owner, repo, branch, users, options).data
+        return reposRemoveUserAccessRestrictionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                branch,
+                users,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposRemoveUserAccessRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposRemoveUserAccessRestrictions], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun reposRemoveUserAccessRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -881,7 +1001,7 @@ internal object ReposRemoveUserAccessRestrictionsOperation {
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -894,7 +1014,7 @@ internal object ReposRemoveUserAccessRestrictionsOperation {
                 body = SdkClient.bodyMap("users" to users),
                 operationId = "reposRemoveUserAccessRestrictions",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
@@ -902,18 +1022,18 @@ internal object ReposRemoveUserAccessRestrictionsOperation {
 
 internal object ReposRenameBranchOperation {
     /**
-     * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the branch rename process
-     * might take some extra time to complete in the background. You won't be able to push to the old branch name while
-     * the rename process is in progress. For more information, see "\[Renaming a branch". The authenticated user must
-     * have push access to the branch. If the branch is the default branch, the authenticated user must also have admin
-     * or owner permissions. In order…
+     * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the
+     * branch rename process might take some extra time to complete in the background. You won't be
+     * able to push to the old branch name while the rename process is in progress. For more
+     * information, see "\[Renaming a branch". The authenticated user must have push access to the
+     * branch. If the branch is the default branch, the authenticated user must also have admin or
+     * owner permissions. In order…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param branch The name of the branch. Cannot contain wildcard characters. To
-     *   use wildcard characters in branch names, use the GraphQL API.
+     * @param branch The name of the branch. Cannot contain wildcard characters. To use wildcard
+     *   characters in branch names, use the GraphQL API.
      * @param newName The new name of the branch.
      */
     suspend fun reposRenameBranch(
@@ -922,19 +1042,23 @@ internal object ReposRenameBranchOperation {
         repo: String,
         branch: String,
         newName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchWithProtection {
-        return reposRenameBranchWithRawResponse(clientConfig, owner, repo, branch, newName, options).data
+        return reposRenameBranchWithRawResponse(clientConfig, owner, repo, branch, newName, options)
+            .data
     }
 
-    /** [reposRenameBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposRenameBranch], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposRenameBranchWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         branch: String,
         newName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchWithProtection> {
         return SdkClient.request<BranchWithProtection>(
             SdkClient.RequestSpec(
@@ -946,11 +1070,12 @@ internal object ReposRenameBranchOperation {
                 body = SdkClient.bodyMap("new_name" to newName),
                 operationId = "reposRenameBranch",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

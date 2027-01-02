@@ -14,17 +14,16 @@ import dev.octri.showcase.github.models.ServiceUnavailable
 
 internal object SecretScanningCreatePushProtectionBypassOperation {
     /**
-     * Creates a bypass for a previously push protected secret. The authenticated user must be the original author of
-     * the committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Creates a bypass for a previously push protected secret. The authenticated user must be the
+     * original author of the committed secret. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param reason The reason for bypassing push protection.
-     * @param placeholderId The ID of the push protection bypass placeholder. This
-     *   value is returned on any push protected routes.
+     * @param placeholderId The ID of the push protection bypass placeholder. This value is returned
+     *   on any push protected routes.
      */
     suspend fun secretScanningCreatePushProtectionBypass(
         clientConfig: ClientConfig,
@@ -32,21 +31,22 @@ internal object SecretScanningCreatePushProtectionBypassOperation {
         repo: String,
         reason: SecretScanningPushProtectionBypassReason,
         placeholderId: SecretScanningPushProtectionBypassPlaceholderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningPushProtectionBypass {
         return secretScanningCreatePushProtectionBypassWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            reason,
-            placeholderId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                reason,
+                placeholderId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningCreatePushProtectionBypass], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [secretScanningCreatePushProtectionBypass], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun secretScanningCreatePushProtectionBypassWithRawResponse(
         clientConfig: ClientConfig,
@@ -54,7 +54,7 @@ internal object SecretScanningCreatePushProtectionBypassOperation {
         repo: String,
         reason: SecretScanningPushProtectionBypassReason,
         placeholderId: SecretScanningPushProtectionBypassPlaceholderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningPushProtectionBypass> {
         return SdkClient.request<SecretScanningPushProtectionBypass>(
             SdkClient.RequestSpec(
@@ -66,7 +66,7 @@ internal object SecretScanningCreatePushProtectionBypassOperation {
                 body = SdkClient.bodyMap("reason" to reason, "placeholder_id" to placeholderId),
                 operationId = "secretScanningCreatePushProtectionBypass",
                 options = options,
-                errors = mapOf("503" to ServiceUnavailable::class.java)
+                errors = mapOf("503" to ServiceUnavailable::class.java),
             )
         )
     }

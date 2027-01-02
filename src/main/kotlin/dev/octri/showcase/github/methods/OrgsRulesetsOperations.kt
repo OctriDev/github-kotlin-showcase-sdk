@@ -17,17 +17,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsGetOrgRulesetHistoryOperation {
     /**
-     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to
+     * identify the ruleset, and use `page` and `per_page` to paginate the results.
      *
      * Get the history of an organization ruleset.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param rulesetId The ID of the ruleset.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsGetOrgRulesetHistory(
         clientConfig: ClientConfig,
@@ -35,13 +35,22 @@ internal object OrgsGetOrgRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RulesetVersion> {
-        return orgsGetOrgRulesetHistoryWithRawResponse(clientConfig, org, rulesetId, perPage, page, options).data
+        return orgsGetOrgRulesetHistoryWithRawResponse(
+                clientConfig,
+                org,
+                rulesetId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsGetOrgRulesetHistory], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsGetOrgRulesetHistory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsGetOrgRulesetHistoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -49,7 +58,7 @@ internal object OrgsGetOrgRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RulesetVersion>> {
         return SdkClient.request<List<RulesetVersion>>(
             SdkClient.RequestSpec(
@@ -57,26 +66,30 @@ internal object OrgsGetOrgRulesetHistoryOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/rulesets" +
                     "/${SdkClient.encodePathSegment(rulesetId, name = "ruleset_id")}/history",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsGetOrgRulesetHistory",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-     * use `page` and `per_page` to paginate the results.
+     * Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to
+     * identify the ruleset, and use `page` and `per_page` to paginate the results.
      *
      * Get the history of an organization ruleset.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param rulesetId The ID of the ruleset.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsGetOrgRulesetHistoryPaginated(
         clientConfig: ClientConfig,
@@ -84,9 +97,11 @@ internal object OrgsGetOrgRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RulesetVersion> =
-        sdkItems(orgsGetOrgRulesetHistoryPages(clientConfig, org, rulesetId, perPage, page, options))
+        sdkItems(
+            orgsGetOrgRulesetHistoryPages(clientConfig, org, rulesetId, perPage, page, options)
+        )
 
     /** The pages of [orgsGetOrgRulesetHistoryPaginated], each with the answer it came in. */
     fun orgsGetOrgRulesetHistoryPages(
@@ -95,20 +110,22 @@ internal object OrgsGetOrgRulesetHistoryOperation {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsGetOrgRulesetHistory(clientConfig, org, rulesetId, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                orgsGetOrgRulesetHistory(clientConfig, org, rulesetId, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object OrgsGetOrgRulesetVersionOperation {
     /**
-     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
-     * identify the organization, ruleset, and version to retrieve.
+     * Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`,
+     * and `version_id` to identify the organization, ruleset, and version to retrieve.
      *
      * Get a version of an organization ruleset.
      *
@@ -121,20 +138,28 @@ internal object OrgsGetOrgRulesetVersionOperation {
         org: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RulesetVersionWithState {
-        return orgsGetOrgRulesetVersionWithRawResponse(clientConfig, org, rulesetId, versionId, options).data
+        return orgsGetOrgRulesetVersionWithRawResponse(
+                clientConfig,
+                org,
+                rulesetId,
+                versionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsGetOrgRulesetVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsGetOrgRulesetVersion], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsGetOrgRulesetVersionWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RulesetVersionWithState> {
         return SdkClient.request<RulesetVersionWithState>(
             SdkClient.RequestSpec(
@@ -145,7 +170,7 @@ internal object OrgsGetOrgRulesetVersionOperation {
                 config = clientConfig,
                 operationId = "orgsGetOrgRulesetVersion",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }

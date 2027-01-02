@@ -11,41 +11,49 @@ import java.time.LocalDate
 
 data class WebhookProjectsV2StatusUpdateEditedChangesBody(
     val from: String? = null,
-    val to: String? = null
+    val to: String? = null,
 ) : SdkResource()
 
 data class WebhookProjectsV2StatusUpdateEditedChangesStatus(
     val from: WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum? = null,
-    val to: WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum? = null
+    val to: WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum? = null,
 ) : SdkResource()
 
-class WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INACTIVE = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("INACTIVE")
-        @JvmField val ON_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("ON_TRACK")
+        @JvmField
+        val INACTIVE = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("INACTIVE")
+        @JvmField
+        val ON_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("ON_TRACK")
         @JvmField val AT_RISK = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("AT_RISK")
-        @JvmField val OFF_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("OFF_TRACK")
-        @JvmField val COMPLETE = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("COMPLETE")
+        @JvmField
+        val OFF_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("OFF_TRACK")
+        @JvmField
+        val COMPLETE = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum("COMPLETE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookProjectsV2StatusUpdateEditedChangesStatusFromEnum(value)
     }
 }
 
-class WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,60 +61,63 @@ class WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum private constructor
         @JvmField val INACTIVE = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("INACTIVE")
         @JvmField val ON_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("ON_TRACK")
         @JvmField val AT_RISK = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("AT_RISK")
-        @JvmField val OFF_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("OFF_TRACK")
+        @JvmField
+        val OFF_TRACK = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("OFF_TRACK")
         @JvmField val COMPLETE = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum("COMPLETE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectsV2StatusUpdateEditedChangesStatusToEnum(value)
     }
 }
 
 data class WebhookProjectsV2StatusUpdateEditedChangesStartDate(
     val from: LocalDate? = null,
-    val to: LocalDate? = null
+    val to: LocalDate? = null,
 ) : SdkResource()
 
 data class WebhookProjectsV2StatusUpdateEditedChangesTargetDate(
     val from: LocalDate? = null,
-    val to: LocalDate? = null
+    val to: LocalDate? = null,
 ) : SdkResource()
 
 data class WebhookProjectsV2StatusUpdateEditedChanges(
     val body: WebhookProjectsV2StatusUpdateEditedChangesBody? = null,
     val status: WebhookProjectsV2StatusUpdateEditedChangesStatus? = null,
-    @JsonProperty("start_date") val startDate: WebhookProjectsV2StatusUpdateEditedChangesStartDate? = null,
-    @JsonProperty("target_date") val targetDate: WebhookProjectsV2StatusUpdateEditedChangesTargetDate? = null
+    @JsonProperty("start_date")
+    val startDate: WebhookProjectsV2StatusUpdateEditedChangesStartDate? = null,
+    @JsonProperty("target_date")
+    val targetDate: WebhookProjectsV2StatusUpdateEditedChangesTargetDate? = null,
 ) : SdkResource()
 
 data class WebhookProjectsV2StatusUpdateEdited(
     val action: WebhookProjectsV2StatusUpdateEditedActionEnum,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks,
-    /**
-     * An status update belonging to a project
-     */
+    /** An status update belonging to a project */
     @JsonProperty("projects_v2_status_update") val projectsV2StatusUpdate: ProjectsV2StatusUpdate,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     val changes: WebhookProjectsV2StatusUpdateEditedChanges? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
-    val installation: SimpleInstallation? = null
+    val installation: SimpleInstallation? = null,
 ) : SdkResource()
 
-class WebhookProjectsV2StatusUpdateEditedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookProjectsV2StatusUpdateEditedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookProjectsV2StatusUpdateEditedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,6 +125,7 @@ class WebhookProjectsV2StatusUpdateEditedActionEnum private constructor(
         @JvmField val EDITED = WebhookProjectsV2StatusUpdateEditedActionEnum("edited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectsV2StatusUpdateEditedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectsV2StatusUpdateEditedActionEnum(value)
     }
 }

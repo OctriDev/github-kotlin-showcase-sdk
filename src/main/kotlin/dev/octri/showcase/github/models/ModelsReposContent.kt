@@ -7,26 +7,24 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Content Traffic
- */
+/** Content Traffic */
 data class ContentTraffic(
     val path: String,
     val title: String,
     val count: Long,
-    val uniques: Long
+    val uniques: Long,
 ) : SdkResource()
 
 data class ContentTreeLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
 data class ContentTreeEntriesItemLinks(
     @get:JsonInclude val git: String?,
     @get:JsonInclude val html: String?,
-    val self: String
+    val self: String,
 ) : SdkResource()
 
 data class ContentTreeEntriesItem(
@@ -39,12 +37,10 @@ data class ContentTreeEntriesItem(
     @get:JsonInclude @JsonProperty("git_url") val gitUrl: String?,
     @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
     @get:JsonInclude @JsonProperty("download_url") val downloadUrl: String?,
-    @JsonProperty("_links") val links: ContentTreeEntriesItemLinks
+    @JsonProperty("_links") val links: ContentTreeEntriesItemLinks,
 ) : SdkResource()
 
-/**
- * Content Tree
- */
+/** Content Tree */
 data class ContentTree(
     val type: String,
     val size: Long,
@@ -58,5 +54,5 @@ data class ContentTree(
     @JsonProperty("_links") val links: ContentTreeLinks,
     val content: String? = null,
     val entries: List<ContentTreeEntriesItem>? = null,
-    val encoding: String? = null
+    val encoding: String? = null,
 ) : SdkResource()

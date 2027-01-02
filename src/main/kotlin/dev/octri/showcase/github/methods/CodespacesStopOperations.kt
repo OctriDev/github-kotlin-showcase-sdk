@@ -12,8 +12,8 @@ import dev.octri.showcase.github.models.Codespace
 
 internal object CodespacesStopInOrganizationOperation {
     /**
-     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-     * this endpoint.
+     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param username The handle for the GitHub user account.
@@ -24,21 +24,28 @@ internal object CodespacesStopInOrganizationOperation {
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return codespacesStopInOrganizationWithRawResponse(clientConfig, org, username, codespaceName, options).data
+        return codespacesStopInOrganizationWithRawResponse(
+                clientConfig,
+                org,
+                username,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesStopInOrganization], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesStopInOrganization], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesStopInOrganizationWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -49,12 +56,13 @@ internal object CodespacesStopInOrganizationOperation {
                 config = clientConfig,
                 operationId = "codespacesStopInOrganization",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -62,27 +70,32 @@ internal object CodespacesStopInOrganizationOperation {
 
 internal object CodespacesStopForAuthenticatedUserOperation {
     /**
-     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-     * this endpoint.
+     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      *
      * @param codespaceName The name of the codespace.
      */
     suspend fun codespacesStopForAuthenticatedUser(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return codespacesStopForAuthenticatedUserWithRawResponse(clientConfig, codespaceName, options).data
+        return codespacesStopForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                codespaceName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesStopForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesStopForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesStopForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespace> {
         return SdkClient.request<Codespace>(
             SdkClient.RequestSpec(
@@ -92,12 +105,13 @@ internal object CodespacesStopForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesStopForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

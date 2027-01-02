@@ -17,24 +17,24 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListDependenciesBlockedByOperation {
     /**
-     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
-     * returned issues include their issue details.
+     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      *
-     * You can use the REST API to list the dependencies an issue is blocked by. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the dependencies an issue is blocked by. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListDependenciesBlockedBy(
         clientConfig: ClientConfig,
@@ -43,22 +43,23 @@ internal object IssuesListDependenciesBlockedByOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListDependenciesBlockedByWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListDependenciesBlockedBy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListDependenciesBlockedBy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun issuesListDependenciesBlockedByWithRawResponse(
         clientConfig: ClientConfig,
@@ -67,7 +68,7 @@ internal object IssuesListDependenciesBlockedByOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         return SdkClient.request<List<Issue>>(
             SdkClient.RequestSpec(
@@ -77,37 +78,42 @@ internal object IssuesListDependenciesBlockedByOperation {
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/dependencies" +
                     "/blocked_by",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListDependenciesBlockedBy",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
-     * returned issues include their issue details.
+     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      *
-     * You can use the REST API to list the dependencies an issue is blocked by. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the dependencies an issue is blocked by. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListDependenciesBlockedByPaginated(
         clientConfig: ClientConfig,
@@ -116,9 +122,19 @@ internal object IssuesListDependenciesBlockedByOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        sdkItems(issuesListDependenciesBlockedByPages(clientConfig, owner, repo, issueNumber, perPage, page, options))
+        sdkItems(
+            issuesListDependenciesBlockedByPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListDependenciesBlockedByPaginated], each with the answer it came in. */
     fun issuesListDependenciesBlockedByPages(
@@ -128,31 +144,42 @@ internal object IssuesListDependenciesBlockedByOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListDependenciesBlockedBy(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListDependenciesBlockedBy(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesAddBlockedByDependencyOperation {
     /**
-     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide the blocking issue's
-     * ID in `issue_id`; creating content too quickly may result in secondary rate limiting.
+     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide
+     * the blocking issue's ID in `issue_id`; creating content too quickly may result in secondary
+     * rate limiting.
      *
-     * You can use the REST API to add a 'blocked by' relationship to an issue. Creating content too quickly using this
-     * endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and Best
-     * practices for using the REST API. This endpoint supports the following custom media types. For more information,
-     * see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * You can use the REST API to add a 'blocked by' relationship to an issue. Creating content too
+     * quickly using this endpoint may result in secondary rate limiting. For more information, see
+     * Rate limits for the API and Best practices for using the REST API. This endpoint supports the
+     * following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
      * `body`. This is the default if you…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param issueId The id of the issue that blocks the current issue
      */
@@ -162,21 +189,22 @@ internal object IssuesAddBlockedByDependencyOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
         return issuesAddBlockedByDependencyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesAddBlockedByDependency], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesAddBlockedByDependency], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesAddBlockedByDependencyWithRawResponse(
         clientConfig: ClientConfig,
@@ -184,7 +212,7 @@ internal object IssuesAddBlockedByDependencyOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -197,13 +225,14 @@ internal object IssuesAddBlockedByDependencyOperation {
                 body = SdkClient.bodyMap("issue_id" to issueId),
                 operationId = "issuesAddBlockedByDependency",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -211,19 +240,20 @@ internal object IssuesAddBlockedByDependencyOperation {
 
 internal object IssuesRemoveDependencyBlockedByOperation {
     /**
-     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked with `issue_number`
-     * and the blocking issue with `issue_id`; removing content too quickly may result in secondary rate limiting.
+     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked
+     * with `issue_number` and the blocking issue with `issue_id`; removing content too quickly may
+     * result in secondary rate limiting.
      *
-     * You can use the REST API to remove a dependency that an issue is blocked by. Removing content too quickly using
-     * this endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and Best
-     * practices for using the REST API. This endpoint supports the following custom media types. For more information,
-     * see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * You can use the REST API to remove a dependency that an issue is blocked by. Removing content
+     * too quickly using this endpoint may result in secondary rate limiting. For more information,
+     * see Rate limits for the API and Best practices for using the REST API. This endpoint supports
+     * the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
      * `body`. This is the default if…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
      * @param issueId The id of the blocking issue to remove as a dependency
      */
@@ -233,21 +263,22 @@ internal object IssuesRemoveDependencyBlockedByOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue {
         return issuesRemoveDependencyBlockedByWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesRemoveDependencyBlockedBy], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesRemoveDependencyBlockedBy], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun issuesRemoveDependencyBlockedByWithRawResponse(
         clientConfig: ClientConfig,
@@ -255,7 +286,7 @@ internal object IssuesRemoveDependencyBlockedByOperation {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> {
         return SdkClient.request<Issue>(
             SdkClient.RequestSpec(
@@ -267,14 +298,15 @@ internal object IssuesRemoveDependencyBlockedByOperation {
                 config = clientConfig,
                 operationId = "issuesRemoveDependencyBlockedBy",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -282,24 +314,24 @@ internal object IssuesRemoveDependencyBlockedByOperation {
 
 internal object IssuesListDependenciesBlockingOperation {
     /**
-     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
-     * results; returned issues include their issue details.
+     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      *
-     * You can use the REST API to list the dependencies an issue is blocking. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the dependencies an issue is blocking. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListDependenciesBlocking(
         clientConfig: ClientConfig,
@@ -308,22 +340,23 @@ internal object IssuesListDependenciesBlockingOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> {
         return issuesListDependenciesBlockingWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListDependenciesBlocking], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListDependenciesBlocking], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListDependenciesBlockingWithRawResponse(
         clientConfig: ClientConfig,
@@ -332,7 +365,7 @@ internal object IssuesListDependenciesBlockingOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> {
         return SdkClient.request<List<Issue>>(
             SdkClient.RequestSpec(
@@ -342,37 +375,42 @@ internal object IssuesListDependenciesBlockingOperation {
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/dependencies" +
                     "/blocking",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListDependenciesBlocking",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
-     * results; returned issues include their issue details.
+     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      *
-     * You can use the REST API to list the dependencies an issue is blocking. This endpoint supports the following
-     * custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-     * raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
-     * include `body_text`. -…
+     * You can use the REST API to list the dependencies an issue is blocking. This endpoint
+     * supports the following custom media types. For more information, see Media types. -
+     * **`application/vnd.github.raw+json`**: Returns the raw Markdown body. Response will include
+     * `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown
+     * body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListDependenciesBlockingPaginated(
         clientConfig: ClientConfig,
@@ -381,9 +419,19 @@ internal object IssuesListDependenciesBlockingOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        sdkItems(issuesListDependenciesBlockingPages(clientConfig, owner, repo, issueNumber, perPage, page, options))
+        sdkItems(
+            issuesListDependenciesBlockingPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListDependenciesBlockingPaginated], each with the answer it came in. */
     fun issuesListDependenciesBlockingPages(
@@ -393,12 +441,22 @@ internal object IssuesListDependenciesBlockingOperation {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Issue>, Issue>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListDependenciesBlocking(clientConfig, owner, repo, issueNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Issue>, Issue>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListDependenciesBlocking(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

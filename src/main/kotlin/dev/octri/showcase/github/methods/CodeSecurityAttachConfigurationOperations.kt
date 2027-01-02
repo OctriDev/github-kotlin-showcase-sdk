@@ -15,21 +15,20 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 
 internal object CodeSecurityAttachConfigurationOperation {
     /**
-     * Attach a code security configuration to a set of repositories. If the repositories specified are already attached
-     * to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses are
-     * available to attach the configuration to a repository, only free features will be enabled. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. Directly applying an
-     * enterprise-enforced…
+     * Attach a code security configuration to a set of repositories. If the repositories specified
+     * are already attached to a configuration, they will be re-attached to the provided
+     * configuration. If insufficient GHAS licenses are available to attach the configuration to a
+     * repository, only free features will be enabled. The authenticated user must be an
+     * administrator or security manager for the organization to use this endpoint. Directly
+     * applying an enterprise-enforced…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param scope The type of repositories to attach the configuration to.
-     *   `selected` means the configuration will be attached to only the repositories
-     *   specified by `selected_repository_ids`
-     * @param selectedRepositoryIds An array of repository IDs to attach the
-     *   configuration to. You can only provide a list of repository ids when the
-     *   `scope` is set to `selected`.
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param scope The type of repositories to attach the configuration to. `selected` means the
+     *   configuration will be attached to only the repositories specified by
+     *   `selected_repository_ids`
+     * @param selectedRepositoryIds An array of repository IDs to attach the configuration to. You
+     *   can only provide a list of repository ids when the `scope` is set to `selected`.
      */
     suspend fun codeSecurityAttachConfiguration(
         clientConfig: ClientConfig,
@@ -37,21 +36,22 @@ internal object CodeSecurityAttachConfigurationOperation {
         configurationId: Long,
         scope: CodeSecurityAttachConfigurationScopeEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return codeSecurityAttachConfigurationWithRawResponse(
-            clientConfig,
-            org,
-            configurationId,
-            scope,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                configurationId,
+                scope,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityAttachConfiguration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codeSecurityAttachConfiguration], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecurityAttachConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,7 +59,7 @@ internal object CodeSecurityAttachConfigurationOperation {
         configurationId: Long,
         scope: CodeSecurityAttachConfigurationScopeEnum,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -69,17 +69,21 @@ internal object CodeSecurityAttachConfigurationOperation {
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}" +
                     "/attach",
                 config = clientConfig,
-                body = SdkClient.bodyMap("scope" to scope, "selected_repository_ids" to
-                        SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "scope" to scope,
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "codeSecurityAttachConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -87,44 +91,45 @@ internal object CodeSecurityAttachConfigurationOperation {
 
 internal object CodeSecuritySetConfigurationAsDefaultOperation {
     /**
-     * Sets a code security configuration as a default to be applied to new repositories in your organization. This
-     * configuration will be applied to the matching repository type (all, none, public, private and internal) by
-     * default when they are created. The authenticated user must be an administrator or security manager for the
-     * organization to use this endpoint. Setting an enterprise-enforced configuration as the default also requires
-     * permission to manage the enterprise's code…
+     * Sets a code security configuration as a default to be applied to new repositories in your
+     * organization. This configuration will be applied to the matching repository type (all, none,
+     * public, private and internal) by default when they are created. The authenticated user must
+     * be an administrator or security manager for the organization to use this endpoint. Setting an
+     * enterprise-enforced configuration as the default also requires permission to manage the
+     * enterprise's code…
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param defaultForNewRepos Specify which types of repository this security
-     *   configuration should be applied to by default.
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param defaultForNewRepos Specify which types of repository this security configuration
+     *   should be applied to by default.
      */
     suspend fun codeSecuritySetConfigurationAsDefault(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse {
         return codeSecuritySetConfigurationAsDefaultWithRawResponse(
-            clientConfig,
-            org,
-            configurationId,
-            defaultForNewRepos,
-            options
-        ).data
+                clientConfig,
+                org,
+                configurationId,
+                defaultForNewRepos,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecuritySetConfigurationAsDefault], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codeSecuritySetConfigurationAsDefault], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codeSecuritySetConfigurationAsDefaultWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         configurationId: Long,
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultDefaultForNewReposEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse> {
         return SdkClient.request<CodeSecurity.CodeSecuritySetConfigurationAsDefaultResponse>(
             SdkClient.RequestSpec(
@@ -134,15 +139,18 @@ internal object CodeSecuritySetConfigurationAsDefaultOperation {
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}" +
                     "/defaults",
                 config = clientConfig,
-                body = SdkClient.bodyMap("default_for_new_repos" to
-                        SdkClient.omitIfNull(defaultForNewRepos)),
+                body =
+                    SdkClient.bodyMap(
+                        "default_for_new_repos" to SdkClient.omitIfNull(defaultForNewRepos)
+                    ),
                 operationId = "codeSecuritySetConfigurationAsDefault",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -150,25 +158,23 @@ internal object CodeSecuritySetConfigurationAsDefaultOperation {
 
 internal object CodeSecurityGetRepositoriesForConfigurationOperation {
     /**
-     * Lists the repositories associated with a code security configuration in an organization. The authenticated user
-     * must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `read:org` scope to use this endpoint.
+     * Lists the repositories associated with a code security configuration in an organization. The
+     * authenticated user must be an administrator or security manager for the organization to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `read:org`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param configurationId The unique identifier of the code security
-     *   configuration.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param configurationId The unique identifier of the code security configuration.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param status A comma-separated list of statuses. If specified, only
-     *   repositories with these attachment statuses will be returned. Can be: `all`,
-     *   `attached`, `attaching`, `detached`, `removed`, `enforced`, `failed`,
-     *   `updating`, `removed_by_enterprise`, `enterprise_enforced`
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param status A comma-separated list of statuses. If specified, only repositories with these
+     *   attachment statuses will be returned. Can be: `all`, `attached`, `attaching`, `detached`,
+     *   `removed`, `enforced`, `failed`, `updating`, `removed_by_enterprise`, `enterprise_enforced`
      */
     suspend fun codeSecurityGetRepositoriesForConfiguration(
         clientConfig: ClientConfig,
@@ -178,23 +184,24 @@ internal object CodeSecurityGetRepositoriesForConfigurationOperation {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeSecurityConfigurationRepositories> {
         return codeSecurityGetRepositoriesForConfigurationWithRawResponse(
-            clientConfig,
-            org,
-            configurationId,
-            perPage,
-            before,
-            after,
-            status,
-            options
-        ).data
+                clientConfig,
+                org,
+                configurationId,
+                perPage,
+                before,
+                after,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codeSecurityGetRepositoriesForConfiguration], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codeSecurityGetRepositoriesForConfiguration], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codeSecurityGetRepositoriesForConfigurationWithRawResponse(
         clientConfig: ClientConfig,
@@ -204,7 +211,7 @@ internal object CodeSecurityGetRepositoriesForConfigurationOperation {
         before: String? = null,
         after: String? = null,
         status: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CodeSecurityConfigurationRepositories>> {
         return SdkClient.request<List<CodeSecurityConfigurationRepositories>>(
             SdkClient.RequestSpec(
@@ -214,20 +221,22 @@ internal object CodeSecurityGetRepositoriesForConfigurationOperation {
                     "/${SdkClient.encodePathSegment(configurationId, name = "configuration_id")}" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "codeSecurityGetRepositoriesForConfiguration",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

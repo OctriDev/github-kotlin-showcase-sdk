@@ -25,69 +25,73 @@ import kotlinx.coroutines.flow.Flow
 
 class CodespacesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun listInOrganization(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListInOrganizationResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListInOrganization(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listInOrganizationPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListInOrganizationPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces associated to a specified organization. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listInOrganizationPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListInOrganizationResponse, Codespace>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListInOrganizationResponse,
+            Codespace,
+        >
+    > {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListInOrganizationPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
-     * codespaces access permissions for users according to the visibility. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Sets which users can access codespaces in an organization. This is synonymous with granting
+     * or revoking codespaces access permissions for users according to the visibility. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -95,151 +99,166 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         org: String,
         visibility: CodespacesSetCodespacesAccessVisibilityEnum,
         selectedUsernames: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesSetCodespacesAccess(
             clientConfig,
             org,
             visibility,
             selectedUsernames,
-            options
+            options,
         )
     }
 
     /**
-     * Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings
-     * for the organization must be set to `selected_members`. For information on how to change this setting, see
-     * "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Codespaces for the specified users will be billed to the organization. To use this endpoint,
+     * the access settings for the organization must be set to `selected_members`. For information
+     * on how to change this setting, see "Manage access control for organization codespaces." OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun setCodespacesAccessUsers(
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesSetCodespacesAccessUsers(
             clientConfig,
             org,
             selectedUsernames,
-            options
+            options,
         )
     }
 
     /**
-     * Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the access
-     * settings for the organization must be set to `selected_members`. For information on how to change this setting,
-     * see "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Codespaces for the specified users will no longer be billed to the organization. To use this
+     * endpoint, the access settings for the organization must be set to `selected_members`. For
+     * information on how to change this setting, see "Manage access control for organization
+     * codespaces." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun deleteCodespacesAccessUsers(
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteCodespacesAccessUsers(
             clientConfig,
             org,
             selectedUsernames,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all Codespaces development environment secrets available at the organization-level without revealing their
-     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all Codespaces development environment secrets available at the organization-level
+     * without revealing their encrypted values. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun listOrgSecrets(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListOrgSecretsResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListOrgSecrets(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all Codespaces development environment secrets available at the organization-level without revealing their
-     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all Codespaces development environment secrets available at the organization-level
+     * without revealing their encrypted values. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listOrgSecretsPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodespacesOrgSecret> {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListOrgSecretsPaginated(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all Codespaces development environment secrets available at the organization-level without revealing their
-     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all Codespaces development environment secrets available at the organization-level
+     * without revealing their encrypted values. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     fun listOrgSecretsPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListOrgSecretsResponse, CodespacesOrgSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListOrgSecretsResponse,
+            CodespacesOrgSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListOrgSecretsPages(
             clientConfig,
             org,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
-     * value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Gets a public key for an organization, which is required in order to encrypt secrets. You
+     * need to encrypt the value of a secret before you can create or update secrets. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): CodespacesPublicKey {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesGetOrgPublicKey(clientConfig, org, options)
+        return dev.octri.showcase.github.methods.Codespaces.codespacesGetOrgPublicKey(
+            clientConfig,
+            org,
+            options,
+        )
     }
 
     /**
-     * Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets an organization development environment secret without revealing its encrypted value.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      */
-    suspend fun getOrgSecret(org: String, secretName: String, options: RequestOptions? = null): CodespacesOrgSecret {
+    suspend fun getOrgSecret(
+        org: String,
+        secretName: String,
+        options: RequestOptions? = null,
+    ): CodespacesOrgSecret {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetOrgSecret(
             clientConfig,
             org,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates an organization development environment secret with an encrypted value. Encrypt your secret
-     * using LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Creates or updates an organization development environment secret with an encrypted value.
+     * Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the
+     * REST API." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      */
     suspend fun createOrUpdateOrgSecret(
         org: String,
@@ -248,7 +267,7 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         encryptedValue: String? = null,
         keyId: String? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateOrgSecret(
             clientConfig,
@@ -258,34 +277,38 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             encryptedValue,
             keyId,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an organization development environment secret using the secret name. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      */
-    suspend fun deleteOrgSecret(org: String, secretName: String, options: RequestOptions? = null): Unit {
+    suspend fun deleteOrgSecret(
+        org: String,
+        secretName: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteOrgSecret(
             clientConfig,
             org,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListSelectedReposForOrgSecretResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListSelectedReposForOrgSecret(
             clientConfig,
@@ -293,132 +316,145 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             secretName,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     fun listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListSelectedReposForOrgSecretPaginated(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListSelectedReposForOrgSecretPaginated(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     fun listSelectedReposForOrgSecretPages(
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListSelectedReposForOrgSecretResponse, MinimalRepository>> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListSelectedReposForOrgSecretPages(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListSelectedReposForOrgSecretResponse,
+            MinimalRepository,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListSelectedReposForOrgSecretPages(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Replaces all repositories for an organization development environment secret when the `visibility` for repository
-     * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces all repositories for an organization development environment secret when the
+     * `visibility` for repository access is set to `selected`. The visibility is set when you
+     * Create or update an organization secret. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesSetSelectedReposForOrgSecret(
             clientConfig,
             org,
             secretName,
             selectedRepositoryIds,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a repository to an organization development environment secret's selected repository access list. Use this
-     * operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access tokens
-     * (classic) require the `admin:org` scope.
+     * Adds a repository to an organization development environment secret's selected repository
+     * access list. Use this operation only when the secret's `visibility` is set to `selected`;
+     * OAuth app tokens and personal access tokens (classic) require the `admin:org` scope.
      *
-     * Adds a repository to an organization development environment secret when the `visibility` for repository access
-     * is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to an organization development environment secret when the `visibility` for
+     * repository access is set to `selected`. The visibility is set when you Create or update an
+     * organization secret. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesAddSelectedRepoToOrgSecret(
             clientConfig,
             org,
             secretName,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a repository from an organization development environment secret's selected repository access list. Use
-     * this operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access
-     * tokens (classic) require the `admin:org` scope.
+     * Removes a repository from an organization development environment secret's selected
+     * repository access list. Use this operation only when the secret's `visibility` is set to
+     * `selected`; OAuth app tokens and personal access tokens (classic) require the `admin:org`
+     * scope.
      *
-     * Removes a repository from an organization development environment secret when the `visibility` for repository
-     * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from an organization development environment secret when the
+     * `visibility` for repository access is set to `selected`. The visibility is set when you
+     * Create or update an organization secret. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      */
     suspend fun removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesRemoveSelectedRepoFromOrgSecret(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesRemoveSelectedRepoFromOrgSecret(
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces that a member of an organization has for repositories in that
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     suspend fun getCodespacesForUserInOrg(
         org: String,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesGetCodespacesForUserInOrgResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetCodespacesForUserInOrg(
             clientConfig,
@@ -426,156 +462,176 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             username,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces that a member of an organization has for repositories in that
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun getCodespacesForUserInOrgPaginated(
         org: String,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesGetCodespacesForUserInOrgPaginated(
-            clientConfig,
-            org,
-            username,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesGetCodespacesForUserInOrgPaginated(
+                clientConfig,
+                org,
+                username,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Lists the codespaces that a member of an organization has for repositories in that
+     * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+     * scope to use this endpoint.
      */
     fun getCodespacesForUserInOrgPages(
         org: String,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesGetCodespacesForUserInOrgResponse, Codespace>> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesGetCodespacesForUserInOrgPages(
-            clientConfig,
-            org,
-            username,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesGetCodespacesForUserInOrgResponse,
+            Codespace,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesGetCodespacesForUserInOrgPages(
+                clientConfig,
+                org,
+                username,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-     * use this endpoint.
+     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun deleteFromOrganization(
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteFromOrganization(
             clientConfig,
             org,
             username,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-     * this endpoint.
+     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      */
     suspend fun stopInOrganization(
         org: String,
         username: String,
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesStopInOrganization(
             clientConfig,
             org,
             username,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+     * endpoint.
      */
     suspend fun listInRepositoryForAuthenticatedUser(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListInRepositoryForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListInRepositoryForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+     * endpoint.
      */
     fun listInRepositoryForAuthenticatedUserPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListInRepositoryForAuthenticatedUserPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListInRepositoryForAuthenticatedUserPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the codespaces associated to a specified repository and the authenticated user. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+     * endpoint.
      */
     fun listInRepositoryForAuthenticatedUserPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse, Codespace>> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListInRepositoryForAuthenticatedUserPages(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse,
+            Codespace,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListInRepositoryForAuthenticatedUserPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Creates a codespace owned by the authenticated user in the specified repository. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun createWithRepoForAuthenticatedUser(
         owner: String,
@@ -591,96 +647,110 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesCreateWithRepoForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            location,
-            geo,
-            clientIp,
-            machine,
-            devcontainerPath,
-            multiRepoPermissionsOptOut,
-            workingDirectory,
-            idleTimeoutMinutes,
-            displayName,
-            retentionPeriodMinutes,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesCreateWithRepoForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                location,
+                geo,
+                clientIp,
+                machine,
+                devcontainerPath,
+                multiRepoPermissionsOptOut,
+                workingDirectory,
+                idleTimeoutMinutes,
+                displayName,
+                retentionPeriodMinutes,
+                options,
+            )
     }
 
     /**
-     * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-     * specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the devcontainer.json files associated with a specified repository and the
+     * authenticated user. These files specify launchpoint configurations for codespaces created
+     * within the repository. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
     suspend fun listDevcontainersInRepositoryForAuthenticatedUser(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-     * specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the devcontainer.json files associated with a specified repository and the
+     * authenticated user. These files specify launchpoint configurations for codespaces created
+     * within the repository. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
     fun listDevcontainersInRepositoryForAuthenticatedUserPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-     * specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Lists the devcontainer.json files associated with a specified repository and the
+     * authenticated user. These files specify launchpoint configurations for codespaces created
+     * within the repository. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
     fun listDevcontainersInRepositoryForAuthenticatedUserPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse, dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem>> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListDevcontainersInRepositoryForAuthenticatedUserPages(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse,
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListDevcontainersInRepositoryForAuthenticatedUserPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * List the machine types available for a given repository based on its configuration. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * List the machine types available for a given repository based on its configuration. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun repoMachinesForAuthenticatedUser(
         owner: String,
@@ -688,72 +758,76 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         location: String? = null,
         clientIp: String? = null,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesRepoMachinesForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            location,
-            clientIp,
-            ref,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesRepoMachinesForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                location,
+                clientIp,
+                ref,
+                options,
+            )
     }
 
     /**
-     * Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Gets the default attributes for codespaces created by the user with the repository. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun preFlightWithRepoForAuthenticatedUser(
         owner: String,
         repo: String,
         ref: String? = null,
         clientIp: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesPreFlightWithRepoForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            clientIp,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesPreFlightWithRepoForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                clientIp,
+                options,
+            )
     }
 
     /**
-     * Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
-     * authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
-     * endpoint.
+     * Checks whether the permissions defined by a given devcontainer configuration have been
+     * accepted by the authenticated user. OAuth app tokens and personal access tokens (classic)
+     * need the `codespace` scope to use this endpoint.
      */
     suspend fun checkPermissionsForDevcontainer(
         owner: String,
         repo: String,
         ref: String,
         devcontainerPath: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesPermissionsCheckForDevcontainer {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesCheckPermissionsForDevcontainer(
-            clientConfig,
-            owner,
-            repo,
-            ref,
-            devcontainerPath,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesCheckPermissionsForDevcontainer(
+                clientConfig,
+                owner,
+                repo,
+                ref,
+                devcontainerPath,
+                options,
+            )
     }
 
     /**
-     * Lists all development environment secrets available in a repository without revealing their encrypted values.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all development environment secrets available in a repository without revealing their
+     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     suspend fun listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListRepoSecretsResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListRepoSecrets(
             clientConfig,
@@ -761,20 +835,21 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all development environment secrets available in a repository without revealing their encrypted values.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all development environment secrets available in a repository without revealing their
+     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepoCodespacesSecret> {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListRepoSecretsPaginated(
             clientConfig,
@@ -782,68 +857,80 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all development environment secrets available in a repository without revealing their encrypted values.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all development environment secrets available in a repository without revealing their
+     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     fun listRepoSecretsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListRepoSecretsResponse, RepoCodespacesSecret>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListRepoSecretsResponse,
+            RepoCodespacesSecret,
+        >
+    > {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListRepoSecretsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. If the repository is private, OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. If the repository is private, OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun getRepoPublicKey(owner: String, repo: String, options: RequestOptions? = null): CodespacesPublicKey {
+    suspend fun getRepoPublicKey(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): CodespacesPublicKey {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetRepoPublicKey(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a single repository development environment secret without revealing its encrypted value. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single repository development environment secret without revealing its encrypted
+     * value. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      */
     suspend fun getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepoCodespacesSecret {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates a repository development environment secret with an encrypted value. Encrypt your secret using
-     * LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository admin.
+     * Creates or updates a repository development environment secret with an encrypted value.
+     * Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the
+     * REST API." OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint. The associated user must be a repository admin.
      */
     suspend fun createOrUpdateRepoSecret(
         owner: String,
@@ -851,7 +938,7 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         secretName: String,
         encryptedValue: String? = null,
         keyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateRepoSecret(
             clientConfig,
@@ -860,33 +947,33 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             secretName,
             encryptedValue,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository
-     * admin.
+     * Deletes a development environment secret in a repository using the secret name. OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. The
+     * associated user must be a repository admin.
      */
     suspend fun deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteRepoSecret(
             clientConfig,
             owner,
             repo,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Creates a codespace owned by the authenticated user for the specified pull request. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun createWithPrForAuthenticatedUser(
         owner: String,
@@ -902,324 +989,371 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
         idleTimeoutMinutes: Long? = null,
         displayName: String? = null,
         retentionPeriodMinutes: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesCreateWithPrForAuthenticatedUser(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            location,
-            geo,
-            clientIp,
-            machine,
-            devcontainerPath,
-            multiRepoPermissionsOptOut,
-            workingDirectory,
-            idleTimeoutMinutes,
-            displayName,
-            retentionPeriodMinutes,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesCreateWithPrForAuthenticatedUser(
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                location,
+                geo,
+                clientIp,
+                machine,
+                devcontainerPath,
+                multiRepoPermissionsOptOut,
+                workingDirectory,
+                idleTimeoutMinutes,
+                displayName,
+                retentionPeriodMinutes,
+                options,
+            )
     }
 
     /**
-     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun listForAuthenticatedUser(
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListForAuthenticatedUserResponse {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListForAuthenticatedUser(
             clientConfig,
             perPage,
             page,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     fun listForAuthenticatedUserPaginated(
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Codespace> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     fun listForAuthenticatedUserPages(
         perPage: Long? = null,
         page: Long? = null,
         repositoryId: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListForAuthenticatedUserResponse, Codespace>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListForAuthenticatedUserResponse,
+            Codespace,
+        >
+    > {
         return dev.octri.showcase.github.methods.Codespaces.codespacesListForAuthenticatedUserPages(
             clientConfig,
             perPage,
             page,
             repositoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
-     * `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
-     * indicates that creation partially failed and is being retried in the background.
+     * Creates a codespace owned by the authenticated user for a repository or pull request. Provide
+     * either `repository_id` or `pull_request`, but not both, and use `geo` to select a region when
+     * needed. A 202 response indicates that creation partially failed and is being retried in the
+     * background.
      *
-     * Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
-     * `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Creates a new codespace, owned by the authenticated user. This endpoint requires either a
+     * `repository_id` OR a `pull_request` but not both. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun createForAuthenticatedUser(
         body: CodespacesCreateForAuthenticatedUserBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesCreateForAuthenticatedUser(
             clientConfig,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-     * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Lists all development environment secrets available for a user's codespaces without revealing
+     * their encrypted values. The authenticated user must have Codespaces access to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
     suspend fun listSecretsForAuthenticatedUser(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListSecretsForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListSecretsForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListSecretsForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-     * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Lists all development environment secrets available for a user's codespaces without revealing
+     * their encrypted values. The authenticated user must have Codespaces access to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
     fun listSecretsForAuthenticatedUserPaginated(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodespacesSecret> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListSecretsForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListSecretsForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-     * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Lists all development environment secrets available for a user's codespaces without revealing
+     * their encrypted values. The authenticated user must have Codespaces access to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
     fun listSecretsForAuthenticatedUserPages(
         perPage: Long? = null,
         page: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListSecretsForAuthenticatedUserResponse,
+            CodespacesSecret,
+        >
+    > {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListSecretsForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+    }
+
+    /**
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. The authenticated user must have Codespaces access to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
+     */
+    suspend fun getPublicKeyForAuthenticatedUser(
         options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Codespaces.CodespacesListSecretsForAuthenticatedUserResponse, CodespacesSecret>> {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListSecretsForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+    ): CodespacesUserPublicKey {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesGetPublicKeyForAuthenticatedUser(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Gets a development environment secret available to a user's codespaces without revealing its
+     * encrypted value. The authenticated user must have Codespaces access to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
-    suspend fun getPublicKeyForAuthenticatedUser(options: RequestOptions? = null): CodespacesUserPublicKey {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesGetPublicKeyForAuthenticatedUser(
-            clientConfig,
-            options
-        )
-    }
-
-    /**
-     * Gets a development environment secret available to a user's codespaces without revealing its encrypted value. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-     */
-    suspend fun getSecretForAuthenticatedUser(secretName: String, options: RequestOptions? = null): CodespacesSecret {
+    suspend fun getSecretForAuthenticatedUser(
+        secretName: String,
+        options: RequestOptions? = null,
+    ): CodespacesSecret {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetSecretForAuthenticatedUser(
             clientConfig,
             secretName,
-            options
+            options,
         )
     }
 
     /**
-     * Creates or updates a development environment secret for a user's codespace with an encrypted value. Encrypt your
-     * secret using LibSodium. For more information, see "Encrypting secrets for the REST API." The authenticated user
-     * must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Creates or updates a development environment secret for a user's codespace with an encrypted
+     * value. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for
+     * the REST API." The authenticated user must have Codespaces access to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets`
+     * scope to use this endpoint.
      */
     suspend fun createOrUpdateSecretForAuthenticatedUser(
         secretName: String,
         keyId: String,
         encryptedValue: String? = null,
-        selectedRepositoryIds: List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
+        selectedRepositoryIds:
+            List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            keyId,
-            encryptedValue,
-            selectedRepositoryIds,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesCreateOrUpdateSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                keyId,
+                encryptedValue,
+                selectedRepositoryIds,
+                options,
+            )
     }
 
     /**
-     * Deletes a development environment secret from a user's codespaces using the secret name. Deleting the secret will
-     * remove access from all codespaces that were allowed to access the secret. The authenticated user must have
-     * Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Deletes a development environment secret from a user's codespaces using the secret name.
+     * Deleting the secret will remove access from all codespaces that were allowed to access the
+     * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets` scope
+     * to use this endpoint.
      */
-    suspend fun deleteSecretForAuthenticatedUser(secretName: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            options
-        )
+    suspend fun deleteSecretForAuthenticatedUser(
+        secretName: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesDeleteSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                options,
+            )
     }
 
     /**
-     * List the repositories that have been granted the ability to use a user's development environment secret. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * List the repositories that have been granted the ability to use a user's development
+     * environment secret. The authenticated user must have Codespaces access to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
     suspend fun listRepositoriesForSecretForAuthenticatedUser(
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesListRepositoriesForSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesListRepositoriesForSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                options,
+            )
     }
 
     /**
-     * Select the repositories that will use a user's development environment secret. The authenticated user must have
-     * Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Select the repositories that will use a user's development environment secret. The
+     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use
+     * this endpoint.
      */
     suspend fun setRepositoriesForSecretForAuthenticatedUser(
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesSetRepositoriesForSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            selectedRepositoryIds,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesSetRepositoriesForSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                selectedRepositoryIds,
+                options,
+            )
     }
 
     /**
-     * Adds a repository to the selected repositories for an authenticated user's Codespaces secret. Use this operation
-     * to grant the secret access to a specific repository. The authenticated user must have Codespaces access, and
-     * OAuth app tokens and personal access tokens (classic) must include the `codespace` or `codespace:secrets` scope.
+     * Adds a repository to the selected repositories for an authenticated user's Codespaces secret.
+     * Use this operation to grant the secret access to a specific repository. The authenticated
+     * user must have Codespaces access, and OAuth app tokens and personal access tokens (classic)
+     * must include the `codespace` or `codespace:secrets` scope.
      *
-     * Adds a repository to the selected repositories for a user's development environment secret. The authenticated
-     * user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Adds a repository to the selected repositories for a user's development environment secret.
+     * The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use
+     * this endpoint.
      */
     suspend fun addRepositoryForSecretForAuthenticatedUser(
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesAddRepositoryForSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesAddRepositoryForSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Removes a repository from the selected repositories for an authenticated user's Codespaces secret. Use this
-     * operation to revoke the secret's access to a specific repository. The authenticated user must have Codespaces
-     * access, and OAuth app tokens and personal access tokens (classic) must include the `codespace` or
-     * `codespace:secrets` scope.
+     * Removes a repository from the selected repositories for an authenticated user's Codespaces
+     * secret. Use this operation to revoke the secret's access to a specific repository. The
+     * authenticated user must have Codespaces access, and OAuth app tokens and personal access
+     * tokens (classic) must include the `codespace` or `codespace:secrets` scope.
      *
-     * Removes a repository from the selected repositories for a user's development environment secret. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Removes a repository from the selected repositories for a user's development environment
+     * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets` scope
+     * to use this endpoint.
      */
     suspend fun removeRepositoryForSecretForAuthenticatedUser(
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
-            clientConfig,
-            secretName,
-            repositoryId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+                clientConfig,
+                secretName,
+                repositoryId,
+                options,
+            )
     }
 
     /**
-     * Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Gets information about a user's codespace. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
-    suspend fun getForAuthenticatedUser(codespaceName: String, options: RequestOptions? = null): Codespace {
+    suspend fun getForAuthenticatedUser(
+        codespaceName: String,
+        options: RequestOptions? = null,
+    ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesGetForAuthenticatedUser(
             clientConfig,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent
-     * folders can be modified using this endpoint. If you specify a new machine type it will be applied the next time
-     * your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Updates a codespace owned by the authenticated user. Currently only the codespace's machine
+     * type and recent folders can be modified using this endpoint. If you specify a new machine
+     * type it will be applied the next time your codespace is started. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun updateForAuthenticatedUser(
         codespaceName: String,
         machine: String? = null,
         displayName: String? = null,
         recentFolders: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesUpdateForAuthenticatedUser(
             clientConfig,
@@ -1227,147 +1361,168 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             machine,
             displayName,
             recentFolders,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
-    suspend fun deleteForAuthenticatedUser(codespaceName: String, options: RequestOptions? = null): Map<String, Any> {
+    suspend fun deleteForAuthenticatedUser(
+        codespaceName: String,
+        options: RequestOptions? = null,
+    ): Map<String, Any> {
         return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteForAuthenticatedUser(
             clientConfig,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
-     * monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
-     * previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace`
-     * scope to use this endpoint.
+     * Triggers an export of the specified codespace and returns a URL and ID where the status of
+     * the export can be monitored. If changes cannot be pushed to the codespace's repository, they
+     * will be pushed to a new or previously-existing fork instead. OAuth app tokens and personal
+     * access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun exportForAuthenticatedUser(
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceExportDetails {
         return dev.octri.showcase.github.methods.Codespaces.codespacesExportForAuthenticatedUser(
             clientConfig,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` scope to use this endpoint.
+     * Gets information about an export of a codespace. OAuth app tokens and personal access tokens
+     * (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun getExportDetailsForAuthenticatedUser(
         codespaceName: String,
         exportId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceExportDetails {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesGetExportDetailsForAuthenticatedUser(
-            clientConfig,
-            codespaceName,
-            exportId,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesGetExportDetailsForAuthenticatedUser(
+                clientConfig,
+                codespaceName,
+                exportId,
+                options,
+            )
     }
 
     /**
-     * List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens (classic)
-     * need the `codespace` scope to use this endpoint.
+     * List the machine types a codespace can transition to use. OAuth app tokens and personal
+     * access tokens (classic) need the `codespace` scope to use this endpoint.
      */
     suspend fun codespaceMachinesForAuthenticatedUser(
         codespaceName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse {
-        return dev.octri.showcase.github.methods.Codespaces.codespacesCodespaceMachinesForAuthenticatedUser(
-            clientConfig,
-            codespaceName,
-            options
-        )
+        return dev.octri.showcase.github.methods.Codespaces
+            .codespacesCodespaceMachinesForAuthenticatedUser(
+                clientConfig,
+                codespaceName,
+                options,
+            )
     }
 
     /**
-     * Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
-     * token is granted write permissions to the repository, allowing the user to push their changes. This will fail for
-     * a codespace that is already published, meaning it has an associated repository. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` scope to use this endpoint.
+     * Publishes an unpublished codespace, creating a new repository and assigning it to the
+     * codespace. The codespace's token is granted write permissions to the repository, allowing the
+     * user to push their changes. This will fail for a codespace that is already published, meaning
+     * it has an associated repository. OAuth app tokens and personal access tokens (classic) need
+     * the `codespace` scope to use this endpoint.
      */
     suspend fun publishForAuthenticatedUser(
         codespaceName: String,
         name: String? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespaceWithFullRepository {
         return dev.octri.showcase.github.methods.Codespaces.codespacesPublishForAuthenticatedUser(
             clientConfig,
             codespaceName,
             name,
             private,
-            options
+            options,
         )
     }
 
     /**
-     * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-     * use this endpoint.
+     * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
-    suspend fun startForAuthenticatedUser(codespaceName: String, options: RequestOptions? = null): Codespace {
+    suspend fun startForAuthenticatedUser(
+        codespaceName: String,
+        options: RequestOptions? = null,
+    ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesStartForAuthenticatedUser(
             clientConfig,
             codespaceName,
-            options
+            options,
         )
     }
 
     /**
-     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-     * this endpoint.
+     * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+     * `codespace` scope to use this endpoint.
      */
-    suspend fun stopForAuthenticatedUser(codespaceName: String, options: RequestOptions? = null): Codespace {
+    suspend fun stopForAuthenticatedUser(
+        codespaceName: String,
+        options: RequestOptions? = null,
+    ): Codespace {
         return dev.octri.showcase.github.methods.Codespaces.codespacesStopForAuthenticatedUser(
             clientConfig,
             codespaceName,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CodespacesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CodespacesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Lists the codespaces associated to a specified organization. OAuth app tokens and
+         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listInOrganization(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListInOrganizationResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListInOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListInOrganizationResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListInOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
-         * codespaces access permissions for users according to the visibility. OAuth app tokens and personal access
-         * tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Sets which users can access codespaces in an organization. This is synonymous with
+         * granting or revoking codespaces access permissions for users according to the visibility.
+         * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
+         * this endpoint.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -1375,119 +1530,133 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             org: String,
             visibility: CodespacesSetCodespacesAccessVisibilityEnum,
             selectedUsernames: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesSetCodespacesAccessWithRawResponse(
-                clientConfig,
-                org,
-                visibility,
-                selectedUsernames,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesSetCodespacesAccessWithRawResponse(
+                    clientConfig,
+                    org,
+                    visibility,
+                    selectedUsernames,
+                    options,
+                )
         }
 
         /**
-         * Codespaces for the specified users will be billed to the organization. To use this endpoint, the access
-         * settings for the organization must be set to `selected_members`. For information on how to change this
-         * setting, see "Manage access control for organization codespaces." OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Codespaces for the specified users will be billed to the organization. To use this
+         * endpoint, the access settings for the organization must be set to `selected_members`. For
+         * information on how to change this setting, see "Manage access control for organization
+         * codespaces." OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun setCodespacesAccessUsers(
             org: String,
             selectedUsernames: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesSetCodespacesAccessUsersWithRawResponse(
-                clientConfig,
-                org,
-                selectedUsernames,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesSetCodespacesAccessUsersWithRawResponse(
+                    clientConfig,
+                    org,
+                    selectedUsernames,
+                    options,
+                )
         }
 
         /**
-         * Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the
-         * access settings for the organization must be set to `selected_members`. For information on how to change this
-         * setting, see "Manage access control for organization codespaces." OAuth app tokens and personal access tokens
+         * Codespaces for the specified users will no longer be billed to the organization. To use
+         * this endpoint, the access settings for the organization must be set to
+         * `selected_members`. For information on how to change this setting, see "Manage access
+         * control for organization codespaces." OAuth app tokens and personal access tokens
          * (classic) need the `admin:org` scope to use this endpoint.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun deleteCodespacesAccessUsers(
             org: String,
             selectedUsernames: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteCodespacesAccessUsersWithRawResponse(
-                clientConfig,
-                org,
-                selectedUsernames,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteCodespacesAccessUsersWithRawResponse(
+                    clientConfig,
+                    org,
+                    selectedUsernames,
+                    options,
+                )
         }
 
         /**
-         * Lists all Codespaces development environment secrets available at the organization-level without revealing
-         * their encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-         * use this endpoint.
+         * Lists all Codespaces development environment secrets available at the organization-level
+         * without revealing their encrypted values. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listOrgSecrets(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListOrgSecretsResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListOrgSecretsWithRawResponse(
-                clientConfig,
-                org,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListOrgSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListOrgSecretsWithRawResponse(
+                    clientConfig,
+                    org,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
-         * value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens
-         * (classic) need the `admin:org` scope to use this endpoint.
+         * Gets a public key for an organization, which is required in order to encrypt secrets. You
+         * need to encrypt the value of a secret before you can create or update secrets. OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * endpoint.
          */
-        suspend fun getOrgPublicKey(org: String, options: RequestOptions? = null): SdkResponse<CodespacesPublicKey> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetOrgPublicKeyWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+        suspend fun getOrgPublicKey(
+            org: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<CodespacesPublicKey> {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetOrgPublicKeyWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens
-         * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Gets an organization development environment secret without revealing its encrypted
+         * value. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+         * to use this endpoint.
          */
         suspend fun getOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespacesOrgSecret> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates an organization development environment secret with an encrypted value. Encrypt your
-         * secret using LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and
-         * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Creates or updates an organization development environment secret with an encrypted
+         * value. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets
+         * for the REST API." OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun createOrUpdateOrgSecret(
             org: String,
@@ -1496,211 +1665,234 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             encryptedValue: String? = null,
             keyId: String? = null,
             selectedRepositoryIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                visibility,
-                encryptedValue,
-                keyId,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateOrUpdateOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    visibility,
+                    encryptedValue,
+                    keyId,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
-         * access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Deletes an organization development environment secret using the secret name. OAuth app
+         * tokens and personal access tokens (classic) need the `admin:org` scope to use this
+         * endpoint.
          */
         suspend fun deleteOrgSecret(
             org: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set
-         * to `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Lists all repositories that have been selected when the `visibility` for repository
+         * access to a secret is set to `selected`. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun listSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListSelectedReposForOrgSecretResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListSelectedReposForOrgSecretResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Replaces all repositories for an organization development environment secret when the `visibility` for
-         * repository access is set to `selected`. The visibility is set when you Create or update an organization
-         * secret. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-         * endpoint.
+         * Replaces all repositories for an organization development environment secret when the
+         * `visibility` for repository access is set to `selected`. The visibility is set when you
+         * Create or update an organization secret. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun setSelectedReposForOrgSecret(
             org: String,
             secretName: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesSetSelectedReposForOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesSetSelectedReposForOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to an organization development environment secret's selected repository access list. Use
-         * this operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access
-         * tokens (classic) require the `admin:org` scope.
+         * Adds a repository to an organization development environment secret's selected repository
+         * access list. Use this operation only when the secret's `visibility` is set to `selected`;
+         * OAuth app tokens and personal access tokens (classic) require the `admin:org` scope.
          *
-         * Adds a repository to an organization development environment secret when the `visibility` for repository
-         * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth
-         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Adds a repository to an organization development environment secret when the `visibility`
+         * for repository access is set to `selected`. The visibility is set when you Create or
+         * update an organization secret. OAuth app tokens and personal access tokens (classic) need
+         * the `admin:org` scope to use this endpoint.
          */
         suspend fun addSelectedRepoToOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesAddSelectedRepoToOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesAddSelectedRepoToOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from an organization development environment secret's selected repository access list.
-         * Use this operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal
-         * access tokens (classic) require the `admin:org` scope.
+         * Removes a repository from an organization development environment secret's selected
+         * repository access list. Use this operation only when the secret's `visibility` is set to
+         * `selected`; OAuth app tokens and personal access tokens (classic) require the `admin:org`
+         * scope.
          *
-         * Removes a repository from an organization development environment secret when the `visibility` for repository
-         * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth
-         * app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Removes a repository from an organization development environment secret when the
+         * `visibility` for repository access is set to `selected`. The visibility is set when you
+         * Create or update an organization secret. OAuth app tokens and personal access tokens
+         * (classic) need the `admin:org` scope to use this endpoint.
          */
         suspend fun removeSelectedRepoFromOrgSecret(
             org: String,
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesRemoveSelectedRepoFromOrgSecretWithRawResponse(
-                clientConfig,
-                org,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesRemoveSelectedRepoFromOrgSecretWithRawResponse(
+                    clientConfig,
+                    org,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app
-         * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+         * Lists the codespaces that a member of an organization has for repositories in that
+         * organization. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+         * scope to use this endpoint.
          */
         suspend fun getCodespacesForUserInOrg(
             org: String,
             username: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesGetCodespacesForUserInOrgResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetCodespacesForUserInOrgWithRawResponse(
-                clientConfig,
-                org,
-                username,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesGetCodespacesForUserInOrgResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetCodespacesForUserInOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    username,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
-         * to use this endpoint.
+         * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need
+         * the `admin:org` scope to use this endpoint.
          */
         suspend fun deleteFromOrganization(
             org: String,
             username: String,
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteFromOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                username,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteFromOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    username,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
-         * use this endpoint.
+         * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+         * `admin:org` scope to use this endpoint.
          */
         suspend fun stopInOrganization(
             org: String,
             username: String,
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesStopInOrganizationWithRawResponse(
-                clientConfig,
-                org,
-                username,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesStopInOrganizationWithRawResponse(
+                    clientConfig,
+                    org,
+                    username,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Lists the codespaces associated to a specified repository and the authenticated user.
+         * OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
+         * this endpoint.
          */
         suspend fun listInRepositoryForAuthenticatedUser(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListInRepositoryForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListInRepositoryForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListInRepositoryForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Creates a codespace owned by the authenticated user in the specified repository. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+         * endpoint.
          */
         suspend fun createWithRepoForAuthenticatedUser(
             owner: String,
@@ -1716,52 +1908,58 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             idleTimeoutMinutes: Long? = null,
             displayName: String? = null,
             retentionPeriodMinutes: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateWithRepoForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                location,
-                geo,
-                clientIp,
-                machine,
-                devcontainerPath,
-                multiRepoPermissionsOptOut,
-                workingDirectory,
-                idleTimeoutMinutes,
-                displayName,
-                retentionPeriodMinutes,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateWithRepoForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    location,
+                    geo,
+                    clientIp,
+                    machine,
+                    devcontainerPath,
+                    multiRepoPermissionsOptOut,
+                    workingDirectory,
+                    idleTimeoutMinutes,
+                    displayName,
+                    retentionPeriodMinutes,
+                    options,
+                )
         }
 
         /**
-         * Lists the devcontainer.json files associated with a specified repository and the authenticated user. These
-         * files specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Lists the devcontainer.json files associated with a specified repository and the
+         * authenticated user. These files specify launchpoint configurations for codespaces created
+         * within the repository. OAuth app tokens and personal access tokens (classic) need the
+         * `codespace` scope to use this endpoint.
          */
         suspend fun listDevcontainersInRepositoryForAuthenticatedUser(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListDevcontainersInRepositoryForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListDevcontainersInRepositoryForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * List the machine types available for a given repository based on its configuration. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * List the machine types available for a given repository based on its configuration. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+         * endpoint.
          */
         suspend fun repoMachinesForAuthenticatedUser(
             owner: String,
@@ -1769,125 +1967,140 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             location: String? = null,
             clientIp: String? = null,
             ref: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesRepoMachinesForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                location,
-                clientIp,
-                ref,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesRepoMachinesForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesRepoMachinesForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    location,
+                    clientIp,
+                    ref,
+                    options,
+                )
         }
 
         /**
-         * Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Gets the default attributes for codespaces created by the user with the repository. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+         * endpoint.
          */
         suspend fun preFlightWithRepoForAuthenticatedUser(
             owner: String,
             repo: String,
             ref: String? = null,
             clientIp: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesPreFlightWithRepoForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                clientIp,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesPreFlightWithRepoForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesPreFlightWithRepoForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    clientIp,
+                    options,
+                )
         }
 
         /**
-         * Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
-         * authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-         * this endpoint.
+         * Checks whether the permissions defined by a given devcontainer configuration have been
+         * accepted by the authenticated user. OAuth app tokens and personal access tokens (classic)
+         * need the `codespace` scope to use this endpoint.
          */
         suspend fun checkPermissionsForDevcontainer(
             owner: String,
             repo: String,
             ref: String,
             devcontainerPath: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespacesPermissionsCheckForDevcontainer> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCheckPermissionsForDevcontainerWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                devcontainerPath,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCheckPermissionsForDevcontainerWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    devcontainerPath,
+                    options,
+                )
         }
 
         /**
-         * Lists all development environment secrets available in a repository without revealing their encrypted values.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Lists all development environment secrets available in a repository without revealing
+         * their encrypted values. OAuth app tokens and personal access tokens (classic) need the
+         * `repo` scope to use this endpoint.
          */
         suspend fun listRepoSecrets(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListRepoSecretsResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListRepoSecretsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListRepoSecretsResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListRepoSecretsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. If the repository is private, OAuth app tokens and personal access tokens (classic) need
-         * the `repo` scope to use this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. If the repository is private, OAuth app tokens
+         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getRepoPublicKey(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespacesPublicKey> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetRepoPublicKeyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetRepoPublicKeyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Gets a single repository development environment secret without revealing its encrypted value. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets a single repository development environment secret without revealing its encrypted
+         * value. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+         * this endpoint.
          */
         suspend fun getRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepoCodespacesSecret> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates a repository development environment secret with an encrypted value. Encrypt your secret
-         * using LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and
-         * personal access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a
-         * repository admin.
+         * Creates or updates a repository development environment secret with an encrypted value.
+         * Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for
+         * the REST API." OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint. The associated user must be a repository admin.
          */
         suspend fun createOrUpdateRepoSecret(
             owner: String,
@@ -1895,42 +2108,45 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             secretName: String,
             encryptedValue: String? = null,
             keyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                encryptedValue,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateOrUpdateRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    encryptedValue,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository
-         * admin.
+         * Deletes a development environment secret in a repository using the secret name. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * The associated user must be a repository admin.
          */
         suspend fun deleteRepoSecret(
             owner: String,
             repo: String,
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteRepoSecretWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteRepoSecretWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Creates a codespace owned by the authenticated user for the specified pull request. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` scope to use this
+         * endpoint.
          */
         suspend fun createWithPrForAuthenticatedUser(
             owner: String,
@@ -1946,385 +2162,431 @@ class CodespacesNamespace(private val clientConfig: ClientConfig) {
             idleTimeoutMinutes: Long? = null,
             displayName: String? = null,
             retentionPeriodMinutes: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateWithPrForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pullNumber,
-                location,
-                geo,
-                clientIp,
-                machine,
-                devcontainerPath,
-                multiRepoPermissionsOptOut,
-                workingDirectory,
-                idleTimeoutMinutes,
-                displayName,
-                retentionPeriodMinutes,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateWithPrForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pullNumber,
+                    location,
+                    geo,
+                    clientIp,
+                    machine,
+                    devcontainerPath,
+                    multiRepoPermissionsOptOut,
+                    workingDirectory,
+                    idleTimeoutMinutes,
+                    displayName,
+                    retentionPeriodMinutes,
+                    options,
+                )
         }
 
         /**
-         * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-         * `codespace` scope to use this endpoint.
+         * Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens
+         * (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun listForAuthenticatedUser(
             perPage: Long? = null,
             page: Long? = null,
             repositoryId: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                repositoryId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
-         * `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
-         * indicates that creation partially failed and is being retried in the background.
+         * Creates a codespace owned by the authenticated user for a repository or pull request.
+         * Provide either `repository_id` or `pull_request`, but not both, and use `geo` to select a
+         * region when needed. A 202 response indicates that creation partially failed and is being
+         * retried in the background.
          *
-         * Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR
-         * a `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace`
-         * scope to use this endpoint.
+         * Creates a new codespace, owned by the authenticated user. This endpoint requires either a
+         * `repository_id` OR a `pull_request` but not both. OAuth app tokens and personal access
+         * tokens (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun createForAuthenticatedUser(
             body: CodespacesCreateForAuthenticatedUserBody,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-         * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
-         * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Lists all development environment secrets available for a user's codespaces without
+         * revealing their encrypted values. The authenticated user must have Codespaces access to
+         * use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `codespace` or `codespace:secrets` scope to use this endpoint.
          */
         suspend fun listSecretsForAuthenticatedUser(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListSecretsForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListSecretsForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListSecretsForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListSecretsForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create
-         * or update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens
-         * and personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret
+         * before you can create or update secrets. The authenticated user must have Codespaces
+         * access to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+         * the `codespace` or `codespace:secrets` scope to use this endpoint.
          */
-        suspend fun getPublicKeyForAuthenticatedUser(options: RequestOptions? = null): SdkResponse<CodespacesUserPublicKey> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetPublicKeyForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getPublicKeyForAuthenticatedUser(
+            options: RequestOptions? = null
+        ): SdkResponse<CodespacesUserPublicKey> {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetPublicKeyForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Gets a development environment secret available to a user's codespaces without revealing its encrypted value.
-         * The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
-         * tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Gets a development environment secret available to a user's codespaces without revealing
+         * its encrypted value. The authenticated user must have Codespaces access to use this
+         * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+         * `codespace:secrets` scope to use this endpoint.
          */
         suspend fun getSecretForAuthenticatedUser(
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespacesSecret> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Creates or updates a development environment secret for a user's codespace with an encrypted value. Encrypt
-         * your secret using LibSodium. For more information, see "Encrypting secrets for the REST API." The
-         * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
-         * tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Creates or updates a development environment secret for a user's codespace with an
+         * encrypted value. Encrypt your secret using LibSodium. For more information, see
+         * "Encrypting secrets for the REST API." The authenticated user must have Codespaces access
+         * to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+         * `codespace` or `codespace:secrets` scope to use this endpoint.
          */
         suspend fun createOrUpdateSecretForAuthenticatedUser(
             secretName: String,
             keyId: String,
             encryptedValue: String? = null,
-            selectedRepositoryIds: List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
+            selectedRepositoryIds:
+                List<
+                    CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+                >? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyObject> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCreateOrUpdateSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                keyId,
-                encryptedValue,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCreateOrUpdateSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    keyId,
+                    encryptedValue,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a development environment secret from a user's codespaces using the secret name. Deleting the secret
-         * will remove access from all codespaces that were allowed to access the secret. The authenticated user must
-         * have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Deletes a development environment secret from a user's codespaces using the secret name.
+         * Deleting the secret will remove access from all codespaces that were allowed to access
+         * the secret. The authenticated user must have Codespaces access to use this endpoint.
+         * OAuth app tokens and personal access tokens (classic) need the `codespace` or
+         * `codespace:secrets` scope to use this endpoint.
          */
         suspend fun deleteSecretForAuthenticatedUser(
             secretName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * List the repositories that have been granted the ability to use a user's development environment secret. The
-         * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
-         * tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * List the repositories that have been granted the ability to use a user's development
+         * environment secret. The authenticated user must have Codespaces access to use this
+         * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+         * `codespace:secrets` scope to use this endpoint.
          */
         suspend fun listRepositoriesForSecretForAuthenticatedUser(
             secretName: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesListRepositoriesForSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesListRepositoriesForSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    options,
+                )
         }
 
         /**
-         * Select the repositories that will use a user's development environment secret. The authenticated user must
-         * have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-         * `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Select the repositories that will use a user's development environment secret. The
+         * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
+         * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use
+         * this endpoint.
          */
         suspend fun setRepositoriesForSecretForAuthenticatedUser(
             secretName: String,
             selectedRepositoryIds: List<Long>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesSetRepositoriesForSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                selectedRepositoryIds,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesSetRepositoriesForSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    selectedRepositoryIds,
+                    options,
+                )
         }
 
         /**
-         * Adds a repository to the selected repositories for an authenticated user's Codespaces secret. Use this
-         * operation to grant the secret access to a specific repository. The authenticated user must have Codespaces
-         * access, and OAuth app tokens and personal access tokens (classic) must include the `codespace` or
-         * `codespace:secrets` scope.
+         * Adds a repository to the selected repositories for an authenticated user's Codespaces
+         * secret. Use this operation to grant the secret access to a specific repository. The
+         * authenticated user must have Codespaces access, and OAuth app tokens and personal access
+         * tokens (classic) must include the `codespace` or `codespace:secrets` scope.
          *
-         * Adds a repository to the selected repositories for a user's development environment secret. The authenticated
-         * user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic)
-         * need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Adds a repository to the selected repositories for a user's development environment
+         * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` or
+         * `codespace:secrets` scope to use this endpoint.
          */
         suspend fun addRepositoryForSecretForAuthenticatedUser(
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesAddRepositoryForSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesAddRepositoryForSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Removes a repository from the selected repositories for an authenticated user's Codespaces secret. Use this
-         * operation to revoke the secret's access to a specific repository. The authenticated user must have Codespaces
-         * access, and OAuth app tokens and personal access tokens (classic) must include the `codespace` or
-         * `codespace:secrets` scope.
+         * Removes a repository from the selected repositories for an authenticated user's
+         * Codespaces secret. Use this operation to revoke the secret's access to a specific
+         * repository. The authenticated user must have Codespaces access, and OAuth app tokens and
+         * personal access tokens (classic) must include the `codespace` or `codespace:secrets`
+         * scope.
          *
-         * Removes a repository from the selected repositories for a user's development environment secret. The
-         * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
-         * tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+         * Removes a repository from the selected repositories for a user's development environment
+         * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth
+         * app tokens and personal access tokens (classic) need the `codespace` or
+         * `codespace:secrets` scope to use this endpoint.
          */
         suspend fun removeRepositoryForSecretForAuthenticatedUser(
             secretName: String,
             repositoryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesRemoveRepositoryForSecretForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                secretName,
-                repositoryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesRemoveRepositoryForSecretForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    secretName,
+                    repositoryId,
+                    options,
+                )
         }
 
         /**
-         * Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
-         * `codespace` scope to use this endpoint.
+         * Gets information about a user's codespace. OAuth app tokens and personal access tokens
+         * (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun getForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent
-         * folders can be modified using this endpoint. If you specify a new machine type it will be applied the next
-         * time your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace`
-         * scope to use this endpoint.
+         * Updates a codespace owned by the authenticated user. Currently only the codespace's
+         * machine type and recent folders can be modified using this endpoint. If you specify a new
+         * machine type it will be applied the next time your codespace is started. OAuth app tokens
+         * and personal access tokens (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun updateForAuthenticatedUser(
             codespaceName: String,
             machine: String? = null,
             displayName: String? = null,
             recentFolders: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesUpdateForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                machine,
-                displayName,
-                recentFolders,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesUpdateForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    machine,
+                    displayName,
+                    recentFolders,
+                    options,
+                )
         }
 
         /**
-         * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope
-         * to use this endpoint.
+         * Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need
+         * the `codespace` scope to use this endpoint.
          */
         suspend fun deleteForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesDeleteForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesDeleteForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
-         * monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
-         * previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace`
-         * scope to use this endpoint.
+         * Triggers an export of the specified codespace and returns a URL and ID where the status
+         * of the export can be monitored. If changes cannot be pushed to the codespace's
+         * repository, they will be pushed to a new or previously-existing fork instead. OAuth app
+         * tokens and personal access tokens (classic) need the `codespace` scope to use this
+         * endpoint.
          */
         suspend fun exportForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespaceExportDetails> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesExportForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesExportForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need
-         * the `codespace` scope to use this endpoint.
+         * Gets information about an export of a codespace. OAuth app tokens and personal access
+         * tokens (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun getExportDetailsForAuthenticatedUser(
             codespaceName: String,
             exportId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespaceExportDetails> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesGetExportDetailsForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                exportId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesGetExportDetailsForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    exportId,
+                    options,
+                )
         }
 
         /**
-         * List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens
-         * (classic) need the `codespace` scope to use this endpoint.
+         * List the machine types a codespace can transition to use. OAuth app tokens and personal
+         * access tokens (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun codespaceMachinesForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesCodespaceMachinesForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Codespaces.CodespacesCodespaceMachinesForAuthenticatedUserResponse
+        > {
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesCodespaceMachinesForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The
-         * codespace's token is granted write permissions to the repository, allowing the user to push their changes.
-         * This will fail for a codespace that is already published, meaning it has an associated repository. OAuth app
-         * tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+         * Publishes an unpublished codespace, creating a new repository and assigning it to the
+         * codespace. The codespace's token is granted write permissions to the repository, allowing
+         * the user to push their changes. This will fail for a codespace that is already published,
+         * meaning it has an associated repository. OAuth app tokens and personal access tokens
+         * (classic) need the `codespace` scope to use this endpoint.
          */
         suspend fun publishForAuthenticatedUser(
             codespaceName: String,
             name: String? = null,
             private: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodespaceWithFullRepository> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesPublishForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                name,
-                private,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesPublishForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    name,
+                    private,
+                    options,
+                )
         }
 
         /**
-         * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope
-         * to use this endpoint.
+         * Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+         * `codespace` scope to use this endpoint.
          */
         suspend fun startForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesStartForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesStartForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
 
         /**
-         * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-         * use this endpoint.
+         * Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+         * `codespace` scope to use this endpoint.
          */
         suspend fun stopForAuthenticatedUser(
             codespaceName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Codespace> {
-            return dev.octri.showcase.github.methods.Codespaces.codespacesStopForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                codespaceName,
-                options
-            )
+            return dev.octri.showcase.github.methods.Codespaces
+                .codespacesStopForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    codespaceName,
+                    options,
+                )
         }
-
     }
 }

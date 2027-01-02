@@ -13,48 +13,31 @@ import dev.octri.showcase.github.sdkNulls
 import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
-/**
- * Code quality finding
- */
+/** Code quality finding */
 data class CodeQualityFinding(
-    /**
-     * The finding number.
-     */
+    /** The finding number. */
     val number: Long,
-    /**
-     * State of the code quality finding.
-     */
+    /** State of the code quality finding. */
     val state: CodeQualityFindingStateEnum,
-    /**
-     * The REST API URL of the code quality finding resource.
-     */
+    /** The REST API URL of the code quality finding resource. */
     val url: String,
-    /**
-     * Code quality rule
-     */
+    /** Code quality rule */
     val rule: CodeQualityFindingRule,
-    /**
-     * Code quality file location
-     */
+    /** Code quality file location */
     val location: CodeQualityFindingLocation,
-    /**
-     * Code quality finding message
-     */
+    /** Code quality finding message */
     val message: CodeQualityFindingMessage,
-    /**
-     * The time the code quality finding was created.
-     */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null
+    /** The time the code quality finding was created. */
+    @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * State of the code quality finding.
- */
-class CodeQualityFindingStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualityFindingStateEnum && value == other.value
+/** State of the code quality finding. */
+class CodeQualityFindingStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualityFindingStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,88 +46,56 @@ class CodeQualityFindingStateEnum private constructor(
         @JvmField val DISMISSED = CodeQualityFindingStateEnum("dismissed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualityFindingStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualityFindingStateEnum(value)
     }
 }
 
-/**
- * Code quality file location
- */
+/** Code quality file location */
 data class CodeQualityFindingLocation(
-    /**
-     * The file path where the finding was detected.
-     */
+    /** The file path where the finding was detected. */
     val path: String,
-    /**
-     * The line number where the finding starts.
-     */
+    /** The line number where the finding starts. */
     @JsonProperty("start_line") val startLine: Long? = null,
-    /**
-     * The column number where the finding starts.
-     */
+    /** The column number where the finding starts. */
     @JsonProperty("start_column") val startColumn: Long? = null,
-    /**
-     * The line number where the finding ends.
-     */
+    /** The line number where the finding ends. */
     @JsonProperty("end_line") val endLine: Long? = null,
-    /**
-     * The column number where the finding ends.
-     */
-    @JsonProperty("end_column") val endColumn: Long? = null
+    /** The column number where the finding ends. */
+    @JsonProperty("end_column") val endColumn: Long? = null,
 ) : SdkResource()
 
-/**
- * Code quality finding message
- */
+/** Code quality finding message */
 data class CodeQualityFindingMessage(
-    /**
-     * The message text of the code quality finding.
-     */
+    /** The message text of the code quality finding. */
     val text: String,
-    /**
-     * The message text of the code quality finding in markdown format.
-     */
-    val markdown: String
+    /** The message text of the code quality finding in markdown format. */
+    val markdown: String,
 ) : SdkResource()
 
-/**
- * Code quality rule
- */
+/** Code quality rule */
 data class CodeQualityFindingRule(
-    /**
-     * A unique identifier for the rule used to detect the finding.
-     */
+    /** A unique identifier for the rule used to detect the finding. */
     val id: String,
-    /**
-     * The name of the rule used to detect the finding.
-     */
+    /** The name of the rule used to detect the finding. */
     val title: String,
-    /**
-     * A short description of the rule used to detect the finding.
-     */
+    /** A short description of the rule used to detect the finding. */
     val description: String,
-    /**
-     * The severity of the rule used to detect the finding.
-     */
+    /** The severity of the rule used to detect the finding. */
     val severity: CodeQualityFindingRuleSeverityEnum,
-    /**
-     * The category of the rule used to detect the finding.
-     */
+    /** The category of the rule used to detect the finding. */
     val category: CodeQualityFindingRuleCategoryEnum,
-    /**
-     * A detailed description of the rule used to detect the finding.
-     */
-    val help: String? = null
+    /** A detailed description of the rule used to detect the finding. */
+    val help: String? = null,
 ) : SdkResource()
 
-/**
- * The severity of the rule used to detect the finding.
- */
-class CodeQualityFindingRuleSeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualityFindingRuleSeverityEnum && value == other.value
+/** The severity of the rule used to detect the finding. */
+class CodeQualityFindingRuleSeverityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualityFindingRuleSeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,18 +106,18 @@ class CodeQualityFindingRuleSeverityEnum private constructor(
         @JvmField val NONE = CodeQualityFindingRuleSeverityEnum("none")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualityFindingRuleSeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualityFindingRuleSeverityEnum(value)
     }
 }
 
-/**
- * The category of the rule used to detect the finding.
- */
-class CodeQualityFindingRuleCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualityFindingRuleCategoryEnum && value == other.value
+/** The category of the rule used to detect the finding. */
+class CodeQualityFindingRuleCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualityFindingRuleCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,52 +127,37 @@ class CodeQualityFindingRuleCategoryEnum private constructor(
         @JvmField val RELIABILITY = CodeQualityFindingRuleCategoryEnum("reliability")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualityFindingRuleCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualityFindingRuleCategoryEnum(value)
     }
 }
 
-/**
- * Configuration for code quality setup.
- */
+/** Configuration for code quality setup. */
 data class CodeQualitySetup(
-    /**
-     * Code quality setup has been configured or not.
-     */
+    /** Code quality setup has been configured or not. */
     val state: CodeQualitySetupStateEnum? = null,
-    /**
-     * Languages to be analyzed.
-     */
+    /** Languages to be analyzed. */
     val languages: List<CodeQualitySetupLanguagesItemEnum>? = null,
-    /**
-     * Runner type to be used.
-     */
+    /** Runner type to be used. */
     @JsonProperty("runner_type") val runnerType: CodeQualitySetupRunnerTypeEnum? = null,
-    /**
-     * Runner label to be used if the runner type is labeled.
-     */
+    /** Runner label to be used if the runner type is labeled. */
     @JsonProperty("runner_label") val runnerLabel: String? = null,
-    /**
-     * Timestamp of latest configuration update.
-     */
+    /** Timestamp of latest configuration update. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The frequency of the periodic analysis.
-     */
+    /** The frequency of the periodic analysis. */
     val schedule: CodeQualitySetupScheduleEnum? = null,
-    /**
-     * The AI findings configuration for the repository.
-     */
-    @JsonProperty("ai_findings_option") val aiFindingsOption: CodeQualitySetupAiFindingsOptionEnum? = null
+    /** The AI findings configuration for the repository. */
+    @JsonProperty("ai_findings_option")
+    val aiFindingsOption: CodeQualitySetupAiFindingsOptionEnum? = null,
 ) : SdkResource()
 
-/**
- * Code quality setup has been configured or not.
- */
-class CodeQualitySetupStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupStateEnum && value == other.value
+/** Code quality setup has been configured or not. */
+class CodeQualitySetupStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,15 +166,17 @@ class CodeQualitySetupStateEnum private constructor(
         @JvmField val NOT_CONFIGURED = CodeQualitySetupStateEnum("not-configured")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupStateEnum(value)
     }
 }
 
-class CodeQualitySetupLanguagesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupLanguagesItemEnum && value == other.value
+class CodeQualitySetupLanguagesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupLanguagesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -246,24 +184,25 @@ class CodeQualitySetupLanguagesItemEnum private constructor(
         @JvmField val CSHARP = CodeQualitySetupLanguagesItemEnum("csharp")
         @JvmField val GO = CodeQualitySetupLanguagesItemEnum("go")
         @JvmField val JAVA_KOTLIN = CodeQualitySetupLanguagesItemEnum("java-kotlin")
-        @JvmField val JAVASCRIPT_TYPESCRIPT = CodeQualitySetupLanguagesItemEnum("javascript-typescript")
+        @JvmField
+        val JAVASCRIPT_TYPESCRIPT = CodeQualitySetupLanguagesItemEnum("javascript-typescript")
         @JvmField val PYTHON = CodeQualitySetupLanguagesItemEnum("python")
         @JvmField val RUBY = CodeQualitySetupLanguagesItemEnum("ruby")
         @JvmField val RUST = CodeQualitySetupLanguagesItemEnum("rust")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupLanguagesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupLanguagesItemEnum(value)
     }
 }
 
-/**
- * Runner type to be used.
- */
-class CodeQualitySetupRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupRunnerTypeEnum && value == other.value
+/** Runner type to be used. */
+class CodeQualitySetupRunnerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupRunnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -272,18 +211,18 @@ class CodeQualitySetupRunnerTypeEnum private constructor(
         @JvmField val LABELED = CodeQualitySetupRunnerTypeEnum("labeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupRunnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupRunnerTypeEnum(value)
     }
 }
 
-/**
- * The frequency of the periodic analysis.
- */
-class CodeQualitySetupScheduleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupScheduleEnum && value == other.value
+/** The frequency of the periodic analysis. */
+class CodeQualitySetupScheduleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupScheduleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -291,18 +230,18 @@ class CodeQualitySetupScheduleEnum private constructor(
         @JvmField val WEEKLY = CodeQualitySetupScheduleEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupScheduleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupScheduleEnum(value)
     }
 }
 
-/**
- * The AI findings configuration for the repository.
- */
-class CodeQualitySetupAiFindingsOptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupAiFindingsOptionEnum && value == other.value
+/** The AI findings configuration for the repository. */
+class CodeQualitySetupAiFindingsOptionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupAiFindingsOptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -311,50 +250,40 @@ class CodeQualitySetupAiFindingsOptionEnum private constructor(
         @JvmField val ON_PUSH = CodeQualitySetupAiFindingsOptionEnum("on_push")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupAiFindingsOptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupAiFindingsOptionEnum(value)
     }
 }
 
-/**
- * Configuration for code quality setup.
- */
+/** Configuration for code quality setup. */
 data class CodeQualitySetupUpdate(
-    /**
-     * The desired state of code quality setup.
-     */
+    /** The desired state of code quality setup. */
     val state: CodeQualitySetupUpdateStateEnum? = null,
-    /**
-     * Runner type to be used.
-     */
+    /** Runner type to be used. */
     @JsonProperty("runner_type") val runnerType: CodeQualitySetupUpdateRunnerTypeEnum? = null,
-    /**
-     * Runner label to be used if the runner type is labeled.
-     */
+    /** Runner label to be used if the runner type is labeled. */
     @JsonProperty("runner_label") val runnerLabel: String? = null,
-    /**
-     * Languages to be analyzed.
-     */
+    /** Languages to be analyzed. */
     val languages: List<CodeQualitySetupUpdateLanguagesItemEnum>? = null,
+    /** Whether AI findings run for Code Quality on this repository. */
+    @JsonProperty("ai_findings_option")
+    val aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
     /**
-     * Whether AI findings run for Code Quality on this repository.
+     * The fields to send as null, such as `CodeQualitySetupUpdate::runnerLabel`. Any other null is
+     * left out.
      */
-    @JsonProperty("ai_findings_option") val aiFindingsOption: CodeQualitySetupUpdateAiFindingsOptionEnum? = null,
-    /** The fields to send as null, such as `CodeQualitySetupUpdate::runnerLabel`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CodeQualitySetupUpdate, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CodeQualitySetupUpdate, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The desired state of code quality setup.
- */
-class CodeQualitySetupUpdateStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupUpdateStateEnum && value == other.value
+/** The desired state of code quality setup. */
+class CodeQualitySetupUpdateStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupUpdateStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -363,18 +292,18 @@ class CodeQualitySetupUpdateStateEnum private constructor(
         @JvmField val NOT_CONFIGURED = CodeQualitySetupUpdateStateEnum("not-configured")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupUpdateStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupUpdateStateEnum(value)
     }
 }
 
-/**
- * Runner type to be used.
- */
-class CodeQualitySetupUpdateRunnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupUpdateRunnerTypeEnum && value == other.value
+/** Runner type to be used. */
+class CodeQualitySetupUpdateRunnerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupUpdateRunnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -383,15 +312,18 @@ class CodeQualitySetupUpdateRunnerTypeEnum private constructor(
         @JvmField val LABELED = CodeQualitySetupUpdateRunnerTypeEnum("labeled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupUpdateRunnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupUpdateRunnerTypeEnum(value)
     }
 }
 
-class CodeQualitySetupUpdateLanguagesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeQualitySetupUpdateLanguagesItemEnum && value == other.value
+class CodeQualitySetupUpdateLanguagesItemEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeQualitySetupUpdateLanguagesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -399,24 +331,25 @@ class CodeQualitySetupUpdateLanguagesItemEnum private constructor(
         @JvmField val CSHARP = CodeQualitySetupUpdateLanguagesItemEnum("csharp")
         @JvmField val GO = CodeQualitySetupUpdateLanguagesItemEnum("go")
         @JvmField val JAVA_KOTLIN = CodeQualitySetupUpdateLanguagesItemEnum("java-kotlin")
-        @JvmField val JAVASCRIPT_TYPESCRIPT = CodeQualitySetupUpdateLanguagesItemEnum("javascript-typescript")
+        @JvmField
+        val JAVASCRIPT_TYPESCRIPT = CodeQualitySetupUpdateLanguagesItemEnum("javascript-typescript")
         @JvmField val PYTHON = CodeQualitySetupUpdateLanguagesItemEnum("python")
         @JvmField val RUBY = CodeQualitySetupUpdateLanguagesItemEnum("ruby")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupUpdateLanguagesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupUpdateLanguagesItemEnum(value)
     }
 }
 
-/**
- * Whether AI findings run for Code Quality on this repository.
- */
-class CodeQualitySetupUpdateAiFindingsOptionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether AI findings run for Code Quality on this repository. */
+class CodeQualitySetupUpdateAiFindingsOptionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeQualitySetupUpdateAiFindingsOptionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -425,21 +358,18 @@ class CodeQualitySetupUpdateAiFindingsOptionEnum private constructor(
         @JvmField val ON_PUSH = CodeQualitySetupUpdateAiFindingsOptionEnum("on_push")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeQualitySetupUpdateAiFindingsOptionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeQualitySetupUpdateAiFindingsOptionEnum(value)
     }
 }
 
 /**
- * You can use `run_url` to track the status of the run. This includes a property status and conclusion. You should not
- * rely on this always being an actions workflow run object.
+ * You can use `run_url` to track the status of the run. This includes a property status and
+ * conclusion. You should not rely on this always being an actions workflow run object.
  */
 data class CodeQualitySetupUpdateResponse(
-    /**
-     * ID of the corresponding run.
-     */
+    /** ID of the corresponding run. */
     @JsonProperty("run_id") val runId: Long? = null,
-    /**
-     * URL of the corresponding run.
-     */
-    @JsonProperty("run_url") val runUrl: String? = null
+    /** URL of the corresponding run. */
+    @JsonProperty("run_url") val runUrl: String? = null,
 ) : SdkResource()

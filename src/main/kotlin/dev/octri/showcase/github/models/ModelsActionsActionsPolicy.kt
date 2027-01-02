@@ -20,77 +20,60 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class ActionsPolicyLinksSelf(
-    /**
-     * The URL of the policy
-     */
+    /** The URL of the policy */
     val href: String? = null
 ) : SdkResource()
 
 data class ActionsPolicyLinksHtml(
-    /**
-     * The html URL of the policy
-     */
+    /** The html URL of the policy */
     val href: String? = null
 ) : SdkResource()
 
 data class ActionsPolicyLinks(
     val self: ActionsPolicyLinksSelf? = null,
-    val html: ActionsPolicyLinksHtml? = null
+    val html: ActionsPolicyLinksHtml? = null,
 ) : SdkResource()
 
-/**
- * An Actions policy defines rules for workflow execution protection.
- */
+/** An Actions policy defines rules for workflow execution protection. */
 data class ActionsPolicy(
-    /**
-     * The ID of the policy
-     */
+    /** The ID of the policy */
     val id: Long,
-    /**
-     * The name of the policy
-     */
+    /** The name of the policy */
     val name: String,
-    /**
-     * The target of the policy
-     */
+    /** The target of the policy */
     val target: ActionsPolicyTargetEnum,
-    /**
-     * The type of the source of the policy
-     */
+    /** The type of the source of the policy */
     @JsonProperty("source_type") val sourceType: ActionsPolicySourceTypeEnum,
-    /**
-     * The name of the source
-     */
+    /** The name of the source */
     val source: String,
     /**
-     * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
-     * view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing
+     * them. Admins can view insights on the Rule Insights page (`evaluate` is only available with
+     * GitHub Enterprise).
      */
     val enforcement: RepositoryRuleEnforcement,
     /**
-     * When workflow path targeting is available, detailed responses represent an omitted stored workflow condition as
-     * `workflow_path` with `include` set to `["~ALL"]` and `exclude` set to `[]`. When workflow path targeting is
-     * unavailable, an omitted stored condition remains omitted.
+     * When workflow path targeting is available, detailed responses represent an omitted stored
+     * workflow condition as `workflow_path` with `include` set to `["~ALL"]` and `exclude` set to
+     * `[]`. When workflow path targeting is unavailable, an omitted stored condition remains
+     * omitted.
      */
     val conditions: ActionsPolicyConditions? = null,
-    /**
-     * An array of rules within the policy
-     */
+    /** An array of rules within the policy */
     val rules: List<ActionsRule>? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     @JsonProperty("_links") val links: ActionsPolicyLinks? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The target of the policy
- */
-class ActionsPolicyTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsPolicyTargetEnum && value == other.value
+/** The target of the policy */
+class ActionsPolicyTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsPolicyTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,18 +81,18 @@ class ActionsPolicyTargetEnum private constructor(
         @JvmField val ACTIONS = ActionsPolicyTargetEnum("actions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsPolicyTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsPolicyTargetEnum(value)
     }
 }
 
-/**
- * The type of the source of the policy
- */
-class ActionsPolicySourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsPolicySourceTypeEnum && value == other.value
+/** The type of the source of the policy */
+class ActionsPolicySourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsPolicySourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,19 +102,22 @@ class ActionsPolicySourceTypeEnum private constructor(
         @JvmField val ENTERPRISE = ActionsPolicySourceTypeEnum("Enterprise")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsPolicySourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsPolicySourceTypeEnum(value)
     }
 }
 
 /**
- * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view
- * insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+ * The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing
+ * them. Admins can view insights on the Rule Insights page (`evaluate` is only available with
+ * GitHub Enterprise).
  */
-class RepositoryRuleEnforcement private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RepositoryRuleEnforcement && value == other.value
+class RepositoryRuleEnforcement private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RepositoryRuleEnforcement && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,14 +127,15 @@ class RepositoryRuleEnforcement private constructor(
         @JvmField val EVALUATE = RepositoryRuleEnforcement("evaluate")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RepositoryRuleEnforcement(value)
+        @JvmStatic
+        fun fromValue(value: String) = RepositoryRuleEnforcement(value)
     }
 }
 
 /**
- * When workflow path targeting is available, detailed responses represent an omitted stored workflow condition as
- * `workflow_path` with `include` set to `["~ALL"]` and `exclude` set to `[]`. When workflow path targeting is
- * unavailable, an omitted stored condition remains omitted.
+ * When workflow path targeting is available, detailed responses represent an omitted stored
+ * workflow condition as `workflow_path` with `include` set to `["~ALL"]` and `exclude` set to `[]`.
+ * When workflow path targeting is unavailable, an omitted stored condition remains omitted.
  */
 @JsonDeserialize(using = ActionsPolicyConditions.Deserializer::class)
 sealed interface ActionsPolicyConditions {
@@ -160,75 +147,100 @@ sealed interface ActionsPolicyConditions {
         ): ActionsPolicyConditions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ActionsPolicyConditions>> = listOf(
-                ActionsPolicyRepoConditions::class.java,
-                ActionsPolicyOrgConditions::class.java,
-                ActionsPolicyEnterpriseConditions::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ActionsPolicyConditions>> =
+                listOf(
+                    ActionsPolicyRepoConditions::class.java,
+                    ActionsPolicyOrgConditions::class.java,
+                    ActionsPolicyEnterpriseConditions::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActionsPolicyConditions::class.java,
-                    "no ActionsPolicyConditions branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActionsPolicyConditions::class.java,
+                        "no ActionsPolicyConditions branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName(
     @JsonProperty("organization_name")
     val organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName,
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty(
     @JsonProperty("organization_name")
     val organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName,
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName(
-    @JsonProperty("organization_id") val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("organization_id")
+    val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty(
-    @JsonProperty("organization_id") val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
+    @JsonProperty("organization_id")
+    val organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName(
     @JsonProperty("organization_property")
-    val organizationProperty: EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    val organizationProperty:
+        EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty(
     @JsonProperty("organization_property")
-    val organizationProperty: EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
+    val organizationProperty:
+        EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyEnterpriseConditions
 
 /**
- * Conditions for an enterprise Actions policy. The conditions object supports one organization target
- * (`organization_name`, `organization_id`, or `organization_property`) combined with one repository target
- * (`repository_name` or `repository_property`), and may also contain `workflow_path`.
+ * Conditions for an enterprise Actions policy. The conditions object supports one organization
+ * target (`organization_name`, `organization_id`, or `organization_property`) combined with one
+ * repository target (`repository_name` or `repository_property`), and may also contain
+ * `workflow_path`.
  */
 @JsonDeserialize(using = ActionsPolicyEnterpriseConditions.Deserializer::class)
 sealed interface ActionsPolicyEnterpriseConditions : ActionsPolicyConditions {
@@ -240,78 +252,97 @@ sealed interface ActionsPolicyEnterpriseConditions : ActionsPolicyConditions {
         ): ActionsPolicyEnterpriseConditions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ActionsPolicyEnterpriseConditions>> = listOf(
-                ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName::class.java,
-                ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty::class.java,
-                ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName::class.java,
-                ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty::class.java,
-                ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName::class.java,
-                ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ActionsPolicyEnterpriseConditions>> =
+                listOf(
+                    ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName::class.java,
+                    ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty::class
+                        .java,
+                    ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName::class.java,
+                    ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty::class
+                        .java,
+                    ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName::class
+                        .java,
+                    ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty::class
+                        .java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActionsPolicyEnterpriseConditions::class.java,
-                    "no ActionsPolicyEnterpriseConditions branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActionsPolicyEnterpriseConditions::class.java,
+                        "no ActionsPolicyEnterpriseConditions branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyOrgConditionsWithRepositoryName(
-    @JsonProperty("repository_name") val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("repository_name")
+    val repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyOrgConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyOrgConditionsWithRepositoryId(
-    @JsonProperty("repository_id") val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("repository_id")
+    val repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyOrgConditions
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyOrgConditionsWithRepositoryProperty(
     @JsonProperty("repository_property")
     val repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null,
 ) : SdkResource(), ActionsPolicyOrgConditions
 
 /**
- * Conditions for an organization Actions policy. The conditions object should contain one of `repository_name`,
- * `repository_id`, or `repository_property`, and may also contain `workflow_path`.
+ * Conditions for an organization Actions policy. The conditions object should contain one of
+ * `repository_name`, `repository_id`, or `repository_property`, and may also contain
+ * `workflow_path`.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ActionsPolicyOrgConditionsWithRepositoryName::class),
     JsonSubTypes.Type(value = ActionsPolicyOrgConditionsWithRepositoryId::class),
-    JsonSubTypes.Type(value = ActionsPolicyOrgConditionsWithRepositoryProperty::class)
+    JsonSubTypes.Type(value = ActionsPolicyOrgConditionsWithRepositoryProperty::class),
 )
 sealed interface ActionsPolicyOrgConditions : ActionsPolicyConditions
 
 data class ActionsPolicyRepoConditionsObjectWorkflowPath(
     /**
-     * Array of workflow file paths or glob patterns to include. An empty array includes all workflows not matched by an
-     * excluded pattern. Use `~ALL` by itself to include all workflows. `~ALL` cannot be combined with other included
-     * patterns.
+     * Array of workflow file paths or glob patterns to include. An empty array includes all
+     * workflows not matched by an excluded pattern. Use `~ALL` by itself to include all workflows.
+     * `~ALL` cannot be combined with other included patterns.
      */
     val include: List<String>,
     /**
-     * Array of workflow file paths or glob patterns to exclude. The condition will not pass if any of these patterns
-     * match. `~ALL` is not allowed in this array.
+     * Array of workflow file paths or glob patterns to exclude. The condition will not pass if any
+     * of these patterns match. `~ALL` is not allowed in this array.
      */
-    val exclude: List<String>
+    val exclude: List<String>,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsPolicyRepoConditionsObject(
     @JsonProperty("workflow_path") val workflowPath: ActionsPolicyRepoConditionsObjectWorkflowPath
 ) : SdkResource(), ActionsPolicyRepoConditions
 
 /**
- * Conditions for a repository Actions policy. The object may be empty to preserve or use the default workflow
- * targeting, or contain only `workflow_path`.
+ * Conditions for a repository Actions policy. The object may be empty to preserve or use the
+ * default workflow targeting, or contain only `workflow_path`.
  */
 @JsonDeserialize(using = ActionsPolicyRepoConditions.Deserializer::class)
 sealed interface ActionsPolicyRepoConditions : ActionsPolicyConditions {
@@ -323,9 +354,8 @@ sealed interface ActionsPolicyRepoConditions : ActionsPolicyConditions {
         ): ActionsPolicyRepoConditions {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ActionsPolicyRepoConditions>> = listOf(
-                ActionsPolicyRepoConditionsObject::class.java
-            )
+            val objectTypes: List<Class<out ActionsPolicyRepoConditions>> =
+                listOf(ActionsPolicyRepoConditionsObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -334,16 +364,22 @@ sealed interface ActionsPolicyRepoConditions : ActionsPolicyConditions {
                 }
             }
             return when {
-                node.isObject -> MapValue(mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ActionsPolicyRepoConditions::class.java,
-                    "no ActionsPolicyRepoConditions branch accepts this payload")
+                node.isObject ->
+                    MapValue(
+                        mapper.convertValue(node, object : TypeReference<Map<String, Any>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ActionsPolicyRepoConditions::class.java,
+                        "no ActionsPolicyRepoConditions branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class MapValue(@get:JsonValue val value: Map<String, Any>) : ActionsPolicyRepoConditions
 
     companion object {
@@ -353,24 +389,26 @@ sealed interface ActionsPolicyRepoConditions : ActionsPolicyConditions {
 
 data class ActionsPolicyWorkflowPathConditionWorkflowPath(
     /**
-     * Array of workflow file paths or glob patterns to include. An empty array includes all workflows not matched by an
-     * excluded pattern. Use `~ALL` by itself to include all workflows. `~ALL` cannot be combined with other included
-     * patterns.
+     * Array of workflow file paths or glob patterns to include. An empty array includes all
+     * workflows not matched by an excluded pattern. Use `~ALL` by itself to include all workflows.
+     * `~ALL` cannot be combined with other included patterns.
      */
     val include: List<String>,
     /**
-     * Array of workflow file paths or glob patterns to exclude. The condition will not pass if any of these patterns
-     * match. `~ALL` is not allowed in this array.
+     * Array of workflow file paths or glob patterns to exclude. The condition will not pass if any
+     * of these patterns match. `~ALL` is not allowed in this array.
      */
-    val exclude: List<String>
+    val exclude: List<String>,
 ) : SdkResource()
 
 /**
- * Parameters for an Actions policy workflow path condition. Omitting `workflow_path` when creating a policy targets all
- * workflows without storing an explicit condition. Omitting it when updating a policy preserves the existing workflow
- * targeting. For new or changed workflow conditions, the API requires at least one included or excluded pattern. This
- * is validated server-side rather than by this schema, which can also describe existing stored conditions.
+ * Parameters for an Actions policy workflow path condition. Omitting `workflow_path` when creating
+ * a policy targets all workflows without storing an explicit condition. Omitting it when updating a
+ * policy preserves the existing workflow targeting. For new or changed workflow conditions, the API
+ * requires at least one included or excluded pattern. This is validated server-side rather than by
+ * this schema, which can also describe existing stored conditions.
  */
 data class ActionsPolicyWorkflowPathCondition(
-    @JsonProperty("workflow_path") val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
+    @JsonProperty("workflow_path")
+    val workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = null
 ) : SdkResource()

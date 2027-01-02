@@ -23,31 +23,30 @@ import kotlinx.coroutines.flow.Flow
 
 internal object PullsListOperation {
     /**
-     * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-     * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
-     * and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
-     * information, see "Media types." -…
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. This endpoint supports the following custom media types. For more information,
+     * see "Media types." -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state Either `open`, `closed`, or `all` to filter by state.
-     * @param head Filter pulls by head user or head organization and branch name in
-     *   the format of `user:ref-name` or `organization:ref-name`. For example:
-     *   `github:new-script-format` or `octocat:test-branch`.
+     * @param head Filter pulls by head user or head organization and branch name in the format of
+     *   `user:ref-name` or `organization:ref-name`. For example: `github:new-script-format` or
+     *   `octocat:test-branch`.
      * @param base Filter pulls by base branch name. Example: `gh-pages`.
-     * @param sort What to sort results by. `popularity` will sort by the number of
-     *   comments. `long-running` will sort by date created and will limit the results
-     *   to pull requests that have been open for more than a month and have had
-     *   activity within the past month.
-     * @param direction The direction of the sort. Default: `desc` when sort is
-     *   `created` or sort is not specified, otherwise `asc`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param sort What to sort results by. `popularity` will sort by the number of comments.
+     *   `long-running` will sort by date created and will limit the results to pull requests that
+     *   have been open for more than a month and have had activity within the past month.
+     * @param direction The direction of the sort. Default: `desc` when sort is `created` or sort is
+     *   not specified, otherwise `asc`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun pullsList(
         clientConfig: ClientConfig,
@@ -60,24 +59,28 @@ internal object PullsListOperation {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestSimple> {
         return pullsListWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            head,
-            base,
-            sort,
-            direction,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                head,
+                base,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [pullsList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsListWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -89,7 +92,7 @@ internal object PullsListOperation {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PullRequestSimple>> {
         return SdkClient.request<List<PullRequestSimple>>(
             SdkClient.RequestSpec(
@@ -97,48 +100,48 @@ internal object PullsListOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "head" to SdkClient.queryValue(head),
-                    "base" to SdkClient.queryValue(base),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "head" to SdkClient.queryValue(head),
+                        "base" to SdkClient.queryValue(base),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "pullsList",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
-     * GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
-     * and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
-     * products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
-     * information, see "Media types." -…
+     * Lists pull requests in a specified repository. Draft pull requests are available in public
+     * repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy
+     * per-repository billing plans, and in public and private repositories with GitHub Team and
+     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help
+     * documentation. This endpoint supports the following custom media types. For more information,
+     * see "Media types." -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state Either `open`, `closed`, or `all` to filter by state.
-     * @param head Filter pulls by head user or head organization and branch name in
-     *   the format of `user:ref-name` or `organization:ref-name`. For example:
-     *   `github:new-script-format` or `octocat:test-branch`.
+     * @param head Filter pulls by head user or head organization and branch name in the format of
+     *   `user:ref-name` or `organization:ref-name`. For example: `github:new-script-format` or
+     *   `octocat:test-branch`.
      * @param base Filter pulls by base branch name. Example: `gh-pages`.
-     * @param sort What to sort results by. `popularity` will sort by the number of
-     *   comments. `long-running` will sort by date created and will limit the results
-     *   to pull requests that have been open for more than a month and have had
-     *   activity within the past month.
-     * @param direction The direction of the sort. Default: `desc` when sort is
-     *   `created` or sort is not specified, otherwise `asc`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param sort What to sort results by. `popularity` will sort by the number of comments.
+     *   `long-running` will sort by date created and will limit the results to pull requests that
+     *   have been open for more than a month and have had activity within the past month.
+     * @param direction The direction of the sort. Default: `desc` when sort is `created` or sort is
+     *   not specified, otherwise `asc`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun pullsListPaginated(
         clientConfig: ClientConfig,
@@ -151,9 +154,23 @@ internal object PullsListOperation {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestSimple> =
-        sdkItems(pullsListPages(clientConfig, owner, repo, state, head, base, sort, direction, perPage, page, options))
+        sdkItems(
+            pullsListPages(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                head,
+                base,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [pullsListPaginated], each with the answer it came in. */
     fun pullsListPages(
@@ -167,48 +184,59 @@ internal object PullsListOperation {
         direction: PullsListDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<PullRequestSimple>, PullRequestSimple>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = pullsList(clientConfig, owner, repo, state, head, base, sort, direction, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<PullRequestSimple>, PullRequestSimple>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                pullsList(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    head,
+                    base,
+                    sort,
+                    direction,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object PullsCreateOperation {
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To open or
-     * update a pull request in a public repository, you must have write access to the head or the source branch. For
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. To open or update a pull request in a public
+     * repository, you must have write access to the head or the source branch. For
      * organization-owned repositories,…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param head The name of the branch where your changes are implemented. For
-     *   cross-repository pull requests in the same network, namespace `head` with a
-     *   user like this: `username:branch`.
-     * @param base The name of the branch you want the changes pulled into. This
-     *   should be an existing branch on the current repository. You cannot submit a
-     *   pull request to one repository that requests a merge to a base of another
-     *   repository.
-     * @param title The title of the new pull request. Required unless `issue` is
-     *   specified.
-     * @param headRepo The name of the repository where the changes in the pull
-     *   request were made. This field is required for cross-repository pull requests
-     *   if both repositories are owned by the same organization.
+     * @param head The name of the branch where your changes are implemented. For cross-repository
+     *   pull requests in the same network, namespace `head` with a user like this:
+     *   `username:branch`.
+     * @param base The name of the branch you want the changes pulled into. This should be an
+     *   existing branch on the current repository. You cannot submit a pull request to one
+     *   repository that requests a merge to a base of another repository.
+     * @param title The title of the new pull request. Required unless `issue` is specified.
+     * @param headRepo The name of the repository where the changes in the pull request were made.
+     *   This field is required for cross-repository pull requests if both repositories are owned by
+     *   the same organization.
      * @param body The contents of the pull request.
-     * @param maintainerCanModify Indicates whether maintainers can modify the pull
-     *   request.
-     * @param draft Indicates whether the pull request is a draft. See "Draft Pull
-     *   Requests" in the GitHub Help documentation to learn more.
-     * @param issue An issue in the repository to convert to a pull request. The
-     *   issue title, body, and comments will become the title, body, and comments on
-     *   the new pull request. Required unless `title` is specified.
+     * @param maintainerCanModify Indicates whether maintainers can modify the pull request.
+     * @param draft Indicates whether the pull request is a draft. See "Draft Pull Requests" in the
+     *   GitHub Help documentation to learn more.
+     * @param issue An issue in the repository to convert to a pull request. The issue title, body,
+     *   and comments will become the title, body, and comments on the new pull request. Required
+     *   unless `title` is specified.
      */
     suspend fun pullsCreate(
         clientConfig: ClientConfig,
@@ -222,25 +250,29 @@ internal object PullsCreateOperation {
         maintainerCanModify: Boolean? = null,
         draft: Boolean? = null,
         issue: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest {
         return pullsCreateWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            head,
-            base,
-            title,
-            headRepo,
-            body,
-            maintainerCanModify,
-            draft,
-            issue,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                head,
+                base,
+                title,
+                headRepo,
+                body,
+                maintainerCanModify,
+                draft,
+                issue,
+                options,
+            )
+            .data
     }
 
-    /** [pullsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsCreate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsCreateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -253,7 +285,7 @@ internal object PullsCreateOperation {
         maintainerCanModify: Boolean? = null,
         draft: Boolean? = null,
         issue: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> {
         return SdkClient.request<PullRequest>(
             SdkClient.RequestSpec(
@@ -261,19 +293,21 @@ internal object PullsCreateOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "head" to head,
-                    "base" to base,
-                    "title" to SdkClient.omitIfNull(title),
-                    "head_repo" to SdkClient.omitIfNull(headRepo),
-                    "body" to SdkClient.omitIfNull(body),
-                    "maintainer_can_modify" to
-                            SdkClient.omitIfNull(maintainerCanModify),
-                            "draft" to SdkClient.omitIfNull(draft),
-                            "issue" to SdkClient.omitIfNull(issue)),
+                body =
+                    SdkClient.bodyMap(
+                        "head" to head,
+                        "base" to base,
+                        "title" to SdkClient.omitIfNull(title),
+                        "head_repo" to SdkClient.omitIfNull(headRepo),
+                        "body" to SdkClient.omitIfNull(body),
+                        "maintainer_can_modify" to SdkClient.omitIfNull(maintainerCanModify),
+                        "draft" to SdkClient.omitIfNull(draft),
+                        "issue" to SdkClient.omitIfNull(issue),
+                    ),
                 operationId = "pullsCreate",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -281,16 +315,16 @@ internal object PullsCreateOperation {
 
 internal object PullsGetOperation {
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. Lists
-     * details of a pull request by providing its number. When you get, create, or edit a pull request, GitHub creates a
-     * merge commit to test whether the…
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. Lists details of a pull request by providing its
+     * number. When you get, create, or edit a pull request, GitHub creates a merge commit to test
+     * whether the…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      */
     suspend fun pullsGet(
@@ -298,18 +332,21 @@ internal object PullsGetOperation {
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest {
         return pullsGetWithRawResponse(clientConfig, owner, repo, pullNumber, options).data
     }
 
-    /** [pullsGet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsGet], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> {
         return SdkClient.request<PullRequest>(
             SdkClient.RequestSpec(
@@ -320,13 +357,14 @@ internal object PullsGetOperation {
                 config = clientConfig,
                 operationId = "pullsGet",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "406" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "406" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
@@ -334,25 +372,24 @@ internal object PullsGetOperation {
 
 internal object PullsUpdateOperation {
     /**
-     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
-     * GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
-     * GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. To open or
-     * update a pull request in a public repository, you must have write access to the head or the source branch. For
+     * Draft pull requests are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private
+     * repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+     * products in the GitHub Help documentation. To open or update a pull request in a public
+     * repository, you must have write access to the head or the source branch. For
      * organization-owned repositories,…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param title The title of the pull request.
      * @param body The contents of the pull request.
      * @param state State of this Pull Request. Either `open` or `closed`.
-     * @param base The name of the branch you want your changes pulled into. This
-     *   should be an existing branch on the current repository. You cannot update the
-     *   base branch on a pull request to point to another repository.
-     * @param maintainerCanModify Indicates whether maintainers can modify the pull
-     *   request.
+     * @param base The name of the branch you want your changes pulled into. This should be an
+     *   existing branch on the current repository. You cannot update the base branch on a pull
+     *   request to point to another repository.
+     * @param maintainerCanModify Indicates whether maintainers can modify the pull request.
      */
     suspend fun pullsUpdate(
         clientConfig: ClientConfig,
@@ -364,23 +401,27 @@ internal object PullsUpdateOperation {
         state: PullsUpdateStateEnum? = null,
         base: String? = null,
         maintainerCanModify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequest {
         return pullsUpdateWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            title,
-            body,
-            state,
-            base,
-            maintainerCanModify,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                title,
+                body,
+                state,
+                base,
+                maintainerCanModify,
+                options,
+            )
+            .data
     }
 
-    /** [pullsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsUpdate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsUpdateWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -391,7 +432,7 @@ internal object PullsUpdateOperation {
         state: PullsUpdateStateEnum? = null,
         base: String? = null,
         maintainerCanModify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequest> {
         return SdkClient.request<PullRequest>(
             SdkClient.RequestSpec(
@@ -400,16 +441,18 @@ internal object PullsUpdateOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "body" to SdkClient.omitIfNull(body),
-                    "state" to SdkClient.omitIfNull(state),
-                    "base" to SdkClient.omitIfNull(base),
-                    "maintainer_can_modify" to
-                            SdkClient.omitIfNull(maintainerCanModify)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "body" to SdkClient.omitIfNull(body),
+                        "state" to SdkClient.omitIfNull(state),
+                        "base" to SdkClient.omitIfNull(base),
+                        "maintainer_can_modify" to SdkClient.omitIfNull(maintainerCanModify),
+                    ),
                 operationId = "pullsUpdate",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("403" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }

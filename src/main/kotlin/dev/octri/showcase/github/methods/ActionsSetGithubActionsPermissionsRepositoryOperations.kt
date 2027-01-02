@@ -25,19 +25,17 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object ActionsSetGithubActionsPermissionsRepositoryOperation {
     /**
-     * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions and reusable workflows
-     * in the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions
+     * and reusable workflows in the repository. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param enabled Whether GitHub Actions is enabled on the repository.
-     * @param allowedActions The permissions policy that controls the actions and
-     *   reusable workflows that are allowed to run.
-     * @param shaPinningRequired Whether actions must be pinned to a full-length
-     *   commit SHA.
+     * @param allowedActions The permissions policy that controls the actions and reusable workflows
+     *   that are allowed to run.
+     * @param shaPinningRequired Whether actions must be pinned to a full-length commit SHA.
      */
     suspend fun actionsSetGithubActionsPermissionsRepository(
         clientConfig: ClientConfig,
@@ -46,22 +44,23 @@ internal object ActionsSetGithubActionsPermissionsRepositoryOperation {
         enabled: ActionsEnabled,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetGithubActionsPermissionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            enabled,
-            allowedActions,
-            shaPinningRequired,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                enabled,
+                allowedActions,
+                shaPinningRequired,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetGithubActionsPermissionsRepository], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetGithubActionsPermissionsRepository], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsSetGithubActionsPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -70,7 +69,7 @@ internal object ActionsSetGithubActionsPermissionsRepositoryOperation {
         enabled: ActionsEnabled,
         allowedActions: AllowedActions? = null,
         shaPinningRequired: ShaPinningRequired? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -78,14 +77,15 @@ internal object ActionsSetGithubActionsPermissionsRepositoryOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled" to enabled,
-                    "allowed_actions" to SdkClient.omitIfNull(allowedActions),
-                    "sha_pinning_required" to
-                            SdkClient.omitIfNull(shaPinningRequired)),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to enabled,
+                        "allowed_actions" to SdkClient.omitIfNull(allowedActions),
+                        "sha_pinning_required" to SdkClient.omitIfNull(shaPinningRequired),
+                    ),
                 operationId = "actionsSetGithubActionsPermissionsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -93,34 +93,39 @@ internal object ActionsSetGithubActionsPermissionsRepositoryOperation {
 
 internal object ActionsGetWorkflowAccessToRepositoryOperation {
     /**
-     * Gets the level of access that workflows outside of the repository have to actions and reusable workflows in the
-     * repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
-     * components in a private repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Gets the level of access that workflows outside of the repository have to actions and
+     * reusable workflows in the repository. This endpoint only applies to private repositories. For
+     * more information, see "Allowing access to components in a private repository." OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetWorkflowAccessToRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsWorkflowAccessToRepository {
-        return actionsGetWorkflowAccessToRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsGetWorkflowAccessToRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetWorkflowAccessToRepository], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGetWorkflowAccessToRepository], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetWorkflowAccessToRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsWorkflowAccessToRepository> {
         return SdkClient.request<ActionsWorkflowAccessToRepository>(
             SdkClient.RequestSpec(
@@ -129,7 +134,7 @@ internal object ActionsGetWorkflowAccessToRepositoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions/access",
                 config = clientConfig,
                 operationId = "actionsGetWorkflowAccessToRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -137,41 +142,47 @@ internal object ActionsGetWorkflowAccessToRepositoryOperation {
 
 internal object ActionsSetWorkflowAccessToRepositoryOperation {
     /**
-     * Sets the level of access that workflows outside of the repository have to actions and reusable workflows in the
-     * repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
-     * components in a private repository". OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Sets the level of access that workflows outside of the repository have to actions and
+     * reusable workflows in the repository. This endpoint only applies to private repositories. For
+     * more information, see "Allowing access to components in a private repository". OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param accessLevel Defines the level of access that workflows outside of the
-     *   repository have to actions and reusable workflows within the repository.
-     *   `none` means the access is only possible from workflows in this repository.
-     *   `user` level access allows sharing across user owned private repositories
-     *   only. `organization` level access allows sharing across the organization.
+     * @param accessLevel Defines the level of access that workflows outside of the repository have
+     *   to actions and reusable workflows within the repository. `none` means the access is only
+     *   possible from workflows in this repository. `user` level access allows sharing across user
+     *   owned private repositories only. `organization` level access allows sharing across the
+     *   organization.
      */
     suspend fun actionsSetWorkflowAccessToRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         accessLevel: ActionsWorkflowAccessToRepositoryAccessLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsSetWorkflowAccessToRepositoryWithRawResponse(clientConfig, owner, repo, accessLevel, options).data
+        return actionsSetWorkflowAccessToRepositoryWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                accessLevel,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetWorkflowAccessToRepository], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsSetWorkflowAccessToRepository], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsSetWorkflowAccessToRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         accessLevel: ActionsWorkflowAccessToRepositoryAccessLevelEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -182,7 +193,7 @@ internal object ActionsSetWorkflowAccessToRepositoryOperation {
                 body = SdkClient.bodyMap("access_level" to accessLevel),
                 operationId = "actionsSetWorkflowAccessToRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -190,39 +201,40 @@ internal object ActionsSetWorkflowAccessToRepositoryOperation {
 
 internal object ActionsGetArtifactAndLogRetentionSettingsRepositoryOperation {
     /**
-     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
-     * include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
-     * created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a
+     * repository. Checks include check suites, check runs, and check annotations. These settings
+     * also apply to checks and commit statuses created by third-party integrations, and are not
+     * limited to data created by GitHub Actions. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetArtifactAndLogRetentionSettingsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsArtifactAndLogRetentionResponse {
         return actionsGetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetArtifactAndLogRetentionSettingsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetArtifactAndLogRetentionSettingsRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsGetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsArtifactAndLogRetentionResponse> {
         return SdkClient.request<ActionsArtifactAndLogRetentionResponse>(
             SdkClient.RequestSpec(
@@ -233,7 +245,7 @@ internal object ActionsGetArtifactAndLogRetentionSettingsRepositoryOperation {
                 config = clientConfig,
                 operationId = "actionsGetArtifactAndLogRetentionSettingsRepository",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -241,44 +253,45 @@ internal object ActionsGetArtifactAndLogRetentionSettingsRepositoryOperation {
 
 internal object ActionsSetArtifactAndLogRetentionSettingsRepositoryOperation {
     /**
-     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
-     * include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
-     * created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a
+     * repository. Checks include check suites, check runs, and check annotations. These settings
+     * also apply to checks and commit statuses created by third-party integrations, and are not
+     * limited to data created by GitHub Actions. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param days The number of days to retain checks, workflow runs, commit
-     *   statuses, artifacts, and logs
+     * @param days The number of days to retain checks, workflow runs, commit statuses, artifacts,
+     *   and logs
      */
     suspend fun actionsSetArtifactAndLogRetentionSettingsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            days,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                days,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetArtifactAndLogRetentionSettingsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetArtifactAndLogRetentionSettingsRepository], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetArtifactAndLogRetentionSettingsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         days: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -291,7 +304,8 @@ internal object ActionsSetArtifactAndLogRetentionSettingsRepositoryOperation {
                 operationId = "actionsSetArtifactAndLogRetentionSettingsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -299,37 +313,37 @@ internal object ActionsSetArtifactAndLogRetentionSettingsRepositoryOperation {
 
 internal object ActionsGetForkPrContributorApprovalPermissionsRepositoryOperation {
     /**
-     * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Gets the fork PR contributor approval policy for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetForkPrContributorApprovalPermissionsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrContributorApproval {
         return actionsGetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetForkPrContributorApprovalPermissionsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetForkPrContributorApprovalPermissionsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsForkPrContributorApproval> {
         return SdkClient.request<ActionsForkPrContributorApproval>(
             SdkClient.RequestSpec(
@@ -340,7 +354,7 @@ internal object ActionsGetForkPrContributorApprovalPermissionsRepositoryOperatio
                 config = clientConfig,
                 operationId = "actionsGetForkPrContributorApprovalPermissionsRepository",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -348,42 +362,42 @@ internal object ActionsGetForkPrContributorApprovalPermissionsRepositoryOperatio
 
 internal object ActionsSetForkPrContributorApprovalPermissionsRepositoryOperation {
     /**
-     * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param approvalPolicy The policy that controls when fork PR workflows require
-     *   approval from a maintainer.
+     * @param approvalPolicy The policy that controls when fork PR workflows require approval from a
+     *   maintainer.
      */
     suspend fun actionsSetForkPrContributorApprovalPermissionsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            approvalPolicy,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                approvalPolicy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetForkPrContributorApprovalPermissionsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetForkPrContributorApprovalPermissionsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetForkPrContributorApprovalPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicyEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -396,7 +410,8 @@ internal object ActionsSetForkPrContributorApprovalPermissionsRepositoryOperatio
                 operationId = "actionsSetForkPrContributorApprovalPermissionsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -404,37 +419,38 @@ internal object ActionsSetForkPrContributorApprovalPermissionsRepositoryOperatio
 
 internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation {
     /**
-     * Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets the settings for whether workflows from fork pull requests can run on a private
+     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsForkPrWorkflowsPrivateRepos {
         return actionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetPrivateRepoForkPrWorkflowsSettingsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetPrivateRepoForkPrWorkflowsSettingsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsForkPrWorkflowsPrivateRepos> {
         return SdkClient.request<ActionsForkPrWorkflowsPrivateRepos>(
             SdkClient.RequestSpec(
@@ -445,7 +461,7 @@ internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
                 config = clientConfig,
                 operationId = "actionsGetPrivateRepoForkPrWorkflowsSettingsRepository",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -453,22 +469,21 @@ internal object ActionsGetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
 
 internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation {
     /**
-     * Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Sets the settings for whether workflows from fork pull requests can run on a private
+     * repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param runWorkflowsFromForkPullRequests Whether workflows triggered by pull
-     *   requests from forks are allowed to run on private repositories.
-     * @param sendWriteTokensToWorkflows Whether GitHub Actions can create pull
-     *   requests or submit approving pull request reviews from a workflow triggered by
-     *   a fork pull request.
-     * @param sendSecretsAndVariables Whether to make secrets and variables available
-     *   to workflows triggered by pull requests from forks.
-     * @param requireApprovalForForkPrWorkflows Whether workflows triggered by pull
-     *   requests from forks require approval from a repository administrator to run.
+     * @param runWorkflowsFromForkPullRequests Whether workflows triggered by pull requests from
+     *   forks are allowed to run on private repositories.
+     * @param sendWriteTokensToWorkflows Whether GitHub Actions can create pull requests or submit
+     *   approving pull request reviews from a workflow triggered by a fork pull request.
+     * @param sendSecretsAndVariables Whether to make secrets and variables available to workflows
+     *   triggered by pull requests from forks.
+     * @param requireApprovalForForkPrWorkflows Whether workflows triggered by pull requests from
+     *   forks require approval from a repository administrator to run.
      */
     suspend fun actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
         clientConfig: ClientConfig,
@@ -478,23 +493,24 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runWorkflowsFromForkPullRequests,
-            sendWriteTokensToWorkflows,
-            sendSecretsAndVariables,
-            requireApprovalForForkPrWorkflows,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runWorkflowsFromForkPullRequests,
+                sendWriteTokensToWorkflows,
+                sendSecretsAndVariables,
+                requireApprovalForForkPrWorkflows,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetPrivateRepoForkPrWorkflowsSettingsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetPrivateRepoForkPrWorkflowsSettingsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -504,7 +520,7 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
         sendWriteTokensToWorkflows: Boolean? = null,
         sendSecretsAndVariables: Boolean? = null,
         requireApprovalForForkPrWorkflows: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -513,15 +529,21 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions" +
                     "/fork-pr-workflows-private-repos",
                 config = clientConfig,
-                body = SdkClient.bodyMap("run_workflows_from_fork_pull_requests" to
-                        runWorkflowsFromForkPullRequests, "send_write_tokens_to_workflows" to
-                        SdkClient.omitIfNull(sendWriteTokensToWorkflows), "send_secrets_and_variables" to
-                        SdkClient.omitIfNull(sendSecretsAndVariables), "require_approval_for_fork_pr_workflows" to
-                        SdkClient.omitIfNull(requireApprovalForForkPrWorkflows)),
+                body =
+                    SdkClient.bodyMap(
+                        "run_workflows_from_fork_pull_requests" to runWorkflowsFromForkPullRequests,
+                        "send_write_tokens_to_workflows" to
+                            SdkClient.omitIfNull(sendWriteTokensToWorkflows),
+                        "send_secrets_and_variables" to
+                            SdkClient.omitIfNull(sendSecretsAndVariables),
+                        "require_approval_for_fork_pr_workflows" to
+                            SdkClient.omitIfNull(requireApprovalForForkPrWorkflows),
+                    ),
                 operationId = "actionsSetPrivateRepoForkPrWorkflowsSettingsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -529,34 +551,35 @@ internal object ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryOperation 
 
 internal object ActionsGetAllowedActionsRepositoryOperation {
     /**
-     * Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
-     * endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information, see
-     * "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets the settings for selected actions and reusable workflows that are allowed in a
+     * repository. To use this endpoint, the repository policy for `allowed_actions` must be
+     * configured to `selected`. For more information, see "Set GitHub Actions permissions for a
+     * repository." OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetAllowedActionsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SelectedActions {
-        return actionsGetAllowedActionsRepositoryWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsGetAllowedActionsRepositoryWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [actionsGetAllowedActionsRepository], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetAllowedActionsRepository], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetAllowedActionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SelectedActions> {
         return SdkClient.request<SelectedActions>(
             SdkClient.RequestSpec(
@@ -566,7 +589,7 @@ internal object ActionsGetAllowedActionsRepositoryOperation {
                     "/selected-actions",
                 config = clientConfig,
                 operationId = "actionsGetAllowedActionsRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -574,25 +597,23 @@ internal object ActionsGetAllowedActionsRepositoryOperation {
 
 internal object ActionsSetAllowedActionsRepositoryOperation {
     /**
-     * Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the repository
-     * permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
-     * Actions permissions for a repository." OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Sets the actions and reusable workflows that are allowed in a repository. To use this
+     * endpoint, the repository permission policy for `allowed_actions` must be configured to
+     * `selected`. For more information, see "Set GitHub Actions permissions for a repository."
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param githubOwnedAllowed Whether GitHub-owned actions are allowed. For
-     *   example, this includes the actions in the `actions` organization.
-     * @param verifiedAllowed Whether actions from GitHub Marketplace verified
-     *   creators are allowed. Set to `true` to allow all actions by GitHub Marketplace
-     *   verified creators.
-     * @param patternsAllowed Specifies a list of string-matching patterns to allow
-     *   specific action(s) and reusable workflow(s). Wildcards, tags, and SHAs are
-     *   allowed. For example, `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/
-     *   *`. > \[!NOTE\] > The `patterns_allowed` setting only applies to public
-     *   repositories.
+     * @param githubOwnedAllowed Whether GitHub-owned actions are allowed. For example, this
+     *   includes the actions in the `actions` organization.
+     * @param verifiedAllowed Whether actions from GitHub Marketplace verified creators are allowed.
+     *   Set to `true` to allow all actions by GitHub Marketplace verified creators.
+     * @param patternsAllowed Specifies a list of string-matching patterns to allow specific
+     *   action(s) and reusable workflow(s). Wildcards, tags, and SHAs are allowed. For example,
+     *   `monalisa/octocat@*`, `monalisa/octocat@v2`, `monalisa/ *`. > \[!NOTE\] > The
+     *   `patterns_allowed` setting only applies to public repositories.
      */
     suspend fun actionsSetAllowedActionsRepository(
         clientConfig: ClientConfig,
@@ -601,22 +622,23 @@ internal object ActionsSetAllowedActionsRepositoryOperation {
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetAllowedActionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            githubOwnedAllowed,
-            verifiedAllowed,
-            patternsAllowed,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                githubOwnedAllowed,
+                verifiedAllowed,
+                patternsAllowed,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetAllowedActionsRepository], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsSetAllowedActionsRepository], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsSetAllowedActionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -625,7 +647,7 @@ internal object ActionsSetAllowedActionsRepositoryOperation {
         githubOwnedAllowed: Boolean? = null,
         verifiedAllowed: Boolean? = null,
         patternsAllowed: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -634,13 +656,15 @@ internal object ActionsSetAllowedActionsRepositoryOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions" +
                     "/selected-actions",
                 config = clientConfig,
-                body = SdkClient.bodyMap("github_owned_allowed" to
-                        SdkClient.omitIfNull(githubOwnedAllowed),
+                body =
+                    SdkClient.bodyMap(
+                        "github_owned_allowed" to SdkClient.omitIfNull(githubOwnedAllowed),
                         "verified_allowed" to SdkClient.omitIfNull(verifiedAllowed),
-                        "patterns_allowed" to SdkClient.omitIfNull(patternsAllowed)),
+                        "patterns_allowed" to SdkClient.omitIfNull(patternsAllowed),
+                    ),
                 operationId = "actionsSetAllowedActionsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -648,39 +672,39 @@ internal object ActionsSetAllowedActionsRepositoryOperation {
 
 internal object ActionsGetGithubActionsDefaultWorkflowPermissionsRepositoryOperation {
     /**
-     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, as
-     * well as if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your repository." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * a repository, as well as if GitHub Actions can submit approving pull request reviews. For
+     * more information, see "Setting the permissions of the GITHUB_TOKEN for your repository."
+     * OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsGetDefaultWorkflowPermissions {
         return actionsGetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetGithubActionsDefaultWorkflowPermissionsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsGetGithubActionsDefaultWorkflowPermissionsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsGetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsGetDefaultWorkflowPermissions> {
         return SdkClient.request<ActionsGetDefaultWorkflowPermissions>(
             SdkClient.RequestSpec(
@@ -690,7 +714,7 @@ internal object ActionsGetGithubActionsDefaultWorkflowPermissionsRepositoryOpera
                     "/workflow",
                 config = clientConfig,
                 operationId = "actionsGetGithubActionsDefaultWorkflowPermissionsRepository",
-                options = options
+                options = options,
             )
         )
     }
@@ -698,19 +722,18 @@ internal object ActionsGetGithubActionsDefaultWorkflowPermissionsRepositoryOpera
 
 internal object ActionsSetGithubActionsDefaultWorkflowPermissionsRepositoryOperation {
     /**
-     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, and
-     * sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
-     * permissions of the GITHUB_TOKEN for your repository." OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in
+     * a repository, and sets if GitHub Actions can submit approving pull request reviews. For more
+     * information, see "Setting the permissions of the GITHUB_TOKEN for your repository." OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param defaultWorkflowPermissions The default workflow permissions granted to
-     *   the GITHUB_TOKEN when running workflows.
-     * @param canApprovePullRequestReviews Whether GitHub Actions can approve pull
-     *   requests. Enabling this can be a security risk.
+     * @param defaultWorkflowPermissions The default workflow permissions granted to the
+     *   GITHUB_TOKEN when running workflows.
+     * @param canApprovePullRequestReviews Whether GitHub Actions can approve pull requests.
+     *   Enabling this can be a security risk.
      */
     suspend fun actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
         clientConfig: ClientConfig,
@@ -718,21 +741,22 @@ internal object ActionsSetGithubActionsDefaultWorkflowPermissionsRepositoryOpera
         repo: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return actionsSetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            defaultWorkflowPermissions,
-            canApprovePullRequestReviews,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                defaultWorkflowPermissions,
+                canApprovePullRequestReviews,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetGithubActionsDefaultWorkflowPermissionsRepository], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsSetGithubActionsDefaultWorkflowPermissionsRepository], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsSetGithubActionsDefaultWorkflowPermissionsRepositoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -740,7 +764,7 @@ internal object ActionsSetGithubActionsDefaultWorkflowPermissionsRepositoryOpera
         repo: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = null,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -749,12 +773,16 @@ internal object ActionsSetGithubActionsDefaultWorkflowPermissionsRepositoryOpera
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/permissions" +
                     "/workflow",
                 config = clientConfig,
-                body = SdkClient.bodyMap("default_workflow_permissions" to
-                        SdkClient.omitIfNull(defaultWorkflowPermissions), "can_approve_pull_request_reviews" to
-                        SdkClient.omitIfNull(canApprovePullRequestReviews)),
+                body =
+                    SdkClient.bodyMap(
+                        "default_workflow_permissions" to
+                            SdkClient.omitIfNull(defaultWorkflowPermissions),
+                        "can_approve_pull_request_reviews" to
+                            SdkClient.omitIfNull(canApprovePullRequestReviews),
+                    ),
                 operationId = "actionsSetGithubActionsDefaultWorkflowPermissionsRepository",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

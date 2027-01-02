@@ -15,65 +15,73 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListAppInstallationsOperation {
     /**
-     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
-     * repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps
+     * installed on repositories in the organization. The authenticated user must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:read` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListAppInstallations(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListAppInstallationsResponse {
-        return orgsListAppInstallationsWithRawResponse(clientConfig, org, perPage, page, options).data
+        return orgsListAppInstallationsWithRawResponse(clientConfig, org, perPage, page, options)
+            .data
     }
 
     /**
-     * [orgsListAppInstallations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListAppInstallations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListAppInstallationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListAppInstallationsResponse> {
         return SdkClient.request<Orgs.OrgsListAppInstallationsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/installations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListAppInstallations",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
-     * repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+     * Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps
+     * installed on repositories in the organization. The authenticated user must be an organization
+     * owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:read` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListAppInstallationsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
         sdkItems(orgsListAppInstallationsPages(clientConfig, org, perPage, page, options))
 
@@ -83,13 +91,14 @@ internal object OrgsListAppInstallationsOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Orgs.OrgsListAppInstallationsResponse, Installation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = orgsListAppInstallations(clientConfig, org, perPage, count, options)
-        val found = answer.installations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Orgs.OrgsListAppInstallationsResponse, Installation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = orgsListAppInstallations(clientConfig, org, perPage, count, options)
+            val found = answer.installations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }

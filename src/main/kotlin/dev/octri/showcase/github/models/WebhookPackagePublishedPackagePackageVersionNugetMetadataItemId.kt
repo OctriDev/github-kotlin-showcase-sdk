@@ -14,10 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId.Deserializer::class)
+@JsonDeserialize(
+    using = WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId.Deserializer::class
+)
 sealed interface WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId>() {
+    class Deserializer :
+        JsonDeserializer<WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,24 +28,35 @@ sealed interface WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId::class.java,
-                    "no WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId::class.java,
+                        "no WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId
 
     companion object {
-        fun of(value: Long): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId = LongValue(value)
-        fun of(value: String): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId = StringValue(value)
+        fun of(value: Long): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId =
+            LongValue(value)
+
+        fun of(value: String): WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId =
+            StringValue(value)
     }
 }

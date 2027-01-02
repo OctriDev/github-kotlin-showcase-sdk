@@ -8,38 +8,26 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhooksRepositoriesItem(
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether the repository is private or public.
-     */
-    val private: Boolean
+    /** Whether the repository is private or public. */
+    val private: Boolean,
 ) : SdkResource()
 
 typealias WebhooksRepositories = List<WebhooksRepositoriesItem>
 
 data class WebhooksRepositoriesAddedItem(
     @JsonProperty("full_name") val fullName: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether the repository is private or public.
-     */
-    val private: Boolean
+    /** Whether the repository is private or public. */
+    val private: Boolean,
 ) : SdkResource()
 
 typealias WebhooksRepositoriesAdded = List<WebhooksRepositoriesAddedItem>

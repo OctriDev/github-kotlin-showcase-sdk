@@ -31,15 +31,16 @@ data class WebhookPackageUpdatedPackageOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPackageUpdatedPackageOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPackageUpdatedPackageOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPackageUpdatedPackageOwnerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPackageUpdatedPackageOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,7 +50,8 @@ class WebhookPackageUpdatedPackageOwnerTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookPackageUpdatedPackageOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPackageUpdatedPackageOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPackageUpdatedPackageOwnerTypeEnum(value)
     }
 }
 
@@ -75,25 +77,29 @@ data class WebhookPackageUpdatedPackagePackageVersionAuthor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum("Bot")
         @JvmField val USER = WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPackageUpdatedPackagePackageVersionAuthorTypeEnum(value)
     }
 }
 
@@ -108,7 +114,7 @@ data class WebhookPackageUpdatedPackagePackageVersionPackageFilesItem(
     val sha256: String,
     val size: Long,
     val state: String,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()
 
 data class WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
@@ -137,25 +143,31 @@ data class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum && value == other.value
+        other is WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum("Bot")
         @JvmField val USER = WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION =
+            WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookPackageUpdatedPackagePackageVersionReleaseAuthorTypeEnum(value)
     }
 }
 
@@ -170,7 +182,7 @@ data class WebhookPackageUpdatedPackagePackageVersionRelease(
     @JsonProperty("published_at") val publishedAt: String,
     @JsonProperty("tag_name") val tagName: String,
     @JsonProperty("target_commitish") val targetCommitish: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookPackageUpdatedPackagePackageVersion(
@@ -184,7 +196,8 @@ data class WebhookPackageUpdatedPackagePackageVersion(
     @JsonProperty("installation_command") val installationCommand: String,
     val metadata: List<Map<String, Any>>,
     val name: String,
-    @JsonProperty("package_files") val packageFiles: List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>,
+    @JsonProperty("package_files")
+    val packageFiles: List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>,
     val summary: String,
     @JsonProperty("target_commitish") val targetCommitish: String,
     @JsonProperty("target_oid") val targetOid: String,
@@ -199,7 +212,7 @@ data class WebhookPackageUpdatedPackagePackageVersion(
     val release: WebhookPackageUpdatedPackagePackageVersionRelease? = null,
     @JsonProperty("rubygems_metadata") val rubygemsMetadata: List<WebhookRubygemsMetadata>? = null,
     @JsonProperty("source_url") val sourceUrl: String? = null,
-    @JsonProperty("tag_name") val tagName: String? = null
+    @JsonProperty("tag_name") val tagName: String? = null,
 ) : SdkResource()
 
 data class WebhookPackageUpdatedPackageRegistry(
@@ -207,12 +220,10 @@ data class WebhookPackageUpdatedPackageRegistry(
     val name: String,
     val type: String,
     val url: String,
-    val vendor: String
+    val vendor: String,
 ) : SdkResource()
 
-/**
- * Information about the package.
- */
+/** Information about the package. */
 data class WebhookPackageUpdatedPackage(
     @JsonProperty("created_at") val createdAt: String,
     @get:JsonInclude val description: String?,
@@ -225,47 +236,46 @@ data class WebhookPackageUpdatedPackage(
     @JsonProperty("package_type") val packageType: String,
     @JsonProperty("package_version") val packageVersion: WebhookPackageUpdatedPackagePackageVersion,
     @get:JsonInclude val registry: WebhookPackageUpdatedPackageRegistry?,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()
 
 data class WebhookPackageUpdated(
     val action: WebhookPackageUpdatedActionEnum,
-    /**
-     * Information about the package.
-     */
+    /** Information about the package. */
     @JsonProperty("package") val `package`: WebhookPackageUpdatedPackage,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookPackageUpdatedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookPackageUpdatedActionEnum && value == other.value
+class WebhookPackageUpdatedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPackageUpdatedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,6 +283,7 @@ class WebhookPackageUpdatedActionEnum private constructor(
         @JvmField val UPDATED = WebhookPackageUpdatedActionEnum("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPackageUpdatedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPackageUpdatedActionEnum(value)
     }
 }

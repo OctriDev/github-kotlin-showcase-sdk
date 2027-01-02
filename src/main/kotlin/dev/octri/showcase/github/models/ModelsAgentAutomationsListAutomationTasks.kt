@@ -12,222 +12,219 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-/**
- * A single validation error
- */
+/** A single validation error */
 data class AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem(
-    /**
-     * Machine-readable error code
-     */
+    /** Machine-readable error code */
     val code: AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum,
-    /**
-     * Human-readable message (populated when code is "custom")
-     */
-    val message: String? = null
+    /** Human-readable message (populated when code is "custom") */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * Machine-readable error code
- */
-class AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Machine-readable error code */
+class AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MISSING = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val MISSING_FIELD = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("missing_field")
-        @JvmField val INVALID = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("invalid")
+        val MISSING = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val ALREADY_EXISTS = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("already_exists")
+        val MISSING_FIELD =
+            AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("missing_field")
         @JvmField
-        val UNPROCESSABLE = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("unprocessable")
-        @JvmField val CUSTOM = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("custom")
+        val INVALID = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("invalid")
+        @JvmField
+        val ALREADY_EXISTS =
+            AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("already_exists")
+        @JvmField
+        val UNPROCESSABLE =
+            AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("unprocessable")
+        @JvmField
+        val CUSTOM = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCodeEnum(value)
     }
 }
 
 /**
- * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
- * contains validation details; for other error status codes only message and documentation_url are returned.
+ * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the
+ * errors array contains validation details; for other error status codes only message and
+ * documentation_url are returned.
  */
 data class AgentAutomationsListAutomationTasksNotFoundError(
-    /**
-     * Summary message (e.g. "Validation Failed", "Not Found")
-     */
+    /** Summary message (e.g. "Validation Failed", "Not Found") */
     val message: String,
-    /**
-     * URL to relevant API documentation
-     */
+    /** URL to relevant API documentation */
     @JsonProperty("documentation_url") val documentationUrl: String,
-    /**
-     * List of validation errors (present only for 422 responses)
-     */
-    val errors: List<AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem>? = null
+    /** List of validation errors (present only for 422 responses) */
+    val errors: List<AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem>? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(
-    /**
-     * GitHub resource ID
-     */
+    /** GitHub resource ID */
     val id: Long,
-    /**
-     * GraphQL global ID
-     */
-    @JsonProperty("global_id") val globalId: String? = null
+    /** GraphQL global ID */
+    @JsonProperty("global_id") val globalId: String? = null,
 ) : SdkResource(), AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(
-    /**
-     * Head branch name
-     */
+    /** Head branch name */
     @JsonProperty("head_ref") val headRef: String,
-    /**
-     * Base branch name
-     */
-    @JsonProperty("base_ref") val baseRef: String
+    /** Base branch name */
+    @JsonProperty("base_ref") val baseRef: String,
 ) : SdkResource(), AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData
 
-/**
- * Resource data (shape depends on type)
- */
+/** Resource data (shape depends on type) */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId::class),
-    JsonSubTypes.Type(value = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef::class)
+    JsonSubTypes.Type(
+        value = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId::class
+    ),
+    JsonSubTypes.Type(
+        value =
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef::class
+    ),
 )
 sealed interface AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData
 
-/**
- * A single validation error
- */
+/** A single validation error */
 data class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
-    /**
-     * Machine-readable error code
-     */
+    /** Machine-readable error code */
     val code: AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum,
-    /**
-     * Human-readable message (populated when code is "custom")
-     */
-    val message: String? = null
+    /** Human-readable message (populated when code is "custom") */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * Machine-readable error code
- */
-class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Machine-readable error code */
+class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MISSING = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val MISSING_FIELD = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("missing_field")
-        @JvmField val INVALID = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("invalid")
+        val MISSING =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val ALREADY_EXISTS = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("already_exists")
+        val MISSING_FIELD =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("missing_field")
         @JvmField
-        val UNPROCESSABLE = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("unprocessable")
-        @JvmField val CUSTOM = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("custom")
+        val INVALID =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("invalid")
+        @JvmField
+        val ALREADY_EXISTS =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("already_exists")
+        @JvmField
+        val UNPROCESSABLE =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("unprocessable")
+        @JvmField
+        val CUSTOM =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCodeEnum(value)
     }
 }
 
 /**
- * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
- * contains validation details; for other error status codes only message and documentation_url are returned.
+ * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the
+ * errors array contains validation details; for other error status codes only message and
+ * documentation_url are returned.
  */
 data class AgentAutomationsListAutomationTasksUnauthorizedError(
-    /**
-     * Summary message (e.g. "Validation Failed", "Not Found")
-     */
+    /** Summary message (e.g. "Validation Failed", "Not Found") */
     val message: String,
-    /**
-     * URL to relevant API documentation
-     */
+    /** URL to relevant API documentation */
     @JsonProperty("documentation_url") val documentationUrl: String,
-    /**
-     * List of validation errors (present only for 422 responses)
-     */
-    val errors: List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>? = null
+    /** List of validation errors (present only for 422 responses) */
+    val errors: List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-/**
- * A single validation error
- */
+/** A single validation error */
 data class AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem(
-    /**
-     * Machine-readable error code
-     */
+    /** Machine-readable error code */
     val code: AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum,
-    /**
-     * Human-readable message (populated when code is "custom")
-     */
-    val message: String? = null
+    /** Human-readable message (populated when code is "custom") */
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * Machine-readable error code
- */
-class AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Machine-readable error code */
+class AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MISSING = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val MISSING_FIELD = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("missing_field")
-        @JvmField val INVALID = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("invalid")
+        val MISSING =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("missing")
         @JvmField
-        val ALREADY_EXISTS = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("already_exists")
+        val MISSING_FIELD =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum(
+                "missing_field"
+            )
         @JvmField
-        val UNPROCESSABLE = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("unprocessable")
-        @JvmField val CUSTOM = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("custom")
+        val INVALID =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("invalid")
+        @JvmField
+        val ALREADY_EXISTS =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum(
+                "already_exists"
+            )
+        @JvmField
+        val UNPROCESSABLE =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum(
+                "unprocessable"
+            )
+        @JvmField
+        val CUSTOM =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCodeEnum(value)
     }
 }
 
 /**
- * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
- * contains validation details; for other error status codes only message and documentation_url are returned.
+ * Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the
+ * errors array contains validation details; for other error status codes only message and
+ * documentation_url are returned.
  */
 data class AgentAutomationsListAutomationTasksUnprocessableEntityError(
-    /**
-     * Summary message (e.g. "Validation Failed", "Not Found")
-     */
+    /** Summary message (e.g. "Validation Failed", "Not Found") */
     val message: String,
-    /**
-     * URL to relevant API documentation
-     */
+    /** URL to relevant API documentation */
     @JsonProperty("documentation_url") val documentationUrl: String,
-    /**
-     * List of validation errors (present only for 422 responses)
-     */
-    val errors: List<AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem>? = null
+    /** List of validation errors (present only for 422 responses) */
+    val errors: List<AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem>? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody

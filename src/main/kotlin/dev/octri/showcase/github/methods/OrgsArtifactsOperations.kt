@@ -15,35 +15,33 @@ import dev.octri.showcase.github.models.OrgsCreateArtifactStorageRecordStatusEnu
 
 internal object OrgsCreateArtifactDeploymentRecordOperation {
     /**
-     * Create or update deployment records for an artifact associated with an organization. This endpoint allows you to
-     * record information about a specific artifact, such as its name, digest, environments, cluster, and deployment.
-     * The deployment name has to be uniqe within a cluster (i.e a combination of logical, physical environment and
-     * cluster) as it identifies unique deployment. Multiple requests for the same combination of logical, physical
+     * Create or update deployment records for an artifact associated with an organization. This
+     * endpoint allows you to record information about a specific artifact, such as its name,
+     * digest, environments, cluster, and deployment. The deployment name has to be uniqe within a
+     * cluster (i.e a combination of logical, physical environment and cluster) as it identifies
+     * unique deployment. Multiple requests for the same combination of logical, physical
      * environment, cluster and deployment…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the artifact.
      * @param digest The hex encoded digest of the artifact.
-     * @param status The status of the artifact. Can be either deployed or
-     *   decommissioned.
+     * @param status The status of the artifact. Can be either deployed or decommissioned.
      * @param logicalEnvironment The stage of the deployment.
-     * @param deploymentName The unique identifier for the deployment represented by
-     *   the new record. To accommodate differing containers and namespaces within a
-     *   cluster, the following format is recommended:
-     *   {namespaceName}-{deploymentName}-{containerName}.
+     * @param deploymentName The unique identifier for the deployment represented by the new record.
+     *   To accommodate differing containers and namespaces within a cluster, the following format
+     *   is recommended: {namespaceName}-{deploymentName}-{containerName}.
      * @param version The artifact version.
      * @param physicalEnvironment The physical region of the deployment.
      * @param cluster The deployment cluster.
      * @param tags The tags associated with the deployment.
      * @param runtimeRisks A list of runtime risks associated with the deployment.
-     * @param githubRepository The name of the GitHub repository associated with the
-     *   artifact. This should be used when there are no provenance attestations
-     *   available for the artifact. The repository must belong to the organization
-     *   specified in the path parameter. If a provenance attestation is available for
-     *   the artifact, the API will use the repository information from the attestation
-     *   instead of this parameter.
-     * @param returnRecords If true, the endpoint will return the created or updated
-     *   record in the response body.
+     * @param githubRepository The name of the GitHub repository associated with the artifact. This
+     *   should be used when there are no provenance attestations available for the artifact. The
+     *   repository must belong to the organization specified in the path parameter. If a provenance
+     *   attestation is available for the artifact, the API will use the repository information from
+     *   the attestation instead of this parameter.
+     * @param returnRecords If true, the endpoint will return the created or updated record in the
+     *   response body.
      */
     suspend fun orgsCreateArtifactDeploymentRecord(
         clientConfig: ClientConfig,
@@ -60,30 +58,31 @@ internal object OrgsCreateArtifactDeploymentRecordOperation {
         runtimeRisks: List<OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsCreateArtifactDeploymentRecordResponse {
         return orgsCreateArtifactDeploymentRecordWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            digest,
-            status,
-            logicalEnvironment,
-            deploymentName,
-            version,
-            physicalEnvironment,
-            cluster,
-            tags,
-            runtimeRisks,
-            githubRepository,
-            returnRecords,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                digest,
+                status,
+                logicalEnvironment,
+                deploymentName,
+                version,
+                physicalEnvironment,
+                cluster,
+                tags,
+                runtimeRisks,
+                githubRepository,
+                returnRecords,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCreateArtifactDeploymentRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsCreateArtifactDeploymentRecord], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsCreateArtifactDeploymentRecordWithRawResponse(
         clientConfig: ClientConfig,
@@ -100,23 +99,35 @@ internal object OrgsCreateArtifactDeploymentRecordOperation {
         runtimeRisks: List<OrgsCreateArtifactDeploymentRecordRuntimeRisksItemEnum>? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsCreateArtifactDeploymentRecordResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
         Validation.validateLength("digest", digest, Validation.LengthOpts(min = 71, max = 71))
         Validation.validatePattern("digest", digest, "^sha256:[a-f0-9]{64}$")
 
-        Validation.validateLength("logical_environment", logicalEnvironment, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "logical_environment",
+            logicalEnvironment,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
-        Validation.validateLength("deployment_name", deploymentName, Validation.LengthOpts(max = 256))
+        Validation.validateLength(
+            "deployment_name",
+            deploymentName,
+            Validation.LengthOpts(max = 256),
+        )
 
         if (version != null) {
             Validation.validateLength("version", version, Validation.LengthOpts(min = 1, max = 100))
         }
 
         if (physicalEnvironment != null) {
-            Validation.validateLength("physical_environment", physicalEnvironment, Validation.LengthOpts(max = 128))
+            Validation.validateLength(
+                "physical_environment",
+                physicalEnvironment,
+                Validation.LengthOpts(max = 128),
+            )
         }
 
         if (cluster != null) {
@@ -128,7 +139,11 @@ internal object OrgsCreateArtifactDeploymentRecordOperation {
         }
 
         if (githubRepository != null) {
-            Validation.validateLength("github_repository", githubRepository, Validation.LengthOpts(min = 1, max = 100))
+            Validation.validateLength(
+                "github_repository",
+                githubRepository,
+                Validation.LengthOpts(min = 1, max = 100),
+            )
             Validation.validatePattern("github_repository", githubRepository, "^[A-Za-z0-9.\\-_]+$")
         }
 
@@ -138,24 +153,24 @@ internal object OrgsCreateArtifactDeploymentRecordOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/artifacts/metadata" +
                     "/deployment-record",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "digest" to digest,
-                    "status" to status,
-                    "logical_environment" to logicalEnvironment,
-                    "deployment_name" to deploymentName,
-                    "version" to SdkClient.omitIfNull(version),
-                    "physical_environment" to
-                            SdkClient.omitIfNull(physicalEnvironment),
-                            "cluster" to SdkClient.omitIfNull(cluster),
-                            "tags" to SdkClient.omitIfNull(tags),
-                            "runtime_risks" to SdkClient.omitIfNull(runtimeRisks),
-                            "github_repository" to
-                            SdkClient.omitIfNull(githubRepository),
-                            "return_records" to SdkClient.omitIfNull(returnRecords)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "digest" to digest,
+                        "status" to status,
+                        "logical_environment" to logicalEnvironment,
+                        "deployment_name" to deploymentName,
+                        "version" to SdkClient.omitIfNull(version),
+                        "physical_environment" to SdkClient.omitIfNull(physicalEnvironment),
+                        "cluster" to SdkClient.omitIfNull(cluster),
+                        "tags" to SdkClient.omitIfNull(tags),
+                        "runtime_risks" to SdkClient.omitIfNull(runtimeRisks),
+                        "github_repository" to SdkClient.omitIfNull(githubRepository),
+                        "return_records" to SdkClient.omitIfNull(returnRecords),
+                    ),
                 operationId = "orgsCreateArtifactDeploymentRecord",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -163,10 +178,11 @@ internal object OrgsCreateArtifactDeploymentRecordOperation {
 
 internal object OrgsSetClusterDeploymentRecordsOperation {
     /**
-     * Set deployment records for a given cluster. If proposed records in the 'deployments' field have identical
-     * 'cluster', 'logical_environment', 'physical_environment', and 'deployment_name' values as existing records, the
-     * existing records will be updated. If no existing records match, new records will be created. Note: Artifacts are
-     * uniquely identified by the combination of their repository and digest fields. If two entries in the deployments
+     * Set deployment records for a given cluster. If proposed records in the 'deployments' field
+     * have identical 'cluster', 'logical_environment', 'physical_environment', and
+     * 'deployment_name' values as existing records, the existing records will be updated. If no
+     * existing records match, new records will be created. Note: Artifacts are uniquely identified
+     * by the combination of their repository and digest fields. If two entries in the deployments
      * array resolve to the same repository…
      *
      * @param org The organization name. The name is not case sensitive.
@@ -174,14 +190,12 @@ internal object OrgsSetClusterDeploymentRecordsOperation {
      * @param logicalEnvironment The stage of the deployment.
      * @param deployments The list of deployments to record.
      * @param physicalEnvironment The physical region of the deployment.
-     * @param partialSuccess When enabled, deployments associated with repositories
-     *   the actor can write to are processed while deployments associated with
-     *   repositories that cannot be resolved or written to by the actor are skipped
-     *   and reported in the `errors` array. When false (the default), the endpoint
-     *   returns an error if any targeted repository cannot be resolved, the actor
-     *   lacks write access, or no matching attestation can be found.
-     * @param returnRecords If true, the endpoint will return the set records in the
-     *   response body
+     * @param partialSuccess When enabled, deployments associated with repositories the actor can
+     *   write to are processed while deployments associated with repositories that cannot be
+     *   resolved or written to by the actor are skipped and reported in the `errors` array. When
+     *   false (the default), the endpoint returns an error if any targeted repository cannot be
+     *   resolved, the actor lacks write access, or no matching attestation can be found.
+     * @param returnRecords If true, the endpoint will return the set records in the response body
      */
     suspend fun orgsSetClusterDeploymentRecords(
         clientConfig: ClientConfig,
@@ -192,24 +206,25 @@ internal object OrgsSetClusterDeploymentRecordsOperation {
         physicalEnvironment: String? = null,
         partialSuccess: Boolean? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsSetClusterDeploymentRecordsResponse {
         return orgsSetClusterDeploymentRecordsWithRawResponse(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            partialSuccess,
-            returnRecords,
-            options
-        ).data
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                partialSuccess,
+                returnRecords,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsSetClusterDeploymentRecords], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsSetClusterDeploymentRecords], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsSetClusterDeploymentRecordsWithRawResponse(
         clientConfig: ClientConfig,
@@ -220,17 +235,25 @@ internal object OrgsSetClusterDeploymentRecordsOperation {
         physicalEnvironment: String? = null,
         partialSuccess: Boolean? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsSetClusterDeploymentRecordsResponse> {
         Validation.validateLength("cluster", cluster, Validation.LengthOpts(min = 1, max = 128))
         Validation.validatePattern("cluster", cluster, "^[a-zA-Z0-9._-]+$")
 
-        Validation.validateLength("logical_environment", logicalEnvironment, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "logical_environment",
+            logicalEnvironment,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         Validation.validateItems("deployments", deployments, Validation.LengthOpts(max = 1000))
 
         if (physicalEnvironment != null) {
-            Validation.validateLength("physical_environment", physicalEnvironment, Validation.LengthOpts(max = 128))
+            Validation.validateLength(
+                "physical_environment",
+                physicalEnvironment,
+                Validation.LengthOpts(max = 128),
+            )
         }
 
         return SdkClient.request<Orgs.OrgsSetClusterDeploymentRecordsResponse>(
@@ -240,16 +263,17 @@ internal object OrgsSetClusterDeploymentRecordsOperation {
                     "/deployment-record/cluster" +
                     "/${SdkClient.encodePathSegment(cluster, name = "cluster")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "logical_environment" to logicalEnvironment,
-                    "deployments" to deployments,
-                    "physical_environment" to
-                            SdkClient.omitIfNull(physicalEnvironment),
-                            "partial_success" to SdkClient.omitIfNull(partialSuccess),
-                            "return_records" to SdkClient.omitIfNull(returnRecords)),
+                body =
+                    SdkClient.bodyMap(
+                        "logical_environment" to logicalEnvironment,
+                        "deployments" to deployments,
+                        "physical_environment" to SdkClient.omitIfNull(physicalEnvironment),
+                        "partial_success" to SdkClient.omitIfNull(partialSuccess),
+                        "return_records" to SdkClient.omitIfNull(returnRecords),
+                    ),
                 operationId = "orgsSetClusterDeploymentRecords",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -257,9 +281,10 @@ internal object OrgsSetClusterDeploymentRecordsOperation {
 
 internal object OrgsCreateClusterDeploymentRecordsJobOperation {
     /**
-     * Create a background job to set deployment records for a given cluster. Performs validation and permission checks
-     * synchronously, returning rejected deployments immediately, then enqueues a background job for the actual
-     * deployment updates. Use the companion GET endpoint to poll for job status.
+     * Create a background job to set deployment records for a given cluster. Performs validation
+     * and permission checks synchronously, returning rejected deployments immediately, then
+     * enqueues a background job for the actual deployment updates. Use the companion GET endpoint
+     * to poll for job status.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param cluster The cluster name.
@@ -274,22 +299,23 @@ internal object OrgsCreateClusterDeploymentRecordsJobOperation {
         logicalEnvironment: String,
         deployments: List<Orgs.OrgsCreateClusterDeploymentRecordsJobDeploymentsItem>,
         physicalEnvironment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsCreateClusterDeploymentRecordsJobResponse {
         return orgsCreateClusterDeploymentRecordsJobWithRawResponse(
-            clientConfig,
-            org,
-            cluster,
-            logicalEnvironment,
-            deployments,
-            physicalEnvironment,
-            options
-        ).data
+                clientConfig,
+                org,
+                cluster,
+                logicalEnvironment,
+                deployments,
+                physicalEnvironment,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCreateClusterDeploymentRecordsJob], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [orgsCreateClusterDeploymentRecordsJob], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsCreateClusterDeploymentRecordsJobWithRawResponse(
         clientConfig: ClientConfig,
@@ -298,17 +324,25 @@ internal object OrgsCreateClusterDeploymentRecordsJobOperation {
         logicalEnvironment: String,
         deployments: List<Orgs.OrgsCreateClusterDeploymentRecordsJobDeploymentsItem>,
         physicalEnvironment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsCreateClusterDeploymentRecordsJobResponse> {
         Validation.validateLength("cluster", cluster, Validation.LengthOpts(min = 1, max = 128))
         Validation.validatePattern("cluster", cluster, "^[a-zA-Z0-9._-]+$")
 
-        Validation.validateLength("logical_environment", logicalEnvironment, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "logical_environment",
+            logicalEnvironment,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         Validation.validateItems("deployments", deployments, Validation.LengthOpts(max = 5000))
 
         if (physicalEnvironment != null) {
-            Validation.validateLength("physical_environment", physicalEnvironment, Validation.LengthOpts(max = 128))
+            Validation.validateLength(
+                "physical_environment",
+                physicalEnvironment,
+                Validation.LengthOpts(max = 128),
+            )
         }
 
         return SdkClient.request<Orgs.OrgsCreateClusterDeploymentRecordsJobResponse>(
@@ -318,19 +352,21 @@ internal object OrgsCreateClusterDeploymentRecordsJobOperation {
                     "/deployment-record/cluster" +
                     "/${SdkClient.encodePathSegment(cluster, name = "cluster")}/jobs",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "logical_environment" to logicalEnvironment,
-                    "deployments" to deployments,
-                    "physical_environment" to
-                            SdkClient.omitIfNull(physicalEnvironment)),
+                body =
+                    SdkClient.bodyMap(
+                        "logical_environment" to logicalEnvironment,
+                        "deployments" to deployments,
+                        "physical_environment" to SdkClient.omitIfNull(physicalEnvironment),
+                    ),
                 operationId = "orgsCreateClusterDeploymentRecordsJob",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -349,21 +385,28 @@ internal object OrgsGetClusterDeploymentRecordsJobOperation {
         org: String,
         cluster: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsGetClusterDeploymentRecordsJobResponse {
-        return orgsGetClusterDeploymentRecordsJobWithRawResponse(clientConfig, org, cluster, jobId, options).data
+        return orgsGetClusterDeploymentRecordsJobWithRawResponse(
+                clientConfig,
+                org,
+                cluster,
+                jobId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsGetClusterDeploymentRecordsJob], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsGetClusterDeploymentRecordsJob], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsGetClusterDeploymentRecordsJobWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         cluster: String,
         jobId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsGetClusterDeploymentRecordsJobResponse> {
         Validation.validateLength("cluster", cluster, Validation.LengthOpts(min = 1, max = 128))
         Validation.validatePattern("cluster", cluster, "^[a-zA-Z0-9._-]+$")
@@ -378,7 +421,7 @@ internal object OrgsGetClusterDeploymentRecordsJobOperation {
                 config = clientConfig,
                 operationId = "orgsGetClusterDeploymentRecordsJob",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -386,9 +429,9 @@ internal object OrgsGetClusterDeploymentRecordsJobOperation {
 
 internal object OrgsCreateArtifactStorageRecordOperation {
     /**
-     * Create metadata storage records for artifacts associated with an organization. This endpoint will create a new
-     * artifact storage record on behalf of any artifact matching the provided digest and associated with a repository
-     * owned by the organization.
+     * Create metadata storage records for artifacts associated with an organization. This endpoint
+     * will create a new artifact storage record on behalf of any artifact matching the provided
+     * digest and associated with a repository owned by the organization.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the artifact.
@@ -399,14 +442,13 @@ internal object OrgsCreateArtifactStorageRecordOperation {
      * @param path The path of the artifact.
      * @param repository The repository name within the registry.
      * @param status The status of the artifact (e.g., active, inactive).
-     * @param githubRepository The name of the GitHub repository associated with the
-     *   artifact. This should be used when there are no provenance attestations
-     *   available for the artifact. The repository must belong to the organization
-     *   specified in the path parameter. If a provenance attestation is available for
-     *   the artifact, the API will use the repository information from the attestation
-     *   instead of this parameter.
-     * @param returnRecords If true, the endpoint will return the created record in
-     *   the response body.
+     * @param githubRepository The name of the GitHub repository associated with the artifact. This
+     *   should be used when there are no provenance attestations available for the artifact. The
+     *   repository must belong to the organization specified in the path parameter. If a provenance
+     *   attestation is available for the artifact, the API will use the repository information from
+     *   the attestation instead of this parameter.
+     * @param returnRecords If true, the endpoint will return the created record in the response
+     *   body.
      */
     suspend fun orgsCreateArtifactStorageRecord(
         clientConfig: ClientConfig,
@@ -421,28 +463,29 @@ internal object OrgsCreateArtifactStorageRecordOperation {
         status: OrgsCreateArtifactStorageRecordStatusEnum? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsCreateArtifactStorageRecordResponse {
         return orgsCreateArtifactStorageRecordWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            digest,
-            registryUrl,
-            version,
-            artifactUrl,
-            path,
-            repository,
-            status,
-            githubRepository,
-            returnRecords,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                digest,
+                registryUrl,
+                version,
+                artifactUrl,
+                path,
+                repository,
+                status,
+                githubRepository,
+                returnRecords,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsCreateArtifactStorageRecord], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsCreateArtifactStorageRecord], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsCreateArtifactStorageRecordWithRawResponse(
         clientConfig: ClientConfig,
@@ -457,14 +500,18 @@ internal object OrgsCreateArtifactStorageRecordOperation {
         status: OrgsCreateArtifactStorageRecordStatusEnum? = null,
         githubRepository: String? = null,
         returnRecords: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsCreateArtifactStorageRecordResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
         Validation.validateLength("digest", digest, Validation.LengthOpts(min = 71, max = 71))
         Validation.validatePattern("digest", digest, "^sha256:[a-f0-9]{64}$")
 
-        Validation.validateLength("registry_url", registryUrl, Validation.LengthOpts(min = 1, max = 256))
+        Validation.validateLength(
+            "registry_url",
+            registryUrl,
+            Validation.LengthOpts(min = 1, max = 256),
+        )
         Validation.validatePattern("registry_url", registryUrl, "^https://")
         Validation.validateUri("registry_url", registryUrl)
 
@@ -488,7 +535,11 @@ internal object OrgsCreateArtifactStorageRecordOperation {
         }
 
         if (githubRepository != null) {
-            Validation.validateLength("github_repository", githubRepository, Validation.LengthOpts(min = 1, max = 100))
+            Validation.validateLength(
+                "github_repository",
+                githubRepository,
+                Validation.LengthOpts(min = 1, max = 100),
+            )
             Validation.validatePattern("github_repository", githubRepository, "^[A-Za-z0-9.\\-_]+$")
         }
 
@@ -498,21 +549,22 @@ internal object OrgsCreateArtifactStorageRecordOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/artifacts/metadata" +
                     "/storage-record",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "digest" to digest,
-                    "registry_url" to registryUrl,
-                    "version" to SdkClient.omitIfNull(version),
-                    "artifact_url" to SdkClient.omitIfNull(artifactUrl),
-                    "path" to SdkClient.omitIfNull(path),
-                    "repository" to SdkClient.omitIfNull(repository),
-                    "status" to SdkClient.omitIfNull(status),
-                    "github_repository" to
-                            SdkClient.omitIfNull(githubRepository),
-                            "return_records" to SdkClient.omitIfNull(returnRecords)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "digest" to digest,
+                        "registry_url" to registryUrl,
+                        "version" to SdkClient.omitIfNull(version),
+                        "artifact_url" to SdkClient.omitIfNull(artifactUrl),
+                        "path" to SdkClient.omitIfNull(path),
+                        "repository" to SdkClient.omitIfNull(repository),
+                        "status" to SdkClient.omitIfNull(status),
+                        "github_repository" to SdkClient.omitIfNull(githubRepository),
+                        "return_records" to SdkClient.omitIfNull(returnRecords),
+                    ),
                 operationId = "orgsCreateArtifactStorageRecord",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -523,29 +575,38 @@ internal object OrgsListArtifactDeploymentRecordsOperation {
      * List deployment records for an artifact metadata associated with an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param subjectDigest The SHA256 digest of the artifact, in the form
-     *   `sha256:HEX_DIGEST`.
+     * @param subjectDigest The SHA256 digest of the artifact, in the form `sha256:HEX_DIGEST`.
      */
     suspend fun orgsListArtifactDeploymentRecords(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListArtifactDeploymentRecordsResponse {
-        return orgsListArtifactDeploymentRecordsWithRawResponse(clientConfig, org, subjectDigest, options).data
+        return orgsListArtifactDeploymentRecordsWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListArtifactDeploymentRecords], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListArtifactDeploymentRecords], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun orgsListArtifactDeploymentRecordsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListArtifactDeploymentRecordsResponse> {
-        Validation.validateLength("subject_digest", subjectDigest, Validation.LengthOpts(min = 71, max = 71))
+        Validation.validateLength(
+            "subject_digest",
+            subjectDigest,
+            Validation.LengthOpts(min = 71, max = 71),
+        )
         Validation.validatePattern("subject_digest", subjectDigest, "^sha256:[a-f0-9]{64}$")
 
         return SdkClient.request<Orgs.OrgsListArtifactDeploymentRecordsResponse>(
@@ -556,7 +617,7 @@ internal object OrgsListArtifactDeploymentRecordsOperation {
                     "/deployment-records",
                 config = clientConfig,
                 operationId = "orgsListArtifactDeploymentRecords",
-                options = options
+                options = options,
             )
         )
     }
@@ -564,34 +625,45 @@ internal object OrgsListArtifactDeploymentRecordsOperation {
 
 internal object OrgsListArtifactStorageRecordsOperation {
     /**
-     * List artifact storage records with a given subject digest for repositories owned by an organization. Results are
-     * filtered by the authenticated user's permissions; records for repositories the user cannot read are omitted.
-     * Fine-grained access tokens require the `artifact-metadata:read` permission.
+     * List artifact storage records with a given subject digest for repositories owned by an
+     * organization. Results are filtered by the authenticated user's permissions; records for
+     * repositories the user cannot read are omitted. Fine-grained access tokens require the
+     * `artifact-metadata:read` permission.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param subjectDigest The parameter should be set to the attestation's
-     *   subject's SHA256 digest, in the form `sha256:HEX_DIGEST`.
+     * @param subjectDigest The parameter should be set to the attestation's subject's SHA256
+     *   digest, in the form `sha256:HEX_DIGEST`.
      */
     suspend fun orgsListArtifactStorageRecords(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Orgs.OrgsListArtifactStorageRecordsResponse {
-        return orgsListArtifactStorageRecordsWithRawResponse(clientConfig, org, subjectDigest, options).data
+        return orgsListArtifactStorageRecordsWithRawResponse(
+                clientConfig,
+                org,
+                subjectDigest,
+                options,
+            )
+            .data
     }
 
     /**
-     * [orgsListArtifactStorageRecords], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListArtifactStorageRecords], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListArtifactStorageRecordsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         subjectDigest: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Orgs.OrgsListArtifactStorageRecordsResponse> {
-        Validation.validateLength("subject_digest", subjectDigest, Validation.LengthOpts(min = 71, max = 71))
+        Validation.validateLength(
+            "subject_digest",
+            subjectDigest,
+            Validation.LengthOpts(min = 71, max = 71),
+        )
         Validation.validatePattern("subject_digest", subjectDigest, "^sha256:[a-f0-9]{64}$")
 
         return SdkClient.request<Orgs.OrgsListArtifactStorageRecordsResponse>(
@@ -602,7 +674,7 @@ internal object OrgsListArtifactStorageRecordsOperation {
                     "/storage-records",
                 config = clientConfig,
                 operationId = "orgsListArtifactStorageRecords",
-                options = options
+                options = options,
             )
         )
     }

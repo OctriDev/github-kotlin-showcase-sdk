@@ -10,48 +10,36 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A collection of related issues and pull requests.
- */
+/** A collection of related issues and pull requests. */
 data class Milestone(
     val url: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("labels_url") val labelsUrl: String,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The number of the milestone.
-     */
+    /** The number of the milestone. */
     val number: Long,
-    /**
-     * The state of the milestone.
-     */
+    /** The state of the milestone. */
     val state: MilestoneStateEnum,
-    /**
-     * The title of the milestone.
-     */
+    /** The title of the milestone. */
     val title: String,
     @get:JsonInclude val description: String?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val creator: NullableSimpleUser?,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("closed_issues") val closedIssues: Long,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
-    @get:JsonInclude @JsonProperty("due_on") val dueOn: OffsetDateTime?
+    @get:JsonInclude @JsonProperty("due_on") val dueOn: OffsetDateTime?,
 ) : SdkResource()
 
-/**
- * The state of the milestone.
- */
-class MilestoneStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The state of the milestone. */
+class MilestoneStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MilestoneStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,6 +48,7 @@ class MilestoneStateEnum private constructor(
         @JvmField val CLOSED = MilestoneStateEnum("closed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MilestoneStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MilestoneStateEnum(value)
     }
 }

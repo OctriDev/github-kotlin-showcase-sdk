@@ -26,9 +26,9 @@ import kotlinx.coroutines.flow.Flow
 
 class BillingNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of an
-     * organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-     * accessible via this endpoint.
+     * Gets a report of AI credit usage for an organization. To use this endpoint, you must be an
+     * administrator of an organization within an enterprise or an organization account. **Note:**
+     * Only data from the past 24 months is accessible via this endpoint.
      */
     suspend fun getGithubBillingAiCreditUsageReportOrg(
         org: String,
@@ -38,24 +38,25 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingAiCreditUsageReportOrg {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingAiCreditUsageReportOrg(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            user,
-            model,
-            product,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingAiCreditUsageReportOrg(
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                user,
+                model,
+                product,
+                options,
+            )
     }
 
     /**
-     * Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
-     * Each page returns up to 100 budgets.
+     * Gets all budgets for an organization. The authenticated user must be an organization admin or
+     * billing manager. Each page returns up to 100 budgets.
      */
     suspend fun getAllBudgetsOrg(
         org: String,
@@ -63,7 +64,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAllBudgets {
         return dev.octri.showcase.github.methods.Billing.billingGetAllBudgetsOrg(
             clientConfig,
@@ -72,13 +73,13 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             perPage,
             scope,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
-     * Each page returns up to 100 budgets.
+     * Gets all budgets for an organization. The authenticated user must be an organization admin or
+     * billing manager. Each page returns up to 100 budgets.
      */
     fun getAllBudgetsOrgPaginated(
         org: String,
@@ -86,7 +87,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Budget> {
         return dev.octri.showcase.github.methods.Billing.billingGetAllBudgetsOrgPaginated(
             clientConfig,
@@ -95,13 +96,13 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             perPage,
             scope,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
-     * Each page returns up to 100 budgets.
+     * Gets all budgets for an organization. The authenticated user must be an organization admin or
+     * billing manager. Each page returns up to 100 budgets.
      */
     fun getAllBudgetsOrgPages(
         org: String,
@@ -109,7 +110,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<GetAllBudgets, Budget>> {
         return dev.octri.showcase.github.methods.Billing.billingGetAllBudgetsOrgPages(
             clientConfig,
@@ -118,30 +119,33 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             perPage,
             scope,
             user,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define
-     * what the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for
-     * user-scoped budgets. The authenticated user must be an organization admin or billing manager.
+     * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and
+     * `budget_product_sku` to define what the budget covers; `user` is required when the scope is
+     * `user`, and `expires_at` is supported only for user-scoped budgets. The authenticated user
+     * must be an organization admin or billing manager.
      *
-     * Creates a new budget for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Creates a new budget for an organization. The authenticated user must be an organization
+     * admin or billing manager.
      */
     suspend fun createOrganizationBudget(
         org: String,
         budgetAmount: Long? = null,
         preventFurtherUsage: Boolean? = null,
-        budgetAlerting: dev.octri.showcase.github.methods.Billing.BillingCreateOrganizationBudgetBudgetAlerting? = null,
+        budgetAlerting:
+            dev.octri.showcase.github.methods.Billing.BillingCreateOrganizationBudgetBudgetAlerting? =
+            null,
         budgetScope: BillingCreateOrganizationBudgetBudgetScopeEnum? = null,
         budgetEntityName: String? = null,
         budgetType: BillingCreateOrganizationBudgetBudgetTypeEnum? = null,
         budgetProductSku: String? = null,
         user: String? = null,
         expiresAt: LocalDate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBudget {
         return dev.octri.showcase.github.methods.Billing.billingCreateOrganizationBudget(
             clientConfig,
@@ -155,33 +159,45 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             budgetProductSku,
             user,
             expiresAt,
-            options
+            options,
         )
     }
 
     /**
      * Gets a budget by ID. The authenticated user must be an organization admin or billing manager.
      */
-    suspend fun getBudgetOrg(org: String, budgetId: String, options: RequestOptions? = null): GetBudget {
-        return dev.octri.showcase.github.methods.Billing.billingGetBudgetOrg(clientConfig, org, budgetId, options)
+    suspend fun getBudgetOrg(
+        org: String,
+        budgetId: String,
+        options: RequestOptions? = null,
+    ): GetBudget {
+        return dev.octri.showcase.github.methods.Billing.billingGetBudgetOrg(
+            clientConfig,
+            org,
+            budgetId,
+            options,
+        )
     }
 
     /**
-     * Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates
-     * are supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the expiration date.
-     * The authenticated user must be an organization admin or billing manager.
+     * Updates an existing budget for an organization. Supply the budget fields you want to change;
+     * expiration updates are supported only for existing user-scoped budgets, and setting
+     * `expires_at` to `0` removes the expiration date. The authenticated user must be an
+     * organization admin or billing manager.
      *
-     * Updates an existing budget for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Updates an existing budget for an organization. The authenticated user must be an
+     * organization admin or billing manager.
      */
     suspend fun updateBudgetOrg(
         org: String,
         budgetId: String,
         budgetAmount: Long? = null,
         preventFurtherUsage: Boolean? = null,
-        budgetAlerting: dev.octri.showcase.github.methods.Billing.BillingUpdateBudgetOrgBudgetAlerting? = null,
+        budgetAlerting:
+            dev.octri.showcase.github.methods.Billing.BillingUpdateBudgetOrgBudgetAlerting? =
+            null,
         expiresAt: BillingUpdateBudgetOrgBodyExpiresAt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateBudget {
         return dev.octri.showcase.github.methods.Billing.billingUpdateBudgetOrg(
             clientConfig,
@@ -191,22 +207,31 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             preventFurtherUsage,
             budgetAlerting,
             expiresAt,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Deletes a budget by ID for an organization. The authenticated user must be an organization
+     * admin or billing manager.
      */
-    suspend fun deleteBudgetOrg(org: String, budgetId: String, options: RequestOptions? = null): DeleteBudget {
-        return dev.octri.showcase.github.methods.Billing.billingDeleteBudgetOrg(clientConfig, org, budgetId, options)
+    suspend fun deleteBudgetOrg(
+        org: String,
+        budgetId: String,
+        options: RequestOptions? = null,
+    ): DeleteBudget {
+        return dev.octri.showcase.github.methods.Billing.billingDeleteBudgetOrg(
+            clientConfig,
+            org,
+            budgetId,
+            options,
+        )
     }
 
     /**
-     * Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator of
-     * an organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-     * accessible via this endpoint.
+     * Gets a report of premium request usage for an organization. To use this endpoint, you must be
+     * an administrator of an organization within an enterprise or an organization account.
+     * **Note:** Only data from the past 24 months is accessible via this endpoint.
      */
     suspend fun getGithubBillingPremiumRequestUsageReportOrg(
         org: String,
@@ -216,33 +241,34 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPremiumRequestUsageReportOrg {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingPremiumRequestUsageReportOrg(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            user,
-            model,
-            product,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingPremiumRequestUsageReportOrg(
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                user,
+                model,
+                product,
+                options,
+            )
     }
 
     /**
-     * Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
-     * organization within an enterprise or an organization account. **Note:** This endpoint is only available to
-     * organizations with access to the enhanced billing platform. For more information, see "About the enhanced billing
-     * platform."
+     * Gets a report of the total usage for an organization. To use this endpoint, you must be an
+     * administrator of an organization within an enterprise or an organization account. **Note:**
+     * This endpoint is only available to organizations with access to the enhanced billing
+     * platform. For more information, see "About the enhanced billing platform."
      */
     suspend fun getGithubBillingUsageReportOrg(
         org: String,
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageReport {
         return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageReportOrg(
             clientConfig,
@@ -250,14 +276,15 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             year,
             month,
             day,
-            options
+            options,
         )
     }
 
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
-     * organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
-     * organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+     * > report of usage for an organization. To use this endpoint, you must be an administrator of
+     * > an organization within an enterprise or an organization account. **Note:** Only data from
+     * > the past 24 months is accessible via this endpoint.
      */
     suspend fun getGithubBillingUsageSummaryReportOrg(
         org: String,
@@ -267,24 +294,25 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageSummaryReportOrg {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageSummaryReportOrg(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            repository,
-            product,
-            sku,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingUsageSummaryReportOrg(
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                repository,
+                product,
+                sku,
+                options,
+            )
     }
 
     /**
-     * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
-     * endpoint.
+     * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is
+     * accessible via this endpoint.
      */
     suspend fun getGithubBillingAiCreditUsageReportUser(
         username: String,
@@ -293,23 +321,24 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingAiCreditUsageReportUser {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingAiCreditUsageReportUser(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            model,
-            product,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingAiCreditUsageReportUser(
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                model,
+                product,
+                options,
+            )
     }
 
     /**
-     * Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible via
-     * this endpoint.
+     * Gets a report of premium request usage for a user. **Note:** Only data from the past 24
+     * months is accessible via this endpoint.
      */
     suspend fun getGithubBillingPremiumRequestUsageReportUser(
         username: String,
@@ -318,30 +347,31 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPremiumRequestUsageReportUser {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingPremiumRequestUsageReportUser(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            model,
-            product,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingPremiumRequestUsageReportUser(
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                model,
+                product,
+                options,
+            )
     }
 
     /**
-     * Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access to
-     * the enhanced billing platform.
+     * Gets a report of the total usage for a user. **Note:** This endpoint is only available to
+     * users with access to the enhanced billing platform.
      */
     suspend fun getGithubBillingUsageReportUser(
         username: String,
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageReportUser {
         return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageReportUser(
             clientConfig,
@@ -349,13 +379,14 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             year,
             month,
             day,
-            options
+            options,
         )
     }
 
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for a
-     * user. **Note:** Only data from the past 24 months is accessible via this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+     * > report of usage for a user. **Note:** Only data from the past 24 months is accessible via
+     * > this endpoint.
      */
     suspend fun getGithubBillingUsageSummaryReportUser(
         username: String,
@@ -365,30 +396,37 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageSummaryReportUser {
-        return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageSummaryReportUser(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            repository,
-            product,
-            sku,
-            options
-        )
+        return dev.octri.showcase.github.methods.Billing
+            .billingGetGithubBillingUsageSummaryReportUser(
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                repository,
+                product,
+                sku,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BillingNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BillingNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of
-         * an organization within an enterprise or an organization account. **Note:** Only data from the past 24 months
-         * is accessible via this endpoint.
+         * Gets a report of AI credit usage for an organization. To use this endpoint, you must be
+         * an administrator of an organization within an enterprise or an organization account.
+         * **Note:** Only data from the past 24 months is accessible via this endpoint.
          */
         suspend fun getGithubBillingAiCreditUsageReportOrg(
             org: String,
@@ -398,24 +436,25 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             user: String? = null,
             model: String? = null,
             product: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingAiCreditUsageReportOrg> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingAiCreditUsageReportOrgWithRawResponse(
-                clientConfig,
-                org,
-                year,
-                month,
-                day,
-                user,
-                model,
-                product,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingAiCreditUsageReportOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    year,
+                    month,
+                    day,
+                    user,
+                    model,
+                    product,
+                    options,
+                )
         }
 
         /**
-         * Gets all budgets for an organization. The authenticated user must be an organization admin or billing
-         * manager. Each page returns up to 100 budgets.
+         * Gets all budgets for an organization. The authenticated user must be an organization
+         * admin or billing manager. Each page returns up to 100 budgets.
          */
         suspend fun getAllBudgetsOrg(
             org: String,
@@ -423,7 +462,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             scope: BillingGetAllBudgetsOrgScope? = null,
             user: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetAllBudgets> {
             return dev.octri.showcase.github.methods.Billing.billingGetAllBudgetsOrgWithRawResponse(
                 clientConfig,
@@ -432,23 +471,25 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
                 perPage,
                 scope,
                 user,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define
-         * what the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for
-         * user-scoped budgets. The authenticated user must be an organization admin or billing manager.
+         * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and
+         * `budget_product_sku` to define what the budget covers; `user` is required when the scope
+         * is `user`, and `expires_at` is supported only for user-scoped budgets. The authenticated
+         * user must be an organization admin or billing manager.
          *
-         * Creates a new budget for an organization. The authenticated user must be an organization admin or billing
-         * manager.
+         * Creates a new budget for an organization. The authenticated user must be an organization
+         * admin or billing manager.
          */
         suspend fun createOrganizationBudget(
             org: String,
             budgetAmount: Long? = null,
             preventFurtherUsage: Boolean? = null,
-            budgetAlerting: dev.octri.showcase.github.methods.Billing.BillingCreateOrganizationBudgetBudgetAlerting? =
+            budgetAlerting:
+                dev.octri.showcase.github.methods.Billing.BillingCreateOrganizationBudgetBudgetAlerting? =
                 null,
             budgetScope: BillingCreateOrganizationBudgetBudgetScopeEnum? = null,
             budgetEntityName: String? = null,
@@ -456,56 +497,61 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             budgetProductSku: String? = null,
             user: String? = null,
             expiresAt: LocalDate? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CreateBudget> {
-            return dev.octri.showcase.github.methods.Billing.billingCreateOrganizationBudgetWithRawResponse(
-                clientConfig,
-                org,
-                budgetAmount,
-                preventFurtherUsage,
-                budgetAlerting,
-                budgetScope,
-                budgetEntityName,
-                budgetType,
-                budgetProductSku,
-                user,
-                expiresAt,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingCreateOrganizationBudgetWithRawResponse(
+                    clientConfig,
+                    org,
+                    budgetAmount,
+                    preventFurtherUsage,
+                    budgetAlerting,
+                    budgetScope,
+                    budgetEntityName,
+                    budgetType,
+                    budgetProductSku,
+                    user,
+                    expiresAt,
+                    options,
+                )
         }
 
         /**
-         * Gets a budget by ID. The authenticated user must be an organization admin or billing manager.
+         * Gets a budget by ID. The authenticated user must be an organization admin or billing
+         * manager.
          */
         suspend fun getBudgetOrg(
             org: String,
             budgetId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetBudget> {
             return dev.octri.showcase.github.methods.Billing.billingGetBudgetOrgWithRawResponse(
                 clientConfig,
                 org,
                 budgetId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing budget for an organization. Supply the budget fields you want to change; expiration
-         * updates are supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the
-         * expiration date. The authenticated user must be an organization admin or billing manager.
+         * Updates an existing budget for an organization. Supply the budget fields you want to
+         * change; expiration updates are supported only for existing user-scoped budgets, and
+         * setting `expires_at` to `0` removes the expiration date. The authenticated user must be
+         * an organization admin or billing manager.
          *
-         * Updates an existing budget for an organization. The authenticated user must be an organization admin or
-         * billing manager.
+         * Updates an existing budget for an organization. The authenticated user must be an
+         * organization admin or billing manager.
          */
         suspend fun updateBudgetOrg(
             org: String,
             budgetId: String,
             budgetAmount: Long? = null,
             preventFurtherUsage: Boolean? = null,
-            budgetAlerting: dev.octri.showcase.github.methods.Billing.BillingUpdateBudgetOrgBudgetAlerting? = null,
+            budgetAlerting:
+                dev.octri.showcase.github.methods.Billing.BillingUpdateBudgetOrgBudgetAlerting? =
+                null,
             expiresAt: BillingUpdateBudgetOrgBodyExpiresAt? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<UpdateBudget> {
             return dev.octri.showcase.github.methods.Billing.billingUpdateBudgetOrgWithRawResponse(
                 clientConfig,
@@ -515,31 +561,31 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
                 preventFurtherUsage,
                 budgetAlerting,
                 expiresAt,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing
-         * manager.
+         * Deletes a budget by ID for an organization. The authenticated user must be an
+         * organization admin or billing manager.
          */
         suspend fun deleteBudgetOrg(
             org: String,
             budgetId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeleteBudget> {
             return dev.octri.showcase.github.methods.Billing.billingDeleteBudgetOrgWithRawResponse(
                 clientConfig,
                 org,
                 budgetId,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a report of premium request usage for an organization. To use this endpoint, you must be an
-         * administrator of an organization within an enterprise or an organization account. **Note:** Only data from
-         * the past 24 months is accessible via this endpoint.
+         * Gets a report of premium request usage for an organization. To use this endpoint, you
+         * must be an administrator of an organization within an enterprise or an organization
+         * account. **Note:** Only data from the past 24 months is accessible via this endpoint.
          */
         suspend fun getGithubBillingPremiumRequestUsageReportOrg(
             org: String,
@@ -549,48 +595,51 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             user: String? = null,
             model: String? = null,
             product: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingPremiumRequestUsageReportOrg> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingPremiumRequestUsageReportOrgWithRawResponse(
-                clientConfig,
-                org,
-                year,
-                month,
-                day,
-                user,
-                model,
-                product,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingPremiumRequestUsageReportOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    year,
+                    month,
+                    day,
+                    user,
+                    model,
+                    product,
+                    options,
+                )
         }
 
         /**
-         * Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of
-         * an organization within an enterprise or an organization account. **Note:** This endpoint is only available to
-         * organizations with access to the enhanced billing platform. For more information, see "About the enhanced
-         * billing platform."
+         * Gets a report of the total usage for an organization. To use this endpoint, you must be
+         * an administrator of an organization within an enterprise or an organization account.
+         * **Note:** This endpoint is only available to organizations with access to the enhanced
+         * billing platform. For more information, see "About the enhanced billing platform."
          */
         suspend fun getGithubBillingUsageReportOrg(
             org: String,
             year: Long? = null,
             month: Long? = null,
             day: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingUsageReport> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageReportOrgWithRawResponse(
-                clientConfig,
-                org,
-                year,
-                month,
-                day,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingUsageReportOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    year,
+                    month,
+                    day,
+                    options,
+                )
         }
 
         /**
-         * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for
-         * an organization. To use this endpoint, you must be an administrator of an organization within an enterprise
-         * or an organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
+         * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+         * > report of usage for an organization. To use this endpoint, you must be an administrator
+         * > of an organization within an enterprise or an organization account. **Note:** Only data
+         * > from the past 24 months is accessible via this endpoint.
          */
         suspend fun getGithubBillingUsageSummaryReportOrg(
             org: String,
@@ -600,24 +649,25 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             repository: String? = null,
             product: String? = null,
             sku: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingUsageSummaryReportOrg> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageSummaryReportOrgWithRawResponse(
-                clientConfig,
-                org,
-                year,
-                month,
-                day,
-                repository,
-                product,
-                sku,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingUsageSummaryReportOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    year,
+                    month,
+                    day,
+                    repository,
+                    product,
+                    sku,
+                    options,
+                )
         }
 
         /**
-         * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via
-         * this endpoint.
+         * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months
+         * is accessible via this endpoint.
          */
         suspend fun getGithubBillingAiCreditUsageReportUser(
             username: String,
@@ -626,23 +676,24 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             day: Long? = null,
             model: String? = null,
             product: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingAiCreditUsageReportUser> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingAiCreditUsageReportUserWithRawResponse(
-                clientConfig,
-                username,
-                year,
-                month,
-                day,
-                model,
-                product,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingAiCreditUsageReportUserWithRawResponse(
+                    clientConfig,
+                    username,
+                    year,
+                    month,
+                    day,
+                    model,
+                    product,
+                    options,
+                )
         }
 
         /**
-         * Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible
-         * via this endpoint.
+         * Gets a report of premium request usage for a user. **Note:** Only data from the past 24
+         * months is accessible via this endpoint.
          */
         suspend fun getGithubBillingPremiumRequestUsageReportUser(
             username: String,
@@ -651,44 +702,47 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             day: Long? = null,
             model: String? = null,
             product: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingPremiumRequestUsageReportUser> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingPremiumRequestUsageReportUserWithRawResponse(
-                clientConfig,
-                username,
-                year,
-                month,
-                day,
-                model,
-                product,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingPremiumRequestUsageReportUserWithRawResponse(
+                    clientConfig,
+                    username,
+                    year,
+                    month,
+                    day,
+                    model,
+                    product,
+                    options,
+                )
         }
 
         /**
-         * Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access
-         * to the enhanced billing platform.
+         * Gets a report of the total usage for a user. **Note:** This endpoint is only available to
+         * users with access to the enhanced billing platform.
          */
         suspend fun getGithubBillingUsageReportUser(
             username: String,
             year: Long? = null,
             month: Long? = null,
             day: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingUsageReportUser> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageReportUserWithRawResponse(
-                clientConfig,
-                username,
-                year,
-                month,
-                day,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingUsageReportUserWithRawResponse(
+                    clientConfig,
+                    username,
+                    year,
+                    month,
+                    day,
+                    options,
+                )
         }
 
         /**
-         * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for
-         * a user. **Note:** Only data from the past 24 months is accessible via this endpoint.
+         * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+         * > report of usage for a user. **Note:** Only data from the past 24 months is accessible
+         * > via this endpoint.
          */
         suspend fun getGithubBillingUsageSummaryReportUser(
             username: String,
@@ -698,20 +752,20 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             repository: String? = null,
             product: String? = null,
             sku: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingUsageSummaryReportUser> {
-            return dev.octri.showcase.github.methods.Billing.billingGetGithubBillingUsageSummaryReportUserWithRawResponse(
-                clientConfig,
-                username,
-                year,
-                month,
-                day,
-                repository,
-                product,
-                sku,
-                options
-            )
+            return dev.octri.showcase.github.methods.Billing
+                .billingGetGithubBillingUsageSummaryReportUserWithRawResponse(
+                    clientConfig,
+                    username,
+                    year,
+                    month,
+                    day,
+                    repository,
+                    product,
+                    sku,
+                    options,
+                )
         }
-
     }
 }

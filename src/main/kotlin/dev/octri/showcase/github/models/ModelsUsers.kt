@@ -20,24 +20,22 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Email
- */
+/** Email */
 data class Email(
     val email: String,
     val primary: Boolean,
     val verified: Boolean,
-    @get:JsonInclude val visibility: String?
+    @get:JsonInclude val visibility: String?,
 ) : SdkResource()
 
 data class GpgKeyEmailsItem(
     val email: String? = null,
-    val verified: Boolean? = null
+    val verified: Boolean? = null,
 ) : SdkResource()
 
 data class GpgKeySubkeysItemEmailsItem(
     val email: String? = null,
-    val verified: Boolean? = null
+    val verified: Boolean? = null,
 ) : SdkResource()
 
 data class GpgKeySubkeysItem(
@@ -54,12 +52,10 @@ data class GpgKeySubkeysItem(
     @JsonProperty("created_at") val createdAt: String? = null,
     @JsonProperty("expires_at") val expiresAt: String? = null,
     @JsonProperty("raw_key") val rawKey: String? = null,
-    val revoked: Boolean? = null
+    val revoked: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A unique encryption key
- */
+/** A unique encryption key */
 data class GpgKey(
     val id: Long,
     @get:JsonInclude @JsonProperty("primary_key_id") val primaryKeyId: Long?,
@@ -75,24 +71,18 @@ data class GpgKey(
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: OffsetDateTime?,
     val revoked: Boolean,
     @get:JsonInclude @JsonProperty("raw_key") val rawKey: String?,
-    val name: String? = null
+    val name: String? = null,
 ) : SdkResource()
 
 data class HovercardContextsItem(
     val message: String,
-    val octicon: String
+    val octicon: String,
 ) : SdkResource()
 
-/**
- * Hovercard
- */
-data class Hovercard(
-    val contexts: List<HovercardContextsItem>
-) : SdkResource()
+/** Hovercard */
+data class Hovercard(val contexts: List<HovercardContextsItem>) : SdkResource()
 
-/**
- * Key
- */
+/** Key */
 data class Key(
     val key: String,
     val id: Long,
@@ -101,30 +91,27 @@ data class Key(
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     val verified: Boolean,
     @JsonProperty("read_only") val readOnly: Boolean,
-    @JsonProperty("last_used") val lastUsed: OffsetDateTime? = null
+    @JsonProperty("last_used") val lastUsed: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Key Simple
- */
+/** Key Simple */
 data class KeySimple(
     val id: Long,
     val key: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    @JsonProperty("last_used") val lastUsed: OffsetDateTime? = null
+    @JsonProperty("last_used") val lastUsed: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class PrivateUserPlan(
     val collaborators: Long,
     val name: String,
     val space: Long,
-    @JsonProperty("private_repos") val privateRepos: Long
+    @JsonProperty("private_repos") val privateRepos: Long,
 ) : SdkResource()
 
-/**
- * Private User
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Private User */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class PrivateUser(
     val login: String,
     val id: Long,
@@ -168,20 +155,19 @@ class PrivateUser(
     @JsonProperty("twitter_username") val twitterUsername: String? = null,
     val plan: PrivateUserPlan? = null,
     @JsonProperty("business_plus") val businessPlus: Boolean? = null,
-    @JsonProperty("ldap_dn") val ldapDn: String? = null
+    @JsonProperty("ldap_dn") val ldapDn: String? = null,
 ) : SdkResource(), UsersGetAuthenticatedResponse, UsersGetByIdResponse, UsersGetByUsernameResponse
 
 data class PublicUserPlan(
     val collaborators: Long,
     val name: String,
     val space: Long,
-    @JsonProperty("private_repos") val privateRepos: Long
+    @JsonProperty("private_repos") val privateRepos: Long,
 ) : SdkResource()
 
-/**
- * Public User
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Public User */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 class PublicUser(
     val login: String,
     val id: Long,
@@ -222,33 +208,30 @@ class PublicUser(
     @JsonProperty("total_private_repos") val totalPrivateRepos: Long? = null,
     @JsonProperty("owned_private_repos") val ownedPrivateRepos: Long? = null,
     @JsonProperty("disk_usage") val diskUsage: Long? = null,
-    val collaborators: Long? = null
+    val collaborators: Long? = null,
 ) : SdkResource(), UsersGetAuthenticatedResponse, UsersGetByIdResponse, UsersGetByUsernameResponse
 
-/**
- * Social media account
- */
+/** Social media account */
 data class SocialAccount(
     val provider: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * A public SSH key used to sign Git commits
- */
+/** A public SSH key used to sign Git commits */
 data class SshSigningKey(
     val key: String,
     val id: Long,
     val title: String,
-    @JsonProperty("created_at") val createdAt: OffsetDateTime
+    @JsonProperty("created_at") val createdAt: OffsetDateTime,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsersAddEmailForAuthenticatedUserBodyObject(
     /**
-     * Adds one or more email addresses to your GitHub account. Must contain at least one email address. **Note:**
-     * Alternatively, you can pass a single email address or an `array` of emails addresses directly, but we recommend
-     * that you pass an object using the `emails` key.
+     * Adds one or more email addresses to your GitHub account. Must contain at least one email
+     * address. **Note:** Alternatively, you can pass a single email address or an `array` of emails
+     * addresses directly, but we recommend that you pass an object using the `emails` key.
      */
     val emails: List<String>
 ) : SdkResource(), UsersAddEmailForAuthenticatedUserBody
@@ -263,9 +246,8 @@ sealed interface UsersAddEmailForAuthenticatedUserBody {
         ): UsersAddEmailForAuthenticatedUserBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UsersAddEmailForAuthenticatedUserBody>> = listOf(
-                UsersAddEmailForAuthenticatedUserBodyObject::class.java
-            )
+            val objectTypes: List<Class<out UsersAddEmailForAuthenticatedUserBody>> =
+                listOf(UsersAddEmailForAuthenticatedUserBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -274,59 +256,62 @@ sealed interface UsersAddEmailForAuthenticatedUserBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UsersAddEmailForAuthenticatedUserBody::class.java,
-                    "no UsersAddEmailForAuthenticatedUserBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UsersAddEmailForAuthenticatedUserBody::class.java,
+                        "no UsersAddEmailForAuthenticatedUserBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UsersAddEmailForAuthenticatedUserBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UsersAddEmailForAuthenticatedUserBody
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : UsersAddEmailForAuthenticatedUserBody
 
     companion object {
         fun of(value: List<String>): UsersAddEmailForAuthenticatedUserBody = ListValue(value)
+
         fun of(value: String): UsersAddEmailForAuthenticatedUserBody = StringValue(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsersDeleteAttestationsBulkBodyWithSubjectDigests(
-    /**
-     * List of subject digests associated with the artifact attestations to delete.
-     */
+    /** List of subject digests associated with the artifact attestations to delete. */
     @JsonProperty("subject_digests") val subjectDigests: List<String>
 ) : SdkResource(), UsersDeleteAttestationsBulkBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsersDeleteAttestationsBulkBodyWithAttestationIds(
-    /**
-     * List of unique IDs associated with the artifact attestations to delete.
-     */
+    /** List of unique IDs associated with the artifact attestations to delete. */
     @JsonProperty("attestation_ids") val attestationIds: List<Long>
 ) : SdkResource(), UsersDeleteAttestationsBulkBody
 
-/**
- * The request body must include either `subject_digests` or `attestation_ids`, but not both.
- */
+/** The request body must include either `subject_digests` or `attestation_ids`, but not both. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = UsersDeleteAttestationsBulkBodyWithSubjectDigests::class),
-    JsonSubTypes.Type(value = UsersDeleteAttestationsBulkBodyWithAttestationIds::class)
+    JsonSubTypes.Type(value = UsersDeleteAttestationsBulkBodyWithAttestationIds::class),
 )
 sealed interface UsersDeleteAttestationsBulkBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UsersDeleteEmailForAuthenticatedUserBodyObject(
-    /**
-     * Email addresses associated with the GitHub user account.
-     */
+    /** Email addresses associated with the GitHub user account. */
     val emails: List<String>
 ) : SdkResource(), UsersDeleteEmailForAuthenticatedUserBody
 
@@ -340,9 +325,8 @@ sealed interface UsersDeleteEmailForAuthenticatedUserBody {
         ): UsersDeleteEmailForAuthenticatedUserBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UsersDeleteEmailForAuthenticatedUserBody>> = listOf(
-                UsersDeleteEmailForAuthenticatedUserBodyObject::class.java
-            )
+            val objectTypes: List<Class<out UsersDeleteEmailForAuthenticatedUserBody>> =
+                listOf(UsersDeleteEmailForAuthenticatedUserBodyObject::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -351,24 +335,33 @@ sealed interface UsersDeleteEmailForAuthenticatedUserBody {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    UsersDeleteEmailForAuthenticatedUserBody::class.java,
-                    "no UsersDeleteEmailForAuthenticatedUserBody branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        UsersDeleteEmailForAuthenticatedUserBody::class.java,
+                        "no UsersDeleteEmailForAuthenticatedUserBody branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : UsersDeleteEmailForAuthenticatedUserBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        UsersDeleteEmailForAuthenticatedUserBody
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : UsersDeleteEmailForAuthenticatedUserBody
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        UsersDeleteEmailForAuthenticatedUserBody
 
     companion object {
         fun of(value: List<String>): UsersDeleteEmailForAuthenticatedUserBody = ListValue(value)
+
         fun of(value: String): UsersDeleteEmailForAuthenticatedUserBody = StringValue(value)
     }
 }
@@ -377,20 +370,25 @@ sealed interface UsersDeleteEmailForAuthenticatedUserBody {
     use = JsonTypeInfo.Id.NAME,
     property = "user_view_type",
     visible = true,
-    defaultImpl = UsersGetAuthenticatedResponse.Unknown::class
+    defaultImpl = UsersGetAuthenticatedResponse.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PrivateUser::class, name = "private"),
-    JsonSubTypes.Type(value = PublicUser::class, name = "public")
+    JsonSubTypes.Type(value = PublicUser::class, name = "public"),
 )
 sealed interface UsersGetAuthenticatedResponse {
-    /** A [UsersGetAuthenticatedResponse] whose `user_view_type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UsersGetAuthenticatedResponse {
+    /**
+     * A [UsersGetAuthenticatedResponse] whose `user_view_type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UsersGetAuthenticatedResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("user_view_type").asText()
+        val tag: String
+            get() = raw.path("user_view_type").asText()
     }
 }
 
@@ -398,20 +396,25 @@ sealed interface UsersGetAuthenticatedResponse {
     use = JsonTypeInfo.Id.NAME,
     property = "user_view_type",
     visible = true,
-    defaultImpl = UsersGetByIdResponse.Unknown::class
+    defaultImpl = UsersGetByIdResponse.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PrivateUser::class, name = "private"),
-    JsonSubTypes.Type(value = PublicUser::class, name = "public")
+    JsonSubTypes.Type(value = PublicUser::class, name = "public"),
 )
 sealed interface UsersGetByIdResponse {
-    /** A [UsersGetByIdResponse] whose `user_view_type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UsersGetByIdResponse {
+    /**
+     * A [UsersGetByIdResponse] whose `user_view_type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UsersGetByIdResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("user_view_type").asText()
+        val tag: String
+            get() = raw.path("user_view_type").asText()
     }
 }
 
@@ -419,19 +422,24 @@ sealed interface UsersGetByIdResponse {
     use = JsonTypeInfo.Id.NAME,
     property = "user_view_type",
     visible = true,
-    defaultImpl = UsersGetByUsernameResponse.Unknown::class
+    defaultImpl = UsersGetByUsernameResponse.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = PrivateUser::class, name = "private"),
-    JsonSubTypes.Type(value = PublicUser::class, name = "public")
+    JsonSubTypes.Type(value = PublicUser::class, name = "public"),
 )
 sealed interface UsersGetByUsernameResponse {
-    /** A [UsersGetByUsernameResponse] whose `user_view_type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : UsersGetByUsernameResponse {
+    /**
+     * A [UsersGetByUsernameResponse] whose `user_view_type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : UsersGetByUsernameResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("user_view_type").asText()
+        val tag: String
+            get() = raw.path("user_view_type").asText()
     }
 }

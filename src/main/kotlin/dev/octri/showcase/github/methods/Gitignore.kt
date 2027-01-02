@@ -11,17 +11,21 @@ import dev.octri.showcase.github.models.GitignoreTemplate
 
 object Gitignore {
 
-    /**
-     * List all templates available to pass as an option when creating a repository.
-     */
-    suspend fun listTemplates(clientConfig: ClientConfig, options: RequestOptions? = null): List<String> {
+    /** List all templates available to pass as an option when creating a repository. */
+    suspend fun listTemplates(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): List<String> {
         return listTemplatesWithRawResponse(clientConfig, options).data
     }
 
-    /** [listTemplates], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTemplates], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listTemplatesWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<String>> {
         return SdkClient.request<List<String>>(
             SdkClient.RequestSpec(
@@ -29,31 +33,36 @@ object Gitignore {
                 "/gitignore/templates",
                 config = clientConfig,
                 operationId = "listTemplates",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json` media type returns
-     * the raw `.gitignore` contents; the response object includes the template name and source.
+     * Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json`
+     * media type returns the raw `.gitignore` contents; the response object includes the template
+     * name and source.
      *
-     * Get the content of a gitignore template. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw .gitignore contents.
+     * Get the content of a gitignore template. This endpoint supports the following custom media
+     * types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+     * Returns the raw .gitignore contents.
      */
     suspend fun gitignoreGetTemplate(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GitignoreTemplate {
         return gitignoreGetTemplateWithRawResponse(clientConfig, name, options).data
     }
 
-    /** [gitignoreGetTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [gitignoreGetTemplate], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun gitignoreGetTemplateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GitignoreTemplate> {
         return SdkClient.request<GitignoreTemplate>(
             SdkClient.RequestSpec(
@@ -61,9 +70,8 @@ object Gitignore {
                 "/gitignore/templates/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
                 operationId = "gitignoreGetTemplate",
-                options = options
+                options = options,
             )
         )
     }
-
 }

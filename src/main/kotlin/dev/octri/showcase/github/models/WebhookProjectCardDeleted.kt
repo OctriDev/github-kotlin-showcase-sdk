@@ -32,41 +32,40 @@ data class WebhookProjectCardDeletedProjectCardCreator(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookProjectCardDeletedProjectCardCreatorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookProjectCardDeletedProjectCardCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookProjectCardDeletedProjectCardCreatorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookProjectCardDeletedProjectCardCreatorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookProjectCardDeletedProjectCardCreatorTypeEnum("Bot")
         @JvmField val USER = WebhookProjectCardDeletedProjectCardCreatorTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookProjectCardDeletedProjectCardCreatorTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION = WebhookProjectCardDeletedProjectCardCreatorTypeEnum("Organization")
         @JvmField val MANNEQUIN = WebhookProjectCardDeletedProjectCardCreatorTypeEnum("Mannequin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectCardDeletedProjectCardCreatorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectCardDeletedProjectCardCreatorTypeEnum(value)
     }
 }
 
 data class WebhookProjectCardDeletedProjectCard(
-    /**
-     * Whether or not the card is archived
-     */
+    /** Whether or not the card is archived */
     val archived: Boolean,
     @get:JsonInclude @JsonProperty("column_id") val columnId: Long?,
     @JsonProperty("column_url") val columnUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude val creator: WebhookProjectCardDeletedProjectCardCreator?,
-    /**
-     * The project card's ID
-     */
+    /** The project card's ID */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude val note: String?,
@@ -74,44 +73,45 @@ data class WebhookProjectCardDeletedProjectCard(
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
     @JsonProperty("after_id") val afterId: Long? = null,
-    @JsonProperty("content_url") val contentUrl: String? = null
+    @JsonProperty("content_url") val contentUrl: String? = null,
 ) : SdkResource()
 
 data class WebhookProjectCardDeleted(
     val action: WebhookProjectCardDeletedActionEnum,
     @JsonProperty("project_card") val projectCard: WebhookProjectCardDeletedProjectCard,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
-    val repository: NullableRepositoryWebhooks? = null
+    val repository: NullableRepositoryWebhooks? = null,
 ) : SdkResource()
 
-class WebhookProjectCardDeletedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookProjectCardDeletedActionEnum && value == other.value
+class WebhookProjectCardDeletedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookProjectCardDeletedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -119,6 +119,7 @@ class WebhookProjectCardDeletedActionEnum private constructor(
         @JvmField val DELETED = WebhookProjectCardDeletedActionEnum("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookProjectCardDeletedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookProjectCardDeletedActionEnum(value)
     }
 }

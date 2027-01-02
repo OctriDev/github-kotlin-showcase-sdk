@@ -16,32 +16,35 @@ data class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue(
     @JsonProperty("field_name") val fieldName: String? = null,
     @JsonProperty("project_number") val projectNumber: Long? = null,
     val from: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom? = null,
-    val to: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo? = null
+    val to: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookProjectsV2ItemEditedChangesWithFieldValue(
-    @JsonProperty("field_value") val fieldValue: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
+    @JsonProperty("field_value")
+    val fieldValue: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
 ) : SdkResource(), WebhookProjectsV2ItemEditedChanges
 
 data class WebhookProjectsV2ItemEditedChangesWithBodyBody(
     val from: String? = null,
-    val to: String? = null
+    val to: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookProjectsV2ItemEditedChangesWithBody(
     val body: WebhookProjectsV2ItemEditedChangesWithBodyBody
 ) : SdkResource(), WebhookProjectsV2ItemEditedChanges
 
 /**
- * The changes made to the item may involve modifications in the item's fields and draft issue body. It includes altered
- * values for text, number, date, single select, and iteration fields, along with the GraphQL node ID of the changed
- * field.
+ * The changes made to the item may involve modifications in the item's fields and draft issue body.
+ * It includes altered values for text, number, date, single select, and iteration fields, along
+ * with the GraphQL node ID of the changed field.
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = WebhookProjectsV2ItemEditedChangesWithFieldValue::class),
-    JsonSubTypes.Type(value = WebhookProjectsV2ItemEditedChangesWithBody::class)
+    JsonSubTypes.Type(value = WebhookProjectsV2ItemEditedChangesWithBody::class),
 )
 sealed interface WebhookProjectsV2ItemEditedChanges

@@ -11,13 +11,13 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookStatusBranchesItemCommit(
     @get:JsonInclude val sha: String?,
-    @get:JsonInclude val url: String?
+    @get:JsonInclude val url: String?,
 ) : SdkResource()
 
 data class WebhookStatusBranchesItem(
     val commit: WebhookStatusBranchesItemCommit,
     val name: String,
-    val protected: Boolean
+    val protected: Boolean,
 ) : SdkResource()
 
 data class WebhookStatusCommitAuthor(
@@ -41,14 +41,15 @@ data class WebhookStatusCommitAuthor(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookStatusCommitAuthorTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookStatusCommitAuthorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookStatusCommitAuthorTypeEnum && value == other.value
+class WebhookStatusCommitAuthorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookStatusCommitAuthorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,7 +59,8 @@ class WebhookStatusCommitAuthorTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookStatusCommitAuthorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookStatusCommitAuthorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookStatusCommitAuthorTypeEnum(value)
     }
 }
 
@@ -66,19 +68,19 @@ data class WebhookStatusCommitCommitAuthor(
     val date: String,
     val email: String,
     val name: String,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookStatusCommitCommitCommitter(
     val date: String,
     val email: String,
     val name: String,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookStatusCommitCommitTree(
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookStatusCommitCommitVerification(
@@ -86,37 +88,48 @@ data class WebhookStatusCommitCommitVerification(
     val reason: WebhookStatusCommitCommitVerificationReasonEnum,
     @get:JsonInclude val signature: String?,
     val verified: Boolean,
-    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?
+    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: String?,
 ) : SdkResource()
 
-class WebhookStatusCommitCommitVerificationReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookStatusCommitCommitVerificationReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookStatusCommitCommitVerificationReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val EXPIRED_KEY = WebhookStatusCommitCommitVerificationReasonEnum("expired_key")
-        @JvmField val NOT_SIGNING_KEY = WebhookStatusCommitCommitVerificationReasonEnum("not_signing_key")
-        @JvmField val GPGVERIFY_ERROR = WebhookStatusCommitCommitVerificationReasonEnum("gpgverify_error")
-        @JvmField val GPGVERIFY_UNAVAILABLE = WebhookStatusCommitCommitVerificationReasonEnum("gpgverify_unavailable")
+        @JvmField
+        val NOT_SIGNING_KEY = WebhookStatusCommitCommitVerificationReasonEnum("not_signing_key")
+        @JvmField
+        val GPGVERIFY_ERROR = WebhookStatusCommitCommitVerificationReasonEnum("gpgverify_error")
+        @JvmField
+        val GPGVERIFY_UNAVAILABLE =
+            WebhookStatusCommitCommitVerificationReasonEnum("gpgverify_unavailable")
         @JvmField val UNSIGNED = WebhookStatusCommitCommitVerificationReasonEnum("unsigned")
-        @JvmField val UNKNOWN_SIGNATURE_TYPE = WebhookStatusCommitCommitVerificationReasonEnum("unknown_signature_type")
+        @JvmField
+        val UNKNOWN_SIGNATURE_TYPE =
+            WebhookStatusCommitCommitVerificationReasonEnum("unknown_signature_type")
         @JvmField val NO_USER = WebhookStatusCommitCommitVerificationReasonEnum("no_user")
-        @JvmField val UNVERIFIED_EMAIL = WebhookStatusCommitCommitVerificationReasonEnum("unverified_email")
+        @JvmField
+        val UNVERIFIED_EMAIL = WebhookStatusCommitCommitVerificationReasonEnum("unverified_email")
         @JvmField val BAD_EMAIL = WebhookStatusCommitCommitVerificationReasonEnum("bad_email")
         @JvmField val UNKNOWN_KEY = WebhookStatusCommitCommitVerificationReasonEnum("unknown_key")
-        @JvmField val MALFORMED_SIGNATURE = WebhookStatusCommitCommitVerificationReasonEnum("malformed_signature")
+        @JvmField
+        val MALFORMED_SIGNATURE =
+            WebhookStatusCommitCommitVerificationReasonEnum("malformed_signature")
         @JvmField val INVALID = WebhookStatusCommitCommitVerificationReasonEnum("invalid")
         @JvmField val VALID = WebhookStatusCommitCommitVerificationReasonEnum("valid")
         @JvmField val BAD_CERT = WebhookStatusCommitCommitVerificationReasonEnum("bad_cert")
         @JvmField val OCSP_PENDING = WebhookStatusCommitCommitVerificationReasonEnum("ocsp_pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookStatusCommitCommitVerificationReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookStatusCommitCommitVerificationReasonEnum(value)
     }
 }
 
@@ -127,7 +140,7 @@ data class WebhookStatusCommitCommit(
     val message: String,
     val tree: WebhookStatusCommitCommitTree,
     val url: String,
-    val verification: WebhookStatusCommitCommitVerification
+    val verification: WebhookStatusCommitCommitVerification,
 ) : SdkResource()
 
 data class WebhookStatusCommitCommitter(
@@ -151,14 +164,15 @@ data class WebhookStatusCommitCommitter(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookStatusCommitCommitterTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookStatusCommitCommitterTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookStatusCommitCommitterTypeEnum && value == other.value
+class WebhookStatusCommitCommitterTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookStatusCommitCommitterTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -168,14 +182,15 @@ class WebhookStatusCommitCommitterTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookStatusCommitCommitterTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookStatusCommitCommitterTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookStatusCommitCommitterTypeEnum(value)
     }
 }
 
 data class WebhookStatusCommitParentsItem(
     @JsonProperty("html_url") val htmlUrl: String,
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookStatusCommit(
@@ -187,76 +202,66 @@ data class WebhookStatusCommit(
     @JsonProperty("node_id") val nodeId: String,
     val parents: List<WebhookStatusCommitParentsItem>,
     val sha: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookStatus(
     /**
-     * An array of branch objects containing the status' SHA. Each branch contains the given SHA, but the SHA may or may
-     * not be the head of the branch. The array includes a maximum of 10 branches.
+     * An array of branch objects containing the status' SHA. Each branch contains the given SHA,
+     * but the SHA may or may not be the head of the branch. The array includes a maximum of 10
+     * branches.
      */
     val branches: List<WebhookStatusBranchesItem>,
     val commit: WebhookStatusCommit,
     val context: String,
     @JsonProperty("created_at") val createdAt: String,
-    /**
-     * The optional human-readable description added to the status.
-     */
+    /** The optional human-readable description added to the status. */
     @get:JsonInclude val description: String?,
-    /**
-     * The unique identifier of the status.
-     */
+    /** The unique identifier of the status. */
     val id: Long,
     val name: String,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
-    /**
-     * The Commit SHA.
-     */
+    /** The Commit SHA. */
     val sha: String,
-    /**
-     * The new state. Can be `pending`, `success`, `failure`, or `error`.
-     */
+    /** The new state. Can be `pending`, `success`, `failure`, or `error`. */
     val state: WebhookStatusStateEnum,
-    /**
-     * The optional link added to the status.
-     */
+    /** The optional link added to the status. */
     @get:JsonInclude @JsonProperty("target_url") val targetUrl: String?,
     @JsonProperty("updated_at") val updatedAt: String,
     @JsonProperty("avatar_url") val avatarUrl: String? = null,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-/**
- * The new state. Can be `pending`, `success`, `failure`, or `error`.
- */
-class WebhookStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookStatusStateEnum && value == other.value
+/** The new state. Can be `pending`, `success`, `failure`, or `error`. */
+class WebhookStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -267,6 +272,7 @@ class WebhookStatusStateEnum private constructor(
         @JvmField val ERROR = WebhookStatusStateEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookStatusStateEnum(value)
     }
 }

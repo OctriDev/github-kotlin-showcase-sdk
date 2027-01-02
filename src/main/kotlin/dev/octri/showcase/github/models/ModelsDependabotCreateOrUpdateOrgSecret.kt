@@ -14,10 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-@JsonDeserialize(using = DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.Deserializer::class)
+@JsonDeserialize(
+    using = DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.Deserializer::class
+)
 sealed interface DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>() {
+    class Deserializer :
+        JsonDeserializer<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -25,24 +28,35 @@ sealed interface DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem 
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem::class.java,
-                    "no DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem::class.java,
+                        "no DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
 
     companion object {
-        fun of(value: Long): DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem = LongValue(value)
-        fun of(value: String): DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem = StringValue(value)
+        fun of(value: Long): DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem =
+            LongValue(value)
+
+        fun of(value: String): DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem =
+            StringValue(value)
     }
 }

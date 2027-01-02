@@ -25,26 +25,22 @@ import kotlinx.coroutines.flow.Flow
 object Campaigns {
 
     data class CampaignsCreateCampaignCodeScanningAlertsItem(
-        /**
-         * The repository id
-         */
+        /** The repository id */
         @JsonProperty("repository_id") val repositoryId: Long,
-        /**
-         * The alert numbers
-         */
-        @JsonProperty("alert_numbers") val alertNumbers: List<Long>
+        /** The alert numbers */
+        @JsonProperty("alert_numbers") val alertNumbers: List<Long>,
     ) : SdkResource()
 
     /**
-     * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Lists campaigns in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param state If specified, only campaigns with this state will be returned.
      * @param sort The property by which to sort the results.
@@ -57,22 +53,24 @@ object Campaigns {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CampaignSummary> {
         return campaignsListOrgCampaignsWithRawResponse(
-            clientConfig,
-            org,
-            page,
-            perPage,
-            direction,
-            state,
-            sort,
-            options
-        ).data
+                clientConfig,
+                org,
+                page,
+                perPage,
+                direction,
+                state,
+                sort,
+                options,
+            )
+            .data
     }
 
     /**
-     * [campaignsListOrgCampaigns], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [campaignsListOrgCampaigns], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun campaignsListOrgCampaignsWithRawResponse(
         clientConfig: ClientConfig,
@@ -82,37 +80,39 @@ object Campaigns {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CampaignSummary>> {
         return SdkClient.request<List<CampaignSummary>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/campaigns",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "direction" to SdkClient.queryValue(direction),
-                    "state" to SdkClient.queryValue(state),
-                    "sort" to SdkClient.queryValue(sort)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "direction" to SdkClient.queryValue(direction),
+                        "state" to SdkClient.queryValue(state),
+                        "sort" to SdkClient.queryValue(sort),
+                    ),
                 operationId = "campaignsListOrgCampaigns",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
 
     /**
-     * Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Lists campaigns in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      * @param direction The direction to sort the results by.
      * @param state If specified, only campaigns with this state will be returned.
      * @param sort The property by which to sort the results.
@@ -125,9 +125,20 @@ object Campaigns {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CampaignSummary> =
-        sdkItems(campaignsListOrgCampaignsPages(clientConfig, org, page, perPage, direction, state, sort, options))
+        sdkItems(
+            campaignsListOrgCampaignsPages(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                direction,
+                state,
+                sort,
+                options,
+            )
+        )
 
     /** The pages of [campaignsListOrgCampaignsPaginated], each with the answer it came in. */
     fun campaignsListOrgCampaignsPages(
@@ -138,33 +149,44 @@ object Campaigns {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         state: CampaignState? = null,
         sort: CampaignsListOrgCampaignsSort? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<CampaignSummary>, CampaignSummary>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = campaignsListOrgCampaigns(clientConfig, org, count, perPage, direction, state, sort, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<CampaignSummary>, CampaignSummary>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                campaignsListOrgCampaigns(
+                    clientConfig,
+                    org,
+                    count,
+                    perPage,
+                    direction,
+                    state,
+                    sort,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 
     /**
-     * Create a campaign for an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint. Fine-grained tokens must have the "Code scanning alerts" repository
-     * permissions (read) on all repositories included in the campaign.
+     * Create a campaign for an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint. Fine-grained tokens
+     * must have the "Code scanning alerts" repository permissions (read) on all repositories
+     * included in the campaign.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the campaign
      * @param description A description for the campaign
-     * @param endsAt The end date and time of the campaign. The date must be in the
-     *   future.
-     * @param managers The logins of the users to set as the campaign managers. At
-     *   this time, only a single manager can be supplied.
+     * @param endsAt The end date and time of the campaign. The date must be in the future.
+     * @param managers The logins of the users to set as the campaign managers. At this time, only a
+     *   single manager can be supplied.
      * @param teamManagers The slugs of the teams to set as the campaign managers.
      * @param contactLink The contact link of the campaign. Must be a URI.
      * @param codeScanningAlerts The code scanning alerts to include in this campaign
-     * @param generateIssues If true, will automatically generate issues for the
-     *   campaign. The default is false.
+     * @param generateIssues If true, will automatically generate issues for the campaign. The
+     *   default is false.
      */
     suspend fun campaignsCreateCampaign(
         clientConfig: ClientConfig,
@@ -177,25 +199,27 @@ object Campaigns {
         contactLink: String? = null,
         codeScanningAlerts: List<CampaignsCreateCampaignCodeScanningAlertsItem>? = null,
         generateIssues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
         return campaignsCreateCampaignWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            description,
-            endsAt,
-            managers,
-            teamManagers,
-            contactLink,
-            codeScanningAlerts,
-            generateIssues,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                description,
+                endsAt,
+                managers,
+                teamManagers,
+                contactLink,
+                codeScanningAlerts,
+                generateIssues,
+                options,
+            )
+            .data
     }
 
     /**
-     * [campaignsCreateCampaign], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [campaignsCreateCampaign], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun campaignsCreateCampaignWithRawResponse(
         clientConfig: ClientConfig,
@@ -208,11 +232,15 @@ object Campaigns {
         contactLink: String? = null,
         codeScanningAlerts: List<CampaignsCreateCampaignCodeScanningAlertsItem>? = null,
         generateIssues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CampaignSummary> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 50))
 
-        Validation.validateLength("description", description, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "description",
+            description,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
         Validation.validateDateTime("ends_at", endsAt)
 
@@ -229,7 +257,11 @@ object Campaigns {
         }
 
         if (codeScanningAlerts != null) {
-            Validation.validateItems("code_scanning_alerts", codeScanningAlerts, Validation.LengthOpts(min = 1))
+            Validation.validateItems(
+                "code_scanning_alerts",
+                codeScanningAlerts,
+                Validation.LengthOpts(min = 1),
+            )
         }
 
         return SdkClient.request<CampaignSummary>(
@@ -237,32 +269,34 @@ object Campaigns {
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/campaigns",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to description,
-                    "ends_at" to endsAt,
-                    "managers" to SdkClient.omitIfNull(managers),
-                    "team_managers" to SdkClient.omitIfNull(teamManagers),
-                    "contact_link" to SdkClient.omitIfNull(contactLink),
-                    "code_scanning_alerts" to
-                            SdkClient.omitIfNull(codeScanningAlerts),
-                            "generate_issues" to SdkClient.omitIfNull(generateIssues)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to description,
+                        "ends_at" to endsAt,
+                        "managers" to SdkClient.omitIfNull(managers),
+                        "team_managers" to SdkClient.omitIfNull(teamManagers),
+                        "contact_link" to SdkClient.omitIfNull(contactLink),
+                        "code_scanning_alerts" to SdkClient.omitIfNull(codeScanningAlerts),
+                        "generate_issues" to SdkClient.omitIfNull(generateIssues),
+                    ),
                 operationId = "campaignsCreateCampaign",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Gets a campaign for an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param campaignNumber The campaign number.
@@ -271,20 +305,26 @@ object Campaigns {
         clientConfig: ClientConfig,
         org: String,
         campaignNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
-        return campaignsGetCampaignSummaryWithRawResponse(clientConfig, org, campaignNumber, options).data
+        return campaignsGetCampaignSummaryWithRawResponse(
+                clientConfig,
+                org,
+                campaignNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [campaignsGetCampaignSummary], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [campaignsGetCampaignSummary], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun campaignsGetCampaignSummaryWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         campaignNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CampaignSummary> {
         return SdkClient.request<CampaignSummary>(
             SdkClient.RequestSpec(
@@ -294,26 +334,27 @@ object Campaigns {
                 config = clientConfig,
                 operationId = "campaignsGetCampaignSummary",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Updates a campaign in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param campaignNumber The campaign number.
      * @param name The name of the campaign
      * @param description A description for the campaign
-     * @param managers The logins of the users to set as the campaign managers. At
-     *   this time, only a single manager can be supplied.
+     * @param managers The logins of the users to set as the campaign managers. At this time, only a
+     *   single manager can be supplied.
      * @param teamManagers The slugs of the teams to set as the campaign managers.
      * @param endsAt The end date and time of the campaign, in ISO 8601 format':'
      *   YYYY-MM-DDTHH:MM:SSZ.
@@ -331,25 +372,27 @@ object Campaigns {
         endsAt: OffsetDateTime? = null,
         contactLink: String? = null,
         state: CampaignState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CampaignSummary {
         return campaignsUpdateCampaignWithRawResponse(
-            clientConfig,
-            org,
-            campaignNumber,
-            name,
-            description,
-            managers,
-            teamManagers,
-            endsAt,
-            contactLink,
-            state,
-            options
-        ).data
+                clientConfig,
+                org,
+                campaignNumber,
+                name,
+                description,
+                managers,
+                teamManagers,
+                endsAt,
+                contactLink,
+                state,
+                options,
+            )
+            .data
     }
 
     /**
-     * [campaignsUpdateCampaign], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [campaignsUpdateCampaign], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun campaignsUpdateCampaignWithRawResponse(
         clientConfig: ClientConfig,
@@ -362,14 +405,18 @@ object Campaigns {
         endsAt: OffsetDateTime? = null,
         contactLink: String? = null,
         state: CampaignState? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CampaignSummary> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 50))
         }
 
         if (description != null) {
-            Validation.validateLength("description", description, Validation.LengthOpts(min = 1, max = 255))
+            Validation.validateLength(
+                "description",
+                description,
+                Validation.LengthOpts(min = 1, max = 255),
+            )
         }
 
         if (managers != null) {
@@ -394,31 +441,33 @@ object Campaigns {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/campaigns" +
                     "/${SdkClient.encodePathSegment(campaignNumber, name = "campaign_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "managers" to SdkClient.omitIfNull(managers),
-                    "team_managers" to SdkClient.omitIfNull(teamManagers),
-                    "ends_at" to SdkClient.omitIfNull(endsAt),
-                    "contact_link" to SdkClient.omitIfNull(contactLink),
-                    "state" to SdkClient.omitIfNull(state)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "managers" to SdkClient.omitIfNull(managers),
+                        "team_managers" to SdkClient.omitIfNull(teamManagers),
+                        "ends_at" to SdkClient.omitIfNull(endsAt),
+                        "contact_link" to SdkClient.omitIfNull(contactLink),
+                        "state" to SdkClient.omitIfNull(state),
+                    ),
                 operationId = "campaignsUpdateCampaign",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `security_events` scope to use this endpoint.
+     * Deletes a campaign in an organization. The authenticated user must be an owner or security
+     * manager for the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `security_events` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param campaignNumber The campaign number.
@@ -427,19 +476,21 @@ object Campaigns {
         clientConfig: ClientConfig,
         org: String,
         campaignNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return campaignsDeleteCampaignWithRawResponse(clientConfig, org, campaignNumber, options).data
+        return campaignsDeleteCampaignWithRawResponse(clientConfig, org, campaignNumber, options)
+            .data
     }
 
     /**
-     * [campaignsDeleteCampaign], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [campaignsDeleteCampaign], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun campaignsDeleteCampaignWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         campaignNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -450,9 +501,9 @@ object Campaigns {
                 operationId = "campaignsDeleteCampaign",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "503" to ServiceUnavailable::class.java),
             )
         )
     }
-
 }

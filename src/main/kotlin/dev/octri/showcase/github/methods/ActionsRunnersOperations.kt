@@ -23,16 +23,17 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListSelfHostedRunnersForOrgOperation {
     /**
-     * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all self-hosted runners configured in an organization. Authenticated users must have
+     * admin access to the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of a self-hosted runner.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelfHostedRunnersForOrg(
         clientConfig: ClientConfig,
@@ -40,14 +41,22 @@ internal object ActionsListSelfHostedRunnersForOrgOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelfHostedRunnersForOrgResponse {
-        return actionsListSelfHostedRunnersForOrgWithRawResponse(clientConfig, org, name, perPage, page, options).data
+        return actionsListSelfHostedRunnersForOrgWithRawResponse(
+                clientConfig,
+                org,
+                name,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelfHostedRunnersForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListSelfHostedRunnersForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListSelfHostedRunnersForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -55,35 +64,37 @@ internal object ActionsListSelfHostedRunnersForOrgOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelfHostedRunnersForOrgResponse> {
         return SdkClient.request<Actions.ActionsListSelfHostedRunnersForOrgResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runners",
                 config = clientConfig,
-                query = mapOf(
-                    "name" to SdkClient.queryValue(name),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListSelfHostedRunnersForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all self-hosted runners configured in an organization. Authenticated users must have
+     * admin access to the organization to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of a self-hosted runner.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelfHostedRunnersForOrgPaginated(
         clientConfig: ClientConfig,
@@ -91,34 +102,40 @@ internal object ActionsListSelfHostedRunnersForOrgOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> =
-        sdkItems(actionsListSelfHostedRunnersForOrgPages(clientConfig, org, name, perPage, page, options))
+        sdkItems(
+            actionsListSelfHostedRunnersForOrgPages(clientConfig, org, name, perPage, page, options)
+        )
 
-    /** The pages of [actionsListSelfHostedRunnersForOrgPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelfHostedRunnersForOrgPaginated], each with the answer it came in.
+     */
     fun actionsListSelfHostedRunnersForOrgPages(
         clientConfig: ClientConfig,
         org: String,
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersForOrgResponse, Runner>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelfHostedRunnersForOrg(clientConfig, org, name, perPage, count, options)
-        val found = answer.runners.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersForOrgResponse, Runner>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListSelfHostedRunnersForOrg(clientConfig, org, name, perPage, count, options)
+            val found = answer.runners.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetRunnerVersionDeprecationForOrgOperation {
     /**
-     * Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and
-     * the dates when registration and runtime support will end. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint.
+     * Gets the end-of-life schedule for a specific runner version in an organization. Returns the
+     * runner version and the dates when registration and runtime support will end. Authenticated
+     * users must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param version The runner version to look up.
@@ -127,20 +144,26 @@ internal object ActionsGetRunnerVersionDeprecationForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetRunnerVersionDeprecationForOrgResponse {
-        return actionsGetRunnerVersionDeprecationForOrgWithRawResponse(clientConfig, org, version, options).data
+        return actionsGetRunnerVersionDeprecationForOrgWithRawResponse(
+                clientConfig,
+                org,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetRunnerVersionDeprecationForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsGetRunnerVersionDeprecationForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsGetRunnerVersionDeprecationForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetRunnerVersionDeprecationForOrgResponse> {
         return SdkClient.request<Actions.ActionsGetRunnerVersionDeprecationForOrgResponse>(
             SdkClient.RequestSpec(
@@ -149,7 +172,7 @@ internal object ActionsGetRunnerVersionDeprecationForOrgOperation {
                     "/deprecations/${SdkClient.encodePathSegment(version, name = "version")}",
                 config = clientConfig,
                 operationId = "actionsGetRunnerVersionDeprecationForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -157,28 +180,29 @@ internal object ActionsGetRunnerVersionDeprecationForOrgOperation {
 
 internal object ActionsListRunnerApplicationsForOrgOperation {
     /**
-     * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists binaries for the runner application that you can download and run. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun actionsListRunnerApplicationsForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RunnerApplication> {
         return actionsListRunnerApplicationsForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsListRunnerApplicationsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListRunnerApplicationsForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListRunnerApplicationsForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RunnerApplication>> {
         return SdkClient.request<List<RunnerApplication>>(
             SdkClient.RequestSpec(
@@ -187,7 +211,7 @@ internal object ActionsListRunnerApplicationsForOrgOperation {
                     "/downloads",
                 config = clientConfig,
                 operationId = "actionsListRunnerApplicationsForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -195,18 +219,19 @@ internal object ActionsListRunnerApplicationsForOrgOperation {
 
 internal object ActionsGenerateRunnerJitconfigForOrgOperation {
     /**
-     * Generates a configuration that can be passed to the runner application at startup. The authenticated user must
-     * have admin access to the organization. OAuth tokens and personal access tokens (classic) need the`admin:org`
-     * scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Generates a configuration that can be passed to the runner application at startup. The
+     * authenticated user must have admin access to the organization. OAuth tokens and personal
+     * access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the new runner.
      * @param runnerGroupId The ID of the runner group to register the runner to.
-     * @param labels The names of the custom labels to add to the runner. **Minimum
-     *   items**: 1. **Maximum items**: 100.
-     * @param workFolder The working directory to be used for job execution, relative
-     *   to the runner install directory.
+     * @param labels The names of the custom labels to add to the runner. **Minimum items**: 1.
+     *   **Maximum items**: 100.
+     * @param workFolder The working directory to be used for job execution, relative to the runner
+     *   install directory.
      */
     suspend fun actionsGenerateRunnerJitconfigForOrg(
         clientConfig: ClientConfig,
@@ -215,22 +240,23 @@ internal object ActionsGenerateRunnerJitconfigForOrgOperation {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerJitconfig {
         return actionsGenerateRunnerJitconfigForOrgWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            runnerGroupId,
-            labels,
-            workFolder,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                runnerGroupId,
+                labels,
+                workFolder,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGenerateRunnerJitconfigForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGenerateRunnerJitconfigForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGenerateRunnerJitconfigForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -239,7 +265,7 @@ internal object ActionsGenerateRunnerJitconfigForOrgOperation {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerJitconfig> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 1, max = 100))
 
@@ -249,19 +275,21 @@ internal object ActionsGenerateRunnerJitconfigForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/actions/runners" +
                     "/generate-jitconfig",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "runner_group_id" to runnerGroupId,
-                    "labels" to labels,
-                    "work_folder" to SdkClient.omitIfNull(workFolder)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "runner_group_id" to runnerGroupId,
+                        "labels" to labels,
+                        "work_folder" to SdkClient.omitIfNull(workFolder),
+                    ),
                 operationId = "actionsGenerateRunnerJitconfigForOrg",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -269,10 +297,11 @@ internal object ActionsGenerateRunnerJitconfigForOrgOperation {
 
 internal object ActionsCreateRegistrationTokenForOrgOperation {
     /**
-     * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-     * replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-     * self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users must have admin access
-     * to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org`
+     * Returns a token that you can pass to the `config` script. The token expires after one hour.
+     * For example, you can replace `TOKEN` in the following example with the registration token
+     * provided by this endpoint to configure your self-hosted runner: ``` ./config.sh --url
+     * github.com --token TOKEN ``` Authenticated users must have admin access to the organization
+     * to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org`
      * scope to use this endpoint.…
      *
      * @param org The organization name. The name is not case sensitive.
@@ -280,19 +309,19 @@ internal object ActionsCreateRegistrationTokenForOrgOperation {
     suspend fun actionsCreateRegistrationTokenForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
         return actionsCreateRegistrationTokenForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsCreateRegistrationTokenForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsCreateRegistrationTokenForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateRegistrationTokenForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AuthenticationToken> {
         return SdkClient.request<AuthenticationToken>(
             SdkClient.RequestSpec(
@@ -301,7 +330,7 @@ internal object ActionsCreateRegistrationTokenForOrgOperation {
                     "/registration-token",
                 config = clientConfig,
                 operationId = "actionsCreateRegistrationTokenForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -309,10 +338,11 @@ internal object ActionsCreateRegistrationTokenForOrgOperation {
 
 internal object ActionsCreateRemoveTokenForOrgOperation {
     /**
-     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization. The
-     * token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-     * token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-     * --token TOKEN ``` Authenticated users must have admin access to the organization to use this endpoint. OAuth
+     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from
+     * an organization. The token expires after one hour. For example, you can replace `TOKEN` in
+     * the following example with the registration token provided by this endpoint to remove your
+     * self-hosted runner from an organization: ``` ./config.sh remove --token TOKEN ```
+     * Authenticated users must have admin access to the organization to use this endpoint. OAuth
      * tokens and personal access…
      *
      * @param org The organization name. The name is not case sensitive.
@@ -320,19 +350,19 @@ internal object ActionsCreateRemoveTokenForOrgOperation {
     suspend fun actionsCreateRemoveTokenForOrg(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
         return actionsCreateRemoveTokenForOrgWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [actionsCreateRemoveTokenForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateRemoveTokenForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCreateRemoveTokenForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AuthenticationToken> {
         return SdkClient.request<AuthenticationToken>(
             SdkClient.RequestSpec(
@@ -341,7 +371,7 @@ internal object ActionsCreateRemoveTokenForOrgOperation {
                     "/remove-token",
                 config = clientConfig,
                 operationId = "actionsCreateRemoveTokenForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -349,9 +379,10 @@ internal object ActionsCreateRemoveTokenForOrgOperation {
 
 internal object ActionsGetSelfHostedRunnerForOrgOperation {
     /**
-     * Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to
-     * the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-     * scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Gets a specific self-hosted runner configured in an organization. Authenticated users must
+     * have admin access to the organization to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
+     * private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -360,20 +391,21 @@ internal object ActionsGetSelfHostedRunnerForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Runner {
-        return actionsGetSelfHostedRunnerForOrgWithRawResponse(clientConfig, org, runnerId, options).data
+        return actionsGetSelfHostedRunnerForOrgWithRawResponse(clientConfig, org, runnerId, options)
+            .data
     }
 
     /**
-     * [actionsGetSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Runner> {
         return SdkClient.request<Runner>(
             SdkClient.RequestSpec(
@@ -382,7 +414,7 @@ internal object ActionsGetSelfHostedRunnerForOrgOperation {
                     "/${SdkClient.encodePathSegment(runnerId, name = "runner_id")}",
                 config = clientConfig,
                 operationId = "actionsGetSelfHostedRunnerForOrg",
-                options = options
+                options = options,
             )
         )
     }
@@ -390,11 +422,12 @@ internal object ActionsGetSelfHostedRunnerForOrgOperation {
 
 internal object ActionsDeleteSelfHostedRunnerFromOrgOperation {
     /**
-     * Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove
-     * the runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-     * organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to
-     * use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Forces the removal of a self-hosted runner from an organization. You can use this endpoint to
+     * completely remove the runner when the machine you were using no longer exists. Authenticated
+     * users must have admin access to the organization to use this endpoint. OAuth tokens and
+     * personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -403,20 +436,26 @@ internal object ActionsDeleteSelfHostedRunnerFromOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteSelfHostedRunnerFromOrgWithRawResponse(clientConfig, org, runnerId, options).data
+        return actionsDeleteSelfHostedRunnerFromOrgWithRawResponse(
+                clientConfig,
+                org,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteSelfHostedRunnerFromOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsDeleteSelfHostedRunnerFromOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteSelfHostedRunnerFromOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -427,7 +466,7 @@ internal object ActionsDeleteSelfHostedRunnerFromOrgOperation {
                 operationId = "actionsDeleteSelfHostedRunnerFromOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ValidationErrorSimple::class.java)
+                errors = mapOf("422" to ValidationErrorSimple::class.java),
             )
         )
     }
@@ -435,9 +474,10 @@ internal object ActionsDeleteSelfHostedRunnerFromOrgOperation {
 
 internal object ActionsListLabelsForSelfHostedRunnerForOrgOperation {
     /**
-     * Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+     * Lists all labels for a self-hosted runner configured in an organization. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
+     * repository is private, the `repo` scope is also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -446,20 +486,26 @@ internal object ActionsListLabelsForSelfHostedRunnerForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
-        return actionsListLabelsForSelfHostedRunnerForOrgWithRawResponse(clientConfig, org, runnerId, options).data
+        return actionsListLabelsForSelfHostedRunnerForOrgWithRawResponse(
+                clientConfig,
+                org,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListLabelsForSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsListLabelsForSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListLabelsForSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         return SdkClient.request<ActionsRunnerLabels>(
             SdkClient.RequestSpec(
@@ -469,7 +515,7 @@ internal object ActionsListLabelsForSelfHostedRunnerForOrgOperation {
                 config = clientConfig,
                 operationId = "actionsListLabelsForSelfHostedRunnerForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -477,9 +523,9 @@ internal object ActionsListLabelsForSelfHostedRunnerForOrgOperation {
 
 internal object ActionsAddCustomLabelsToSelfHostedRunnerForOrgOperation {
     /**
-     * Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin
-     * access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
-     * `admin:org` scope to use this endpoint.
+     * Adds custom labels to a self-hosted runner configured in an organization. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth tokens and personal
+     * access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -490,27 +536,28 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForOrgOperation {
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsAddCustomLabelsToSelfHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerId,
-            labels,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerId,
+                labels,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddCustomLabelsToSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsAddCustomLabelsToSelfHostedRunnerForOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsAddCustomLabelsToSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 1, max = 100))
 
@@ -523,7 +570,11 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForOrgOperation {
                 body = SdkClient.bodyMap("labels" to labels),
                 operationId = "actionsAddCustomLabelsToSelfHostedRunnerForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -531,42 +582,44 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForOrgOperation {
 
 internal object ActionsSetCustomLabelsForSelfHostedRunnerForOrgOperation {
     /**
-     * Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in
-     * an organization. Authenticated users must have admin access to the organization to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is
-     * private, the `repo` scope is also required.
+     * Remove all previous custom labels and set the new custom labels for a specific self-hosted
+     * runner configured in an organization. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
-     * @param labels The names of the custom labels to set for the runner. You can
-     *   pass an empty array to remove all custom labels.
+     * @param labels The names of the custom labels to set for the runner. You can pass an empty
+     *   array to remove all custom labels.
      */
     suspend fun actionsSetCustomLabelsForSelfHostedRunnerForOrg(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsSetCustomLabelsForSelfHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerId,
-            labels,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerId,
+                labels,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsSetCustomLabelsForSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsSetCustomLabelsForSelfHostedRunnerForOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsSetCustomLabelsForSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 0, max = 100))
 
@@ -579,7 +632,11 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForOrgOperation {
                 body = SdkClient.bodyMap("labels" to labels),
                 operationId = "actionsSetCustomLabelsForSelfHostedRunnerForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -587,10 +644,11 @@ internal object ActionsSetCustomLabelsForSelfHostedRunnerForOrgOperation {
 
 internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgOperation {
     /**
-     * Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining read-only
-     * labels from the runner. Authenticated users must have admin access to the organization to use this endpoint.
-     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
-     * repository is private, the `repo` scope is also required.
+     * Remove all custom labels from a self-hosted runner configured in an organization. Returns the
+     * remaining read-only labels from the runner. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -599,25 +657,26 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgOperation 
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabelsReadonly {
         return actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerId,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabelsReadonly> {
         return SdkClient.request<ActionsRunnerLabelsReadonly>(
             SdkClient.RequestSpec(
@@ -627,7 +686,7 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgOperation 
                 config = clientConfig,
                 operationId = "actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -635,11 +694,12 @@ internal object ActionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrgOperation 
 
 internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForOrgOperation {
     /**
-     * Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from
-     * the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-     * Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-     * the `repo` scope is also required.
+     * Remove a custom label from a self-hosted runner configured in an organization. Returns the
+     * remaining labels from the runner. This endpoint returns a `404 Not Found` status if the
+     * custom label is not present on the runner. Authenticated users must have admin access to the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is
+     * also required.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
@@ -650,27 +710,28 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForOrgOperation {
         org: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsRemoveCustomLabelFromSelfHostedRunnerForOrgWithRawResponse(
-            clientConfig,
-            org,
-            runnerId,
-            name,
-            options
-        ).data
+                clientConfig,
+                org,
+                runnerId,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsRemoveCustomLabelFromSelfHostedRunnerForOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsRemoveCustomLabelFromSelfHostedRunnerForOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsRemoveCustomLabelFromSelfHostedRunnerForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         runnerId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         return SdkClient.request<ActionsRunnerLabels>(
             SdkClient.RequestSpec(
@@ -681,7 +742,11 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForOrgOperation {
                 config = clientConfig,
                 operationId = "actionsRemoveCustomLabelFromSelfHostedRunnerForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -689,19 +754,18 @@ internal object ActionsRemoveCustomLabelFromSelfHostedRunnerForOrgOperation {
 
 internal object ActionsListSelfHostedRunnersForRepoOperation {
     /**
-     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of a self-hosted runner.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListSelfHostedRunnersForRepo(
         clientConfig: ClientConfig,
@@ -710,22 +774,23 @@ internal object ActionsListSelfHostedRunnersForRepoOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListSelfHostedRunnersForRepoResponse {
         return actionsListSelfHostedRunnersForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListSelfHostedRunnersForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListSelfHostedRunnersForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListSelfHostedRunnersForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -734,7 +799,7 @@ internal object ActionsListSelfHostedRunnersForRepoOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListSelfHostedRunnersForRepoResponse> {
         return SdkClient.request<Actions.ActionsListSelfHostedRunnersForRepoResponse>(
             SdkClient.RequestSpec(
@@ -742,31 +807,31 @@ internal object ActionsListSelfHostedRunnersForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runners",
                 config = clientConfig,
-                query = mapOf(
-                    "name" to SdkClient.queryValue(name),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "name" to SdkClient.queryValue(name),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListSelfHostedRunnersForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Lists all self-hosted runners configured in a repository. Authenticated users must have admin
+     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of a self-hosted runner.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListSelfHostedRunnersForRepoPaginated(
         clientConfig: ClientConfig,
@@ -775,11 +840,23 @@ internal object ActionsListSelfHostedRunnersForRepoOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Runner> =
-        sdkItems(actionsListSelfHostedRunnersForRepoPages(clientConfig, owner, repo, name, perPage, page, options))
+        sdkItems(
+            actionsListSelfHostedRunnersForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [actionsListSelfHostedRunnersForRepoPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListSelfHostedRunnersForRepoPaginated], each with the answer it came in.
+     */
     fun actionsListSelfHostedRunnersForRepoPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -787,28 +864,37 @@ internal object ActionsListSelfHostedRunnersForRepoOperation {
         name: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersForRepoResponse, Runner>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListSelfHostedRunnersForRepo(clientConfig, owner, repo, name, perPage, count, options)
-        val found = answer.runners.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListSelfHostedRunnersForRepoResponse, Runner>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListSelfHostedRunnersForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    name,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.runners.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetRunnerVersionDeprecationForRepoOperation {
     /**
-     * Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
-     * dates when registration and runtime support will end. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Gets the end-of-life schedule for a specific runner version in a repository. Returns the
+     * runner version and the dates when registration and runtime support will end. Authenticated
+     * users must have admin access to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param version The runner version to look up.
      */
     suspend fun actionsGetRunnerVersionDeprecationForRepo(
@@ -816,27 +902,28 @@ internal object ActionsGetRunnerVersionDeprecationForRepoOperation {
         owner: String,
         repo: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsGetRunnerVersionDeprecationForRepoResponse {
         return actionsGetRunnerVersionDeprecationForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            version,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                version,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetRunnerVersionDeprecationForRepo], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsGetRunnerVersionDeprecationForRepo], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsGetRunnerVersionDeprecationForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         version: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsGetRunnerVersionDeprecationForRepoResponse> {
         return SdkClient.request<Actions.ActionsGetRunnerVersionDeprecationForRepoResponse>(
             SdkClient.RequestSpec(
@@ -846,7 +933,7 @@ internal object ActionsGetRunnerVersionDeprecationForRepoOperation {
                     "/deprecations/${SdkClient.encodePathSegment(version, name = "version")}",
                 config = clientConfig,
                 operationId = "actionsGetRunnerVersionDeprecationForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -854,33 +941,38 @@ internal object ActionsGetRunnerVersionDeprecationForRepoOperation {
 
 internal object ActionsListRunnerApplicationsForRepoOperation {
     /**
-     * Lists binaries for the runner application that you can download and run. Authenticated users must have admin
-     * access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Lists binaries for the runner application that you can download and run. Authenticated users
+     * must have admin access to the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsListRunnerApplicationsForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RunnerApplication> {
-        return actionsListRunnerApplicationsForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsListRunnerApplicationsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListRunnerApplicationsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListRunnerApplicationsForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListRunnerApplicationsForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RunnerApplication>> {
         return SdkClient.request<List<RunnerApplication>>(
             SdkClient.RequestSpec(
@@ -889,7 +981,7 @@ internal object ActionsListRunnerApplicationsForRepoOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runners/downloads",
                 config = clientConfig,
                 operationId = "actionsListRunnerApplicationsForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -897,20 +989,19 @@ internal object ActionsListRunnerApplicationsForRepoOperation {
 
 internal object ActionsGenerateRunnerJitconfigForRepoOperation {
     /**
-     * Generates a configuration that can be passed to the runner application at startup. The authenticated user must
-     * have admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo` scope to
-     * use this endpoint.
+     * Generates a configuration that can be passed to the runner application at startup. The
+     * authenticated user must have admin access to the repository. OAuth tokens and personal access
+     * tokens (classic) need the`repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param name The name of the new runner.
      * @param runnerGroupId The ID of the runner group to register the runner to.
-     * @param labels The names of the custom labels to add to the runner. **Minimum
-     *   items**: 1. **Maximum items**: 100.
-     * @param workFolder The working directory to be used for job execution, relative
-     *   to the runner install directory.
+     * @param labels The names of the custom labels to add to the runner. **Minimum items**: 1.
+     *   **Maximum items**: 100.
+     * @param workFolder The working directory to be used for job execution, relative to the runner
+     *   install directory.
      */
     suspend fun actionsGenerateRunnerJitconfigForRepo(
         clientConfig: ClientConfig,
@@ -920,23 +1011,24 @@ internal object ActionsGenerateRunnerJitconfigForRepoOperation {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerJitconfig {
         return actionsGenerateRunnerJitconfigForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            runnerGroupId,
-            labels,
-            workFolder,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                runnerGroupId,
+                labels,
+                workFolder,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGenerateRunnerJitconfigForRepo], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsGenerateRunnerJitconfigForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGenerateRunnerJitconfigForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -946,7 +1038,7 @@ internal object ActionsGenerateRunnerJitconfigForRepoOperation {
         runnerGroupId: Long,
         labels: List<String>,
         workFolder: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerJitconfig> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 1, max = 100))
 
@@ -957,19 +1049,21 @@ internal object ActionsGenerateRunnerJitconfigForRepoOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runners" +
                     "/generate-jitconfig",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "runner_group_id" to runnerGroupId,
-                    "labels" to labels,
-                    "work_folder" to SdkClient.omitIfNull(workFolder)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "runner_group_id" to runnerGroupId,
+                        "labels" to labels,
+                        "work_folder" to SdkClient.omitIfNull(workFolder),
+                    ),
                 operationId = "actionsGenerateRunnerJitconfigForRepo",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "409" to BasicError::class.java,
-                    "422" to ValidationErrorSimple::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "409" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }
@@ -977,35 +1071,41 @@ internal object ActionsGenerateRunnerJitconfigForRepoOperation {
 
 internal object ActionsCreateRegistrationTokenForRepoOperation {
     /**
-     * Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-     * replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-     * self-hosted runner: ``` ./config.sh --url github.com --token TOKEN ``` Authenticated users must have admin access
-     * to the repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Returns a token that you can pass to the `config` script. The token expires after one hour.
+     * For example, you can replace `TOKEN` in the following example with the registration token
+     * provided by this endpoint to configure your self-hosted runner: ``` ./config.sh --url
+     * github.com --token TOKEN ``` Authenticated users must have admin access to the repository to
+     * use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsCreateRegistrationTokenForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
-        return actionsCreateRegistrationTokenForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsCreateRegistrationTokenForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsCreateRegistrationTokenForRepo], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsCreateRegistrationTokenForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateRegistrationTokenForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AuthenticationToken> {
         return SdkClient.request<AuthenticationToken>(
             SdkClient.RequestSpec(
@@ -1015,7 +1115,7 @@ internal object ActionsCreateRegistrationTokenForRepoOperation {
                     "/registration-token",
                 config = clientConfig,
                 operationId = "actionsCreateRegistrationTokenForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -1023,35 +1123,36 @@ internal object ActionsCreateRegistrationTokenForRepoOperation {
 
 internal object ActionsCreateRemoveTokenForRepoOperation {
     /**
-     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository. The
-     * token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-     * token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-     * --token TOKEN ``` Authenticated users must have admin access to the repository to use this endpoint. OAuth tokens
-     * and personal access tokens…
+     * Returns a token that you can pass to the `config` script to remove a self-hosted runner from
+     * an repository. The token expires after one hour. For example, you can replace `TOKEN` in the
+     * following example with the registration token provided by this endpoint to remove your
+     * self-hosted runner from an organization: ``` ./config.sh remove --token TOKEN ```
+     * Authenticated users must have admin access to the repository to use this endpoint. OAuth
+     * tokens and personal access tokens…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun actionsCreateRemoveTokenForRepo(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AuthenticationToken {
-        return actionsCreateRemoveTokenForRepoWithRawResponse(clientConfig, owner, repo, options).data
+        return actionsCreateRemoveTokenForRepoWithRawResponse(clientConfig, owner, repo, options)
+            .data
     }
 
     /**
-     * [actionsCreateRemoveTokenForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsCreateRemoveTokenForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsCreateRemoveTokenForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AuthenticationToken> {
         return SdkClient.request<AuthenticationToken>(
             SdkClient.RequestSpec(
@@ -1061,7 +1162,7 @@ internal object ActionsCreateRemoveTokenForRepoOperation {
                     "/remove-token",
                 config = clientConfig,
                 operationId = "actionsCreateRemoveTokenForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -1069,14 +1170,13 @@ internal object ActionsCreateRemoveTokenForRepoOperation {
 
 internal object ActionsGetSelfHostedRunnerForRepoOperation {
     /**
-     * Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Gets a specific self-hosted runner configured in a repository. Authenticated users must have
+     * admin access to the repository to use this endpoint. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      */
     suspend fun actionsGetSelfHostedRunnerForRepo(
@@ -1084,21 +1184,28 @@ internal object ActionsGetSelfHostedRunnerForRepoOperation {
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Runner {
-        return actionsGetSelfHostedRunnerForRepoWithRawResponse(clientConfig, owner, repo, runnerId, options).data
+        return actionsGetSelfHostedRunnerForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Runner> {
         return SdkClient.request<Runner>(
             SdkClient.RequestSpec(
@@ -1108,7 +1215,7 @@ internal object ActionsGetSelfHostedRunnerForRepoOperation {
                     "/${SdkClient.encodePathSegment(runnerId, name = "runner_id")}",
                 config = clientConfig,
                 operationId = "actionsGetSelfHostedRunnerForRepo",
-                options = options
+                options = options,
             )
         )
     }
@@ -1116,15 +1223,14 @@ internal object ActionsGetSelfHostedRunnerForRepoOperation {
 
 internal object ActionsDeleteSelfHostedRunnerFromRepoOperation {
     /**
-     * Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove the
-     * runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-     * repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
-     * this endpoint.
+     * Forces the removal of a self-hosted runner from a repository. You can use this endpoint to
+     * completely remove the runner when the machine you were using no longer exists. Authenticated
+     * users must have admin access to the repository to use this endpoint. OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      */
     suspend fun actionsDeleteSelfHostedRunnerFromRepo(
@@ -1132,21 +1238,28 @@ internal object ActionsDeleteSelfHostedRunnerFromRepoOperation {
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteSelfHostedRunnerFromRepoWithRawResponse(clientConfig, owner, repo, runnerId, options).data
+        return actionsDeleteSelfHostedRunnerFromRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteSelfHostedRunnerFromRepo], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsDeleteSelfHostedRunnerFromRepo], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDeleteSelfHostedRunnerFromRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1158,7 +1271,7 @@ internal object ActionsDeleteSelfHostedRunnerFromRepoOperation {
                 operationId = "actionsDeleteSelfHostedRunnerFromRepo",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ValidationErrorSimple::class.java)
+                errors = mapOf("422" to ValidationErrorSimple::class.java),
             )
         )
     }
@@ -1166,14 +1279,13 @@ internal object ActionsDeleteSelfHostedRunnerFromRepoOperation {
 
 internal object ActionsListLabelsForSelfHostedRunnerForRepoOperation {
     /**
-     * Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access
-     * to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Lists all labels for a self-hosted runner configured in a repository. Authenticated users
+     * must have admin access to the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      */
     suspend fun actionsListLabelsForSelfHostedRunnerForRepo(
@@ -1181,27 +1293,28 @@ internal object ActionsListLabelsForSelfHostedRunnerForRepoOperation {
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsListLabelsForSelfHostedRunnerForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListLabelsForSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsListLabelsForSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListLabelsForSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runnerId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         return SdkClient.request<ActionsRunnerLabels>(
             SdkClient.RequestSpec(
@@ -1212,7 +1325,7 @@ internal object ActionsListLabelsForSelfHostedRunnerForRepoOperation {
                 config = clientConfig,
                 operationId = "actionsListLabelsForSelfHostedRunnerForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -1220,14 +1333,13 @@ internal object ActionsListLabelsForSelfHostedRunnerForRepoOperation {
 
 internal object ActionsAddCustomLabelsToSelfHostedRunnerForRepoOperation {
     /**
-     * Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin access
-     * to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Adds custom labels to a self-hosted runner configured in a repository. Authenticated users
+     * must have admin access to the organization to use this endpoint. OAuth tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runnerId Unique identifier of the self-hosted runner.
      * @param labels The names of the custom labels to add to the runner.
      */
@@ -1237,21 +1349,22 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActionsRunnerLabels {
         return actionsAddCustomLabelsToSelfHostedRunnerForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runnerId,
-            labels,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runnerId,
+                labels,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsAddCustomLabelsToSelfHostedRunnerForRepo], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [actionsAddCustomLabelsToSelfHostedRunnerForRepo], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun actionsAddCustomLabelsToSelfHostedRunnerForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -1259,7 +1372,7 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForRepoOperation {
         repo: String,
         runnerId: Long,
         labels: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActionsRunnerLabels> {
         Validation.validateItems("labels", labels, Validation.LengthOpts(min = 1, max = 100))
 
@@ -1273,7 +1386,11 @@ internal object ActionsAddCustomLabelsToSelfHostedRunnerForRepoOperation {
                 body = SdkClient.bodyMap("labels" to labels),
                 operationId = "actionsAddCustomLabelsToSelfHostedRunnerForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationErrorSimple::class.java)
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationErrorSimple::class.java,
+                    ),
             )
         )
     }

@@ -7,22 +7,18 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 
 data class ActionsRunnerJitconfig(
-    /**
-     * A self hosted runner
-     */
+    /** A self hosted runner */
     val runner: Runner,
-    /**
-     * The base64 encoded runner configuration.
-     */
-    @JsonProperty("encoded_jit_config") val encodedJitConfig: String
+    /** The base64 encoded runner configuration. */
+    @JsonProperty("encoded_jit_config") val encodedJitConfig: String,
 ) : SdkResource()
 
 data class ActionsRunnerLabels(
     @JsonProperty("total_count") val totalCount: Long,
-    val labels: List<RunnerLabel>
+    val labels: List<RunnerLabel>,
 ) : SdkResource()
 
 data class ActionsRunnerLabelsReadonly(
     @JsonProperty("total_count") val totalCount: Long,
-    val labels: List<RunnerLabel>
+    val labels: List<RunnerLabel>,
 ) : SdkResource()

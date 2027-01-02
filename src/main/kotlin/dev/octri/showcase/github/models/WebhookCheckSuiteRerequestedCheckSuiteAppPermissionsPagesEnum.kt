@@ -10,12 +10,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,394 +26,479 @@ class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum private cons
         @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPagesEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsPullRequestsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryHooksEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("write")
-        @JvmField val ADMIN = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("admin")
+        @JvmField
+        val READ =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("write")
+        @JvmField
+        val ADMIN =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsRepositoryProjectsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum("write")
+        @JvmField
+        val READ =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretScanningAlertsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum("write")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecretsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityEventsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum("write")
+        @JvmField
+        val READ =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSecurityScanningAlertEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsSingleFileEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsStatusesEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum("write")
+        @JvmField
+        val READ =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum("read")
+        @JvmField
+        val WRITE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsVulnerabilityAlertsEnum(value)
     }
 }
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum && value == other.value
+        other is WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum("read")
-        @JvmField val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum("write")
+        @JvmField
+        val READ = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum("read")
+        @JvmField
+        val WRITE = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum("write")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum(value)
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppPermissionsWorkflowsEnum(value)
     }
 }
 
 /**
- * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
- * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
- * first class actors within GitHub.
+ * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+ * user accounts and granted access to specific repositories. They come with granular permissions
+ * and built-in webhooks. GitHub apps are first class actors within GitHub.
  */
 data class WebhookCheckSuiteRerequestedCheckSuiteApp(
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude val description: String?,
     @get:JsonInclude @JsonProperty("external_url") val externalUrl: String?,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the GitHub app
-     */
+    /** Unique identifier of the GitHub app */
     @get:JsonInclude val id: Long?,
-    /**
-     * The name of the GitHub app
-     */
+    /** The name of the GitHub app */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @get:JsonInclude val owner: WebhookCheckSuiteRerequestedCheckSuiteAppOwner?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
-    /**
-     * The list of events for the GitHub app
-     */
+    /** The list of events for the GitHub app */
     val events: List<WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum>? = null,
-    /**
-     * The Client ID for the GitHub app
-     */
+    /** The Client ID for the GitHub app */
     @JsonProperty("client_id") val clientId: String? = null,
-    /**
-     * The set of permissions for the GitHub app
-     */
+    /** The set of permissions for the GitHub app */
     val permissions: WebhookCheckSuiteRerequestedCheckSuiteAppPermissions? = null,
-    /**
-     * The slug name of the GitHub app
-     */
-    val slug: String? = null
+    /** The slug name of the GitHub app */
+    val slug: String? = null,
 ) : SdkResource()
 
-class WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BRANCH_PROTECTION_RULE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("branch_protection_rule")
-        @JvmField val CHECK_RUN = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("check_run")
-        @JvmField val CHECK_SUITE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("check_suite")
+        val BRANCH_PROTECTION_RULE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("branch_protection_rule")
         @JvmField
-        val CODE_SCANNING_ALERT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("code_scanning_alert")
-        @JvmField val COMMIT_COMMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("commit_comment")
-        @JvmField val CONTENT_REFERENCE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("content_reference")
+        val CHECK_RUN = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("check_run")
+        @JvmField
+        val CHECK_SUITE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("check_suite")
+        @JvmField
+        val CODE_SCANNING_ALERT =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("code_scanning_alert")
+        @JvmField
+        val COMMIT_COMMENT =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("commit_comment")
+        @JvmField
+        val CONTENT_REFERENCE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("content_reference")
         @JvmField val CREATE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("create")
         @JvmField val DELETE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("delete")
-        @JvmField val DEPLOYMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment")
-        @JvmField val DEPLOYMENT_REVIEW = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment_review")
-        @JvmField val DEPLOYMENT_STATUS = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment_status")
-        @JvmField val DEPLOY_KEY = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deploy_key")
-        @JvmField val DISCUSSION = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("discussion")
-        @JvmField val DISCUSSION_COMMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("discussion_comment")
+        @JvmField
+        val DEPLOYMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment")
+        @JvmField
+        val DEPLOYMENT_REVIEW =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment_review")
+        @JvmField
+        val DEPLOYMENT_STATUS =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deployment_status")
+        @JvmField
+        val DEPLOY_KEY = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("deploy_key")
+        @JvmField
+        val DISCUSSION = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("discussion")
+        @JvmField
+        val DISCUSSION_COMMENT =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("discussion_comment")
         @JvmField val FORK = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("fork")
         @JvmField val GOLLUM = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("gollum")
         @JvmField val ISSUES = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("issues")
-        @JvmField val ISSUE_COMMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("issue_comment")
+        @JvmField
+        val ISSUE_COMMENT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("issue_comment")
         @JvmField val LABEL = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("label")
         @JvmField val MEMBER = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("member")
-        @JvmField val MEMBERSHIP = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("membership")
-        @JvmField val MILESTONE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("milestone")
-        @JvmField val ORGANIZATION = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("organization")
-        @JvmField val ORG_BLOCK = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("org_block")
-        @JvmField val PAGE_BUILD = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("page_build")
-        @JvmField val PROJECT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project")
-        @JvmField val PROJECT_CARD = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project_card")
-        @JvmField val PROJECT_COLUMN = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project_column")
-        @JvmField val PUBLIC = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("public")
-        @JvmField val PULL_REQUEST = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request")
         @JvmField
-        val PULL_REQUEST_REVIEW = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request_review")
+        val MEMBERSHIP = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("membership")
+        @JvmField
+        val MILESTONE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("milestone")
+        @JvmField
+        val ORGANIZATION = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("organization")
+        @JvmField
+        val ORG_BLOCK = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("org_block")
+        @JvmField
+        val PAGE_BUILD = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("page_build")
+        @JvmField val PROJECT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project")
+        @JvmField
+        val PROJECT_CARD = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project_card")
+        @JvmField
+        val PROJECT_COLUMN =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("project_column")
+        @JvmField val PUBLIC = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("public")
+        @JvmField
+        val PULL_REQUEST = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request")
+        @JvmField
+        val PULL_REQUEST_REVIEW =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request_review")
         @JvmField
         val PULL_REQUEST_REVIEW_COMMENT =
             WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request_review_comment")
         @JvmField val PUSH = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("push")
-        @JvmField val REGISTRY_PACKAGE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("registry_package")
+        @JvmField
+        val REGISTRY_PACKAGE =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("registry_package")
         @JvmField val RELEASE = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("release")
-        @JvmField val REPOSITORY = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("repository")
         @JvmField
-        val REPOSITORY_DISPATCH = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("repository_dispatch")
+        val REPOSITORY = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("repository")
         @JvmField
-        val SECRET_SCANNING_ALERT = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("secret_scanning_alert")
+        val REPOSITORY_DISPATCH =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("repository_dispatch")
+        @JvmField
+        val SECRET_SCANNING_ALERT =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("secret_scanning_alert")
         @JvmField val STAR = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("star")
         @JvmField val STATUS = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("status")
         @JvmField val TEAM = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("team")
         @JvmField val TEAM_ADD = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("team_add")
         @JvmField val WATCH = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("watch")
-        @JvmField val WORKFLOW_DISPATCH = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_dispatch")
-        @JvmField val WORKFLOW_RUN = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_run")
+        @JvmField
+        val WORKFLOW_DISPATCH =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_dispatch")
+        @JvmField
+        val WORKFLOW_RUN = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_run")
         @JvmField
         val PULL_REQUEST_REVIEW_THREAD =
             WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("pull_request_review_thread")
-        @JvmField val MERGE_QUEUE_ENTRY = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("merge_queue_entry")
-        @JvmField val WORKFLOW_JOB = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_job")
+        @JvmField
+        val MERGE_QUEUE_ENTRY =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("merge_queue_entry")
+        @JvmField
+        val WORKFLOW_JOB = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum("workflow_job")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookCheckSuiteRerequestedCheckSuiteAppEventsItemEnum(value)
     }
 }
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuiteHeadCommit(
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val author: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val committer: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter,
     val id: String,
     val message: String,
     val timestamp: String,
-    @JsonProperty("tree_id") val treeId: String
+    @JsonProperty("tree_id") val treeId: String,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase(
     val ref: String,
     val repo: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo(
     val id: Long,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead(
     val ref: String,
     val repo: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo,
-    val sha: String
+    val sha: String,
 ) : SdkResource()
 
 data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem(
@@ -419,70 +506,64 @@ data class WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem(
     val head: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead,
     val id: Long,
     val number: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * The check_suite.
- */
+/** The check_suite. */
 data class WebhookCheckSuiteRerequestedCheckSuite(
     @get:JsonInclude val after: String?,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     val app: WebhookCheckSuiteRerequestedCheckSuiteApp,
     @get:JsonInclude val before: String?,
     @JsonProperty("check_runs_url") val checkRunsUrl: String,
     /**
-     * The summary conclusion for all check runs that are part of the check suite. This value will be `null` until the
-     * check run has completed.
+     * The summary conclusion for all check runs that are part of the check suite. This value will
+     * be `null` until the check run has completed.
      */
     @get:JsonInclude val conclusion: WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum?,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The head branch name the changes are on.
-     */
+    /** The head branch name the changes are on. */
     @get:JsonInclude @JsonProperty("head_branch") val headBranch: String?,
     @JsonProperty("head_commit") val headCommit: WebhookCheckSuiteRerequestedCheckSuiteHeadCommit,
-    /**
-     * The SHA of the head commit that is being checked.
-     */
+    /** The SHA of the head commit that is being checked. */
     @JsonProperty("head_sha") val headSha: String,
     val id: Long,
     @JsonProperty("latest_check_runs_count") val latestCheckRunsCount: Long,
     @JsonProperty("node_id") val nodeId: String,
     /**
-     * An array of pull requests that match this check suite. A pull request matches a check suite if they have the same
-     * `head_sha` and `head_branch`. When the check suite's `head_branch` is in a forked repository it will be `null`
-     * and the `pull_requests` array will be empty.
+     * An array of pull requests that match this check suite. A pull request matches a check suite
+     * if they have the same `head_sha` and `head_branch`. When the check suite's `head_branch` is
+     * in a forked repository it will be `null` and the `pull_requests` array will be empty.
      */
-    @JsonProperty("pull_requests") val pullRequests: List<WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem>,
+    @JsonProperty("pull_requests")
+    val pullRequests: List<WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem>,
     /**
-     * The summary status for all check runs that are part of the check suite. Can be `requested`, `in_progress`, or
-     * `completed`.
+     * The summary status for all check runs that are part of the check suite. Can be `requested`,
+     * `in_progress`, or `completed`.
      */
     @get:JsonInclude val status: WebhookCheckSuiteRerequestedCheckSuiteStatusEnum?,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * URL that points to the check suite API resource.
-     */
+    /** URL that points to the check suite API resource. */
     val url: String,
     val rerequestable: Boolean? = null,
-    @JsonProperty("runs_rerequestable") val runsRerequestable: Boolean? = null
+    @JsonProperty("runs_rerequestable") val runsRerequestable: Boolean? = null,
 ) : SdkResource()
 
 /**
- * The summary conclusion for all check runs that are part of the check suite. This value will be `null` until the check
- * run has completed.
+ * The summary conclusion for all check runs that are part of the check suite. This value will be
+ * `null` until the check run has completed.
  */
-class WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -492,24 +573,28 @@ class WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum private constructor(
         @JvmField val NEUTRAL = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("neutral")
         @JvmField val CANCELLED = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("cancelled")
         @JvmField val TIMED_OUT = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("timed_out")
-        @JvmField val ACTION_REQUIRED = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("action_required")
+        @JvmField
+        val ACTION_REQUIRED =
+            WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("action_required")
         @JvmField val STALE = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum("stale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteConclusionEnum(value)
     }
 }
 
 /**
- * The summary status for all check runs that are part of the check suite. Can be `requested`, `in_progress`, or
- * `completed`.
+ * The summary status for all check runs that are part of the check suite. Can be `requested`,
+ * `in_progress`, or `completed`.
  */
-class WebhookCheckSuiteRerequestedCheckSuiteStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookCheckSuiteRerequestedCheckSuiteStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookCheckSuiteRerequestedCheckSuiteStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -520,48 +605,48 @@ class WebhookCheckSuiteRerequestedCheckSuiteStatusEnum private constructor(
         @JvmField val QUEUED = WebhookCheckSuiteRerequestedCheckSuiteStatusEnum("queued")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCheckSuiteRerequestedCheckSuiteStatusEnum(value)
     }
 }
 
 data class WebhookCheckSuiteRerequested(
     val action: WebhookCheckSuiteRerequestedActionEnum,
-    /**
-     * The check_suite.
-     */
+    /** The check_suite. */
     @JsonProperty("check_suite") val checkSuite: WebhookCheckSuiteRerequestedCheckSuite,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookCheckSuiteRerequestedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookCheckSuiteRerequestedActionEnum && value == other.value
+class WebhookCheckSuiteRerequestedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookCheckSuiteRerequestedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -569,6 +654,7 @@ class WebhookCheckSuiteRerequestedActionEnum private constructor(
         @JvmField val REREQUESTED = WebhookCheckSuiteRerequestedActionEnum("rerequested")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookCheckSuiteRerequestedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookCheckSuiteRerequestedActionEnum(value)
     }
 }

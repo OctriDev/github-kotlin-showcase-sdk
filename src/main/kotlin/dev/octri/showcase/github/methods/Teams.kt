@@ -33,16 +33,14 @@ import kotlin.Deprecated
 import kotlinx.coroutines.flow.Flow
 
 object Teams {
-    /**
-     * Lists all teams in an organization that are visible to the authenticated user.
-     */
+    /** Lists all teams in an organization that are visible to the authenticated user. */
     suspend fun teamsList(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> =
         dev.octri.showcase.github.methods.TeamsListOperation.teamsList(
             clientConfig,
@@ -53,16 +51,14 @@ object Teams {
             options,
         )
 
-    /**
-     * Lists all teams in an organization that are visible to the authenticated user.
-     */
+    /** Lists all teams in an organization that are visible to the authenticated user. */
     suspend fun teamsListWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> =
         dev.octri.showcase.github.methods.TeamsListOperation.teamsListWithRawResponse(
             clientConfig,
@@ -74,7 +70,8 @@ object Teams {
         )
 
     /**
-     * Iterates through all pages: Lists all teams in an organization that are visible to the authenticated user.
+     * Iterates through all pages: Lists all teams in an organization that are visible to the
+     * authenticated user.
      */
     fun teamsListPaginated(
         clientConfig: ClientConfig,
@@ -82,7 +79,7 @@ object Teams {
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
         dev.octri.showcase.github.methods.TeamsListOperation.teamsListPaginated(
             clientConfig,
@@ -93,16 +90,14 @@ object Teams {
             options,
         )
 
-    /**
-     * Lists all teams in an organization that are visible to the authenticated user.
-     */
+    /** Lists all teams in an organization that are visible to the authenticated user. */
     fun teamsListPages(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         teamType: TeamsListTeamType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Team>, Team>> =
         dev.octri.showcase.github.methods.TeamsListOperation.teamsListPages(
             clientConfig,
@@ -114,12 +109,12 @@ object Teams {
         )
 
     /**
-     * To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members
-     * can create teams. Organization owners can limit team creation to organization owners. For more information, see
-     * "[Setting team creation
+     * To create a team, the authenticated user must be a member or owner of `{org}`. By default,
+     * organization members can create teams. Organization owners can limit team creation to
+     * organization owners. For more information, see "[Setting team creation
      * permissions](https://docs.github.com/articles/setting-team-creation-permissions-in-your-organization)."
-     * When you create a new team, you automatically become a team maintainer without explicitly adding yourself to the
-     * optional array of `maintainers`. For more information, see "[About
+     * When you create a new team, you automatically become a team maintainer without explicitly
+     * adding yourself to the optional array of `maintainers`. For more information, see "[About
      * teams](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/about-teams)".
      */
     suspend fun teamsCreate(
@@ -134,7 +129,7 @@ object Teams {
         permission: TeamsCreatePermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull =
         dev.octri.showcase.github.methods.TeamsCreateOperation.teamsCreate(
             clientConfig,
@@ -152,12 +147,12 @@ object Teams {
         )
 
     /**
-     * To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members
-     * can create teams. Organization owners can limit team creation to organization owners. For more information, see
-     * "[Setting team creation
+     * To create a team, the authenticated user must be a member or owner of `{org}`. By default,
+     * organization members can create teams. Organization owners can limit team creation to
+     * organization owners. For more information, see "[Setting team creation
      * permissions](https://docs.github.com/articles/setting-team-creation-permissions-in-your-organization)."
-     * When you create a new team, you automatically become a team maintainer without explicitly adding yourself to the
-     * optional array of `maintainers`. For more information, see "[About
+     * When you create a new team, you automatically become a team maintainer without explicitly
+     * adding yourself to the optional array of `maintainers`. For more information, see "[About
      * teams](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/about-teams)".
      */
     suspend fun teamsCreateWithRawResponse(
@@ -172,7 +167,7 @@ object Teams {
         permission: TeamsCreatePermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> =
         dev.octri.showcase.github.methods.TeamsCreateOperation.teamsCreateWithRawResponse(
             clientConfig,
@@ -190,18 +185,17 @@ object Teams {
         )
 
     /**
-     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
-     * string, changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"`
-     * would become `my-team-name`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}`.
+     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters
+     * in the `name` string, changes all words to lowercase, and replaces spaces with a `-`
+     * separator. For example, `"My TEam Näme"` would become `my-team-name`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsGetByName(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull =
         dev.octri.showcase.github.methods.TeamsGetByNameOperation.teamsGetByName(
             clientConfig,
@@ -211,18 +205,17 @@ object Teams {
         )
 
     /**
-     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
-     * string, changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"`
-     * would become `my-team-name`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}`.
+     * Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters
+     * in the `name` string, changes all words to lowercase, and replaces spaces with a `-`
+     * separator. For example, `"My TEam Näme"` would become `my-team-name`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsGetByNameWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> =
         dev.octri.showcase.github.methods.TeamsGetByNameOperation.teamsGetByNameWithRawResponse(
             clientConfig,
@@ -232,10 +225,10 @@ object Teams {
         )
 
     /**
-     * To edit a team, the authenticated user must either be an organization owner or a team maintainer.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PATCH
-     * /organizations/{org_id}/team/{team_id}`.
+     * To edit a team, the authenticated user must either be an organization owner or a team
+     * maintainer.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `PATCH
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsUpdateInOrg(
         clientConfig: ClientConfig,
@@ -248,7 +241,7 @@ object Teams {
         permission: TeamsUpdateInOrgPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull =
         dev.octri.showcase.github.methods.TeamsUpdateInOrgOperation.teamsUpdateInOrg(
             clientConfig,
@@ -265,10 +258,10 @@ object Teams {
         )
 
     /**
-     * To edit a team, the authenticated user must either be an organization owner or a team maintainer.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PATCH
-     * /organizations/{org_id}/team/{team_id}`.
+     * To edit a team, the authenticated user must either be an organization owner or a team
+     * maintainer.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `PATCH
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsUpdateInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -281,7 +274,7 @@ object Teams {
         permission: TeamsUpdateInOrgPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> =
         dev.octri.showcase.github.methods.TeamsUpdateInOrgOperation.teamsUpdateInOrgWithRawResponse(
             clientConfig,
@@ -298,17 +291,17 @@ object Teams {
         )
 
     /**
-     * To delete a team, the authenticated user must be an organization owner or team maintainer.
-     * If you are an organization owner, deleting a parent team will delete all of its child teams as well.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}`.
+     * To delete a team, the authenticated user must be an organization owner or team maintainer. If
+     * you are an organization owner, deleting a parent team will delete all of its child teams as
+     * well.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsDeleteInOrg(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsDeleteInOrgOperation.teamsDeleteInOrg(
             clientConfig,
@@ -318,17 +311,17 @@ object Teams {
         )
 
     /**
-     * To delete a team, the authenticated user must be an organization owner or team maintainer.
-     * If you are an organization owner, deleting a parent team will delete all of its child teams as well.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}`.
+     * To delete a team, the authenticated user must be an organization owner or team maintainer. If
+     * you are an organization owner, deleting a parent team will delete all of its child teams as
+     * well.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}`.
      */
     suspend fun teamsDeleteInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.TeamsDeleteInOrgOperation.teamsDeleteInOrgWithRawResponse(
             clientConfig,
@@ -338,12 +331,12 @@ object Teams {
         )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/invitations`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`,
+     * `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member, the `login` field in
+     * the return hash will be `null`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/invitations`.
      */
     suspend fun teamsListPendingInvitationsInOrg(
         clientConfig: ClientConfig,
@@ -351,24 +344,25 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation.teamsListPendingInvitationsInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation
+            .teamsListPendingInvitationsInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/invitations`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`,
+     * `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member, the `login` field in
+     * the return hash will be `null`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/invitations`.
      */
     suspend fun teamsListPendingInvitationsInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -376,24 +370,25 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation.teamsListPendingInvitationsInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation
+            .teamsListPendingInvitationsInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: The return hash contains a `role` field which refers to the Organization Invitation
-     * role and will be one of the following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or
-     * `reinstate`. If the invitee is not a GitHub member, the `login` field in the return hash will be `null`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/invitations`.
+     * Iterates through all pages: The return hash contains a `role` field which refers to the
+     * Organization Invitation role and will be one of the following values: `direct_member`,
+     * `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is not a GitHub
+     * member, the `login` field in the return hash will be `null`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/invitations`.
      */
     fun teamsListPendingInvitationsInOrgPaginated(
         clientConfig: ClientConfig,
@@ -401,24 +396,25 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation.teamsListPendingInvitationsInOrgPaginated(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation
+            .teamsListPendingInvitationsInOrgPaginated(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/invitations`.
+     * The return hash contains a `role` field which refers to the Organization Invitation role and
+     * will be one of the following values: `direct_member`, `admin`, `billing_manager`,
+     * `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member, the `login` field in
+     * the return hash will be `null`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/invitations`.
      */
     fun teamsListPendingInvitationsInOrgPages(
         clientConfig: ClientConfig,
@@ -426,26 +422,26 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation.teamsListPendingInvitationsInOrgPages(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsInOrgOperation
+            .teamsListPendingInvitationsInOrgPages(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`). These fields
-     * let you read a member's role and direct/inherited status without additional requests.
-     * To list members in a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/members`.
+     * Team members will include the members of child teams. Each member includes their `role` on
+     * the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership
+     * is inherited from a child team (`true`) or is a direct membership (`false`). These fields let
+     * you read a member's role and direct/inherited status without additional requests. To list
+     * members in a team, the team must be visible to the authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/members`.
      */
     suspend fun teamsListMembersInOrg(
         clientConfig: ClientConfig,
@@ -454,7 +450,7 @@ object Teams {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamMember> =
         dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation.teamsListMembersInOrg(
             clientConfig,
@@ -467,14 +463,13 @@ object Teams {
         )
 
     /**
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`). These fields
-     * let you read a member's role and direct/inherited status without additional requests.
-     * To list members in a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/members`.
+     * Team members will include the members of child teams. Each member includes their `role` on
+     * the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership
+     * is inherited from a child team (`true`) or is a direct membership (`false`). These fields let
+     * you read a member's role and direct/inherited status without additional requests. To list
+     * members in a team, the team must be visible to the authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/members`.
      */
     suspend fun teamsListMembersInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -483,27 +478,28 @@ object Teams {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamMember>> =
-        dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation.teamsListMembersInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            role,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation
+            .teamsListMembersInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                role,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`). These fields
-     * let you read a member's role and direct/inherited status without additional requests.
-     * To list members in a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/members`.
+     * Iterates through all pages: Team members will include the members of child teams. Each member
+     * includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag
+     * indicating whether the membership is inherited from a child team (`true`) or is a direct
+     * membership (`false`). These fields let you read a member's role and direct/inherited status
+     * without additional requests. To list members in a team, the team must be visible to the
+     * authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/members`.
      */
     fun teamsListMembersInOrgPaginated(
         clientConfig: ClientConfig,
@@ -512,27 +508,27 @@ object Teams {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamMember> =
-        dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation.teamsListMembersInOrgPaginated(
-            clientConfig,
-            org,
-            teamSlug,
-            role,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation
+            .teamsListMembersInOrgPaginated(
+                clientConfig,
+                org,
+                teamSlug,
+                role,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`). These fields
-     * let you read a member's role and direct/inherited status without additional requests.
-     * To list members in a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/members`.
+     * Team members will include the members of child teams. Each member includes their `role` on
+     * the team (`member` or `maintainer`) and an `inherited` flag indicating whether the membership
+     * is inherited from a child team (`true`) or is a direct membership (`false`). These fields let
+     * you read a member's role and direct/inherited status without additional requests. To list
+     * members in a team, the team must be visible to the authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/members`.
      */
     fun teamsListMembersInOrgPages(
         clientConfig: ClientConfig,
@@ -541,7 +537,7 @@ object Teams {
         role: TeamsListMembersInOrgRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<TeamMember>, TeamMember>> =
         dev.octri.showcase.github.methods.TeamsListMembersInOrgOperation.teamsListMembersInOrgPages(
             clientConfig,
@@ -554,81 +550,78 @@ object Teams {
         )
 
     /**
-     * Team members will include the members of child teams.
-     * To get a user's membership with a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
-     * > [!NOTE]
-     * > The response contains the `state` of the membership and the member's `role`.
-     * The `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see
-     * [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
+     * Team members will include the members of child teams. To get a user's membership with a team,
+     * the team must be visible to the authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`. [!NOTE] The response
+     * > contains the `state` of the membership and the member's `role`. The `role` for organization
+     * > owners is set to `maintainer`. For more information about `maintainer` roles, see
+     * > [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
      */
     suspend fun teamsGetMembershipForUserInOrg(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership =
-        dev.octri.showcase.github.methods.TeamsGetMembershipForUserInOrgOperation.teamsGetMembershipForUserInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsGetMembershipForUserInOrgOperation
+            .teamsGetMembershipForUserInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
 
     /**
-     * Team members will include the members of child teams.
-     * To get a user's membership with a team, the team must be visible to the authenticated user.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
-     * > [!NOTE]
-     * > The response contains the `state` of the membership and the member's `role`.
-     * The `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see
-     * [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
+     * Team members will include the members of child teams. To get a user's membership with a team,
+     * the team must be visible to the authenticated user.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`. [!NOTE] The response
+     * > contains the `state` of the membership and the member's `role`. The `role` for organization
+     * > owners is set to `maintainer`. For more information about `maintainer` roles, see
+     * > [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
      */
     suspend fun teamsGetMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> =
-        dev.octri.showcase.github.methods.TeamsGetMembershipForUserInOrgOperation.teamsGetMembershipForUserInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsGetMembershipForUserInOrgOperation
+            .teamsGetMembershipForUserInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
 
     /**
-     * Adds an organization member to a team. An authenticated organization owner or team maintainer can add
-     * organization members to a team.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * An organization owner can add someone who is not part of the team's organization to a team. When an organization
-     * owner adds someone to a team who is not an organization member, this endpoint will send an invitation to the
-     * person via email. This newly-created membership will be in the "pending" state until the person accepts the
-     * invitation, at which point the membership will transition to the "active" state and the user will be added as a
-     * member of the team.
-     * If the user is already a member of the team, this endpoint will update the role of the team member's role. To
-     * update the membership of a team member, the authenticated user must be an organization owner or a team
-     * maintainer.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PUT
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+     * Adds an organization member to a team. An authenticated organization owner or team maintainer
+     * can add organization members to a team. Team synchronization is available for organizations
+     * using GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > An organization owner can add someone who is not part of the team's organization to a team.
+     * > When an organization owner adds someone to a team who is not an organization member, this
+     * > endpoint will send an invitation to the person via email. This newly-created membership
+     * > will be in the "pending" state until the person accepts the invitation, at which point the
+     * > membership will transition to the "active" state and the user will be added as a member of
+     * > the team. If the user is already a member of the team, this endpoint will update the role
+     * > of the team member's role. To update the membership of a team member, the authenticated
+     * > user must be an organization owner or a team maintainer. [!NOTE] You can also specify a
+     * > team by `org_id` and `team_id` using the route `PUT
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`.
      */
     suspend fun teamsAddOrUpdateMembershipForUserInOrg(
         clientConfig: ClientConfig,
@@ -636,41 +629,41 @@ object Teams {
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserInOrgOperation.teamsAddOrUpdateMembershipForUserInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserInOrgOperation
+            .teamsAddOrUpdateMembershipForUserInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * Adds an organization member to a team. An authenticated organization owner or team maintainer can add
-     * organization members to a team.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * An organization owner can add someone who is not part of the team's organization to a team. When an organization
-     * owner adds someone to a team who is not an organization member, this endpoint will send an invitation to the
-     * person via email. This newly-created membership will be in the "pending" state until the person accepts the
-     * invitation, at which point the membership will transition to the "active" state and the user will be added as a
-     * member of the team.
-     * If the user is already a member of the team, this endpoint will update the role of the team member's role. To
-     * update the membership of a team member, the authenticated user must be an organization owner or a team
-     * maintainer.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PUT
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+     * Adds an organization member to a team. An authenticated organization owner or team maintainer
+     * can add organization members to a team. Team synchronization is available for organizations
+     * using GitHub Enterprise Cloud. For more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > An organization owner can add someone who is not part of the team's organization to a team.
+     * > When an organization owner adds someone to a team who is not an organization member, this
+     * > endpoint will send an invitation to the person via email. This newly-created membership
+     * > will be in the "pending" state until the person accepts the invitation, at which point the
+     * > membership will transition to the "active" state and the user will be added as a member of
+     * > the team. If the user is already a member of the team, this endpoint will update the role
+     * > of the team member's role. To update the membership of a team member, the authenticated
+     * > user must be an organization owner or a team maintainer. [!NOTE] You can also specify a
+     * > team by `org_id` and `team_id` using the route `PUT
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`.
      */
     suspend fun teamsAddOrUpdateMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -678,89 +671,91 @@ object Teams {
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserInOrgOperation.teamsAddOrUpdateMembershipForUserInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserInOrgOperation
+            .teamsAddOrUpdateMembershipForUserInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
-     * team or be an owner of the organization that the team is associated with. Removing team membership does not
-     * delete the user, it just removes their membership from the team.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+     * To remove a membership between a user and a team, the authenticated user must have 'admin'
+     * permissions to the team or be an owner of the organization that the team is associated with.
+     * Removing team membership does not delete the user, it just removes their membership from the
+     * team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For
+     * more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`.
      */
     suspend fun teamsRemoveMembershipForUserInOrg(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserInOrgOperation.teamsRemoveMembershipForUserInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserInOrgOperation
+            .teamsRemoveMembershipForUserInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
 
     /**
-     * To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
-     * team or be an owner of the organization that the team is associated with. Removing team membership does not
-     * delete the user, it just removes their membership from the team.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+     * To remove a membership between a user and a team, the authenticated user must have 'admin'
+     * permissions to the team or be an owner of the organization that the team is associated with.
+     * Removing team membership does not delete the user, it just removes their membership from the
+     * team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For
+     * more information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}/memberships/{username}`.
      */
     suspend fun teamsRemoveMembershipForUserInOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserInOrgOperation.teamsRemoveMembershipForUserInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserInOrgOperation
+            .teamsRemoveMembershipForUserInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                username,
+                options,
+            )
 
     /**
-     * Lists a team's repositories visible to the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos`.
+     * Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal
+     * access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos`.
      */
     suspend fun teamsListReposInOrg(
         clientConfig: ClientConfig,
@@ -768,7 +763,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
         dev.octri.showcase.github.methods.TeamsListReposInOrgOperation.teamsListReposInOrg(
             clientConfig,
@@ -780,11 +775,10 @@ object Teams {
         )
 
     /**
-     * Lists a team's repositories visible to the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos`.
+     * Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal
+     * access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos`.
      */
     suspend fun teamsListReposInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -792,23 +786,24 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.TeamsListReposInOrgOperation.teamsListReposInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListReposInOrgOperation
+            .teamsListReposInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists a team's repositories visible to the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos`.
+     * OAuth app tokens and personal access tokens (classic) need the `read:org` or `repo` scope to
+     * use this endpoint.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos`.
      */
     fun teamsListReposInOrgPaginated(
         clientConfig: ClientConfig,
@@ -816,7 +811,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
         dev.octri.showcase.github.methods.TeamsListReposInOrgOperation.teamsListReposInOrgPaginated(
             clientConfig,
@@ -828,11 +823,10 @@ object Teams {
         )
 
     /**
-     * Lists a team's repositories visible to the authenticated user.
-     * OAuth app tokens and personal access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos`.
+     * Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal
+     * access tokens (classic) need the `read:org` or `repo` scope to use this endpoint.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos`.
      */
     fun teamsListReposInOrgPages(
         clientConfig: ClientConfig,
@@ -840,7 +834,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
         dev.octri.showcase.github.methods.TeamsListReposInOrgOperation.teamsListReposInOrgPages(
             clientConfig,
@@ -852,18 +846,18 @@ object Teams {
         )
 
     /**
-     * Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository.
-     * Repositories inherited through a parent team will also be checked.
-     * You can also get information about the specified repository, including what permissions the team grants on it, by
-     * passing the following custom [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/) via the
-     * `application/vnd.github.v3.repository+json` accept header.
-     * If a team doesn't have permission for the repository, you will receive a `404 Not Found` response status.
-     * If the repository is private, you must have at least `read` permission for that repository, and your token must
-     * have the `repo` or `admin:org` scope. Otherwise, you will receive a `404 Not Found` response status.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+     * Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a
+     * repository. Repositories inherited through a parent team will also be checked. You can also
+     * get information about the specified repository, including what permissions the team grants on
+     * it, by passing the following custom
+     * [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/)
+     * via the `application/vnd.github.v3.repository+json` accept header. If a team doesn't have
+     * permission for the repository, you will receive a `404 Not Found` response status. If the
+     * repository is private, you must have at least `read` permission for that repository, and your
+     * token must have the `repo` or `admin:org` scope. Otherwise, you will receive a `404 Not
+     * Found` response status.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
      */
     suspend fun teamsCheckPermissionsForRepoInOrg(
         clientConfig: ClientConfig,
@@ -871,30 +865,31 @@ object Teams {
         teamSlug: String,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamRepository =
-        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoInOrgOperation.teamsCheckPermissionsForRepoInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoInOrgOperation
+            .teamsCheckPermissionsForRepoInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository.
-     * Repositories inherited through a parent team will also be checked.
-     * You can also get information about the specified repository, including what permissions the team grants on it, by
-     * passing the following custom [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/) via the
-     * `application/vnd.github.v3.repository+json` accept header.
-     * If a team doesn't have permission for the repository, you will receive a `404 Not Found` response status.
-     * If the repository is private, you must have at least `read` permission for that repository, and your token must
-     * have the `repo` or `admin:org` scope. Otherwise, you will receive a `404 Not Found` response status.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+     * Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a
+     * repository. Repositories inherited through a parent team will also be checked. You can also
+     * get information about the specified repository, including what permissions the team grants on
+     * it, by passing the following custom
+     * [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/)
+     * via the `application/vnd.github.v3.repository+json` accept header. If a team doesn't have
+     * permission for the repository, you will receive a `404 Not Found` response status. If the
+     * repository is private, you must have at least `read` permission for that repository, and your
+     * token must have the `repo` or `admin:org` scope. Otherwise, you will receive a `404 Not
+     * Found` response status.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
      */
     suspend fun teamsCheckPermissionsForRepoInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -902,30 +897,31 @@ object Teams {
         teamSlug: String,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamRepository> =
-        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoInOrgOperation.teamsCheckPermissionsForRepoInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoInOrgOperation
+            .teamsCheckPermissionsForRepoInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * To add a repository to a team or update the team's permission on a repository, the authenticated user must have
-     * admin access to the repository, and must be able to see the team. The repository must be owned by the
-     * organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
-     * Entity` status if you attempt to add a repository to a team that is not owned by the organization. Note that, if
-     * you choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to this
-     * endpoint. For more information, see "[HTTP
+     * To add a repository to a team or update the team's permission on a repository, the
+     * authenticated user must have admin access to the repository, and must be able to see the
+     * team. The repository must be owned by the organization, or a direct fork of a repository
+     * owned by the organization. You will get a `422 Unprocessable Entity` status if you attempt to
+     * add a repository to a team that is not owned by the organization. Note that, if you choose
+     * not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to
+     * this endpoint. For more information, see "[HTTP
      * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PUT
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
-     * For more information about the permission levels, see "[Repository permission levels for an
-     * organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#permission-levels-for-repositories-owned-by-an-organization)".
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `PUT
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`. For more information about
+     * > the permission levels, see "[Repository permission levels for an
+     * > organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#permission-levels-for-repositories-owned-by-an-organization)".
      */
     suspend fun teamsAddOrUpdateRepoPermissionsInOrg(
         clientConfig: ClientConfig,
@@ -934,31 +930,32 @@ object Teams {
         owner: String,
         repo: String,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsInOrgOperation.teamsAddOrUpdateRepoPermissionsInOrg(
-            clientConfig,
-            org,
-            teamSlug,
-            owner,
-            repo,
-            permission,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsInOrgOperation
+            .teamsAddOrUpdateRepoPermissionsInOrg(
+                clientConfig,
+                org,
+                teamSlug,
+                owner,
+                repo,
+                permission,
+                options,
+            )
 
     /**
-     * To add a repository to a team or update the team's permission on a repository, the authenticated user must have
-     * admin access to the repository, and must be able to see the team. The repository must be owned by the
-     * organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
-     * Entity` status if you attempt to add a repository to a team that is not owned by the organization. Note that, if
-     * you choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to this
-     * endpoint. For more information, see "[HTTP
+     * To add a repository to a team or update the team's permission on a repository, the
+     * authenticated user must have admin access to the repository, and must be able to see the
+     * team. The repository must be owned by the organization, or a direct fork of a repository
+     * owned by the organization. You will get a `422 Unprocessable Entity` status if you attempt to
+     * add a repository to a team that is not owned by the organization. Note that, if you choose
+     * not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to
+     * this endpoint. For more information, see "[HTTP
      * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `PUT
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
-     * For more information about the permission levels, see "[Repository permission levels for an
-     * organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#permission-levels-for-repositories-owned-by-an-organization)".
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `PUT
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`. For more information about
+     * > the permission levels, see "[Repository permission levels for an
+     * > organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#permission-levels-for-repositories-owned-by-an-organization)".
      */
     suspend fun teamsAddOrUpdateRepoPermissionsInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -967,26 +964,26 @@ object Teams {
         owner: String,
         repo: String,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsInOrgOperation.teamsAddOrUpdateRepoPermissionsInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            owner,
-            repo,
-            permission,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsInOrgOperation
+            .teamsAddOrUpdateRepoPermissionsInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                owner,
+                repo,
+                permission,
+                options,
+            )
 
     /**
-     * If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
-     * the team. To remove a repository from a team as an organization member, the authenticated user must have admin
-     * access to the repository and must be able to see the team. This does not delete the repository, it just removes
-     * it from the team.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+     * If the authenticated user is an organization owner or a team maintainer, they can remove any
+     * repositories from the team. To remove a repository from a team as an organization member, the
+     * authenticated user must have admin access to the repository and must be able to see the team.
+     * This does not delete the repository, it just removes it from the team.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
      */
     suspend fun teamsRemoveRepoInOrg(
         clientConfig: ClientConfig,
@@ -994,7 +991,7 @@ object Teams {
         teamSlug: String,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsRemoveRepoInOrgOperation.teamsRemoveRepoInOrg(
             clientConfig,
@@ -1006,13 +1003,12 @@ object Teams {
         )
 
     /**
-     * If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
-     * the team. To remove a repository from a team as an organization member, the authenticated user must have admin
-     * access to the repository and must be able to see the team. This does not delete the repository, it just removes
-     * it from the team.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-     * /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+     * If the authenticated user is an organization owner or a team maintainer, they can remove any
+     * repositories from the team. To remove a repository from a team as an organization member, the
+     * authenticated user must have admin access to the repository and must be able to see the team.
+     * This does not delete the repository, it just removes it from the team.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `DELETE
+     * > /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
      */
     suspend fun teamsRemoveRepoInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -1020,22 +1016,22 @@ object Teams {
         teamSlug: String,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsRemoveRepoInOrgOperation.teamsRemoveRepoInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveRepoInOrgOperation
+            .teamsRemoveRepoInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                owner,
+                repo,
+                options,
+            )
 
     /**
      * Lists the child teams of the team specified by `{team_slug}`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/teams`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/teams`.
      */
     suspend fun teamsListChildInOrg(
         clientConfig: ClientConfig,
@@ -1043,7 +1039,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> =
         dev.octri.showcase.github.methods.TeamsListChildInOrgOperation.teamsListChildInOrg(
             clientConfig,
@@ -1056,9 +1052,8 @@ object Teams {
 
     /**
      * Lists the child teams of the team specified by `{team_slug}`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/teams`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/teams`.
      */
     suspend fun teamsListChildInOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -1066,22 +1061,22 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> =
-        dev.octri.showcase.github.methods.TeamsListChildInOrgOperation.teamsListChildInOrgWithRawResponse(
-            clientConfig,
-            org,
-            teamSlug,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListChildInOrgOperation
+            .teamsListChildInOrgWithRawResponse(
+                clientConfig,
+                org,
+                teamSlug,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: Lists the child teams of the team specified by `{team_slug}`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/teams`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/teams`.
      */
     fun teamsListChildInOrgPaginated(
         clientConfig: ClientConfig,
@@ -1089,7 +1084,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
         dev.octri.showcase.github.methods.TeamsListChildInOrgOperation.teamsListChildInOrgPaginated(
             clientConfig,
@@ -1102,9 +1097,8 @@ object Teams {
 
     /**
      * Lists the child teams of the team specified by `{team_slug}`.
-     * > [!NOTE]
-     * > You can also specify a team by `org_id` and `team_id` using the route `GET
-     * /organizations/{org_id}/team/{team_id}/teams`.
+     * > [!NOTE] You can also specify a team by `org_id` and `team_id` using the route `GET
+     * > /organizations/{org_id}/team/{team_id}/teams`.
      */
     fun teamsListChildInOrgPages(
         clientConfig: ClientConfig,
@@ -1112,7 +1106,7 @@ object Teams {
         teamSlug: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Team>, Team>> =
         dev.octri.showcase.github.methods.TeamsListChildInOrgOperation.teamsListChildInOrgPages(
             clientConfig,
@@ -1124,17 +1118,19 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the [Get a team by
-     * name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the
+     * > [Get a team by name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun teamsGetLegacy(clientConfig: ClientConfig, teamId: Long, options: RequestOptions? = null): TeamFull =
+    suspend fun teamsGetLegacy(
+        clientConfig: ClientConfig,
+        teamId: Long,
+        options: RequestOptions? = null,
+    ): TeamFull =
         dev.octri.showcase.github.methods.TeamsGetLegacyOperation.teamsGetLegacy(
             clientConfig,
             teamId,
@@ -1142,20 +1138,18 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the [Get a team by
-     * name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the
+     * > [Get a team by name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun teamsGetLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> =
         dev.octri.showcase.github.methods.TeamsGetLegacyOperation.teamsGetLegacyWithRawResponse(
             clientConfig,
@@ -1164,16 +1158,13 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Update a
-     * team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint.
-     * To edit a team, the authenticated user must either be an organization owner or a team maintainer.
-     * > [!NOTE]
-     * > With nested teams, the `privacy` for parent teams cannot be `secret`.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Update a team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint. To edit a
+     * > team, the authenticated user must either be an organization owner or a team maintainer.
+     * > [!NOTE] With nested teams, the `privacy` for parent teams cannot be `secret`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1187,7 +1178,7 @@ object Teams {
         permission: TeamsUpdateLegacyPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamFull =
         dev.octri.showcase.github.methods.TeamsUpdateLegacyOperation.teamsUpdateLegacy(
             clientConfig,
@@ -1203,16 +1194,13 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Update a
-     * team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint.
-     * To edit a team, the authenticated user must either be an organization owner or a team maintainer.
-     * > [!NOTE]
-     * > With nested teams, the `privacy` for parent teams cannot be `secret`.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Update a team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint. To edit a
+     * > team, the authenticated user must either be an organization owner or a team maintainer.
+     * > [!NOTE] With nested teams, the `privacy` for parent teams cannot be `secret`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1226,35 +1214,38 @@ object Teams {
         permission: TeamsUpdateLegacyPermissionEnum? = null,
         parentTeamId: Long? = null,
         parentTeamSlug: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamFull> =
-        dev.octri.showcase.github.methods.TeamsUpdateLegacyOperation.teamsUpdateLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            name,
-            description,
-            privacy,
-            notificationSetting,
-            permission,
-            parentTeamId,
-            parentTeamSlug,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsUpdateLegacyOperation
+            .teamsUpdateLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                name,
+                description,
+                privacy,
+                notificationSetting,
+                permission,
+                parentTeamId,
+                parentTeamSlug,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Delete a
-     * team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint.
-     * To delete a team, the authenticated user must be an organization owner or team maintainer.
-     * If you are an organization owner, deleting a parent team will delete all of its child teams as well.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Delete a team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete
+     * > a team, the authenticated user must be an organization owner or team maintainer. If you are
+     * > an organization owner, deleting a parent team will delete all of its child teams as well.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    suspend fun teamsDeleteLegacy(clientConfig: ClientConfig, teamId: Long, options: RequestOptions? = null): Unit =
+    suspend fun teamsDeleteLegacy(
+        clientConfig: ClientConfig,
+        teamId: Long,
+        options: RequestOptions? = null,
+    ): Unit =
         dev.octri.showcase.github.methods.TeamsDeleteLegacyOperation.teamsDeleteLegacy(
             clientConfig,
             teamId,
@@ -1262,40 +1253,38 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Delete a
-     * team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint.
-     * To delete a team, the authenticated user must be an organization owner or team maintainer.
-     * If you are an organization owner, deleting a parent team will delete all of its child teams as well.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Delete a team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete
+     * > a team, the authenticated user must be an organization owner or team maintainer. If you are
+     * > an organization owner, deleting a parent team will delete all of its child teams as well.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun teamsDeleteLegacyWithRawResponse(
         clientConfig: ClientConfig,
         teamId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsDeleteLegacyOperation.teamsDeleteLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsDeleteLegacyOperation
+            .teamsDeleteLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List pending team
-     * invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations) endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List pending team invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations)
+     * > endpoint. The return hash contains a `role` field which refers to the Organization
+     * > Invitation role and will be one of the following values: `direct_member`, `admin`,
+     * > `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member,
+     * > the `login` field in the return hash will be `null`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1304,27 +1293,27 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation.teamsListPendingInvitationsLegacy(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation
+            .teamsListPendingInvitationsLegacy(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List pending team
-     * invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations) endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List pending team invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations)
+     * > endpoint. The return hash contains a `role` field which refers to the Organization
+     * > Invitation role and will be one of the following values: `direct_member`, `admin`,
+     * > `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member,
+     * > the `login` field in the return hash will be `null`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1333,27 +1322,28 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation.teamsListPendingInvitationsLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation
+            .teamsListPendingInvitationsLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List pending team
-     * invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations) endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
+     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed
+     * > from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List pending team invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations)
+     * > endpoint. The return hash contains a `role` field which refers to the Organization
+     * > Invitation role and will be one of the following values: `direct_member`, `admin`,
+     * > `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member,
+     * > the `login` field in the return hash will be `null`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1362,27 +1352,27 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation.teamsListPendingInvitationsLegacyPaginated(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation
+            .teamsListPendingInvitationsLegacyPaginated(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List pending team
-     * invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations) endpoint.
-     * The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-     * following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
-     * is not a GitHub member, the `login` field in the return hash will be `null`.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List pending team invitations`](https://docs.github.com/rest/teams/members#list-pending-team-invitations)
+     * > endpoint. The return hash contains a `role` field which refers to the Organization
+     * > Invitation role and will be one of the following values: `direct_member`, `admin`,
+     * > `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee is not a GitHub member,
+     * > the `login` field in the return hash will be `null`.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1391,27 +1381,26 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
-        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation.teamsListPendingInvitationsLegacyPages(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListPendingInvitationsLegacyOperation
+            .teamsListPendingInvitationsLegacyPages(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List team
-     * members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint.
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`).
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List team members`](https://docs.github.com/rest/teams/members#list-team-members)
+     * > endpoint. Team members will include the members of child teams. Each member includes their
+     * > `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating whether
+     * > the membership is inherited from a child team (`true`) or is a direct membership (`false`).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1421,7 +1410,7 @@ object Teams {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamMember> =
         dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation.teamsListMembersLegacy(
             clientConfig,
@@ -1433,16 +1422,14 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List team
-     * members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint.
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`).
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List team members`](https://docs.github.com/rest/teams/members#list-team-members)
+     * > endpoint. Team members will include the members of child teams. Each member includes their
+     * > `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating whether
+     * > the membership is inherited from a child team (`true`) or is a direct membership (`false`).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1452,28 +1439,28 @@ object Teams {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamMember>> =
-        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation.teamsListMembersLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            role,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation
+            .teamsListMembersLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                role,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List team
-     * members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint.
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`).
+     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed
+     * > from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List team members`](https://docs.github.com/rest/teams/members#list-team-members)
+     * > endpoint. Team members will include the members of child teams. Each member includes their
+     * > `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating whether
+     * > the membership is inherited from a child team (`true`) or is a direct membership (`false`).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1483,28 +1470,27 @@ object Teams {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamMember> =
-        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation.teamsListMembersLegacyPaginated(
-            clientConfig,
-            teamId,
-            role,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation
+            .teamsListMembersLegacyPaginated(
+                clientConfig,
+                teamId,
+                role,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List team
-     * members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint.
-     * Team members will include the members of child teams.
-     * Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating
-     * whether the membership is inherited from a child team (`true`) or is a direct membership (`false`).
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List team members`](https://docs.github.com/rest/teams/members#list-team-members)
+     * > endpoint. Team members will include the members of child teams. Each member includes their
+     * > `role` on the team (`member` or `maintainer`) and an `inherited` flag indicating whether
+     * > the membership is inherited from a child team (`true`) or is a direct membership (`false`).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1514,26 +1500,25 @@ object Teams {
         role: TeamsListMembersLegacyRole? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<TeamMember>, TeamMember>> =
-        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation.teamsListMembersLegacyPages(
-            clientConfig,
-            teamId,
-            role,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListMembersLegacyOperation
+            .teamsListMembersLegacyPages(
+                clientConfig,
+                teamId,
+                role,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * The "Get team member" endpoint (described below) is closing down.
-     * We recommend using the [Get team membership for a
-     * user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user) endpoint instead. It allows you
-     * to get both active and pending memberships.
-     * To list members in a team, the team must be visible to the authenticated user.
+     * The "Get team member" endpoint (described below) is closing down. We recommend using the
+     * [Get team membership for a user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user)
+     * endpoint instead. It allows you to get both active and pending memberships. To list members
+     * in a team, the team must be visible to the authenticated user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1541,7 +1526,7 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsGetMemberLegacyOperation.teamsGetMemberLegacy(
             clientConfig,
@@ -1551,14 +1536,12 @@ object Teams {
         )
 
     /**
-     * The "Get team member" endpoint (described below) is closing down.
-     * We recommend using the [Get team membership for a
-     * user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user) endpoint instead. It allows you
-     * to get both active and pending memberships.
-     * To list members in a team, the team must be visible to the authenticated user.
+     * The "Get team member" endpoint (described below) is closing down. We recommend using the
+     * [Get team membership for a user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user)
+     * endpoint instead. It allows you to get both active and pending memberships. To list members
+     * in a team, the team must be visible to the authenticated user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1566,37 +1549,38 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsGetMemberLegacyOperation.teamsGetMemberLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsGetMemberLegacyOperation
+            .teamsGetMemberLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * The "Add team member" endpoint (described below) is closing down.
-     * We recommend using the [Add or update team membership for a
-     * user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user) endpoint instead. It
-     * allows you to invite new organization members to your teams.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To add someone to a team, the authenticated user must be an organization owner or a team maintainer in the team
-     * they're changing. The person being added to the team must be a member of the team's organization.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * The "Add team member" endpoint (described below) is closing down. We recommend using the
+     * [Add or update team membership for a user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user)
+     * endpoint instead. It allows you to invite new organization members to your teams. Team
+     * synchronization is available for organizations using GitHub Enterprise Cloud. For more
+     * information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To add someone to a team, the authenticated user must be an
+     * organization owner or a team maintainer in the team they're changing. The person being added
+     * to the team must be a member of the team's organization.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > Note that you'll need to set `Content-Length` to zero when calling out to this endpoint.
+     * > For more information, see "[HTTP
+     * > method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1604,7 +1588,7 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsAddMemberLegacyOperation.teamsAddMemberLegacy(
             clientConfig,
@@ -1614,27 +1598,27 @@ object Teams {
         )
 
     /**
-     * The "Add team member" endpoint (described below) is closing down.
-     * We recommend using the [Add or update team membership for a
-     * user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user) endpoint instead. It
-     * allows you to invite new organization members to your teams.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To add someone to a team, the authenticated user must be an organization owner or a team maintainer in the team
-     * they're changing. The person being added to the team must be a member of the team's organization.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * The "Add team member" endpoint (described below) is closing down. We recommend using the
+     * [Add or update team membership for a user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user)
+     * endpoint instead. It allows you to invite new organization members to your teams. Team
+     * synchronization is available for organizations using GitHub Enterprise Cloud. For more
+     * information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To add someone to a team, the authenticated user must be an
+     * organization owner or a team maintainer in the team they're changing. The person being added
+     * to the team must be a member of the team's organization.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > Note that you'll need to set `Content-Length` to zero when calling out to this endpoint.
+     * > For more information, see "[HTTP
+     * > method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1642,36 +1626,35 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsAddMemberLegacyOperation.teamsAddMemberLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddMemberLegacyOperation
+            .teamsAddMemberLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * The "Remove team member" endpoint (described below) is closing down.
-     * We recommend using the [Remove team membership for a
-     * user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user) endpoint instead. It allows
-     * you to remove both active and pending memberships.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To remove a team member, the authenticated user must have 'admin' permissions to the team or be an owner of the
-     * org that the team is associated with. Removing a team member does not delete the user, it just removes them from
-     * the team.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * The "Remove team member" endpoint (described below) is closing down. We recommend using the
+     * [Remove team membership for a user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user)
+     * endpoint instead. It allows you to remove both active and pending memberships. Team
+     * synchronization is available for organizations using GitHub Enterprise Cloud. For more
+     * information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To remove a team member, the authenticated user must have
+     * 'admin' permissions to the team or be an owner of the org that the team is associated with.
+     * Removing a team member does not delete the user, it just removes them from the team.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1679,7 +1662,7 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsRemoveMemberLegacyOperation.teamsRemoveMemberLegacy(
             clientConfig,
@@ -1689,26 +1672,24 @@ object Teams {
         )
 
     /**
-     * The "Remove team member" endpoint (described below) is closing down.
-     * We recommend using the [Remove team membership for a
-     * user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user) endpoint instead. It allows
-     * you to remove both active and pending memberships.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To remove a team member, the authenticated user must have 'admin' permissions to the team or be an owner of the
-     * org that the team is associated with. Removing a team member does not delete the user, it just removes them from
-     * the team.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * The "Remove team member" endpoint (described below) is closing down. We recommend using the
+     * [Remove team membership for a user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user)
+     * endpoint instead. It allows you to remove both active and pending memberships. Team
+     * synchronization is available for organizations using GitHub Enterprise Cloud. For more
+     * information, see
+     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * in the GitHub Help documentation. To remove a team member, the authenticated user must have
+     * 'admin' permissions to the team or be an owner of the org that the team is associated with.
+     * Removing a team member does not delete the user, it just removes them from the team.
+     * > [!NOTE] When you have team synchronization set up for a team with your organization's
+     * > identity provider (IdP), you will see an error if you attempt to use the API for making
+     * > changes to the team's membership. If you have access to manage group membership in your
+     * > IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1716,29 +1697,27 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsRemoveMemberLegacyOperation.teamsRemoveMemberLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveMemberLegacyOperation
+            .teamsRemoveMemberLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Get team membership for a
-     * user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user) endpoint.
-     * Team members will include the members of child teams.
-     * To get a user's membership with a team, the team must be visible to the authenticated user.
-     * **Note:**
-     * The response contains the `state` of the membership and the member's `role`.
-     * The `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see
-     * [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Get team membership for a user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user)
+     * > endpoint. Team members will include the members of child teams. To get a user's membership
+     * > with a team, the team must be visible to the authenticated user. **Note:** The response
+     * > contains the `state` of the membership and the member's `role`. The `role` for organization
+     * > owners is set to `maintainer`. For more information about `maintainer` roles, see
+     * > [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1746,29 +1725,27 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership =
-        dev.octri.showcase.github.methods.TeamsGetMembershipForUserLegacyOperation.teamsGetMembershipForUserLegacy(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsGetMembershipForUserLegacyOperation
+            .teamsGetMembershipForUserLegacy(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Get team membership for a
-     * user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user) endpoint.
-     * Team members will include the members of child teams.
-     * To get a user's membership with a team, the team must be visible to the authenticated user.
-     * **Note:**
-     * The response contains the `state` of the membership and the member's `role`.
-     * The `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see
-     * [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Get team membership for a user](https://docs.github.com/rest/teams/members#get-team-membership-for-a-user)
+     * > endpoint. Team members will include the members of child teams. To get a user's membership
+     * > with a team, the team must be visible to the authenticated user. **Note:** The response
+     * > contains the `state` of the membership and the member's `role`. The `role` for organization
+     * > owners is set to `maintainer`. For more information about `maintainer` roles, see
+     * > [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1776,44 +1753,43 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> =
-        dev.octri.showcase.github.methods.TeamsGetMembershipForUserLegacyOperation.teamsGetMembershipForUserLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsGetMembershipForUserLegacyOperation
+            .teamsGetMembershipForUserLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Add or update team membership for a
-     * user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user) endpoint.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * If the user is already a member of the team's organization, this endpoint will add the user to the team. To add a
-     * membership between an organization member and a team, the authenticated user must be an organization owner or a
-     * team maintainer.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * If the user is unaffiliated with the team's organization, this endpoint will send an invitation to the user via
-     * email. This newly-created membership will be in the "pending" state until the user accepts the invitation, at
-     * which point the membership will transition to the "active" state and the user will be added as a member of the
-     * team. To add a membership between an unaffiliated user and a team, the authenticated user must be an organization
-     * owner.
-     * If the user is already a member of the team, this endpoint will update the role of the team member's role. To
-     * update the membership of a team member, the authenticated user must be an organization owner or a team
-     * maintainer.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Add or update team membership for a user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user)
+     * > endpoint. Team synchronization is available for organizations using GitHub Enterprise
+     * > Cloud. For more information, see
+     * > [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * > in the GitHub Help documentation. If the user is already a member of the team's
+     * > organization, this endpoint will add the user to the team. To add a membership between an
+     * > organization member and a team, the authenticated user must be an organization owner or a
+     * > team maintainer. [!NOTE] When you have team synchronization set up for a team with your
+     * > organization's identity provider (IdP), you will see an error if you attempt to use the API
+     * > for making changes to the team's membership. If you have access to manage group membership
+     * > in your IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > If the user is unaffiliated with the team's organization, this endpoint will send an
+     * > invitation to the user via email. This newly-created membership will be in the "pending"
+     * > state until the user accepts the invitation, at which point the membership will transition
+     * > to the "active" state and the user will be added as a member of the team. To add a
+     * > membership between an unaffiliated user and a team, the authenticated user must be an
+     * > organization owner. If the user is already a member of the team, this endpoint will update
+     * > the role of the team member's role. To update the membership of a team member, the
+     * > authenticated user must be an organization owner or a team maintainer.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1822,45 +1798,44 @@ object Teams {
         teamId: Long,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamMembership =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserLegacyOperation.teamsAddOrUpdateMembershipForUserLegacy(
-            clientConfig,
-            teamId,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserLegacyOperation
+            .teamsAddOrUpdateMembershipForUserLegacy(
+                clientConfig,
+                teamId,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Add or update team membership for a
-     * user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user) endpoint.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * If the user is already a member of the team's organization, this endpoint will add the user to the team. To add a
-     * membership between an organization member and a team, the authenticated user must be an organization owner or a
-     * team maintainer.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
-     * If the user is unaffiliated with the team's organization, this endpoint will send an invitation to the user via
-     * email. This newly-created membership will be in the "pending" state until the user accepts the invitation, at
-     * which point the membership will transition to the "active" state and the user will be added as a member of the
-     * team. To add a membership between an unaffiliated user and a team, the authenticated user must be an organization
-     * owner.
-     * If the user is already a member of the team, this endpoint will update the role of the team member's role. To
-     * update the membership of a team member, the authenticated user must be an organization owner or a team
-     * maintainer.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Add or update team membership for a user](https://docs.github.com/rest/teams/members#add-or-update-team-membership-for-a-user)
+     * > endpoint. Team synchronization is available for organizations using GitHub Enterprise
+     * > Cloud. For more information, see
+     * > [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * > in the GitHub Help documentation. If the user is already a member of the team's
+     * > organization, this endpoint will add the user to the team. To add a membership between an
+     * > organization member and a team, the authenticated user must be an organization owner or a
+     * > team maintainer. [!NOTE] When you have team synchronization set up for a team with your
+     * > organization's identity provider (IdP), you will see an error if you attempt to use the API
+     * > for making changes to the team's membership. If you have access to manage group membership
+     * > in your IdP, you can manage GitHub team membership through your identity provider, which
+     * > automatically adds and removes team members in an organization. For more information, see
+     * > "[Synchronizing teams between your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > If the user is unaffiliated with the team's organization, this endpoint will send an
+     * > invitation to the user via email. This newly-created membership will be in the "pending"
+     * > state until the user accepts the invitation, at which point the membership will transition
+     * > to the "active" state and the user will be added as a member of the team. To add a
+     * > membership between an unaffiliated user and a team, the authenticated user must be an
+     * > organization owner. If the user is already a member of the team, this endpoint will update
+     * > the role of the team member's role. To update the membership of a team member, the
+     * > authenticated user must be an organization owner or a team maintainer.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1869,37 +1844,37 @@ object Teams {
         teamId: Long,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamMembership> =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserLegacyOperation.teamsAddOrUpdateMembershipForUserLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            role,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateMembershipForUserLegacyOperation
+            .teamsAddOrUpdateMembershipForUserLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                role,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Remove team membership for a
-     * user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user) endpoint.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
-     * team or be an owner of the organization that the team is associated with. Removing team membership does not
-     * delete the user, it just removes their membership from the team.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Remove team membership for a user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user)
+     * > endpoint. Team synchronization is available for organizations using GitHub Enterprise
+     * > Cloud. For more information, see
+     * > [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * > in the GitHub Help documentation. To remove a membership between a user and a team, the
+     * > authenticated user must have 'admin' permissions to the team or be an owner of the
+     * > organization that the team is associated with. Removing team membership does not delete the
+     * > user, it just removes their membership from the team. [!NOTE] When you have team
+     * > synchronization set up for a team with your organization's identity provider (IdP), you
+     * > will see an error if you attempt to use the API for making changes to the team's
+     * > membership. If you have access to manage group membership in your IdP, you can manage
+     * > GitHub team membership through your identity provider, which automatically adds and removes
+     * > team members in an organization. For more information, see "[Synchronizing teams between
+     * > your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1907,36 +1882,36 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserLegacyOperation.teamsRemoveMembershipForUserLegacy(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserLegacyOperation
+            .teamsRemoveMembershipForUserLegacy(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Remove team membership for a
-     * user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user) endpoint.
-     * Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see
-     * [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub
-     * Help documentation.
-     * To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
-     * team or be an owner of the organization that the team is associated with. Removing team membership does not
-     * delete the user, it just removes their membership from the team.
-     * > [!NOTE]
-     * > When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
-     * see an error if you attempt to use the API for making changes to the team's membership. If you have access to
-     * manage group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-     * automatically adds and removes team members in an organization. For more information, see "[Synchronizing teams
-     * between your identity provider and
-     * GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Remove team membership for a user](https://docs.github.com/rest/teams/members#remove-team-membership-for-a-user)
+     * > endpoint. Team synchronization is available for organizations using GitHub Enterprise
+     * > Cloud. For more information, see
+     * > [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products)
+     * > in the GitHub Help documentation. To remove a membership between a user and a team, the
+     * > authenticated user must have 'admin' permissions to the team or be an owner of the
+     * > organization that the team is associated with. Removing team membership does not delete the
+     * > user, it just removes their membership from the team. [!NOTE] When you have team
+     * > synchronization set up for a team with your organization's identity provider (IdP), you
+     * > will see an error if you attempt to use the API for making changes to the team's
+     * > membership. If you have access to manage group membership in your IdP, you can manage
+     * > GitHub team membership through your identity provider, which automatically adds and removes
+     * > team members in an organization. For more information, see "[Synchronizing teams between
+     * > your identity provider and
+     * > GitHub](https://docs.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1944,23 +1919,23 @@ object Teams {
         clientConfig: ClientConfig,
         teamId: Long,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserLegacyOperation.teamsRemoveMembershipForUserLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            username,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveMembershipForUserLegacyOperation
+            .teamsRemoveMembershipForUserLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                username,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [List team
-     * repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [List team repositories](https://docs.github.com/rest/teams/teams#list-team-repositories)
+     * > endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1969,7 +1944,7 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> =
         dev.octri.showcase.github.methods.TeamsListReposLegacyOperation.teamsListReposLegacy(
             clientConfig,
@@ -1980,13 +1955,12 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [List team
-     * repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [List team repositories](https://docs.github.com/rest/teams/teams#list-team-repositories)
+     * > endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1995,24 +1969,25 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> =
-        dev.octri.showcase.github.methods.TeamsListReposLegacyOperation.teamsListReposLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListReposLegacyOperation
+            .teamsListReposLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [List team
-     * repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
+     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed
+     * > from the Teams API. We recommend migrating your existing code to use the new
+     * > [List team repositories](https://docs.github.com/rest/teams/teams#list-team-repositories)
+     * > endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2021,24 +1996,24 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        dev.octri.showcase.github.methods.TeamsListReposLegacyOperation.teamsListReposLegacyPaginated(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListReposLegacyOperation
+            .teamsListReposLegacyPaginated(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [List team
-     * repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [List team repositories](https://docs.github.com/rest/teams/teams#list-team-repositories)
+     * > endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2047,7 +2022,7 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
         dev.octri.showcase.github.methods.TeamsListReposLegacyOperation.teamsListReposLegacyPages(
             clientConfig,
@@ -2058,19 +2033,16 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Check team permissions for a
-     * repository](https://docs.github.com/rest/teams/teams#check-team-permissions-for-a-repository) endpoint.
-     * > [!NOTE]
-     * > Repositories inherited through a parent team will also be checked.
-     * You can also get information about the specified repository, including what permissions the team grants on it, by
-     * passing the following custom [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/) via the
-     * `Accept` header:
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Check team permissions for a repository](https://docs.github.com/rest/teams/teams#check-team-permissions-for-a-repository)
+     * > endpoint. [!NOTE] Repositories inherited through a parent team will also be checked. You
+     * > can also get information about the specified repository, including what permissions the
+     * > team grants on it, by passing the following custom
+     * > [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/)
+     * > via the `Accept` header:
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2079,30 +2051,28 @@ object Teams {
         teamId: Long,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TeamRepository =
-        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoLegacyOperation.teamsCheckPermissionsForRepoLegacy(
-            clientConfig,
-            teamId,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoLegacyOperation
+            .teamsCheckPermissionsForRepoLegacy(
+                clientConfig,
+                teamId,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Check team permissions for a
-     * repository](https://docs.github.com/rest/teams/teams#check-team-permissions-for-a-repository) endpoint.
-     * > [!NOTE]
-     * > Repositories inherited through a parent team will also be checked.
-     * You can also get information about the specified repository, including what permissions the team grants on it, by
-     * passing the following custom [media
-     * type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/) via the
-     * `Accept` header:
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Check team permissions for a repository](https://docs.github.com/rest/teams/teams#check-team-permissions-for-a-repository)
+     * > endpoint. [!NOTE] Repositories inherited through a parent team will also be checked. You
+     * > can also get information about the specified repository, including what permissions the
+     * > team grants on it, by passing the following custom
+     * > [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types/)
+     * > via the `Accept` header:
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2111,31 +2081,32 @@ object Teams {
         teamId: Long,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TeamRepository> =
-        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoLegacyOperation.teamsCheckPermissionsForRepoLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsCheckPermissionsForRepoLegacyOperation
+            .teamsCheckPermissionsForRepoLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new "[Add or update team repository
-     * permissions](https://docs.github.com/rest/teams/teams#add-or-update-team-repository-permissions)" endpoint.
-     * To add a repository to a team or update the team's permission on a repository, the authenticated user must have
-     * admin access to the repository, and must be able to see the team. The repository must be owned by the
-     * organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
-     * Entity` status if you attempt to add a repository to a team that is not owned by the organization.
-     * Note that, if you choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling out
-     * to this endpoint. For more information, see "[HTTP
-     * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > "[Add or update team repository
+     * > permissions](https://docs.github.com/rest/teams/teams#add-or-update-team-repository-permissions)"
+     * > endpoint. To add a repository to a team or update the team's permission on a repository,
+     * > the authenticated user must have admin access to the repository, and must be able to see
+     * > the team. The repository must be owned by the organization, or a direct fork of a
+     * > repository owned by the organization. You will get a `422 Unprocessable Entity` status if
+     * > you attempt to add a repository to a team that is not owned by the organization. Note that,
+     * > if you choose not to pass any parameters, you'll need to set `Content-Length` to zero when
+     * > calling out to this endpoint. For more information, see "[HTTP
+     * > method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2145,32 +2116,33 @@ object Teams {
         owner: String,
         repo: String,
         permission: TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsLegacyOperation.teamsAddOrUpdateRepoPermissionsLegacy(
-            clientConfig,
-            teamId,
-            owner,
-            repo,
-            permission,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsLegacyOperation
+            .teamsAddOrUpdateRepoPermissionsLegacy(
+                clientConfig,
+                teamId,
+                owner,
+                repo,
+                permission,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new "[Add or update team repository
-     * permissions](https://docs.github.com/rest/teams/teams#add-or-update-team-repository-permissions)" endpoint.
-     * To add a repository to a team or update the team's permission on a repository, the authenticated user must have
-     * admin access to the repository, and must be able to see the team. The repository must be owned by the
-     * organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
-     * Entity` status if you attempt to add a repository to a team that is not owned by the organization.
-     * Note that, if you choose not to pass any parameters, you'll need to set `Content-Length` to zero when calling out
-     * to this endpoint. For more information, see "[HTTP
-     * method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > "[Add or update team repository
+     * > permissions](https://docs.github.com/rest/teams/teams#add-or-update-team-repository-permissions)"
+     * > endpoint. To add a repository to a team or update the team's permission on a repository,
+     * > the authenticated user must have admin access to the repository, and must be able to see
+     * > the team. The repository must be owned by the organization, or a direct fork of a
+     * > repository owned by the organization. You will get a `422 Unprocessable Entity` status if
+     * > you attempt to add a repository to a team that is not owned by the organization. Note that,
+     * > if you choose not to pass any parameters, you'll need to set `Content-Length` to zero when
+     * > calling out to this endpoint. For more information, see "[HTTP
+     * > method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2180,29 +2152,29 @@ object Teams {
         owner: String,
         repo: String,
         permission: TeamsAddOrUpdateRepoPermissionsLegacyPermissionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsLegacyOperation.teamsAddOrUpdateRepoPermissionsLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            owner,
-            repo,
-            permission,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsAddOrUpdateRepoPermissionsLegacyOperation
+            .teamsAddOrUpdateRepoPermissionsLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                owner,
+                repo,
+                permission,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Remove a repository from a
-     * team](https://docs.github.com/rest/teams/teams#remove-a-repository-from-a-team) endpoint.
-     * If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
-     * the team. To remove a repository from a team as an organization member, the authenticated user must have admin
-     * access to the repository and must be able to see the team. NOTE: This does not delete the repository, it just
-     * removes it from the team.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Remove a repository from a team](https://docs.github.com/rest/teams/teams#remove-a-repository-from-a-team)
+     * > endpoint. If the authenticated user is an organization owner or a team maintainer, they can
+     * > remove any repositories from the team. To remove a repository from a team as an
+     * > organization member, the authenticated user must have admin access to the repository and
+     * > must be able to see the team. NOTE: This does not delete the repository, it just removes it
+     * > from the team.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2211,7 +2183,7 @@ object Teams {
         teamId: Long,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.TeamsRemoveRepoLegacyOperation.teamsRemoveRepoLegacy(
             clientConfig,
@@ -2222,17 +2194,16 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [Remove a repository from a
-     * team](https://docs.github.com/rest/teams/teams#remove-a-repository-from-a-team) endpoint.
-     * If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
-     * the team. To remove a repository from a team as an organization member, the authenticated user must have admin
-     * access to the repository and must be able to see the team. NOTE: This does not delete the repository, it just
-     * removes it from the team.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [Remove a repository from a team](https://docs.github.com/rest/teams/teams#remove-a-repository-from-a-team)
+     * > endpoint. If the authenticated user is an organization owner or a team maintainer, they can
+     * > remove any repositories from the team. To remove a repository from a team as an
+     * > organization member, the authenticated user must have admin access to the repository and
+     * > must be able to see the team. NOTE: This does not delete the repository, it just removes it
+     * > from the team.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2241,24 +2212,23 @@ object Teams {
         teamId: Long,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.TeamsRemoveRepoLegacyOperation.teamsRemoveRepoLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            owner,
-            repo,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsRemoveRepoLegacyOperation
+            .teamsRemoveRepoLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                owner,
+                repo,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List child
-     * teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List child teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2267,7 +2237,7 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> =
         dev.octri.showcase.github.methods.TeamsListChildLegacyOperation.teamsListChildLegacy(
             clientConfig,
@@ -2278,13 +2248,11 @@ object Teams {
         )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List child
-     * teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List child teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2293,24 +2261,24 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> =
-        dev.octri.showcase.github.methods.TeamsListChildLegacyOperation.teamsListChildLegacyWithRawResponse(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListChildLegacyOperation
+            .teamsListChildLegacyWithRawResponse(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List child
-     * teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed
+     * > from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List child teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2319,24 +2287,23 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> =
-        dev.octri.showcase.github.methods.TeamsListChildLegacyOperation.teamsListChildLegacyPaginated(
-            clientConfig,
-            teamId,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListChildLegacyOperation
+            .teamsListChildLegacyPaginated(
+                clientConfig,
+                teamId,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * > [!WARNING]
-     * > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the Teams API.
-     * We recommend migrating your existing code to use the new [`List child
-     * teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+     * > [!WARNING] **Endpoint closing down notice:** This endpoint route is closing down and will
+     * > be removed from the Teams API. We recommend migrating your existing code to use the new
+     * > [`List child teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -2345,7 +2312,7 @@ object Teams {
         teamId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Team>, Team>> =
         dev.octri.showcase.github.methods.TeamsListChildLegacyOperation.teamsListChildLegacyPages(
             clientConfig,
@@ -2356,86 +2323,86 @@ object Teams {
         )
 
     /**
-     * List all of the teams across all of the organizations to which the authenticated
-     * user belongs.
-     * OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this
-     * endpoint.
-     * When using a fine-grained personal access token, the resource owner of the token must be a single organization,
-     * and the response will only include the teams from that organization.
+     * List all of the teams across all of the organizations to which the authenticated user
+     * belongs. OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or
+     * `read:org` scope to use this endpoint. When using a fine-grained personal access token, the
+     * resource owner of the token must be a single organization, and the response will only include
+     * the teams from that organization.
      */
     suspend fun teamsListForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamFull> =
-        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation.teamsListForAuthenticatedUser(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation
+            .teamsListForAuthenticatedUser(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List all of the teams across all of the organizations to which the authenticated
-     * user belongs.
-     * OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this
-     * endpoint.
-     * When using a fine-grained personal access token, the resource owner of the token must be a single organization,
-     * and the response will only include the teams from that organization.
+     * List all of the teams across all of the organizations to which the authenticated user
+     * belongs. OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or
+     * `read:org` scope to use this endpoint. When using a fine-grained personal access token, the
+     * resource owner of the token must be a single organization, and the response will only include
+     * the teams from that organization.
      */
     suspend fun teamsListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamFull>> =
-        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation.teamsListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation
+            .teamsListForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List all of the teams across all of the organizations to which the authenticated
-     * user belongs.
-     * OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this
-     * endpoint.
-     * When using a fine-grained personal access token, the resource owner of the token must be a single organization,
-     * and the response will only include the teams from that organization.
+     * Iterates through all pages: List all of the teams across all of the organizations to which
+     * the authenticated user belongs. OAuth app tokens and personal access tokens (classic) need
+     * the `user`, `repo`, or `read:org` scope to use this endpoint. When using a fine-grained
+     * personal access token, the resource owner of the token must be a single organization, and the
+     * response will only include the teams from that organization.
      */
     fun teamsListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TeamFull> =
-        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation.teamsListForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation
+            .teamsListForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * List all of the teams across all of the organizations to which the authenticated
-     * user belongs.
-     * OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this
-     * endpoint.
-     * When using a fine-grained personal access token, the resource owner of the token must be a single organization,
-     * and the response will only include the teams from that organization.
+     * List all of the teams across all of the organizations to which the authenticated user
+     * belongs. OAuth app tokens and personal access tokens (classic) need the `user`, `repo`, or
+     * `read:org` scope to use this endpoint. When using a fine-grained personal access token, the
+     * resource owner of the token must be a single organization, and the response will only include
+     * the teams from that organization.
      */
     fun teamsListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<TeamFull>, TeamFull>> =
-        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation.teamsListForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.TeamsListForAuthenticatedUserOperation
+            .teamsListForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
 }

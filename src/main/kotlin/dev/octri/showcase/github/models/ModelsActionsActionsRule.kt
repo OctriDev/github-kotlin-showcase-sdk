@@ -13,47 +13,51 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.github.SdkResource
 
-/**
- * An actions rule.
- */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = ActionsRule.Unknown::class)
+/** An actions rule. */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ActionsRule.Unknown::class,
+)
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ActionsRuleRestrictActionsActors::class, name = "restrict_actions_actors"),
-    JsonSubTypes.Type(value = ActionsRuleRestrictActionEvents::class, name = "restrict_action_events")
+    JsonSubTypes.Type(
+        value = ActionsRuleRestrictActionsActors::class,
+        name = "restrict_actions_actors",
+    ),
+    JsonSubTypes.Type(
+        value = ActionsRuleRestrictActionEvents::class,
+        name = "restrict_action_events",
+    ),
 )
 sealed interface ActionsRule {
     /** A [ActionsRule] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ActionsRule {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ActionsRule {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * An actor authorized to trigger Actions workflows
- */
+/** An actor authorized to trigger Actions workflows */
 data class ActionsRuleParamsActor(
-    /**
-     * ID of the actor authorized to trigger Actions workflows.
-     */
+    /** ID of the actor authorized to trigger Actions workflows. */
     val id: Long,
-    /**
-     * The type of the actor
-     */
-    val type: ActionsRuleParamsActorTypeEnum
+    /** The type of the actor */
+    val type: ActionsRuleParamsActorTypeEnum,
 ) : SdkResource()
 
-/**
- * The type of the actor
- */
-class ActionsRuleParamsActorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActionsRuleParamsActorTypeEnum && value == other.value
+/** The type of the actor */
+class ActionsRuleParamsActorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActionsRuleParamsActorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,92 +67,142 @@ class ActionsRuleParamsActorTypeEnum private constructor(
         @JvmField val TEAM = ActionsRuleParamsActorTypeEnum("Team")
         @JvmField val BUSINESSTEAM = ActionsRuleParamsActorTypeEnum("BusinessTeam")
         @JvmField val ENTERPRISETEAM = ActionsRuleParamsActorTypeEnum("EnterpriseTeam")
-        @JvmField val INTEGRATIONINSTALLATION = ActionsRuleParamsActorTypeEnum("IntegrationInstallation")
+        @JvmField
+        val INTEGRATIONINSTALLATION = ActionsRuleParamsActorTypeEnum("IntegrationInstallation")
         @JvmField val APP = ActionsRuleParamsActorTypeEnum("App")
         @JvmField val REPOSITORYROLE = ActionsRuleParamsActorTypeEnum("RepositoryRole")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsRuleParamsActorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActionsRuleParamsActorTypeEnum(value)
     }
 }
 
 data class ActionsRuleRestrictActionEventsParameters(
-    /**
-     * Select the events that can trigger Actions workflows.
-     */
+    /** Select the events that can trigger Actions workflows. */
     @JsonProperty("allowed_events")
     val allowedEvents: List<ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum>
 ) : SdkResource()
 
-class ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum && value == other.value
+        other is ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val BRANCH_PROTECTION_RULE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("branch_protection_rule")
-        @JvmField val CHECK_RUN = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("check_run")
-        @JvmField val CHECK_SUITE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("check_suite")
-        @JvmField val CREATE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("create")
-        @JvmField val DELETE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("delete")
-        @JvmField val DEPLOYMENT = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("deployment")
+        val BRANCH_PROTECTION_RULE =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("branch_protection_rule")
         @JvmField
-        val DEPLOYMENT_STATUS = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("deployment_status")
-        @JvmField val DISCUSSION = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("discussion")
+        val CHECK_RUN = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("check_run")
         @JvmField
-        val DISCUSSION_COMMENT = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("discussion_comment")
+        val CHECK_SUITE =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("check_suite")
+        @JvmField
+        val CREATE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("create")
+        @JvmField
+        val DELETE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("delete")
+        @JvmField
+        val DEPLOYMENT =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("deployment")
+        @JvmField
+        val DEPLOYMENT_STATUS =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("deployment_status")
+        @JvmField
+        val DISCUSSION =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("discussion")
+        @JvmField
+        val DISCUSSION_COMMENT =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("discussion_comment")
         @JvmField val FORK = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("fork")
-        @JvmField val GOLLUM = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("gollum")
-        @JvmField val IMAGE_VERSION = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("image_version")
-        @JvmField val ISSUE_COMMENT = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("issue_comment")
-        @JvmField val ISSUES = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("issues")
-        @JvmField val LABEL = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("label")
-        @JvmField val MERGE_GROUP = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("merge_group")
-        @JvmField val MILESTONE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("milestone")
-        @JvmField val PAGE_BUILD = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("page_build")
-        @JvmField val PROJECT = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project")
-        @JvmField val PROJECT_CARD = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project_card")
-        @JvmField val PROJECT_COLUMN = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project_column")
-        @JvmField val PUBLIC = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("public")
-        @JvmField val PULL_REQUEST = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request")
         @JvmField
-        val PULL_REQUEST_REVIEW = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request_review")
+        val GOLLUM = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("gollum")
+        @JvmField
+        val IMAGE_VERSION =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("image_version")
+        @JvmField
+        val ISSUE_COMMENT =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("issue_comment")
+        @JvmField
+        val ISSUES = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("issues")
+        @JvmField
+        val LABEL = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("label")
+        @JvmField
+        val MERGE_GROUP =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("merge_group")
+        @JvmField
+        val MILESTONE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("milestone")
+        @JvmField
+        val PAGE_BUILD =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("page_build")
+        @JvmField
+        val PROJECT = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project")
+        @JvmField
+        val PROJECT_CARD =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project_card")
+        @JvmField
+        val PROJECT_COLUMN =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("project_column")
+        @JvmField
+        val PUBLIC = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("public")
+        @JvmField
+        val PULL_REQUEST =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request")
+        @JvmField
+        val PULL_REQUEST_REVIEW =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request_review")
         @JvmField
         val PULL_REQUEST_REVIEW_COMMENT =
-            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request_review_comment")
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum(
+                "pull_request_review_comment"
+            )
         @JvmField
-        val PULL_REQUEST_TARGET = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request_target")
+        val PULL_REQUEST_TARGET =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("pull_request_target")
         @JvmField val PUSH = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("push")
         @JvmField
-        val REGISTRY_PACKAGE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("registry_package")
-        @JvmField val RELEASE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("release")
+        val REGISTRY_PACKAGE =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("registry_package")
         @JvmField
-        val REPOSITORY_DISPATCH = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("repository_dispatch")
-        @JvmField val SCHEDULE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("schedule")
-        @JvmField val STATUS = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("status")
-        @JvmField val WATCH = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("watch")
-        @JvmField val WORKFLOW_CALL = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_call")
+        val RELEASE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("release")
         @JvmField
-        val WORKFLOW_DISPATCH = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_dispatch")
-        @JvmField val WORKFLOW_RUN = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_run")
+        val REPOSITORY_DISPATCH =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("repository_dispatch")
+        @JvmField
+        val SCHEDULE = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("schedule")
+        @JvmField
+        val STATUS = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("status")
+        @JvmField
+        val WATCH = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("watch")
+        @JvmField
+        val WORKFLOW_CALL =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_call")
+        @JvmField
+        val WORKFLOW_DISPATCH =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_dispatch")
+        @JvmField
+        val WORKFLOW_RUN =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum("workflow_run")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ActionsRuleRestrictActionEventsParametersAllowedEventsItemEnum(value)
     }
 }
 
-/**
- * Choose specific GitHub events that will trigger Actions workflows.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Choose specific GitHub events that will trigger Actions workflows. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsRuleRestrictActionEvents(
     val type: ActionsRuleRestrictActionEventsTypeEnum,
-    val parameters: ActionsRuleRestrictActionEventsParameters? = null
+    val parameters: ActionsRuleRestrictActionEventsParameters? = null,
 ) : SdkResource(), ActionsRule
 
 enum class ActionsRuleRestrictActionEventsTypeEnum(@JsonValue val value: String) {
@@ -159,25 +213,23 @@ enum class ActionsRuleRestrictActionEventsTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ActionsRuleRestrictActionsActorsParameters(
-    /**
-     * Select the actors who can run Actions workflows.
-     */
+    /** Select the actors who can run Actions workflows. */
     @JsonProperty("allowed_actors") val allowedActors: List<ActionsRuleParamsActor>
 ) : SdkResource()
 
-/**
- * Choose specific actors that are authorized to trigger Actions workflows.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Choose specific actors that are authorized to trigger Actions workflows. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ActionsRuleRestrictActionsActors(
     val type: ActionsRuleRestrictActionsActorsTypeEnum,
-    val parameters: ActionsRuleRestrictActionsActorsParameters? = null
+    val parameters: ActionsRuleRestrictActionsActorsParameters? = null,
 ) : SdkResource(), ActionsRule
 
 enum class ActionsRuleRestrictActionsActorsTypeEnum(@JsonValue val value: String) {
@@ -188,7 +240,8 @@ enum class ActionsRuleRestrictActionsActorsTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

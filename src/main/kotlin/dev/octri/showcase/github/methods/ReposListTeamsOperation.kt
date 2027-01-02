@@ -16,19 +16,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListTeamsOperation {
     /**
-     * Lists the teams that have access to the specified repository and that are also visible to the authenticated user.
-     * For a public repository, a team is listed only if that team added the public repository explicitly. OAuth app
-     * tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with a
-     * public repository, and `repo` scope to use this endpoint with a private repository.
+     * Lists the teams that have access to the specified repository and that are also visible to the
+     * authenticated user. For a public repository, a team is listed only if that team added the
+     * public repository explicitly. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to use this endpoint with a public repository, and `repo` scope
+     * to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListTeams(
         clientConfig: ClientConfig,
@@ -36,19 +36,22 @@ internal object ReposListTeamsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return reposListTeamsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
     }
 
-    /** [reposListTeams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListTeams], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposListTeamsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Team>> {
         return SdkClient.request<List<Team>>(
             SdkClient.RequestSpec(
@@ -56,28 +59,32 @@ internal object ReposListTeamsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/teams",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListTeams",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists the teams that have access to the specified repository and that are also visible to the authenticated user.
-     * For a public repository, a team is listed only if that team added the public repository explicitly. OAuth app
-     * tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with a
-     * public repository, and `repo` scope to use this endpoint with a private repository.
+     * Lists the teams that have access to the specified repository and that are also visible to the
+     * authenticated user. For a public repository, a team is listed only if that team added the
+     * public repository explicitly. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to use this endpoint with a public repository, and `repo` scope
+     * to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListTeamsPaginated(
         clientConfig: ClientConfig,
@@ -85,9 +92,8 @@ internal object ReposListTeamsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Team> =
-        sdkItems(reposListTeamsPages(clientConfig, owner, repo, perPage, page, options))
+        options: RequestOptions? = null,
+    ): Flow<Team> = sdkItems(reposListTeamsPages(clientConfig, owner, repo, perPage, page, options))
 
     /** The pages of [reposListTeamsPaginated], each with the answer it came in. */
     fun reposListTeamsPages(
@@ -96,12 +102,13 @@ internal object ReposListTeamsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Team>, Team>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListTeams(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Team>, Team>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposListTeams(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

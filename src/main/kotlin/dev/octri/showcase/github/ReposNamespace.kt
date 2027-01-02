@@ -155,10 +155,10 @@ import kotlinx.coroutines.flow.Flow
 
 class ReposNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists repositories for the specified organization. > !NOTE] > In order to see the `security_and_analysis` block
-     * for a repository you must have admin permissions for the repository or be an owner or security manager for the
-     * organization that owns the repository. For more information, see "\[Managing security managers in your
-     * organization."
+     * Lists repositories for the specified organization. > !NOTE] > In order to see the
+     * `security_and_analysis` block for a repository you must have admin permissions for the
+     * repository or be an owner or security manager for the organization that owns the repository.
+     * For more information, see "\[Managing security managers in your organization."
      */
     suspend fun listForOrg(
         org: String,
@@ -167,7 +167,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForOrgDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForOrg(
             clientConfig,
@@ -177,15 +177,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories for the specified organization. > !NOTE] > In order to see the `security_and_analysis` block
-     * for a repository you must have admin permissions for the repository or be an owner or security manager for the
-     * organization that owns the repository. For more information, see "\[Managing security managers in your
-     * organization."
+     * Lists repositories for the specified organization. > !NOTE] > In order to see the
+     * `security_and_analysis` block for a repository you must have admin permissions for the
+     * repository or be an owner or security manager for the organization that owns the repository.
+     * For more information, see "\[Managing security managers in your organization."
      */
     fun listForOrgPaginated(
         org: String,
@@ -194,7 +194,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForOrgDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForOrgPaginated(
             clientConfig,
@@ -204,15 +204,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories for the specified organization. > !NOTE] > In order to see the `security_and_analysis` block
-     * for a repository you must have admin permissions for the repository or be an owner or security manager for the
-     * organization that owns the repository. For more information, see "\[Managing security managers in your
-     * organization."
+     * Lists repositories for the specified organization. > !NOTE] > In order to see the
+     * `security_and_analysis` block for a repository you must have admin permissions for the
+     * repository or be an owner or security manager for the organization that owns the repository.
+     * For more information, see "\[Managing security managers in your organization."
      */
     fun listForOrgPages(
         org: String,
@@ -221,7 +221,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForOrgDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> {
         return dev.octri.showcase.github.methods.Repos.reposListForOrgPages(
             clientConfig,
@@ -231,14 +231,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new repository in the specified organization. The authenticated user must be a member of the
-     * organization. OAuth app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to
-     * create a public repository, and `repo` scope to create a private repository.
+     * Creates a new repository in the specified organization. The authenticated user must be a
+     * member of the organization. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a
+     * private repository.
      */
     suspend fun createInOrg(
         org: String,
@@ -267,7 +268,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         mergeCommitTitle: ReposCreateInOrgMergeCommitTitleEnum? = null,
         mergeCommitMessage: ReposCreateInOrgMergeCommitMessageEnum? = null,
         customProperties: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposCreateInOrg(
             clientConfig,
@@ -297,19 +298,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             mergeCommitTitle,
             mergeCommitMessage,
             customProperties,
-            options
+            options,
         )
     }
 
-    /**
-     * Get all the repository rulesets for an organization.
-     */
+    /** Get all the repository rulesets for an organization. */
     suspend fun getOrgRulesets(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleset> {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRulesets(
             clientConfig,
@@ -317,19 +316,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             targets,
-            options
+            options,
         )
     }
 
-    /**
-     * Get all the repository rulesets for an organization.
-     */
+    /** Get all the repository rulesets for an organization. */
     fun getOrgRulesetsPaginated(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleset> {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRulesetsPaginated(
             clientConfig,
@@ -337,19 +334,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             targets,
-            options
+            options,
         )
     }
 
-    /**
-     * Get all the repository rulesets for an organization.
-     */
+    /** Get all the repository rulesets for an organization. */
     fun getOrgRulesetsPages(
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRulesetsPages(
             clientConfig,
@@ -357,14 +352,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             perPage,
             page,
             targets,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
-     * configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them;
-     * this enforcement level is available only with GitHub Enterprise.
+     * Creates a repository ruleset for an organization. Set the required `name` and `enforcement`,
+     * and optionally configure the target, bypass actors, conditions, and rules. Use `evaluate` to
+     * test rules before enforcing them; this enforcement level is available only with GitHub
+     * Enterprise.
      *
      * Create a repository ruleset for an organization.
      */
@@ -376,7 +372,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return dev.octri.showcase.github.methods.Repos.reposCreateOrgRuleset(
             clientConfig,
@@ -387,13 +383,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-     * repositories in your organization."
+     * Lists suites of rule evaluations at the organization level. For more information, see
+     * "Managing rulesets for repositories in your organization."
      */
     suspend fun getOrgRuleSuites(
         org: String,
@@ -405,7 +401,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuites {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuites(
             clientConfig,
@@ -418,13 +414,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-     * repositories in your organization."
+     * Lists suites of rule evaluations at the organization level. For more information, see
+     * "Managing rulesets for repositories in your organization."
      */
     fun getOrgRuleSuitesPaginated(
         org: String,
@@ -436,7 +432,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RuleSuitesItem> {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuitesPaginated(
             clientConfig,
@@ -449,13 +445,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-     * repositories in your organization."
+     * Lists suites of rule evaluations at the organization level. For more information, see
+     * "Managing rulesets for repositories in your organization."
      */
     fun getOrgRuleSuitesPages(
         org: String,
@@ -467,7 +463,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuitesPages(
             clientConfig,
@@ -480,41 +476,52 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets information about a suite of rule evaluations from within an organization. For more information, see
-     * "Managing rulesets for repositories in your organization."
+     * Gets information about a suite of rule evaluations from within an organization. For more
+     * information, see "Managing rulesets for repositories in your organization."
      */
     suspend fun getOrgRuleSuite(
         org: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuite {
         return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuite(
             clientConfig,
             org,
             ruleSuiteId,
             includeMetadata,
-            options
+            options,
         )
     }
 
     /**
-     * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
-     * `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
+     * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive
+     * information, the `bypass_actors` property is only returned if the user making the API request
+     * has write access to the ruleset.
      */
-    suspend fun getOrgRuleset(org: String, rulesetId: Long, options: RequestOptions? = null): RepositoryRuleset {
-        return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleset(clientConfig, org, rulesetId, options)
+    suspend fun getOrgRuleset(
+        org: String,
+        rulesetId: Long,
+        options: RequestOptions? = null,
+    ): RepositoryRuleset {
+        return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleset(
+            clientConfig,
+            org,
+            rulesetId,
+            options,
+        )
     }
 
     /**
-     * Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including `target`
-     * and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and matching
-     * behavior. A 200 response returns the updated ruleset.
+     * Replaces an organization repository ruleset. Supply the ruleset properties you want to
+     * change, including `target` and `enforcement` where applicable; `bypass_actors`, `conditions`,
+     * and `rules` configure access and matching behavior. A 200 response returns the updated
+     * ruleset.
      *
      * Update a ruleset for an organization.
      */
@@ -527,7 +534,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return dev.octri.showcase.github.methods.Repos.reposUpdateOrgRuleset(
             clientConfig,
@@ -539,34 +546,43 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
-     * organization ruleset to remove. A 204 response confirms deletion and has no response body.
+     * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to
+     * identify the organization ruleset to remove. A 204 response confirms deletion and has no
+     * response body.
      *
      * Delete a ruleset for an organization.
      */
-    suspend fun deleteOrgRuleset(org: String, rulesetId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDeleteOrgRuleset(clientConfig, org, rulesetId, options)
+    suspend fun deleteOrgRuleset(
+        org: String,
+        rulesetId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDeleteOrgRuleset(
+            clientConfig,
+            org,
+            rulesetId,
+            options,
+        )
     }
 
     /**
-     * The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
-     * repository was forked from, `source` is the ultimate source for the network. > !NOTE] > - In order to see the
-     * `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner
-     * or security manager for the organization that owns the repository. For more information, see "\[Managing security
+     * The `parent` and `source` objects are present when the repository is a fork. `parent` is the
+     * repository this repository was forked from, `source` is the ultimate source for the
+     * network. > !NOTE] > - In order to see the `security_and_analysis` block for a repository you
+     * must have admin permissions for the repository or be an owner or security manager for the
+     * organization that owns the repository. For more information, see "\[Managing security
      * managers in your organization." >…
      */
     suspend fun get(owner: String, repo: String, options: RequestOptions? = null): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposGet(clientConfig, owner, repo, options)
     }
 
-    /**
-     * **Note**: To edit a repository's topics, use the Replace all repository topics endpoint.
-     */
+    /** **Note**: To edit a repository's topics, use the Replace all repository topics endpoint. */
     suspend fun update(
         owner: String,
         repo: String,
@@ -575,7 +591,9 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         homepage: String? = null,
         private: Boolean? = null,
         visibility: ReposUpdateVisibilityEnum? = null,
-        securityAndAnalysis: dev.octri.showcase.github.methods.Repos.ReposUpdateSecurityAndAnalysis? = null,
+        securityAndAnalysis:
+            dev.octri.showcase.github.methods.Repos.ReposUpdateSecurityAndAnalysis? =
+            null,
         hasIssues: Boolean? = null,
         hasProjects: Boolean? = null,
         hasWiki: Boolean? = null,
@@ -597,7 +615,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         archived: Boolean? = null,
         allowForking: Boolean? = null,
         webCommitSignoffRequired: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposUpdate(
             clientConfig,
@@ -630,23 +648,29 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             archived,
             allowForking,
             webCommitSignoffRequired,
-            options
+            options,
         )
     }
 
     /**
-     * Deleting a repository requires admin access. If an organization owner has configured the organization to prevent
-     * members from deleting organization-owned repositories, you will get a `403 Forbidden` response. OAuth app tokens
-     * and personal access tokens (classic) need the `delete_repo` scope to use this endpoint.
+     * Deleting a repository requires admin access. If an organization owner has configured the
+     * organization to prevent members from deleting organization-owned repositories, you will get a
+     * `403 Forbidden` response. OAuth app tokens and personal access tokens (classic) need the
+     * `delete_repo` scope to use this endpoint.
      */
     suspend fun delete(owner: String, repo: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDelete(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposDelete(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Lists a detailed history of changes to a repository, such as pushes, merges, force pushes, and branch changes,
-     * and associates these changes with commits and users. For more information about viewing repository activity, see
-     * "Viewing activity and data for your repository."
+     * Lists a detailed history of changes to a repository, such as pushes, merges, force pushes,
+     * and branch changes, and associates these changes with commits and users. For more information
+     * about viewing repository activity, see "Viewing activity and data for your repository."
      */
     suspend fun listActivities(
         owner: String,
@@ -659,7 +683,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         actor: String? = null,
         timePeriod: ReposListActivitiesTimePeriod? = null,
         activityType: ReposListActivitiesActivityType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Activity> {
         return dev.octri.showcase.github.methods.Repos.reposListActivities(
             clientConfig,
@@ -673,37 +697,39 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             actor,
             timePeriod,
             activityType,
-            options
+            options,
         )
     }
 
     /**
-     * Store an artifact attestation and associate it with a repository. The authenticated user must have write
-     * permission to the repository and, if using a fine-grained access token, the `attestations:write` permission is
-     * required. Artifact attestations are meant to be created using the attest action. For more information, see our
-     * guide on using artifact attestations to establish a build's provenance.
+     * Store an artifact attestation and associate it with a repository. The authenticated user must
+     * have write permission to the repository and, if using a fine-grained access token, the
+     * `attestations:write` permission is required. Artifact attestations are meant to be created
+     * using the attest action. For more information, see our guide on using artifact attestations
+     * to establish a build's provenance.
      */
     suspend fun createAttestation(
         owner: String,
         repo: String,
         bundle: dev.octri.showcase.github.methods.Repos.ReposCreateAttestationBundle,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposCreateAttestationResponse {
         return dev.octri.showcase.github.methods.Repos.reposCreateAttestation(
             clientConfig,
             owner,
             repo,
             bundle,
-            options
+            options,
         )
     }
 
     /**
-     * List a collection of artifact attestations with a given subject digest that are associated with a repository. The
-     * authenticated user making the request must have read access to the repository. In addition, when using a
-     * fine-grained access token the `attestations:read` permission is required. **Please note:** in order to offer
-     * meaningful security benefits, an attestation's signature and timestamps **must** be cryptographically verified,
-     * and the identity of the attestation…
+     * List a collection of artifact attestations with a given subject digest that are associated
+     * with a repository. The authenticated user making the request must have read access to the
+     * repository. In addition, when using a fine-grained access token the `attestations:read`
+     * permission is required. **Please note:** in order to offer meaningful security benefits, an
+     * attestation's signature and timestamps **must** be cryptographically verified, and the
+     * identity of the attestation…
      */
     suspend fun listAttestations(
         owner: String,
@@ -713,7 +739,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         before: String? = null,
         after: String? = null,
         predicateType: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposListAttestationsResponse {
         return dev.octri.showcase.github.methods.Repos.reposListAttestations(
             clientConfig,
@@ -724,28 +750,35 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             before,
             after,
             predicateType,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all autolinks that are configured for a repository. Information about autolinks are only available to
-     * repository administrators.
+     * Gets all autolinks that are configured for a repository. Information about autolinks are only
+     * available to repository administrators.
      */
-    suspend fun listAutolinks(owner: String, repo: String, options: RequestOptions? = null): List<Autolink> {
-        return dev.octri.showcase.github.methods.Repos.reposListAutolinks(clientConfig, owner, repo, options)
+    suspend fun listAutolinks(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): List<Autolink> {
+        return dev.octri.showcase.github.methods.Repos.reposListAutolinks(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
-    /**
-     * Users with admin access to the repository can create an autolink.
-     */
+    /** Users with admin access to the repository can create an autolink. */
     suspend fun createAutolink(
         owner: String,
         repo: String,
         keyPrefix: String,
         urlTemplate: String,
         isAlphanumeric: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Autolink {
         return dev.octri.showcase.github.methods.Repos.reposCreateAutolink(
             clientConfig,
@@ -754,80 +787,106 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             keyPrefix,
             urlTemplate,
             isAlphanumeric,
-            options
+            options,
         )
     }
 
     /**
-     * This returns a single autolink reference by ID that was configured for the given repository. Information about
-     * autolinks are only available to repository administrators.
+     * This returns a single autolink reference by ID that was configured for the given repository.
+     * Information about autolinks are only available to repository administrators.
      */
-    suspend fun getAutolink(owner: String, repo: String, autolinkId: Long, options: RequestOptions? = null): Autolink {
-        return dev.octri.showcase.github.methods.Repos.reposGetAutolink(clientConfig, owner, repo, autolinkId, options)
+    suspend fun getAutolink(
+        owner: String,
+        repo: String,
+        autolinkId: Long,
+        options: RequestOptions? = null,
+    ): Autolink {
+        return dev.octri.showcase.github.methods.Repos.reposGetAutolink(
+            clientConfig,
+            owner,
+            repo,
+            autolinkId,
+            options,
+        )
     }
 
     /**
-     * This deletes a single autolink reference by ID that was configured for the given repository. Information about
-     * autolinks are only available to repository administrators.
+     * This deletes a single autolink reference by ID that was configured for the given repository.
+     * Information about autolinks are only available to repository administrators.
      */
-    suspend fun deleteAutolink(owner: String, repo: String, autolinkId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteAutolink(
+        owner: String,
+        repo: String,
+        autolinkId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteAutolink(
             clientConfig,
             owner,
             repo,
             autolinkId,
-            options
+            options,
         )
     }
 
     /**
-     * Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
-     * user must have admin read access to the repository. For more information, see "Configuring Dependabot security
-     * updates".
+     * Shows whether Dependabot security updates are enabled, disabled or paused for a repository.
+     * The authenticated user must have admin read access to the repository. For more information,
+     * see "Configuring Dependabot security updates".
      */
     suspend fun checkAutomatedSecurityFixes(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckAutomatedSecurityFixes {
         return dev.octri.showcase.github.methods.Repos.reposCheckAutomatedSecurityFixes(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Configuring Dependabot security updates".
+     * Enables Dependabot security updates for a repository. The authenticated user must have admin
+     * access to the repository. For more information, see "Configuring Dependabot security
+     * updates".
      */
-    suspend fun enableAutomatedSecurityFixes(owner: String, repo: String, options: RequestOptions? = null): Unit {
+    suspend fun enableAutomatedSecurityFixes(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposEnableAutomatedSecurityFixes(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Configuring Dependabot security updates".
+     * Disables Dependabot security updates for a repository. The authenticated user must have admin
+     * access to the repository. For more information, see "Configuring Dependabot security
+     * updates".
      */
-    suspend fun disableAutomatedSecurityFixes(owner: String, repo: String, options: RequestOptions? = null): Unit {
+    suspend fun disableAutomatedSecurityFixes(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDisableAutomatedSecurityFixes(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
-     * for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
-     * the results.
+     * Lists branches in a repository, including each branch's commit and protection status. Use
+     * `protected` to filter for protected or unprotected branches, or omit it to include all
+     * branches; use `page` and `per_page` to paginate the results.
      */
     suspend fun listBranches(
         owner: String,
@@ -835,7 +894,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ShortBranch> {
         return dev.octri.showcase.github.methods.Repos.reposListBranches(
             clientConfig,
@@ -844,14 +903,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             protected,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
-     * for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
-     * the results.
+     * Lists branches in a repository, including each branch's commit and protection status. Use
+     * `protected` to filter for protected or unprotected branches, or omit it to include all
+     * branches; use `page` and `per_page` to paginate the results.
      */
     fun listBranchesPaginated(
         owner: String,
@@ -859,7 +918,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ShortBranch> {
         return dev.octri.showcase.github.methods.Repos.reposListBranchesPaginated(
             clientConfig,
@@ -868,14 +927,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             protected,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
-     * for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
-     * the results.
+     * Lists branches in a repository, including each branch's commit and protection status. Use
+     * `protected` to filter for protected or unprotected branches, or omit it to include all
+     * branches; use `page` and `per_page` to paginate the results.
      */
     fun listBranchesPages(
         owner: String,
@@ -883,7 +942,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         protected: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<ShortBranch>, ShortBranch>> {
         return dev.octri.showcase.github.methods.Repos.reposListBranchesPages(
             clientConfig,
@@ -892,58 +951,69 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             protected,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its name
-     * cannot contain wildcard characters.
+     * Retrieves a branch and its protection details from a repository. Use `branch` to identify the
+     * branch; its name cannot contain wildcard characters.
      */
     suspend fun getBranch(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchWithProtection {
-        return dev.octri.showcase.github.methods.Repos.reposGetBranch(clientConfig, owner, repo, branch, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetBranch(
+            clientConfig,
+            owner,
+            repo,
+            branch,
+            options,
+        )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun getBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchProtection {
         return dev.octri.showcase.github.methods.Repos.reposGetBranchProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Protecting a branch
-     * requires admin or owner permissions to the repository. > \[!NOTE\] > Passing new arrays of `users` and `teams`
-     * replaces their previous values. >…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Protecting a branch requires admin or owner permissions to
+     * the repository. > \[!NOTE\] > Passing new arrays of `users` and `teams` replaces their
+     * previous values. >…
      */
     suspend fun updateBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        requiredStatusChecks: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredStatusChecks?,
+        requiredStatusChecks:
+            dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredStatusChecks?,
         enforceAdmins: Boolean?,
-        requiredPullRequestReviews: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredPullRequestReviews?,
-        restrictions: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRestrictions?,
+        requiredPullRequestReviews:
+            dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredPullRequestReviews?,
+        restrictions:
+            dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRestrictions?,
         requiredLinearHistory: Boolean? = null,
         allowForcePushes: Boolean? = null,
         allowDeletions: Boolean? = null,
@@ -951,7 +1021,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         requiredConversationResolution: Boolean? = null,
         lockBranch: Boolean? = null,
         allowForkSyncing: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranch {
         return dev.octri.showcase.github.methods.Repos.reposUpdateBranchProtection(
             clientConfig,
@@ -969,132 +1039,140 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             requiredConversationResolution,
             lockBranch,
             allowForkSyncing,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun deleteBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteBranchProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun getAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
         return dev.octri.showcase.github.methods.Repos.reposGetAdminBranchProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Adding admin enforcement
-     * requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Adding admin enforcement requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      */
     suspend fun setAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
         return dev.octri.showcase.github.methods.Repos.reposSetAdminBranchProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removing admin enforcement
-     * requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removing admin enforcement requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      */
     suspend fun deleteAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteAdminBranchProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun getPullRequestReviewProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchPullRequestReview {
         return dev.octri.showcase.github.methods.Repos.reposGetPullRequestReviewProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Updating pull request
-     * review enforcement requires admin or owner permissions to the repository and branch protection to be enabled. >
-     * \[!NOTE\] > Passing new arrays of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Updating pull request review enforcement requires admin or
+     * owner permissions to the repository and branch protection to be enabled. > \[!NOTE\] >
+     * Passing new arrays of…
      */
     suspend fun updatePullRequestReviewProtection(
         owner: String,
         repo: String,
         branch: String,
-        dismissalRestrictions: dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
+        dismissalRestrictions:
+            dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
             null,
         dismissStaleReviews: Boolean? = null,
         requireCodeOwnerReviews: Boolean? = null,
         requiredApprovingReviewCount: Long? = null,
         requireLastPushApproval: Boolean? = null,
-        bypassPullRequestAllowances: dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
+        bypassPullRequestAllowances:
+            dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchPullRequestReview {
         return dev.octri.showcase.github.methods.Repos.reposUpdatePullRequestReviewProtection(
             clientConfig,
@@ -1107,121 +1185,127 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             requiredApprovingReviewCount,
             requireLastPushApproval,
             bypassPullRequestAllowances,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun deletePullRequestReviewProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeletePullRequestReviewProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to check whether a branch requires signed
-     * commits. An enabled status of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to check whether a branch requires signed commits. An
+     * enabled status of…
      */
     suspend fun getCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
         return dev.octri.showcase.github.methods.Repos.reposGetCommitSignatureProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to require signed commits on a branch.
-     * You must enable branch protection…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to require signed commits on a branch. You must enable
+     * branch protection…
      */
     suspend fun createCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProtectedBranchAdminEnforced {
         return dev.octri.showcase.github.methods.Repos.reposCreateCommitSignatureProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. When authenticated with
-     * admin or owner permissions to the repository, you can use this endpoint to disable required signed commits on a
-     * branch. You must enable branch…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. When authenticated with admin or owner permissions to the
+     * repository, you can use this endpoint to disable required signed commits on a branch. You
+     * must enable branch…
      */
     suspend fun deleteCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteCommitSignatureProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun getStatusChecksProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StatusCheckPolicy {
         return dev.octri.showcase.github.methods.Repos.reposGetStatusChecksProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Updating required status
-     * checks requires admin or owner permissions to the repository and branch protection to be enabled.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Updating required status checks requires admin or owner
+     * permissions to the repository and branch protection to be enabled.
      */
     suspend fun updateStatusCheckProtection(
         owner: String,
@@ -1229,8 +1313,12 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         branch: String,
         strict: Boolean? = null,
         contexts: List<String>? = null,
-        checks: List<dev.octri.showcase.github.methods.Repos.ReposUpdateStatusCheckProtectionChecksItem>? = null,
-        options: RequestOptions? = null
+        checks:
+            List<
+                dev.octri.showcase.github.methods.Repos.ReposUpdateStatusCheckProtectionChecksItem
+            >? =
+            null,
+        options: RequestOptions? = null,
     ): StatusCheckPolicy {
         return dev.octri.showcase.github.methods.Repos.reposUpdateStatusCheckProtection(
             clientConfig,
@@ -1240,65 +1328,68 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             strict,
             contexts,
             checks,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun removeStatusCheckProtection(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposRemoveStatusCheckProtection(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun getAllStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
         return dev.octri.showcase.github.methods.Repos.reposGetAllStatusCheckContexts(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Adds status check contexts to a protected branch in a repository. Supply the context names in `contexts`, either
-     * in an object or as a top-level array; the request body can be omitted. The `branch` name cannot contain wildcard
-     * characters.
+     * Adds status check contexts to a protected branch in a repository. Supply the context names in
+     * `contexts`, either in an object or as a top-level array; the request body can be omitted. The
+     * `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun addStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposAddStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
         return dev.octri.showcase.github.methods.Repos.reposAddStatusCheckContexts(
             clientConfig,
@@ -1306,25 +1397,26 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the status check contexts configured for a protected branch in a repository. Supply the complete set of
-     * context names in `contexts`, either in an object or as a top-level array; the request body can be omitted. The
-     * `branch` name cannot contain wildcard characters.
+     * Replaces the status check contexts configured for a protected branch in a repository. Supply
+     * the complete set of context names in `contexts`, either in an object or as a top-level array;
+     * the request body can be omitted. The `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun setStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposSetStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
         return dev.octri.showcase.github.methods.Repos.reposSetStatusCheckContexts(
             clientConfig,
@@ -1332,25 +1424,26 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
-     * `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name
-     * cannot contain wildcard characters.
+     * Removes status check contexts from a protected branch in a repository. Supply the context
+     * names to remove in `contexts`, either in an object or as a top-level array; the request body
+     * can be omitted. The `branch` name cannot contain wildcard characters.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation.
      */
     suspend fun removeStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposRemoveStatusCheckContextsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<String> {
         return dev.octri.showcase.github.methods.Repos.reposRemoveStatusCheckContexts(
             clientConfig,
@@ -1358,88 +1451,92 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists who has access to
-     * this protected branch. > \[!NOTE\] > Users, apps, and teams `restrictions` are only available for
-     * organization-owned repositories.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists who has access to this protected branch. >
+     * \[!NOTE\] > Users, apps, and teams `restrictions` are only available for organization-owned
+     * repositories.
      */
     suspend fun getAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchRestrictionPolicy {
         return dev.octri.showcase.github.methods.Repos.reposGetAccessRestrictions(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Disables the ability to
-     * restrict who can push to this branch.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Disables the ability to restrict who can push to this
+     * branch.
      */
     suspend fun deleteAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteAccessRestrictions(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the GitHub Apps that
-     * have push access to this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the GitHub Apps that have push access to this branch.
+     * Only GitHub Apps that are installed on the repository and that have been granted write access
+     * to the…
      */
     suspend fun getAppsWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
         return dev.octri.showcase.github.methods.Repos.reposGetAppsWithAccessToProtectedBranch(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified apps
-     * push access for this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the repository…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified apps push access for this branch. Only
+     * GitHub Apps that are installed on the repository and that have been granted write access to
+     * the repository…
      */
     suspend fun addAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
         return dev.octri.showcase.github.methods.Repos.reposAddAppAccessRestrictions(
             clientConfig,
@@ -1447,23 +1544,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             apps,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of apps
-     * that have push access to this branch. This removes all apps that previously had push access and grants push
-     * access to the new list of apps.…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of apps that have push access to this
+     * branch. This removes all apps that previously had push access and grants push access to the
+     * new list of apps.…
      */
     suspend fun setAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
         return dev.octri.showcase.github.methods.Repos.reposSetAppAccessRestrictions(
             clientConfig,
@@ -1471,23 +1569,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             apps,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of an
-     * app to push to this branch. Only GitHub Apps that are installed on the repository and that have been granted
-     * write access to the repository…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of an app to push to this branch. Only
+     * GitHub Apps that are installed on the repository and that have been granted write access to
+     * the repository…
      */
     suspend fun removeAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Integration?> {
         return dev.octri.showcase.github.methods.Repos.reposRemoveAppAccessRestrictions(
             clientConfig,
@@ -1495,46 +1594,48 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             apps,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the teams who have
-     * push access to this branch. The list includes child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the teams who have push access to this branch. The
+     * list includes child teams.
      */
     suspend fun getTeamsWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return dev.octri.showcase.github.methods.Repos.reposGetTeamsWithAccessToProtectedBranch(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Grants the specified teams push access to a protected branch, including access for child teams. Provide team
-     * slugs in `teams` to add those teams to the branch's access restrictions.
+     * Grants the specified teams push access to a protected branch, including access for child
+     * teams. Provide team slugs in `teams` to add those teams to the branch's access restrictions.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified teams
-     * push access for this branch. You can also give push access to child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified teams push access for this branch. You
+     * can also give push access to child teams.
      */
     suspend fun addTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposAddTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return dev.octri.showcase.github.methods.Repos.reposAddTeamAccessRestrictions(
             clientConfig,
@@ -1542,26 +1643,28 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the list of teams that have push access to a protected branch, including access for child teams. Provide
-     * the complete list in `teams`; teams not included in the new list lose push access.
+     * Replaces the list of teams that have push access to a protected branch, including access for
+     * child teams. Provide the complete list in `teams`; teams not included in the new list lose
+     * push access.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of teams
-     * that have push access to this branch. This removes all teams that previously had push access and grants push
-     * access to the new list of teams.…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of teams that have push access to this
+     * branch. This removes all teams that previously had push access and grants push access to the
+     * new list of teams.…
      */
     suspend fun setTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposSetTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return dev.octri.showcase.github.methods.Repos.reposSetTeamAccessRestrictions(
             clientConfig,
@@ -1569,25 +1672,26 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the specified team's push access to a protected branch, including access for child teams. Provide team
-     * slugs in `teams` to identify the teams whose access you want to remove.
+     * Removes the specified team's push access to a protected branch, including access for child
+     * teams. Provide team slugs in `teams` to identify the teams whose access you want to remove.
      *
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
-     * team to push to this branch. You can also remove push access for child teams.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of a team to push to this branch. You
+     * can also remove push access for child teams.
      */
     suspend fun removeTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposRemoveTeamAccessRestrictionsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
         return dev.octri.showcase.github.methods.Repos.reposRemoveTeamAccessRestrictions(
             clientConfig,
@@ -1595,43 +1699,44 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the people who have
-     * push access to this branch.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Lists the people who have push access to this branch.
      */
     suspend fun getUsersWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return dev.octri.showcase.github.methods.Repos.reposGetUsersWithAccessToProtectedBranch(
             clientConfig,
             owner,
             repo,
             branch,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified people
-     * push access for this branch. | Type | Description | | ------- |…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Grants the specified people push access for this branch. |
+     * Type | Description | | ------- |…
      */
     suspend fun addUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return dev.octri.showcase.github.methods.Repos.reposAddUserAccessRestrictions(
             clientConfig,
@@ -1639,23 +1744,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             users,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of people
-     * that have push access to this branch. This removes all people that previously had push access and grants push
-     * access to the new list of…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Replaces the list of people that have push access to this
+     * branch. This removes all people that previously had push access and grants push access to the
+     * new list of…
      */
     suspend fun setUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return dev.octri.showcase.github.methods.Repos.reposSetUserAccessRestrictions(
             clientConfig,
@@ -1663,22 +1769,23 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             users,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
-     * user to push to this branch. | Type | Description | | ------- |…
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Removes the ability of a user to push to this branch. |
+     * Type | Description | | ------- |…
      */
     suspend fun removeUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
         return dev.octri.showcase.github.methods.Repos.reposRemoveUserAccessRestrictions(
             clientConfig,
@@ -1686,23 +1793,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             users,
-            options
+            options,
         )
     }
 
     /**
-     * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the branch rename process
-     * might take some extra time to complete in the background. You won't be able to push to the old branch name while
-     * the rename process is in progress. For more information, see "\[Renaming a branch". The authenticated user must
-     * have push access to the branch. If the branch is the default branch, the authenticated user must also have admin
-     * or owner permissions. In order…
+     * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the
+     * branch rename process might take some extra time to complete in the background. You won't be
+     * able to push to the old branch name while the rename process is in progress. For more
+     * information, see "\[Renaming a branch". The authenticated user must have push access to the
+     * branch. If the branch is the default branch, the authenticated user must also have admin or
+     * owner permissions. In order…
      */
     suspend fun renameBranch(
         owner: String,
         repo: String,
         branch: String,
         newName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchWithProtection {
         return dev.octri.showcase.github.methods.Repos.reposRenameBranch(
             clientConfig,
@@ -1710,29 +1818,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             branch,
             newName,
-            options
+            options,
         )
     }
 
     /**
-     * List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct
-     * CODEOWNERS syntax, see "About code owners."
+     * List any syntax errors that are detected in the CODEOWNERS file. For more information about
+     * the correct CODEOWNERS syntax, see "About code owners."
      */
     suspend fun codeownersErrors(
         owner: String,
         repo: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodeownersErrors {
-        return dev.octri.showcase.github.methods.Repos.reposCodeownersErrors(clientConfig, owner, repo, ref, options)
+        return dev.octri.showcase.github.methods.Repos.reposCodeownersErrors(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. The `permissions` hash
-     * returned in the response contains the base role permissions of the collaborator. The `role_name` is the highest
-     * role assigned to the collaborator…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. The `permissions` hash returned in the
+     * response contains the base role permissions of the collaborator. The `role_name` is the
+     * highest role assigned to the collaborator…
      */
     suspend fun listCollaborators(
         owner: String,
@@ -1741,7 +1856,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Collaborator> {
         return dev.octri.showcase.github.methods.Repos.reposListCollaborators(
             clientConfig,
@@ -1751,16 +1866,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             permission,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. The `permissions` hash
-     * returned in the response contains the base role permissions of the collaborator. The `role_name` is the highest
-     * role assigned to the collaborator…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. The `permissions` hash returned in the
+     * response contains the base role permissions of the collaborator. The `role_name` is the
+     * highest role assigned to the collaborator…
      */
     fun listCollaboratorsPaginated(
         owner: String,
@@ -1769,7 +1885,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Collaborator> {
         return dev.octri.showcase.github.methods.Repos.reposListCollaboratorsPaginated(
             clientConfig,
@@ -1779,16 +1895,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             permission,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. The `permissions` hash
-     * returned in the response contains the base role permissions of the collaborator. The `role_name` is the highest
-     * role assigned to the collaborator…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. The `permissions` hash returned in the
+     * response contains the base role permissions of the collaborator. The `role_name` is the
+     * highest role assigned to the collaborator…
      */
     fun listCollaboratorsPages(
         owner: String,
@@ -1797,7 +1914,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         permission: ReposListCollaboratorsPermission? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Collaborator>, Collaborator>> {
         return dev.octri.showcase.github.methods.Repos.reposListCollaboratorsPages(
             clientConfig,
@@ -1807,45 +1924,47 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             permission,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-     * members that are direct collaborators, organization members with access through team memberships, organization
-     * members with access through default organization permissions, and organization owners. Team members will include
-     * the members of child teams. The authenticated user must have push access to the repository to use this endpoint.
-     * OAuth app tokens and personal…
+     * For organization-owned repositories, the list of collaborators includes outside
+     * collaborators, organization members that are direct collaborators, organization members with
+     * access through team memberships, organization members with access through default
+     * organization permissions, and organization owners. Team members will include the members of
+     * child teams. The authenticated user must have push access to the repository to use this
+     * endpoint. OAuth app tokens and personal…
      */
     suspend fun checkCollaborator(
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposCheckCollaborator(
             clientConfig,
             owner,
             repo,
             username,
-            options
+            options,
         )
     }
 
     /**
-     * Add a user to a repository with a specified level of access. If the repository is owned by an organization, this
-     * API does not add the user to the organization - a user that has repository access without being an organization
-     * member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a "repository
-     * collaborator" if they are an Enterprise Managed User. These users are exempt from some organization policies -
-     * see "Adding outside collaborators to…
+     * Add a user to a repository with a specified level of access. If the repository is owned by an
+     * organization, this API does not add the user to the organization - a user that has repository
+     * access without being an organization member is called an "outside collaborator" (if they are
+     * not an Enterprise Managed User) or a "repository collaborator" if they are an Enterprise
+     * Managed User. These users are exempt from some organization policies - see "Adding outside
+     * collaborators to…
      */
     suspend fun addCollaborator(
         owner: String,
         repo: String,
         username: String,
         permission: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryInvitation {
         return dev.octri.showcase.github.methods.Repos.reposAddCollaborator(
             clientConfig,
@@ -1853,67 +1972,70 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             username,
             permission,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a collaborator from a repository. To use this endpoint, the authenticated user must either be an
-     * administrator of the repository or target themselves for removal. This endpoint also: - Cancels any outstanding
-     * invitations sent by the collaborator - Unassigns the user from any issues - Removes access to organization
-     * projects if the user is not an organization member and is not a collaborator on any other organization
-     * repositories. - Unstars the repository - Updates…
+     * Removes a collaborator from a repository. To use this endpoint, the authenticated user must
+     * either be an administrator of the repository or target themselves for removal. This endpoint
+     * also: - Cancels any outstanding invitations sent by the collaborator - Unassigns the user
+     * from any issues - Removes access to organization projects if the user is not an organization
+     * member and is not a collaborator on any other organization repositories. - Unstars the
+     * repository - Updates…
      */
     suspend fun removeCollaborator(
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposRemoveCollaborator(
             clientConfig,
             owner,
             repo,
             username,
-            options
+            options,
         )
     }
 
     /**
-     * Checks the repository permission and role of a collaborator. The `permission` attribute provides the legacy base
-     * roles of `admin`, `write`, `read`, and `none`, where the `maintain` role is mapped to `write` and the `triage`
-     * role is mapped to `read`. The `role_name` attribute provides the name of the assigned role, including custom
-     * roles. The `permission` can also be used to determine which base level of access the collaborator has to the
+     * Checks the repository permission and role of a collaborator. The `permission` attribute
+     * provides the legacy base roles of `admin`, `write`, `read`, and `none`, where the `maintain`
+     * role is mapped to `write` and the `triage` role is mapped to `read`. The `role_name`
+     * attribute provides the name of the assigned role, including custom roles. The `permission`
+     * can also be used to determine which base level of access the collaborator has to the
      * repository. The calculated…
      */
     suspend fun getCollaboratorPermissionLevel(
         owner: String,
         repo: String,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryCollaboratorPermission {
         return dev.octri.showcase.github.methods.Repos.reposGetCollaboratorPermissionLevel(
             clientConfig,
             owner,
             repo,
             username,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     * Response will include `body`. This is the default if you do not pass any specific media
+     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+     * representation of the markdown…
      */
     suspend fun listCommitCommentsForRepo(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CommitComment> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitCommentsForRepo(
             clientConfig,
@@ -1921,23 +2043,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     * Response will include `body`. This is the default if you do not pass any specific media
+     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+     * representation of the markdown…
      */
     fun listCommitCommentsForRepoPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitComment> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitCommentsForRepoPaginated(
             clientConfig,
@@ -1945,23 +2068,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     * Response will include `body`. This is the default if you do not pass any specific media
+     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+     * representation of the markdown…
      */
     fun listCommitCommentsForRepoPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CommitComment>, CommitComment>> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitCommentsForRepoPages(
             clientConfig,
@@ -1969,45 +2093,47 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a specified commit comment. This endpoint supports the following custom media types. For more information,
-     * see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
-     * will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Gets a specified commit comment. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only representation of the markdown body. Response will include `body_text`.
+     * -…
      */
     suspend fun getCommitComment(
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComment {
         return dev.octri.showcase.github.methods.Repos.reposGetCommitComment(
             clientConfig,
             owner,
             repo,
             commentId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the contents of a specified commit comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Updates the contents of a specified commit comment. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun updateCommitComment(
         owner: String,
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComment {
         return dev.octri.showcase.github.methods.Repos.reposUpdateCommitComment(
             clientConfig,
@@ -2015,35 +2141,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id` to identify the
-     * repository and comment to remove.
+     * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id`
+     * to identify the repository and comment to remove.
      */
     suspend fun deleteCommitComment(
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteCommitComment(
             clientConfig,
             owner,
             repo,
             commentId,
-            options
+            options,
         )
     }
 
     /**
-     * **Signature verification object** The response will include a `verification` object that describes the result of
-     * verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
-     * Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-     * signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible values
-     * and their meanings are…
+     * **Signature verification object** The response will include a `verification` object that
+     * describes the result of verifying the commit's signature. The following fields are included
+     * in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | |
+     * `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to
+     * be verified. | | `reason` | `string` | The reason for verified value. Possible values and
+     * their meanings are…
      */
     suspend fun listCommits(
         owner: String,
@@ -2056,7 +2183,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         until: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Commit> {
         return dev.octri.showcase.github.methods.Repos.reposListCommits(
             clientConfig,
@@ -2070,16 +2197,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             until,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * **Signature verification object** The response will include a `verification` object that describes the result of
-     * verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
-     * Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-     * signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible values
-     * and their meanings are…
+     * **Signature verification object** The response will include a `verification` object that
+     * describes the result of verifying the commit's signature. The following fields are included
+     * in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | |
+     * `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to
+     * be verified. | | `reason` | `string` | The reason for verified value. Possible values and
+     * their meanings are…
      */
     fun listCommitsPaginated(
         owner: String,
@@ -2092,7 +2220,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         until: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitsPaginated(
             clientConfig,
@@ -2106,16 +2234,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             until,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * **Signature verification object** The response will include a `verification` object that describes the result of
-     * verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
-     * Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-     * signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible values
-     * and their meanings are…
+     * **Signature verification object** The response will include a `verification` object that
+     * describes the result of verifying the commit's signature. The following fields are included
+     * in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | |
+     * `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to
+     * be verified. | | `reason` | `string` | The reason for verified value. Possible values and
+     * their meanings are…
      */
     fun listCommitsPages(
         owner: String,
@@ -2128,7 +2257,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         until: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Commit>, Commit>> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitsPages(
             clientConfig,
@@ -2142,37 +2271,39 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             until,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
-     * in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
-     * Server. For more information, see GitHub's products in the GitHub Help documentation. Returns all branches where
-     * the given commit SHA is the HEAD, or latest commit for the branch.
+     * Protected branches are available in public repositories with GitHub Free and GitHub Free for
+     * organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub
+     * Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's products
+     * in the GitHub Help documentation. Returns all branches where the given commit SHA is the
+     * HEAD, or latest commit for the branch.
      */
     suspend fun listBranchesForHeadCommit(
         owner: String,
         repo: String,
         commitSha: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<BranchShort> {
         return dev.octri.showcase.github.methods.Repos.reposListBranchesForHeadCommit(
             clientConfig,
             owner,
             repo,
             commitSha,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-     * body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists the comments for a specified commit. This endpoint supports the following custom media
+     * types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     suspend fun listCommentsForCommit(
         owner: String,
@@ -2180,7 +2311,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CommitComment> {
         return dev.octri.showcase.github.methods.Repos.reposListCommentsForCommit(
             clientConfig,
@@ -2189,16 +2320,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-     * body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists the comments for a specified commit. This endpoint supports the following custom media
+     * types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     fun listCommentsForCommitPaginated(
         owner: String,
@@ -2206,7 +2338,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitComment> {
         return dev.octri.showcase.github.methods.Repos.reposListCommentsForCommitPaginated(
             clientConfig,
@@ -2215,16 +2347,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-     * body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Lists the comments for a specified commit. This endpoint supports the following custom media
+     * types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      */
     fun listCommentsForCommitPages(
         owner: String,
@@ -2232,7 +2365,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<CommitComment>, CommitComment>> {
         return dev.octri.showcase.github.methods.Repos.reposListCommentsForCommitPages(
             clientConfig,
@@ -2241,16 +2374,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a comment for a commit using its `:commit_sha`. Access to commit comments can be controlled by
-     * organization owners. For more information, see "Managing commit comments for your organization". This endpoint
-     * triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "Rate limits for the API" and "Best practices for using the REST API." This endpoint
-     * supports the following custom media types.…
+     * Create a comment for a commit using its `:commit_sha`. Access to commit comments can be
+     * controlled by organization owners. For more information, see "Managing commit comments for
+     * your organization". This endpoint triggers notifications. Creating content too quickly using
+     * this endpoint may result in secondary rate limiting. For more information, see "Rate limits
+     * for the API" and "Best practices for using the REST API." This endpoint supports the
+     * following custom media types.…
      */
     suspend fun createCommitComment(
         owner: String,
@@ -2260,7 +2394,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         path: String? = null,
         position: Long? = null,
         line: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComment {
         return dev.octri.showcase.github.methods.Repos.reposCreateCommitComment(
             clientConfig,
@@ -2271,14 +2405,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             path,
             position,
             line,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
-     * default branch, it will return merged and open pull requests associated with the commit. To list the open or
-     * merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+     * Lists the merged pull request that introduced the commit to the repository. If the commit is
+     * not present in the default branch, it will return merged and open pull requests associated
+     * with the commit. To list the open or merged pull requests associated with a branch, you can
+     * set the `commit_sha` parameter to the branch name.
      */
     suspend fun listPullRequestsAssociatedWithCommit(
         owner: String,
@@ -2286,7 +2421,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PullRequestSimple> {
         return dev.octri.showcase.github.methods.Repos.reposListPullRequestsAssociatedWithCommit(
             clientConfig,
@@ -2295,14 +2430,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
-     * default branch, it will return merged and open pull requests associated with the commit. To list the open or
-     * merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+     * Lists the merged pull request that introduced the commit to the repository. If the commit is
+     * not present in the default branch, it will return merged and open pull requests associated
+     * with the commit. To list the open or merged pull requests associated with a branch, you can
+     * set the `commit_sha` parameter to the branch name.
      */
     fun listPullRequestsAssociatedWithCommitPaginated(
         owner: String,
@@ -2310,23 +2446,25 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PullRequestSimple> {
-        return dev.octri.showcase.github.methods.Repos.reposListPullRequestsAssociatedWithCommitPaginated(
-            clientConfig,
-            owner,
-            repo,
-            commitSha,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposListPullRequestsAssociatedWithCommitPaginated(
+                clientConfig,
+                owner,
+                repo,
+                commitSha,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
-     * default branch, it will return merged and open pull requests associated with the commit. To list the open or
-     * merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+     * Lists the merged pull request that introduced the commit to the repository. If the commit is
+     * not present in the default branch, it will return merged and open pull requests associated
+     * with the commit. To list the open or merged pull requests associated with a branch, you can
+     * set the `commit_sha` parameter to the branch name.
      */
     fun listPullRequestsAssociatedWithCommitPages(
         owner: String,
@@ -2334,25 +2472,27 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         commitSha: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PullRequestSimple>, PullRequestSimple>> {
-        return dev.octri.showcase.github.methods.Repos.reposListPullRequestsAssociatedWithCommitPages(
-            clientConfig,
-            owner,
-            repo,
-            commitSha,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposListPullRequestsAssociatedWithCommitPages(
+                clientConfig,
+                owner,
+                repo,
+                commitSha,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Returns the contents of a single commit reference. You must have `read` access for the repository to use this
-     * endpoint. > !NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
-     * requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
-     * files. Each page contains the static commit information, and the only changes are to the file listing. This
-     * endpoint supports the following custom media…
+     * Returns the contents of a single commit reference. You must have `read` access for the
+     * repository to use this endpoint. > !NOTE] > If there are more than 300 files in the commit
+     * diff and the default JSON media type is requested, the response will include pagination link
+     * headers for the remaining files, up to a limit of 3000 files. Each page contains the static
+     * commit information, and the only changes are to the file listing. This endpoint supports the
+     * following custom media…
      */
     suspend fun getCommit(
         owner: String,
@@ -2360,7 +2500,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Commit {
         return dev.octri.showcase.github.methods.Repos.reposGetCommit(
             clientConfig,
@@ -2369,16 +2509,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the contents of a single commit reference. You must have `read` access for the repository to use this
-     * endpoint. > !NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
-     * requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
-     * files. Each page contains the static commit information, and the only changes are to the file listing. This
-     * endpoint supports the following custom media…
+     * Returns the contents of a single commit reference. You must have `read` access for the
+     * repository to use this endpoint. > !NOTE] > If there are more than 300 files in the commit
+     * diff and the default JSON media type is requested, the response will include pagination link
+     * headers for the remaining files, up to a limit of 3000 files. Each page contains the static
+     * commit information, and the only changes are to the file listing. This endpoint supports the
+     * following custom media…
      */
     fun getCommitPaginated(
         owner: String,
@@ -2386,7 +2527,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitParentsItem> {
         return dev.octri.showcase.github.methods.Repos.reposGetCommitPaginated(
             clientConfig,
@@ -2395,16 +2536,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the contents of a single commit reference. You must have `read` access for the repository to use this
-     * endpoint. > !NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
-     * requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
-     * files. Each page contains the static commit information, and the only changes are to the file listing. This
-     * endpoint supports the following custom media…
+     * Returns the contents of a single commit reference. You must have `read` access for the
+     * repository to use this endpoint. > !NOTE] > If there are more than 300 files in the commit
+     * diff and the default JSON media type is requested, the response will include pagination link
+     * headers for the remaining files, up to a limit of 3000 files. Each page contains the static
+     * commit information, and the only changes are to the file listing. This endpoint supports the
+     * following custom media…
      */
     fun getCommitPages(
         owner: String,
@@ -2412,7 +2554,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Commit, CommitParentsItem>> {
         return dev.octri.showcase.github.methods.Repos.reposGetCommitPages(
             clientConfig,
@@ -2421,15 +2563,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can
-     * be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
-     * **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
-     * context is `pending` * **success** if the latest status for all contexts is `success`
+     * Users with pull access in a repository can access a combined view of commit statuses for a
+     * given ref. The ref can be a SHA, a branch name, or a tag name. Additionally, a combined
+     * `state` is returned. The `state` is one of: * **failure** if any of the contexts report as
+     * `error` or `failure` * **pending** if there are no statuses or a context is `pending` *
+     * **success** if the latest status for all contexts is `success`
      */
     suspend fun getCombinedStatusForRef(
         owner: String,
@@ -2437,7 +2580,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CombinedCommitStatus {
         return dev.octri.showcase.github.methods.Repos.reposGetCombinedStatusForRef(
             clientConfig,
@@ -2446,15 +2589,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can
-     * be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
-     * **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
-     * context is `pending` * **success** if the latest status for all contexts is `success`
+     * Users with pull access in a repository can access a combined view of commit statuses for a
+     * given ref. The ref can be a SHA, a branch name, or a tag name. Additionally, a combined
+     * `state` is returned. The `state` is one of: * **failure** if any of the contexts report as
+     * `error` or `failure` * **pending** if there are no statuses or a context is `pending` *
+     * **success** if the latest status for all contexts is `success`
      */
     fun getCombinedStatusForRefPaginated(
         owner: String,
@@ -2462,7 +2606,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleCommitStatus> {
         return dev.octri.showcase.github.methods.Repos.reposGetCombinedStatusForRefPaginated(
             clientConfig,
@@ -2471,15 +2615,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can
-     * be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
-     * **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
-     * context is `pending` * **success** if the latest status for all contexts is `success`
+     * Users with pull access in a repository can access a combined view of commit statuses for a
+     * given ref. The ref can be a SHA, a branch name, or a tag name. Additionally, a combined
+     * `state` is returned. The `state` is one of: * **failure** if any of the contexts report as
+     * `error` or `failure` * **pending** if there are no statuses or a context is `pending` *
+     * **success** if the latest status for all contexts is `success`
      */
     fun getCombinedStatusForRefPages(
         owner: String,
@@ -2487,7 +2632,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<CombinedCommitStatus, SimpleCommitStatus>> {
         return dev.octri.showcase.github.methods.Repos.reposGetCombinedStatusForRefPages(
             clientConfig,
@@ -2496,14 +2641,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
-     * name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
-     * the latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
+     * Users with pull access in a repository can view commit statuses for a given ref. The ref can
+     * be a SHA, a branch name, or a tag name. Statuses are returned in reverse chronological order.
+     * The first status in the list will be the latest one. This resource is also available via a
+     * legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
      */
     suspend fun listCommitStatusesForRef(
         owner: String,
@@ -2511,7 +2657,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Status> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitStatusesForRef(
             clientConfig,
@@ -2520,14 +2666,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
-     * name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
-     * the latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
+     * Users with pull access in a repository can view commit statuses for a given ref. The ref can
+     * be a SHA, a branch name, or a tag name. Statuses are returned in reverse chronological order.
+     * The first status in the list will be the latest one. This resource is also available via a
+     * legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
      */
     fun listCommitStatusesForRefPaginated(
         owner: String,
@@ -2535,7 +2682,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Status> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitStatusesForRefPaginated(
             clientConfig,
@@ -2544,14 +2691,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
-     * name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
-     * the latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
+     * Users with pull access in a repository can view commit statuses for a given ref. The ref can
+     * be a SHA, a branch name, or a tag name. Statuses are returned in reverse chronological order.
+     * The first status in the list will be the latest one. This resource is also available via a
+     * legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
      */
     fun listCommitStatusesForRefPages(
         owner: String,
@@ -2559,7 +2707,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         ref: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Status>, Status>> {
         return dev.octri.showcase.github.methods.Repos.reposListCommitStatusesForRefPages(
             clientConfig,
@@ -2568,36 +2716,38 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Returns all community profile metrics for a repository. The repository cannot be a fork. The returned metrics
-     * include an overall health score, the repository description, the presence of documentation, the detected code of
-     * conduct, the detected license, and the presence of ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and
-     * CONTRIBUTING files. The `health_percentage` score is defined as a percentage of how many of the recommended
-     * community health files are present. For…
+     * Returns all community profile metrics for a repository. The repository cannot be a fork. The
+     * returned metrics include an overall health score, the repository description, the presence of
+     * documentation, the detected code of conduct, the detected license, and the presence of
+     * ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and CONTRIBUTING files. The
+     * `health_percentage` score is defined as a percentage of how many of the recommended community
+     * health files are present. For…
      */
     suspend fun getCommunityProfileMetrics(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommunityProfile {
         return dev.octri.showcase.github.methods.Repos.reposGetCommunityProfileMetrics(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-     * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-     * repository network, including fork branches. For more information about how to view a repository's network, see
-     * "Understanding connections between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
-     * command, but it returns commits in a…
+     * Compares two commits against one another. You can compare refs (branches or tags) and commit
+     * SHAs in the same repository, or you can compare refs and commit SHAs that exist in different
+     * repositories within the same repository network, including fork branches. For more
+     * information about how to view a repository's network, see "Understanding connections between
+     * repositories." This endpoint is equivalent to running the `git log BASE..HEAD` command, but
+     * it returns commits in a…
      */
     suspend fun compareCommits(
         owner: String,
@@ -2605,7 +2755,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComparison {
         return dev.octri.showcase.github.methods.Repos.reposCompareCommits(
             clientConfig,
@@ -2614,16 +2764,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             basehead,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-     * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-     * repository network, including fork branches. For more information about how to view a repository's network, see
-     * "Understanding connections between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
-     * command, but it returns commits in a…
+     * Compares two commits against one another. You can compare refs (branches or tags) and commit
+     * SHAs in the same repository, or you can compare refs and commit SHAs that exist in different
+     * repositories within the same repository network, including fork branches. For more
+     * information about how to view a repository's network, see "Understanding connections between
+     * repositories." This endpoint is equivalent to running the `git log BASE..HEAD` command, but
+     * it returns commits in a…
      */
     fun compareCommitsPaginated(
         owner: String,
@@ -2631,7 +2782,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Commit> {
         return dev.octri.showcase.github.methods.Repos.reposCompareCommitsPaginated(
             clientConfig,
@@ -2640,16 +2791,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             basehead,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-     * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-     * repository network, including fork branches. For more information about how to view a repository's network, see
-     * "Understanding connections between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
-     * command, but it returns commits in a…
+     * Compares two commits against one another. You can compare refs (branches or tags) and commit
+     * SHAs in the same repository, or you can compare refs and commit SHAs that exist in different
+     * repositories within the same repository network, including fork branches. For more
+     * information about how to view a repository's network, see "Understanding connections between
+     * repositories." This endpoint is equivalent to running the `git log BASE..HEAD` command, but
+     * it returns commits in a…
      */
     fun compareCommitsPages(
         owner: String,
@@ -2657,7 +2809,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         basehead: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<CommitComparison, Commit>> {
         return dev.octri.showcase.github.methods.Repos.reposCompareCommitsPages(
             clientConfig,
@@ -2666,37 +2818,47 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             basehead,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit, branch, or
-     * tag; it defaults to the repository's default branch when omitted. Directory responses are limited to 1,000 items,
-     * and files larger than 100 MB are not supported.
+     * Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select
+     * a commit, branch, or tag; it defaults to the repository's default branch when omitted.
+     * Directory responses are limited to 1,000 items, and files larger than 100 MB are not
+     * supported.
      *
-     * Gets the contents of a file or directory in a repository. Specify the file path or directory with the `path`
-     * parameter. If you omit the `path` parameter, you will receive the contents of the repository's root directory.
-     * This endpoint supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github.raw+json`**: Returns the raw file contents for files and symlinks. -
-     * **`application/vnd.github.html+json`**: Returns the file…
+     * Gets the contents of a file or directory in a repository. Specify the file path or directory
+     * with the `path` parameter. If you omit the `path` parameter, you will receive the contents of
+     * the repository's root directory. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+     * file contents for files and symlinks. - **`application/vnd.github.html+json`**: Returns the
+     * file…
      */
     suspend fun getContent(
         owner: String,
         repo: String,
         path: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentTree {
-        return dev.octri.showcase.github.methods.Repos.reposGetContent(clientConfig, owner, repo, path, ref, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetContent(
+            clientConfig,
+            owner,
+            repo,
+            path,
+            ref,
+            options,
+        )
     }
 
     /**
-     * Creates a new file or replaces an existing file in a repository. > !NOTE] > If you use this endpoint and the
-     * "\[Delete a file" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You
-     * must use these endpoints serially instead. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint. The `workflow` scope is also required in order to modify files in the
-     * `.github/workflows` directory.
+     * Creates a new file or replaces an existing file in a repository. > !NOTE] > If you use this
+     * endpoint and the "\[Delete a file" endpoint in parallel, the concurrent requests will
+     * conflict and you will receive errors. You must use these endpoints serially instead. OAuth
+     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * The `workflow` scope is also required in order to modify files in the `.github/workflows`
+     * directory.
      */
     suspend fun createOrUpdateFileContents(
         owner: String,
@@ -2706,9 +2868,12 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         content: String,
         sha: String? = null,
         branch: String? = null,
-        committer: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsCommitter? = null,
-        author: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsAuthor? = null,
-        options: RequestOptions? = null
+        committer:
+            dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsCommitter? =
+            null,
+        author: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsAuthor? =
+            null,
+        options: RequestOptions? = null,
     ): FileCommit {
         return dev.octri.showcase.github.methods.Repos.reposCreateOrUpdateFileContents(
             clientConfig,
@@ -2721,16 +2886,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch,
             committer,
             author,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a file in a repository. You can provide an additional `committer` parameter, which is an object
-     * containing information about the committer. Or, you can provide an `author` parameter, which is an object
-     * containing information about the author. The `author` section is optional and is filled in with the `committer`
-     * information if omitted. If the `committer` information is omitted, the authenticated user's information is used.
-     * You must provide values for both `name` and…
+     * Deletes a file in a repository. You can provide an additional `committer` parameter, which is
+     * an object containing information about the committer. Or, you can provide an `author`
+     * parameter, which is an object containing information about the author. The `author` section
+     * is optional and is filled in with the `committer` information if omitted. If the `committer`
+     * information is omitted, the authenticated user's information is used. You must provide values
+     * for both `name` and…
      */
     suspend fun deleteFile(
         owner: String,
@@ -2741,7 +2907,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         branch: String? = null,
         committer: dev.octri.showcase.github.methods.Repos.ReposDeleteFileCommitter? = null,
         author: dev.octri.showcase.github.methods.Repos.ReposDeleteFileAuthor? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FileCommit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteFile(
             clientConfig,
@@ -2753,16 +2919,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch,
             committer,
             author,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contributors to the specified repository and sorts them by the number of commits per contributor in
-     * descending order. This endpoint may return information that is a few hours old because the GitHub REST API caches
-     * contributor data to improve performance. GitHub identifies contributors by author email address. This endpoint
-     * groups contribution counts by GitHub user, which includes all associated email addresses. To improve performance,
-     * only the first 500 author email…
+     * Lists contributors to the specified repository and sorts them by the number of commits per
+     * contributor in descending order. This endpoint may return information that is a few hours old
+     * because the GitHub REST API caches contributor data to improve performance. GitHub identifies
+     * contributors by author email address. This endpoint groups contribution counts by GitHub
+     * user, which includes all associated email addresses. To improve performance, only the first
+     * 500 author email…
      */
     suspend fun listContributors(
         owner: String,
@@ -2770,7 +2937,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         anon: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Contributor> {
         return dev.octri.showcase.github.methods.Repos.reposListContributors(
             clientConfig,
@@ -2779,16 +2946,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             anon,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contributors to the specified repository and sorts them by the number of commits per contributor in
-     * descending order. This endpoint may return information that is a few hours old because the GitHub REST API caches
-     * contributor data to improve performance. GitHub identifies contributors by author email address. This endpoint
-     * groups contribution counts by GitHub user, which includes all associated email addresses. To improve performance,
-     * only the first 500 author email…
+     * Lists contributors to the specified repository and sorts them by the number of commits per
+     * contributor in descending order. This endpoint may return information that is a few hours old
+     * because the GitHub REST API caches contributor data to improve performance. GitHub identifies
+     * contributors by author email address. This endpoint groups contribution counts by GitHub
+     * user, which includes all associated email addresses. To improve performance, only the first
+     * 500 author email…
      */
     fun listContributorsPaginated(
         owner: String,
@@ -2796,7 +2964,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         anon: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Contributor> {
         return dev.octri.showcase.github.methods.Repos.reposListContributorsPaginated(
             clientConfig,
@@ -2805,16 +2973,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             anon,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists contributors to the specified repository and sorts them by the number of commits per contributor in
-     * descending order. This endpoint may return information that is a few hours old because the GitHub REST API caches
-     * contributor data to improve performance. GitHub identifies contributors by author email address. This endpoint
-     * groups contribution counts by GitHub user, which includes all associated email addresses. To improve performance,
-     * only the first 500 author email…
+     * Lists contributors to the specified repository and sorts them by the number of commits per
+     * contributor in descending order. This endpoint may return information that is a few hours old
+     * because the GitHub REST API caches contributor data to improve performance. GitHub identifies
+     * contributors by author email address. This endpoint groups contribution counts by GitHub
+     * user, which includes all associated email addresses. To improve performance, only the first
+     * 500 author email…
      */
     fun listContributorsPages(
         owner: String,
@@ -2822,7 +2991,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         anon: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Contributor>, Contributor>> {
         return dev.octri.showcase.github.methods.Repos.reposListContributorsPages(
             clientConfig,
@@ -2831,13 +3000,11 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             anon,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Simple filtering of deployments is available via query parameters:
-     */
+    /** Simple filtering of deployments is available via query parameters: */
     suspend fun listDeployments(
         owner: String,
         repo: String,
@@ -2847,7 +3014,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environment: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Deployment> {
         return dev.octri.showcase.github.methods.Repos.reposListDeployments(
             clientConfig,
@@ -2859,13 +3026,11 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Simple filtering of deployments is available via query parameters:
-     */
+    /** Simple filtering of deployments is available via query parameters: */
     fun listDeploymentsPaginated(
         owner: String,
         repo: String,
@@ -2875,7 +3040,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environment: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Deployment> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentsPaginated(
             clientConfig,
@@ -2887,13 +3052,11 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Simple filtering of deployments is available via query parameters:
-     */
+    /** Simple filtering of deployments is available via query parameters: */
     fun listDeploymentsPages(
         owner: String,
         repo: String,
@@ -2903,7 +3066,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environment: String? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Deployment>, Deployment>> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentsPages(
             clientConfig,
@@ -2915,21 +3078,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply `ref` and configure the
-     * target `environment`, commit status checks, or deployment `payload` as needed; omitted settings use the
-     * documented defaults. A 202 response indicates that the default branch was merged into the requested ref instead
-     * of creating a deployment.
+     * Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply `ref`
+     * and configure the target `environment`, commit status checks, or deployment `payload` as
+     * needed; omitted settings use the documented defaults. A 202 response indicates that the
+     * default branch was merged into the requested ref instead of creating a deployment.
      *
-     * Deployments offer a few configurable parameters with certain defaults. The `ref` parameter can be any named
-     * branch, tag, or SHA. At GitHub we often deploy branches and verify them before we merge a pull request. The
-     * `environment` parameter allows deployments to be issued to different runtime environments. Teams often have
-     * multiple environments for verifying their applications, such as `production`, `staging`, and `qa`. This parameter
-     * makes it easier to track which…
+     * Deployments offer a few configurable parameters with certain defaults. The `ref` parameter
+     * can be any named branch, tag, or SHA. At GitHub we often deploy branches and verify them
+     * before we merge a pull request. The `environment` parameter allows deployments to be issued
+     * to different runtime environments. Teams often have multiple environments for verifying their
+     * applications, such as `production`, `staging`, and `qa`. This parameter makes it easier to
+     * track which…
      */
     suspend fun createDeployment(
         owner: String,
@@ -2943,7 +3107,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         transientEnvironment: Boolean? = null,
         productionEnvironment: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Deployment {
         return dev.octri.showcase.github.methods.Repos.reposCreateDeployment(
             clientConfig,
@@ -2958,61 +3122,60 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             description,
             transientEnvironment,
             productionEnvironment,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's
-     * ref, environment, task, and current record details.
+     * Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect
+     * the deployment's ref, environment, task, and current record details.
      */
     suspend fun getDeployment(
         owner: String,
         repo: String,
         deploymentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Deployment {
         return dev.octri.showcase.github.methods.Repos.reposGetDeployment(
             clientConfig,
             owner,
             repo,
             deploymentId,
-            options
+            options,
         )
     }
 
     /**
-     * If the repository only has one deployment, you can delete the deployment regardless of its status. If the
-     * repository has more than one deployment, you can only delete inactive deployments. This ensures that repositories
-     * with multiple deployments will always have an active deployment. To set a deployment as inactive, you must: *
-     * Create a new deployment that is active so that the system has a record of the current state, then delete the
-     * previously active deployment. * Mark the…
+     * If the repository only has one deployment, you can delete the deployment regardless of its
+     * status. If the repository has more than one deployment, you can only delete inactive
+     * deployments. This ensures that repositories with multiple deployments will always have an
+     * active deployment. To set a deployment as inactive, you must: * Create a new deployment that
+     * is active so that the system has a record of the current state, then delete the previously
+     * active deployment. * Mark the…
      */
     suspend fun deleteDeployment(
         owner: String,
         repo: String,
         deploymentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteDeployment(
             clientConfig,
             owner,
             repo,
             deploymentId,
-            options
+            options,
         )
     }
 
-    /**
-     * Users with pull access can view deployment statuses for a deployment:
-     */
+    /** Users with pull access can view deployment statuses for a deployment: */
     suspend fun listDeploymentStatuses(
         owner: String,
         repo: String,
         deploymentId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DeploymentStatus> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentStatuses(
             clientConfig,
@@ -3021,20 +3184,18 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Users with pull access can view deployment statuses for a deployment:
-     */
+    /** Users with pull access can view deployment statuses for a deployment: */
     fun listDeploymentStatusesPaginated(
         owner: String,
         repo: String,
         deploymentId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeploymentStatus> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentStatusesPaginated(
             clientConfig,
@@ -3043,20 +3204,18 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * Users with pull access can view deployment statuses for a deployment:
-     */
+    /** Users with pull access can view deployment statuses for a deployment: */
     fun listDeploymentStatusesPages(
         owner: String,
         repo: String,
         deploymentId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<DeploymentStatus>, DeploymentStatus>> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentStatusesPages(
             clientConfig,
@@ -3065,13 +3224,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             deploymentId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with `push` access can create deployment statuses for a given deployment. OAuth app tokens and personal
-     * access tokens (classic) need the `repo_deployment` scope to use this endpoint.
+     * Users with `push` access can create deployment statuses for a given deployment. OAuth app
+     * tokens and personal access tokens (classic) need the `repo_deployment` scope to use this
+     * endpoint.
      */
     suspend fun createDeploymentStatus(
         owner: String,
@@ -3084,7 +3244,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environment: String? = null,
         environmentUrl: String? = null,
         autoInactive: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentStatus {
         return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentStatus(
             clientConfig,
@@ -3098,13 +3258,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment,
             environmentUrl,
             autoInactive,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a status record for a deployment in a repository. You must have pull access to the repository to view
-     * the deployment status.
+     * Retrieves a status record for a deployment in a repository. You must have pull access to the
+     * repository to view the deployment status.
      *
      * Users with pull access can view a deployment status for a deployment:
      */
@@ -3113,7 +3273,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         repo: String,
         deploymentId: Long,
         statusId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentStatus {
         return dev.octri.showcase.github.methods.Repos.reposGetDeploymentStatus(
             clientConfig,
@@ -3121,23 +3281,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             deploymentId,
             statusId,
-            options
+            options,
         )
     }
 
     /**
-     * You can use this endpoint to trigger a webhook event called `repository_dispatch` when you want activity that
-     * happens outside of GitHub to trigger a GitHub Actions workflow or GitHub App webhook. You must configure your
-     * GitHub Actions workflow or GitHub App to run when the `repository_dispatch` event occurs. For an example
-     * `repository_dispatch` webhook payload, see "RepositoryDispatchEvent." The `client_payload` parameter is available
-     * for any extra information that your…
+     * You can use this endpoint to trigger a webhook event called `repository_dispatch` when you
+     * want activity that happens outside of GitHub to trigger a GitHub Actions workflow or GitHub
+     * App webhook. You must configure your GitHub Actions workflow or GitHub App to run when the
+     * `repository_dispatch` event occurs. For an example `repository_dispatch` webhook payload, see
+     * "RepositoryDispatchEvent." The `client_payload` parameter is available for any extra
+     * information that your…
      */
     suspend fun createDispatchEvent(
         owner: String,
         repo: String,
         eventType: String,
         clientPayload: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposCreateDispatchEvent(
             clientConfig,
@@ -3145,21 +3306,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             eventType,
             clientPayload,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-     * repository.
+     * Lists the environments for a repository. Anyone with read access to the repository can use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint with a private repository.
      */
     suspend fun getAllEnvironments(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposGetAllEnvironmentsResponse {
         return dev.octri.showcase.github.methods.Repos.reposGetAllEnvironments(
             clientConfig,
@@ -3167,21 +3328,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-     * repository.
+     * Lists the environments for a repository. Anyone with read access to the repository can use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint with a private repository.
      */
     fun getAllEnvironmentsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Environment> {
         return dev.octri.showcase.github.methods.Repos.reposGetAllEnvironmentsPaginated(
             clientConfig,
@@ -3189,59 +3350,65 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
-     * repository.
+     * Lists the environments for a repository. Anyone with read access to the repository can use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+     * use this endpoint with a private repository.
      */
     fun getAllEnvironmentsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Repos.ReposGetAllEnvironmentsResponse, Environment>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Repos.ReposGetAllEnvironmentsResponse,
+            Environment,
+        >
+    > {
         return dev.octri.showcase.github.methods.Repos.reposGetAllEnvironmentsPages(
             clientConfig,
             owner,
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * > \[!NOTE\] > To get information about name patterns that branches must match in order to deploy to this
-     * environment, see "Get a deployment branch policy." Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * > \[!NOTE\] > To get information about name patterns that branches must match in order to
+     * > deploy to this environment, see "Get a deployment branch policy." Anyone with read access
+     * > to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * > (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun getEnvironment(
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment {
         return dev.octri.showcase.github.methods.Repos.reposGetEnvironment(
             clientConfig,
             owner,
             repo,
             environmentName,
-            options
+            options,
         )
     }
 
     /**
-     * Create or update an environment with protection rules, such as required reviewers. For more information about
-     * environment protection rules, see "Environments." > \[!NOTE\] > To create or update name patterns that branches
-     * must match in order to deploy to this environment, see "Deployment branch policies." > \[!NOTE\] > To create or
-     * update secrets for an environment, see "GitHub Actions secrets." OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use…
+     * Create or update an environment with protection rules, such as required reviewers. For more
+     * information about environment protection rules, see "Environments." > \[!NOTE\] > To create
+     * or update name patterns that branches must match in order to deploy to this environment, see
+     * "Deployment branch policies." > \[!NOTE\] > To create or update secrets for an environment,
+     * see "GitHub Actions secrets." OAuth app tokens and personal access tokens (classic) need the
+     * `repo` scope to use…
      */
     suspend fun createOrUpdateEnvironment(
         owner: String,
@@ -3249,9 +3416,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         waitTimer: WaitTimer? = null,
         preventSelfReview: PreventSelfReview? = null,
-        reviewers: List<dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateEnvironmentReviewersItem>? = null,
+        reviewers:
+            List<
+                dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateEnvironmentReviewersItem
+            >? =
+            null,
         deploymentBranchPolicy: DeploymentBranchPolicySettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Environment {
         return dev.octri.showcase.github.methods.Repos.reposCreateOrUpdateEnvironment(
             clientConfig,
@@ -3262,32 +3433,33 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             preventSelfReview,
             reviewers,
             deploymentBranchPolicy,
-            options
+            options,
         )
     }
 
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      */
     suspend fun deleteAnEnvironment(
         owner: String,
         repo: String,
         environmentName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteAnEnvironment(
             clientConfig,
             owner,
             repo,
             environmentName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists the deployment branch policies for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun listDeploymentBranchPolicies(
         owner: String,
@@ -3295,7 +3467,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposListDeploymentBranchPoliciesResponse {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentBranchPolicies(
             clientConfig,
@@ -3304,14 +3476,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists the deployment branch policies for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      */
     fun listDeploymentBranchPoliciesPaginated(
         owner: String,
@@ -3319,7 +3491,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeploymentBranchPolicy> {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentBranchPoliciesPaginated(
             clientConfig,
@@ -3328,14 +3500,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists the deployment branch policies for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      */
     fun listDeploymentBranchPoliciesPages(
         owner: String,
@@ -3343,8 +3515,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.github.methods.Repos.ReposListDeploymentBranchPoliciesResponse, DeploymentBranchPolicy>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.github.methods.Repos.ReposListDeploymentBranchPoliciesResponse,
+            DeploymentBranchPolicy,
+        >
+    > {
         return dev.octri.showcase.github.methods.Repos.reposListDeploymentBranchPoliciesPages(
             clientConfig,
             owner,
@@ -3352,13 +3529,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createDeploymentBranchPolicy(
         owner: String,
@@ -3366,7 +3543,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         name: String,
         type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentBranchPolicy(
             clientConfig,
@@ -3375,21 +3552,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             name,
             type,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a deployment branch or tag policy for an environment. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Gets a deployment branch or tag policy for an environment. Anyone with read access to the
+     * repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun getDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return dev.octri.showcase.github.methods.Repos.reposGetDeploymentBranchPolicy(
             clientConfig,
@@ -3397,13 +3574,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             branchPolicyId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun updateDeploymentBranchPolicy(
         owner: String,
@@ -3411,7 +3588,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         environmentName: String,
         branchPolicyId: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentBranchPolicy {
         return dev.octri.showcase.github.methods.Repos.reposUpdateDeploymentBranchPolicy(
             clientConfig,
@@ -3420,20 +3597,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName,
             branchPolicyId,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint.
+     * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun deleteDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
         branchPolicyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteDeploymentBranchPolicy(
             clientConfig,
@@ -3441,45 +3618,47 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             branchPolicyId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all custom deployment protection rules that are enabled for an environment. Anyone with read access to the
-     * repository can use this endpoint. For more information about environments, see "Using environments for
-     * deployment." For more information about the app that is providing this custom deployment rule, see the
-     * documentation for the `GET /apps/{app_slug}` endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint with a…
+     * Gets all custom deployment protection rules that are enabled for an environment. Anyone with
+     * read access to the repository can use this endpoint. For more information about environments,
+     * see "Using environments for deployment." For more information about the app that is providing
+     * this custom deployment rule, see the documentation for the `GET /apps/{app_slug}` endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint with a…
      */
     suspend fun getAllDeploymentProtectionRules(
         environmentName: String,
         repo: String,
         owner: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposGetAllDeploymentProtectionRulesResponse {
         return dev.octri.showcase.github.methods.Repos.reposGetAllDeploymentProtectionRules(
             clientConfig,
             environmentName,
             repo,
             owner,
-            options
+            options,
         )
     }
 
     /**
-     * Enable a custom deployment protection rule for an environment. The authenticated user must have admin or owner
-     * permissions to the repository to use this endpoint. For more information about the app that is providing this
-     * custom deployment rule, see the documentation for the `GET /apps/{app_slug}` endpoint, as well as the guide to
-     * creating custom deployment protection rules. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Enable a custom deployment protection rule for an environment. The authenticated user must
+     * have admin or owner permissions to the repository to use this endpoint. For more information
+     * about the app that is providing this custom deployment rule, see the documentation for the
+     * `GET /apps/{app_slug}` endpoint, as well as the guide to creating custom deployment
+     * protection rules. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      */
     suspend fun createDeploymentProtectionRule(
         environmentName: String,
         repo: String,
         owner: String,
         integrationId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentProtectionRule {
         return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentProtectionRule(
             clientConfig,
@@ -3487,15 +3666,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             owner,
             integrationId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all custom deployment protection rule integrations that are available for an environment. The authenticated
-     * user must have admin or owner permissions to the repository to use this endpoint. For more information about
-     * environments, see "Using environments for deployment." For more information about the app that is providing this
-     * custom deployment rule, see "GET an app". OAuth app tokens and personal access tokens (classic) need the `repo`
+     * Gets all custom deployment protection rule integrations that are available for an
+     * environment. The authenticated user must have admin or owner permissions to the repository to
+     * use this endpoint. For more information about environments, see "Using environments for
+     * deployment." For more information about the app that is providing this custom deployment
+     * rule, see "GET an app". OAuth app tokens and personal access tokens (classic) need the `repo`
      * scope to use this endpoint with…
      */
     suspend fun listCustomDeploymentRuleIntegrations(
@@ -3504,7 +3684,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         owner: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposListCustomDeploymentRuleIntegrationsResponse {
         return dev.octri.showcase.github.methods.Repos.reposListCustomDeploymentRuleIntegrations(
             clientConfig,
@@ -3513,22 +3693,23 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             owner,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Gets an enabled custom deployment protection rule for an environment. Anyone with read access to the repository
-     * can use this endpoint. For more information about environments, see "Using environments for deployment." For more
-     * information about the app that is providing this custom deployment rule, see `GET /apps/{app_slug}`. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets an enabled custom deployment protection rule for an environment. Anyone with read access
+     * to the repository can use this endpoint. For more information about environments, see "Using
+     * environments for deployment." For more information about the app that is providing this
+     * custom deployment rule, see `GET /apps/{app_slug}`. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint with a private repository.
      */
     suspend fun getCustomDeploymentProtectionRule(
         owner: String,
         repo: String,
         environmentName: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeploymentProtectionRule {
         return dev.octri.showcase.github.methods.Repos.reposGetCustomDeploymentProtectionRule(
             clientConfig,
@@ -3536,21 +3717,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             environmentName,
             protectionRuleId,
-            options
+            options,
         )
     }
 
     /**
-     * Disables a custom deployment protection rule for an environment. The authenticated user must have admin or owner
-     * permissions to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `repo` scope to use this endpoint.
+     * Disables a custom deployment protection rule for an environment. The authenticated user must
+     * have admin or owner permissions to the repository to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun disableDeploymentProtectionRule(
         environmentName: String,
         repo: String,
         owner: String,
         protectionRuleId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDisableDeploymentProtectionRule(
             clientConfig,
@@ -3558,13 +3739,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             owner,
             protectionRuleId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+     * watchers. Use `page` and `per_page` to paginate the results.
      */
     suspend fun listForks(
         owner: String,
@@ -3572,7 +3753,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForks(
             clientConfig,
@@ -3581,13 +3762,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             sort,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+     * watchers. Use `page` and `per_page` to paginate the results.
      */
     fun listForksPaginated(
         owner: String,
@@ -3595,7 +3776,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForksPaginated(
             clientConfig,
@@ -3604,13 +3785,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             sort,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+     * watchers. Use `page` and `per_page` to paginate the results.
      */
     fun listForksPages(
         owner: String,
@@ -3618,7 +3799,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         sort: ReposListForksSort? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> {
         return dev.octri.showcase.github.methods.Repos.reposListForksPages(
             clientConfig,
@@ -3627,16 +3808,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             sort,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens asynchronously. You may have to
-     * wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure
-     * to contact \[GitHub Support. > \[!NOTE\] > Although this endpoint works with GitHub Apps, the GitHub App must be
-     * installed on the destination account with access to all repositories and on the source account with access to the
-     * source repository.
+     * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens
+     * asynchronously. You may have to wait a short period of time before you can access the git
+     * objects. If this takes longer than 5 minutes, be sure to contact \[GitHub Support. >
+     * \[!NOTE\] > Although this endpoint works with GitHub Apps, the GitHub App must be installed
+     * on the destination account with access to all repositories and on the source account with
+     * access to the source repository.
      */
     suspend fun createFork(
         owner: String,
@@ -3644,7 +3826,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         organization: String? = null,
         name: String? = null,
         defaultBranchOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposCreateFork(
             clientConfig,
@@ -3653,31 +3835,34 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             organization,
             name,
             defaultBranchOnly,
-            options
+            options,
+        )
+    }
+
+    /** Returns the hash algorithm used to store repository objects. */
+    suspend fun getHashAlgorithm(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): RepositoryHashAlgorithm {
+        return dev.octri.showcase.github.methods.Repos.reposGetHashAlgorithm(
+            clientConfig,
+            owner,
+            repo,
+            options,
         )
     }
 
     /**
-     * Returns the hash algorithm used to store repository objects.
-     */
-    suspend fun getHashAlgorithm(
-        owner: String,
-        repo: String,
-        options: RequestOptions? = null
-    ): RepositoryHashAlgorithm {
-        return dev.octri.showcase.github.methods.Repos.reposGetHashAlgorithm(clientConfig, owner, repo, options)
-    }
-
-    /**
-     * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
-     * days.
+     * Lists webhooks for a repository. `last response` may return null if there have not been any
+     * deliveries within 30 days.
      */
     suspend fun listWebhooks(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Hook> {
         return dev.octri.showcase.github.methods.Repos.reposListWebhooks(
             clientConfig,
@@ -3685,20 +3870,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
-     * days.
+     * Lists webhooks for a repository. `last response` may return null if there have not been any
+     * deliveries within 30 days.
      */
     fun listWebhooksPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Hook> {
         return dev.octri.showcase.github.methods.Repos.reposListWebhooksPaginated(
             clientConfig,
@@ -3706,20 +3891,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
-     * days.
+     * Lists webhooks for a repository. `last response` may return null if there have not been any
+     * deliveries within 30 days.
      */
     fun listWebhooksPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Hook>, Hook>> {
         return dev.octri.showcase.github.methods.Repos.reposListWebhooksPages(
             clientConfig,
@@ -3727,13 +3912,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Repositories can have multiple webhooks installed. Each webhook should have a unique `config`. Multiple webhooks
-     * can share the same `config` as long as those webhooks do not have any `events` that overlap.
+     * Repositories can have multiple webhooks installed. Each webhook should have a unique
+     * `config`. Multiple webhooks can share the same `config` as long as those webhooks do not have
+     * any `events` that overlap.
      */
     suspend fun createWebhook(
         owner: String,
@@ -3742,7 +3928,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         config: dev.octri.showcase.github.methods.Repos.ReposCreateWebhookConfig? = null,
         events: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Hook {
         return dev.octri.showcase.github.methods.Repos.reposCreateWebhook(
             clientConfig,
@@ -3752,22 +3938,34 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             config,
             events,
             active,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a webhook configured in a repository. To get only the webhook `config` properties, see "Get a webhook
-     * configuration for a repository."
+     * Returns a webhook configured in a repository. To get only the webhook `config` properties,
+     * see "Get a webhook configuration for a repository."
      */
-    suspend fun getWebhook(owner: String, repo: String, hookId: Long, options: RequestOptions? = null): Hook {
-        return dev.octri.showcase.github.methods.Repos.reposGetWebhook(clientConfig, owner, repo, hookId, options)
+    suspend fun getWebhook(
+        owner: String,
+        repo: String,
+        hookId: Long,
+        options: RequestOptions? = null,
+    ): Hook {
+        return dev.octri.showcase.github.methods.Repos.reposGetWebhook(
+            clientConfig,
+            owner,
+            repo,
+            hookId,
+            options,
+        )
     }
 
     /**
-     * Updates a webhook configured in a repository. If you previously had a `secret` set, you must provide the same
-     * `secret` or set a new `secret` or the secret will be removed. If you are only updating individual webhook
-     * `config` properties, use "Update a webhook configuration for a repository."
+     * Updates a webhook configured in a repository. If you previously had a `secret` set, you must
+     * provide the same `secret` or set a new `secret` or the secret will be removed. If you are
+     * only updating individual webhook `config` properties, use "Update a webhook configuration for
+     * a repository."
      */
     suspend fun updateWebhook(
         owner: String,
@@ -3778,7 +3976,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         addEvents: List<String>? = null,
         removeEvents: List<String>? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Hook {
         return dev.octri.showcase.github.methods.Repos.reposUpdateWebhook(
             clientConfig,
@@ -3790,46 +3988,60 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             addEvents,
             removeEvents,
             active,
-            options
+            options,
         )
     }
 
     /**
-     * Delete a webhook for an organization. The authenticated user must be a repository owner, or have admin access in
-     * the repository, to delete the webhook.
+     * Delete a webhook for an organization. The authenticated user must be a repository owner, or
+     * have admin access in the repository, to delete the webhook.
      */
-    suspend fun deleteWebhook(owner: String, repo: String, hookId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDeleteWebhook(clientConfig, owner, repo, hookId, options)
+    suspend fun deleteWebhook(
+        owner: String,
+        repo: String,
+        hookId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDeleteWebhook(
+            clientConfig,
+            owner,
+            repo,
+            hookId,
+            options,
+        )
     }
 
     /**
-     * Returns the webhook configuration for a repository. To get more information about the webhook, including the
-     * `active` state and `events`, use "Get a repository webhook." OAuth app tokens and personal access tokens
-     * (classic) need the `read:repo_hook` or `repo` scope to use this endpoint.
+     * Returns the webhook configuration for a repository. To get more information about the
+     * webhook, including the `active` state and `events`, use "Get a repository webhook." OAuth app
+     * tokens and personal access tokens (classic) need the `read:repo_hook` or `repo` scope to use
+     * this endpoint.
      */
     suspend fun getWebhookConfigForRepo(
         owner: String,
         repo: String,
         hookId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return dev.octri.showcase.github.methods.Repos.reposGetWebhookConfigForRepo(
             clientConfig,
             owner,
             repo,
             hookId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the delivery settings for a webhook configured in a repository. Supply the configuration fields you want
-     * to change; use the repository webhook update endpoint to change its active state or subscribed events. OAuth app
-     * tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope.
+     * Updates the delivery settings for a webhook configured in a repository. Supply the
+     * configuration fields you want to change; use the repository webhook update endpoint to change
+     * its active state or subscribed events. OAuth app tokens and personal access tokens (classic)
+     * need the `write:repo_hook` or `repo` scope.
      *
-     * Updates the webhook configuration for a repository. To update more information about the webhook, including the
-     * `active` state and `events`, use "Update a repository webhook." OAuth app tokens and personal access tokens
-     * (classic) need the `write:repo_hook` or `repo` scope to use this endpoint.
+     * Updates the webhook configuration for a repository. To update more information about the
+     * webhook, including the `active` state and `events`, use "Update a repository webhook." OAuth
+     * app tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope to
+     * use this endpoint.
      */
     suspend fun updateWebhookConfigForRepo(
         owner: String,
@@ -3839,7 +4051,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         contentType: WebhookConfigContentType? = null,
         secret: WebhookConfigSecret? = null,
         insecureSsl: WebhookConfigInsecureSsl? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WebhookConfig {
         return dev.octri.showcase.github.methods.Repos.reposUpdateWebhookConfigForRepo(
             clientConfig,
@@ -3850,13 +4062,11 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             contentType,
             secret,
             insecureSsl,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of webhook deliveries for a webhook configured in a repository.
-     */
+    /** Returns a list of webhook deliveries for a webhook configured in a repository. */
     suspend fun listWebhookDeliveries(
         owner: String,
         repo: String,
@@ -3864,7 +4074,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         perPage: Long? = null,
         cursor: String? = null,
         status: AppsListWebhookDeliveriesStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<HookDeliveryItem> {
         return dev.octri.showcase.github.methods.Repos.reposListWebhookDeliveries(
             clientConfig,
@@ -3874,13 +4084,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             perPage,
             cursor,
             status,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a delivery record for a webhook configured in a repository. Use the repository owner, repository name,
-     * hook ID, and delivery ID to inspect the delivery status, event metadata, and request and response details.
+     * Retrieves a delivery record for a webhook configured in a repository. Use the repository
+     * owner, repository name, hook ID, and delivery ID to inspect the delivery status, event
+     * metadata, and request and response details.
      *
      * Returns a delivery for a webhook configured in a repository.
      */
@@ -3889,7 +4100,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HookDelivery {
         return dev.octri.showcase.github.methods.Repos.reposGetWebhookDelivery(
             clientConfig,
@@ -3897,14 +4108,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             hookId,
             deliveryId,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use the repository
-     * owner, repository name, hook ID, and delivery ID to identify the delivery to retry. A 202 response confirms that
-     * the redelivery request was accepted.
+     * Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use
+     * the repository owner, repository name, hook ID, and delivery ID to identify the delivery to
+     * retry. A 202 response confirms that the redelivery request was accepted.
      *
      * Redeliver a webhook delivery for a webhook configured in a repository.
      */
@@ -3913,7 +4124,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         repo: String,
         hookId: Long,
         deliveryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.github.methods.Repos.reposRedeliverWebhookDelivery(
             clientConfig,
@@ -3921,62 +4132,109 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             hookId,
             deliveryId,
-            options
+            options,
+        )
+    }
+
+    /** This will trigger a ping event to be sent to the hook. */
+    suspend fun pingWebhook(
+        owner: String,
+        repo: String,
+        hookId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposPingWebhook(
+            clientConfig,
+            owner,
+            repo,
+            hookId,
+            options,
         )
     }
 
     /**
-     * This will trigger a ping event to be sent to the hook.
+     * This will trigger the hook with the latest push to the current repository if the hook is
+     * subscribed to `push` events. If the hook is not subscribed to `push` events, the server will
+     * respond with 204 but no test POST will be generated. > \[!NOTE\] > Previously
+     * `/repos/:owner/:repo/hooks/:hook_id/test`
      */
-    suspend fun pingWebhook(owner: String, repo: String, hookId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposPingWebhook(clientConfig, owner, repo, hookId, options)
+    suspend fun testPushWebhook(
+        owner: String,
+        repo: String,
+        hookId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposTestPushWebhook(
+            clientConfig,
+            owner,
+            repo,
+            hookId,
+            options,
+        )
     }
 
     /**
-     * This will trigger the hook with the latest push to the current repository if the hook is subscribed to `push`
-     * events. If the hook is not subscribed to `push` events, the server will respond with 204 but no test POST will be
-     * generated. > \[!NOTE\] > Previously `/repos/:owner/:repo/hooks/:hook_id/test`
-     */
-    suspend fun testPushWebhook(owner: String, repo: String, hookId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposTestPushWebhook(clientConfig, owner, repo, hookId, options)
-    }
-
-    /**
-     * Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being enforced
-     * by the repository owner. The authenticated user must have admin read access to the repository.
+     * Shows whether immutable releases are enabled or disabled. Also identifies whether
+     * immutability is being enforced by the repository owner. The authenticated user must have
+     * admin read access to the repository.
      */
     suspend fun checkImmutableReleases(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CheckImmutableReleases {
-        return dev.octri.showcase.github.methods.Repos.reposCheckImmutableReleases(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposCheckImmutableReleases(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
+     * Enables immutable releases for a repository. The authenticated user must have admin access to
+     * the repository.
      */
-    suspend fun enableImmutableReleases(owner: String, repo: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposEnableImmutableReleases(clientConfig, owner, repo, options)
+    suspend fun enableImmutableReleases(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposEnableImmutableReleases(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
+     * Disables immutable releases for a repository. The authenticated user must have admin access
+     * to the repository.
      */
-    suspend fun disableImmutableReleases(owner: String, repo: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDisableImmutableReleases(clientConfig, owner, repo, options)
+    suspend fun disableImmutableReleases(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDisableImmutableReleases(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-     * repository invitations.
+     * When authenticating as a user with admin rights to a repository, this endpoint will list all
+     * currently open repository invitations.
      */
     suspend fun listInvitations(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryInvitation> {
         return dev.octri.showcase.github.methods.Repos.reposListInvitations(
             clientConfig,
@@ -3984,20 +4242,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-     * repository invitations.
+     * When authenticating as a user with admin rights to a repository, this endpoint will list all
+     * currently open repository invitations.
      */
     fun listInvitationsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryInvitation> {
         return dev.octri.showcase.github.methods.Repos.reposListInvitationsPaginated(
             clientConfig,
@@ -4005,20 +4263,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-     * repository invitations.
+     * When authenticating as a user with admin rights to a repository, this endpoint will list all
+     * currently open repository invitations.
      */
     fun listInvitationsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> {
         return dev.octri.showcase.github.methods.Repos.reposListInvitationsPages(
             clientConfig,
@@ -4026,21 +4284,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
-     * accepted values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation,
-     * including its repository, invitee, inviter, and permissions.
+     * Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's
+     * access level; accepted values are read, write, maintain, triage, and admin. A 200 response
+     * returns the updated invitation, including its repository, invitee, inviter, and permissions.
      */
     suspend fun updateInvitation(
         owner: String,
         repo: String,
         invitationId: Long,
         permissions: ReposUpdateInvitationPermissionsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryInvitation {
         return dev.octri.showcase.github.methods.Repos.reposUpdateInvitation(
             clientConfig,
@@ -4048,49 +4306,58 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             invitationId,
             permissions,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
-     * identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains no
-     * response body.
+     * Deletes a repository invitation from a repository. Use the repository owner, repository name,
+     * and invitation identifier to select the invitation to remove. A 204 response confirms the
+     * invitation was deleted and contains no response body.
      */
     suspend fun deleteInvitation(
         owner: String,
         repo: String,
         invitationId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteInvitation(
             clientConfig,
             owner,
             repo,
             invitationId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata"
-     * repository permission (read).
+     * Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. Fine-grained access
+     * tokens require the "Metadata" repository permission (read).
      */
-    suspend fun listIssueTypes(owner: String, repo: String, options: RequestOptions? = null): List<IssueType?> {
-        return dev.octri.showcase.github.methods.Repos.reposListIssueTypes(clientConfig, owner, repo, options)
+    suspend fun listIssueTypes(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): List<IssueType?> {
+        return dev.octri.showcase.github.methods.Repos.reposListIssueTypes(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-     * contains key details and its access mode.
+     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the
+     * results; each entry contains key details and its access mode.
      */
     suspend fun listDeployKeys(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<DeployKey> {
         return dev.octri.showcase.github.methods.Repos.reposListDeployKeys(
             clientConfig,
@@ -4098,20 +4365,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-     * contains key details and its access mode.
+     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the
+     * results; each entry contains key details and its access mode.
      */
     fun listDeployKeysPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeployKey> {
         return dev.octri.showcase.github.methods.Repos.reposListDeployKeysPaginated(
             clientConfig,
@@ -4119,20 +4386,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-     * contains key details and its access mode.
+     * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the
+     * results; each entry contains key details and its access mode.
      */
     fun listDeployKeysPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<DeployKey>, DeployKey>> {
         return dev.octri.showcase.github.methods.Repos.reposListDeployKeysPages(
             clientConfig,
@@ -4140,13 +4407,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
-     * `title` and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
+     * Creates a deploy key that grants access to a repository. Provide the public key in `key` and
+     * optionally set `title` and `read_only` to name the key and control its access. A 201 response
+     * returns the created deploy key.
      *
      * You can create a read-only deploy key.
      */
@@ -4156,7 +4424,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         key: String,
         title: String? = null,
         readOnly: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeployKey {
         return dev.octri.showcase.github.methods.Repos.reposCreateDeployKey(
             clientConfig,
@@ -4165,49 +4433,85 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             key,
             title,
             readOnly,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
-     * need.
+     * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the
+     * key whose details you need.
      */
-    suspend fun getDeployKey(owner: String, repo: String, keyId: Long, options: RequestOptions? = null): DeployKey {
-        return dev.octri.showcase.github.methods.Repos.reposGetDeployKey(clientConfig, owner, repo, keyId, options)
+    suspend fun getDeployKey(
+        owner: String,
+        repo: String,
+        keyId: Long,
+        options: RequestOptions? = null,
+    ): DeployKey {
+        return dev.octri.showcase.github.methods.Repos.reposGetDeployKey(
+            clientConfig,
+            owner,
+            repo,
+            keyId,
+            options,
+        )
     }
 
     /**
-     * Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
+     * Deploy keys are immutable. If you need to update a key, remove the key and create a new one
+     * instead.
      */
-    suspend fun deleteDeployKey(owner: String, repo: String, keyId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDeleteDeployKey(clientConfig, owner, repo, keyId, options)
+    suspend fun deleteDeployKey(
+        owner: String,
+        repo: String,
+        keyId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDeleteDeployKey(
+            clientConfig,
+            owner,
+            repo,
+            keyId,
+            options,
+        )
     }
 
     /**
-     * Lists languages for the specified repository. The value shown for each language is the number of bytes of code
-     * written in that language.
+     * Lists languages for the specified repository. The value shown for each language is the number
+     * of bytes of code written in that language.
      */
-    suspend fun listLanguages(owner: String, repo: String, options: RequestOptions? = null): Language {
-        return dev.octri.showcase.github.methods.Repos.reposListLanguages(clientConfig, owner, repo, options)
+    suspend fun listLanguages(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Language {
+        return dev.octri.showcase.github.methods.Repos.reposListLanguages(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
-    /**
-     * Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
-     */
+    /** Sync a branch of a forked repository to keep it up-to-date with the upstream repository. */
     suspend fun mergeUpstream(
         owner: String,
         repo: String,
         branch: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MergedUpstream {
-        return dev.octri.showcase.github.methods.Repos.reposMergeUpstream(clientConfig, owner, repo, branch, options)
+        return dev.octri.showcase.github.methods.Repos.reposMergeUpstream(
+            clientConfig,
+            owner,
+            repo,
+            branch,
+            options,
+        )
     }
 
     /**
-     * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
-     * optional and defaults to a generated message when omitted. If the changes are already merged, the endpoint
-     * returns 204 without a merge commit body.
+     * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`;
+     * `commit_message` is optional and defaults to a generated message when omitted. If the changes
+     * are already merged, the endpoint returns 204 without a merge commit body.
      */
     suspend fun merge(
         owner: String,
@@ -4215,7 +4519,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         base: String,
         head: String,
         commitMessage: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Commit {
         return dev.octri.showcase.github.methods.Repos.reposMerge(
             clientConfig,
@@ -4224,29 +4528,35 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             base,
             head,
             commitMessage,
-            options
+            options,
         )
     }
 
     /**
-     * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo`
-     * scope to use this endpoint.
+     * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun getPages(owner: String, repo: String, options: RequestOptions? = null): Page {
-        return dev.octri.showcase.github.methods.Repos.reposGetPages(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetPages(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must be a
-     * repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The
+     * authenticated user must be a repository administrator, maintainer, or have the 'manage GitHub
+     * Pages settings' permission. OAuth app tokens and personal access tokens (classic) need the
+     * `repo` scope to use this endpoint.
      */
     suspend fun createPagesSite(
         owner: String,
         repo: String,
         buildType: ReposCreatePagesSiteBuildTypeEnum? = null,
         source: dev.octri.showcase.github.methods.Repos.ReposCreatePagesSiteSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Page {
         return dev.octri.showcase.github.methods.Repos.reposCreatePagesSite(
             clientConfig,
@@ -4254,19 +4564,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             buildType,
             source,
-            options
+            options,
         )
     }
 
     /**
-     * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`, `source`, or `cname`;
-     * `build_type` accepts `legacy` or `workflow`, and `source` accepts a branch name with an optional `/docs` path or
-     * an object containing `branch` and `path`. The authenticated user must be a repository administrator, maintainer,
-     * or have the `manage GitHub Pages settings` permission.
+     * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`,
+     * `source`, or `cname`; `build_type` accepts `legacy` or `workflow`, and `source` accepts a
+     * branch name with an optional `/docs` path or an object containing `branch` and `path`. The
+     * authenticated user must be a repository administrator, maintainer, or have the `manage GitHub
+     * Pages settings` permission.
      *
-     * Updates information for a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
-     * user must be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Updates information for a GitHub Pages site. For more information, see "About GitHub Pages.
+     * The authenticated user must be a repository administrator, maintainer, or have the 'manage
+     * GitHub Pages settings' permission. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      */
     suspend fun updateInformationAboutPagesSite(
         owner: String,
@@ -4275,7 +4587,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         httpsEnforced: Boolean? = null,
         buildType: ReposUpdateInformationAboutPagesSiteBuildTypeEnum? = null,
         source: ReposUpdateInformationAboutPagesSiteRequestSource? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposUpdateInformationAboutPagesSite(
             clientConfig,
@@ -4285,29 +4597,39 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             httpsEnforced,
             buildType,
             source,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
-     * repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-     * personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
+     * user must be a repository administrator, maintainer, or have the 'manage GitHub Pages
+     * settings' permission. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      */
-    suspend fun deletePagesSite(owner: String, repo: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDeletePagesSite(clientConfig, owner, repo, options)
+    suspend fun deletePagesSite(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDeletePagesSite(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
     suspend fun listPagesBuilds(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PageBuild> {
         return dev.octri.showcase.github.methods.Repos.reposListPagesBuilds(
             clientConfig,
@@ -4315,20 +4637,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
     fun listPagesBuildsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<PageBuild> {
         return dev.octri.showcase.github.methods.Repos.reposListPagesBuildsPaginated(
             clientConfig,
@@ -4336,20 +4658,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-     * to use this endpoint.
+     * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      */
     fun listPagesBuildsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<PageBuild>, PageBuild>> {
         return dev.octri.showcase.github.methods.Repos.reposListPagesBuildsPages(
             clientConfig,
@@ -4357,44 +4679,74 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * You can request that your site be built from the latest revision on the default branch. This has the same effect
-     * as pushing a commit to your default branch, but does not require an additional commit. Manually triggering page
-     * builds can be helpful when diagnosing build warnings and failures. Build requests are limited to one concurrent
-     * build per repository and one concurrent build per requester. If you request a build while another is still in
+     * You can request that your site be built from the latest revision on the default branch. This
+     * has the same effect as pushing a commit to your default branch, but does not require an
+     * additional commit. Manually triggering page builds can be helpful when diagnosing build
+     * warnings and failures. Build requests are limited to one concurrent build per repository and
+     * one concurrent build per requester. If you request a build while another is still in
      * progress, the second request…
      */
-    suspend fun requestPagesBuild(owner: String, repo: String, options: RequestOptions? = null): PageBuildStatus {
-        return dev.octri.showcase.github.methods.Repos.reposRequestPagesBuild(clientConfig, owner, repo, options)
+    suspend fun requestPagesBuild(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): PageBuildStatus {
+        return dev.octri.showcase.github.methods.Repos.reposRequestPagesBuild(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens
+     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun getLatestPagesBuild(owner: String, repo: String, options: RequestOptions? = null): PageBuild {
-        return dev.octri.showcase.github.methods.Repos.reposGetLatestPagesBuild(clientConfig, owner, repo, options)
+    suspend fun getLatestPagesBuild(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): PageBuild {
+        return dev.octri.showcase.github.methods.Repos.reposGetLatestPagesBuild(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to identify
-     * the repository and build; the response includes the build status, commit, duration, timestamps, error details,
-     * and pusher.
+     * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and
+     * `build_id` to identify the repository and build; the response includes the build status,
+     * commit, duration, timestamps, error details, and pusher.
      *
-     * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
-    suspend fun getPagesBuild(owner: String, repo: String, buildId: Long, options: RequestOptions? = null): PageBuild {
-        return dev.octri.showcase.github.methods.Repos.reposGetPagesBuild(clientConfig, owner, repo, buildId, options)
+    suspend fun getPagesBuild(
+        owner: String,
+        repo: String,
+        buildId: Long,
+        options: RequestOptions? = null,
+    ): PageBuild {
+        return dev.octri.showcase.github.methods.Repos.reposGetPagesBuild(
+            clientConfig,
+            owner,
+            repo,
+            buildId,
+            options,
+        )
     }
 
     /**
-     * Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
-     * repository.
+     * Create a GitHub Pages deployment for a repository. The authenticated user must have write
+     * permission to the repository.
      */
     suspend fun createPagesDeployment(
         owner: String,
@@ -4404,7 +4756,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         artifactId: Double? = null,
         artifactUrl: String? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PageDeployment {
         return dev.octri.showcase.github.methods.Repos.reposCreatePagesDeployment(
             clientConfig,
@@ -4415,173 +4767,197 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             artifactId,
             artifactUrl,
             environment,
-            options
+            options,
         )
     }
 
     /**
-     * Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for the
-     * GitHub Pages site.
+     * Gets the current status of a GitHub Pages deployment. The authenticated user must have read
+     * permission for the GitHub Pages site.
      */
     suspend fun getPagesDeployment(
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PagesDeploymentStatus {
         return dev.octri.showcase.github.methods.Repos.reposGetPagesDeployment(
             clientConfig,
             owner,
             repo,
             pagesDeploymentId,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the GitHub Pages site.
+     * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the
+     * GitHub Pages site.
      */
     suspend fun cancelPagesDeployment(
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposCancelPagesDeployment(
             clientConfig,
             owner,
             repo,
             pagesDeploymentId,
-            options
+            options,
         )
     }
 
     /**
-     * Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages. The
-     * first request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task to get
-     * the results for the domain. After the background task completes, subsequent requests to this endpoint return a
-     * `200 OK` status with the health check results in the response. The authenticated user must be a repository
-     * administrator, maintainer, or have…
+     * Gets a health check of the DNS settings for the `CNAME` record configured for a repository's
+     * GitHub Pages. The first request to this endpoint returns a `202 Accepted` status and starts
+     * an asynchronous background task to get the results for the domain. After the background task
+     * completes, subsequent requests to this endpoint return a `200 OK` status with the health
+     * check results in the response. The authenticated user must be a repository administrator,
+     * maintainer, or have…
      */
-    suspend fun getPagesHealthCheck(owner: String, repo: String, options: RequestOptions? = null): PagesHealthCheck {
-        return dev.octri.showcase.github.methods.Repos.reposGetPagesHealthCheck(clientConfig, owner, repo, options)
+    suspend fun getPagesHealthCheck(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): PagesHealthCheck {
+        return dev.octri.showcase.github.methods.Repos.reposGetPagesHealthCheck(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Returns a boolean indicating whether or not private vulnerability reporting is enabled for the repository. For
-     * more information, see "Evaluating the security settings of a repository".
+     * Returns a boolean indicating whether or not private vulnerability reporting is enabled for
+     * the repository. For more information, see "Evaluating the security settings of a repository".
      */
     suspend fun checkPrivateVulnerabilityReporting(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.Repos.ReposCheckPrivateVulnerabilityReportingResponse {
         return dev.octri.showcase.github.methods.Repos.reposCheckPrivateVulnerabilityReporting(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Enables private vulnerability reporting for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Privately reporting a security vulnerability."
+     * Enables private vulnerability reporting for a repository. The authenticated user must have
+     * admin access to the repository. For more information, see "Privately reporting a security
+     * vulnerability."
      */
     suspend fun enablePrivateVulnerabilityReporting(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposEnablePrivateVulnerabilityReporting(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Disables private vulnerability reporting for a repository. The authenticated user must have admin access to the
-     * repository. For more information, see "Privately reporting a security vulnerability".
+     * Disables private vulnerability reporting for a repository. The authenticated user must have
+     * admin access to the repository. For more information, see "Privately reporting a security
+     * vulnerability".
      */
     suspend fun disablePrivateVulnerabilityReporting(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDisablePrivateVulnerabilityReporting(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Gets all custom property values that are set for a repository. Users with read access to the repository can use
-     * this endpoint.
+     * Gets all custom property values that are set for a repository. Users with read access to the
+     * repository can use this endpoint.
      */
     suspend fun customPropertiesForReposGetRepositoryValues(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CustomPropertyValue> {
-        return dev.octri.showcase.github.methods.Repos.reposCustomPropertiesForReposGetRepositoryValues(
-            clientConfig,
-            owner,
-            repo,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposCustomPropertiesForReposGetRepositoryValues(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
     }
 
     /**
-     * Create new or update existing custom property values for a repository. Using a value of `null` for a custom
-     * property will remove or 'unset' the property value from the repository. Repository admins and other users with
-     * the repository-level "edit custom property values" fine-grained permission can use this endpoint.
+     * Create new or update existing custom property values for a repository. Using a value of
+     * `null` for a custom property will remove or 'unset' the property value from the repository.
+     * Repository admins and other users with the repository-level "edit custom property values"
+     * fine-grained permission can use this endpoint.
      */
     suspend fun customPropertiesForReposCreateOrUpdateRepositoryValues(
         owner: String,
         repo: String,
         properties: List<CustomPropertyValue>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
-            clientConfig,
-            owner,
-            repo,
-            properties,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+                clientConfig,
+                owner,
+                repo,
+                properties,
+                options,
+            )
     }
 
     /**
-     * Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
-     * the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
-     * HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+     * Gets the preferred README for a repository. This endpoint supports the following custom media
+     * types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+     * Returns the raw file contents. This is the default if you do not specify a media type. -
+     * **`application/vnd.github.html+json`**: Returns the README in HTML. Markup languages are
+     * rendered to HTML using GitHub's open-source Markup library.
      */
     suspend fun getReadme(
         owner: String,
         repo: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentFile {
-        return dev.octri.showcase.github.methods.Repos.reposGetReadme(clientConfig, owner, repo, ref, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetReadme(
+            clientConfig,
+            owner,
+            repo,
+            ref,
+            options,
+        )
     }
 
     /**
-     * Gets the README from a repository directory. This endpoint supports the following custom media types. For more
-     * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
-     * the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
-     * HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+     * Gets the README from a repository directory. This endpoint supports the following custom
+     * media types. For more information, see "Media types." -
+     * **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the default if
+     * you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README
+     * in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
      */
     suspend fun getReadmeInDirectory(
         owner: String,
         repo: String,
         dir: String,
         ref: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentFile {
         return dev.octri.showcase.github.methods.Repos.reposGetReadmeInDirectory(
             clientConfig,
@@ -4589,21 +4965,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             dir,
             ref,
-            options
+            options,
         )
     }
 
     /**
-     * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-     * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-     * available to everyone. Only users with push access will receive listings for draft releases.
+     * This returns a list of releases, which does not include regular Git tags that have not been
+     * associated with a release. To get a list of Git tags, use the Repository Tags API.
+     * Information about published releases are available to everyone. Only users with push access
+     * will receive listings for draft releases.
      */
     suspend fun listReleases(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Release> {
         return dev.octri.showcase.github.methods.Repos.reposListReleases(
             clientConfig,
@@ -4611,21 +4988,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-     * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-     * available to everyone. Only users with push access will receive listings for draft releases.
+     * This returns a list of releases, which does not include regular Git tags that have not been
+     * associated with a release. To get a list of Git tags, use the Repository Tags API.
+     * Information about published releases are available to everyone. Only users with push access
+     * will receive listings for draft releases.
      */
     fun listReleasesPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Release> {
         return dev.octri.showcase.github.methods.Repos.reposListReleasesPaginated(
             clientConfig,
@@ -4633,21 +5011,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-     * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-     * available to everyone. Only users with push access will receive listings for draft releases.
+     * This returns a list of releases, which does not include regular Git tags that have not been
+     * associated with a release. To get a list of Git tags, use the Repository Tags API.
+     * Information about published releases are available to everyone. Only users with push access
+     * will receive listings for draft releases.
      */
     fun listReleasesPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Release>, Release>> {
         return dev.octri.showcase.github.methods.Repos.reposListReleasesPages(
             clientConfig,
@@ -4655,16 +5034,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Users with push access to the repository can create a release. > !NOTE] > If the commit identified by
-     * `target_commitish` (or, when `target_commitish` is omitted, the latest commit on the default branch) adds or
-     * modifies any file under `.github/workflows/` relative to the repository's default branch, the authenticating
-     * token must be authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some
-     * authentication paths surface `403 Resource not accessible…
+     * Users with push access to the repository can create a release. > !NOTE] > If the commit
+     * identified by `target_commitish` (or, when `target_commitish` is omitted, the latest commit
+     * on the default branch) adds or modifies any file under `.github/workflows/` relative to the
+     * repository's default branch, the authenticating token must be authorized to modify workflows.
+     * Otherwise, this endpoint returns `404 Not Found`; some authentication paths surface `403
+     * Resource not accessible…
      */
     suspend fun createRelease(
         owner: String,
@@ -4678,7 +5058,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         discussionCategoryName: String? = null,
         generateReleaseNotes: Boolean? = null,
         makeLatest: ReposCreateReleaseMakeLatestEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return dev.octri.showcase.github.methods.Repos.reposCreateRelease(
             clientConfig,
@@ -4693,29 +5073,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             discussionCategoryName,
             generateReleaseNotes,
             makeLatest,
-            options
+            options,
         )
     }
 
     /**
-     * To download the asset's binary content: - If within a browser, fetch the location specified in the
-     * `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
-     * `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
-     * possible. API clients should handle both a `200` or `302` response.
+     * To download the asset's binary content: - If within a browser, fetch the location specified
+     * in the `browser_download_url` key provided in the response. - Alternatively, set the `Accept`
+     * header of the request to `application/octet-stream`. The API will either redirect the client
+     * to the location, or stream it directly if possible. API clients should handle both a `200` or
+     * `302` response.
      */
     suspend fun getReleaseAsset(
         owner: String,
         repo: String,
         assetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
-        return dev.octri.showcase.github.methods.Repos.reposGetReleaseAsset(clientConfig, owner, repo, assetId, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetReleaseAsset(
+            clientConfig,
+            owner,
+            repo,
+            assetId,
+            options,
+        )
     }
 
     /**
-     * Updates the name, label, or state of a release asset in a repository. The authenticated user must have push
-     * access to the repository; supply any of `name`, `label`, or `state` that you want to change. The response
-     * includes the updated release asset details.
+     * Updates the name, label, or state of a release asset in a repository. The authenticated user
+     * must have push access to the repository; supply any of `name`, `label`, or `state` that you
+     * want to change. The response includes the updated release asset details.
      *
      * Users with push access to the repository can edit a release asset.
      */
@@ -4726,7 +5113,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         label: String? = null,
         state: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
         return dev.octri.showcase.github.methods.Repos.reposUpdateReleaseAsset(
             clientConfig,
@@ -4736,28 +5123,35 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             name,
             label,
             state,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with
-     * the repository's release. The authenticated user must have permission to modify the repository.
+     * Deletes a release asset from a repository. Use this operation when you no longer want the
+     * asset associated with the repository's release. The authenticated user must have permission
+     * to modify the repository.
      */
-    suspend fun deleteReleaseAsset(owner: String, repo: String, assetId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteReleaseAsset(
+        owner: String,
+        repo: String,
+        assetId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteReleaseAsset(
             clientConfig,
             owner,
             repo,
             assetId,
-            options
+            options,
         )
     }
 
     /**
-     * Generate a name and body describing a release. The body content will be markdown formatted and contain
-     * information like the changes since last release and users who contributed. The generated release notes are not
-     * saved anywhere. They are intended to be generated and used when creating a new release.
+     * Generate a name and body describing a release. The body content will be markdown formatted
+     * and contain information like the changes since last release and users who contributed. The
+     * generated release notes are not saved anywhere. They are intended to be generated and used
+     * when creating a new release.
      */
     suspend fun generateReleaseNotes(
         owner: String,
@@ -4766,7 +5160,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         targetCommitish: String? = null,
         previousTagName: String? = null,
         configurationFilePath: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseNotesContent {
         return dev.octri.showcase.github.methods.Repos.reposGenerateReleaseNotes(
             clientConfig,
@@ -4776,44 +5170,77 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             targetCommitish,
             previousTagName,
             configurationFilePath,
-            options
+            options,
         )
     }
 
     /**
-     * View the latest published full release for the repository. The latest release is the most recent non-prerelease,
-     * non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit
-     * used for the release, and not the date when the release was drafted or published.
+     * View the latest published full release for the repository. The latest release is the most
+     * recent non-prerelease, non-draft release, sorted by the `created_at` attribute. The
+     * `created_at` attribute is the date of the commit used for the release, and not the date when
+     * the release was drafted or published.
      */
-    suspend fun getLatestRelease(owner: String, repo: String, options: RequestOptions? = null): Release {
-        return dev.octri.showcase.github.methods.Repos.reposGetLatestRelease(clientConfig, owner, repo, options)
+    suspend fun getLatestRelease(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Release {
+        return dev.octri.showcase.github.methods.Repos.reposGetLatestRelease(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
-     * retrieve.
+     * Retrieves a published release from a repository by its tag name. Use `tag` to identify the
+     * release you want to retrieve.
      *
      * Get a published release with the specified tag.
      */
-    suspend fun getReleaseByTag(owner: String, repo: String, tag: String, options: RequestOptions? = null): Release {
-        return dev.octri.showcase.github.methods.Repos.reposGetReleaseByTag(clientConfig, owner, repo, tag, options)
+    suspend fun getReleaseByTag(
+        owner: String,
+        repo: String,
+        tag: String,
+        options: RequestOptions? = null,
+    ): Release {
+        return dev.octri.showcase.github.methods.Repos.reposGetReleaseByTag(
+            clientConfig,
+            owner,
+            repo,
+            tag,
+            options,
+        )
     }
 
     /**
-     * Gets a public release with the specified release ID. > !NOTE] > This returns an `upload_url` key corresponding to
-     * the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see
-     * "\[Getting started with the REST API."
+     * Gets a public release with the specified release ID. > !NOTE] > This returns an `upload_url`
+     * key corresponding to the endpoint for uploading release assets. This key is a hypermedia
+     * resource. For more information, see "\[Getting started with the REST API."
      */
-    suspend fun getRelease(owner: String, repo: String, releaseId: Long, options: RequestOptions? = null): Release {
-        return dev.octri.showcase.github.methods.Repos.reposGetRelease(clientConfig, owner, repo, releaseId, options)
+    suspend fun getRelease(
+        owner: String,
+        repo: String,
+        releaseId: Long,
+        options: RequestOptions? = null,
+    ): Release {
+        return dev.octri.showcase.github.methods.Repos.reposGetRelease(
+            clientConfig,
+            owner,
+            repo,
+            releaseId,
+            options,
+        )
     }
 
     /**
-     * Users with push access to the repository can edit a release. > !NOTE] > If the resolved target commit (the new
-     * value of `target_commitish` if you are changing it, otherwise the existing target) adds or modifies any file
-     * under `.github/workflows/` relative to the repository's default branch, the authenticating token must be
-     * authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
-     * surface `403 Resource not accessible by…
+     * Users with push access to the repository can edit a release. > !NOTE] > If the resolved
+     * target commit (the new value of `target_commitish` if you are changing it, otherwise the
+     * existing target) adds or modifies any file under `.github/workflows/` relative to the
+     * repository's default branch, the authenticating token must be authorized to modify workflows.
+     * Otherwise, this endpoint returns `404 Not Found`; some authentication paths surface `403
+     * Resource not accessible by…
      */
     suspend fun updateRelease(
         owner: String,
@@ -4827,7 +5254,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         prerelease: Boolean? = null,
         makeLatest: ReposUpdateReleaseMakeLatestEnum? = null,
         discussionCategoryName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Release {
         return dev.octri.showcase.github.methods.Repos.reposUpdateRelease(
             clientConfig,
@@ -4842,20 +5269,29 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             prerelease,
             makeLatest,
             discussionCategoryName,
-            options
+            options,
+        )
+    }
+
+    /** Users with push access to the repository can delete a release. */
+    suspend fun deleteRelease(
+        owner: String,
+        repo: String,
+        releaseId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposDeleteRelease(
+            clientConfig,
+            owner,
+            repo,
+            releaseId,
+            options,
         )
     }
 
     /**
-     * Users with push access to the repository can delete a release.
-     */
-    suspend fun deleteRelease(owner: String, repo: String, releaseId: Long, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposDeleteRelease(clientConfig, owner, repo, releaseId, options)
-    }
-
-    /**
-     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-     * results.
+     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to
+     * paginate the results.
      */
     suspend fun listReleaseAssets(
         owner: String,
@@ -4863,7 +5299,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ReleaseAsset> {
         return dev.octri.showcase.github.methods.Repos.reposListReleaseAssets(
             clientConfig,
@@ -4872,13 +5308,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             releaseId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-     * results.
+     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to
+     * paginate the results.
      */
     fun listReleaseAssetsPaginated(
         owner: String,
@@ -4886,7 +5322,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ReleaseAsset> {
         return dev.octri.showcase.github.methods.Repos.reposListReleaseAssetsPaginated(
             clientConfig,
@@ -4895,13 +5331,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             releaseId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-     * results.
+     * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to
+     * paginate the results.
      */
     fun listReleaseAssetsPages(
         owner: String,
@@ -4909,7 +5345,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         releaseId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<ReleaseAsset>, ReleaseAsset>> {
         return dev.octri.showcase.github.methods.Repos.reposListReleaseAssetsPages(
             clientConfig,
@@ -4918,20 +5354,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             releaseId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned when
-     * creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
-     * `Content-Type` header. The API may rename filenames containing special characters or leading or trailing periods.
+     * Uploads a binary asset to a specific release in a repository. Use the release-specific
+     * `upload_url` returned when creating the release, provide the asset filename in `name`, and
+     * send the raw file data with a media-type `Content-Type` header. The API may rename filenames
+     * containing special characters or leading or trailing periods.
      *
-     * This endpoint makes use of a Hypermedia relation to determine which URL to access. The endpoint you call to
-     * upload release assets is specific to your release. Use the `upload_url` returned in the response of the Create a
-     * release endpoint to upload a release asset. You need to use an HTTP client which supports SNI to make calls to
-     * this endpoint. Most libraries will set the required `Content-Length` header automatically. Use the required
-     * `Content-Type` header to provide the…
+     * This endpoint makes use of a Hypermedia relation to determine which URL to access. The
+     * endpoint you call to upload release assets is specific to your release. Use the `upload_url`
+     * returned in the response of the Create a release endpoint to upload a release asset. You need
+     * to use an HTTP client which supports SNI to make calls to this endpoint. Most libraries will
+     * set the required `Content-Length` header automatically. Use the required `Content-Type`
+     * header to provide the…
      */
     suspend fun uploadReleaseAsset(
         owner: String,
@@ -4940,7 +5378,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         name: String,
         label: String? = null,
         body: ByteArray? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReleaseAsset {
         return dev.octri.showcase.github.methods.Repos.reposUploadReleaseAsset(
             clientConfig,
@@ -4950,15 +5388,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             name,
             label,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
-     * apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
-     * the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
-     * "disabled" enforcement statuses are not returned.
+     * Returns all active rules that apply to the specified branch. The branch does not need to
+     * exist; rules that would apply to a branch with that name will be returned. All active rules
+     * that apply will be returned, regardless of the level at which they are configured (e.g.
+     * repository or organization). Rules in rulesets with "evaluate" or "disabled" enforcement
+     * statuses are not returned.
      */
     suspend fun getBranchRules(
         owner: String,
@@ -4966,7 +5405,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleDetailed> {
         return dev.octri.showcase.github.methods.Repos.reposGetBranchRules(
             clientConfig,
@@ -4975,15 +5414,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
-     * apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
-     * the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
-     * "disabled" enforcement statuses are not returned.
+     * Returns all active rules that apply to the specified branch. The branch does not need to
+     * exist; rules that would apply to a branch with that name will be returned. All active rules
+     * that apply will be returned, regardless of the level at which they are configured (e.g.
+     * repository or organization). Rules in rulesets with "evaluate" or "disabled" enforcement
+     * statuses are not returned.
      */
     fun getBranchRulesPaginated(
         owner: String,
@@ -4991,7 +5431,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleDetailed> {
         return dev.octri.showcase.github.methods.Repos.reposGetBranchRulesPaginated(
             clientConfig,
@@ -5000,15 +5440,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
-     * apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
-     * the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
-     * "disabled" enforcement statuses are not returned.
+     * Returns all active rules that apply to the specified branch. The branch does not need to
+     * exist; rules that would apply to a branch with that name will be returned. All active rules
+     * that apply will be returned, regardless of the level at which they are configured (e.g.
+     * repository or organization). Rules in rulesets with "evaluate" or "disabled" enforcement
+     * statuses are not returned.
      */
     fun getBranchRulesPages(
         owner: String,
@@ -5016,7 +5457,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         branch: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RepositoryRuleDetailed>, RepositoryRuleDetailed>> {
         return dev.octri.showcase.github.methods.Repos.reposGetBranchRulesPages(
             clientConfig,
@@ -5025,13 +5466,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-     * `targets` to filter by a comma-separated list of rule targets.
+     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at
+     * higher levels and `targets` to filter by a comma-separated list of rule targets.
      *
      * Get all the rulesets for a repository.
      */
@@ -5042,7 +5483,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleset> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesets(
             clientConfig,
@@ -5052,13 +5493,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             includesParents,
             targets,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-     * `targets` to filter by a comma-separated list of rule targets.
+     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at
+     * higher levels and `targets` to filter by a comma-separated list of rule targets.
      *
      * Get all the rulesets for a repository.
      */
@@ -5069,7 +5510,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleset> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetsPaginated(
             clientConfig,
@@ -5079,13 +5520,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             includesParents,
             targets,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-     * `targets` to filter by a comma-separated list of rule targets.
+     * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at
+     * higher levels and `targets` to filter by a comma-separated list of rule targets.
      *
      * Get all the rulesets for a repository.
      */
@@ -5096,7 +5537,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         includesParents: Boolean? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetsPages(
             clientConfig,
@@ -5106,14 +5547,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             includesParents,
             targets,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
-     * `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and which
-     * rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
+     * Creates a ruleset for a repository to apply rules when its specified conditions are met.
+     * Supply a `name` and `enforcement` level, and use `target`, `conditions`, and `rules` to
+     * configure where the ruleset applies and which rules it enforces. You can also configure
+     * actors that can bypass the ruleset with `bypass_actors`.
      *
      * Create a ruleset for a repository.
      */
@@ -5126,7 +5568,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return dev.octri.showcase.github.methods.Repos.reposCreateRepoRuleset(
             clientConfig,
@@ -5138,13 +5580,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-     * repository."
+     * Lists suites of rule evaluations at the repository level. For more information, see "Managing
+     * rulesets for a repository."
      */
     suspend fun getRepoRuleSuites(
         owner: String,
@@ -5156,7 +5598,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuites {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuites(
             clientConfig,
@@ -5169,13 +5611,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-     * repository."
+     * Lists suites of rule evaluations at the repository level. For more information, see "Managing
+     * rulesets for a repository."
      */
     fun getRepoRuleSuitesPaginated(
         owner: String,
@@ -5187,7 +5629,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RuleSuitesItem> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuitesPaginated(
             clientConfig,
@@ -5200,13 +5642,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-     * repository."
+     * Lists suites of rule evaluations at the repository level. For more information, see "Managing
+     * rulesets for a repository."
      */
     fun getRepoRuleSuitesPages(
         owner: String,
@@ -5218,7 +5660,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuitesPages(
             clientConfig,
@@ -5231,20 +5673,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
-     * rulesets for a repository."
+     * Gets information about a suite of rule evaluations from within a repository. For more
+     * information, see "Managing rulesets for a repository."
      */
     suspend fun getRepoRuleSuite(
         owner: String,
         repo: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuite {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuite(
             clientConfig,
@@ -5252,20 +5694,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             ruleSuiteId,
             includeMetadata,
-            options
+            options,
         )
     }
 
     /**
-     * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
-     * is only returned if the user making the API request has write access to the ruleset.
+     * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the
+     * `bypass_actors` property is only returned if the user making the API request has write access
+     * to the ruleset.
      */
     suspend fun getRepoRuleset(
         owner: String,
         repo: String,
         rulesetId: Long,
         includesParents: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleset(
             clientConfig,
@@ -5273,14 +5716,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             rulesetId,
             includesParents,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
-     * including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules before
-     * enforcement; this option is available only with GitHub Enterprise.
+     * Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties
+     * you want to set, including its target, enforcement level, bypass actors, conditions, or
+     * rules. Use `evaluate` to test rules before enforcement; this option is available only with
+     * GitHub Enterprise.
      *
      * Update a ruleset for a repository.
      */
@@ -5294,7 +5738,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: RepositoryRulesetConditions? = null,
         rules: List<RepositoryRule>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return dev.octri.showcase.github.methods.Repos.reposUpdateRepoRuleset(
             clientConfig,
@@ -5307,30 +5751,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors,
             conditions,
             rules,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
-     * with `ruleset_id`. The operation returns no content when the ruleset is deleted.
+     * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and
+     * specify the ruleset with `ruleset_id`. The operation returns no content when the ruleset is
+     * deleted.
      *
      * Delete a ruleset for a repository.
      */
-    suspend fun deleteRepoRuleset(owner: String, repo: String, rulesetId: Long, options: RequestOptions? = null): Unit {
+    suspend fun deleteRepoRuleset(
+        owner: String,
+        repo: String,
+        rulesetId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeleteRepoRuleset(
             clientConfig,
             owner,
             repo,
             rulesetId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-     * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
-     * time.
+     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and
+     * `page` and `per_page` to navigate its history. Each result identifies the version, the actor
+     * who updated it, and the update time.
      *
      * Get the history of a repository ruleset.
      */
@@ -5340,7 +5790,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RulesetVersion> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetHistory(
             clientConfig,
@@ -5349,14 +5799,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             rulesetId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-     * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
-     * time.
+     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and
+     * `page` and `per_page` to navigate its history. Each result identifies the version, the actor
+     * who updated it, and the update time.
      *
      * Get the history of a repository ruleset.
      */
@@ -5366,7 +5816,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RulesetVersion> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetHistoryPaginated(
             clientConfig,
@@ -5375,14 +5825,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             rulesetId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-     * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
-     * time.
+     * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and
+     * `page` and `per_page` to navigate its history. Each result identifies the version, the actor
+     * who updated it, and the update time.
      *
      * Get the history of a repository ruleset.
      */
@@ -5392,7 +5842,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         rulesetId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RulesetVersion>, RulesetVersion>> {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetHistoryPages(
             clientConfig,
@@ -5401,14 +5851,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             rulesetId,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
-     * `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version
-     * details and the ruleset state for that version.
+     * Retrieves a specific historical version of a repository ruleset. Identify the repository and
+     * ruleset with `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`.
+     * The response includes the version details and the ruleset state for that version.
      *
      * Get a version of a repository ruleset.
      */
@@ -5417,7 +5867,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         repo: String,
         rulesetId: Long,
         versionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RulesetVersionWithState {
         return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetVersion(
             clientConfig,
@@ -5425,83 +5875,112 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             rulesetId,
             versionId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a weekly aggregate of the number of additions and deletions pushed to a repository. > \[!NOTE\] > This
-     * endpoint can only be used for repositories with fewer than 10,000 commits. If the repository contains 10,000 or
-     * more commits, a 422 status code will be returned.
+     * Returns a weekly aggregate of the number of additions and deletions pushed to a repository. >
+     * \[!NOTE\] > This endpoint can only be used for repositories with fewer than 10,000 commits.
+     * If the repository contains 10,000 or more commits, a 422 status code will be returned.
      */
     suspend fun getCodeFrequencyStats(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeFrequencyStat> {
-        return dev.octri.showcase.github.methods.Repos.reposGetCodeFrequencyStats(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetCodeFrequencyStats(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day,
-     * starting on `Sunday`.
+     * Returns the last year of commit activity grouped by week. The `days` array is a group of
+     * commits per day, starting on `Sunday`.
      */
     suspend fun getCommitActivityStats(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CommitActivity> {
-        return dev.octri.showcase.github.methods.Repos.reposGetCommitActivityStats(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetCommitActivityStats(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Returns the `total` number of commits authored by the contributor. In addition, the response includes a Weekly
-     * Hash (`weeks` array) with the following information: * `w` - Start of the week, given as a Unix timestamp. * `a` -
-     * Number of additions * `d` - Number of deletions * `c` - Number of commits > \[!NOTE\] > This endpoint will return
-     * `0` values for all addition and deletion counts in repositories with 10,000 or more commits.
+     * Returns the `total` number of commits authored by the contributor. In addition, the response
+     * includes a Weekly Hash (`weeks` array) with the following information: * `w` - Start of the
+     * week, given as a Unix timestamp. * `a` - Number of additions * `d` - Number of deletions *
+     * `c` - Number of commits > \[!NOTE\] > This endpoint will return `0` values for all addition
+     * and deletion counts in repositories with 10,000 or more commits.
      */
     suspend fun getContributorsStats(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ContributorActivity> {
-        return dev.octri.showcase.github.methods.Repos.reposGetContributorsStats(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetContributorsStats(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is everyone combined,
-     * including the `owner` in the last 52 weeks. If you'd like to get the commit counts for non-owners, you can
-     * subtract `owner` from `all`. The array order is oldest week (index 0) to most recent week. The most recent week
-     * is seven days ago at UTC midnight to today at UTC midnight.
+     * Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is
+     * everyone combined, including the `owner` in the last 52 weeks. If you'd like to get the
+     * commit counts for non-owners, you can subtract `owner` from `all`. The array order is oldest
+     * week (index 0) to most recent week. The most recent week is seven days ago at UTC midnight to
+     * today at UTC midnight.
      */
     suspend fun getParticipationStats(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ParticipationStats {
-        return dev.octri.showcase.github.methods.Repos.reposGetParticipationStats(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetParticipationStats(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday - Saturday * `0-23`: Hour
-     * of day * Number of commits For example, `[2, 14, 25]` indicates that there were 25 total commits, during the
-     * 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
+     * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday -
+     * Saturday * `0-23`: Hour of day * Number of commits For example, `[2, 14, 25]` indicates that
+     * there were 25 total commits, during the 2:00pm hour on Tuesdays. All times are based on the
+     * time zone of individual commits.
      */
     suspend fun getPunchCardStats(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CodeFrequencyStat> {
-        return dev.octri.showcase.github.methods.Repos.reposGetPunchCardStats(clientConfig, owner, repo, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetPunchCardStats(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Creates a commit status for a specific commit in a repository. You need push access to the repository, and
-     * `state` must be one of the supported values; each `sha` and `context` pair is limited to 1,000 statuses.
+     * Creates a commit status for a specific commit in a repository. You need push access to the
+     * repository, and `state` must be one of the supported values; each `sha` and `context` pair is
+     * limited to 1,000 statuses.
      *
-     * Users with push access in a repository can create commit statuses for a given SHA. Note: there is a limit of 1000
-     * statuses per `sha` and `context` within a repository. Attempts to create more than 1000 statuses will result in a
-     * validation error.
+     * Users with push access in a repository can create commit statuses for a given SHA. Note:
+     * there is a limit of 1000 statuses per `sha` and `context` within a repository. Attempts to
+     * create more than 1000 statuses will result in a validation error.
      */
     suspend fun createCommitStatus(
         owner: String,
@@ -5511,7 +5990,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         targetUrl: String? = null,
         description: String? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Status {
         return dev.octri.showcase.github.methods.Repos.reposCreateCommitStatus(
             clientConfig,
@@ -5522,32 +6001,41 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             targetUrl,
             description,
             context,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up
+     * to 100 tags per page.
      */
     suspend fun listTags(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Tag> {
-        return dev.octri.showcase.github.methods.Repos.reposListTags(clientConfig, owner, repo, perPage, page, options)
+        return dev.octri.showcase.github.methods.Repos.reposListTags(
+            clientConfig,
+            owner,
+            repo,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up
+     * to 100 tags per page.
      */
     fun listTagsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Tag> {
         return dev.octri.showcase.github.methods.Repos.reposListTagsPaginated(
             clientConfig,
@@ -5555,19 +6043,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+     * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up
+     * to 100 tags per page.
      */
     fun listTagsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Tag>, Tag>> {
         return dev.octri.showcase.github.methods.Repos.reposListTagsPages(
             clientConfig,
@@ -5575,58 +6064,74 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you omit
-     * it, the repository's default branch is used. Follow the redirect or use its `Location` header to make a second
-     * GET request; download links for private repositories expire after five minutes.
+     * Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or
+     * commit; if you omit it, the repository's default branch is used. Follow the redirect or use
+     * its `Location` header to make a second GET request; download links for private repositories
+     * expire after five minutes.
      *
-     * Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the repository’s default
-     * branch (usually `main`) will be used. Please make sure your HTTP framework is configured to follow redirects or
-     * you will need to use the `Location` header to make a second `GET` request. > \[!NOTE\] > For private
-     * repositories, these links are temporary and expire after five minutes.
+     * Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the
+     * repository’s default branch (usually `main`) will be used. Please make sure your HTTP
+     * framework is configured to follow redirects or you will need to use the `Location` header to
+     * make a second `GET` request. > \[!NOTE\] > For private repositories, these links are
+     * temporary and expire after five minutes.
      */
-    suspend fun downloadTarballArchive(owner: String, repo: String, ref: String, options: RequestOptions? = null): Any {
+    suspend fun downloadTarballArchive(
+        owner: String,
+        repo: String,
+        ref: String,
+        options: RequestOptions? = null,
+    ): Any {
         return dev.octri.showcase.github.methods.Repos.reposDownloadTarballArchive(
             clientConfig,
             owner,
             repo,
             ref,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the teams that have access to the specified repository and that are also visible to the authenticated user.
-     * For a public repository, a team is listed only if that team added the public repository explicitly. OAuth app
-     * tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with a
-     * public repository, and `repo` scope to use this endpoint with a private repository.
+     * Lists the teams that have access to the specified repository and that are also visible to the
+     * authenticated user. For a public repository, a team is listed only if that team added the
+     * public repository explicitly. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to use this endpoint with a public repository, and `repo` scope
+     * to use this endpoint with a private repository.
      */
     suspend fun listTeams(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Team> {
-        return dev.octri.showcase.github.methods.Repos.reposListTeams(clientConfig, owner, repo, perPage, page, options)
+        return dev.octri.showcase.github.methods.Repos.reposListTeams(
+            clientConfig,
+            owner,
+            repo,
+            perPage,
+            page,
+            options,
+        )
     }
 
     /**
-     * Lists the teams that have access to the specified repository and that are also visible to the authenticated user.
-     * For a public repository, a team is listed only if that team added the public repository explicitly. OAuth app
-     * tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with a
-     * public repository, and `repo` scope to use this endpoint with a private repository.
+     * Lists the teams that have access to the specified repository and that are also visible to the
+     * authenticated user. For a public repository, a team is listed only if that team added the
+     * public repository explicitly. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to use this endpoint with a public repository, and `repo` scope
+     * to use this endpoint with a private repository.
      */
     fun listTeamsPaginated(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Team> {
         return dev.octri.showcase.github.methods.Repos.reposListTeamsPaginated(
             clientConfig,
@@ -5634,22 +6139,23 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the teams that have access to the specified repository and that are also visible to the authenticated user.
-     * For a public repository, a team is listed only if that team added the public repository explicitly. OAuth app
-     * tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with a
-     * public repository, and `repo` scope to use this endpoint with a private repository.
+     * Lists the teams that have access to the specified repository and that are also visible to the
+     * authenticated user. For a public repository, a team is listed only if that team added the
+     * public repository explicitly. OAuth app tokens and personal access tokens (classic) need the
+     * `public_repo` or `repo` scope to use this endpoint with a public repository, and `repo` scope
+     * to use this endpoint with a private repository.
      */
     fun listTeamsPages(
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Team>, Team>> {
         return dev.octri.showcase.github.methods.Repos.reposListTeamsPages(
             clientConfig,
@@ -5657,19 +6163,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate
+     * the results.
      */
     suspend fun getAllTopics(
         owner: String,
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Topic {
         return dev.octri.showcase.github.methods.Repos.reposGetAllTopics(
             clientConfig,
@@ -5677,19 +6184,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate
+     * the results.
      */
     fun getAllTopicsPaginated(
         owner: String,
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<String> {
         return dev.octri.showcase.github.methods.Repos.reposGetAllTopicsPaginated(
             clientConfig,
@@ -5697,19 +6205,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+     * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate
+     * the results.
      */
     fun getAllTopicsPages(
         owner: String,
         repo: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Topic, String>> {
         return dev.octri.showcase.github.methods.Repos.reposGetAllTopicsPages(
             clientConfig,
@@ -5717,71 +6226,106 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
-     * array to clear all topics, and note that topic names are saved as lowercase.
+     * Replaces all topics associated with a repository. Supply `names` with the complete topic
+     * list; send an empty array to clear all topics, and note that topic names are saved as
+     * lowercase.
      */
     suspend fun replaceAllTopics(
         owner: String,
         repo: String,
         names: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Topic {
-        return dev.octri.showcase.github.methods.Repos.reposReplaceAllTopics(clientConfig, owner, repo, names, options)
+        return dev.octri.showcase.github.methods.Repos.reposReplaceAllTopics(
+            clientConfig,
+            owner,
+            repo,
+            names,
+            options,
+        )
     }
 
     /**
-     * Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-     * midnight of the beginning of the day or week. Week begins on Monday.
+     * Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps
+     * are aligned to UTC midnight of the beginning of the day or week. Week begins on Monday.
      */
     suspend fun getClones(
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CloneTraffic {
-        return dev.octri.showcase.github.methods.Repos.reposGetClones(clientConfig, owner, repo, per, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetClones(
+            clientConfig,
+            owner,
+            repo,
+            per,
+            options,
+        )
+    }
+
+    /** Get the top 10 popular contents over the last 14 days. */
+    suspend fun getTopPaths(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): List<ContentTraffic> {
+        return dev.octri.showcase.github.methods.Repos.reposGetTopPaths(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Get the top 10 popular contents over the last 14 days.
-     */
-    suspend fun getTopPaths(owner: String, repo: String, options: RequestOptions? = null): List<ContentTraffic> {
-        return dev.octri.showcase.github.methods.Repos.reposGetTopPaths(clientConfig, owner, repo, options)
-    }
-
-    /**
-     * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
-     * sources drive visits to the repository.
+     * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this
+     * endpoint to review which sources drive visits to the repository.
      *
      * Get the top 10 referrers over the last 14 days.
      */
-    suspend fun getTopReferrers(owner: String, repo: String, options: RequestOptions? = null): List<ReferrerTraffic> {
-        return dev.octri.showcase.github.methods.Repos.reposGetTopReferrers(clientConfig, owner, repo, options)
+    suspend fun getTopReferrers(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): List<ReferrerTraffic> {
+        return dev.octri.showcase.github.methods.Repos.reposGetTopReferrers(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-     * midnight of the beginning of the day or week. Week begins on Monday.
+     * Get the total number of views and breakdown per day or week for the last 14 days. Timestamps
+     * are aligned to UTC midnight of the beginning of the day or week. Week begins on Monday.
      */
     suspend fun getViews(
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ViewTraffic {
-        return dev.octri.showcase.github.methods.Repos.reposGetViews(clientConfig, owner, repo, per, options)
+        return dev.octri.showcase.github.methods.Repos.reposGetViews(
+            clientConfig,
+            owner,
+            repo,
+            per,
+            options,
+        )
     }
 
     /**
-     * A transfer request will need to be accepted by the new owner when transferring a personal repository to another
-     * user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more
-     * details on the requirements to transfer personal and organization-owned repositories, see about repository
-     * transfers.
+     * A transfer request will need to be accepted by the new owner when transferring a personal
+     * repository to another user. The response will contain the original `owner`, and the transfer
+     * will continue asynchronously. For more details on the requirements to transfer personal and
+     * organization-owned repositories, see about repository transfers.
      */
     suspend fun transfer(
         owner: String,
@@ -5789,7 +6333,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         newOwner: String,
         newName: String? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MinimalRepository {
         return dev.octri.showcase.github.methods.Repos.reposTransfer(
             clientConfig,
@@ -5798,71 +6342,99 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             newOwner,
             newName,
             teamIds,
-            options
+            options,
         )
     }
 
     /**
-     * Shows whether dependency alerts are enabled or disabled for a repository. The authenticated user must have admin
-     * read access to the repository. For more information, see "About security alerts for vulnerable dependencies".
+     * Shows whether dependency alerts are enabled or disabled for a repository. The authenticated
+     * user must have admin read access to the repository. For more information, see "About security
+     * alerts for vulnerable dependencies".
      */
-    suspend fun checkVulnerabilityAlerts(owner: String, repo: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.github.methods.Repos.reposCheckVulnerabilityAlerts(clientConfig, owner, repo, options)
+    suspend fun checkVulnerabilityAlerts(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.github.methods.Repos.reposCheckVulnerabilityAlerts(
+            clientConfig,
+            owner,
+            repo,
+            options,
+        )
     }
 
     /**
-     * Enables dependency alerts and the dependency graph for a repository. The authenticated user must have admin
-     * access to the repository. For more information, see "About security alerts for vulnerable dependencies".
+     * Enables dependency alerts and the dependency graph for a repository. The authenticated user
+     * must have admin access to the repository. For more information, see "About security alerts
+     * for vulnerable dependencies".
      */
-    suspend fun enableVulnerabilityAlerts(owner: String, repo: String, options: RequestOptions? = null): Unit {
+    suspend fun enableVulnerabilityAlerts(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposEnableVulnerabilityAlerts(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Disables dependency alerts and the dependency graph for a repository. The authenticated user must have admin
-     * access to the repository. For more information, see "About security alerts for vulnerable dependencies".
+     * Disables dependency alerts and the dependency graph for a repository. The authenticated user
+     * must have admin access to the repository. For more information, see "About security alerts
+     * for vulnerable dependencies".
      */
-    suspend fun disableVulnerabilityAlerts(owner: String, repo: String, options: RequestOptions? = null): Unit {
+    suspend fun disableVulnerabilityAlerts(
+        owner: String,
+        repo: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDisableVulnerabilityAlerts(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
     /**
-     * Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a branch, tag, or commit;
-     * if omitted, the repository’s default branch is used. Follow the redirect or use its `Location` header to make a
-     * second GET request; download links for private repositories expire after five minutes.
+     * Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a
+     * branch, tag, or commit; if omitted, the repository’s default branch is used. Follow the
+     * redirect or use its `Location` header to make a second GET request; download links for
+     * private repositories expire after five minutes.
      *
-     * Gets a redirect URL to download a zip archive for a repository. If you omit `:ref`, the repository’s default
-     * branch (usually `main`) will be used. Please make sure your HTTP framework is configured to follow redirects or
-     * you will need to use the `Location` header to make a second `GET` request. > \[!NOTE\] > For private
-     * repositories, these links are temporary and expire after five minutes. If the repository is empty, you will
-     * receive a 404 when you follow the redirect.
+     * Gets a redirect URL to download a zip archive for a repository. If you omit `:ref`, the
+     * repository’s default branch (usually `main`) will be used. Please make sure your HTTP
+     * framework is configured to follow redirects or you will need to use the `Location` header to
+     * make a second `GET` request. > \[!NOTE\] > For private repositories, these links are
+     * temporary and expire after five minutes. If the repository is empty, you will receive a 404
+     * when you follow the redirect.
      */
-    suspend fun downloadZipballArchive(owner: String, repo: String, ref: String, options: RequestOptions? = null): Any {
+    suspend fun downloadZipballArchive(
+        owner: String,
+        repo: String,
+        ref: String,
+        options: RequestOptions? = null,
+    ): Any {
         return dev.octri.showcase.github.methods.Repos.reposDownloadZipballArchive(
             clientConfig,
             owner,
             repo,
             ref,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new repository using a repository template. Use the `template_owner` and `template_repo` route
-     * parameters to specify the repository to use as the template. If the repository is not public, the authenticated
-     * user must own or be a member of an organization that owns the repository. To check if a repository is available
-     * to use as a template, get the repository's information using the Get a repository endpoint and check that the
-     * `is_template` key is `true`. OAuth app…
+     * Creates a new repository using a repository template. Use the `template_owner` and
+     * `template_repo` route parameters to specify the repository to use as the template. If the
+     * repository is not public, the authenticated user must own or be a member of an organization
+     * that owns the repository. To check if a repository is available to use as a template, get the
+     * repository's information using the Get a repository endpoint and check that the `is_template`
+     * key is `true`. OAuth app…
      */
     suspend fun createUsingTemplate(
         templateOwner: String,
@@ -5872,7 +6444,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         includeAllBranches: Boolean? = null,
         private: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposCreateUsingTemplate(
             clientConfig,
@@ -5883,44 +6455,62 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             description,
             includeAllBranches,
             private,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-     * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-     * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+     * Lists all public repositories in the order that they were created. Note: - For GitHub
+     * Enterprise Server, this endpoint will only list repositories available to all users on the
+     * enterprise. - Pagination is powered exclusively by the `since` parameter. Use the Link header
+     * to get the URL for the next page of repositories.
      */
-    suspend fun listPublic(since: Long? = null, options: RequestOptions? = null): List<MinimalRepository> {
+    suspend fun listPublic(
+        since: Long? = null,
+        options: RequestOptions? = null,
+    ): List<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListPublic(clientConfig, since, options)
     }
 
     /**
-     * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-     * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-     * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+     * Lists all public repositories in the order that they were created. Note: - For GitHub
+     * Enterprise Server, this endpoint will only list repositories available to all users on the
+     * enterprise. - Pagination is powered exclusively by the `since` parameter. Use the Link header
+     * to get the URL for the next page of repositories.
      */
-    fun listPublicPaginated(since: Long? = null, options: RequestOptions? = null): Flow<MinimalRepository> {
-        return dev.octri.showcase.github.methods.Repos.reposListPublicPaginated(clientConfig, since, options)
+    fun listPublicPaginated(
+        since: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<MinimalRepository> {
+        return dev.octri.showcase.github.methods.Repos.reposListPublicPaginated(
+            clientConfig,
+            since,
+            options,
+        )
     }
 
     /**
-     * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-     * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-     * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+     * Lists all public repositories in the order that they were created. Note: - For GitHub
+     * Enterprise Server, this endpoint will only list repositories available to all users on the
+     * enterprise. - Pagination is powered exclusively by the `since` parameter. Use the Link header
+     * to get the URL for the next page of repositories.
      */
     fun listPublicPages(
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> {
-        return dev.octri.showcase.github.methods.Repos.reposListPublicPages(clientConfig, since, options)
+        return dev.octri.showcase.github.methods.Repos.reposListPublicPages(
+            clientConfig,
+            since,
+            options,
+        )
     }
 
     /**
-     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
-     * access. The authenticated user has explicit permission to access repositories they own, repositories where they
-     * are a collaborator, and repositories that they can access through an organization membership.
+     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access. The authenticated user has explicit permission to access repositories
+     * they own, repositories where they are a collaborator, and repositories that they can access
+     * through an organization membership.
      */
     suspend fun listForAuthenticatedUser(
         visibility: ReposListForAuthenticatedUserVisibility? = null,
@@ -5932,7 +6522,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         since: OffsetDateTime? = null,
         before: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Repository> {
         return dev.octri.showcase.github.methods.Repos.reposListForAuthenticatedUser(
             clientConfig,
@@ -5945,14 +6535,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             since,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
-     * access. The authenticated user has explicit permission to access repositories they own, repositories where they
-     * are a collaborator, and repositories that they can access through an organization membership.
+     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access. The authenticated user has explicit permission to access repositories
+     * they own, repositories where they are a collaborator, and repositories that they can access
+     * through an organization membership.
      */
     fun listForAuthenticatedUserPaginated(
         visibility: ReposListForAuthenticatedUserVisibility? = null,
@@ -5964,7 +6555,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         since: OffsetDateTime? = null,
         before: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Repository> {
         return dev.octri.showcase.github.methods.Repos.reposListForAuthenticatedUserPaginated(
             clientConfig,
@@ -5977,14 +6568,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             since,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
-     * access. The authenticated user has explicit permission to access repositories they own, repositories where they
-     * are a collaborator, and repositories that they can access through an organization membership.
+     * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access. The authenticated user has explicit permission to access repositories
+     * they own, repositories where they are a collaborator, and repositories that they can access
+     * through an organization membership.
      */
     fun listForAuthenticatedUserPages(
         visibility: ReposListForAuthenticatedUserVisibility? = null,
@@ -5996,7 +6588,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         since: OffsetDateTime? = null,
         before: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Repository>, Repository>> {
         return dev.octri.showcase.github.methods.Repos.reposListForAuthenticatedUserPages(
             clientConfig,
@@ -6009,13 +6601,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page,
             since,
             before,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new repository for the authenticated user. OAuth app tokens and personal access tokens (classic) need
-     * the `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a private repository.
+     * Creates a new repository for the authenticated user. OAuth app tokens and personal access
+     * tokens (classic) need the `public_repo` or `repo` scope to create a public repository, and
+     * `repo` scope to create a private repository.
      */
     suspend fun createForAuthenticatedUser(
         name: String,
@@ -6036,12 +6629,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         allowAutoMerge: Boolean? = null,
         deleteBranchOnMerge: Boolean? = null,
         squashMergeCommitTitle: ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum? = null,
-        squashMergeCommitMessage: ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum? = null,
+        squashMergeCommitMessage: ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum? =
+            null,
         mergeCommitTitle: ReposCreateForAuthenticatedUserMergeCommitTitleEnum? = null,
         mergeCommitMessage: ReposCreateForAuthenticatedUserMergeCommitMessageEnum? = null,
         hasDownloads: Boolean? = null,
         isTemplate: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FullRepository {
         return dev.octri.showcase.github.methods.Repos.reposCreateForAuthenticatedUser(
             clientConfig,
@@ -6068,85 +6662,98 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             mergeCommitMessage,
             hasDownloads,
             isTemplate,
-            options
+            options,
         )
     }
 
     /**
-     * When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+     * When authenticating as a user, this endpoint will list all currently open repository
+     * invitations for that user.
      */
     suspend fun listInvitationsForAuthenticatedUser(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryInvitation> {
         return dev.octri.showcase.github.methods.Repos.reposListInvitationsForAuthenticatedUser(
             clientConfig,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+     * When authenticating as a user, this endpoint will list all currently open repository
+     * invitations for that user.
      */
     fun listInvitationsForAuthenticatedUserPaginated(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryInvitation> {
-        return dev.octri.showcase.github.methods.Repos.reposListInvitationsForAuthenticatedUserPaginated(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposListInvitationsForAuthenticatedUserPaginated(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+     * When authenticating as a user, this endpoint will list all currently open repository
+     * invitations for that user.
      */
     fun listInvitationsForAuthenticatedUserPages(
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<RepositoryInvitation>, RepositoryInvitation>> {
-        return dev.octri.showcase.github.methods.Repos.reposListInvitationsForAuthenticatedUserPages(
-            clientConfig,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Repos
+            .reposListInvitationsForAuthenticatedUserPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-     * accept. A 204 response confirms acceptance without returning a response body.
+     * Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify
+     * the invitation to accept. A 204 response confirms acceptance without returning a response
+     * body.
      */
-    suspend fun acceptInvitationForAuthenticatedUser(invitationId: Long, options: RequestOptions? = null): Unit {
+    suspend fun acceptInvitationForAuthenticatedUser(
+        invitationId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposAcceptInvitationForAuthenticatedUser(
             clientConfig,
             invitationId,
-            options
+            options,
         )
     }
 
     /**
-     * Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-     * decline. A 204 response confirms the invitation was declined without returning a response body.
+     * Declines a repository invitation for the authenticated user. Use `invitation_id` to identify
+     * the invitation to decline. A 204 response confirms the invitation was declined without
+     * returning a response body.
      */
-    suspend fun declineInvitationForAuthenticatedUser(invitationId: Long, options: RequestOptions? = null): Unit {
+    suspend fun declineInvitationForAuthenticatedUser(
+        invitationId: Long,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.github.methods.Repos.reposDeclineInvitationForAuthenticatedUser(
             clientConfig,
             invitationId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
-     * `direction`; use `page` and `per_page` to paginate the results.
+     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort
+     * by `sort` and `direction`; use `page` and `per_page` to paginate the results.
      *
      * Lists public repositories for the specified user.
      */
@@ -6157,7 +6764,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForUserDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForUser(
             clientConfig,
@@ -6167,13 +6774,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
-     * `direction`; use `page` and `per_page` to paginate the results.
+     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort
+     * by `sort` and `direction`; use `page` and `per_page` to paginate the results.
      *
      * Lists public repositories for the specified user.
      */
@@ -6184,7 +6791,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForUserDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> {
         return dev.octri.showcase.github.methods.Repos.reposListForUserPaginated(
             clientConfig,
@@ -6194,13 +6801,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
-     * `direction`; use `page` and `per_page` to paginate the results.
+     * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort
+     * by `sort` and `direction`; use `page` and `per_page` to paginate the results.
      *
      * Lists public repositories for the specified user.
      */
@@ -6211,7 +6818,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
         direction: ReposListForUserDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> {
         return dev.octri.showcase.github.methods.Repos.reposListForUserPages(
             clientConfig,
@@ -6221,20 +6828,26 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ReposNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ReposNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists repositories for the specified organization. > !NOTE] > In order to see the `security_and_analysis`
-         * block for a repository you must have admin permissions for the repository or be an owner or security manager
-         * for the organization that owns the repository. For more information, see "\[Managing security managers in
-         * your organization."
+         * Lists repositories for the specified organization. > !NOTE] > In order to see the
+         * `security_and_analysis` block for a repository you must have admin permissions for the
+         * repository or be an owner or security manager for the organization that owns the
+         * repository. For more information, see "\[Managing security managers in your
+         * organization."
          */
         suspend fun listForOrg(
             org: String,
@@ -6243,7 +6856,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction: ReposListForOrgDirection? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<MinimalRepository>> {
             return dev.octri.showcase.github.methods.Repos.reposListForOrgWithRawResponse(
                 clientConfig,
@@ -6253,14 +6866,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 direction,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new repository in the specified organization. The authenticated user must be a member of the
-         * organization. OAuth app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to
-         * create a public repository, and `repo` scope to create a private repository.
+         * Creates a new repository in the specified organization. The authenticated user must be a
+         * member of the organization. OAuth app tokens and personal access tokens (classic) need
+         * the `public_repo` or `repo` scope to create a public repository, and `repo` scope to
+         * create a private repository.
          */
         suspend fun createInOrg(
             org: String,
@@ -6289,7 +6903,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             mergeCommitTitle: ReposCreateInOrgMergeCommitTitleEnum? = null,
             mergeCommitMessage: ReposCreateInOrgMergeCommitMessageEnum? = null,
             customProperties: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FullRepository> {
             return dev.octri.showcase.github.methods.Repos.reposCreateInOrgWithRawResponse(
                 clientConfig,
@@ -6319,19 +6933,17 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 mergeCommitTitle,
                 mergeCommitMessage,
                 customProperties,
-                options
+                options,
             )
         }
 
-        /**
-         * Get all the repository rulesets for an organization.
-         */
+        /** Get all the repository rulesets for an organization. */
         suspend fun getOrgRulesets(
             org: String,
             perPage: Long? = null,
             page: Long? = null,
             targets: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RepositoryRuleset>> {
             return dev.octri.showcase.github.methods.Repos.reposGetOrgRulesetsWithRawResponse(
                 clientConfig,
@@ -6339,14 +6951,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 perPage,
                 page,
                 targets,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
-         * configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing
-         * them; this enforcement level is available only with GitHub Enterprise.
+         * Creates a repository ruleset for an organization. Set the required `name` and
+         * `enforcement`, and optionally configure the target, bypass actors, conditions, and rules.
+         * Use `evaluate` to test rules before enforcing them; this enforcement level is available
+         * only with GitHub Enterprise.
          *
          * Create a repository ruleset for an organization.
          */
@@ -6358,7 +6971,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors: List<RepositoryRulesetBypassActor>? = null,
             conditions: OrgRulesetConditions? = null,
             rules: List<OrgRules>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposCreateOrgRulesetWithRawResponse(
                 clientConfig,
@@ -6369,13 +6982,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 bypassActors,
                 conditions,
                 rules,
-                options
+                options,
             )
         }
 
         /**
-         * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-         * repositories in your organization."
+         * Lists suites of rule evaluations at the organization level. For more information, see
+         * "Managing rulesets for repositories in your organization."
          */
         suspend fun getOrgRuleSuites(
             org: String,
@@ -6387,7 +7000,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RuleSuites> {
             return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuitesWithRawResponse(
                 clientConfig,
@@ -6400,50 +7013,52 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 evaluateStatus,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets information about a suite of rule evaluations from within an organization. For more information, see
-         * "Managing rulesets for repositories in your organization."
+         * Gets information about a suite of rule evaluations from within an organization. For more
+         * information, see "Managing rulesets for repositories in your organization."
          */
         suspend fun getOrgRuleSuite(
             org: String,
             ruleSuiteId: Long,
             includeMetadata: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RuleSuite> {
             return dev.octri.showcase.github.methods.Repos.reposGetOrgRuleSuiteWithRawResponse(
                 clientConfig,
                 org,
                 ruleSuiteId,
                 includeMetadata,
-                options
+                options,
             )
         }
 
         /**
-         * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
-         * `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
+         * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive
+         * information, the `bypass_actors` property is only returned if the user making the API
+         * request has write access to the ruleset.
          */
         suspend fun getOrgRuleset(
             org: String,
             rulesetId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposGetOrgRulesetWithRawResponse(
                 clientConfig,
                 org,
                 rulesetId,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including
-         * `target` and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and
-         * matching behavior. A 200 response returns the updated ruleset.
+         * Replaces an organization repository ruleset. Supply the ruleset properties you want to
+         * change, including `target` and `enforcement` where applicable; `bypass_actors`,
+         * `conditions`, and `rules` configure access and matching behavior. A 200 response returns
+         * the updated ruleset.
          *
          * Update a ruleset for an organization.
          */
@@ -6456,7 +7071,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors: List<RepositoryRulesetBypassActor>? = null,
             conditions: OrgRulesetConditions? = null,
             rules: List<OrgRules>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateOrgRulesetWithRawResponse(
                 clientConfig,
@@ -6468,34 +7083,49 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 bypassActors,
                 conditions,
                 rules,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
-         * organization ruleset to remove. A 204 response confirms deletion and has no response body.
+         * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to
+         * identify the organization ruleset to remove. A 204 response confirms deletion and has no
+         * response body.
          *
          * Delete a ruleset for an organization.
          */
-        suspend fun deleteOrgRuleset(org: String, rulesetId: Long, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deleteOrgRuleset(
+            org: String,
+            rulesetId: Long,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteOrgRulesetWithRawResponse(
                 clientConfig,
                 org,
                 rulesetId,
-                options
+                options,
             )
         }
 
         /**
-         * The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
-         * repository was forked from, `source` is the ultimate source for the network. > !NOTE] > - In order to see the
-         * `security_and_analysis` block for a repository you must have admin permissions for the repository or be an
-         * owner or security manager for the organization that owns the repository. For more information, see
-         * "\[Managing security managers in your organization." >…
+         * The `parent` and `source` objects are present when the repository is a fork. `parent` is
+         * the repository this repository was forked from, `source` is the ultimate source for the
+         * network. > !NOTE] > - In order to see the `security_and_analysis` block for a repository
+         * you must have admin permissions for the repository or be an owner or security manager for
+         * the organization that owns the repository. For more information, see "\[Managing security
+         * managers in your organization." >…
          */
-        suspend fun get(owner: String, repo: String, options: RequestOptions? = null): SdkResponse<FullRepository> {
-            return dev.octri.showcase.github.methods.Repos.reposGetWithRawResponse(clientConfig, owner, repo, options)
+        suspend fun get(
+            owner: String,
+            repo: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<FullRepository> {
+            return dev.octri.showcase.github.methods.Repos.reposGetWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                options,
+            )
         }
 
         /**
@@ -6509,7 +7139,9 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             homepage: String? = null,
             private: Boolean? = null,
             visibility: ReposUpdateVisibilityEnum? = null,
-            securityAndAnalysis: dev.octri.showcase.github.methods.Repos.ReposUpdateSecurityAndAnalysis? = null,
+            securityAndAnalysis:
+                dev.octri.showcase.github.methods.Repos.ReposUpdateSecurityAndAnalysis? =
+                null,
             hasIssues: Boolean? = null,
             hasProjects: Boolean? = null,
             hasWiki: Boolean? = null,
@@ -6531,7 +7163,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             archived: Boolean? = null,
             allowForking: Boolean? = null,
             webCommitSignoffRequired: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FullRepository> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateWithRawResponse(
                 clientConfig,
@@ -6564,28 +7196,34 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 archived,
                 allowForking,
                 webCommitSignoffRequired,
-                options
+                options,
             )
         }
 
         /**
-         * Deleting a repository requires admin access. If an organization owner has configured the organization to
-         * prevent members from deleting organization-owned repositories, you will get a `403 Forbidden` response. OAuth
-         * app tokens and personal access tokens (classic) need the `delete_repo` scope to use this endpoint.
+         * Deleting a repository requires admin access. If an organization owner has configured the
+         * organization to prevent members from deleting organization-owned repositories, you will
+         * get a `403 Forbidden` response. OAuth app tokens and personal access tokens (classic)
+         * need the `delete_repo` scope to use this endpoint.
          */
-        suspend fun delete(owner: String, repo: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun delete(
+            owner: String,
+            repo: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Lists a detailed history of changes to a repository, such as pushes, merges, force pushes, and branch
-         * changes, and associates these changes with commits and users. For more information about viewing repository
-         * activity, see "Viewing activity and data for your repository."
+         * Lists a detailed history of changes to a repository, such as pushes, merges, force
+         * pushes, and branch changes, and associates these changes with commits and users. For more
+         * information about viewing repository activity, see "Viewing activity and data for your
+         * repository."
          */
         suspend fun listActivities(
             owner: String,
@@ -6598,7 +7236,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             actor: String? = null,
             timePeriod: ReposListActivitiesTimePeriod? = null,
             activityType: ReposListActivitiesActivityType? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Activity>> {
             return dev.octri.showcase.github.methods.Repos.reposListActivitiesWithRawResponse(
                 clientConfig,
@@ -6612,37 +7250,39 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 actor,
                 timePeriod,
                 activityType,
-                options
+                options,
             )
         }
 
         /**
-         * Store an artifact attestation and associate it with a repository. The authenticated user must have write
-         * permission to the repository and, if using a fine-grained access token, the `attestations:write` permission
-         * is required. Artifact attestations are meant to be created using the attest action. For more information, see
-         * our guide on using artifact attestations to establish a build's provenance.
+         * Store an artifact attestation and associate it with a repository. The authenticated user
+         * must have write permission to the repository and, if using a fine-grained access token,
+         * the `attestations:write` permission is required. Artifact attestations are meant to be
+         * created using the attest action. For more information, see our guide on using artifact
+         * attestations to establish a build's provenance.
          */
         suspend fun createAttestation(
             owner: String,
             repo: String,
             bundle: dev.octri.showcase.github.methods.Repos.ReposCreateAttestationBundle,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposCreateAttestationResponse> {
             return dev.octri.showcase.github.methods.Repos.reposCreateAttestationWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 bundle,
-                options
+                options,
             )
         }
 
         /**
-         * List a collection of artifact attestations with a given subject digest that are associated with a repository.
-         * The authenticated user making the request must have read access to the repository. In addition, when using a
-         * fine-grained access token the `attestations:read` permission is required. **Please note:** in order to offer
-         * meaningful security benefits, an attestation's signature and timestamps **must** be cryptographically
-         * verified, and the identity of the attestation…
+         * List a collection of artifact attestations with a given subject digest that are
+         * associated with a repository. The authenticated user making the request must have read
+         * access to the repository. In addition, when using a fine-grained access token the
+         * `attestations:read` permission is required. **Please note:** in order to offer meaningful
+         * security benefits, an attestation's signature and timestamps **must** be
+         * cryptographically verified, and the identity of the attestation…
          */
         suspend fun listAttestations(
             owner: String,
@@ -6652,7 +7292,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             before: String? = null,
             after: String? = null,
             predicateType: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposListAttestationsResponse> {
             return dev.octri.showcase.github.methods.Repos.reposListAttestationsWithRawResponse(
                 clientConfig,
@@ -6663,37 +7303,35 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 before,
                 after,
                 predicateType,
-                options
+                options,
             )
         }
 
         /**
-         * Gets all autolinks that are configured for a repository. Information about autolinks are only available to
-         * repository administrators.
+         * Gets all autolinks that are configured for a repository. Information about autolinks are
+         * only available to repository administrators.
          */
         suspend fun listAutolinks(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Autolink>> {
             return dev.octri.showcase.github.methods.Repos.reposListAutolinksWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
-        /**
-         * Users with admin access to the repository can create an autolink.
-         */
+        /** Users with admin access to the repository can create an autolink. */
         suspend fun createAutolink(
             owner: String,
             repo: String,
             keyPrefix: String,
             urlTemplate: String,
             isAlphanumeric: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Autolink> {
             return dev.octri.showcase.github.methods.Repos.reposCreateAutolinkWithRawResponse(
                 clientConfig,
@@ -6702,104 +7340,109 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 keyPrefix,
                 urlTemplate,
                 isAlphanumeric,
-                options
+                options,
             )
         }
 
         /**
-         * This returns a single autolink reference by ID that was configured for the given repository. Information
-         * about autolinks are only available to repository administrators.
+         * This returns a single autolink reference by ID that was configured for the given
+         * repository. Information about autolinks are only available to repository administrators.
          */
         suspend fun getAutolink(
             owner: String,
             repo: String,
             autolinkId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Autolink> {
             return dev.octri.showcase.github.methods.Repos.reposGetAutolinkWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 autolinkId,
-                options
+                options,
             )
         }
 
         /**
-         * This deletes a single autolink reference by ID that was configured for the given repository. Information
-         * about autolinks are only available to repository administrators.
+         * This deletes a single autolink reference by ID that was configured for the given
+         * repository. Information about autolinks are only available to repository administrators.
          */
         suspend fun deleteAutolink(
             owner: String,
             repo: String,
             autolinkId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteAutolinkWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 autolinkId,
-                options
+                options,
             )
         }
 
         /**
-         * Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
-         * user must have admin read access to the repository. For more information, see "Configuring Dependabot
-         * security updates".
+         * Shows whether Dependabot security updates are enabled, disabled or paused for a
+         * repository. The authenticated user must have admin read access to the repository. For
+         * more information, see "Configuring Dependabot security updates".
          */
         suspend fun checkAutomatedSecurityFixes(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CheckAutomatedSecurityFixes> {
-            return dev.octri.showcase.github.methods.Repos.reposCheckAutomatedSecurityFixesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCheckAutomatedSecurityFixesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
-         * repository. For more information, see "Configuring Dependabot security updates".
+         * Enables Dependabot security updates for a repository. The authenticated user must have
+         * admin access to the repository. For more information, see "Configuring Dependabot
+         * security updates".
          */
         suspend fun enableAutomatedSecurityFixes(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposEnableAutomatedSecurityFixesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposEnableAutomatedSecurityFixesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
-         * repository. For more information, see "Configuring Dependabot security updates".
+         * Disables Dependabot security updates for a repository. The authenticated user must have
+         * admin access to the repository. For more information, see "Configuring Dependabot
+         * security updates".
          */
         suspend fun disableAutomatedSecurityFixes(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDisableAutomatedSecurityFixesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDisableAutomatedSecurityFixesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Lists branches in a repository, including each branch's commit and protection status. Use `protected` to
-         * filter for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page`
-         * to paginate the results.
+         * Lists branches in a repository, including each branch's commit and protection status. Use
+         * `protected` to filter for protected or unprotected branches, or omit it to include all
+         * branches; use `page` and `per_page` to paginate the results.
          */
         suspend fun listBranches(
             owner: String,
@@ -6807,7 +7450,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             protected: Boolean? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ShortBranch>> {
             return dev.octri.showcase.github.methods.Repos.reposListBranchesWithRawResponse(
                 clientConfig,
@@ -6816,64 +7459,69 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 protected,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its
-         * name cannot contain wildcard characters.
+         * Retrieves a branch and its protection details from a repository. Use `branch` to identify
+         * the branch; its name cannot contain wildcard characters.
          */
         suspend fun getBranch(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BranchWithProtection> {
             return dev.octri.showcase.github.methods.Repos.reposGetBranchWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 branch,
-                options
+                options,
             )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun getBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BranchProtection> {
             return dev.octri.showcase.github.methods.Repos.reposGetBranchProtectionWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 branch,
-                options
+                options,
             )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Protecting a
-         * branch requires admin or owner permissions to the repository. > \[!NOTE\] > Passing new arrays of `users` and
-         * `teams` replaces their previous values. >…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Protecting a branch requires admin or owner
+         * permissions to the repository. > \[!NOTE\] > Passing new arrays of `users` and `teams`
+         * replaces their previous values. >…
          */
         suspend fun updateBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            requiredStatusChecks: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredStatusChecks?,
+            requiredStatusChecks:
+                dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredStatusChecks?,
             enforceAdmins: Boolean?,
-            requiredPullRequestReviews: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredPullRequestReviews?,
-            restrictions: dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRestrictions?,
+            requiredPullRequestReviews:
+                dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRequiredPullRequestReviews?,
+            restrictions:
+                dev.octri.showcase.github.methods.Repos.ReposUpdateBranchProtectionRestrictions?,
             requiredLinearHistory: Boolean? = null,
             allowForcePushes: Boolean? = null,
             allowDeletions: Boolean? = null,
@@ -6881,278 +7529,303 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             requiredConversationResolution: Boolean? = null,
             lockBranch: Boolean? = null,
             allowForkSyncing: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranch> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdateBranchProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                requiredStatusChecks,
-                enforceAdmins,
-                requiredPullRequestReviews,
-                restrictions,
-                requiredLinearHistory,
-                allowForcePushes,
-                allowDeletions,
-                blockCreations,
-                requiredConversationResolution,
-                lockBranch,
-                allowForkSyncing,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdateBranchProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    requiredStatusChecks,
+                    enforceAdmins,
+                    requiredPullRequestReviews,
+                    restrictions,
+                    requiredLinearHistory,
+                    allowForcePushes,
+                    allowDeletions,
+                    blockCreations,
+                    requiredConversationResolution,
+                    lockBranch,
+                    allowForkSyncing,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun deleteBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeleteBranchProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeleteBranchProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun getAdminBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchAdminEnforced> {
-            return dev.octri.showcase.github.methods.Repos.reposGetAdminBranchProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetAdminBranchProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Adding admin
-         * enforcement requires admin or owner permissions to the repository and branch protection to be enabled.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Adding admin enforcement requires admin or
+         * owner permissions to the repository and branch protection to be enabled.
          */
         suspend fun setAdminBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchAdminEnforced> {
-            return dev.octri.showcase.github.methods.Repos.reposSetAdminBranchProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposSetAdminBranchProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Removing
-         * admin enforcement requires admin or owner permissions to the repository and branch protection to be enabled.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Removing admin enforcement requires admin or
+         * owner permissions to the repository and branch protection to be enabled.
          */
         suspend fun deleteAdminBranchProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeleteAdminBranchProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeleteAdminBranchProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun getPullRequestReviewProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchPullRequestReview> {
-            return dev.octri.showcase.github.methods.Repos.reposGetPullRequestReviewProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetPullRequestReviewProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Updating
-         * pull request review enforcement requires admin or owner permissions to the repository and branch protection
-         * to be enabled. > \[!NOTE\] > Passing new arrays of…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Updating pull request review enforcement
+         * requires admin or owner permissions to the repository and branch protection to be
+         * enabled. > \[!NOTE\] > Passing new arrays of…
          */
         suspend fun updatePullRequestReviewProtection(
             owner: String,
             repo: String,
             branch: String,
-            dismissalRestrictions: dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
+            dismissalRestrictions:
+                dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionDismissalRestrictions? =
                 null,
             dismissStaleReviews: Boolean? = null,
             requireCodeOwnerReviews: Boolean? = null,
             requiredApprovingReviewCount: Long? = null,
             requireLastPushApproval: Boolean? = null,
-            bypassPullRequestAllowances: dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
+            bypassPullRequestAllowances:
+                dev.octri.showcase.github.methods.Repos.ReposUpdatePullRequestReviewProtectionBypassPullRequestAllowances? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchPullRequestReview> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdatePullRequestReviewProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                dismissalRestrictions,
-                dismissStaleReviews,
-                requireCodeOwnerReviews,
-                requiredApprovingReviewCount,
-                requireLastPushApproval,
-                bypassPullRequestAllowances,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdatePullRequestReviewProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    dismissalRestrictions,
+                    dismissStaleReviews,
+                    requireCodeOwnerReviews,
+                    requiredApprovingReviewCount,
+                    requireLastPushApproval,
+                    bypassPullRequestAllowances,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun deletePullRequestReviewProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeletePullRequestReviewProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeletePullRequestReviewProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. When
-         * authenticated with admin or owner permissions to the repository, you can use this endpoint to check whether a
-         * branch requires signed commits. An enabled status of…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. When authenticated with admin or owner
+         * permissions to the repository, you can use this endpoint to check whether a branch
+         * requires signed commits. An enabled status of…
          */
         suspend fun getCommitSignatureProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchAdminEnforced> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCommitSignatureProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCommitSignatureProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. When
-         * authenticated with admin or owner permissions to the repository, you can use this endpoint to require signed
-         * commits on a branch. You must enable branch protection…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. When authenticated with admin or owner
+         * permissions to the repository, you can use this endpoint to require signed commits on a
+         * branch. You must enable branch protection…
          */
         suspend fun createCommitSignatureProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProtectedBranchAdminEnforced> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateCommitSignatureProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateCommitSignatureProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. When
-         * authenticated with admin or owner permissions to the repository, you can use this endpoint to disable
-         * required signed commits on a branch. You must enable branch…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. When authenticated with admin or owner
+         * permissions to the repository, you can use this endpoint to disable required signed
+         * commits on a branch. You must enable branch…
          */
         suspend fun deleteCommitSignatureProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeleteCommitSignatureProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeleteCommitSignatureProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun getStatusChecksProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<StatusCheckPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposGetStatusChecksProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetStatusChecksProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Updating
-         * required status checks requires admin or owner permissions to the repository and branch protection to be
-         * enabled.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Updating required status checks requires admin
+         * or owner permissions to the repository and branch protection to be enabled.
          */
         suspend fun updateStatusCheckProtection(
             owner: String,
@@ -7160,480 +7833,528 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch: String,
             strict: Boolean? = null,
             contexts: List<String>? = null,
-            checks: List<dev.octri.showcase.github.methods.Repos.ReposUpdateStatusCheckProtectionChecksItem>? = null,
-            options: RequestOptions? = null
+            checks:
+                List<
+                    dev.octri.showcase.github.methods.Repos.ReposUpdateStatusCheckProtectionChecksItem
+                >? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<StatusCheckPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdateStatusCheckProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                strict,
-                contexts,
-                checks,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdateStatusCheckProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    strict,
+                    contexts,
+                    checks,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun removeStatusCheckProtection(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposRemoveStatusCheckProtectionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRemoveStatusCheckProtectionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun getAllStatusCheckContexts(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<String>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetAllStatusCheckContextsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetAllStatusCheckContextsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Adds status check contexts to a protected branch in a repository. Supply the context names in `contexts`,
-         * either in an object or as a top-level array; the request body can be omitted. The `branch` name cannot
-         * contain wildcard characters.
+         * Adds status check contexts to a protected branch in a repository. Supply the context
+         * names in `contexts`, either in an object or as a top-level array; the request body can be
+         * omitted. The `branch` name cannot contain wildcard characters.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun addStatusCheckContexts(
             owner: String,
             repo: String,
             branch: String,
             body: ReposAddStatusCheckContextsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<String>> {
-            return dev.octri.showcase.github.methods.Repos.reposAddStatusCheckContextsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposAddStatusCheckContextsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Replaces the status check contexts configured for a protected branch in a repository. Supply the complete set
-         * of context names in `contexts`, either in an object or as a top-level array; the request body can be omitted.
-         * The `branch` name cannot contain wildcard characters.
+         * Replaces the status check contexts configured for a protected branch in a repository.
+         * Supply the complete set of context names in `contexts`, either in an object or as a
+         * top-level array; the request body can be omitted. The `branch` name cannot contain
+         * wildcard characters.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun setStatusCheckContexts(
             owner: String,
             repo: String,
             branch: String,
             body: ReposSetStatusCheckContextsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<String>> {
-            return dev.octri.showcase.github.methods.Repos.reposSetStatusCheckContextsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposSetStatusCheckContextsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
-         * `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name
-         * cannot contain wildcard characters.
+         * Removes status check contexts from a protected branch in a repository. Supply the context
+         * names to remove in `contexts`, either in an object or as a top-level array; the request
+         * body can be omitted. The `branch` name cannot contain wildcard characters.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation.
          */
         suspend fun removeStatusCheckContexts(
             owner: String,
             repo: String,
             branch: String,
             body: ReposRemoveStatusCheckContextsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<String>> {
-            return dev.octri.showcase.github.methods.Repos.reposRemoveStatusCheckContextsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRemoveStatusCheckContextsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Lists who
-         * has access to this protected branch. > \[!NOTE\] > Users, apps, and teams `restrictions` are only available
-         * for organization-owned repositories.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Lists who has access to this protected
+         * branch. > \[!NOTE\] > Users, apps, and teams `restrictions` are only available for
+         * organization-owned repositories.
          */
         suspend fun getAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BranchRestrictionPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposGetAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Disables the
-         * ability to restrict who can push to this branch.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Disables the ability to restrict who can push
+         * to this branch.
          */
         suspend fun deleteAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeleteAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeleteAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the
-         * GitHub Apps that have push access to this branch. Only GitHub Apps that are installed on the repository and
-         * that have been granted write access to the…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Lists the GitHub Apps that have push access to
+         * this branch. Only GitHub Apps that are installed on the repository and that have been
+         * granted write access to the…
          */
         suspend fun getAppsWithAccessToProtectedBranch(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Integration?>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetAppsWithAccessToProtectedBranchWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetAppsWithAccessToProtectedBranchWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the
-         * specified apps push access for this branch. Only GitHub Apps that are installed on the repository and that
-         * have been granted write access to the repository…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Grants the specified apps push access for this
+         * branch. Only GitHub Apps that are installed on the repository and that have been granted
+         * write access to the repository…
          */
         suspend fun addAppAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             apps: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Integration?>> {
-            return dev.octri.showcase.github.methods.Repos.reposAddAppAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                apps,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposAddAppAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    apps,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the
-         * list of apps that have push access to this branch. This removes all apps that previously had push access and
-         * grants push access to the new list of apps.…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Replaces the list of apps that have push
+         * access to this branch. This removes all apps that previously had push access and grants
+         * push access to the new list of apps.…
          */
         suspend fun setAppAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             apps: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Integration?>> {
-            return dev.octri.showcase.github.methods.Repos.reposSetAppAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                apps,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposSetAppAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    apps,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the
-         * ability of an app to push to this branch. Only GitHub Apps that are installed on the repository and that have
-         * been granted write access to the repository…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Removes the ability of an app to push to this
+         * branch. Only GitHub Apps that are installed on the repository and that have been granted
+         * write access to the repository…
          */
         suspend fun removeAppAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             apps: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Integration?>> {
-            return dev.octri.showcase.github.methods.Repos.reposRemoveAppAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                apps,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRemoveAppAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    apps,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the
-         * teams who have push access to this branch. The list includes child teams.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Lists the teams who have push access to this
+         * branch. The list includes child teams.
          */
         suspend fun getTeamsWithAccessToProtectedBranch(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Team>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetTeamsWithAccessToProtectedBranchWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetTeamsWithAccessToProtectedBranchWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Grants the specified teams push access to a protected branch, including access for child teams. Provide team
-         * slugs in `teams` to add those teams to the branch's access restrictions.
+         * Grants the specified teams push access to a protected branch, including access for child
+         * teams. Provide team slugs in `teams` to add those teams to the branch's access
+         * restrictions.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the
-         * specified teams push access for this branch. You can also give push access to child teams.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Grants the specified teams push access for
+         * this branch. You can also give push access to child teams.
          */
         suspend fun addTeamAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             body: ReposAddTeamAccessRestrictionsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Team>> {
-            return dev.octri.showcase.github.methods.Repos.reposAddTeamAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposAddTeamAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Replaces the list of teams that have push access to a protected branch, including access for child teams.
-         * Provide the complete list in `teams`; teams not included in the new list lose push access.
+         * Replaces the list of teams that have push access to a protected branch, including access
+         * for child teams. Provide the complete list in `teams`; teams not included in the new list
+         * lose push access.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the
-         * list of teams that have push access to this branch. This removes all teams that previously had push access
-         * and grants push access to the new list of teams.…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Replaces the list of teams that have push
+         * access to this branch. This removes all teams that previously had push access and grants
+         * push access to the new list of teams.…
          */
         suspend fun setTeamAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             body: ReposSetTeamAccessRestrictionsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Team>> {
-            return dev.octri.showcase.github.methods.Repos.reposSetTeamAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposSetTeamAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Removes the specified team's push access to a protected branch, including access for child teams. Provide
-         * team slugs in `teams` to identify the teams whose access you want to remove.
+         * Removes the specified team's push access to a protected branch, including access for
+         * child teams. Provide team slugs in `teams` to identify the teams whose access you want to
+         * remove.
          *
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the
-         * ability of a team to push to this branch. You can also remove push access for child teams.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Removes the ability of a team to push to this
+         * branch. You can also remove push access for child teams.
          */
         suspend fun removeTeamAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             body: ReposRemoveTeamAccessRestrictionsBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Team>> {
-            return dev.octri.showcase.github.methods.Repos.reposRemoveTeamAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                body,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRemoveTeamAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the
-         * people who have push access to this branch.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Lists the people who have push access to this
+         * branch.
          */
         suspend fun getUsersWithAccessToProtectedBranch(
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SimpleUser>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetUsersWithAccessToProtectedBranchWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetUsersWithAccessToProtectedBranchWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the
-         * specified people push access for this branch. | Type | Description | | ------- |…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Grants the specified people push access for
+         * this branch. | Type | Description | | ------- |…
          */
         suspend fun addUserAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             users: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SimpleUser>> {
-            return dev.octri.showcase.github.methods.Repos.reposAddUserAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                users,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposAddUserAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    users,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the
-         * list of people that have push access to this branch. This removes all people that previously had push access
-         * and grants push access to the new list of…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Replaces the list of people that have push
+         * access to this branch. This removes all people that previously had push access and grants
+         * push access to the new list of…
          */
         suspend fun setUserAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             users: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SimpleUser>> {
-            return dev.octri.showcase.github.methods.Repos.reposSetUserAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                users,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposSetUserAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    users,
+                    options,
+                )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the
-         * ability of a user to push to this branch. | Type | Description | | ------- |…
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Removes the ability of a user to push to this
+         * branch. | Type | Description | | ------- |…
          */
         suspend fun removeUserAccessRestrictions(
             owner: String,
             repo: String,
             branch: String,
             users: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SimpleUser>> {
-            return dev.octri.showcase.github.methods.Repos.reposRemoveUserAccessRestrictionsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                branch,
-                users,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRemoveUserAccessRestrictionsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    branch,
+                    users,
+                    options,
+                )
         }
 
         /**
-         * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the branch rename process
-         * might take some extra time to complete in the background. You won't be able to push to the old branch name
-         * while the rename process is in progress. For more information, see "\[Renaming a branch". The authenticated
-         * user must have push access to the branch. If the branch is the default branch, the authenticated user must
-         * also have admin or owner permissions. In order…
+         * Renames a branch in a repository. > !NOTE] > Although the API responds immediately, the
+         * branch rename process might take some extra time to complete in the background. You won't
+         * be able to push to the old branch name while the rename process is in progress. For more
+         * information, see "\[Renaming a branch". The authenticated user must have push access to
+         * the branch. If the branch is the default branch, the authenticated user must also have
+         * admin or owner permissions. In order…
          */
         suspend fun renameBranch(
             owner: String,
             repo: String,
             branch: String,
             newName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BranchWithProtection> {
             return dev.octri.showcase.github.methods.Repos.reposRenameBranchWithRawResponse(
                 clientConfig,
@@ -7641,35 +8362,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 branch,
                 newName,
-                options
+                options,
             )
         }
 
         /**
-         * List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct
-         * CODEOWNERS syntax, see "About code owners."
+         * List any syntax errors that are detected in the CODEOWNERS file. For more information
+         * about the correct CODEOWNERS syntax, see "About code owners."
          */
         suspend fun codeownersErrors(
             owner: String,
             repo: String,
             ref: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CodeownersErrors> {
             return dev.octri.showcase.github.methods.Repos.reposCodeownersErrorsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-         * members that are direct collaborators, organization members with access through team memberships,
-         * organization members with access through default organization permissions, and organization owners. The
-         * `permissions` hash returned in the response contains the base role permissions of the collaborator. The
-         * `role_name` is the highest role assigned to the collaborator…
+         * For organization-owned repositories, the list of collaborators includes outside
+         * collaborators, organization members that are direct collaborators, organization members
+         * with access through team memberships, organization members with access through default
+         * organization permissions, and organization owners. The `permissions` hash returned in the
+         * response contains the base role permissions of the collaborator. The `role_name` is the
+         * highest role assigned to the collaborator…
          */
         suspend fun listCollaborators(
             owner: String,
@@ -7678,7 +8400,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             permission: ReposListCollaboratorsPermission? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Collaborator>> {
             return dev.octri.showcase.github.methods.Repos.reposListCollaboratorsWithRawResponse(
                 clientConfig,
@@ -7688,45 +8410,47 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 permission,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * For organization-owned repositories, the list of collaborators includes outside collaborators, organization
-         * members that are direct collaborators, organization members with access through team memberships,
-         * organization members with access through default organization permissions, and organization owners. Team
-         * members will include the members of child teams. The authenticated user must have push access to the
-         * repository to use this endpoint. OAuth app tokens and personal…
+         * For organization-owned repositories, the list of collaborators includes outside
+         * collaborators, organization members that are direct collaborators, organization members
+         * with access through team memberships, organization members with access through default
+         * organization permissions, and organization owners. Team members will include the members
+         * of child teams. The authenticated user must have push access to the repository to use
+         * this endpoint. OAuth app tokens and personal…
          */
         suspend fun checkCollaborator(
             owner: String,
             repo: String,
             username: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposCheckCollaboratorWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 username,
-                options
+                options,
             )
         }
 
         /**
-         * Add a user to a repository with a specified level of access. If the repository is owned by an organization,
-         * this API does not add the user to the organization - a user that has repository access without being an
-         * organization member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a
-         * "repository collaborator" if they are an Enterprise Managed User. These users are exempt from some
-         * organization policies - see "Adding outside collaborators to…
+         * Add a user to a repository with a specified level of access. If the repository is owned
+         * by an organization, this API does not add the user to the organization - a user that has
+         * repository access without being an organization member is called an "outside
+         * collaborator" (if they are not an Enterprise Managed User) or a "repository collaborator"
+         * if they are an Enterprise Managed User. These users are exempt from some organization
+         * policies - see "Adding outside collaborators to…
          */
         suspend fun addCollaborator(
             owner: String,
             repo: String,
             username: String,
             permission: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryInvitation> {
             return dev.octri.showcase.github.methods.Repos.reposAddCollaboratorWithRawResponse(
                 clientConfig,
@@ -7734,113 +8458,120 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 username,
                 permission,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a collaborator from a repository. To use this endpoint, the authenticated user must either be an
-         * administrator of the repository or target themselves for removal. This endpoint also: - Cancels any
-         * outstanding invitations sent by the collaborator - Unassigns the user from any issues - Removes access to
-         * organization projects if the user is not an organization member and is not a collaborator on any other
-         * organization repositories. - Unstars the repository - Updates…
+         * Removes a collaborator from a repository. To use this endpoint, the authenticated user
+         * must either be an administrator of the repository or target themselves for removal. This
+         * endpoint also: - Cancels any outstanding invitations sent by the collaborator - Unassigns
+         * the user from any issues - Removes access to organization projects if the user is not an
+         * organization member and is not a collaborator on any other organization repositories. -
+         * Unstars the repository - Updates…
          */
         suspend fun removeCollaborator(
             owner: String,
             repo: String,
             username: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposRemoveCollaboratorWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 username,
-                options
+                options,
             )
         }
 
         /**
-         * Checks the repository permission and role of a collaborator. The `permission` attribute provides the legacy
-         * base roles of `admin`, `write`, `read`, and `none`, where the `maintain` role is mapped to `write` and the
-         * `triage` role is mapped to `read`. The `role_name` attribute provides the name of the assigned role,
-         * including custom roles. The `permission` can also be used to determine which base level of access the
-         * collaborator has to the repository. The calculated…
+         * Checks the repository permission and role of a collaborator. The `permission` attribute
+         * provides the legacy base roles of `admin`, `write`, `read`, and `none`, where the
+         * `maintain` role is mapped to `write` and the `triage` role is mapped to `read`. The
+         * `role_name` attribute provides the name of the assigned role, including custom roles. The
+         * `permission` can also be used to determine which base level of access the collaborator
+         * has to the repository. The calculated…
          */
         suspend fun getCollaboratorPermissionLevel(
             owner: String,
             repo: String,
             username: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryCollaboratorPermission> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCollaboratorPermissionLevelWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                username,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCollaboratorPermissionLevelWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    username,
+                    options,
+                )
         }
 
         /**
-         * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-         * supports the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
-         * `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+         * Lists the commit comments for a specified repository. Comments are ordered by ascending
+         * ID. This endpoint supports the following custom media types. For more information, see
+         * "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+         * markdown body. Response will include `body`. This is the default if you do not pass any
+         * specific media type. - **`application/vnd.github-commitcomment.text+json`**: Returns a
+         * text only representation of the markdown…
          */
         suspend fun listCommitCommentsForRepo(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CommitComment>> {
-            return dev.octri.showcase.github.methods.Repos.reposListCommitCommentsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListCommitCommentsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Gets a specified commit comment. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-         * body. Response will include `body_text`. -…
+         * Gets a specified commit comment. This endpoint supports the following custom media types.
+         * For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun getCommitComment(
             owner: String,
             repo: String,
             commentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommitComment> {
             return dev.octri.showcase.github.methods.Repos.reposGetCommitCommentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the contents of a specified commit comment. This endpoint supports the following custom media types.
-         * For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the
-         * raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
-         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the
-         * markdown body. Response will include `body_text`. -…
+         * Updates the contents of a specified commit comment. This endpoint supports the following
+         * custom media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun updateCommitComment(
             owner: String,
             repo: String,
             commentId: Long,
             body: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommitComment> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateCommitCommentWithRawResponse(
                 clientConfig,
@@ -7848,35 +8579,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 commentId,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id` to identify the
-         * repository and comment to remove.
+         * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and
+         * `comment_id` to identify the repository and comment to remove.
          */
         suspend fun deleteCommitComment(
             owner: String,
             repo: String,
             commentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteCommitCommentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 commentId,
-                options
+                options,
             )
         }
 
         /**
-         * **Signature verification object** The response will include a `verification` object that describes the result
-         * of verifying the commit's signature. The following fields are included in the `verification` object: | Name |
-         * Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub
-         * considers the signature in this commit to be verified. | | `reason` | `string` | The reason for verified
-         * value. Possible values and their meanings are…
+         * **Signature verification object** The response will include a `verification` object that
+         * describes the result of verifying the commit's signature. The following fields are
+         * included in the `verification` object: | Name | Type | Description | | ---- | ---- |
+         * ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the signature
+         * in this commit to be verified. | | `reason` | `string` | The reason for verified value.
+         * Possible values and their meanings are…
          */
         suspend fun listCommits(
             owner: String,
@@ -7889,7 +8621,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             until: OffsetDateTime? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Commit>> {
             return dev.octri.showcase.github.methods.Repos.reposListCommitsWithRawResponse(
                 clientConfig,
@@ -7903,37 +8635,40 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 until,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations,
-         * and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub
-         * Enterprise Server. For more information, see GitHub's products in the GitHub Help documentation. Returns all
-         * branches where the given commit SHA is the HEAD, or latest commit for the branch.
+         * Protected branches are available in public repositories with GitHub Free and GitHub Free
+         * for organizations, and in public and private repositories with GitHub Pro, GitHub Team,
+         * GitHub Enterprise Cloud, and GitHub Enterprise Server. For more information, see GitHub's
+         * products in the GitHub Help documentation. Returns all branches where the given commit
+         * SHA is the HEAD, or latest commit for the branch.
          */
         suspend fun listBranchesForHeadCommit(
             owner: String,
             repo: String,
             commitSha: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<BranchShort>> {
-            return dev.octri.showcase.github.methods.Repos.reposListBranchesForHeadCommitWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commitSha,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListBranchesForHeadCommitWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commitSha,
+                    options,
+                )
         }
 
         /**
-         * Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-         * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-         * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown
-         * body. Response will include `body_text`. -…
+         * Lists the comments for a specified commit. This endpoint supports the following custom
+         * media types. For more information, see "Media types." -
+         * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+         * Response will include `body`. This is the default if you do not pass any specific media
+         * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+         * representation of the markdown body. Response will include `body_text`. -…
          */
         suspend fun listCommentsForCommit(
             owner: String,
@@ -7941,25 +8676,27 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CommitComment>> {
-            return dev.octri.showcase.github.methods.Repos.reposListCommentsForCommitWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commitSha,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListCommentsForCommitWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commitSha,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create a comment for a commit using its `:commit_sha`. Access to commit comments can be controlled by
-         * organization owners. For more information, see "Managing commit comments for your organization". This
-         * endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary
-         * rate limiting. For more information, see "Rate limits for the API" and "Best practices for using the REST
-         * API." This endpoint supports the following custom media types.…
+         * Create a comment for a commit using its `:commit_sha`. Access to commit comments can be
+         * controlled by organization owners. For more information, see "Managing commit comments
+         * for your organization". This endpoint triggers notifications. Creating content too
+         * quickly using this endpoint may result in secondary rate limiting. For more information,
+         * see "Rate limits for the API" and "Best practices for using the REST API." This endpoint
+         * supports the following custom media types.…
          */
         suspend fun createCommitComment(
             owner: String,
@@ -7969,7 +8706,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             path: String? = null,
             position: Long? = null,
             line: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommitComment> {
             return dev.octri.showcase.github.methods.Repos.reposCreateCommitCommentWithRawResponse(
                 clientConfig,
@@ -7980,14 +8717,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 path,
                 position,
                 line,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the merged pull request that introduced the commit to the repository. If the commit is not present in
-         * the default branch, it will return merged and open pull requests associated with the commit. To list the open
-         * or merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+         * Lists the merged pull request that introduced the commit to the repository. If the commit
+         * is not present in the default branch, it will return merged and open pull requests
+         * associated with the commit. To list the open or merged pull requests associated with a
+         * branch, you can set the `commit_sha` parameter to the branch name.
          */
         suspend fun listPullRequestsAssociatedWithCommit(
             owner: String,
@@ -7995,25 +8733,27 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             commitSha: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PullRequestSimple>> {
-            return dev.octri.showcase.github.methods.Repos.reposListPullRequestsAssociatedWithCommitWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commitSha,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListPullRequestsAssociatedWithCommitWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commitSha,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Returns the contents of a single commit reference. You must have `read` access for the repository to use this
-         * endpoint. > !NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
-         * requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
-         * files. Each page contains the static commit information, and the only changes are to the file listing. This
-         * endpoint supports the following custom media…
+         * Returns the contents of a single commit reference. You must have `read` access for the
+         * repository to use this endpoint. > !NOTE] > If there are more than 300 files in the
+         * commit diff and the default JSON media type is requested, the response will include
+         * pagination link headers for the remaining files, up to a limit of 3000 files. Each page
+         * contains the static commit information, and the only changes are to the file listing.
+         * This endpoint supports the following custom media…
          */
         suspend fun getCommit(
             owner: String,
@@ -8021,7 +8761,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Commit> {
             return dev.octri.showcase.github.methods.Repos.reposGetCommitWithRawResponse(
                 clientConfig,
@@ -8030,15 +8770,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 ref,
                 page,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
-         * can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one
-         * of: * **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no
-         * statuses or a context is `pending` * **success** if the latest status for all contexts is `success`
+         * Users with pull access in a repository can access a combined view of commit statuses for
+         * a given ref. The ref can be a SHA, a branch name, or a tag name. Additionally, a combined
+         * `state` is returned. The `state` is one of: * **failure** if any of the contexts report
+         * as `error` or `failure` * **pending** if there are no statuses or a context is
+         * `pending` * **success** if the latest status for all contexts is `success`
          */
         suspend fun getCombinedStatusForRef(
             owner: String,
@@ -8046,24 +8787,25 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CombinedCommitStatus> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCombinedStatusForRefWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCombinedStatusForRefWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a
-         * branch name, or a tag name. Statuses are returned in reverse chronological order. The first status in the
-         * list will be the latest one. This resource is also available via a legacy route: `GET
-         * /repos/:owner/:repo/statuses/:ref`.
+         * Users with pull access in a repository can view commit statuses for a given ref. The ref
+         * can be a SHA, a branch name, or a tag name. Statuses are returned in reverse
+         * chronological order. The first status in the list will be the latest one. This resource
+         * is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
          */
         suspend fun listCommitStatusesForRef(
             owner: String,
@@ -8071,45 +8813,49 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             ref: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Status>> {
-            return dev.octri.showcase.github.methods.Repos.reposListCommitStatusesForRefWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListCommitStatusesForRefWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Returns all community profile metrics for a repository. The repository cannot be a fork. The returned metrics
-         * include an overall health score, the repository description, the presence of documentation, the detected code
-         * of conduct, the detected license, and the presence of ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and
-         * CONTRIBUTING files. The `health_percentage` score is defined as a percentage of how many of the recommended
+         * Returns all community profile metrics for a repository. The repository cannot be a fork.
+         * The returned metrics include an overall health score, the repository description, the
+         * presence of documentation, the detected code of conduct, the detected license, and the
+         * presence of ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and CONTRIBUTING files. The
+         * `health_percentage` score is defined as a percentage of how many of the recommended
          * community health files are present. For…
          */
         suspend fun getCommunityProfileMetrics(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommunityProfile> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCommunityProfileMetricsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCommunityProfileMetricsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
-         * repository, or you can compare refs and commit SHAs that exist in different repositories within the same
-         * repository network, including fork branches. For more information about how to view a repository's network,
-         * see "Understanding connections between repositories." This endpoint is equivalent to running the `git log
-         * BASE..HEAD` command, but it returns commits in a…
+         * Compares two commits against one another. You can compare refs (branches or tags) and
+         * commit SHAs in the same repository, or you can compare refs and commit SHAs that exist in
+         * different repositories within the same repository network, including fork branches. For
+         * more information about how to view a repository's network, see "Understanding connections
+         * between repositories." This endpoint is equivalent to running the `git log BASE..HEAD`
+         * command, but it returns commits in a…
          */
         suspend fun compareCommits(
             owner: String,
@@ -8117,7 +8863,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             basehead: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommitComparison> {
             return dev.octri.showcase.github.methods.Repos.reposCompareCommitsWithRawResponse(
                 clientConfig,
@@ -8126,27 +8872,29 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 basehead,
                 page,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit,
-         * branch, or tag; it defaults to the repository's default branch when omitted. Directory responses are limited
-         * to 1,000 items, and files larger than 100 MB are not supported.
+         * Retrieves a file or directory from a repository at the specified `path`. Use `ref` to
+         * select a commit, branch, or tag; it defaults to the repository's default branch when
+         * omitted. Directory responses are limited to 1,000 items, and files larger than 100 MB are
+         * not supported.
          *
-         * Gets the contents of a file or directory in a repository. Specify the file path or directory with the `path`
-         * parameter. If you omit the `path` parameter, you will receive the contents of the repository's root
-         * directory. This endpoint supports the following custom media types. For more information, see "Media types." -
-         * **`application/vnd.github.raw+json`**: Returns the raw file contents for files and symlinks. -
-         * **`application/vnd.github.html+json`**: Returns the file…
+         * Gets the contents of a file or directory in a repository. Specify the file path or
+         * directory with the `path` parameter. If you omit the `path` parameter, you will receive
+         * the contents of the repository's root directory. This endpoint supports the following
+         * custom media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw file contents for files and
+         * symlinks. - **`application/vnd.github.html+json`**: Returns the file…
          */
         suspend fun getContent(
             owner: String,
             repo: String,
             path: String,
             ref: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentTree> {
             return dev.octri.showcase.github.methods.Repos.reposGetContentWithRawResponse(
                 clientConfig,
@@ -8154,15 +8902,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 path,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new file or replaces an existing file in a repository. > !NOTE] > If you use this endpoint and the
-         * "\[Delete a file" endpoint in parallel, the concurrent requests will conflict and you will receive errors.
-         * You must use these endpoints serially instead. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint. The `workflow` scope is also required in order to modify files in the
+         * Creates a new file or replaces an existing file in a repository. > !NOTE] > If you use
+         * this endpoint and the "\[Delete a file" endpoint in parallel, the concurrent requests
+         * will conflict and you will receive errors. You must use these endpoints serially instead.
+         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint. The `workflow` scope is also required in order to modify files in the
          * `.github/workflows` directory.
          */
         suspend fun createOrUpdateFileContents(
@@ -8173,31 +8922,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             content: String,
             sha: String? = null,
             branch: String? = null,
-            committer: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsCommitter? = null,
-            author: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsAuthor? = null,
-            options: RequestOptions? = null
+            committer:
+                dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsCommitter? =
+                null,
+            author: dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateFileContentsAuthor? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<FileCommit> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateOrUpdateFileContentsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                path,
-                message,
-                content,
-                sha,
-                branch,
-                committer,
-                author,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateOrUpdateFileContentsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    path,
+                    message,
+                    content,
+                    sha,
+                    branch,
+                    committer,
+                    author,
+                    options,
+                )
         }
 
         /**
-         * Deletes a file in a repository. You can provide an additional `committer` parameter, which is an object
-         * containing information about the committer. Or, you can provide an `author` parameter, which is an object
-         * containing information about the author. The `author` section is optional and is filled in with the
-         * `committer` information if omitted. If the `committer` information is omitted, the authenticated user's
-         * information is used. You must provide values for both `name` and…
+         * Deletes a file in a repository. You can provide an additional `committer` parameter,
+         * which is an object containing information about the committer. Or, you can provide an
+         * `author` parameter, which is an object containing information about the author. The
+         * `author` section is optional and is filled in with the `committer` information if
+         * omitted. If the `committer` information is omitted, the authenticated user's information
+         * is used. You must provide values for both `name` and…
          */
         suspend fun deleteFile(
             owner: String,
@@ -8208,7 +8962,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch: String? = null,
             committer: dev.octri.showcase.github.methods.Repos.ReposDeleteFileCommitter? = null,
             author: dev.octri.showcase.github.methods.Repos.ReposDeleteFileAuthor? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FileCommit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteFileWithRawResponse(
                 clientConfig,
@@ -8220,15 +8974,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 branch,
                 committer,
                 author,
-                options
+                options,
             )
         }
 
         /**
-         * Lists contributors to the specified repository and sorts them by the number of commits per contributor in
-         * descending order. This endpoint may return information that is a few hours old because the GitHub REST API
-         * caches contributor data to improve performance. GitHub identifies contributors by author email address. This
-         * endpoint groups contribution counts by GitHub user, which includes all associated email addresses. To improve
+         * Lists contributors to the specified repository and sorts them by the number of commits
+         * per contributor in descending order. This endpoint may return information that is a few
+         * hours old because the GitHub REST API caches contributor data to improve performance.
+         * GitHub identifies contributors by author email address. This endpoint groups contribution
+         * counts by GitHub user, which includes all associated email addresses. To improve
          * performance, only the first 500 author email…
          */
         suspend fun listContributors(
@@ -8237,7 +8992,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             anon: String? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Contributor>> {
             return dev.octri.showcase.github.methods.Repos.reposListContributorsWithRawResponse(
                 clientConfig,
@@ -8246,13 +9001,11 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 anon,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
-        /**
-         * Simple filtering of deployments is available via query parameters:
-         */
+        /** Simple filtering of deployments is available via query parameters: */
         suspend fun listDeployments(
             owner: String,
             repo: String,
@@ -8262,7 +9015,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment: String? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Deployment>> {
             return dev.octri.showcase.github.methods.Repos.reposListDeploymentsWithRawResponse(
                 clientConfig,
@@ -8274,21 +9027,23 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 environment,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply `ref` and configure
-         * the target `environment`, commit status checks, or deployment `payload` as needed; omitted settings use the
-         * documented defaults. A 202 response indicates that the default branch was merged into the requested ref
-         * instead of creating a deployment.
+         * Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply
+         * `ref` and configure the target `environment`, commit status checks, or deployment
+         * `payload` as needed; omitted settings use the documented defaults. A 202 response
+         * indicates that the default branch was merged into the requested ref instead of creating a
+         * deployment.
          *
-         * Deployments offer a few configurable parameters with certain defaults. The `ref` parameter can be any named
-         * branch, tag, or SHA. At GitHub we often deploy branches and verify them before we merge a pull request. The
-         * `environment` parameter allows deployments to be issued to different runtime environments. Teams often have
-         * multiple environments for verifying their applications, such as `production`, `staging`, and `qa`. This
-         * parameter makes it easier to track which…
+         * Deployments offer a few configurable parameters with certain defaults. The `ref`
+         * parameter can be any named branch, tag, or SHA. At GitHub we often deploy branches and
+         * verify them before we merge a pull request. The `environment` parameter allows
+         * deployments to be issued to different runtime environments. Teams often have multiple
+         * environments for verifying their applications, such as `production`, `staging`, and `qa`.
+         * This parameter makes it easier to track which…
          */
         suspend fun createDeployment(
             owner: String,
@@ -8302,7 +9057,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             transientEnvironment: Boolean? = null,
             productionEnvironment: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Deployment> {
             return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentWithRawResponse(
                 clientConfig,
@@ -8317,76 +9072,77 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 description,
                 transientEnvironment,
                 productionEnvironment,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's
-         * ref, environment, task, and current record details.
+         * Retrieves a deployment from a repository by its deployment ID. Use this operation to
+         * inspect the deployment's ref, environment, task, and current record details.
          */
         suspend fun getDeployment(
             owner: String,
             repo: String,
             deploymentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Deployment> {
             return dev.octri.showcase.github.methods.Repos.reposGetDeploymentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 deploymentId,
-                options
+                options,
             )
         }
 
         /**
-         * If the repository only has one deployment, you can delete the deployment regardless of its status. If the
-         * repository has more than one deployment, you can only delete inactive deployments. This ensures that
-         * repositories with multiple deployments will always have an active deployment. To set a deployment as
-         * inactive, you must: * Create a new deployment that is active so that the system has a record of the current
-         * state, then delete the previously active deployment. * Mark the…
+         * If the repository only has one deployment, you can delete the deployment regardless of
+         * its status. If the repository has more than one deployment, you can only delete inactive
+         * deployments. This ensures that repositories with multiple deployments will always have an
+         * active deployment. To set a deployment as inactive, you must: * Create a new deployment
+         * that is active so that the system has a record of the current state, then delete the
+         * previously active deployment. * Mark the…
          */
         suspend fun deleteDeployment(
             owner: String,
             repo: String,
             deploymentId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteDeploymentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 deploymentId,
-                options
+                options,
             )
         }
 
-        /**
-         * Users with pull access can view deployment statuses for a deployment:
-         */
+        /** Users with pull access can view deployment statuses for a deployment: */
         suspend fun listDeploymentStatuses(
             owner: String,
             repo: String,
             deploymentId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DeploymentStatus>> {
-            return dev.octri.showcase.github.methods.Repos.reposListDeploymentStatusesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                deploymentId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListDeploymentStatusesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    deploymentId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Users with `push` access can create deployment statuses for a given deployment. OAuth app tokens and personal
-         * access tokens (classic) need the `repo_deployment` scope to use this endpoint.
+         * Users with `push` access can create deployment statuses for a given deployment. OAuth app
+         * tokens and personal access tokens (classic) need the `repo_deployment` scope to use this
+         * endpoint.
          */
         suspend fun createDeploymentStatus(
             owner: String,
@@ -8399,27 +9155,28 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environment: String? = null,
             environmentUrl: String? = null,
             autoInactive: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentStatus> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentStatusWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                deploymentId,
-                state,
-                targetUrl,
-                logUrl,
-                description,
-                environment,
-                environmentUrl,
-                autoInactive,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateDeploymentStatusWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    deploymentId,
+                    state,
+                    targetUrl,
+                    logUrl,
+                    description,
+                    environment,
+                    environmentUrl,
+                    autoInactive,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a status record for a deployment in a repository. You must have pull access to the repository to
-         * view the deployment status.
+         * Retrieves a status record for a deployment in a repository. You must have pull access to
+         * the repository to view the deployment status.
          *
          * Users with pull access can view a deployment status for a deployment:
          */
@@ -8428,7 +9185,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo: String,
             deploymentId: Long,
             statusId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentStatus> {
             return dev.octri.showcase.github.methods.Repos.reposGetDeploymentStatusWithRawResponse(
                 clientConfig,
@@ -8436,23 +9193,24 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 deploymentId,
                 statusId,
-                options
+                options,
             )
         }
 
         /**
-         * You can use this endpoint to trigger a webhook event called `repository_dispatch` when you want activity that
-         * happens outside of GitHub to trigger a GitHub Actions workflow or GitHub App webhook. You must configure your
-         * GitHub Actions workflow or GitHub App to run when the `repository_dispatch` event occurs. For an example
-         * `repository_dispatch` webhook payload, see "RepositoryDispatchEvent." The `client_payload` parameter is
-         * available for any extra information that your…
+         * You can use this endpoint to trigger a webhook event called `repository_dispatch` when
+         * you want activity that happens outside of GitHub to trigger a GitHub Actions workflow or
+         * GitHub App webhook. You must configure your GitHub Actions workflow or GitHub App to run
+         * when the `repository_dispatch` event occurs. For an example `repository_dispatch` webhook
+         * payload, see "RepositoryDispatchEvent." The `client_payload` parameter is available for
+         * any extra information that your…
          */
         suspend fun createDispatchEvent(
             owner: String,
             repo: String,
             eventType: String,
             clientPayload: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposCreateDispatchEventWithRawResponse(
                 clientConfig,
@@ -8460,21 +9218,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 eventType,
                 clientPayload,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the environments for a repository. Anyone with read access to the repository can use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-         * private repository.
+         * Lists the environments for a repository. Anyone with read access to the repository can
+         * use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+         * scope to use this endpoint with a private repository.
          */
         suspend fun getAllEnvironments(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposGetAllEnvironmentsResponse> {
             return dev.octri.showcase.github.methods.Repos.reposGetAllEnvironmentsWithRawResponse(
                 clientConfig,
@@ -8482,37 +9240,38 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * > \[!NOTE\] > To get information about name patterns that branches must match in order to deploy to this
-         * environment, see "Get a deployment branch policy." Anyone with read access to the repository can use this
-         * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint
-         * with a private repository.
+         * > \[!NOTE\] > To get information about name patterns that branches must match in order to
+         * > deploy to this environment, see "Get a deployment branch policy." Anyone with read
+         * > access to the repository can use this endpoint. OAuth app tokens and personal access
+         * > tokens (classic) need the `repo` scope to use this endpoint with a private repository.
          */
         suspend fun getEnvironment(
             owner: String,
             repo: String,
             environmentName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Environment> {
             return dev.octri.showcase.github.methods.Repos.reposGetEnvironmentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 environmentName,
-                options
+                options,
             )
         }
 
         /**
-         * Create or update an environment with protection rules, such as required reviewers. For more information about
-         * environment protection rules, see "Environments." > \[!NOTE\] > To create or update name patterns that
-         * branches must match in order to deploy to this environment, see "Deployment branch policies." > \[!NOTE\] >
-         * To create or update secrets for an environment, see "GitHub Actions secrets." OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use…
+         * Create or update an environment with protection rules, such as required reviewers. For
+         * more information about environment protection rules, see "Environments." > \[!NOTE\] > To
+         * create or update name patterns that branches must match in order to deploy to this
+         * environment, see "Deployment branch policies." > \[!NOTE\] > To create or update secrets
+         * for an environment, see "GitHub Actions secrets." OAuth app tokens and personal access
+         * tokens (classic) need the `repo` scope to use…
          */
         suspend fun createOrUpdateEnvironment(
             owner: String,
@@ -8520,46 +9279,51 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             waitTimer: WaitTimer? = null,
             preventSelfReview: PreventSelfReview? = null,
-            reviewers: List<dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateEnvironmentReviewersItem>? =
+            reviewers:
+                List<
+                    dev.octri.showcase.github.methods.Repos.ReposCreateOrUpdateEnvironmentReviewersItem
+                >? =
                 null,
             deploymentBranchPolicy: DeploymentBranchPolicySettings? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Environment> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateOrUpdateEnvironmentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                waitTimer,
-                preventSelfReview,
-                reviewers,
-                deploymentBranchPolicy,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateOrUpdateEnvironmentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    waitTimer,
+                    preventSelfReview,
+                    reviewers,
+                    deploymentBranchPolicy,
+                    options,
+                )
         }
 
         /**
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+         * endpoint.
          */
         suspend fun deleteAnEnvironment(
             owner: String,
             repo: String,
             environmentName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteAnEnvironmentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 environmentName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the deployment branch policies for an environment. Anyone with read access to the repository can use
-         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint with a private repository.
+         * Lists the deployment branch policies for an environment. Anyone with read access to the
+         * repository can use this endpoint. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint with a private repository.
          */
         suspend fun listDeploymentBranchPolicies(
             owner: String,
@@ -8567,22 +9331,25 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposListDeploymentBranchPoliciesResponse> {
-            return dev.octri.showcase.github.methods.Repos.reposListDeploymentBranchPoliciesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                perPage,
-                page,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Repos.ReposListDeploymentBranchPoliciesResponse
+        > {
+            return dev.octri.showcase.github.methods.Repos
+                .reposListDeploymentBranchPoliciesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Creates a deployment branch or tag policy for an environment. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun createDeploymentBranchPolicy(
             owner: String,
@@ -8590,44 +9357,46 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             name: String,
             type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentBranchPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentBranchPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                name,
-                type,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateDeploymentBranchPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    name,
+                    type,
+                    options,
+                )
         }
 
         /**
-         * Gets a deployment branch or tag policy for an environment. Anyone with read access to the repository can use
-         * this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint with a private repository.
+         * Gets a deployment branch or tag policy for an environment. Anyone with read access to the
+         * repository can use this endpoint. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint with a private repository.
          */
         suspend fun getDeploymentBranchPolicy(
             owner: String,
             repo: String,
             environmentName: String,
             branchPolicyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentBranchPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposGetDeploymentBranchPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                branchPolicyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetDeploymentBranchPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    branchPolicyId,
+                    options,
+                )
         }
 
         /**
-         * Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Updates a deployment branch or tag policy for an environment. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun updateDeploymentBranchPolicy(
             owner: String,
@@ -8635,91 +9404,100 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             environmentName: String,
             branchPolicyId: Long,
             name: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentBranchPolicy> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdateDeploymentBranchPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                branchPolicyId,
-                name,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdateDeploymentBranchPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    branchPolicyId,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Deletes a deployment branch or tag policy for an environment. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun deleteDeploymentBranchPolicy(
             owner: String,
             repo: String,
             environmentName: String,
             branchPolicyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeleteDeploymentBranchPolicyWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                branchPolicyId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeleteDeploymentBranchPolicyWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    branchPolicyId,
+                    options,
+                )
         }
 
         /**
-         * Gets all custom deployment protection rules that are enabled for an environment. Anyone with read access to
-         * the repository can use this endpoint. For more information about environments, see "Using environments for
-         * deployment." For more information about the app that is providing this custom deployment rule, see the
-         * documentation for the `GET /apps/{app_slug}` endpoint. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint with a…
+         * Gets all custom deployment protection rules that are enabled for an environment. Anyone
+         * with read access to the repository can use this endpoint. For more information about
+         * environments, see "Using environments for deployment." For more information about the app
+         * that is providing this custom deployment rule, see the documentation for the `GET
+         * /apps/{app_slug}` endpoint. OAuth app tokens and personal access tokens (classic) need
+         * the `repo` scope to use this endpoint with a…
          */
         suspend fun getAllDeploymentProtectionRules(
             environmentName: String,
             repo: String,
             owner: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposGetAllDeploymentProtectionRulesResponse> {
-            return dev.octri.showcase.github.methods.Repos.reposGetAllDeploymentProtectionRulesWithRawResponse(
-                clientConfig,
-                environmentName,
-                repo,
-                owner,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Repos.ReposGetAllDeploymentProtectionRulesResponse
+        > {
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetAllDeploymentProtectionRulesWithRawResponse(
+                    clientConfig,
+                    environmentName,
+                    repo,
+                    owner,
+                    options,
+                )
         }
 
         /**
-         * Enable a custom deployment protection rule for an environment. The authenticated user must have admin or
-         * owner permissions to the repository to use this endpoint. For more information about the app that is
-         * providing this custom deployment rule, see the documentation for the `GET /apps/{app_slug}` endpoint, as well
-         * as the guide to creating custom deployment protection rules. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Enable a custom deployment protection rule for an environment. The authenticated user
+         * must have admin or owner permissions to the repository to use this endpoint. For more
+         * information about the app that is providing this custom deployment rule, see the
+         * documentation for the `GET /apps/{app_slug}` endpoint, as well as the guide to creating
+         * custom deployment protection rules. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun createDeploymentProtectionRule(
             environmentName: String,
             repo: String,
             owner: String,
             integrationId: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentProtectionRule> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateDeploymentProtectionRuleWithRawResponse(
-                clientConfig,
-                environmentName,
-                repo,
-                owner,
-                integrationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateDeploymentProtectionRuleWithRawResponse(
+                    clientConfig,
+                    environmentName,
+                    repo,
+                    owner,
+                    integrationId,
+                    options,
+                )
         }
 
         /**
-         * Gets all custom deployment protection rule integrations that are available for an environment. The
-         * authenticated user must have admin or owner permissions to the repository to use this endpoint. For more
-         * information about environments, see "Using environments for deployment." For more information about the app
-         * that is providing this custom deployment rule, see "GET an app". OAuth app tokens and personal access tokens
+         * Gets all custom deployment protection rule integrations that are available for an
+         * environment. The authenticated user must have admin or owner permissions to the
+         * repository to use this endpoint. For more information about environments, see "Using
+         * environments for deployment." For more information about the app that is providing this
+         * custom deployment rule, see "GET an app". OAuth app tokens and personal access tokens
          * (classic) need the `repo` scope to use this endpoint with…
          */
         suspend fun listCustomDeploymentRuleIntegrations(
@@ -8728,68 +9506,74 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposListCustomDeploymentRuleIntegrationsResponse> {
-            return dev.octri.showcase.github.methods.Repos.reposListCustomDeploymentRuleIntegrationsWithRawResponse(
-                clientConfig,
-                environmentName,
-                repo,
-                owner,
-                page,
-                perPage,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Repos.ReposListCustomDeploymentRuleIntegrationsResponse
+        > {
+            return dev.octri.showcase.github.methods.Repos
+                .reposListCustomDeploymentRuleIntegrationsWithRawResponse(
+                    clientConfig,
+                    environmentName,
+                    repo,
+                    owner,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Gets an enabled custom deployment protection rule for an environment. Anyone with read access to the
-         * repository can use this endpoint. For more information about environments, see "Using environments for
-         * deployment." For more information about the app that is providing this custom deployment rule, see `GET
-         * /apps/{app_slug}`. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-         * endpoint with a private repository.
+         * Gets an enabled custom deployment protection rule for an environment. Anyone with read
+         * access to the repository can use this endpoint. For more information about environments,
+         * see "Using environments for deployment." For more information about the app that is
+         * providing this custom deployment rule, see `GET /apps/{app_slug}`. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint with a
+         * private repository.
          */
         suspend fun getCustomDeploymentProtectionRule(
             owner: String,
             repo: String,
             environmentName: String,
             protectionRuleId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeploymentProtectionRule> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCustomDeploymentProtectionRuleWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                environmentName,
-                protectionRuleId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCustomDeploymentProtectionRuleWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    environmentName,
+                    protectionRuleId,
+                    options,
+                )
         }
 
         /**
-         * Disables a custom deployment protection rule for an environment. The authenticated user must have admin or
-         * owner permissions to the repository to use this endpoint. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint.
+         * Disables a custom deployment protection rule for an environment. The authenticated user
+         * must have admin or owner permissions to the repository to use this endpoint. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun disableDeploymentProtectionRule(
             environmentName: String,
             repo: String,
             owner: String,
             protectionRuleId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDisableDeploymentProtectionRuleWithRawResponse(
-                clientConfig,
-                environmentName,
-                repo,
-                owner,
-                protectionRuleId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDisableDeploymentProtectionRuleWithRawResponse(
+                    clientConfig,
+                    environmentName,
+                    repo,
+                    owner,
+                    protectionRuleId,
+                    options,
+                )
         }
 
         /**
-         * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page`
-         * and `per_page` to paginate the results.
+         * Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or
+         * watchers. Use `page` and `per_page` to paginate the results.
          */
         suspend fun listForks(
             owner: String,
@@ -8797,7 +9581,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             sort: ReposListForksSort? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<MinimalRepository>> {
             return dev.octri.showcase.github.methods.Repos.reposListForksWithRawResponse(
                 clientConfig,
@@ -8806,15 +9590,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 sort,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens asynchronously. You may
-         * have to wait a short period of time before you can access the git objects. If this takes longer than 5
-         * minutes, be sure to contact \[GitHub Support. > \[!NOTE\] > Although this endpoint works with GitHub Apps,
-         * the GitHub App must be installed on the destination account with access to all repositories and on the source
+         * Create a fork for the authenticated user. > !NOTE] > Forking a Repository happens
+         * asynchronously. You may have to wait a short period of time before you can access the git
+         * objects. If this takes longer than 5 minutes, be sure to contact \[GitHub Support. >
+         * \[!NOTE\] > Although this endpoint works with GitHub Apps, the GitHub App must be
+         * installed on the destination account with access to all repositories and on the source
          * account with access to the source repository.
          */
         suspend fun createFork(
@@ -8823,7 +9608,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             organization: String? = null,
             name: String? = null,
             defaultBranchOnly: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FullRepository> {
             return dev.octri.showcase.github.methods.Repos.reposCreateForkWithRawResponse(
                 clientConfig,
@@ -8832,36 +9617,34 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 organization,
                 name,
                 defaultBranchOnly,
-                options
+                options,
             )
         }
 
-        /**
-         * Returns the hash algorithm used to store repository objects.
-         */
+        /** Returns the hash algorithm used to store repository objects. */
         suspend fun getHashAlgorithm(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryHashAlgorithm> {
             return dev.octri.showcase.github.methods.Repos.reposGetHashAlgorithmWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within
-         * 30 days.
+         * Lists webhooks for a repository. `last response` may return null if there have not been
+         * any deliveries within 30 days.
          */
         suspend fun listWebhooks(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Hook>> {
             return dev.octri.showcase.github.methods.Repos.reposListWebhooksWithRawResponse(
                 clientConfig,
@@ -8869,13 +9652,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Repositories can have multiple webhooks installed. Each webhook should have a unique `config`. Multiple
-         * webhooks can share the same `config` as long as those webhooks do not have any `events` that overlap.
+         * Repositories can have multiple webhooks installed. Each webhook should have a unique
+         * `config`. Multiple webhooks can share the same `config` as long as those webhooks do not
+         * have any `events` that overlap.
          */
         suspend fun createWebhook(
             owner: String,
@@ -8884,7 +9668,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             config: dev.octri.showcase.github.methods.Repos.ReposCreateWebhookConfig? = null,
             events: List<String>? = null,
             active: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Hook> {
             return dev.octri.showcase.github.methods.Repos.reposCreateWebhookWithRawResponse(
                 clientConfig,
@@ -8894,33 +9678,34 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 config,
                 events,
                 active,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a webhook configured in a repository. To get only the webhook `config` properties, see "Get a webhook
-         * configuration for a repository."
+         * Returns a webhook configured in a repository. To get only the webhook `config`
+         * properties, see "Get a webhook configuration for a repository."
          */
         suspend fun getWebhook(
             owner: String,
             repo: String,
             hookId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Hook> {
             return dev.octri.showcase.github.methods.Repos.reposGetWebhookWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 hookId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a webhook configured in a repository. If you previously had a `secret` set, you must provide the same
-         * `secret` or set a new `secret` or the secret will be removed. If you are only updating individual webhook
-         * `config` properties, use "Update a webhook configuration for a repository."
+         * Updates a webhook configured in a repository. If you previously had a `secret` set, you
+         * must provide the same `secret` or set a new `secret` or the secret will be removed. If
+         * you are only updating individual webhook `config` properties, use "Update a webhook
+         * configuration for a repository."
          */
         suspend fun updateWebhook(
             owner: String,
@@ -8931,7 +9716,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             addEvents: List<String>? = null,
             removeEvents: List<String>? = null,
             active: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Hook> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateWebhookWithRawResponse(
                 clientConfig,
@@ -8943,57 +9728,61 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 addEvents,
                 removeEvents,
                 active,
-                options
+                options,
             )
         }
 
         /**
-         * Delete a webhook for an organization. The authenticated user must be a repository owner, or have admin access
-         * in the repository, to delete the webhook.
+         * Delete a webhook for an organization. The authenticated user must be a repository owner,
+         * or have admin access in the repository, to delete the webhook.
          */
         suspend fun deleteWebhook(
             owner: String,
             repo: String,
             hookId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteWebhookWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 hookId,
-                options
+                options,
             )
         }
 
         /**
-         * Returns the webhook configuration for a repository. To get more information about the webhook, including the
-         * `active` state and `events`, use "Get a repository webhook." OAuth app tokens and personal access tokens
-         * (classic) need the `read:repo_hook` or `repo` scope to use this endpoint.
+         * Returns the webhook configuration for a repository. To get more information about the
+         * webhook, including the `active` state and `events`, use "Get a repository webhook." OAuth
+         * app tokens and personal access tokens (classic) need the `read:repo_hook` or `repo` scope
+         * to use this endpoint.
          */
         suspend fun getWebhookConfigForRepo(
             owner: String,
             repo: String,
             hookId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookConfig> {
-            return dev.octri.showcase.github.methods.Repos.reposGetWebhookConfigForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                hookId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetWebhookConfigForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    hookId,
+                    options,
+                )
         }
 
         /**
-         * Updates the delivery settings for a webhook configured in a repository. Supply the configuration fields you
-         * want to change; use the repository webhook update endpoint to change its active state or subscribed events.
-         * OAuth app tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope.
+         * Updates the delivery settings for a webhook configured in a repository. Supply the
+         * configuration fields you want to change; use the repository webhook update endpoint to
+         * change its active state or subscribed events. OAuth app tokens and personal access tokens
+         * (classic) need the `write:repo_hook` or `repo` scope.
          *
-         * Updates the webhook configuration for a repository. To update more information about the webhook, including
-         * the `active` state and `events`, use "Update a repository webhook." OAuth app tokens and personal access
-         * tokens (classic) need the `write:repo_hook` or `repo` scope to use this endpoint.
+         * Updates the webhook configuration for a repository. To update more information about the
+         * webhook, including the `active` state and `events`, use "Update a repository webhook."
+         * OAuth app tokens and personal access tokens (classic) need the `write:repo_hook` or
+         * `repo` scope to use this endpoint.
          */
         suspend fun updateWebhookConfigForRepo(
             owner: String,
@@ -9003,24 +9792,23 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             contentType: WebhookConfigContentType? = null,
             secret: WebhookConfigSecret? = null,
             insecureSsl: WebhookConfigInsecureSsl? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WebhookConfig> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdateWebhookConfigForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                hookId,
-                url,
-                contentType,
-                secret,
-                insecureSsl,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdateWebhookConfigForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    hookId,
+                    url,
+                    contentType,
+                    secret,
+                    insecureSsl,
+                    options,
+                )
         }
 
-        /**
-         * Returns a list of webhook deliveries for a webhook configured in a repository.
-         */
+        /** Returns a list of webhook deliveries for a webhook configured in a repository. */
         suspend fun listWebhookDeliveries(
             owner: String,
             repo: String,
@@ -9028,24 +9816,25 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             perPage: Long? = null,
             cursor: String? = null,
             status: AppsListWebhookDeliveriesStatus? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<HookDeliveryItem>> {
-            return dev.octri.showcase.github.methods.Repos.reposListWebhookDeliveriesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                hookId,
-                perPage,
-                cursor,
-                status,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListWebhookDeliveriesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    hookId,
+                    perPage,
+                    cursor,
+                    status,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a delivery record for a webhook configured in a repository. Use the repository owner, repository
-         * name, hook ID, and delivery ID to inspect the delivery status, event metadata, and request and response
-         * details.
+         * Retrieves a delivery record for a webhook configured in a repository. Use the repository
+         * owner, repository name, hook ID, and delivery ID to inspect the delivery status, event
+         * metadata, and request and response details.
          *
          * Returns a delivery for a webhook configured in a repository.
          */
@@ -9054,7 +9843,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo: String,
             hookId: Long,
             deliveryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HookDelivery> {
             return dev.octri.showcase.github.methods.Repos.reposGetWebhookDeliveryWithRawResponse(
                 clientConfig,
@@ -9062,14 +9851,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 hookId,
                 deliveryId,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use the repository
-         * owner, repository name, hook ID, and delivery ID to identify the delivery to retry. A 202 response confirms
-         * that the redelivery request was accepted.
+         * Submits a redelivery attempt for a delivery made by a webhook configured in a repository.
+         * Use the repository owner, repository name, hook ID, and delivery ID to identify the
+         * delivery to retry. A 202 response confirms that the redelivery request was accepted.
          *
          * Redeliver a webhook delivery for a webhook configured in a repository.
          */
@@ -9078,116 +9867,121 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo: String,
             hookId: Long,
             deliveryId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.github.methods.Repos.reposRedeliverWebhookDeliveryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                hookId,
-                deliveryId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposRedeliverWebhookDeliveryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    hookId,
+                    deliveryId,
+                    options,
+                )
         }
 
-        /**
-         * This will trigger a ping event to be sent to the hook.
-         */
+        /** This will trigger a ping event to be sent to the hook. */
         suspend fun pingWebhook(
             owner: String,
             repo: String,
             hookId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposPingWebhookWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 hookId,
-                options
+                options,
             )
         }
 
         /**
-         * This will trigger the hook with the latest push to the current repository if the hook is subscribed to `push`
-         * events. If the hook is not subscribed to `push` events, the server will respond with 204 but no test POST
-         * will be generated. > \[!NOTE\] > Previously `/repos/:owner/:repo/hooks/:hook_id/test`
+         * This will trigger the hook with the latest push to the current repository if the hook is
+         * subscribed to `push` events. If the hook is not subscribed to `push` events, the server
+         * will respond with 204 but no test POST will be generated. > \[!NOTE\] > Previously
+         * `/repos/:owner/:repo/hooks/:hook_id/test`
          */
         suspend fun testPushWebhook(
             owner: String,
             repo: String,
             hookId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposTestPushWebhookWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 hookId,
-                options
+                options,
             )
         }
 
         /**
-         * Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being
-         * enforced by the repository owner. The authenticated user must have admin read access to the repository.
+         * Shows whether immutable releases are enabled or disabled. Also identifies whether
+         * immutability is being enforced by the repository owner. The authenticated user must have
+         * admin read access to the repository.
          */
         suspend fun checkImmutableReleases(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CheckImmutableReleases> {
-            return dev.octri.showcase.github.methods.Repos.reposCheckImmutableReleasesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCheckImmutableReleasesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
+         * Enables immutable releases for a repository. The authenticated user must have admin
+         * access to the repository.
          */
         suspend fun enableImmutableReleases(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposEnableImmutableReleasesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposEnableImmutableReleasesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Disables immutable releases for a repository. The authenticated user must have admin access to the
-         * repository.
+         * Disables immutable releases for a repository. The authenticated user must have admin
+         * access to the repository.
          */
         suspend fun disableImmutableReleases(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDisableImmutableReleasesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDisableImmutableReleasesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-         * repository invitations.
+         * When authenticating as a user with admin rights to a repository, this endpoint will list
+         * all currently open repository invitations.
          */
         suspend fun listInvitations(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RepositoryInvitation>> {
             return dev.octri.showcase.github.methods.Repos.reposListInvitationsWithRawResponse(
                 clientConfig,
@@ -9195,21 +9989,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
-         * accepted values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation,
-         * including its repository, invitee, inviter, and permissions.
+         * Updates the permissions on a repository invitation. Supply `permissions` to set the
+         * invitee's access level; accepted values are read, write, maintain, triage, and admin. A
+         * 200 response returns the updated invitation, including its repository, invitee, inviter,
+         * and permissions.
          */
         suspend fun updateInvitation(
             owner: String,
             repo: String,
             invitationId: Long,
             permissions: ReposUpdateInvitationPermissionsEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryInvitation> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateInvitationWithRawResponse(
                 clientConfig,
@@ -9217,58 +10012,58 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 invitationId,
                 permissions,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
-         * identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and
-         * contains no response body.
+         * Deletes a repository invitation from a repository. Use the repository owner, repository
+         * name, and invitation identifier to select the invitation to remove. A 204 response
+         * confirms the invitation was deleted and contains no response body.
          */
         suspend fun deleteInvitation(
             owner: String,
             repo: String,
             invitationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteInvitationWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 invitationId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata"
-         * repository permission (read).
+         * Lists enabled issue types inherited from the repository owner. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint. Fine-grained
+         * access tokens require the "Metadata" repository permission (read).
          */
         suspend fun listIssueTypes(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<IssueType?>> {
             return dev.octri.showcase.github.methods.Repos.reposListIssueTypesWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
-         * entry contains key details and its access mode.
+         * Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate
+         * the results; each entry contains key details and its access mode.
          */
         suspend fun listDeployKeys(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<DeployKey>> {
             return dev.octri.showcase.github.methods.Repos.reposListDeployKeysWithRawResponse(
                 clientConfig,
@@ -9276,14 +10071,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
-         * `title` and `read_only` to name the key and control its access. A 201 response returns the created deploy
-         * key.
+         * Creates a deploy key that grants access to a repository. Provide the public key in `key`
+         * and optionally set `title` and `read_only` to name the key and control its access. A 201
+         * response returns the created deploy key.
          *
          * You can create a read-only deploy key.
          */
@@ -9293,7 +10088,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             key: String,
             title: String? = null,
             readOnly: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeployKey> {
             return dev.octri.showcase.github.methods.Repos.reposCreateDeployKeyWithRawResponse(
                 clientConfig,
@@ -9302,57 +10097,62 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 key,
                 title,
                 readOnly,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details
-         * you need.
+         * Retrieves a specific deploy key associated with a repository. Use `key_id` to identify
+         * the key whose details you need.
          */
         suspend fun getDeployKey(
             owner: String,
             repo: String,
             keyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeployKey> {
             return dev.octri.showcase.github.methods.Repos.reposGetDeployKeyWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 keyId,
-                options
+                options,
             )
         }
 
         /**
-         * Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
+         * Deploy keys are immutable. If you need to update a key, remove the key and create a new
+         * one instead.
          */
         suspend fun deleteDeployKey(
             owner: String,
             repo: String,
             keyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteDeployKeyWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 keyId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists languages for the specified repository. The value shown for each language is the number of bytes of
-         * code written in that language.
+         * Lists languages for the specified repository. The value shown for each language is the
+         * number of bytes of code written in that language.
          */
-        suspend fun listLanguages(owner: String, repo: String, options: RequestOptions? = null): SdkResponse<Language> {
+        suspend fun listLanguages(
+            owner: String,
+            repo: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Language> {
             return dev.octri.showcase.github.methods.Repos.reposListLanguagesWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
@@ -9363,21 +10163,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             branch: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<MergedUpstream> {
             return dev.octri.showcase.github.methods.Repos.reposMergeUpstreamWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 branch,
-                options
+                options,
             )
         }
 
         /**
-         * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
-         * optional and defaults to a generated message when omitted. If the changes are already merged, the endpoint
-         * returns 204 without a merge commit body.
+         * Merges a branch or commit into a base branch in a repository. Supply `base` and `head`;
+         * `commit_message` is optional and defaults to a generated message when omitted. If the
+         * changes are already merged, the endpoint returns 204 without a merge commit body.
          */
         suspend fun merge(
             owner: String,
@@ -9385,7 +10185,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             base: String,
             head: String,
             commitMessage: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Commit> {
             return dev.octri.showcase.github.methods.Repos.reposMergeWithRawResponse(
                 clientConfig,
@@ -9394,34 +10194,39 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 base,
                 head,
                 commitMessage,
-                options
+                options,
             )
         }
 
         /**
-         * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
-        suspend fun getPages(owner: String, repo: String, options: RequestOptions? = null): SdkResponse<Page> {
+        suspend fun getPages(
+            owner: String,
+            repo: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Page> {
             return dev.octri.showcase.github.methods.Repos.reposGetPagesWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must
-         * be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app
-         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Configures a GitHub Pages site. For more information, see "About GitHub Pages." The
+         * authenticated user must be a repository administrator, maintainer, or have the 'manage
+         * GitHub Pages settings' permission. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
         suspend fun createPagesSite(
             owner: String,
             repo: String,
             buildType: ReposCreatePagesSiteBuildTypeEnum? = null,
             source: dev.octri.showcase.github.methods.Repos.ReposCreatePagesSiteSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Page> {
             return dev.octri.showcase.github.methods.Repos.reposCreatePagesSiteWithRawResponse(
                 clientConfig,
@@ -9429,19 +10234,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 buildType,
                 source,
-                options
+                options,
             )
         }
 
         /**
-         * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`, `source`, or `cname`;
-         * `build_type` accepts `legacy` or `workflow`, and `source` accepts a branch name with an optional `/docs` path
-         * or an object containing `branch` and `path`. The authenticated user must be a repository administrator,
-         * maintainer, or have the `manage GitHub Pages settings` permission.
+         * Updates GitHub Pages settings for a repository. Provide at least one of `build_type`,
+         * `source`, or `cname`; `build_type` accepts `legacy` or `workflow`, and `source` accepts a
+         * branch name with an optional `/docs` path or an object containing `branch` and `path`.
+         * The authenticated user must be a repository administrator, maintainer, or have the
+         * `manage GitHub Pages settings` permission.
          *
-         * Updates information for a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
-         * user must be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Updates information for a GitHub Pages site. For more information, see "About GitHub
+         * Pages. The authenticated user must be a repository administrator, maintainer, or have the
+         * 'manage GitHub Pages settings' permission. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun updateInformationAboutPagesSite(
             owner: String,
@@ -9450,44 +10257,50 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             httpsEnforced: Boolean? = null,
             buildType: ReposUpdateInformationAboutPagesSiteBuildTypeEnum? = null,
             source: ReposUpdateInformationAboutPagesSiteRequestSource? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposUpdateInformationAboutPagesSiteWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                cname,
-                httpsEnforced,
-                buildType,
-                source,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposUpdateInformationAboutPagesSiteWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    cname,
+                    httpsEnforced,
+                    buildType,
+                    source,
+                    options,
+                )
         }
 
         /**
-         * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
-         * repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens
-         * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+         * Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The
+         * authenticated user must be a repository administrator, maintainer, or have the 'manage
+         * GitHub Pages settings' permission. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` scope to use this endpoint.
          */
-        suspend fun deletePagesSite(owner: String, repo: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        suspend fun deletePagesSite(
+            owner: String,
+            repo: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeletePagesSiteWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo`
-         * scope to use this endpoint.
+         * Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun listPagesBuilds(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<PageBuild>> {
             return dev.octri.showcase.github.methods.Repos.reposListPagesBuildsWithRawResponse(
                 clientConfig,
@@ -9495,73 +10308,74 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * You can request that your site be built from the latest revision on the default branch. This has the same
-         * effect as pushing a commit to your default branch, but does not require an additional commit. Manually
-         * triggering page builds can be helpful when diagnosing build warnings and failures. Build requests are limited
-         * to one concurrent build per repository and one concurrent build per requester. If you request a build while
-         * another is still in progress, the second request…
+         * You can request that your site be built from the latest revision on the default branch.
+         * This has the same effect as pushing a commit to your default branch, but does not require
+         * an additional commit. Manually triggering page builds can be helpful when diagnosing
+         * build warnings and failures. Build requests are limited to one concurrent build per
+         * repository and one concurrent build per requester. If you request a build while another
+         * is still in progress, the second request…
          */
         suspend fun requestPagesBuild(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PageBuildStatus> {
             return dev.octri.showcase.github.methods.Repos.reposRequestPagesBuildWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal
-         * access tokens (classic) need the `repo` scope to use this endpoint.
+         * Gets information about the single most recent build of a GitHub Pages site. OAuth app
+         * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getLatestPagesBuild(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PageBuild> {
             return dev.octri.showcase.github.methods.Repos.reposGetLatestPagesBuildWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to
-         * identify the repository and build; the response includes the build status, commit, duration, timestamps,
-         * error details, and pusher.
+         * Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`,
+         * and `build_id` to identify the repository and build; the response includes the build
+         * status, commit, duration, timestamps, error details, and pusher.
          *
-         * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens (classic) need the
-         * `repo` scope to use this endpoint.
+         * Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun getPagesBuild(
             owner: String,
             repo: String,
             buildId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PageBuild> {
             return dev.octri.showcase.github.methods.Repos.reposGetPagesBuildWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 buildId,
-                options
+                options,
             )
         }
 
         /**
-         * Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
-         * repository.
+         * Create a GitHub Pages deployment for a repository. The authenticated user must have write
+         * permission to the repository.
          */
         suspend fun createPagesDeployment(
             owner: String,
@@ -9571,200 +10385,218 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             artifactId: Double? = null,
             artifactUrl: String? = null,
             environment: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PageDeployment> {
-            return dev.octri.showcase.github.methods.Repos.reposCreatePagesDeploymentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pagesBuildVersion,
-                oidcToken,
-                artifactId,
-                artifactUrl,
-                environment,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreatePagesDeploymentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pagesBuildVersion,
+                    oidcToken,
+                    artifactId,
+                    artifactUrl,
+                    environment,
+                    options,
+                )
         }
 
         /**
-         * Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for
-         * the GitHub Pages site.
+         * Gets the current status of a GitHub Pages deployment. The authenticated user must have
+         * read permission for the GitHub Pages site.
          */
         suspend fun getPagesDeployment(
             owner: String,
             repo: String,
             pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PagesDeploymentStatus> {
             return dev.octri.showcase.github.methods.Repos.reposGetPagesDeploymentWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 pagesDeploymentId,
-                options
+                options,
             )
         }
 
         /**
-         * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the GitHub Pages
-         * site.
+         * Cancels a GitHub Pages deployment. The authenticated user must have write permissions for
+         * the GitHub Pages site.
          */
         suspend fun cancelPagesDeployment(
             owner: String,
             repo: String,
             pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposCancelPagesDeploymentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                pagesDeploymentId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCancelPagesDeploymentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    pagesDeploymentId,
+                    options,
+                )
         }
 
         /**
-         * Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages.
-         * The first request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task
-         * to get the results for the domain. After the background task completes, subsequent requests to this endpoint
-         * return a `200 OK` status with the health check results in the response. The authenticated user must be a
-         * repository administrator, maintainer, or have…
+         * Gets a health check of the DNS settings for the `CNAME` record configured for a
+         * repository's GitHub Pages. The first request to this endpoint returns a `202 Accepted`
+         * status and starts an asynchronous background task to get the results for the domain.
+         * After the background task completes, subsequent requests to this endpoint return a `200
+         * OK` status with the health check results in the response. The authenticated user must be
+         * a repository administrator, maintainer, or have…
          */
         suspend fun getPagesHealthCheck(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PagesHealthCheck> {
             return dev.octri.showcase.github.methods.Repos.reposGetPagesHealthCheckWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a boolean indicating whether or not private vulnerability reporting is enabled for the repository.
-         * For more information, see "Evaluating the security settings of a repository".
+         * Returns a boolean indicating whether or not private vulnerability reporting is enabled
+         * for the repository. For more information, see "Evaluating the security settings of a
+         * repository".
          */
         suspend fun checkPrivateVulnerabilityReporting(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.Repos.ReposCheckPrivateVulnerabilityReportingResponse> {
-            return dev.octri.showcase.github.methods.Repos.reposCheckPrivateVulnerabilityReportingWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.Repos.ReposCheckPrivateVulnerabilityReportingResponse
+        > {
+            return dev.octri.showcase.github.methods.Repos
+                .reposCheckPrivateVulnerabilityReportingWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Enables private vulnerability reporting for a repository. The authenticated user must have admin access to
-         * the repository. For more information, see "Privately reporting a security vulnerability."
+         * Enables private vulnerability reporting for a repository. The authenticated user must
+         * have admin access to the repository. For more information, see "Privately reporting a
+         * security vulnerability."
          */
         suspend fun enablePrivateVulnerabilityReporting(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposEnablePrivateVulnerabilityReportingWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposEnablePrivateVulnerabilityReportingWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Disables private vulnerability reporting for a repository. The authenticated user must have admin access to
-         * the repository. For more information, see "Privately reporting a security vulnerability".
+         * Disables private vulnerability reporting for a repository. The authenticated user must
+         * have admin access to the repository. For more information, see "Privately reporting a
+         * security vulnerability".
          */
         suspend fun disablePrivateVulnerabilityReporting(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDisablePrivateVulnerabilityReportingWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDisablePrivateVulnerabilityReportingWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Gets all custom property values that are set for a repository. Users with read access to the repository can
-         * use this endpoint.
+         * Gets all custom property values that are set for a repository. Users with read access to
+         * the repository can use this endpoint.
          */
         suspend fun customPropertiesForReposGetRepositoryValues(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CustomPropertyValue>> {
-            return dev.octri.showcase.github.methods.Repos.reposCustomPropertiesForReposGetRepositoryValuesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCustomPropertiesForReposGetRepositoryValuesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Create new or update existing custom property values for a repository. Using a value of `null` for a custom
-         * property will remove or 'unset' the property value from the repository. Repository admins and other users
-         * with the repository-level "edit custom property values" fine-grained permission can use this endpoint.
+         * Create new or update existing custom property values for a repository. Using a value of
+         * `null` for a custom property will remove or 'unset' the property value from the
+         * repository. Repository admins and other users with the repository-level "edit custom
+         * property values" fine-grained permission can use this endpoint.
          */
         suspend fun customPropertiesForReposCreateOrUpdateRepositoryValues(
             owner: String,
             repo: String,
             properties: List<CustomPropertyValue>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposCustomPropertiesForReposCreateOrUpdateRepositoryValuesWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                properties,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCustomPropertiesForReposCreateOrUpdateRepositoryValuesWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    properties,
+                    options,
+                )
         }
 
         /**
-         * Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
-         * information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This
-         * is the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the
-         * README in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+         * Gets the preferred README for a repository. This endpoint supports the following custom
+         * media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the default
+         * if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the
+         * README in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup
+         * library.
          */
         suspend fun getReadme(
             owner: String,
             repo: String,
             ref: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentFile> {
             return dev.octri.showcase.github.methods.Repos.reposGetReadmeWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * Gets the README from a repository directory. This endpoint supports the following custom media types. For
-         * more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents.
-         * This is the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the
-         * README in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup library.
+         * Gets the README from a repository directory. This endpoint supports the following custom
+         * media types. For more information, see "Media types." -
+         * **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the default
+         * if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the
+         * README in HTML. Markup languages are rendered to HTML using GitHub's open-source Markup
+         * library.
          */
         suspend fun getReadmeInDirectory(
             owner: String,
             repo: String,
             dir: String,
             ref: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentFile> {
             return dev.octri.showcase.github.methods.Repos.reposGetReadmeInDirectoryWithRawResponse(
                 clientConfig,
@@ -9772,21 +10604,22 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 dir,
                 ref,
-                options
+                options,
             )
         }
 
         /**
-         * This returns a list of releases, which does not include regular Git tags that have not been associated with a
-         * release. To get a list of Git tags, use the Repository Tags API. Information about published releases are
-         * available to everyone. Only users with push access will receive listings for draft releases.
+         * This returns a list of releases, which does not include regular Git tags that have not
+         * been associated with a release. To get a list of Git tags, use the Repository Tags API.
+         * Information about published releases are available to everyone. Only users with push
+         * access will receive listings for draft releases.
          */
         suspend fun listReleases(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Release>> {
             return dev.octri.showcase.github.methods.Repos.reposListReleasesWithRawResponse(
                 clientConfig,
@@ -9794,15 +10627,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Users with push access to the repository can create a release. > !NOTE] > If the commit identified by
-         * `target_commitish` (or, when `target_commitish` is omitted, the latest commit on the default branch) adds or
-         * modifies any file under `.github/workflows/` relative to the repository's default branch, the authenticating
-         * token must be authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some
+         * Users with push access to the repository can create a release. > !NOTE] > If the commit
+         * identified by `target_commitish` (or, when `target_commitish` is omitted, the latest
+         * commit on the default branch) adds or modifies any file under `.github/workflows/`
+         * relative to the repository's default branch, the authenticating token must be authorized
+         * to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some
          * authentication paths surface `403 Resource not accessible…
          */
         suspend fun createRelease(
@@ -9817,7 +10651,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             discussionCategoryName: String? = null,
             generateReleaseNotes: Boolean? = null,
             makeLatest: ReposCreateReleaseMakeLatestEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Release> {
             return dev.octri.showcase.github.methods.Repos.reposCreateReleaseWithRawResponse(
                 clientConfig,
@@ -9832,35 +10666,36 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 discussionCategoryName,
                 generateReleaseNotes,
                 makeLatest,
-                options
+                options,
             )
         }
 
         /**
-         * To download the asset's binary content: - If within a browser, fetch the location specified in the
-         * `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request
-         * to `application/octet-stream`. The API will either redirect the client to the location, or stream it directly
-         * if possible. API clients should handle both a `200` or `302` response.
+         * To download the asset's binary content: - If within a browser, fetch the location
+         * specified in the `browser_download_url` key provided in the response. - Alternatively,
+         * set the `Accept` header of the request to `application/octet-stream`. The API will either
+         * redirect the client to the location, or stream it directly if possible. API clients
+         * should handle both a `200` or `302` response.
          */
         suspend fun getReleaseAsset(
             owner: String,
             repo: String,
             assetId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ReleaseAsset> {
             return dev.octri.showcase.github.methods.Repos.reposGetReleaseAssetWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 assetId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the name, label, or state of a release asset in a repository. The authenticated user must have push
-         * access to the repository; supply any of `name`, `label`, or `state` that you want to change. The response
-         * includes the updated release asset details.
+         * Updates the name, label, or state of a release asset in a repository. The authenticated
+         * user must have push access to the repository; supply any of `name`, `label`, or `state`
+         * that you want to change. The response includes the updated release asset details.
          *
          * Users with push access to the repository can edit a release asset.
          */
@@ -9871,7 +10706,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             label: String? = null,
             state: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ReleaseAsset> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateReleaseAssetWithRawResponse(
                 clientConfig,
@@ -9881,33 +10716,35 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 name,
                 label,
                 state,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a release asset from a repository. Use this operation when you no longer want the asset associated
-         * with the repository's release. The authenticated user must have permission to modify the repository.
+         * Deletes a release asset from a repository. Use this operation when you no longer want the
+         * asset associated with the repository's release. The authenticated user must have
+         * permission to modify the repository.
          */
         suspend fun deleteReleaseAsset(
             owner: String,
             repo: String,
             assetId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteReleaseAssetWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 assetId,
-                options
+                options,
             )
         }
 
         /**
-         * Generate a name and body describing a release. The body content will be markdown formatted and contain
-         * information like the changes since last release and users who contributed. The generated release notes are
-         * not saved anywhere. They are intended to be generated and used when creating a new release.
+         * Generate a name and body describing a release. The body content will be markdown
+         * formatted and contain information like the changes since last release and users who
+         * contributed. The generated release notes are not saved anywhere. They are intended to be
+         * generated and used when creating a new release.
          */
         suspend fun generateReleaseNotes(
             owner: String,
@@ -9916,7 +10753,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             targetCommitish: String? = null,
             previousTagName: String? = null,
             configurationFilePath: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ReleaseNotesContent> {
             return dev.octri.showcase.github.methods.Repos.reposGenerateReleaseNotesWithRawResponse(
                 clientConfig,
@@ -9926,31 +10763,32 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 targetCommitish,
                 previousTagName,
                 configurationFilePath,
-                options
+                options,
             )
         }
 
         /**
-         * View the latest published full release for the repository. The latest release is the most recent
-         * non-prerelease, non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the
-         * date of the commit used for the release, and not the date when the release was drafted or published.
+         * View the latest published full release for the repository. The latest release is the most
+         * recent non-prerelease, non-draft release, sorted by the `created_at` attribute. The
+         * `created_at` attribute is the date of the commit used for the release, and not the date
+         * when the release was drafted or published.
          */
         suspend fun getLatestRelease(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Release> {
             return dev.octri.showcase.github.methods.Repos.reposGetLatestReleaseWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want
-         * to retrieve.
+         * Retrieves a published release from a repository by its tag name. Use `tag` to identify
+         * the release you want to retrieve.
          *
          * Get a published release with the specified tag.
          */
@@ -9958,42 +10796,43 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             tag: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Release> {
             return dev.octri.showcase.github.methods.Repos.reposGetReleaseByTagWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 tag,
-                options
+                options,
             )
         }
 
         /**
-         * Gets a public release with the specified release ID. > !NOTE] > This returns an `upload_url` key
-         * corresponding to the endpoint for uploading release assets. This key is a hypermedia resource. For more
-         * information, see "\[Getting started with the REST API."
+         * Gets a public release with the specified release ID. > !NOTE] > This returns an
+         * `upload_url` key corresponding to the endpoint for uploading release assets. This key is
+         * a hypermedia resource. For more information, see "\[Getting started with the REST API."
          */
         suspend fun getRelease(
             owner: String,
             repo: String,
             releaseId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Release> {
             return dev.octri.showcase.github.methods.Repos.reposGetReleaseWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 releaseId,
-                options
+                options,
             )
         }
 
         /**
-         * Users with push access to the repository can edit a release. > !NOTE] > If the resolved target commit (the
-         * new value of `target_commitish` if you are changing it, otherwise the existing target) adds or modifies any
-         * file under `.github/workflows/` relative to the repository's default branch, the authenticating token must be
-         * authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
+         * Users with push access to the repository can edit a release. > !NOTE] > If the resolved
+         * target commit (the new value of `target_commitish` if you are changing it, otherwise the
+         * existing target) adds or modifies any file under `.github/workflows/` relative to the
+         * repository's default branch, the authenticating token must be authorized to modify
+         * workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
          * surface `403 Resource not accessible by…
          */
         suspend fun updateRelease(
@@ -10008,7 +10847,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             prerelease: Boolean? = null,
             makeLatest: ReposUpdateReleaseMakeLatestEnum? = null,
             discussionCategoryName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Release> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateReleaseWithRawResponse(
                 clientConfig,
@@ -10023,31 +10862,29 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 prerelease,
                 makeLatest,
                 discussionCategoryName,
-                options
+                options,
             )
         }
 
-        /**
-         * Users with push access to the repository can delete a release.
-         */
+        /** Users with push access to the repository can delete a release. */
         suspend fun deleteRelease(
             owner: String,
             repo: String,
             releaseId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteReleaseWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 releaseId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-         * results.
+         * Lists the assets attached to a specific release in a repository. Use `page` and
+         * `per_page` to paginate the results.
          */
         suspend fun listReleaseAssets(
             owner: String,
@@ -10055,7 +10892,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             releaseId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ReleaseAsset>> {
             return dev.octri.showcase.github.methods.Repos.reposListReleaseAssetsWithRawResponse(
                 clientConfig,
@@ -10064,20 +10901,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 releaseId,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned
-         * when creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
-         * `Content-Type` header. The API may rename filenames containing special characters or leading or trailing
-         * periods.
+         * Uploads a binary asset to a specific release in a repository. Use the release-specific
+         * `upload_url` returned when creating the release, provide the asset filename in `name`,
+         * and send the raw file data with a media-type `Content-Type` header. The API may rename
+         * filenames containing special characters or leading or trailing periods.
          *
-         * This endpoint makes use of a Hypermedia relation to determine which URL to access. The endpoint you call to
-         * upload release assets is specific to your release. Use the `upload_url` returned in the response of the
-         * Create a release endpoint to upload a release asset. You need to use an HTTP client which supports SNI to
-         * make calls to this endpoint. Most libraries will set the required `Content-Length` header automatically. Use
+         * This endpoint makes use of a Hypermedia relation to determine which URL to access. The
+         * endpoint you call to upload release assets is specific to your release. Use the
+         * `upload_url` returned in the response of the Create a release endpoint to upload a
+         * release asset. You need to use an HTTP client which supports SNI to make calls to this
+         * endpoint. Most libraries will set the required `Content-Length` header automatically. Use
          * the required `Content-Type` header to provide the…
          */
         suspend fun uploadReleaseAsset(
@@ -10087,7 +10925,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             name: String,
             label: String? = null,
             body: ByteArray? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ReleaseAsset> {
             return dev.octri.showcase.github.methods.Repos.reposUploadReleaseAssetWithRawResponse(
                 clientConfig,
@@ -10097,15 +10935,16 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 name,
                 label,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that
-         * would apply to a branch with that name will be returned. All active rules that apply will be returned,
-         * regardless of the level at which they are configured (e.g. repository or organization). Rules in rulesets
-         * with "evaluate" or "disabled" enforcement statuses are not returned.
+         * Returns all active rules that apply to the specified branch. The branch does not need to
+         * exist; rules that would apply to a branch with that name will be returned. All active
+         * rules that apply will be returned, regardless of the level at which they are configured
+         * (e.g. repository or organization). Rules in rulesets with "evaluate" or "disabled"
+         * enforcement statuses are not returned.
          */
         suspend fun getBranchRules(
             owner: String,
@@ -10113,7 +10952,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             branch: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RepositoryRuleDetailed>> {
             return dev.octri.showcase.github.methods.Repos.reposGetBranchRulesWithRawResponse(
                 clientConfig,
@@ -10122,13 +10961,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 branch,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels
-         * and `targets` to filter by a comma-separated list of rule targets.
+         * Lists the rulesets for a repository. Use `includes_parents` to include rulesets
+         * configured at higher levels and `targets` to filter by a comma-separated list of rule
+         * targets.
          *
          * Get all the rulesets for a repository.
          */
@@ -10139,7 +10979,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             includesParents: Boolean? = null,
             targets: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RepositoryRuleset>> {
             return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetsWithRawResponse(
                 clientConfig,
@@ -10149,14 +10989,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 page,
                 includesParents,
                 targets,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
-         * `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and
-         * which rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
+         * Creates a ruleset for a repository to apply rules when its specified conditions are met.
+         * Supply a `name` and `enforcement` level, and use `target`, `conditions`, and `rules` to
+         * configure where the ruleset applies and which rules it enforces. You can also configure
+         * actors that can bypass the ruleset with `bypass_actors`.
          *
          * Create a ruleset for a repository.
          */
@@ -10169,7 +11010,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors: List<RepositoryRulesetBypassActor>? = null,
             conditions: RepositoryRulesetConditions? = null,
             rules: List<RepositoryRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposCreateRepoRulesetWithRawResponse(
                 clientConfig,
@@ -10181,13 +11022,13 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 bypassActors,
                 conditions,
                 rules,
-                options
+                options,
             )
         }
 
         /**
-         * Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-         * repository."
+         * Lists suites of rule evaluations at the repository level. For more information, see
+         * "Managing rulesets for a repository."
          */
         suspend fun getRepoRuleSuites(
             owner: String,
@@ -10199,7 +11040,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RuleSuites> {
             return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuitesWithRawResponse(
                 clientConfig,
@@ -10212,20 +11053,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 evaluateStatus,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Gets information about a suite of rule evaluations from within a repository. For more information, see
-         * "Managing rulesets for a repository."
+         * Gets information about a suite of rule evaluations from within a repository. For more
+         * information, see "Managing rulesets for a repository."
          */
         suspend fun getRepoRuleSuite(
             owner: String,
             repo: String,
             ruleSuiteId: Long,
             includeMetadata: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RuleSuite> {
             return dev.octri.showcase.github.methods.Repos.reposGetRepoRuleSuiteWithRawResponse(
                 clientConfig,
@@ -10233,20 +11074,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 ruleSuiteId,
                 includeMetadata,
-                options
+                options,
             )
         }
 
         /**
-         * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors`
-         * property is only returned if the user making the API request has write access to the ruleset.
+         * Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the
+         * `bypass_actors` property is only returned if the user making the API request has write
+         * access to the ruleset.
          */
         suspend fun getRepoRuleset(
             owner: String,
             repo: String,
             rulesetId: Long,
             includesParents: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetWithRawResponse(
                 clientConfig,
@@ -10254,14 +11096,15 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 rulesetId,
                 includesParents,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
-         * including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules
-         * before enforcement; this option is available only with GitHub Enterprise.
+         * Replaces a repository ruleset with the supplied configuration. Supply the ruleset
+         * properties you want to set, including its target, enforcement level, bypass actors,
+         * conditions, or rules. Use `evaluate` to test rules before enforcement; this option is
+         * available only with GitHub Enterprise.
          *
          * Update a ruleset for a repository.
          */
@@ -10275,7 +11118,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             bypassActors: List<RepositoryRulesetBypassActor>? = null,
             conditions: RepositoryRulesetConditions? = null,
             rules: List<RepositoryRule>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RepositoryRuleset> {
             return dev.octri.showcase.github.methods.Repos.reposUpdateRepoRulesetWithRawResponse(
                 clientConfig,
@@ -10288,13 +11131,14 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 bypassActors,
                 conditions,
                 rules,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
-         * with `ruleset_id`. The operation returns no content when the ruleset is deleted.
+         * Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and
+         * specify the ruleset with `ruleset_id`. The operation returns no content when the ruleset
+         * is deleted.
          *
          * Delete a ruleset for a repository.
          */
@@ -10302,21 +11146,21 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             owner: String,
             repo: String,
             rulesetId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.github.methods.Repos.reposDeleteRepoRulesetWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 rulesetId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
-         * `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the
-         * update time.
+         * Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset
+         * and `page` and `per_page` to navigate its history. Each result identifies the version,
+         * the actor who updated it, and the update time.
          *
          * Get the history of a repository ruleset.
          */
@@ -10326,23 +11170,25 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             rulesetId: Long,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RulesetVersion>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetHistoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                rulesetId,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetRepoRulesetHistoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    rulesetId,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
-         * `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the
-         * version details and the ruleset state for that version.
+         * Retrieves a specific historical version of a repository ruleset. Identify the repository
+         * and ruleset with `owner`, `repo`, and `ruleset_id`, then specify the version with
+         * `version_id`. The response includes the version details and the ruleset state for that
+         * version.
          *
          * Get a version of a repository ruleset.
          */
@@ -10351,117 +11197,125 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             repo: String,
             rulesetId: Long,
             versionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RulesetVersionWithState> {
-            return dev.octri.showcase.github.methods.Repos.reposGetRepoRulesetVersionWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                rulesetId,
-                versionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetRepoRulesetVersionWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    rulesetId,
+                    versionId,
+                    options,
+                )
         }
 
         /**
-         * Returns a weekly aggregate of the number of additions and deletions pushed to a repository. > \[!NOTE\] >
-         * This endpoint can only be used for repositories with fewer than 10,000 commits. If the repository contains
-         * 10,000 or more commits, a 422 status code will be returned.
+         * Returns a weekly aggregate of the number of additions and deletions pushed to a
+         * repository. > \[!NOTE\] > This endpoint can only be used for repositories with fewer than
+         * 10,000 commits. If the repository contains 10,000 or more commits, a 422 status code will
+         * be returned.
          */
         suspend fun getCodeFrequencyStats(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeFrequencyStat>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCodeFrequencyStatsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCodeFrequencyStatsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day,
-         * starting on `Sunday`.
+         * Returns the last year of commit activity grouped by week. The `days` array is a group of
+         * commits per day, starting on `Sunday`.
          */
         suspend fun getCommitActivityStats(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CommitActivity>> {
-            return dev.octri.showcase.github.methods.Repos.reposGetCommitActivityStatsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetCommitActivityStatsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Returns the `total` number of commits authored by the contributor. In addition, the response includes a
-         * Weekly Hash (`weeks` array) with the following information: * `w` - Start of the week, given as a Unix
-         * timestamp. * `a` - Number of additions * `d` - Number of deletions * `c` - Number of commits > \[!NOTE\] >
-         * This endpoint will return `0` values for all addition and deletion counts in repositories with 10,000 or more
-         * commits.
+         * Returns the `total` number of commits authored by the contributor. In addition, the
+         * response includes a Weekly Hash (`weeks` array) with the following information: * `w` -
+         * Start of the week, given as a Unix timestamp. * `a` - Number of additions * `d` - Number
+         * of deletions * `c` - Number of commits > \[!NOTE\] > This endpoint will return `0` values
+         * for all addition and deletion counts in repositories with 10,000 or more commits.
          */
         suspend fun getContributorsStats(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ContributorActivity>> {
             return dev.octri.showcase.github.methods.Repos.reposGetContributorsStatsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is everyone combined,
-         * including the `owner` in the last 52 weeks. If you'd like to get the commit counts for non-owners, you can
-         * subtract `owner` from `all`. The array order is oldest week (index 0) to most recent week. The most recent
-         * week is seven days ago at UTC midnight to today at UTC midnight.
+         * Returns the total commit counts for the `owner` and total commit counts in `all`. `all`
+         * is everyone combined, including the `owner` in the last 52 weeks. If you'd like to get
+         * the commit counts for non-owners, you can subtract `owner` from `all`. The array order is
+         * oldest week (index 0) to most recent week. The most recent week is seven days ago at UTC
+         * midnight to today at UTC midnight.
          */
         suspend fun getParticipationStats(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ParticipationStats> {
-            return dev.octri.showcase.github.methods.Repos.reposGetParticipationStatsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposGetParticipationStatsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday - Saturday * `0-23`:
-         * Hour of day * Number of commits For example, `[2, 14, 25]` indicates that there were 25 total commits, during
-         * the 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
+         * Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday -
+         * Saturday * `0-23`: Hour of day * Number of commits For example, `[2, 14, 25]` indicates
+         * that there were 25 total commits, during the 2:00pm hour on Tuesdays. All times are based
+         * on the time zone of individual commits.
          */
         suspend fun getPunchCardStats(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<CodeFrequencyStat>> {
             return dev.octri.showcase.github.methods.Repos.reposGetPunchCardStatsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a commit status for a specific commit in a repository. You need push access to the repository, and
-         * `state` must be one of the supported values; each `sha` and `context` pair is limited to 1,000 statuses.
+         * Creates a commit status for a specific commit in a repository. You need push access to
+         * the repository, and `state` must be one of the supported values; each `sha` and `context`
+         * pair is limited to 1,000 statuses.
          *
-         * Users with push access in a repository can create commit statuses for a given SHA. Note: there is a limit of
-         * 1000 statuses per `sha` and `context` within a repository. Attempts to create more than 1000 statuses will
-         * result in a validation error.
+         * Users with push access in a repository can create commit statuses for a given SHA. Note:
+         * there is a limit of 1000 statuses per `sha` and `context` within a repository. Attempts
+         * to create more than 1000 statuses will result in a validation error.
          */
         suspend fun createCommitStatus(
             owner: String,
@@ -10471,7 +11325,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             targetUrl: String? = null,
             description: String? = null,
             context: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Status> {
             return dev.octri.showcase.github.methods.Repos.reposCreateCommitStatusWithRawResponse(
                 clientConfig,
@@ -10482,20 +11336,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 targetUrl,
                 description,
                 context,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
-         * page.
+         * Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with
+         * up to 100 tags per page.
          */
         suspend fun listTags(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Tag>> {
             return dev.octri.showcase.github.methods.Repos.reposListTagsWithRawResponse(
                 clientConfig,
@@ -10503,47 +11357,51 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you
-         * omit it, the repository's default branch is used. Follow the redirect or use its `Location` header to make a
-         * second GET request; download links for private repositories expire after five minutes.
+         * Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag,
+         * or commit; if you omit it, the repository's default branch is used. Follow the redirect
+         * or use its `Location` header to make a second GET request; download links for private
+         * repositories expire after five minutes.
          *
-         * Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the repository’s default
-         * branch (usually `main`) will be used. Please make sure your HTTP framework is configured to follow redirects
-         * or you will need to use the `Location` header to make a second `GET` request. > \[!NOTE\] > For private
-         * repositories, these links are temporary and expire after five minutes.
+         * Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the
+         * repository’s default branch (usually `main`) will be used. Please make sure your HTTP
+         * framework is configured to follow redirects or you will need to use the `Location` header
+         * to make a second `GET` request. > \[!NOTE\] > For private repositories, these links are
+         * temporary and expire after five minutes.
          */
         suspend fun downloadTarballArchive(
             owner: String,
             repo: String,
             ref: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Repos.reposDownloadTarballArchiveWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDownloadTarballArchiveWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    options,
+                )
         }
 
         /**
-         * Lists the teams that have access to the specified repository and that are also visible to the authenticated
-         * user. For a public repository, a team is listed only if that team added the public repository explicitly.
-         * OAuth app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this
-         * endpoint with a public repository, and `repo` scope to use this endpoint with a private repository.
+         * Lists the teams that have access to the specified repository and that are also visible to
+         * the authenticated user. For a public repository, a team is listed only if that team added
+         * the public repository explicitly. OAuth app tokens and personal access tokens (classic)
+         * need the `public_repo` or `repo` scope to use this endpoint with a public repository, and
+         * `repo` scope to use this endpoint with a private repository.
          */
         suspend fun listTeams(
             owner: String,
             repo: String,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Team>> {
             return dev.octri.showcase.github.methods.Repos.reposListTeamsWithRawResponse(
                 clientConfig,
@@ -10551,19 +11409,20 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+         * Retrieves the topic names associated with a repository. Use `page` and `per_page` to
+         * paginate the results.
          */
         suspend fun getAllTopics(
             owner: String,
             repo: String,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Topic> {
             return dev.octri.showcase.github.methods.Repos.reposGetAllTopicsWithRawResponse(
                 clientConfig,
@@ -10571,107 +11430,108 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 repo,
                 page,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
-         * array to clear all topics, and note that topic names are saved as lowercase.
+         * Replaces all topics associated with a repository. Supply `names` with the complete topic
+         * list; send an empty array to clear all topics, and note that topic names are saved as
+         * lowercase.
          */
         suspend fun replaceAllTopics(
             owner: String,
             repo: String,
             names: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Topic> {
             return dev.octri.showcase.github.methods.Repos.reposReplaceAllTopicsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 names,
-                options
+                options,
             )
         }
 
         /**
-         * Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to
-         * UTC midnight of the beginning of the day or week. Week begins on Monday.
+         * Get the total number of clones and breakdown per day or week for the last 14 days.
+         * Timestamps are aligned to UTC midnight of the beginning of the day or week. Week begins
+         * on Monday.
          */
         suspend fun getClones(
             owner: String,
             repo: String,
             per: ReposGetClonesPer? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CloneTraffic> {
             return dev.octri.showcase.github.methods.Repos.reposGetClonesWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 per,
-                options
+                options,
             )
         }
 
-        /**
-         * Get the top 10 popular contents over the last 14 days.
-         */
+        /** Get the top 10 popular contents over the last 14 days. */
         suspend fun getTopPaths(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ContentTraffic>> {
             return dev.octri.showcase.github.methods.Repos.reposGetTopPathsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review
-         * which sources drive visits to the repository.
+         * Retrieves the top 10 referral sources for a repository over the last 14 days. Use this
+         * endpoint to review which sources drive visits to the repository.
          *
          * Get the top 10 referrers over the last 14 days.
          */
         suspend fun getTopReferrers(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<ReferrerTraffic>> {
             return dev.octri.showcase.github.methods.Repos.reposGetTopReferrersWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
-                options
+                options,
             )
         }
 
         /**
-         * Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to
-         * UTC midnight of the beginning of the day or week. Week begins on Monday.
+         * Get the total number of views and breakdown per day or week for the last 14 days.
+         * Timestamps are aligned to UTC midnight of the beginning of the day or week. Week begins
+         * on Monday.
          */
         suspend fun getViews(
             owner: String,
             repo: String,
             per: ReposGetClonesPer? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ViewTraffic> {
             return dev.octri.showcase.github.methods.Repos.reposGetViewsWithRawResponse(
                 clientConfig,
                 owner,
                 repo,
                 per,
-                options
+                options,
             )
         }
 
         /**
-         * A transfer request will need to be accepted by the new owner when transferring a personal repository to
-         * another user. The response will contain the original `owner`, and the transfer will continue asynchronously.
-         * For more details on the requirements to transfer personal and organization-owned repositories, see about
-         * repository transfers.
+         * A transfer request will need to be accepted by the new owner when transferring a personal
+         * repository to another user. The response will contain the original `owner`, and the
+         * transfer will continue asynchronously. For more details on the requirements to transfer
+         * personal and organization-owned repositories, see about repository transfers.
          */
         suspend fun transfer(
             owner: String,
@@ -10679,7 +11539,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             newOwner: String,
             newName: String? = null,
             teamIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<MinimalRepository> {
             return dev.octri.showcase.github.methods.Repos.reposTransferWithRawResponse(
                 clientConfig,
@@ -10688,94 +11548,103 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 newOwner,
                 newName,
                 teamIds,
-                options
+                options,
             )
         }
 
         /**
-         * Shows whether dependency alerts are enabled or disabled for a repository. The authenticated user must have
-         * admin read access to the repository. For more information, see "About security alerts for vulnerable
-         * dependencies".
+         * Shows whether dependency alerts are enabled or disabled for a repository. The
+         * authenticated user must have admin read access to the repository. For more information,
+         * see "About security alerts for vulnerable dependencies".
          */
         suspend fun checkVulnerabilityAlerts(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposCheckVulnerabilityAlertsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCheckVulnerabilityAlertsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Enables dependency alerts and the dependency graph for a repository. The authenticated user must have admin
-         * access to the repository. For more information, see "About security alerts for vulnerable dependencies".
+         * Enables dependency alerts and the dependency graph for a repository. The authenticated
+         * user must have admin access to the repository. For more information, see "About security
+         * alerts for vulnerable dependencies".
          */
         suspend fun enableVulnerabilityAlerts(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposEnableVulnerabilityAlertsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposEnableVulnerabilityAlertsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Disables dependency alerts and the dependency graph for a repository. The authenticated user must have admin
-         * access to the repository. For more information, see "About security alerts for vulnerable dependencies".
+         * Disables dependency alerts and the dependency graph for a repository. The authenticated
+         * user must have admin access to the repository. For more information, see "About security
+         * alerts for vulnerable dependencies".
          */
         suspend fun disableVulnerabilityAlerts(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDisableVulnerabilityAlertsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDisableVulnerabilityAlertsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
 
         /**
-         * Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a branch, tag, or
-         * commit; if omitted, the repository’s default branch is used. Follow the redirect or use its `Location` header
-         * to make a second GET request; download links for private repositories expire after five minutes.
+         * Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a
+         * branch, tag, or commit; if omitted, the repository’s default branch is used. Follow the
+         * redirect or use its `Location` header to make a second GET request; download links for
+         * private repositories expire after five minutes.
          *
-         * Gets a redirect URL to download a zip archive for a repository. If you omit `:ref`, the repository’s default
-         * branch (usually `main`) will be used. Please make sure your HTTP framework is configured to follow redirects
-         * or you will need to use the `Location` header to make a second `GET` request. > \[!NOTE\] > For private
-         * repositories, these links are temporary and expire after five minutes. If the repository is empty, you will
-         * receive a 404 when you follow the redirect.
+         * Gets a redirect URL to download a zip archive for a repository. If you omit `:ref`, the
+         * repository’s default branch (usually `main`) will be used. Please make sure your HTTP
+         * framework is configured to follow redirects or you will need to use the `Location` header
+         * to make a second `GET` request. > \[!NOTE\] > For private repositories, these links are
+         * temporary and expire after five minutes. If the repository is empty, you will receive a
+         * 404 when you follow the redirect.
          */
         suspend fun downloadZipballArchive(
             owner: String,
             repo: String,
             ref: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Any> {
-            return dev.octri.showcase.github.methods.Repos.reposDownloadZipballArchiveWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                ref,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDownloadZipballArchiveWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    ref,
+                    options,
+                )
         }
 
         /**
-         * Creates a new repository using a repository template. Use the `template_owner` and `template_repo` route
-         * parameters to specify the repository to use as the template. If the repository is not public, the
-         * authenticated user must own or be a member of an organization that owns the repository. To check if a
-         * repository is available to use as a template, get the repository's information using the Get a repository
-         * endpoint and check that the `is_template` key is `true`. OAuth app…
+         * Creates a new repository using a repository template. Use the `template_owner` and
+         * `template_repo` route parameters to specify the repository to use as the template. If the
+         * repository is not public, the authenticated user must own or be a member of an
+         * organization that owns the repository. To check if a repository is available to use as a
+         * template, get the repository's information using the Get a repository endpoint and check
+         * that the `is_template` key is `true`. OAuth app…
          */
         suspend fun createUsingTemplate(
             templateOwner: String,
@@ -10785,7 +11654,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             includeAllBranches: Boolean? = null,
             private: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FullRepository> {
             return dev.octri.showcase.github.methods.Repos.reposCreateUsingTemplateWithRawResponse(
                 clientConfig,
@@ -10796,26 +11665,32 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 description,
                 includeAllBranches,
                 private,
-                options
+                options,
             )
         }
 
         /**
-         * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-         * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-         * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+         * Lists all public repositories in the order that they were created. Note: - For GitHub
+         * Enterprise Server, this endpoint will only list repositories available to all users on
+         * the enterprise. - Pagination is powered exclusively by the `since` parameter. Use the
+         * Link header to get the URL for the next page of repositories.
          */
         suspend fun listPublic(
             since: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<MinimalRepository>> {
-            return dev.octri.showcase.github.methods.Repos.reposListPublicWithRawResponse(clientConfig, since, options)
+            return dev.octri.showcase.github.methods.Repos.reposListPublicWithRawResponse(
+                clientConfig,
+                since,
+                options,
+            )
         }
 
         /**
-         * Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
-         * access. The authenticated user has explicit permission to access repositories they own, repositories where
-         * they are a collaborator, and repositories that they can access through an organization membership.
+         * Lists repositories that the authenticated user has explicit permission (`:read`,
+         * `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+         * access repositories they own, repositories where they are a collaborator, and
+         * repositories that they can access through an organization membership.
          */
         suspend fun listForAuthenticatedUser(
             visibility: ReposListForAuthenticatedUserVisibility? = null,
@@ -10827,27 +11702,28 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             since: OffsetDateTime? = null,
             before: OffsetDateTime? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Repository>> {
-            return dev.octri.showcase.github.methods.Repos.reposListForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                visibility,
-                affiliation,
-                type,
-                sort,
-                direction,
-                perPage,
-                page,
-                since,
-                before,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    visibility,
+                    affiliation,
+                    type,
+                    sort,
+                    direction,
+                    perPage,
+                    page,
+                    since,
+                    before,
+                    options,
+                )
         }
 
         /**
-         * Creates a new repository for the authenticated user. OAuth app tokens and personal access tokens (classic)
-         * need the `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a private
-         * repository.
+         * Creates a new repository for the authenticated user. OAuth app tokens and personal access
+         * tokens (classic) need the `public_repo` or `repo` scope to create a public repository,
+         * and `repo` scope to create a private repository.
          */
         suspend fun createForAuthenticatedUser(
             name: String,
@@ -10867,93 +11743,101 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             allowRebaseMerge: Boolean? = null,
             allowAutoMerge: Boolean? = null,
             deleteBranchOnMerge: Boolean? = null,
-            squashMergeCommitTitle: ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum? = null,
-            squashMergeCommitMessage: ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum? = null,
+            squashMergeCommitTitle: ReposCreateForAuthenticatedUserSquashMergeCommitTitleEnum? =
+                null,
+            squashMergeCommitMessage: ReposCreateForAuthenticatedUserSquashMergeCommitMessageEnum? =
+                null,
             mergeCommitTitle: ReposCreateForAuthenticatedUserMergeCommitTitleEnum? = null,
             mergeCommitMessage: ReposCreateForAuthenticatedUserMergeCommitMessageEnum? = null,
             hasDownloads: Boolean? = null,
             isTemplate: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FullRepository> {
-            return dev.octri.showcase.github.methods.Repos.reposCreateForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                name,
-                description,
-                homepage,
-                private,
-                hasIssues,
-                hasProjects,
-                hasWiki,
-                hasDiscussions,
-                teamId,
-                autoInit,
-                gitignoreTemplate,
-                licenseTemplate,
-                allowSquashMerge,
-                allowMergeCommit,
-                allowRebaseMerge,
-                allowAutoMerge,
-                deleteBranchOnMerge,
-                squashMergeCommitTitle,
-                squashMergeCommitMessage,
-                mergeCommitTitle,
-                mergeCommitMessage,
-                hasDownloads,
-                isTemplate,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposCreateForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    name,
+                    description,
+                    homepage,
+                    private,
+                    hasIssues,
+                    hasProjects,
+                    hasWiki,
+                    hasDiscussions,
+                    teamId,
+                    autoInit,
+                    gitignoreTemplate,
+                    licenseTemplate,
+                    allowSquashMerge,
+                    allowMergeCommit,
+                    allowRebaseMerge,
+                    allowAutoMerge,
+                    deleteBranchOnMerge,
+                    squashMergeCommitTitle,
+                    squashMergeCommitMessage,
+                    mergeCommitTitle,
+                    mergeCommitMessage,
+                    hasDownloads,
+                    isTemplate,
+                    options,
+                )
         }
 
         /**
-         * When authenticating as a user, this endpoint will list all currently open repository invitations for that
-         * user.
+         * When authenticating as a user, this endpoint will list all currently open repository
+         * invitations for that user.
          */
         suspend fun listInvitationsForAuthenticatedUser(
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<RepositoryInvitation>> {
-            return dev.octri.showcase.github.methods.Repos.reposListInvitationsForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposListInvitationsForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-         * accept. A 204 response confirms acceptance without returning a response body.
+         * Accepts a repository invitation for the authenticated user. Use `invitation_id` to
+         * identify the invitation to accept. A 204 response confirms acceptance without returning a
+         * response body.
          */
         suspend fun acceptInvitationForAuthenticatedUser(
             invitationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposAcceptInvitationForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                invitationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposAcceptInvitationForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    invitationId,
+                    options,
+                )
         }
 
         /**
-         * Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation
-         * to decline. A 204 response confirms the invitation was declined without returning a response body.
+         * Declines a repository invitation for the authenticated user. Use `invitation_id` to
+         * identify the invitation to decline. A 204 response confirms the invitation was declined
+         * without returning a response body.
          */
         suspend fun declineInvitationForAuthenticatedUser(
             invitationId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Repos.reposDeclineInvitationForAuthenticatedUserWithRawResponse(
-                clientConfig,
-                invitationId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Repos
+                .reposDeclineInvitationForAuthenticatedUserWithRawResponse(
+                    clientConfig,
+                    invitationId,
+                    options,
+                )
         }
 
         /**
-         * Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
-         * `direction`; use `page` and `per_page` to paginate the results.
+         * Lists public repositories for the specified GitHub user. Filter by repository `type` and
+         * sort by `sort` and `direction`; use `page` and `per_page` to paginate the results.
          *
          * Lists public repositories for the specified user.
          */
@@ -10964,7 +11848,7 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
             direction: ReposListForUserDirection? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<MinimalRepository>> {
             return dev.octri.showcase.github.methods.Repos.reposListForUserWithRawResponse(
                 clientConfig,
@@ -10974,9 +11858,8 @@ class ReposNamespace(private val clientConfig: ClientConfig) {
                 direction,
                 perPage,
                 page,
-                options
+                options,
             )
         }
-
     }
 }

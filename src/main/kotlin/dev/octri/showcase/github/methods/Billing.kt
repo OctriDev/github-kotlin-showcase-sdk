@@ -41,48 +41,48 @@ object Billing {
 
     data class BillingCreateOrganizationBudgetBudgetAlerting(
         /**
-         * Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always disabled for them.
+         * Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always
+         * disabled for them.
          */
         @JsonProperty("will_alert") val willAlert: Boolean? = null,
         /**
-         * Array of user login names who will receive alerts. Rejected for user-scope as alerting is always disabled for
-         * them.
+         * Array of user login names who will receive alerts. Rejected for user-scope as alerting is
+         * always disabled for them.
          */
-        @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null
+        @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null,
     ) : SdkResource()
 
     data class BillingUpdateBudgetOrgBudgetAlerting(
         /**
-         * Whether alerts are enabled for this budget. Ignored for user-scopes as alerting is always disabled for them.
+         * Whether alerts are enabled for this budget. Ignored for user-scopes as alerting is always
+         * disabled for them.
          */
         @JsonProperty("will_alert") val willAlert: Boolean? = null,
         /**
-         * Array of user login names who will receive alerts. Ignored for user-scopes as alerting is always disabled for
-         * them.
+         * Array of user login names who will receive alerts. Ignored for user-scopes as alerting is
+         * always disabled for them.
          */
-        @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null
+        @JsonProperty("alert_recipients") val alertRecipients: List<String>? = null,
     ) : SdkResource()
 
     /**
-     * Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of an
-     * organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-     * accessible via this endpoint.
+     * Gets a report of AI credit usage for an organization. To use this endpoint, you must be an
+     * administrator of an organization within an enterprise or an organization account. **Note:**
+     * Only data from the past 24 months is accessible via this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
      * @param user The user name to query usage for. The name is not case sensitive.
-     * @param model The model name to query usage for. The name is not case
-     *   sensitive.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param model The model name to query usage for. The name is not case sensitive.
+     * @param product The product name to query usage for. The name is not case sensitive.
      */
     suspend fun billingGetGithubBillingAiCreditUsageReportOrg(
         clientConfig: ClientConfig,
@@ -93,24 +93,25 @@ object Billing {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingAiCreditUsageReportOrg {
         return billingGetGithubBillingAiCreditUsageReportOrgWithRawResponse(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            user,
-            model,
-            product,
-            options
-        ).data
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                user,
+                model,
+                product,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingAiCreditUsageReportOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [billingGetGithubBillingAiCreditUsageReportOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingAiCreditUsageReportOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -121,7 +122,7 @@ object Billing {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingAiCreditUsageReportOrg> {
         return SdkClient.request<BillingAiCreditUsageReportOrg>(
             SdkClient.RequestSpec(
@@ -129,40 +130,41 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/ai_credit/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "user" to SdkClient.queryValue(user),
-                    "model" to SdkClient.queryValue(model),
-                    "product" to SdkClient.queryValue(product)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "user" to SdkClient.queryValue(user),
+                        "model" to SdkClient.queryValue(model),
+                        "product" to SdkClient.queryValue(product),
+                    ),
                 operationId = "billingGetGithubBillingAiCreditUsageReportOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
-     * Each page returns up to 100 budgets.
+     * Gets all budgets for an organization. The authenticated user must be an organization admin or
+     * billing manager. Each page returns up to 100 budgets.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param page The page number of the results to fetch.
      * @param perPage The number of results per page (max 100).
-     * @param scope Filter budgets by scope type. - `organization`: Budgets scoped to
-     *   the organization. - `repository`: Budgets scoped to a repository. -
-     *   `multi_user_customer`: Universal budgets that apply to all users in the
-     *   organization. - `user`: Budgets scoped to an individual user.
-     * @param user Filter consumed amount details for budgets by the specified user
-     *   login.
+     * @param scope Filter budgets by scope type. - `organization`: Budgets scoped to the
+     *   organization. - `repository`: Budgets scoped to a repository. - `multi_user_customer`:
+     *   Universal budgets that apply to all users in the organization. - `user`: Budgets scoped to
+     *   an individual user.
+     * @param user Filter consumed amount details for budgets by the specified user login.
      */
     suspend fun billingGetAllBudgetsOrg(
         clientConfig: ClientConfig,
@@ -171,13 +173,23 @@ object Billing {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetAllBudgets {
-        return billingGetAllBudgetsOrgWithRawResponse(clientConfig, org, page, perPage, scope, user, options).data
+        return billingGetAllBudgetsOrgWithRawResponse(
+                clientConfig,
+                org,
+                page,
+                perPage,
+                scope,
+                user,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetAllBudgetsOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [billingGetAllBudgetsOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun billingGetAllBudgetsOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -186,7 +198,7 @@ object Billing {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetAllBudgets> {
         return SdkClient.request<GetAllBudgets>(
             SdkClient.RequestSpec(
@@ -194,36 +206,37 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/budgets",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "scope" to SdkClient.queryValue(scope),
-                    "user" to SdkClient.queryValue(user)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "scope" to SdkClient.queryValue(scope),
+                        "user" to SdkClient.queryValue(user),
+                    ),
                 operationId = "billingGetAllBudgetsOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
-     * Each page returns up to 100 budgets.
+     * Gets all budgets for an organization. The authenticated user must be an organization admin or
+     * billing manager. Each page returns up to 100 budgets.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param page The page number of the results to fetch.
      * @param perPage The number of results per page (max 100).
-     * @param scope Filter budgets by scope type. - `organization`: Budgets scoped to
-     *   the organization. - `repository`: Budgets scoped to a repository. -
-     *   `multi_user_customer`: Universal budgets that apply to all users in the
-     *   organization. - `user`: Budgets scoped to an individual user.
-     * @param user Filter consumed amount details for budgets by the specified user
-     *   login.
+     * @param scope Filter budgets by scope type. - `organization`: Budgets scoped to the
+     *   organization. - `repository`: Budgets scoped to a repository. - `multi_user_customer`:
+     *   Universal budgets that apply to all users in the organization. - `user`: Budgets scoped to
+     *   an individual user.
+     * @param user Filter consumed amount details for budgets by the specified user login.
      */
     fun billingGetAllBudgetsOrgPaginated(
         clientConfig: ClientConfig,
@@ -232,9 +245,11 @@ object Billing {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Budget> =
-        sdkItems(billingGetAllBudgetsOrgPages(clientConfig, org, page, perPage, scope, user, options))
+        sdkItems(
+            billingGetAllBudgetsOrgPages(clientConfig, org, page, perPage, scope, user, options)
+        )
 
     /** The pages of [billingGetAllBudgetsOrgPaginated], each with the answer it came in. */
     fun billingGetAllBudgetsOrgPages(
@@ -244,51 +259,51 @@ object Billing {
         perPage: Long? = null,
         scope: BillingGetAllBudgetsOrgScope? = null,
         user: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GetAllBudgets, Budget>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = billingGetAllBudgetsOrg(clientConfig, org, count, perPage, scope, user, options)
-        val found = answer.budgets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<GetAllBudgets, Budget>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                billingGetAllBudgetsOrg(clientConfig, org, count, perPage, scope, user, options)
+            val found = answer.budgets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define
-     * what the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for
-     * user-scoped budgets. The authenticated user must be an organization admin or billing manager.
+     * Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and
+     * `budget_product_sku` to define what the budget covers; `user` is required when the scope is
+     * `user`, and `expires_at` is supported only for user-scoped budgets. The authenticated user
+     * must be an organization admin or billing manager.
      *
-     * Creates a new budget for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Creates a new budget for an organization. The authenticated user must be an organization
+     * admin or billing manager.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param budgetAmount The budget amount in whole dollars. For license-based
-     *   products, this represents the number of licenses.
-     * @param preventFurtherUsage Whether to prevent additional spending once the
-     *   budget is exceeded. For `user` and `multi_user_customer` scopes, this must be
-     *   `true`.
-     * @param budgetScope The scope of the budget for this organization. -
-     *   `organization`: Apply the budget to the organization. - `repository`: Apply
-     *   the budget to a specific repository in the organization. -
-     *   `multi_user_customer`: Apply a universal budget to all users in the
-     *   organization. - `user`: Apply the budget to a single user in the organization.
-     *   `user` and `multi_user_customer` scopes are only supported when
-     *   `budget_product_sku` is `ai_credits` or `premium_requests`.
+     * @param budgetAmount The budget amount in whole dollars. For license-based products, this
+     *   represents the number of licenses.
+     * @param preventFurtherUsage Whether to prevent additional spending once the budget is
+     *   exceeded. For `user` and `multi_user_customer` scopes, this must be `true`.
+     * @param budgetScope The scope of the budget for this organization. - `organization`: Apply the
+     *   budget to the organization. - `repository`: Apply the budget to a specific repository in
+     *   the organization. - `multi_user_customer`: Apply a universal budget to all users in the
+     *   organization. - `user`: Apply the budget to a single user in the organization. `user` and
+     *   `multi_user_customer` scopes are only supported when `budget_product_sku` is `ai_credits`
+     *   or `premium_requests`.
      * @param budgetEntityName The name of the entity to apply the budget to
      * @param budgetType The type of pricing model used by the budget. Determines how
-     *   `budget_product_sku` is interpreted. - `BundlePricing`: Covers all AI credit
-     *   SKUs. Set `budget_product_sku` to `ai_credits`. - `ProductPricing`: Covers all
-     *   SKUs that belong to a product. Set `budget_product_sku` to a product such as
-     *   `actions` or `packages`. - `SkuPricing`: Covers a single, specific SKU. Set
-     *   `budget_product_sku` to a SKU such as `actions_linux`.
-     * @param budgetProductSku A single product or SKU that will be covered in the
-     *   budget
-     * @param user The username of the user for `user` scope budgets. This field is
-     *   required when `budget_scope` is `user`.
-     * @param expiresAt The date the budget will expire in `YYYY-MM-DD` format. Only
-     *   dates in the future are accepted. If not provided, the budget will not expire.
-     *   Only supported for budgets with `budget_scope` of `user`
+     *   `budget_product_sku` is interpreted. - `BundlePricing`: Covers all AI credit SKUs. Set
+     *   `budget_product_sku` to `ai_credits`. - `ProductPricing`: Covers all SKUs that belong to a
+     *   product. Set `budget_product_sku` to a product such as `actions` or `packages`. -
+     *   `SkuPricing`: Covers a single, specific SKU. Set `budget_product_sku` to a SKU such as
+     *   `actions_linux`.
+     * @param budgetProductSku A single product or SKU that will be covered in the budget
+     * @param user The username of the user for `user` scope budgets. This field is required when
+     *   `budget_scope` is `user`.
+     * @param expiresAt The date the budget will expire in `YYYY-MM-DD` format. Only dates in the
+     *   future are accepted. If not provided, the budget will not expire. Only supported for
+     *   budgets with `budget_scope` of `user`
      */
     suspend fun billingCreateOrganizationBudget(
         clientConfig: ClientConfig,
@@ -302,27 +317,28 @@ object Billing {
         budgetProductSku: String? = null,
         user: String? = null,
         expiresAt: LocalDate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBudget {
         return billingCreateOrganizationBudgetWithRawResponse(
-            clientConfig,
-            org,
-            budgetAmount,
-            preventFurtherUsage,
-            budgetAlerting,
-            budgetScope,
-            budgetEntityName,
-            budgetType,
-            budgetProductSku,
-            user,
-            expiresAt,
-            options
-        ).data
+                clientConfig,
+                org,
+                budgetAmount,
+                preventFurtherUsage,
+                budgetAlerting,
+                budgetScope,
+                budgetEntityName,
+                budgetType,
+                budgetProductSku,
+                user,
+                expiresAt,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingCreateOrganizationBudget], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [billingCreateOrganizationBudget], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun billingCreateOrganizationBudgetWithRawResponse(
         clientConfig: ClientConfig,
@@ -336,7 +352,7 @@ object Billing {
         budgetProductSku: String? = null,
         user: String? = null,
         expiresAt: LocalDate? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBudget> {
         if (expiresAt != null) {
             Validation.validateDate("expires_at", expiresAt)
@@ -348,29 +364,29 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/budgets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "budget_amount" to SdkClient.omitIfNull(budgetAmount),
-                    "prevent_further_usage" to
-                            SdkClient.omitIfNull(preventFurtherUsage),
-                            "budget_alerting" to SdkClient.omitIfNull(budgetAlerting),
-                            "budget_scope" to SdkClient.omitIfNull(budgetScope),
-                            "budget_entity_name" to
-                            SdkClient.omitIfNull(budgetEntityName),
-                            "budget_type" to SdkClient.omitIfNull(budgetType),
-                            "budget_product_sku" to
-                            SdkClient.omitIfNull(budgetProductSku),
-                            "user" to SdkClient.omitIfNull(user),
-                            "expires_at" to SdkClient.omitIfNull(expiresAt)),
+                body =
+                    SdkClient.bodyMap(
+                        "budget_amount" to SdkClient.omitIfNull(budgetAmount),
+                        "prevent_further_usage" to SdkClient.omitIfNull(preventFurtherUsage),
+                        "budget_alerting" to SdkClient.omitIfNull(budgetAlerting),
+                        "budget_scope" to SdkClient.omitIfNull(budgetScope),
+                        "budget_entity_name" to SdkClient.omitIfNull(budgetEntityName),
+                        "budget_type" to SdkClient.omitIfNull(budgetType),
+                        "budget_product_sku" to SdkClient.omitIfNull(budgetProductSku),
+                        "user" to SdkClient.omitIfNull(user),
+                        "expires_at" to SdkClient.omitIfNull(expiresAt),
+                    ),
                 operationId = "billingCreateOrganizationBudget",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -385,17 +401,20 @@ object Billing {
         clientConfig: ClientConfig,
         org: String,
         budgetId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBudget {
         return billingGetBudgetOrgWithRawResponse(clientConfig, org, budgetId, options).data
     }
 
-    /** [billingGetBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [billingGetBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun billingGetBudgetOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         budgetId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBudget> {
         return SdkClient.request<GetBudget>(
             SdkClient.RequestSpec(
@@ -405,36 +424,37 @@ object Billing {
                 config = clientConfig,
                 operationId = "billingGetBudgetOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates
-     * are supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the expiration date.
-     * The authenticated user must be an organization admin or billing manager.
+     * Updates an existing budget for an organization. Supply the budget fields you want to change;
+     * expiration updates are supported only for existing user-scoped budgets, and setting
+     * `expires_at` to `0` removes the expiration date. The authenticated user must be an
+     * organization admin or billing manager.
      *
-     * Updates an existing budget for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Updates an existing budget for an organization. The authenticated user must be an
+     * organization admin or billing manager.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param budgetId The ID corresponding to the budget.
-     * @param budgetAmount The budget amount in whole dollars. For license-based
-     *   products, this represents the number of licenses.
-     * @param preventFurtherUsage Whether to prevent additional spending once the
-     *   budget is exceeded. For budgets with `user` or `multi_user_customer` scope,
-     *   this must remain `true`.
-     * @param expiresAt The date the budget will expire in `YYYY-MM-DD` format. Only
-     *   dates in the future are accepted. If not set, the budget will not expire.
-     *   Setting to `null` or `0` will remove the expiration date from a budget if set.
-     *   Only supported for existing user-scoped budgets.
+     * @param budgetAmount The budget amount in whole dollars. For license-based products, this
+     *   represents the number of licenses.
+     * @param preventFurtherUsage Whether to prevent additional spending once the budget is
+     *   exceeded. For budgets with `user` or `multi_user_customer` scope, this must remain `true`.
+     * @param expiresAt The date the budget will expire in `YYYY-MM-DD` format. Only dates in the
+     *   future are accepted. If not set, the budget will not expire. Setting to `null` or `0` will
+     *   remove the expiration date from a budget if set. Only supported for existing user-scoped
+     *   budgets.
      */
     suspend fun billingUpdateBudgetOrg(
         clientConfig: ClientConfig,
@@ -444,21 +464,25 @@ object Billing {
         preventFurtherUsage: Boolean? = null,
         budgetAlerting: BillingUpdateBudgetOrgBudgetAlerting? = null,
         expiresAt: BillingUpdateBudgetOrgBodyExpiresAt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateBudget {
         return billingUpdateBudgetOrgWithRawResponse(
-            clientConfig,
-            org,
-            budgetId,
-            budgetAmount,
-            preventFurtherUsage,
-            budgetAlerting,
-            expiresAt,
-            options
-        ).data
+                clientConfig,
+                org,
+                budgetId,
+                budgetAmount,
+                preventFurtherUsage,
+                budgetAlerting,
+                expiresAt,
+                options,
+            )
+            .data
     }
 
-    /** [billingUpdateBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [billingUpdateBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun billingUpdateBudgetOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -467,7 +491,7 @@ object Billing {
         preventFurtherUsage: Boolean? = null,
         budgetAlerting: BillingUpdateBudgetOrgBudgetAlerting? = null,
         expiresAt: BillingUpdateBudgetOrgBodyExpiresAt? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateBudget> {
         return SdkClient.request<UpdateBudget>(
             SdkClient.RequestSpec(
@@ -475,29 +499,31 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/budgets/${SdkClient.encodePathSegment(budgetId, name = "budget_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "budget_amount" to SdkClient.omitIfNull(budgetAmount),
-                    "prevent_further_usage" to
-                            SdkClient.omitIfNull(preventFurtherUsage),
-                            "budget_alerting" to SdkClient.omitIfNull(budgetAlerting),
-                            "expires_at" to SdkClient.omitIfNull(expiresAt)),
+                body =
+                    SdkClient.bodyMap(
+                        "budget_amount" to SdkClient.omitIfNull(budgetAmount),
+                        "prevent_further_usage" to SdkClient.omitIfNull(preventFurtherUsage),
+                        "budget_alerting" to SdkClient.omitIfNull(budgetAlerting),
+                        "expires_at" to SdkClient.omitIfNull(expiresAt),
+                    ),
                 operationId = "billingUpdateBudgetOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing
-     * manager.
+     * Deletes a budget by ID for an organization. The authenticated user must be an organization
+     * admin or billing manager.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param budgetId The ID corresponding to the budget.
@@ -506,17 +532,20 @@ object Billing {
         clientConfig: ClientConfig,
         org: String,
         budgetId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteBudget {
         return billingDeleteBudgetOrgWithRawResponse(clientConfig, org, budgetId, options).data
     }
 
-    /** [billingDeleteBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [billingDeleteBudgetOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun billingDeleteBudgetOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         budgetId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteBudget> {
         return SdkClient.request<DeleteBudget>(
             SdkClient.RequestSpec(
@@ -526,37 +555,36 @@ object Billing {
                 config = clientConfig,
                 operationId = "billingDeleteBudgetOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator of
-     * an organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-     * accessible via this endpoint.
+     * Gets a report of premium request usage for an organization. To use this endpoint, you must be
+     * an administrator of an organization within an enterprise or an organization account.
+     * **Note:** Only data from the past 24 months is accessible via this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
      * @param user The user name to query usage for. The name is not case sensitive.
-     * @param model The model name to query usage for. The name is not case
-     *   sensitive.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param model The model name to query usage for. The name is not case sensitive.
+     * @param product The product name to query usage for. The name is not case sensitive.
      */
     suspend fun billingGetGithubBillingPremiumRequestUsageReportOrg(
         clientConfig: ClientConfig,
@@ -567,24 +595,25 @@ object Billing {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPremiumRequestUsageReportOrg {
         return billingGetGithubBillingPremiumRequestUsageReportOrgWithRawResponse(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            user,
-            model,
-            product,
-            options
-        ).data
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                user,
+                model,
+                product,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingPremiumRequestUsageReportOrg], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [billingGetGithubBillingPremiumRequestUsageReportOrg], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingPremiumRequestUsageReportOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -595,7 +624,7 @@ object Billing {
         user: String? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingPremiumRequestUsageReportOrg> {
         return SdkClient.request<BillingPremiumRequestUsageReportOrg>(
             SdkClient.RequestSpec(
@@ -603,43 +632,44 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/premium_request/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "user" to SdkClient.queryValue(user),
-                    "model" to SdkClient.queryValue(model),
-                    "product" to SdkClient.queryValue(product)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "user" to SdkClient.queryValue(user),
+                        "model" to SdkClient.queryValue(model),
+                        "product" to SdkClient.queryValue(product),
+                    ),
                 operationId = "billingGetGithubBillingPremiumRequestUsageReportOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
-     * organization within an enterprise or an organization account. **Note:** This endpoint is only available to
-     * organizations with access to the enhanced billing platform. For more information, see "About the enhanced billing
-     * platform."
+     * Gets a report of the total usage for an organization. To use this endpoint, you must be an
+     * administrator of an organization within an enterprise or an organization account. **Note:**
+     * This endpoint is only available to organizations with access to the enhanced billing
+     * platform. For more information, see "About the enhanced billing platform."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. If no year is specified the
-     *   default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. If no year is specified the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
      */
     suspend fun billingGetGithubBillingUsageReportOrg(
         clientConfig: ClientConfig,
@@ -647,14 +677,22 @@ object Billing {
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageReport {
-        return billingGetGithubBillingUsageReportOrgWithRawResponse(clientConfig, org, year, month, day, options).data
+        return billingGetGithubBillingUsageReportOrgWithRawResponse(
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingUsageReportOrg], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [billingGetGithubBillingUsageReportOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingUsageReportOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -662,7 +700,7 @@ object Billing {
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingUsageReport> {
         return SdkClient.request<BillingUsageReport>(
             SdkClient.RequestSpec(
@@ -670,42 +708,43 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                    ),
                 operationId = "billingGetGithubBillingUsageReportOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
-     * organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
-     * organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+     * > report of usage for an organization. To use this endpoint, you must be an administrator of
+     * > an organization within an enterprise or an organization account. **Note:** Only data from
+     * > the past 24 months is accessible via this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
-     * @param repository The repository name to query for usage in the format
-     *   owner/repository.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
+     * @param repository The repository name to query for usage in the format owner/repository.
+     * @param product The product name to query usage for. The name is not case sensitive.
      * @param sku The SKU to query for usage.
      */
     suspend fun billingGetGithubBillingUsageSummaryReportOrg(
@@ -717,24 +756,25 @@ object Billing {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageSummaryReportOrg {
         return billingGetGithubBillingUsageSummaryReportOrgWithRawResponse(
-            clientConfig,
-            org,
-            year,
-            month,
-            day,
-            repository,
-            product,
-            sku,
-            options
-        ).data
+                clientConfig,
+                org,
+                year,
+                month,
+                day,
+                repository,
+                product,
+                sku,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingUsageSummaryReportOrg], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [billingGetGithubBillingUsageSummaryReportOrg], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingUsageSummaryReportOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -745,7 +785,7 @@ object Billing {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingUsageSummaryReportOrg> {
         return SdkClient.request<BillingUsageSummaryReportOrg>(
             SdkClient.RequestSpec(
@@ -753,44 +793,44 @@ object Billing {
                 "/organizations/${SdkClient.encodePathSegment(org, name = "org")}/settings" +
                     "/billing/usage/summary",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "repository" to SdkClient.queryValue(repository),
-                    "product" to SdkClient.queryValue(product),
-                    "sku" to SdkClient.queryValue(sku)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "repository" to SdkClient.queryValue(repository),
+                        "product" to SdkClient.queryValue(product),
+                        "sku" to SdkClient.queryValue(sku),
+                    ),
                 operationId = "billingGetGithubBillingUsageSummaryReportOrg",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
-     * endpoint.
+     * Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is
+     * accessible via this endpoint.
      *
      * @param username The handle for the GitHub user account.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
-     * @param model The model name to query usage for. The name is not case
-     *   sensitive.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
+     * @param model The model name to query usage for. The name is not case sensitive.
+     * @param product The product name to query usage for. The name is not case sensitive.
      */
     suspend fun billingGetGithubBillingAiCreditUsageReportUser(
         clientConfig: ClientConfig,
@@ -800,23 +840,24 @@ object Billing {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingAiCreditUsageReportUser {
         return billingGetGithubBillingAiCreditUsageReportUserWithRawResponse(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            model,
-            product,
-            options
-        ).data
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                model,
+                product,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingAiCreditUsageReportUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [billingGetGithubBillingAiCreditUsageReportUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingAiCreditUsageReportUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -826,7 +867,7 @@ object Billing {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingAiCreditUsageReportUser> {
         return SdkClient.request<BillingAiCreditUsageReportUser>(
             SdkClient.RequestSpec(
@@ -834,44 +875,44 @@ object Billing {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/settings" +
                     "/billing/ai_credit/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "model" to SdkClient.queryValue(model),
-                    "product" to SdkClient.queryValue(product)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "model" to SdkClient.queryValue(model),
+                        "product" to SdkClient.queryValue(product),
+                    ),
                 operationId = "billingGetGithubBillingAiCreditUsageReportUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible via
-     * this endpoint.
+     * Gets a report of premium request usage for a user. **Note:** Only data from the past 24
+     * months is accessible via this endpoint.
      *
      * @param username The handle for the GitHub user account.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
-     * @param model The model name to query usage for. The name is not case
-     *   sensitive.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
+     * @param model The model name to query usage for. The name is not case sensitive.
+     * @param product The product name to query usage for. The name is not case sensitive.
      */
     suspend fun billingGetGithubBillingPremiumRequestUsageReportUser(
         clientConfig: ClientConfig,
@@ -881,23 +922,24 @@ object Billing {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPremiumRequestUsageReportUser {
         return billingGetGithubBillingPremiumRequestUsageReportUserWithRawResponse(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            model,
-            product,
-            options
-        ).data
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                model,
+                product,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingPremiumRequestUsageReportUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [billingGetGithubBillingPremiumRequestUsageReportUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingPremiumRequestUsageReportUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -907,7 +949,7 @@ object Billing {
         day: Long? = null,
         model: String? = null,
         product: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingPremiumRequestUsageReportUser> {
         return SdkClient.request<BillingPremiumRequestUsageReportUser>(
             SdkClient.RequestSpec(
@@ -915,40 +957,41 @@ object Billing {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/settings" +
                     "/billing/premium_request/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "model" to SdkClient.queryValue(model),
-                    "product" to SdkClient.queryValue(product)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "model" to SdkClient.queryValue(model),
+                        "product" to SdkClient.queryValue(product),
+                    ),
                 operationId = "billingGetGithubBillingPremiumRequestUsageReportUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access to
-     * the enhanced billing platform.
+     * Gets a report of the total usage for a user. **Note:** This endpoint is only available to
+     * users with access to the enhanced billing platform.
      *
      * @param username The handle for the GitHub user account.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. If no year is specified the
-     *   default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. If no year is specified the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
      */
     suspend fun billingGetGithubBillingUsageReportUser(
         clientConfig: ClientConfig,
@@ -956,21 +999,22 @@ object Billing {
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageReportUser {
         return billingGetGithubBillingUsageReportUserWithRawResponse(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            options
-        ).data
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingUsageReportUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [billingGetGithubBillingUsageReportUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingUsageReportUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -978,7 +1022,7 @@ object Billing {
         year: Long? = null,
         month: Long? = null,
         day: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingUsageReportUser> {
         return SdkClient.request<BillingUsageReportUser>(
             SdkClient.RequestSpec(
@@ -986,41 +1030,42 @@ object Billing {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/settings" +
                     "/billing/usage",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                    ),
                 operationId = "billingGetGithubBillingUsageReportUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for a
-     * user. **Note:** Only data from the past 24 months is accessible via this endpoint.
+     * > \[!NOTE\] > This endpoint is in public preview and is subject to change. Gets a summary
+     * > report of usage for a user. **Note:** Only data from the past 24 months is accessible via
+     * > this endpoint.
      *
      * @param username The handle for the GitHub user account.
-     * @param year If specified, only return results for a single year. The value of
-     *   `year` is an integer with four digits representing a year. For example,
-     *   `2025`. Default value is the current year.
-     * @param month If specified, only return results for a single month. The value
-     *   of `month` is an integer between `1` and `12`. Default value is the current
-     *   month. If no year is specified the default `year` is used.
-     * @param day If specified, only return results for a single day. The value of
-     *   `day` is an integer between `1` and `31`. If no `year` or `month` is
-     *   specified, the default `year` and `month` are used.
-     * @param repository The repository name to query for usage in the format
-     *   owner/repository.
-     * @param product The product name to query usage for. The name is not case
-     *   sensitive.
+     * @param year If specified, only return results for a single year. The value of `year` is an
+     *   integer with four digits representing a year. For example, `2025`. Default value is the
+     *   current year.
+     * @param month If specified, only return results for a single month. The value of `month` is an
+     *   integer between `1` and `12`. Default value is the current month. If no year is specified
+     *   the default `year` is used.
+     * @param day If specified, only return results for a single day. The value of `day` is an
+     *   integer between `1` and `31`. If no `year` or `month` is specified, the default `year` and
+     *   `month` are used.
+     * @param repository The repository name to query for usage in the format owner/repository.
+     * @param product The product name to query usage for. The name is not case sensitive.
      * @param sku The SKU to query for usage.
      */
     suspend fun billingGetGithubBillingUsageSummaryReportUser(
@@ -1032,24 +1077,25 @@ object Billing {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingUsageSummaryReportUser {
         return billingGetGithubBillingUsageSummaryReportUserWithRawResponse(
-            clientConfig,
-            username,
-            year,
-            month,
-            day,
-            repository,
-            product,
-            sku,
-            options
-        ).data
+                clientConfig,
+                username,
+                year,
+                month,
+                day,
+                repository,
+                product,
+                sku,
+                options,
+            )
+            .data
     }
 
     /**
-     * [billingGetGithubBillingUsageSummaryReportUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [billingGetGithubBillingUsageSummaryReportUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun billingGetGithubBillingUsageSummaryReportUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -1060,7 +1106,7 @@ object Billing {
         repository: String? = null,
         product: String? = null,
         sku: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingUsageSummaryReportUser> {
         return SdkClient.request<BillingUsageSummaryReportUser>(
             SdkClient.RequestSpec(
@@ -1068,25 +1114,26 @@ object Billing {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/settings" +
                     "/billing/usage/summary",
                 config = clientConfig,
-                query = mapOf(
-                    "year" to SdkClient.queryValue(year),
-                    "month" to SdkClient.queryValue(month),
-                    "day" to SdkClient.queryValue(day),
-                    "repository" to SdkClient.queryValue(repository),
-                    "product" to SdkClient.queryValue(product),
-                    "sku" to SdkClient.queryValue(sku)
-                ),
+                query =
+                    mapOf(
+                        "year" to SdkClient.queryValue(year),
+                        "month" to SdkClient.queryValue(month),
+                        "day" to SdkClient.queryValue(day),
+                        "repository" to SdkClient.queryValue(repository),
+                        "product" to SdkClient.queryValue(product),
+                        "sku" to SdkClient.queryValue(sku),
+                    ),
                 operationId = "billingGetGithubBillingUsageSummaryReportUser",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java,
-                    "503" to ServiceUnavailable::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                        "503" to ServiceUnavailable::class.java,
+                    ),
             )
         )
     }
-
 }

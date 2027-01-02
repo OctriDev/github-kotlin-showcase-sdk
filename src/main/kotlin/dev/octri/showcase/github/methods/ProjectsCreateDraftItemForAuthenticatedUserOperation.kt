@@ -25,21 +25,22 @@ internal object ProjectsCreateDraftItemForAuthenticatedUserOperation {
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            userId,
-            projectNumber,
-            title,
-            body,
-            options
-        ).data
+                clientConfig,
+                userId,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsCreateDraftItemForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [projectsCreateDraftItemForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun projectsCreateDraftItemForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -47,7 +48,7 @@ internal object ProjectsCreateDraftItemForAuthenticatedUserOperation {
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> {
         return SdkClient.request<ProjectsV2ItemSimple>(
             SdkClient.RequestSpec(
@@ -58,7 +59,7 @@ internal object ProjectsCreateDraftItemForAuthenticatedUserOperation {
                 body = SdkClient.bodyMap("title" to title, "body" to SdkClient.omitIfNull(body)),
                 operationId = "projectsCreateDraftItemForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }

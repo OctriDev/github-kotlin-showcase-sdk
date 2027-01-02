@@ -15,11 +15,12 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object CopilotSpacesListResourcesForOrgOperation {
     /**
-     * Lists all resources attached to a specific Copilot Space owned by an organization. The authenticated user must
-     * have appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
-     * `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
-     * granted access to the organization that owns the space. They must also have been granted access to every
-     * repository referenced by resources in the…
+     * Lists all resources attached to a specific Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -28,20 +29,26 @@ internal object CopilotSpacesListResourcesForOrgOperation {
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaces.CopilotSpacesListResourcesForOrgResponse {
-        return copilotSpacesListResourcesForOrgWithRawResponse(clientConfig, org, spaceNumber, options).data
+        return copilotSpacesListResourcesForOrgWithRawResponse(
+                clientConfig,
+                org,
+                spaceNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesListResourcesForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesListResourcesForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesListResourcesForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaces.CopilotSpacesListResourcesForOrgResponse> {
         return SdkClient.request<CopilotSpaces.CopilotSpacesListResourcesForOrgResponse>(
             SdkClient.RequestSpec(
@@ -51,7 +58,7 @@ internal object CopilotSpacesListResourcesForOrgOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesListResourcesForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -59,11 +66,12 @@ internal object CopilotSpacesListResourcesForOrgOperation {
 
 internal object CopilotSpacesCreateResourceForOrgOperation {
     /**
-     * Creates a new resource in a specific Copilot Space owned by an organization. The authenticated user must have
-     * write permissions on the space. The following resource types are supported: `repository`, `github_file`,
-     * `free_text`, `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not
-     * supported via this endpoint. For `github_file` resources, if a resource with the same repository, file path, and
-     * SHA already exists, the existing…
+     * Creates a new resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. The following resource types are
+     * supported: `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`.
+     * The `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * exists, the existing…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -76,21 +84,22 @@ internal object CopilotSpacesCreateResourceForOrgOperation {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForOrgResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesCreateResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesCreateResourceForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesCreateResourceForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesCreateResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -98,7 +107,7 @@ internal object CopilotSpacesCreateResourceForOrgOperation {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForOrgResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -109,11 +118,12 @@ internal object CopilotSpacesCreateResourceForOrgOperation {
                 body = SdkClient.bodyMap("resource_type" to resourceType, "metadata" to metadata),
                 operationId = "copilotSpacesCreateResourceForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -121,11 +131,12 @@ internal object CopilotSpacesCreateResourceForOrgOperation {
 
 internal object CopilotSpacesGetResourceForOrgOperation {
     /**
-     * Gets a specific resource attached to a Copilot Space owned by an organization. The authenticated user must have
-     * appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
-     * `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
-     * granted access to the organization that owns the space. They must also have been granted access to every
-     * repository referenced by resources in the space.
+     * Gets a specific resource attached to a Copilot Space owned by an organization. The
+     * authenticated user must have appropriate permissions to view the space. OAuth app tokens and
+     * personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained
+     * tokens and GitHub App user access tokens must have been granted access to the organization
+     * that owns the space. They must also have been granted access to every repository referenced
+     * by resources in the space.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -136,27 +147,28 @@ internal object CopilotSpacesGetResourceForOrgOperation {
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesGetResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesGetResourceForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesGetResourceForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun copilotSpacesGetResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -167,7 +179,7 @@ internal object CopilotSpacesGetResourceForOrgOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesGetResourceForOrg",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -175,11 +187,12 @@ internal object CopilotSpacesGetResourceForOrgOperation {
 
 internal object CopilotSpacesUpdateResourceForOrgOperation {
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by an organization. The authenticated user
-     * must have write permissions on the space. OAuth app tokens and personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
-     * granted access to the organization that owns the space. They must also have been granted access to every
-     * repository referenced by resources in the space,…
+     * Updates the metadata of a resource in a specific Copilot Space owned by an organization. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens
+     * and GitHub App user access tokens must have been granted access to the organization that owns
+     * the space. They must also have been granted access to every repository referenced by
+     * resources in the space,…
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -192,21 +205,22 @@ internal object CopilotSpacesUpdateResourceForOrgOperation {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesUpdateResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesUpdateResourceForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesUpdateResourceForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesUpdateResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -214,7 +228,7 @@ internal object CopilotSpacesUpdateResourceForOrgOperation {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -226,11 +240,12 @@ internal object CopilotSpacesUpdateResourceForOrgOperation {
                 body = SdkClient.bodyMap("metadata" to SdkClient.omitIfNull(metadata)),
                 operationId = "copilotSpacesUpdateResourceForOrg",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -238,11 +253,12 @@ internal object CopilotSpacesUpdateResourceForOrgOperation {
 
 internal object CopilotSpacesDeleteResourceForOrgOperation {
     /**
-     * Deletes a resource from a specific Copilot Space owned by an organization. The authenticated user must have write
-     * permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use
-     * this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
-     * organization that owns the space. They must also have been granted access to every repository referenced by
-     * resources in the space.
+     * Deletes a resource from a specific Copilot Space owned by an organization. The authenticated
+     * user must have write permissions on the space. OAuth app tokens and personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App
+     * user access tokens must have been granted access to the organization that owns the space.
+     * They must also have been granted access to every repository referenced by resources in the
+     * space.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -253,27 +269,28 @@ internal object CopilotSpacesDeleteResourceForOrgOperation {
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSpacesDeleteResourceForOrgWithRawResponse(
-            clientConfig,
-            org,
-            spaceNumber,
-            spaceResourceId,
-            options
-        ).data
+                clientConfig,
+                org,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesDeleteResourceForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesDeleteResourceForOrg], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesDeleteResourceForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -285,7 +302,7 @@ internal object CopilotSpacesDeleteResourceForOrgOperation {
                 operationId = "copilotSpacesDeleteResourceForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -293,9 +310,9 @@ internal object CopilotSpacesDeleteResourceForOrgOperation {
 
 internal object CopilotSpacesListResourcesForUserOperation {
     /**
-     * Lists all resources attached to a specific Copilot Space owned by a user. The authenticated user must have
-     * appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
-     * `read:user` scope to use this endpoint.
+     * Lists all resources attached to a specific Copilot Space owned by a user. The authenticated
+     * user must have appropriate permissions to view the space. OAuth app tokens and personal
+     * access tokens (classic) need the `read:user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -304,20 +321,26 @@ internal object CopilotSpacesListResourcesForUserOperation {
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaces.CopilotSpacesListResourcesForUserResponse {
-        return copilotSpacesListResourcesForUserWithRawResponse(clientConfig, username, spaceNumber, options).data
+        return copilotSpacesListResourcesForUserWithRawResponse(
+                clientConfig,
+                username,
+                spaceNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesListResourcesForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesListResourcesForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesListResourcesForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaces.CopilotSpacesListResourcesForUserResponse> {
         return SdkClient.request<CopilotSpaces.CopilotSpacesListResourcesForUserResponse>(
             SdkClient.RequestSpec(
@@ -328,7 +351,7 @@ internal object CopilotSpacesListResourcesForUserOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesListResourcesForUser",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -336,10 +359,11 @@ internal object CopilotSpacesListResourcesForUserOperation {
 
 internal object CopilotSpacesCreateResourceForUserOperation {
     /**
-     * Creates a new resource in a specific Copilot Space owned by a user. The authenticated user must have write
-     * permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
-     * `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not supported via
-     * this endpoint. For `github_file` resources, if a resource with the same repository, file path, and SHA already
+     * Creates a new resource in a specific Copilot Space owned by a user. The authenticated user
+     * must have write permissions on the space. The following resource types are supported:
+     * `repository`, `github_file`, `free_text`, `github_issue`, `github_pull_request`. The
+     * `uploaded_text_file` and `media_content` types are not supported via this endpoint. For
+     * `github_file` resources, if a resource with the same repository, file path, and SHA already
      * exists, the existing resource is…
      *
      * @param username The handle for the GitHub user account.
@@ -353,21 +377,22 @@ internal object CopilotSpacesCreateResourceForUserOperation {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForUserResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesCreateResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            resourceType,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                resourceType,
+                metadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesCreateResourceForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesCreateResourceForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesCreateResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -375,7 +400,7 @@ internal object CopilotSpacesCreateResourceForUserOperation {
         spaceNumber: Long,
         resourceType: CopilotSpacesCreateResourceForUserResourceTypeEnum,
         metadata: Map<String, Any>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -387,11 +412,12 @@ internal object CopilotSpacesCreateResourceForUserOperation {
                 body = SdkClient.bodyMap("resource_type" to resourceType, "metadata" to metadata),
                 operationId = "copilotSpacesCreateResourceForUser",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -399,9 +425,9 @@ internal object CopilotSpacesCreateResourceForUserOperation {
 
 internal object CopilotSpacesGetResourceForUserOperation {
     /**
-     * Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user must have
-     * appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
-     * `read:user` scope to use this endpoint.
+     * Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user
+     * must have appropriate permissions to view the space. OAuth app tokens and personal access
+     * tokens (classic) need the `read:user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -412,27 +438,28 @@ internal object CopilotSpacesGetResourceForUserOperation {
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesGetResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesGetResourceForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesGetResourceForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesGetResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -444,7 +471,7 @@ internal object CopilotSpacesGetResourceForUserOperation {
                 config = clientConfig,
                 operationId = "copilotSpacesGetResourceForUser",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -452,9 +479,9 @@ internal object CopilotSpacesGetResourceForUserOperation {
 
 internal object CopilotSpacesUpdateResourceForUserOperation {
     /**
-     * Updates the metadata of a resource in a specific Copilot Space owned by a user. The authenticated user must have
-     * write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope
-     * to use this endpoint.
+     * Updates the metadata of a resource in a specific Copilot Space owned by a user. The
+     * authenticated user must have write permissions on the space. OAuth app tokens and personal
+     * access tokens (classic) need the `write:user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -467,21 +494,22 @@ internal object CopilotSpacesUpdateResourceForUserOperation {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CopilotSpaceResource {
         return copilotSpacesUpdateResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                metadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesUpdateResourceForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesUpdateResourceForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesUpdateResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -489,7 +517,7 @@ internal object CopilotSpacesUpdateResourceForUserOperation {
         spaceNumber: Long,
         spaceResourceId: Long,
         metadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CopilotSpaceResource> {
         return SdkClient.request<CopilotSpaceResource>(
             SdkClient.RequestSpec(
@@ -502,11 +530,12 @@ internal object CopilotSpacesUpdateResourceForUserOperation {
                 body = SdkClient.bodyMap("metadata" to SdkClient.omitIfNull(metadata)),
                 operationId = "copilotSpacesUpdateResourceForUser",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -514,9 +543,9 @@ internal object CopilotSpacesUpdateResourceForUserOperation {
 
 internal object CopilotSpacesDeleteResourceForUserOperation {
     /**
-     * Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must have write
-     * permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to
-     * use this endpoint.
+     * Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must
+     * have write permissions on the space. OAuth app tokens and personal access tokens (classic)
+     * need the `write:user` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      * @param spaceNumber The unique identifier of the Copilot Space.
@@ -527,27 +556,28 @@ internal object CopilotSpacesDeleteResourceForUserOperation {
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return copilotSpacesDeleteResourceForUserWithRawResponse(
-            clientConfig,
-            username,
-            spaceNumber,
-            spaceResourceId,
-            options
-        ).data
+                clientConfig,
+                username,
+                spaceNumber,
+                spaceResourceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [copilotSpacesDeleteResourceForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [copilotSpacesDeleteResourceForUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun copilotSpacesDeleteResourceForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         spaceNumber: Long,
         spaceResourceId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -560,7 +590,7 @@ internal object CopilotSpacesDeleteResourceForUserOperation {
                 operationId = "copilotSpacesDeleteResourceForUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }

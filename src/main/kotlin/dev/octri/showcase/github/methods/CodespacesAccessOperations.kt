@@ -15,19 +15,17 @@ import kotlin.Deprecated
 
 internal object CodespacesSetCodespacesAccessOperation {
     /**
-     * Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
-     * codespaces access permissions for users according to the visibility. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:org` scope to use this endpoint.
+     * Sets which users can access codespaces in an organization. This is synonymous with granting
+     * or revoking codespaces access permissions for users according to the visibility. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param visibility Which users can access codespaces in the organization.
-     *   `disabled` means that no users can access codespaces in the organization.
-     * @param selectedUsernames The usernames of the organization members who should
-     *   have access to codespaces in the organization. Required when `visibility` is
-     *   `selected_members`. The provided list of usernames will replace any existing
-     *   value.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param visibility Which users can access codespaces in the organization. `disabled` means
+     *   that no users can access codespaces in the organization.
+     * @param selectedUsernames The usernames of the organization members who should have access to
+     *   codespaces in the organization. Required when `visibility` is `selected_members`. The
+     *   provided list of usernames will replace any existing value.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -36,20 +34,21 @@ internal object CodespacesSetCodespacesAccessOperation {
         org: String,
         visibility: CodespacesSetCodespacesAccessVisibilityEnum,
         selectedUsernames: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesSetCodespacesAccessWithRawResponse(
-            clientConfig,
-            org,
-            visibility,
-            selectedUsernames,
-            options
-        ).data
+                clientConfig,
+                org,
+                visibility,
+                selectedUsernames,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesSetCodespacesAccess], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesSetCodespacesAccess], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun codespacesSetCodespacesAccessWithRawResponse(
@@ -57,10 +56,14 @@ internal object CodespacesSetCodespacesAccessOperation {
         org: String,
         visibility: CodespacesSetCodespacesAccessVisibilityEnum,
         selectedUsernames: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         if (selectedUsernames != null) {
-            Validation.validateItems("selected_usernames", selectedUsernames, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "selected_usernames",
+                selectedUsernames,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         return SdkClient.request<Unit>(
@@ -68,16 +71,20 @@ internal object CodespacesSetCodespacesAccessOperation {
                 "PUT",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/codespaces/access",
                 config = clientConfig,
-                body = SdkClient.bodyMap("visibility" to visibility, "selected_usernames" to
-                        SdkClient.omitIfNull(selectedUsernames)),
+                body =
+                    SdkClient.bodyMap(
+                        "visibility" to visibility,
+                        "selected_usernames" to SdkClient.omitIfNull(selectedUsernames),
+                    ),
                 operationId = "codespacesSetCodespacesAccess",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -85,16 +92,16 @@ internal object CodespacesSetCodespacesAccessOperation {
 
 internal object CodespacesSetCodespacesAccessUsersOperation {
     /**
-     * Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings
-     * for the organization must be set to `selected_members`. For information on how to change this setting, see
-     * "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need
-     * the `admin:org` scope to use this endpoint.
+     * Codespaces for the specified users will be billed to the organization. To use this endpoint,
+     * the access settings for the organization must be set to `selected_members`. For information
+     * on how to change this setting, see "Manage access control for organization codespaces." OAuth
+     * app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedUsernames The usernames of the organization members and outside
-     *   collaborators whose codespaces should be billed to the organization.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param selectedUsernames The usernames of the organization members and outside collaborators
+     *   whose codespaces should be billed to the organization.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -102,23 +109,33 @@ internal object CodespacesSetCodespacesAccessUsersOperation {
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codespacesSetCodespacesAccessUsersWithRawResponse(clientConfig, org, selectedUsernames, options).data
+        return codespacesSetCodespacesAccessUsersWithRawResponse(
+                clientConfig,
+                org,
+                selectedUsernames,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesSetCodespacesAccessUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesSetCodespacesAccessUsers], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun codespacesSetCodespacesAccessUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("selected_usernames", selectedUsernames, Validation.LengthOpts(max = 100))
+        Validation.validateItems(
+            "selected_usernames",
+            selectedUsernames,
+            Validation.LengthOpts(max = 100),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -130,11 +147,12 @@ internal object CodespacesSetCodespacesAccessUsersOperation {
                 operationId = "codespacesSetCodespacesAccessUsers",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -142,16 +160,16 @@ internal object CodespacesSetCodespacesAccessUsersOperation {
 
 internal object CodespacesDeleteCodespacesAccessUsersOperation {
     /**
-     * Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the access
-     * settings for the organization must be set to `selected_members`. For information on how to change this setting,
-     * see "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Codespaces for the specified users will no longer be billed to the organization. To use this
+     * endpoint, the access settings for the organization must be set to `selected_members`. For
+     * information on how to change this setting, see "Manage access control for organization
+     * codespaces." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param selectedUsernames The usernames of the organization members and outside
-     *   collaborators whose codespaces should not be billed to the organization.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param selectedUsernames The usernames of the organization members and outside collaborators
+     *   whose codespaces should not be billed to the organization.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -159,23 +177,33 @@ internal object CodespacesDeleteCodespacesAccessUsersOperation {
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codespacesDeleteCodespacesAccessUsersWithRawResponse(clientConfig, org, selectedUsernames, options).data
+        return codespacesDeleteCodespacesAccessUsersWithRawResponse(
+                clientConfig,
+                org,
+                selectedUsernames,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesDeleteCodespacesAccessUsers], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesDeleteCodespacesAccessUsers], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun codespacesDeleteCodespacesAccessUsersWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         selectedUsernames: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
-        Validation.validateItems("selected_usernames", selectedUsernames, Validation.LengthOpts(max = 100))
+        Validation.validateItems(
+            "selected_usernames",
+            selectedUsernames,
+            Validation.LengthOpts(max = 100),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -187,11 +215,12 @@ internal object CodespacesDeleteCodespacesAccessUsersOperation {
                 operationId = "codespacesDeleteCodespacesAccessUsers",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

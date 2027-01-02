@@ -27,23 +27,27 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersGetAuthenticatedOperation {
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope,
-     * for this endpoint to return the private user response. The private user response includes additional fields such
-     * as `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
-     * `two_factor_authentication`. Tokens without these scopes receive the public user response. The private and public
-     * user response types are unrelated to the…
+     * OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the
+     * broader `user` scope, for this endpoint to return the private user response. The private user
+     * response includes additional fields such as `private_gists`, `total_private_repos`,
+     * `owned_private_repos`, `disk_usage`, `collaborators`, and `two_factor_authentication`. Tokens
+     * without these scopes receive the public user response. The private and public user response
+     * types are unrelated to the…
      */
     suspend fun usersGetAuthenticated(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UsersGetAuthenticatedResponse {
         return usersGetAuthenticatedWithRawResponse(clientConfig, options).data
     }
 
-    /** [usersGetAuthenticated], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersGetAuthenticated], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun usersGetAuthenticatedWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UsersGetAuthenticatedResponse> {
         return SdkClient.request<UsersGetAuthenticatedResponse>(
             SdkClient.RequestSpec(
@@ -52,7 +56,7 @@ internal object UsersGetAuthenticatedOperation {
                 config = clientConfig,
                 operationId = "usersGetAuthenticated",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -60,9 +64,9 @@ internal object UsersGetAuthenticatedOperation {
 
 internal object UsersUpdateAuthenticatedOperation {
     /**
-     * **Note:** If your email is set to private and you send an `email` parameter as part of this request to update
-     * your profile, your privacy settings are still enforced: the email address will not be displayed on your public
-     * profile or via the API.
+     * **Note:** If your email is set to private and you send an `email` parameter as part of this
+     * request to update your profile, your privacy settings are still enforced: the email address
+     * will not be displayed on your public profile or via the API.
      *
      * @param name The new name of the user.
      * @param email The publicly visible email address of the user.
@@ -83,24 +87,26 @@ internal object UsersUpdateAuthenticatedOperation {
         location: String? = null,
         hireable: Boolean? = null,
         bio: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PrivateUser {
         return usersUpdateAuthenticatedWithRawResponse(
-            clientConfig,
-            name,
-            email,
-            blog,
-            twitterUsername,
-            company,
-            location,
-            hireable,
-            bio,
-            options
-        ).data
+                clientConfig,
+                name,
+                email,
+                blog,
+                twitterUsername,
+                company,
+                location,
+                hireable,
+                bio,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersUpdateAuthenticated], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersUpdateAuthenticated], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersUpdateAuthenticatedWithRawResponse(
         clientConfig: ClientConfig,
@@ -112,31 +118,33 @@ internal object UsersUpdateAuthenticatedOperation {
         location: String? = null,
         hireable: Boolean? = null,
         bio: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PrivateUser> {
         return SdkClient.request<PrivateUser>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/user",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "email" to SdkClient.omitIfNull(email),
-                    "blog" to SdkClient.omitIfNull(blog),
-                    "twitter_username" to SdkClient.omitIfNull(twitterUsername),
-                    "company" to SdkClient.omitIfNull(company),
-                    "location" to SdkClient.omitIfNull(location),
-                    "hireable" to SdkClient.omitIfNull(hireable),
-                    "bio" to SdkClient.omitIfNull(bio)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "email" to SdkClient.omitIfNull(email),
+                        "blog" to SdkClient.omitIfNull(blog),
+                        "twitter_username" to SdkClient.omitIfNull(twitterUsername),
+                        "company" to SdkClient.omitIfNull(company),
+                        "location" to SdkClient.omitIfNull(location),
+                        "hireable" to SdkClient.omitIfNull(hireable),
+                        "bio" to SdkClient.omitIfNull(bio),
+                    ),
                 operationId = "usersUpdateAuthenticated",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -146,43 +154,54 @@ internal object UsersListBlockedByAuthenticatedUserOperation {
     /**
      * List the users you've blocked on your personal account.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListBlockedByAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return usersListBlockedByAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListBlockedByAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListBlockedByAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersListBlockedByAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersListBlockedByAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/blocks",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListBlockedByAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -190,50 +209,61 @@ internal object UsersListBlockedByAuthenticatedUserOperation {
     /**
      * List the users you've blocked on your personal account.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListBlockedByAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(usersListBlockedByAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [usersListBlockedByAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListBlockedByAuthenticatedUserPaginated], each with the answer it came in.
+     */
     fun usersListBlockedByAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListBlockedByAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListBlockedByAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCheckBlockedOperation {
     /**
-     * Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not
-     * blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
+     * Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the
+     * given user is not blocked by the authenticated user, or if the given user account has been
+     * identified as spam by GitHub.
      *
      * @param username The handle for the GitHub user account.
      */
-    suspend fun usersCheckBlocked(clientConfig: ClientConfig, username: String, options: RequestOptions? = null): Unit {
+    suspend fun usersCheckBlocked(
+        clientConfig: ClientConfig,
+        username: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return usersCheckBlockedWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersCheckBlocked], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersCheckBlocked], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun usersCheckBlockedWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -243,11 +273,12 @@ internal object UsersCheckBlockedOperation {
                 operationId = "usersCheckBlocked",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -255,19 +286,27 @@ internal object UsersCheckBlockedOperation {
 
 internal object UsersBlockOperation {
     /**
-     * Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
+     * Blocks the given user and returns a 204. If the authenticated user cannot block the given
+     * user a 422 is returned.
      *
      * @param username The handle for the GitHub user account.
      */
-    suspend fun usersBlock(clientConfig: ClientConfig, username: String, options: RequestOptions? = null): Unit {
+    suspend fun usersBlock(
+        clientConfig: ClientConfig,
+        username: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return usersBlockWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersBlock], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersBlock], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersBlockWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -277,12 +316,13 @@ internal object UsersBlockOperation {
                 operationId = "usersBlock",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -290,22 +330,29 @@ internal object UsersBlockOperation {
 
 internal object UsersUnblockOperation {
     /**
-     * Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
-     * request returns no content when the removal succeeds.
+     * Removes a user from the authenticated user's block list. Use `username` to identify the
+     * account to unblock; the request returns no content when the removal succeeds.
      *
      * Unblocks the given user and returns a 204.
      *
      * @param username The handle for the GitHub user account.
      */
-    suspend fun usersUnblock(clientConfig: ClientConfig, username: String, options: RequestOptions? = null): Unit {
+    suspend fun usersUnblock(
+        clientConfig: ClientConfig,
+        username: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return usersUnblockWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersUnblock], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersUnblock], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersUnblockWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -315,11 +362,12 @@ internal object UsersUnblockOperation {
                 operationId = "usersUnblock",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -334,19 +382,24 @@ internal object UsersSetPrimaryEmailVisibilityForAuthenticatedUserOperation {
     suspend fun usersSetPrimaryEmailVisibilityForAuthenticatedUser(
         clientConfig: ClientConfig,
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserVisibilityEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Email> {
-        return usersSetPrimaryEmailVisibilityForAuthenticatedUserWithRawResponse(clientConfig, visibility, options).data
+        return usersSetPrimaryEmailVisibilityForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                visibility,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersSetPrimaryEmailVisibilityForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersSetPrimaryEmailVisibilityForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun usersSetPrimaryEmailVisibilityForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserVisibilityEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Email>> {
         return SdkClient.request<List<Email>>(
             SdkClient.RequestSpec(
@@ -356,12 +409,13 @@ internal object UsersSetPrimaryEmailVisibilityForAuthenticatedUserOperation {
                 body = SdkClient.bodyMap("visibility" to visibility),
                 operationId = "usersSetPrimaryEmailVisibilityForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -369,106 +423,123 @@ internal object UsersSetPrimaryEmailVisibilityForAuthenticatedUserOperation {
 
 internal object UsersListEmailsForAuthenticatedUserOperation {
     /**
-     * Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
-     * personal access tokens (classic) need the `user:email` scope to use this endpoint.
+     * Lists all of your email addresses, and specifies which one is visible to the public. OAuth
+     * app tokens and personal access tokens (classic) need the `user:email` scope to use this
+     * endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListEmailsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Email> {
-        return usersListEmailsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListEmailsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListEmailsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersListEmailsForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersListEmailsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Email>> {
         return SdkClient.request<List<Email>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/emails",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListEmailsForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
-     * personal access tokens (classic) need the `user:email` scope to use this endpoint.
+     * Lists all of your email addresses, and specifies which one is visible to the public. OAuth
+     * app tokens and personal access tokens (classic) need the `user:email` scope to use this
+     * endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListEmailsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Email> =
         sdkItems(usersListEmailsForAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [usersListEmailsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListEmailsForAuthenticatedUserPaginated], each with the answer it came in.
+     */
     fun usersListEmailsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Email>, Email>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListEmailsForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Email>, Email>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListEmailsForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersAddEmailForAuthenticatedUserOperation {
     /**
-     * Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`;
-     * the request can also be a direct email string or array instead of an object. OAuth app tokens and personal access
-     * tokens (classic) need the `user` scope.
+     * Adds one or more email addresses to the authenticated user's account. Supply at least one
+     * address in `emails`; the request can also be a direct email string or array instead of an
+     * object. OAuth app tokens and personal access tokens (classic) need the `user` scope.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this
+     * endpoint.
      */
     suspend fun usersAddEmailForAuthenticatedUser(
         clientConfig: ClientConfig,
         body: UsersAddEmailForAuthenticatedUserBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Email> {
         return usersAddEmailForAuthenticatedUserWithRawResponse(clientConfig, body, options).data
     }
 
     /**
-     * [usersAddEmailForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersAddEmailForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersAddEmailForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         body: UsersAddEmailForAuthenticatedUserBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Email>> {
         return SdkClient.request<List<Email>>(
             SdkClient.RequestSpec(
@@ -478,12 +549,13 @@ internal object UsersAddEmailForAuthenticatedUserOperation {
                 body = body,
                 operationId = "usersAddEmailForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -491,28 +563,29 @@ internal object UsersAddEmailForAuthenticatedUserOperation {
 
 internal object UsersDeleteEmailForAuthenticatedUserOperation {
     /**
-     * Removes one or more email addresses from the authenticated user's account. Supply at least one address in
-     * `emails`; the request can also be a direct email string or array instead of an object. OAuth app tokens and
-     * personal access tokens (classic) need the `user` scope.
+     * Removes one or more email addresses from the authenticated user's account. Supply at least
+     * one address in `emails`; the request can also be a direct email string or array instead of an
+     * object. OAuth app tokens and personal access tokens (classic) need the `user` scope.
      *
-     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `user` scope to use this
+     * endpoint.
      */
     suspend fun usersDeleteEmailForAuthenticatedUser(
         clientConfig: ClientConfig,
         body: UsersDeleteEmailForAuthenticatedUserBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return usersDeleteEmailForAuthenticatedUserWithRawResponse(clientConfig, body, options).data
     }
 
     /**
-     * [usersDeleteEmailForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersDeleteEmailForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersDeleteEmailForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         body: UsersDeleteEmailForAuthenticatedUserBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -523,12 +596,13 @@ internal object UsersDeleteEmailForAuthenticatedUserOperation {
                 operationId = "usersDeleteEmailForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -538,39 +612,49 @@ internal object UsersListFollowersForAuthenticatedUserOperation {
     /**
      * Lists the people following the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListFollowersForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return usersListFollowersForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListFollowersForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListFollowersForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersListFollowersForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersListFollowersForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/followers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListFollowersForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -578,71 +662,86 @@ internal object UsersListFollowersForAuthenticatedUserOperation {
     /**
      * Lists the people following the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListFollowersForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(usersListFollowersForAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [usersListFollowersForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListFollowersForAuthenticatedUserPaginated], each with the answer it came
+     * in.
+     */
     fun usersListFollowersForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListFollowersForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListFollowersForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersListFollowedByAuthenticatedUserOperation {
     /**
      * Lists the people who the authenticated user follows.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListFollowedByAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return usersListFollowedByAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListFollowedByAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListFollowedByAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersListFollowedByAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersListFollowedByAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/following",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListFollowedByAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -650,57 +749,67 @@ internal object UsersListFollowedByAuthenticatedUserOperation {
     /**
      * Lists the people who the authenticated user follows.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListFollowedByAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(usersListFollowedByAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [usersListFollowedByAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListFollowedByAuthenticatedUserPaginated], each with the answer it came
+     * in.
+     */
     fun usersListFollowedByAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListFollowedByAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListFollowedByAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCheckPersonIsFollowedByAuthenticatedOperation {
     /**
-     * Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
-     * account whose follow status you want to check; the response distinguishes followed from not followed.
+     * Verifies whether the authenticated user follows a specified GitHub user account. Use
+     * `username` to identify the account whose follow status you want to check; the response
+     * distinguishes followed from not followed.
      *
      * @param username The handle for the GitHub user account.
      */
     suspend fun usersCheckPersonIsFollowedByAuthenticated(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersCheckPersonIsFollowedByAuthenticatedWithRawResponse(clientConfig, username, options).data
+        return usersCheckPersonIsFollowedByAuthenticatedWithRawResponse(
+                clientConfig,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersCheckPersonIsFollowedByAuthenticated], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersCheckPersonIsFollowedByAuthenticated], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersCheckPersonIsFollowedByAuthenticatedWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -710,11 +819,12 @@ internal object UsersCheckPersonIsFollowedByAuthenticatedOperation {
                 operationId = "usersCheckPersonIsFollowedByAuthenticated",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -722,21 +832,28 @@ internal object UsersCheckPersonIsFollowedByAuthenticatedOperation {
 
 internal object UsersFollowOperation {
     /**
-     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-     * see "HTTP verbs." OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this
-     * endpoint.
+     * Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For
+     * more information, see "HTTP verbs." OAuth app tokens and personal access tokens (classic)
+     * need the `user:follow` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      */
-    suspend fun usersFollow(clientConfig: ClientConfig, username: String, options: RequestOptions? = null): Unit {
+    suspend fun usersFollow(
+        clientConfig: ClientConfig,
+        username: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return usersFollowWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersFollow], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersFollow], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersFollowWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -746,12 +863,13 @@ internal object UsersFollowOperation {
                 operationId = "usersFollow",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -759,19 +877,27 @@ internal object UsersFollowOperation {
 
 internal object UsersUnfollowOperation {
     /**
-     * OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use
+     * this endpoint.
      *
      * @param username The handle for the GitHub user account.
      */
-    suspend fun usersUnfollow(clientConfig: ClientConfig, username: String, options: RequestOptions? = null): Unit {
+    suspend fun usersUnfollow(
+        clientConfig: ClientConfig,
+        username: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return usersUnfollowWithRawResponse(clientConfig, username, options).data
     }
 
-    /** [usersUnfollow], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [usersUnfollow], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun usersUnfollowWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -781,11 +907,12 @@ internal object UsersUnfollowOperation {
                 operationId = "usersUnfollow",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -793,86 +920,101 @@ internal object UsersUnfollowOperation {
 
 internal object UsersListGpgKeysForAuthenticatedUserOperation {
     /**
-     * Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
-     * scope to use this endpoint.
+     * Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need
+     * the `read:gpg_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListGpgKeysForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<GpgKey> {
-        return usersListGpgKeysForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListGpgKeysForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListGpgKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersListGpgKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersListGpgKeysForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<GpgKey>> {
         return SdkClient.request<List<GpgKey>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/gpg_keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListGpgKeysForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
-     * scope to use this endpoint.
+     * Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need
+     * the `read:gpg_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListGpgKeysForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GpgKey> =
         sdkItems(usersListGpgKeysForAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [usersListGpgKeysForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListGpgKeysForAuthenticatedUserPaginated], each with the answer it came
+     * in.
+     */
     fun usersListGpgKeysForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<GpgKey>, GpgKey>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListGpgKeysForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<GpgKey>, GpgKey>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListGpgKeysForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCreateGpgKeyForAuthenticatedUserOperation {
     /**
-     * Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
-     * need the `write:gpg_key` scope to use this endpoint.
+     * Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal
+     * access tokens (classic) need the `write:gpg_key` scope to use this endpoint.
      *
      * @param armoredPublicKey A GPG key in ASCII-armored format.
      * @param name A descriptive name for the new key.
@@ -881,38 +1023,46 @@ internal object UsersCreateGpgKeyForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         armoredPublicKey: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GpgKey {
-        return usersCreateGpgKeyForAuthenticatedUserWithRawResponse(clientConfig, armoredPublicKey, name, options).data
+        return usersCreateGpgKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                armoredPublicKey,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersCreateGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersCreateGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersCreateGpgKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         armoredPublicKey: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GpgKey> {
         return SdkClient.request<GpgKey>(
             SdkClient.RequestSpec(
                 "POST",
                 "/user/gpg_keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "armored_public_key" to armoredPublicKey,
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "armored_public_key" to armoredPublicKey,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "usersCreateGpgKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -920,27 +1070,28 @@ internal object UsersCreateGpgKeyForAuthenticatedUserOperation {
 
 internal object UsersGetGpgKeyForAuthenticatedUserOperation {
     /**
-     * View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
-     * `read:gpg_key` scope to use this endpoint.
+     * View extended details for a single GPG key. OAuth app tokens and personal access tokens
+     * (classic) need the `read:gpg_key` scope to use this endpoint.
      *
      * @param gpgKeyId The unique identifier of the GPG key.
      */
     suspend fun usersGetGpgKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         gpgKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GpgKey {
-        return usersGetGpgKeyForAuthenticatedUserWithRawResponse(clientConfig, gpgKeyId, options).data
+        return usersGetGpgKeyForAuthenticatedUserWithRawResponse(clientConfig, gpgKeyId, options)
+            .data
     }
 
     /**
-     * [usersGetGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersGetGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersGetGpgKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         gpgKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GpgKey> {
         return SdkClient.request<GpgKey>(
             SdkClient.RequestSpec(
@@ -949,11 +1100,12 @@ internal object UsersGetGpgKeyForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "usersGetGpgKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -961,27 +1113,28 @@ internal object UsersGetGpgKeyForAuthenticatedUserOperation {
 
 internal object UsersDeleteGpgKeyForAuthenticatedUserOperation {
     /**
-     * Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-     * (classic) need the `admin:gpg_key` scope to use this endpoint.
+     * Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal
+     * access tokens (classic) need the `admin:gpg_key` scope to use this endpoint.
      *
      * @param gpgKeyId The unique identifier of the GPG key.
      */
     suspend fun usersDeleteGpgKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         gpgKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeleteGpgKeyForAuthenticatedUserWithRawResponse(clientConfig, gpgKeyId, options).data
+        return usersDeleteGpgKeyForAuthenticatedUserWithRawResponse(clientConfig, gpgKeyId, options)
+            .data
     }
 
     /**
-     * [usersDeleteGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [usersDeleteGpgKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersDeleteGpgKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         gpgKeyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -991,12 +1144,13 @@ internal object UsersDeleteGpgKeyForAuthenticatedUserOperation {
                 operationId = "usersDeleteGpgKeyForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -1004,86 +1158,104 @@ internal object UsersDeleteGpgKeyForAuthenticatedUserOperation {
 
 internal object UsersListPublicSshKeysForAuthenticatedUserOperation {
     /**
-     * Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `read:public_key` scope to use this endpoint.
+     * Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `read:public_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListPublicSshKeysForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Key> {
-        return usersListPublicSshKeysForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListPublicSshKeysForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListPublicSshKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersListPublicSshKeysForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersListPublicSshKeysForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Key>> {
         return SdkClient.request<List<Key>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListPublicSshKeysForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `read:public_key` scope to use this endpoint.
+     * Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `read:public_key` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListPublicSshKeysForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Key> =
-        sdkItems(usersListPublicSshKeysForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            usersListPublicSshKeysForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [usersListPublicSshKeysForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListPublicSshKeysForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun usersListPublicSshKeysForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Key>, Key>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListPublicSshKeysForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Key>, Key>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListPublicSshKeysForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersCreatePublicSshKeyForAuthenticatedUserOperation {
     /**
-     * Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-     * (classic) need the `write:public_key` scope to use this endpoint.
+     * Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `write:public_key` scope to use this endpoint.
      *
      * @param key The public SSH key to add to your GitHub account.
      * @param title A descriptive name for the new key.
@@ -1092,22 +1264,32 @@ internal object UsersCreatePublicSshKeyForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         key: String,
         title: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Key {
-        return usersCreatePublicSshKeyForAuthenticatedUserWithRawResponse(clientConfig, key, title, options).data
+        return usersCreatePublicSshKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                key,
+                title,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersCreatePublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersCreatePublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersCreatePublicSshKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         key: String,
         title: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Key> {
-        Validation.validatePattern("key", key, "^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ")
+        Validation.validatePattern(
+            "key",
+            key,
+            "^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ",
+        )
 
         return SdkClient.request<Key>(
             SdkClient.RequestSpec(
@@ -1117,12 +1299,13 @@ internal object UsersCreatePublicSshKeyForAuthenticatedUserOperation {
                 body = SdkClient.bodyMap("key" to key, "title" to SdkClient.omitIfNull(title)),
                 operationId = "usersCreatePublicSshKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -1130,27 +1313,28 @@ internal object UsersCreatePublicSshKeyForAuthenticatedUserOperation {
 
 internal object UsersGetPublicSshKeyForAuthenticatedUserOperation {
     /**
-     * View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need the
-     * `read:public_key` scope to use this endpoint.
+     * View extended details for a single public SSH key. OAuth app tokens and personal access
+     * tokens (classic) need the `read:public_key` scope to use this endpoint.
      *
      * @param keyId The unique identifier of the key.
      */
     suspend fun usersGetPublicSshKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Key {
-        return usersGetPublicSshKeyForAuthenticatedUserWithRawResponse(clientConfig, keyId, options).data
+        return usersGetPublicSshKeyForAuthenticatedUserWithRawResponse(clientConfig, keyId, options)
+            .data
     }
 
     /**
-     * [usersGetPublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersGetPublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersGetPublicSshKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Key> {
         return SdkClient.request<Key>(
             SdkClient.RequestSpec(
@@ -1159,11 +1343,12 @@ internal object UsersGetPublicSshKeyForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "usersGetPublicSshKeyForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -1171,27 +1356,32 @@ internal object UsersGetPublicSshKeyForAuthenticatedUserOperation {
 
 internal object UsersDeletePublicSshKeyForAuthenticatedUserOperation {
     /**
-     * Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access
-     * tokens (classic) need the `admin:public_key` scope to use this endpoint.
+     * Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and
+     * personal access tokens (classic) need the `admin:public_key` scope to use this endpoint.
      *
      * @param keyId The unique identifier of the key.
      */
     suspend fun usersDeletePublicSshKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return usersDeletePublicSshKeyForAuthenticatedUserWithRawResponse(clientConfig, keyId, options).data
+        return usersDeletePublicSshKeyForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                keyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersDeletePublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersDeletePublicSshKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersDeletePublicSshKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         keyId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1201,11 +1391,12 @@ internal object UsersDeletePublicSshKeyForAuthenticatedUserOperation {
                 operationId = "usersDeletePublicSshKeyForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -1213,160 +1404,198 @@ internal object UsersDeletePublicSshKeyForAuthenticatedUserOperation {
 
 internal object UsersListPublicEmailsForAuthenticatedUserOperation {
     /**
-     * Lists your publicly visible email address, which you can set with the Set primary email visibility for the
-     * authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope to
-     * use this endpoint.
+     * Lists your publicly visible email address, which you can set with the Set primary email
+     * visibility for the authenticated user endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `user:email` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListPublicEmailsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Email> {
-        return usersListPublicEmailsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListPublicEmailsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListPublicEmailsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [usersListPublicEmailsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersListPublicEmailsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Email>> {
         return SdkClient.request<List<Email>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/public_emails",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListPublicEmailsForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists your publicly visible email address, which you can set with the Set primary email visibility for the
-     * authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope to
-     * use this endpoint.
+     * Lists your publicly visible email address, which you can set with the Set primary email
+     * visibility for the authenticated user endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `user:email` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListPublicEmailsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Email> =
-        sdkItems(usersListPublicEmailsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            usersListPublicEmailsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [usersListPublicEmailsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListPublicEmailsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun usersListPublicEmailsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Email>, Email>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListPublicEmailsForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Email>, Email>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListPublicEmailsForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object UsersListSocialAccountsForAuthenticatedUserOperation {
     /**
-     * Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
+     * Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to
+     * paginate the results.
      *
      * Lists all of your social accounts.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListSocialAccountsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SocialAccount> {
-        return usersListSocialAccountsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return usersListSocialAccountsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListSocialAccountsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [usersListSocialAccountsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun usersListSocialAccountsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SocialAccount>> {
         return SdkClient.request<List<SocialAccount>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/social_accounts",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListSocialAccountsForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
+     * Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to
+     * paginate the results.
      *
      * Lists all of your social accounts.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListSocialAccountsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SocialAccount> =
-        sdkItems(usersListSocialAccountsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            usersListSocialAccountsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [usersListSocialAccountsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [usersListSocialAccountsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun usersListSocialAccountsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SocialAccount>, SocialAccount>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListSocialAccountsForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SocialAccount>, SocialAccount>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListSocialAccountsForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

@@ -12,32 +12,31 @@ import kotlin.Deprecated
 
 internal object OrgsListSecurityManagerTeamsOperation {
     /**
-     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-     * Please use the "\[Organization Roles" endpoints instead.
+     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "\[Organization Roles" endpoints instead.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun orgsListSecurityManagerTeams(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TeamSimple> {
         return orgsListSecurityManagerTeamsWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [orgsListSecurityManagerTeams], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsListSecurityManagerTeams], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun orgsListSecurityManagerTeamsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TeamSimple>> {
         return SdkClient.request<List<TeamSimple>>(
             SdkClient.RequestSpec(
@@ -45,7 +44,7 @@ internal object OrgsListSecurityManagerTeamsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/security-managers",
                 config = clientConfig,
                 operationId = "orgsListSecurityManagerTeams",
-                options = options
+                options = options,
             )
         )
     }
@@ -53,13 +52,12 @@ internal object OrgsListSecurityManagerTeamsOperation {
 
 internal object OrgsAddSecurityManagerTeamOperation {
     /**
-     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-     * Please use the "\[Organization Roles" endpoints instead.
+     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "\[Organization Roles" endpoints instead.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -67,20 +65,21 @@ internal object OrgsAddSecurityManagerTeamOperation {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return orgsAddSecurityManagerTeamWithRawResponse(clientConfig, org, teamSlug, options).data
     }
 
     /**
-     * [orgsAddSecurityManagerTeam], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsAddSecurityManagerTeam], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun orgsAddSecurityManagerTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -90,7 +89,7 @@ internal object OrgsAddSecurityManagerTeamOperation {
                 config = clientConfig,
                 operationId = "orgsAddSecurityManagerTeam",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -98,13 +97,12 @@ internal object OrgsAddSecurityManagerTeamOperation {
 
 internal object OrgsRemoveSecurityManagerTeamOperation {
     /**
-     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-     * Please use the "\[Organization Roles" endpoints instead.
+     * > !WARNING] > **Closing down notice:** This operation is closing down and will be removed
+     * > starting January 1, 2026. Please use the "\[Organization Roles" endpoints instead.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param teamSlug The slug of the team name.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -112,21 +110,22 @@ internal object OrgsRemoveSecurityManagerTeamOperation {
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return orgsRemoveSecurityManagerTeamWithRawResponse(clientConfig, org, teamSlug, options).data
+        return orgsRemoveSecurityManagerTeamWithRawResponse(clientConfig, org, teamSlug, options)
+            .data
     }
 
     /**
-     * [orgsRemoveSecurityManagerTeam], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [orgsRemoveSecurityManagerTeam], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun orgsRemoveSecurityManagerTeamWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         teamSlug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -136,7 +135,7 @@ internal object OrgsRemoveSecurityManagerTeamOperation {
                 config = clientConfig,
                 operationId = "orgsRemoveSecurityManagerTeam",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

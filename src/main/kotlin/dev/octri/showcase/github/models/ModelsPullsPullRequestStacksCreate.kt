@@ -22,22 +22,23 @@ data class PullRequestStacksCreateUnprocessableEntityErrorErrorsItem(
     @JsonProperty("field") val `field`: String? = null,
     val message: String? = null,
     val index: Long? = null,
-    val value: PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue? = null
+    val value: PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue? = null,
 ) : SdkResource()
 
-/**
- * Validation Error
- */
+/** Validation Error */
 data class PullRequestStacksCreateUnprocessableEntityError(
     val message: String,
     @JsonProperty("documentation_url") val documentationUrl: String,
-    val errors: List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItem>? = null
+    val errors: List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItem>? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
-@JsonDeserialize(using = PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue.Deserializer::class)
+@JsonDeserialize(
+    using = PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue.Deserializer::class
+)
 sealed interface PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue>() {
+    class Deserializer :
+        JsonDeserializer<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -45,46 +46,69 @@ sealed interface PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue 
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(
-                        node,
-                        object : TypeReference<List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>>() {}
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object :
+                                TypeReference<
+                                    List<
+                                        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem
+                                    >
+                                >() {},
+                        )
                     )
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue::class.java,
-                    "no PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue::class.java,
+                        "no PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(
-        @get:JsonValue val value: List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>
+        @get:JsonValue
+        val value: List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>
     ) : PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue
 
     companion object {
-        fun of(value: String): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue = StringValue(value)
-        fun of(value: Long): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue = LongValue(value)
+        fun of(value: String): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue =
+            StringValue(value)
+
+        fun of(value: Long): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue =
+            LongValue(value)
+
         fun of(
             value: List<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>
         ): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue = ListValue(value)
     }
 }
 
-@JsonDeserialize(using = PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem.Deserializer::class)
+@JsonDeserialize(
+    using = PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem.Deserializer::class
+)
 sealed interface PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>() {
+    class Deserializer :
+        JsonDeserializer<PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem>() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -92,24 +116,36 @@ sealed interface PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueI
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem::class.java,
-                    "no PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem::class
+                            .java,
+                        "no PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem
 
     companion object {
-        fun of(value: String): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem = StringValue(value)
-        fun of(value: Long): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem = LongValue(value)
+        fun of(value: String): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem =
+            StringValue(value)
+
+        fun of(value: Long): PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem =
+            LongValue(value)
     }
 }

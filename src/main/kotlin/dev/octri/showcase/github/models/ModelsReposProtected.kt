@@ -13,13 +13,13 @@ data class ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions(
     @JsonProperty("teams_url") val teamsUrl: String,
     val users: List<SimpleUser>,
     val teams: List<Team>,
-    val apps: List<Integration?>? = null
+    val apps: List<Integration?>? = null,
 ) : SdkResource()
 
 data class ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances(
     val users: List<SimpleUser>,
     val teams: List<Team>,
-    val apps: List<Integration?>? = null
+    val apps: List<Integration?>? = null,
 ) : SdkResource()
 
 data class ProtectedBranchRequiredPullRequestReviews(
@@ -32,168 +32,137 @@ data class ProtectedBranchRequiredPullRequestReviews(
      */
     @JsonProperty("require_last_push_approval") val requireLastPushApproval: Boolean? = null,
     @JsonProperty("dismissal_restrictions")
-    val dismissalRestrictions: ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions? = null,
+    val dismissalRestrictions: ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions? =
+        null,
     @JsonProperty("bypass_pull_request_allowances")
-    val bypassPullRequestAllowances: ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances? = null
+    val bypassPullRequestAllowances:
+        ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances? =
+        null,
 ) : SdkResource()
 
 data class ProtectedBranchRequiredSignatures(
     val url: String,
-    val enabled: Boolean
+    val enabled: Boolean,
 ) : SdkResource()
 
 data class ProtectedBranchEnforceAdmins(
     val url: String,
-    val enabled: Boolean
+    val enabled: Boolean,
 ) : SdkResource()
 
-data class ProtectedBranchRequiredLinearHistory(
-    val enabled: Boolean
-) : SdkResource()
+data class ProtectedBranchRequiredLinearHistory(val enabled: Boolean) : SdkResource()
 
-data class ProtectedBranchAllowForcePushes(
-    val enabled: Boolean
-) : SdkResource()
+data class ProtectedBranchAllowForcePushes(val enabled: Boolean) : SdkResource()
 
-data class ProtectedBranchAllowDeletions(
-    val enabled: Boolean
-) : SdkResource()
+data class ProtectedBranchAllowDeletions(val enabled: Boolean) : SdkResource()
 
-data class ProtectedBranchRequiredConversationResolution(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class ProtectedBranchRequiredConversationResolution(val enabled: Boolean? = null) :
+    SdkResource()
 
-data class ProtectedBranchBlockCreations(
-    val enabled: Boolean
-) : SdkResource()
+data class ProtectedBranchBlockCreations(val enabled: Boolean) : SdkResource()
 
 /**
- * Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+ * Whether to set the branch as read-only. If this is true, users will not be able to push to the
+ * branch.
  */
-data class ProtectedBranchLockBranch(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class ProtectedBranchLockBranch(val enabled: Boolean? = null) : SdkResource()
 
 /**
- * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set to
- * `false` to prevent fork syncing.
+ * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow
+ * fork syncing. Set to `false` to prevent fork syncing.
  */
-data class ProtectedBranchAllowForkSyncing(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class ProtectedBranchAllowForkSyncing(val enabled: Boolean? = null) : SdkResource()
 
-/**
- * Branch protections protect branches
- */
+/** Branch protections protect branches */
 data class ProtectedBranch(
     val url: String,
-    /**
-     * Status Check Policy
-     */
+    /** Status Check Policy */
     @JsonProperty("required_status_checks") val requiredStatusChecks: StatusCheckPolicy? = null,
     @JsonProperty("required_pull_request_reviews")
     val requiredPullRequestReviews: ProtectedBranchRequiredPullRequestReviews? = null,
-    @JsonProperty("required_signatures") val requiredSignatures: ProtectedBranchRequiredSignatures? = null,
+    @JsonProperty("required_signatures")
+    val requiredSignatures: ProtectedBranchRequiredSignatures? = null,
     @JsonProperty("enforce_admins") val enforceAdmins: ProtectedBranchEnforceAdmins? = null,
-    @JsonProperty("required_linear_history") val requiredLinearHistory: ProtectedBranchRequiredLinearHistory? = null,
-    @JsonProperty("allow_force_pushes") val allowForcePushes: ProtectedBranchAllowForcePushes? = null,
+    @JsonProperty("required_linear_history")
+    val requiredLinearHistory: ProtectedBranchRequiredLinearHistory? = null,
+    @JsonProperty("allow_force_pushes")
+    val allowForcePushes: ProtectedBranchAllowForcePushes? = null,
     @JsonProperty("allow_deletions") val allowDeletions: ProtectedBranchAllowDeletions? = null,
-    /**
-     * Branch Restriction Policy
-     */
+    /** Branch Restriction Policy */
     val restrictions: BranchRestrictionPolicy? = null,
     @JsonProperty("required_conversation_resolution")
     val requiredConversationResolution: ProtectedBranchRequiredConversationResolution? = null,
     @JsonProperty("block_creations") val blockCreations: ProtectedBranchBlockCreations? = null,
     /**
-     * Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+     * Whether to set the branch as read-only. If this is true, users will not be able to push to
+     * the branch.
      */
     @JsonProperty("lock_branch") val lockBranch: ProtectedBranchLockBranch? = null,
     /**
-     * Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set
-     * to `false` to prevent fork syncing.
+     * Whether users can pull changes from upstream when the branch is locked. Set to `true` to
+     * allow fork syncing. Set to `false` to prevent fork syncing.
      */
-    @JsonProperty("allow_fork_syncing") val allowForkSyncing: ProtectedBranchAllowForkSyncing? = null
+    @JsonProperty("allow_fork_syncing")
+    val allowForkSyncing: ProtectedBranchAllowForkSyncing? = null,
 ) : SdkResource()
 
-/**
- * Protected Branch Admin Enforced
- */
+/** Protected Branch Admin Enforced */
 data class ProtectedBranchAdminEnforced(
     val url: String,
-    val enabled: Boolean
+    val enabled: Boolean,
 ) : SdkResource()
 
 data class ProtectedBranchPullRequestReviewDismissalRestrictions(
-    /**
-     * The list of users with review dismissal access.
-     */
+    /** The list of users with review dismissal access. */
     val users: List<SimpleUser>? = null,
-    /**
-     * The list of teams with review dismissal access.
-     */
+    /** The list of teams with review dismissal access. */
     val teams: List<Team>? = null,
-    /**
-     * The list of apps with review dismissal access.
-     */
+    /** The list of apps with review dismissal access. */
     val apps: List<Integration?>? = null,
     val url: String? = null,
     @JsonProperty("users_url") val usersUrl: String? = null,
-    @JsonProperty("teams_url") val teamsUrl: String? = null
+    @JsonProperty("teams_url") val teamsUrl: String? = null,
 ) : SdkResource()
 
-/**
- * Allow specific users, teams, or apps to bypass pull request requirements.
- */
+/** Allow specific users, teams, or apps to bypass pull request requirements. */
 data class ProtectedBranchPullRequestReviewBypassPullRequestAllowances(
-    /**
-     * The list of users allowed to bypass pull request requirements.
-     */
+    /** The list of users allowed to bypass pull request requirements. */
     val users: List<SimpleUser>? = null,
-    /**
-     * The list of teams allowed to bypass pull request requirements.
-     */
+    /** The list of teams allowed to bypass pull request requirements. */
     val teams: List<Team>? = null,
-    /**
-     * The list of apps allowed to bypass pull request requirements.
-     */
-    val apps: List<Integration?>? = null
+    /** The list of apps allowed to bypass pull request requirements. */
+    val apps: List<Integration?>? = null,
 ) : SdkResource()
 
-/**
- * Protected Branch Pull Request Review
- */
+/** Protected Branch Pull Request Review */
 data class ProtectedBranchPullRequestReview(
     @JsonProperty("dismiss_stale_reviews") val dismissStaleReviews: Boolean,
     @JsonProperty("require_code_owner_reviews") val requireCodeOwnerReviews: Boolean,
     val url: String? = null,
     @JsonProperty("dismissal_restrictions")
     val dismissalRestrictions: ProtectedBranchPullRequestReviewDismissalRestrictions? = null,
-    /**
-     * Allow specific users, teams, or apps to bypass pull request requirements.
-     */
+    /** Allow specific users, teams, or apps to bypass pull request requirements. */
     @JsonProperty("bypass_pull_request_allowances")
-    val bypassPullRequestAllowances: ProtectedBranchPullRequestReviewBypassPullRequestAllowances? = null,
+    val bypassPullRequestAllowances: ProtectedBranchPullRequestReviewBypassPullRequestAllowances? =
+        null,
     @JsonProperty("required_approving_review_count") val requiredApprovingReviewCount: Long? = null,
     /**
      * Whether the most recent push must be approved by someone other than the person who pushed it.
      */
-    @JsonProperty("require_last_push_approval") val requireLastPushApproval: Boolean? = null
+    @JsonProperty("require_last_push_approval") val requireLastPushApproval: Boolean? = null,
 ) : SdkResource()
 
 data class ProtectedBranchRequiredStatusCheckChecksItem(
     val context: String,
-    @get:JsonInclude @JsonProperty("app_id") val appId: Long?
+    @get:JsonInclude @JsonProperty("app_id") val appId: Long?,
 ) : SdkResource()
 
-/**
- * Protected Branch Required Status Check
- */
+/** Protected Branch Required Status Check */
 data class ProtectedBranchRequiredStatusCheck(
     val contexts: List<String>,
     val checks: List<ProtectedBranchRequiredStatusCheckChecksItem>,
     val url: String? = null,
     @JsonProperty("enforcement_level") val enforcementLevel: String? = null,
     @JsonProperty("contexts_url") val contextsUrl: String? = null,
-    val strict: Boolean? = null
+    val strict: Boolean? = null,
 ) : SdkResource()

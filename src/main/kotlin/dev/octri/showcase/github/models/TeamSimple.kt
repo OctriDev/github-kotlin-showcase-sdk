@@ -9,69 +9,43 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Groups of organization members that gives permissions on specified repositories.
- */
+/** Groups of organization members that gives permissions on specified repositories. */
 data class TeamSimple(
-    /**
-     * Unique identifier of the team
-     */
+    /** Unique identifier of the team */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * URL for the team
-     */
+    /** URL for the team */
     val url: String,
     @JsonProperty("members_url") val membersUrl: String,
-    /**
-     * Name of the team
-     */
+    /** Name of the team */
     val name: String,
-    /**
-     * Description of the team
-     */
+    /** Description of the team */
     @get:JsonInclude val description: String?,
-    /**
-     * Permission that the team will have for its repositories
-     */
+    /** Permission that the team will have for its repositories */
     val permission: String,
     @JsonProperty("html_url") val htmlUrl: String,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
     val slug: String,
-    /**
-     * The ownership type of the team
-     */
+    /** The ownership type of the team */
     val type: TeamSimpleTypeEnum,
-    /**
-     * The level of privacy this team should have
-     */
+    /** The level of privacy this team should have */
     val privacy: String? = null,
-    /**
-     * The notification setting the team has set
-     */
+    /** The notification setting the team has set */
     @JsonProperty("notification_setting") val notificationSetting: String? = null,
-    /**
-     * Distinguished Name (DN) that team maps to within LDAP environment
-     */
+    /** Distinguished Name (DN) that team maps to within LDAP environment */
     @JsonProperty("ldap_dn") val ldapDn: String? = null,
-    /**
-     * Unique identifier of the organization to which this team belongs
-     */
+    /** Unique identifier of the organization to which this team belongs */
     @JsonProperty("organization_id") val organizationId: Long? = null,
-    /**
-     * Unique identifier of the enterprise to which this team belongs
-     */
-    @JsonProperty("enterprise_id") val enterpriseId: Long? = null
+    /** Unique identifier of the enterprise to which this team belongs */
+    @JsonProperty("enterprise_id") val enterpriseId: Long? = null,
 ) : SdkResource()
 
-/**
- * The ownership type of the team
- */
-class TeamSimpleTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The ownership type of the team */
+class TeamSimpleTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamSimpleTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,6 +54,7 @@ class TeamSimpleTypeEnum private constructor(
         @JvmField val ORGANIZATION = TeamSimpleTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamSimpleTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamSimpleTypeEnum(value)
     }
 }

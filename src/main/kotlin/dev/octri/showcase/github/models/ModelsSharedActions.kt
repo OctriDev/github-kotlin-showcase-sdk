@@ -7,51 +7,39 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The public key used for setting Actions Secrets.
- */
+/** The public key used for setting Actions Secrets. */
 data class ActionsPublicKey(
-    /**
-     * The identifier for the key.
-     */
+    /** The identifier for the key. */
     @JsonProperty("key_id") val keyId: String,
-    /**
-     * The Base64 encoded public key.
-     */
+    /** The Base64 encoded public key. */
     val key: String,
     val id: Long? = null,
     val url: String? = null,
     val title: String? = null,
-    @JsonProperty("created_at") val createdAt: String? = null
+    @JsonProperty("created_at") val createdAt: String? = null,
 ) : SdkResource()
 
-/**
- * Set secrets for GitHub Actions.
- */
+/** Set secrets for GitHub Actions. */
 data class ActionsSecret(
-    /**
-     * The name of the secret.
-     */
+    /** The name of the secret. */
     val name: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 data class ActionsVariable(
-    /**
-     * The name of the variable.
-     */
+    /** The name of the variable. */
     val name: String,
-    /**
-     * The value of the variable.
-     */
+    /** The value of the variable. */
     val value: String,
     /**
-     * The date and time at which the variable was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variable was created, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The date and time at which the variable was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
+     * The date and time at which the variable was last updated, in ISO 8601 format':'
+     * YYYY-MM-DDTHH:MM:SSZ.
      */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()

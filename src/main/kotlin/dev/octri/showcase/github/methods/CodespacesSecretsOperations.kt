@@ -26,65 +26,71 @@ import kotlinx.coroutines.flow.Flow
 
 internal object CodespacesListOrgSecretsOperation {
     /**
-     * Lists all Codespaces development environment secrets available at the organization-level without revealing their
-     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all Codespaces development environment secrets available at the organization-level
+     * without revealing their encrypted values. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListOrgSecrets(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListOrgSecretsResponse {
-        return codespacesListOrgSecretsWithRawResponse(clientConfig, org, perPage, page, options).data
+        return codespacesListOrgSecretsWithRawResponse(clientConfig, org, perPage, page, options)
+            .data
     }
 
     /**
-     * [codespacesListOrgSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesListOrgSecrets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesListOrgSecretsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListOrgSecretsResponse> {
         return SdkClient.request<Codespaces.CodespacesListOrgSecretsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/codespaces/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListOrgSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all Codespaces development environment secrets available at the organization-level without revealing their
-     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all Codespaces development environment secrets available at the organization-level
+     * without revealing their encrypted values. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListOrgSecretsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodespacesOrgSecret> =
         sdkItems(codespacesListOrgSecretsPages(clientConfig, org, perPage, page, options))
 
@@ -94,40 +100,42 @@ internal object CodespacesListOrgSecretsOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListOrgSecretsResponse, CodespacesOrgSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListOrgSecrets(clientConfig, org, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Codespaces.CodespacesListOrgSecretsResponse, CodespacesOrgSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = codespacesListOrgSecrets(clientConfig, org, perPage, count, options)
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesGetOrgPublicKeyOperation {
     /**
-     * Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
-     * value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic)
-     * need the `admin:org` scope to use this endpoint.
+     * Gets a public key for an organization, which is required in order to encrypt secrets. You
+     * need to encrypt the value of a secret before you can create or update secrets. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      */
     suspend fun codespacesGetOrgPublicKey(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesPublicKey {
         return codespacesGetOrgPublicKeyWithRawResponse(clientConfig, org, options).data
     }
 
     /**
-     * [codespacesGetOrgPublicKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesGetOrgPublicKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesGetOrgPublicKeyWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesPublicKey> {
         return SdkClient.request<CodespacesPublicKey>(
             SdkClient.RequestSpec(
@@ -136,7 +144,7 @@ internal object CodespacesGetOrgPublicKeyOperation {
                     "/public-key",
                 config = clientConfig,
                 operationId = "codespacesGetOrgPublicKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -144,8 +152,9 @@ internal object CodespacesGetOrgPublicKeyOperation {
 
 internal object CodespacesGetOrgSecretOperation {
     /**
-     * Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
-     * personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Gets an organization development environment secret without revealing its encrypted value.
+     * OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+     * endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -154,17 +163,20 @@ internal object CodespacesGetOrgSecretOperation {
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesOrgSecret {
         return codespacesGetOrgSecretWithRawResponse(clientConfig, org, secretName, options).data
     }
 
-    /** [codespacesGetOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [codespacesGetOrgSecret], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun codespacesGetOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesOrgSecret> {
         return SdkClient.request<CodespacesOrgSecret>(
             SdkClient.RequestSpec(
@@ -173,7 +185,7 @@ internal object CodespacesGetOrgSecretOperation {
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "codespacesGetOrgSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -181,25 +193,24 @@ internal object CodespacesGetOrgSecretOperation {
 
 internal object CodespacesCreateOrUpdateOrgSecretOperation {
     /**
-     * Creates or updates an organization development environment secret with an encrypted value. Encrypt your secret
-     * using LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Creates or updates an organization development environment secret with an encrypted value.
+     * Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the
+     * REST API." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
+     * to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param visibility Which type of organization repositories have access to the
-     *   organization secret. `selected` means only the repositories specified by
-     *   `selected_repository_ids` can access the secret.
-     * @param encryptedValue The value for your secret, encrypted with LibSodium
-     *   using the public key retrieved from the Get an organization public key
-     *   endpoint.
+     * @param visibility Which type of organization repositories have access to the organization
+     *   secret. `selected` means only the repositories specified by `selected_repository_ids` can
+     *   access the secret.
+     * @param encryptedValue The value for your secret, encrypted with LibSodium using the public
+     *   key retrieved from the Get an organization public key endpoint.
      * @param keyId The ID of the key you used to encrypt the secret.
-     * @param selectedRepositoryIds An array of repository IDs that can access the
-     *   organization secret. You can only provide a list of repository IDs when the
-     *   `visibility` is set to `selected`. You can manage the list of selected
-     *   repositories using the List selected repositories for an organization secret,
-     *   Set selected repositories for an organization secret, and Remove selected
-     *   repository from an organization secret endpoints.
+     * @param selectedRepositoryIds An array of repository IDs that can access the organization
+     *   secret. You can only provide a list of repository IDs when the `visibility` is set to
+     *   `selected`. You can manage the list of selected repositories using the List selected
+     *   repositories for an organization secret, Set selected repositories for an organization
+     *   secret, and Remove selected repository from an organization secret endpoints.
      */
     suspend fun codespacesCreateOrUpdateOrgSecret(
         clientConfig: ClientConfig,
@@ -209,23 +220,24 @@ internal object CodespacesCreateOrUpdateOrgSecretOperation {
         encryptedValue: String? = null,
         keyId: String? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return codespacesCreateOrUpdateOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            visibility,
-            encryptedValue,
-            keyId,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                visibility,
+                encryptedValue,
+                keyId,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCreateOrUpdateOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesCreateOrUpdateOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesCreateOrUpdateOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -235,13 +247,13 @@ internal object CodespacesCreateOrUpdateOrgSecretOperation {
         encryptedValue: String? = null,
         keyId: String? = null,
         selectedRepositoryIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         if (encryptedValue != null) {
             Validation.validatePattern(
                 "encrypted_value",
                 encryptedValue,
-                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
             )
         }
 
@@ -251,15 +263,17 @@ internal object CodespacesCreateOrUpdateOrgSecretOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/codespaces/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "visibility" to visibility,
-                    "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
-                    "key_id" to SdkClient.omitIfNull(keyId),
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "visibility" to visibility,
+                        "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
+                        "key_id" to SdkClient.omitIfNull(keyId),
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "codespacesCreateOrUpdateOrgSecret",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -267,8 +281,8 @@ internal object CodespacesCreateOrUpdateOrgSecretOperation {
 
 internal object CodespacesDeleteOrgSecretOperation {
     /**
-     * Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
-     * access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Deletes an organization development environment secret using the secret name. OAuth app
+     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -277,19 +291,20 @@ internal object CodespacesDeleteOrgSecretOperation {
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesDeleteOrgSecretWithRawResponse(clientConfig, org, secretName, options).data
     }
 
     /**
-     * [codespacesDeleteOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesDeleteOrgSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesDeleteOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -300,7 +315,7 @@ internal object CodespacesDeleteOrgSecretOperation {
                 operationId = "codespacesDeleteOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -308,16 +323,16 @@ internal object CodespacesDeleteOrgSecretOperation {
 
 internal object CodespacesListSelectedReposForOrgSecretOperation {
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListSelectedReposForOrgSecret(
         clientConfig: ClientConfig,
@@ -325,21 +340,22 @@ internal object CodespacesListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListSelectedReposForOrgSecretResponse {
         return codespacesListSelectedReposForOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesListSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesListSelectedReposForOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -347,7 +363,7 @@ internal object CodespacesListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListSelectedReposForOrgSecretResponse> {
         return SdkClient.request<Codespaces.CodespacesListSelectedReposForOrgSecretResponse>(
             SdkClient.RequestSpec(
@@ -355,25 +371,29 @@ internal object CodespacesListSelectedReposForOrgSecretOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/codespaces/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}/repositories",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "codespacesListSelectedReposForOrgSecret",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-     * `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-     * endpoint.
+     * Lists all repositories that have been selected when the `visibility` for repository access to
+     * a secret is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListSelectedReposForOrgSecretPaginated(
         clientConfig: ClientConfig,
@@ -381,69 +401,93 @@ internal object CodespacesListSelectedReposForOrgSecretOperation {
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MinimalRepository> =
-        sdkItems(codespacesListSelectedReposForOrgSecretPages(clientConfig, org, secretName, page, perPage, options))
+        sdkItems(
+            codespacesListSelectedReposForOrgSecretPages(
+                clientConfig,
+                org,
+                secretName,
+                page,
+                perPage,
+                options,
+            )
+        )
 
-    /** The pages of [codespacesListSelectedReposForOrgSecretPaginated], each with the answer it came in. */
+    /**
+     * The pages of [codespacesListSelectedReposForOrgSecretPaginated], each with the answer it came
+     * in.
+     */
     fun codespacesListSelectedReposForOrgSecretPages(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListSelectedReposForOrgSecretResponse, MinimalRepository>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<Codespaces.CodespacesListSelectedReposForOrgSecretResponse, MinimalRepository>
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListSelectedReposForOrgSecret(clientConfig, org, secretName, count, perPage, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                codespacesListSelectedReposForOrgSecret(
+                    clientConfig,
+                    org,
+                    secretName,
+                    count,
+                    perPage,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesSetSelectedReposForOrgSecretOperation {
     /**
-     * Replaces all repositories for an organization development environment secret when the `visibility` for repository
-     * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Replaces all repositories for an organization development environment secret when the
+     * `visibility` for repository access is set to `selected`. The visibility is set when you
+     * Create or update an organization secret. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   organization secret. You can only provide a list of repository ids when the
-     *   `visibility` is set to `selected`. You can add and remove individual
-     *   repositories using the Set selected repositories for an organization secret
-     *   and Remove selected repository from an organization secret endpoints.
+     * @param selectedRepositoryIds An array of repository ids that can access the organization
+     *   secret. You can only provide a list of repository ids when the `visibility` is set to
+     *   `selected`. You can add and remove individual repositories using the Set selected
+     *   repositories for an organization secret and Remove selected repository from an organization
+     *   secret endpoints.
      */
     suspend fun codespacesSetSelectedReposForOrgSecret(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesSetSelectedReposForOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesSetSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesSetSelectedReposForOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesSetSelectedReposForOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -455,7 +499,7 @@ internal object CodespacesSetSelectedReposForOrgSecretOperation {
                 operationId = "codespacesSetSelectedReposForOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -463,13 +507,14 @@ internal object CodespacesSetSelectedReposForOrgSecretOperation {
 
 internal object CodespacesAddSelectedRepoToOrgSecretOperation {
     /**
-     * Adds a repository to an organization development environment secret's selected repository access list. Use this
-     * operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access tokens
-     * (classic) require the `admin:org` scope.
+     * Adds a repository to an organization development environment secret's selected repository
+     * access list. Use this operation only when the secret's `visibility` is set to `selected`;
+     * OAuth app tokens and personal access tokens (classic) require the `admin:org` scope.
      *
-     * Adds a repository to an organization development environment secret when the `visibility` for repository access
-     * is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens
-     * and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Adds a repository to an organization development environment secret when the `visibility` for
+     * repository access is set to `selected`. The visibility is set when you Create or update an
+     * organization secret. OAuth app tokens and personal access tokens (classic) need the
+     * `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -479,27 +524,28 @@ internal object CodespacesAddSelectedRepoToOrgSecretOperation {
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesAddSelectedRepoToOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesAddSelectedRepoToOrgSecret], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesAddSelectedRepoToOrgSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesAddSelectedRepoToOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -511,7 +557,8 @@ internal object CodespacesAddSelectedRepoToOrgSecretOperation {
                 operationId = "codespacesAddSelectedRepoToOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -519,13 +566,15 @@ internal object CodespacesAddSelectedRepoToOrgSecretOperation {
 
 internal object CodespacesRemoveSelectedRepoFromOrgSecretOperation {
     /**
-     * Removes a repository from an organization development environment secret's selected repository access list. Use
-     * this operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access
-     * tokens (classic) require the `admin:org` scope.
+     * Removes a repository from an organization development environment secret's selected
+     * repository access list. Use this operation only when the secret's `visibility` is set to
+     * `selected`; OAuth app tokens and personal access tokens (classic) require the `admin:org`
+     * scope.
      *
-     * Removes a repository from an organization development environment secret when the `visibility` for repository
-     * access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app
-     * tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+     * Removes a repository from an organization development environment secret when the
+     * `visibility` for repository access is set to `selected`. The visibility is set when you
+     * Create or update an organization secret. OAuth app tokens and personal access tokens
+     * (classic) need the `admin:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param secretName The name of the secret.
@@ -535,27 +584,28 @@ internal object CodespacesRemoveSelectedRepoFromOrgSecretOperation {
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesRemoveSelectedRepoFromOrgSecretWithRawResponse(
-            clientConfig,
-            org,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                org,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesRemoveSelectedRepoFromOrgSecret], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesRemoveSelectedRepoFromOrgSecret], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesRemoveSelectedRepoFromOrgSecretWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -567,7 +617,8 @@ internal object CodespacesRemoveSelectedRepoFromOrgSecretOperation {
                 operationId = "codespacesRemoveSelectedRepoFromOrgSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -575,17 +626,17 @@ internal object CodespacesRemoveSelectedRepoFromOrgSecretOperation {
 
 internal object CodespacesListRepoSecretsOperation {
     /**
-     * Lists all development environment secrets available in a repository without revealing their encrypted values.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all development environment secrets available in a repository without revealing their
+     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListRepoSecrets(
         clientConfig: ClientConfig,
@@ -593,13 +644,22 @@ internal object CodespacesListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListRepoSecretsResponse {
-        return codespacesListRepoSecretsWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return codespacesListRepoSecretsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListRepoSecrets], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesListRepoSecrets], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesListRepoSecretsWithRawResponse(
         clientConfig: ClientConfig,
@@ -607,7 +667,7 @@ internal object CodespacesListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListRepoSecretsResponse> {
         return SdkClient.request<Codespaces.CodespacesListRepoSecretsResponse>(
             SdkClient.RequestSpec(
@@ -615,25 +675,29 @@ internal object CodespacesListRepoSecretsOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListRepoSecrets",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all development environment secrets available in a repository without revealing their encrypted values.
-     * OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Lists all development environment secrets available in a repository without revealing their
+     * encrypted values. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+     * to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListRepoSecretsPaginated(
         clientConfig: ClientConfig,
@@ -641,7 +705,7 @@ internal object CodespacesListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepoCodespacesSecret> =
         sdkItems(codespacesListRepoSecretsPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -652,45 +716,47 @@ internal object CodespacesListRepoSecretsOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListRepoSecretsResponse, RepoCodespacesSecret>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListRepoSecrets(clientConfig, owner, repo, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Codespaces.CodespacesListRepoSecretsResponse, RepoCodespacesSecret>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                codespacesListRepoSecrets(clientConfig, owner, repo, perPage, count, options)
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesGetRepoPublicKeyOperation {
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. If the repository is private, OAuth app tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. If the repository is private, OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun codespacesGetRepoPublicKey(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesPublicKey {
         return codespacesGetRepoPublicKeyWithRawResponse(clientConfig, owner, repo, options).data
     }
 
     /**
-     * [codespacesGetRepoPublicKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesGetRepoPublicKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesGetRepoPublicKeyWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesPublicKey> {
         return SdkClient.request<CodespacesPublicKey>(
             SdkClient.RequestSpec(
@@ -700,7 +766,7 @@ internal object CodespacesGetRepoPublicKeyOperation {
                     "/public-key",
                 config = clientConfig,
                 operationId = "codespacesGetRepoPublicKey",
-                options = options
+                options = options,
             )
         )
     }
@@ -708,13 +774,13 @@ internal object CodespacesGetRepoPublicKeyOperation {
 
 internal object CodespacesGetRepoSecretOperation {
     /**
-     * Gets a single repository development environment secret without revealing its encrypted value. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a single repository development environment secret without revealing its encrypted
+     * value. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
      */
     suspend fun codespacesGetRepoSecret(
@@ -722,20 +788,28 @@ internal object CodespacesGetRepoSecretOperation {
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepoCodespacesSecret {
-        return codespacesGetRepoSecretWithRawResponse(clientConfig, owner, repo, secretName, options).data
+        return codespacesGetRepoSecretWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesGetRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesGetRepoSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesGetRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepoCodespacesSecret> {
         return SdkClient.request<RepoCodespacesSecret>(
             SdkClient.RequestSpec(
@@ -745,7 +819,7 @@ internal object CodespacesGetRepoSecretOperation {
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "codespacesGetRepoSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -753,17 +827,17 @@ internal object CodespacesGetRepoSecretOperation {
 
 internal object CodespacesCreateOrUpdateRepoSecretOperation {
     /**
-     * Creates or updates a repository development environment secret with an encrypted value. Encrypt your secret using
-     * LibSodium. For more information, see "Encrypting secrets for the REST API." OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository admin.
+     * Creates or updates a repository development environment secret with an encrypted value.
+     * Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the
+     * REST API." OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint. The associated user must be a repository admin.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
-     * @param encryptedValue Value for your secret, encrypted with LibSodium using
-     *   the public key retrieved from the Get a repository public key endpoint.
+     * @param encryptedValue Value for your secret, encrypted with LibSodium using the public key
+     *   retrieved from the Get a repository public key endpoint.
      * @param keyId ID of the key you used to encrypt the secret.
      */
     suspend fun codespacesCreateOrUpdateRepoSecret(
@@ -773,22 +847,23 @@ internal object CodespacesCreateOrUpdateRepoSecretOperation {
         secretName: String,
         encryptedValue: String? = null,
         keyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return codespacesCreateOrUpdateRepoSecretWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            secretName,
-            encryptedValue,
-            keyId,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                secretName,
+                encryptedValue,
+                keyId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCreateOrUpdateRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [codespacesCreateOrUpdateRepoSecret], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesCreateOrUpdateRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
@@ -797,13 +872,13 @@ internal object CodespacesCreateOrUpdateRepoSecretOperation {
         secretName: String,
         encryptedValue: String? = null,
         keyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         if (encryptedValue != null) {
             Validation.validatePattern(
                 "encrypted_value",
                 encryptedValue,
-                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
             )
         }
 
@@ -814,12 +889,13 @@ internal object CodespacesCreateOrUpdateRepoSecretOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/codespaces/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
-                    "key_id" to SdkClient.omitIfNull(keyId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
+                        "key_id" to SdkClient.omitIfNull(keyId),
+                    ),
                 operationId = "codespacesCreateOrUpdateRepoSecret",
-                options = options
+                options = options,
             )
         )
     }
@@ -827,14 +903,13 @@ internal object CodespacesCreateOrUpdateRepoSecretOperation {
 
 internal object CodespacesDeleteRepoSecretOperation {
     /**
-     * Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository
-     * admin.
+     * Deletes a development environment secret in a repository using the secret name. OAuth app
+     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. The
+     * associated user must be a repository admin.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param secretName The name of the secret.
      */
     suspend fun codespacesDeleteRepoSecret(
@@ -842,20 +917,28 @@ internal object CodespacesDeleteRepoSecretOperation {
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codespacesDeleteRepoSecretWithRawResponse(clientConfig, owner, repo, secretName, options).data
+        return codespacesDeleteRepoSecretWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesDeleteRepoSecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [codespacesDeleteRepoSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun codespacesDeleteRepoSecretWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -866,7 +949,7 @@ internal object CodespacesDeleteRepoSecretOperation {
                 config = clientConfig,
                 operationId = "codespacesDeleteRepoSecret",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -874,101 +957,122 @@ internal object CodespacesDeleteRepoSecretOperation {
 
 internal object CodespacesListSecretsForAuthenticatedUserOperation {
     /**
-     * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-     * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Lists all development environment secrets available for a user's codespaces without revealing
+     * their encrypted values. The authenticated user must have Codespaces access to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun codespacesListSecretsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListSecretsForAuthenticatedUserResponse {
-        return codespacesListSecretsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return codespacesListSecretsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListSecretsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesListSecretsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesListSecretsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListSecretsForAuthenticatedUserResponse> {
         return SdkClient.request<Codespaces.CodespacesListSecretsForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/codespaces/secrets",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "codespacesListSecretsForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-     * values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-     * access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Lists all development environment secrets available for a user's codespaces without revealing
+     * their encrypted values. The authenticated user must have Codespaces access to use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun codespacesListSecretsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CodespacesSecret> =
-        sdkItems(codespacesListSecretsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            codespacesListSecretsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [codespacesListSecretsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [codespacesListSecretsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun codespacesListSecretsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Codespaces.CodespacesListSecretsForAuthenticatedUserResponse, CodespacesSecret>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<Codespaces.CodespacesListSecretsForAuthenticatedUserResponse, CodespacesSecret>
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = codespacesListSecretsForAuthenticatedUser(clientConfig, perPage, count, options)
-        val found = answer.secrets.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                codespacesListSecretsForAuthenticatedUser(clientConfig, perPage, count, options)
+            val found = answer.secrets.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object CodespacesGetPublicKeyForAuthenticatedUserOperation {
     /**
-     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-     * update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
-     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before
+     * you can create or update secrets. The authenticated user must have Codespaces access to use
+     * this endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      */
     suspend fun codespacesGetPublicKeyForAuthenticatedUser(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesUserPublicKey {
         return codespacesGetPublicKeyForAuthenticatedUserWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [codespacesGetPublicKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesGetPublicKeyForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesGetPublicKeyForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesUserPublicKey> {
         return SdkClient.request<CodespacesUserPublicKey>(
             SdkClient.RequestSpec(
@@ -976,7 +1080,7 @@ internal object CodespacesGetPublicKeyForAuthenticatedUserOperation {
                 "/user/codespaces/secrets/public-key",
                 config = clientConfig,
                 operationId = "codespacesGetPublicKeyForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -984,28 +1088,34 @@ internal object CodespacesGetPublicKeyForAuthenticatedUserOperation {
 
 internal object CodespacesGetSecretForAuthenticatedUserOperation {
     /**
-     * Gets a development environment secret available to a user's codespaces without revealing its encrypted value. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Gets a development environment secret available to a user's codespaces without revealing its
+     * encrypted value. The authenticated user must have Codespaces access to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      *
      * @param secretName The name of the secret.
      */
     suspend fun codespacesGetSecretForAuthenticatedUser(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CodespacesSecret {
-        return codespacesGetSecretForAuthenticatedUserWithRawResponse(clientConfig, secretName, options).data
+        return codespacesGetSecretForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesGetSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [codespacesGetSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun codespacesGetSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CodespacesSecret> {
         return SdkClient.request<CodespacesSecret>(
             SdkClient.RequestSpec(
@@ -1014,7 +1124,7 @@ internal object CodespacesGetSecretForAuthenticatedUserOperation {
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
                 operationId = "codespacesGetSecretForAuthenticatedUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -1022,58 +1132,61 @@ internal object CodespacesGetSecretForAuthenticatedUserOperation {
 
 internal object CodespacesCreateOrUpdateSecretForAuthenticatedUserOperation {
     /**
-     * Creates or updates a development environment secret for a user's codespace with an encrypted value. Encrypt your
-     * secret using LibSodium. For more information, see "Encrypting secrets for the REST API." The authenticated user
-     * must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Creates or updates a development environment secret for a user's codespace with an encrypted
+     * value. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for
+     * the REST API." The authenticated user must have Codespaces access to use this endpoint. OAuth
+     * app tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets`
+     * scope to use this endpoint.
      *
      * @param secretName The name of the secret.
      * @param keyId ID of the key you used to encrypt the secret.
-     * @param encryptedValue Value for your secret, encrypted with LibSodium using
-     *   the public key retrieved from the Get the public key for the authenticated
-     *   user endpoint.
-     * @param selectedRepositoryIds An array of repository ids that can access the
-     *   user secret. You can manage the list of selected repositories using the List
-     *   selected repositories for a user secret, Set selected repositories for a user
-     *   secret, and Remove a selected repository from a user secret endpoints.
+     * @param encryptedValue Value for your secret, encrypted with LibSodium using the public key
+     *   retrieved from the Get the public key for the authenticated user endpoint.
+     * @param selectedRepositoryIds An array of repository ids that can access the user secret. You
+     *   can manage the list of selected repositories using the List selected repositories for a
+     *   user secret, Set selected repositories for a user secret, and Remove a selected repository
+     *   from a user secret endpoints.
      */
     suspend fun codespacesCreateOrUpdateSecretForAuthenticatedUser(
         clientConfig: ClientConfig,
         secretName: String,
         keyId: String,
         encryptedValue: String? = null,
-        selectedRepositoryIds: List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
+        selectedRepositoryIds:
+            List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
         return codespacesCreateOrUpdateSecretForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            secretName,
-            keyId,
-            encryptedValue,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                secretName,
+                keyId,
+                encryptedValue,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesCreateOrUpdateSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [codespacesCreateOrUpdateSecretForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesCreateOrUpdateSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
         keyId: String,
         encryptedValue: String? = null,
-        selectedRepositoryIds: List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
+        selectedRepositoryIds:
+            List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         if (encryptedValue != null) {
             Validation.validatePattern(
                 "encrypted_value",
                 encryptedValue,
-                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"
+                "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
             )
         }
 
@@ -1083,14 +1196,16 @@ internal object CodespacesCreateOrUpdateSecretForAuthenticatedUserOperation {
                 "/user/codespaces/secrets" +
                     "/${SdkClient.encodePathSegment(secretName, name = "secret_name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "key_id" to keyId,
-                    "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
-                    "selected_repository_ids" to
-                            SdkClient.omitIfNull(selectedRepositoryIds)),
+                body =
+                    SdkClient.bodyMap(
+                        "key_id" to keyId,
+                        "encrypted_value" to SdkClient.omitIfNull(encryptedValue),
+                        "selected_repository_ids" to SdkClient.omitIfNull(selectedRepositoryIds),
+                    ),
                 operationId = "codespacesCreateOrUpdateSecretForAuthenticatedUser",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -1098,29 +1213,35 @@ internal object CodespacesCreateOrUpdateSecretForAuthenticatedUserOperation {
 
 internal object CodespacesDeleteSecretForAuthenticatedUserOperation {
     /**
-     * Deletes a development environment secret from a user's codespaces using the secret name. Deleting the secret will
-     * remove access from all codespaces that were allowed to access the secret. The authenticated user must have
-     * Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Deletes a development environment secret from a user's codespaces using the secret name.
+     * Deleting the secret will remove access from all codespaces that were allowed to access the
+     * secret. The authenticated user must have Codespaces access to use this endpoint. OAuth app
+     * tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets` scope
+     * to use this endpoint.
      *
      * @param secretName The name of the secret.
      */
     suspend fun codespacesDeleteSecretForAuthenticatedUser(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return codespacesDeleteSecretForAuthenticatedUserWithRawResponse(clientConfig, secretName, options).data
+        return codespacesDeleteSecretForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesDeleteSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [codespacesDeleteSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun codespacesDeleteSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1130,7 +1251,7 @@ internal object CodespacesDeleteSecretForAuthenticatedUserOperation {
                 config = clientConfig,
                 operationId = "codespacesDeleteSecretForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1138,34 +1259,38 @@ internal object CodespacesDeleteSecretForAuthenticatedUserOperation {
 
 internal object CodespacesListRepositoriesForSecretForAuthenticatedUserOperation {
     /**
-     * List the repositories that have been granted the ability to use a user's development environment secret. The
-     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * List the repositories that have been granted the ability to use a user's development
+     * environment secret. The authenticated user must have Codespaces access to use this endpoint.
+     * OAuth app tokens and personal access tokens (classic) need the `codespace` or
+     * `codespace:secrets` scope to use this endpoint.
      *
      * @param secretName The name of the secret.
      */
     suspend fun codespacesListRepositoriesForSecretForAuthenticatedUser(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
         return codespacesListRepositoriesForSecretForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            secretName,
-            options
-        ).data
+                clientConfig,
+                secretName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesListRepositoriesForSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codespacesListRepositoriesForSecretForAuthenticatedUser], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun codespacesListRepositoriesForSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> {
-        return SdkClient.request<Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>(
+        return SdkClient.request<
+            Codespaces.CodespacesListRepositoriesForSecretForAuthenticatedUserResponse
+        >(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/codespaces/secrets" +
@@ -1173,12 +1298,13 @@ internal object CodespacesListRepositoriesForSecretForAuthenticatedUserOperation
                 config = clientConfig,
                 operationId = "codespacesListRepositoriesForSecretForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -1186,39 +1312,41 @@ internal object CodespacesListRepositoriesForSecretForAuthenticatedUserOperation
 
 internal object CodespacesSetRepositoriesForSecretForAuthenticatedUserOperation {
     /**
-     * Select the repositories that will use a user's development environment secret. The authenticated user must have
-     * Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-     * `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Select the repositories that will use a user's development environment secret. The
+     * authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use
+     * this endpoint.
      *
      * @param secretName The name of the secret.
-     * @param selectedRepositoryIds An array of repository ids for which a codespace
-     *   can access the secret. You can manage the list of selected repositories using
-     *   the List selected repositories for a user secret, Add a selected repository to
-     *   a user secret, and Remove a selected repository from a user secret endpoints.
+     * @param selectedRepositoryIds An array of repository ids for which a codespace can access the
+     *   secret. You can manage the list of selected repositories using the List selected
+     *   repositories for a user secret, Add a selected repository to a user secret, and Remove a
+     *   selected repository from a user secret endpoints.
      */
     suspend fun codespacesSetRepositoriesForSecretForAuthenticatedUser(
         clientConfig: ClientConfig,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesSetRepositoriesForSecretForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            secretName,
-            selectedRepositoryIds,
-            options
-        ).data
+                clientConfig,
+                secretName,
+                selectedRepositoryIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesSetRepositoriesForSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codespacesSetRepositoriesForSecretForAuthenticatedUser], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun codespacesSetRepositoriesForSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
         selectedRepositoryIds: List<Long>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1230,12 +1358,13 @@ internal object CodespacesSetRepositoriesForSecretForAuthenticatedUserOperation 
                 operationId = "codespacesSetRepositoriesForSecretForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -1243,13 +1372,15 @@ internal object CodespacesSetRepositoriesForSecretForAuthenticatedUserOperation 
 
 internal object CodespacesAddRepositoryForSecretForAuthenticatedUserOperation {
     /**
-     * Adds a repository to the selected repositories for an authenticated user's Codespaces secret. Use this operation
-     * to grant the secret access to a specific repository. The authenticated user must have Codespaces access, and
-     * OAuth app tokens and personal access tokens (classic) must include the `codespace` or `codespace:secrets` scope.
+     * Adds a repository to the selected repositories for an authenticated user's Codespaces secret.
+     * Use this operation to grant the secret access to a specific repository. The authenticated
+     * user must have Codespaces access, and OAuth app tokens and personal access tokens (classic)
+     * must include the `codespace` or `codespace:secrets` scope.
      *
-     * Adds a repository to the selected repositories for a user's development environment secret. The authenticated
-     * user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-     * the `codespace` or `codespace:secrets` scope to use this endpoint.
+     * Adds a repository to the selected repositories for a user's development environment secret.
+     * The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use
+     * this endpoint.
      *
      * @param secretName The name of the secret.
      */
@@ -1257,25 +1388,26 @@ internal object CodespacesAddRepositoryForSecretForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return codespacesAddRepositoryForSecretForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            secretName,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                secretName,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [codespacesAddRepositoryForSecretForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [codespacesAddRepositoryForSecretForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun codespacesAddRepositoryForSecretForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         secretName: String,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1287,12 +1419,13 @@ internal object CodespacesAddRepositoryForSecretForAuthenticatedUserOperation {
                 operationId = "codespacesAddRepositoryForSecretForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }

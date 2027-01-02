@@ -16,20 +16,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListCommitCommentsForRepoOperation {
     /**
-     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     * Response will include `body`. This is the default if you do not pass any specific media
+     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+     * representation of the markdown…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposListCommitCommentsForRepo(
         clientConfig: ClientConfig,
@@ -37,14 +37,22 @@ internal object ReposListCommitCommentsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<CommitComment> {
-        return reposListCommitCommentsForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return reposListCommitCommentsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposListCommitCommentsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [reposListCommitCommentsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposListCommitCommentsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -52,7 +60,7 @@ internal object ReposListCommitCommentsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<CommitComment>> {
         return SdkClient.request<List<CommitComment>>(
             SdkClient.RequestSpec(
@@ -60,28 +68,32 @@ internal object ReposListCommitCommentsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/comments",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposListCommitCommentsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
-     * supports the following custom media types. For more information, see "Media types." -
-     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-     * This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown…
+     * Lists the commit comments for a specified repository. Comments are ordered by ascending ID.
+     * This endpoint supports the following custom media types. For more information, see "Media
+     * types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
+     * Response will include `body`. This is the default if you do not pass any specific media
+     * type. - **`application/vnd.github-commitcomment.text+json`**: Returns a text only
+     * representation of the markdown…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposListCommitCommentsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -89,9 +101,11 @@ internal object ReposListCommitCommentsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommitComment> =
-        sdkItems(reposListCommitCommentsForRepoPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            reposListCommitCommentsForRepoPages(clientConfig, owner, repo, perPage, page, options)
+        )
 
     /** The pages of [reposListCommitCommentsForRepoPaginated], each with the answer it came in. */
     fun reposListCommitCommentsForRepoPages(
@@ -100,28 +114,30 @@ internal object ReposListCommitCommentsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<CommitComment>, CommitComment>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposListCommitCommentsForRepo(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<CommitComment>, CommitComment>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposListCommitCommentsForRepo(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposGetCommitCommentOperation {
     /**
-     * Gets a specified commit comment. This endpoint supports the following custom media types. For more information,
-     * see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
-     * will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Gets a specified commit comment. This endpoint supports the following custom media types. For
+     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**:
+     * Returns the raw markdown body. Response will include `body`. This is the default if you do
+     * not pass any specific media type. - **`application/vnd.github-commitcomment.text+json`**:
+     * Returns a text only representation of the markdown body. Response will include `body_text`.
+     * -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun reposGetCommitComment(
@@ -129,18 +145,22 @@ internal object ReposGetCommitCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComment {
-        return reposGetCommitCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
+        return reposGetCommitCommentWithRawResponse(clientConfig, owner, repo, commentId, options)
+            .data
     }
 
-    /** [reposGetCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetCommitComment], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommitComment> {
         return SdkClient.request<CommitComment>(
             SdkClient.RequestSpec(
@@ -151,7 +171,7 @@ internal object ReposGetCommitCommentOperation {
                 config = clientConfig,
                 operationId = "reposGetCommitComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -159,16 +179,16 @@ internal object ReposGetCommitCommentOperation {
 
 internal object ReposUpdateCommitCommentOperation {
     /**
-     * Updates the contents of a specified commit comment. This endpoint supports the following custom media types. For
-     * more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-     * markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-     * Response will include `body_text`. -…
+     * Updates the contents of a specified commit comment. This endpoint supports the following
+     * custom media types. For more information, see "Media types." -
+     * **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response
+     * will include `body`. This is the default if you do not pass any specific media type. -
+     * **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of
+     * the markdown body. Response will include `body_text`. -…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      * @param body The contents of the comment
      */
@@ -178,13 +198,22 @@ internal object ReposUpdateCommitCommentOperation {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommitComment {
-        return reposUpdateCommitCommentWithRawResponse(clientConfig, owner, repo, commentId, body, options).data
+        return reposUpdateCommitCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposUpdateCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposUpdateCommitComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposUpdateCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -192,7 +221,7 @@ internal object ReposUpdateCommitCommentOperation {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommitComment> {
         return SdkClient.request<CommitComment>(
             SdkClient.RequestSpec(
@@ -204,7 +233,7 @@ internal object ReposUpdateCommitCommentOperation {
                 body = SdkClient.bodyMap("body" to body),
                 operationId = "reposUpdateCommitComment",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -212,13 +241,12 @@ internal object ReposUpdateCommitCommentOperation {
 
 internal object ReposDeleteCommitCommentOperation {
     /**
-     * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id` to identify the
-     * repository and comment to remove.
+     * Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id`
+     * to identify the repository and comment to remove.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param commentId The unique identifier of the comment.
      */
     suspend fun reposDeleteCommitComment(
@@ -226,20 +254,28 @@ internal object ReposDeleteCommitCommentOperation {
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return reposDeleteCommitCommentWithRawResponse(clientConfig, owner, repo, commentId, options).data
+        return reposDeleteCommitCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [reposDeleteCommitComment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [reposDeleteCommitComment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun reposDeleteCommitCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -251,7 +287,7 @@ internal object ReposDeleteCommitCommentOperation {
                 operationId = "reposDeleteCommitComment",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

@@ -34,10 +34,11 @@ import kotlinx.coroutines.flow.Flow
 
 class SecretScanningNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-     * authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+     * oldest. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      */
     suspend fun listAlertsForOrg(
         org: String,
@@ -61,7 +62,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationSecretScanningAlert> {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForOrg(
             clientConfig,
@@ -86,15 +87,16 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             isBypassed,
             includedMetadata,
             ownerEmailHash,
-            options
+            options,
         )
     }
 
     /**
-     * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-     * authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+     * oldest. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listAlertsForOrgPaginated(
         org: String,
@@ -118,40 +120,42 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationSecretScanningAlert> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForOrgPaginated(
-            clientConfig,
-            org,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            page,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListAlertsForOrgPaginated(
+                clientConfig,
+                org,
+                state,
+                secretType,
+                excludeSecretTypes,
+                excludeProviders,
+                providers,
+                resolution,
+                assignee,
+                sort,
+                direction,
+                page,
+                perPage,
+                before,
+                after,
+                validity,
+                isPubliclyLeaked,
+                isMultiRepo,
+                hideSecret,
+                isBypassed,
+                includedMetadata,
+                ownerEmailHash,
+                options,
+            )
     }
 
     /**
-     * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-     * authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+     * oldest. The authenticated user must be an administrator or security manager for the
+     * organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listAlertsForOrgPages(
         org: String,
@@ -175,7 +179,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<OrganizationSecretScanningAlert>, OrganizationSecretScanningAlert>> {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForOrgPages(
             clientConfig,
@@ -200,13 +204,13 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             isBypassed,
             includedMetadata,
             ownerEmailHash,
-            options
+            options,
         )
     }
 
     /**
-     * Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
-     * scope to use this endpoint.
+     * Lists secret scanning custom patterns for an organization. Personal access tokens (classic)
+     * need the `read:org` scope to use this endpoint.
      */
     suspend fun listOrgCustomPatterns(
         org: String,
@@ -216,7 +220,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningCustomPattern> {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListOrgCustomPatterns(
             clientConfig,
@@ -227,49 +231,51 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             direction,
             before,
             after,
-            options
+            options,
         )
     }
 
     /**
-     * Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Bulk creates secret scanning custom patterns for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun bulkCreateOrgCustomPatterns(
         org: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateOrgCustomPatternsResponse {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkCreateOrgCustomPatterns(
-            clientConfig,
-            org,
-            patterns,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningBulkCreateOrgCustomPatterns(
+                clientConfig,
+                org,
+                patterns,
+                options,
+            )
     }
 
     /**
-     * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun bulkDeleteOrgCustomPatterns(
         org: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteOrgCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkDeleteOrgCustomPatterns(
-            clientConfig,
-            org,
-            patterns,
-            postDeleteAction,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningBulkDeleteOrgCustomPatterns(
+                clientConfig,
+                org,
+                patterns,
+                postDeleteAction,
+                options,
+            )
     }
 
     /**
-     * Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Updates a secret scanning custom pattern for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun updateOrgCustomPattern(
         org: String,
@@ -280,65 +286,74 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningCustomPattern {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateOrgCustomPattern(
-            clientConfig,
-            org,
-            patternId,
-            customPatternVersion,
-            pattern,
-            startDelimiter,
-            endDelimiter,
-            mustMatch,
-            mustNotMatch,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningUpdateOrgCustomPattern(
+                clientConfig,
+                org,
+                patternId,
+                customPatternVersion,
+                pattern,
+                startDelimiter,
+                endDelimiter,
+                mustMatch,
+                mustNotMatch,
+                options,
+            )
     }
 
     /**
-     * Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-     * `read:org` scope to use this endpoint.
+     * Lists the secret scanning pattern configurations for an organization. Personal access tokens
+     * (classic) need the `read:org` scope to use this endpoint.
      */
     suspend fun listOrgPatternConfigs(
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningPatternConfiguration {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListOrgPatternConfigs(
             clientConfig,
             org,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Updates the secret scanning pattern configurations for an organization. Personal access
+     * tokens (classic) need the `write:org` scope to use this endpoint.
      */
     suspend fun updateOrgPatternConfigs(
         org: String,
         patternConfigVersion: SecretScanningRowVersion? = null,
-        providerPatternSettings: List<dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
+        providerPatternSettings:
+            List<
+                dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem
+            >? =
             null,
-        customPatternSettings: List<dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
+        customPatternSettings:
+            List<
+                dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem
+            >? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateOrgPatternConfigs(
-            clientConfig,
-            org,
-            patternConfigVersion,
-            providerPatternSettings,
-            customPatternSettings,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningUpdateOrgPatternConfigs(
+                clientConfig,
+                org,
+                patternConfigVersion,
+                providerPatternSettings,
+                customPatternSettings,
+                options,
+            )
     }
 
     /**
-     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     suspend fun listAlertsForRepo(
         owner: String,
@@ -363,7 +378,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningAlert> {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForRepo(
             clientConfig,
@@ -389,15 +404,16 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             isBypassed,
             includedMetadata,
             ownerEmailHash,
-            options
+            options,
         )
     }
 
     /**
-     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listAlertsForRepoPaginated(
         owner: String,
@@ -422,41 +438,43 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SecretScanningAlert> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            page,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListAlertsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                secretType,
+                excludeSecretTypes,
+                excludeProviders,
+                providers,
+                resolution,
+                assignee,
+                sort,
+                direction,
+                page,
+                perPage,
+                before,
+                after,
+                validity,
+                isPubliclyLeaked,
+                isMultiRepo,
+                hideSecret,
+                isBypassed,
+                includedMetadata,
+                ownerEmailHash,
+                options,
+            )
     }
 
     /**
-     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listAlertsForRepoPages(
         owner: String,
@@ -481,48 +499,50 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         isBypassed: Boolean? = null,
         includedMetadata: String? = null,
         ownerEmailHash: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SecretScanningAlert>, SecretScanningAlert>> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForRepoPages(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            secretType,
-            excludeSecretTypes,
-            excludeProviders,
-            providers,
-            resolution,
-            assignee,
-            sort,
-            direction,
-            page,
-            perPage,
-            before,
-            after,
-            validity,
-            isPubliclyLeaked,
-            isMultiRepo,
-            hideSecret,
-            isBypassed,
-            includedMetadata,
-            ownerEmailHash,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListAlertsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                secretType,
+                excludeSecretTypes,
+                excludeProviders,
+                providers,
+                resolution,
+                assignee,
+                sort,
+                direction,
+                page,
+                perPage,
+                before,
+                after,
+                validity,
+                isPubliclyLeaked,
+                isMultiRepo,
+                hideSecret,
+                isBypassed,
+                includedMetadata,
+                ownerEmailHash,
+                options,
+            )
     }
 
     /**
-     * Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
-     * this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Gets a single secret scanning alert detected in an eligible repository. The authenticated
+     * user must be an administrator for the repository or for the organization that owns the
+     * repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+     * the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead.
      */
     suspend fun getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         hideSecret: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningAlertWithMetadata {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningGetAlert(
             clientConfig,
@@ -530,15 +550,16 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             repo,
             alertNumber,
             hideSecret,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign
-     * or unassign an alert to a user who has write access to the repository. The authenticated user must be an
-     * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
+     * Updates the status of a secret scanning alert in an eligible repository. You can also use
+     * this endpoint to assign or unassign an alert to a user who has write access to the
+     * repository. The authenticated user must be an administrator for the repository or for the
+     * organization that owns the repository to use this endpoint. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
      * this endpoint is only used with…
      */
     suspend fun updateAlert(
@@ -550,7 +571,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         resolutionComment: SecretScanningAlertResolutionComment? = null,
         assignee: SecretScanningAlertAssignee? = null,
         validity: SecretScanningUpdateAlertValidityEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningAlertWithMetadata {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateAlert(
             clientConfig,
@@ -562,15 +583,16 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             resolutionComment,
             assignee,
             validity,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
-     * an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists all locations for a given secret scanning alert for an eligible repository. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     suspend fun listLocationsForAlert(
         owner: String,
@@ -578,7 +600,7 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningLocation> {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningListLocationsForAlert(
             clientConfig,
@@ -587,15 +609,16 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             alertNumber,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
-     * an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists all locations for a given secret scanning alert for an eligible repository. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listLocationsForAlertPaginated(
         owner: String,
@@ -603,24 +626,26 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SecretScanningLocation> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListLocationsForAlertPaginated(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListLocationsForAlertPaginated(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
-     * an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-     * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
-     * If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+     * Lists all locations for a given secret scanning alert for an eligible repository. The
+     * authenticated user must be an administrator for the repository or for the organization that
+     * owns the repository to use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
+     * is only used with public repositories, the token can use the `public_repo` scope instead.
      */
     fun listLocationsForAlertPages(
         owner: String,
@@ -628,24 +653,25 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         alertNumber: AlertNumber,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SecretScanningLocation>, SecretScanningLocation>> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListLocationsForAlertPages(
-            clientConfig,
-            owner,
-            repo,
-            alertNumber,
-            page,
-            perPage,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListLocationsForAlertPages(
+                clientConfig,
+                owner,
+                repo,
+                alertNumber,
+                page,
+                perPage,
+                options,
+            )
     }
 
     /**
-     * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-     * use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-     * permission.
+     * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead. Fine-grained
+     * access tokens require the `administration:write` repository permission.
      */
     suspend fun listRepoCustomPatterns(
         owner: String,
@@ -656,71 +682,74 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningCustomPattern> {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningListRepoCustomPatterns(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            pushProtection,
-            sort,
-            direction,
-            before,
-            after,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningListRepoCustomPatterns(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                pushProtection,
+                sort,
+                direction,
+                before,
+                after,
+                options,
+            )
     }
 
     /**
-     * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the
-     * token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
-     * repository permission.
+     * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     suspend fun bulkCreateRepoCustomPatterns(
         owner: String,
         repo: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateRepoCustomPatternsResponse {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkCreateRepoCustomPatterns(
-            clientConfig,
-            owner,
-            repo,
-            patterns,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningBulkCreateRepoCustomPatterns(
+                clientConfig,
+                owner,
+                repo,
+                patterns,
+                options,
+            )
     }
 
     /**
-     * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the
-     * token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
-     * repository permission.
+     * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     suspend fun bulkDeleteRepoCustomPatterns(
         owner: String,
         repo: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkDeleteRepoCustomPatterns(
-            clientConfig,
-            owner,
-            repo,
-            patterns,
-            postDeleteAction,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningBulkDeleteRepoCustomPatterns(
+                clientConfig,
+                owner,
+                repo,
+                patterns,
+                postDeleteAction,
+                options,
+            )
     }
 
     /**
-     * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-     * use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-     * permission.
+     * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      */
     suspend fun updateRepoCustomPattern(
         owner: String,
@@ -732,75 +761,84 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningCustomPattern {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateRepoCustomPattern(
-            clientConfig,
-            owner,
-            repo,
-            patternId,
-            customPatternVersion,
-            pattern,
-            startDelimiter,
-            endDelimiter,
-            mustMatch,
-            mustNotMatch,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningUpdateRepoCustomPattern(
+                clientConfig,
+                owner,
+                repo,
+                patternId,
+                customPatternVersion,
+                pattern,
+                startDelimiter,
+                endDelimiter,
+                mustMatch,
+                mustNotMatch,
+                options,
+            )
     }
 
     /**
-     * Creates a bypass for a previously push protected secret. The authenticated user must be the original author of
-     * the committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Creates a bypass for a previously push protected secret. The authenticated user must be the
+     * original author of the committed secret. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      */
     suspend fun createPushProtectionBypass(
         owner: String,
         repo: String,
         reason: SecretScanningPushProtectionBypassReason,
         placeholderId: SecretScanningPushProtectionBypassPlaceholderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningPushProtectionBypass {
-        return dev.octri.showcase.github.methods.SecretScanning.secretScanningCreatePushProtectionBypass(
-            clientConfig,
-            owner,
-            repo,
-            reason,
-            placeholderId,
-            options
-        )
+        return dev.octri.showcase.github.methods.SecretScanning
+            .secretScanningCreatePushProtectionBypass(
+                clientConfig,
+                owner,
+                repo,
+                reason,
+                placeholderId,
+                options,
+            )
     }
 
     /**
-     * Lists the latest default incremental and backfill scans by type for a repository. > !NOTE] > This endpoint
-     * requires \[GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or
-     * `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token
-     * can use the `public_repo` scope instead.
+     * Lists the latest default incremental and backfill scans by type for a repository. > !NOTE] >
+     * This endpoint requires \[GitHub Advanced Security. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+     * endpoint is only used with public repositories, the token can use the `public_repo` scope
+     * instead.
      */
     suspend fun getScanHistory(
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningScanHistory {
         return dev.octri.showcase.github.methods.SecretScanning.secretScanningGetScanHistory(
             clientConfig,
             owner,
             repo,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SecretScanningNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SecretScanningNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
-         * authenticated user must be an administrator or security manager for the organization to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this
-         * endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope
-         * instead.
+         * Lists secret scanning alerts for eligible repositories in an organization, from newest to
+         * oldest. The authenticated user must be an administrator or security manager for the
+         * organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only
+         * used with public repositories, the token can use the `public_repo` scope instead.
          */
         suspend fun listAlertsForOrg(
             org: String,
@@ -824,38 +862,39 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             isBypassed: Boolean? = null,
             includedMetadata: String? = null,
             ownerEmailHash: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<OrganizationSecretScanningAlert>> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForOrgWithRawResponse(
-                clientConfig,
-                org,
-                state,
-                secretType,
-                excludeSecretTypes,
-                excludeProviders,
-                providers,
-                resolution,
-                assignee,
-                sort,
-                direction,
-                page,
-                perPage,
-                before,
-                after,
-                validity,
-                isPubliclyLeaked,
-                isMultiRepo,
-                hideSecret,
-                isBypassed,
-                includedMetadata,
-                ownerEmailHash,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListAlertsForOrgWithRawResponse(
+                    clientConfig,
+                    org,
+                    state,
+                    secretType,
+                    excludeSecretTypes,
+                    excludeProviders,
+                    providers,
+                    resolution,
+                    assignee,
+                    sort,
+                    direction,
+                    page,
+                    perPage,
+                    before,
+                    after,
+                    validity,
+                    isPubliclyLeaked,
+                    isMultiRepo,
+                    hideSecret,
+                    isBypassed,
+                    includedMetadata,
+                    ownerEmailHash,
+                    options,
+                )
         }
 
         /**
-         * Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-         * `read:org` scope to use this endpoint.
+         * Lists secret scanning custom patterns for an organization. Personal access tokens
+         * (classic) need the `read:org` scope to use this endpoint.
          */
         suspend fun listOrgCustomPatterns(
             org: String,
@@ -865,60 +904,65 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SecretScanningCustomPattern>> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListOrgCustomPatternsWithRawResponse(
-                clientConfig,
-                org,
-                state,
-                pushProtection,
-                sort,
-                direction,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListOrgCustomPatternsWithRawResponse(
+                    clientConfig,
+                    org,
+                    state,
+                    pushProtection,
+                    sort,
+                    direction,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-         * `write:org` scope to use this endpoint.
+         * Bulk creates secret scanning custom patterns for an organization. Personal access tokens
+         * (classic) need the `write:org` scope to use this endpoint.
          */
         suspend fun bulkCreateOrgCustomPatterns(
             org: String,
             patterns: List<SecretScanningCustomPatternToCreate>,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateOrgCustomPatternsResponse> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkCreateOrgCustomPatternsWithRawResponse(
-                clientConfig,
-                org,
-                patterns,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateOrgCustomPatternsResponse
+        > {
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningBulkCreateOrgCustomPatternsWithRawResponse(
+                    clientConfig,
+                    org,
+                    patterns,
+                    options,
+                )
         }
 
         /**
-         * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-         * `write:org` scope to use this endpoint.
+         * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens
+         * (classic) need the `write:org` scope to use this endpoint.
          */
         suspend fun bulkDeleteOrgCustomPatterns(
             org: String,
             patterns: List<SecretScanningCustomPatternToDelete>,
             postDeleteAction: SecretScanningBulkDeleteOrgCustomPatternsPostDeleteActionEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkDeleteOrgCustomPatternsWithRawResponse(
-                clientConfig,
-                org,
-                patterns,
-                postDeleteAction,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningBulkDeleteOrgCustomPatternsWithRawResponse(
+                    clientConfig,
+                    org,
+                    patterns,
+                    postDeleteAction,
+                    options,
+                )
         }
 
         /**
-         * Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the
-         * `write:org` scope to use this endpoint.
+         * Updates a secret scanning custom pattern for an organization. Personal access tokens
+         * (classic) need the `write:org` scope to use this endpoint.
          */
         suspend fun updateOrgCustomPattern(
             org: String,
@@ -929,65 +973,77 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             endDelimiter: String? = null,
             mustMatch: List<String>? = null,
             mustNotMatch: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningCustomPattern> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateOrgCustomPatternWithRawResponse(
-                clientConfig,
-                org,
-                patternId,
-                customPatternVersion,
-                pattern,
-                startDelimiter,
-                endDelimiter,
-                mustMatch,
-                mustNotMatch,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningUpdateOrgCustomPatternWithRawResponse(
+                    clientConfig,
+                    org,
+                    patternId,
+                    customPatternVersion,
+                    pattern,
+                    startDelimiter,
+                    endDelimiter,
+                    mustMatch,
+                    mustNotMatch,
+                    options,
+                )
         }
 
         /**
-         * Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need
-         * the `read:org` scope to use this endpoint.
+         * Lists the secret scanning pattern configurations for an organization. Personal access
+         * tokens (classic) need the `read:org` scope to use this endpoint.
          */
         suspend fun listOrgPatternConfigs(
             org: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningPatternConfiguration> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListOrgPatternConfigsWithRawResponse(
-                clientConfig,
-                org,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListOrgPatternConfigsWithRawResponse(
+                    clientConfig,
+                    org,
+                    options,
+                )
         }
 
         /**
-         * Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need
-         * the `write:org` scope to use this endpoint.
+         * Updates the secret scanning pattern configurations for an organization. Personal access
+         * tokens (classic) need the `write:org` scope to use this endpoint.
          */
         suspend fun updateOrgPatternConfigs(
             org: String,
             patternConfigVersion: SecretScanningRowVersion? = null,
-            providerPatternSettings: List<dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem>? =
+            providerPatternSettings:
+                List<
+                    dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsProviderPatternSettingsItem
+                >? =
                 null,
-            customPatternSettings: List<dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem>? =
+            customPatternSettings:
+                List<
+                    dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsItem
+                >? =
                 null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateOrgPatternConfigsWithRawResponse(
-                clientConfig,
-                org,
-                patternConfigVersion,
-                providerPatternSettings,
-                customPatternSettings,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.SecretScanning.SecretScanningUpdateOrgPatternConfigsResponse
+        > {
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningUpdateOrgPatternConfigsWithRawResponse(
+                    clientConfig,
+                    org,
+                    patternConfigVersion,
+                    providerPatternSettings,
+                    customPatternSettings,
+                    options,
+                )
         }
 
         /**
-         * Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must
-         * be an administrator for the repository or for the organization that owns the repository to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this
-         * endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope
+         * Lists secret scanning alerts for an eligible repository, from newest to oldest. The
+         * authenticated user must be an administrator for the repository or for the organization
+         * that owns the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+         * endpoint is only used with public repositories, the token can use the `public_repo` scope
          * instead.
          */
         suspend fun listAlertsForRepo(
@@ -1013,66 +1069,69 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             isBypassed: Boolean? = null,
             includedMetadata: String? = null,
             ownerEmailHash: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SecretScanningAlert>> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListAlertsForRepoWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                state,
-                secretType,
-                excludeSecretTypes,
-                excludeProviders,
-                providers,
-                resolution,
-                assignee,
-                sort,
-                direction,
-                page,
-                perPage,
-                before,
-                after,
-                validity,
-                isPubliclyLeaked,
-                isMultiRepo,
-                hideSecret,
-                isBypassed,
-                includedMetadata,
-                ownerEmailHash,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListAlertsForRepoWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    secretType,
+                    excludeSecretTypes,
+                    excludeProviders,
+                    providers,
+                    resolution,
+                    assignee,
+                    sort,
+                    direction,
+                    page,
+                    perPage,
+                    before,
+                    after,
+                    validity,
+                    isPubliclyLeaked,
+                    isMultiRepo,
+                    hideSecret,
+                    isBypassed,
+                    includedMetadata,
+                    ownerEmailHash,
+                    options,
+                )
         }
 
         /**
-         * Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
-         * administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
-         * app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this
-         * endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope
-         * instead.
+         * Gets a single secret scanning alert detected in an eligible repository. The authenticated
+         * user must be an administrator for the repository or for the organization that owns the
+         * repository to use this endpoint. OAuth app tokens and personal access tokens (classic)
+         * need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only
+         * used with public repositories, the token can use the `public_repo` scope instead.
          */
         suspend fun getAlert(
             owner: String,
             repo: String,
             alertNumber: AlertNumber,
             hideSecret: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningAlertWithMetadata> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningGetAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                hideSecret,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningGetAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    hideSecret,
+                    options,
+                )
         }
 
         /**
-         * Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to
-         * assign or unassign an alert to a user who has write access to the repository. The authenticated user must be
-         * an administrator for the repository or for the organization that owns the repository to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this
-         * endpoint. If this endpoint is only used with…
+         * Updates the status of a secret scanning alert in an eligible repository. You can also use
+         * this endpoint to assign or unassign an alert to a user who has write access to the
+         * repository. The authenticated user must be an administrator for the repository or for the
+         * organization that owns the repository to use this endpoint. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
+         * If this endpoint is only used with…
          */
         suspend fun updateAlert(
             owner: String,
@@ -1083,27 +1142,29 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             resolutionComment: SecretScanningAlertResolutionComment? = null,
             assignee: SecretScanningAlertAssignee? = null,
             validity: SecretScanningUpdateAlertValidityEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningAlertWithMetadata> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                state,
-                resolution,
-                resolutionComment,
-                assignee,
-                validity,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningUpdateAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    state,
+                    resolution,
+                    resolutionComment,
+                    assignee,
+                    validity,
+                    options,
+                )
         }
 
         /**
-         * Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must
-         * be an administrator for the repository or for the organization that owns the repository to use this endpoint.
-         * OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this
-         * endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope
+         * Lists all locations for a given secret scanning alert for an eligible repository. The
+         * authenticated user must be an administrator for the repository or for the organization
+         * that owns the repository to use this endpoint. OAuth app tokens and personal access
+         * tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+         * endpoint is only used with public repositories, the token can use the `public_repo` scope
          * instead.
          */
         suspend fun listLocationsForAlert(
@@ -1112,24 +1173,25 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             alertNumber: AlertNumber,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SecretScanningLocation>> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListLocationsForAlertWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                alertNumber,
-                page,
-                perPage,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListLocationsForAlertWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    alertNumber,
+                    page,
+                    perPage,
+                    options,
+                )
         }
 
         /**
-         * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
-         * need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token
-         * can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
-         * repository permission.
+         * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is
+         * only used with public repositories, the token can use the `public_repo` scope instead.
+         * Fine-grained access tokens require the `administration:write` repository permission.
          */
         suspend fun listRepoCustomPatterns(
             owner: String,
@@ -1140,71 +1202,79 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
             before: String? = null,
             after: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<SecretScanningCustomPattern>> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningListRepoCustomPatternsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                state,
-                pushProtection,
-                sort,
-                direction,
-                before,
-                after,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningListRepoCustomPatternsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    pushProtection,
+                    sort,
+                    direction,
+                    before,
+                    after,
+                    options,
+                )
         }
 
         /**
-         * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories,
-         * the token can use the `public_repo` scope instead. Fine-grained access tokens require the
-         * `administration:write` repository permission.
+         * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint. If this
+         * endpoint is only used with public repositories, the token can use the `public_repo` scope
+         * instead. Fine-grained access tokens require the `administration:write` repository
+         * permission.
          */
         suspend fun bulkCreateRepoCustomPatterns(
             owner: String,
             repo: String,
             patterns: List<SecretScanningCustomPatternToCreate>,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateRepoCustomPatternsResponse> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkCreateRepoCustomPatternsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                patterns,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.github.methods.SecretScanning.SecretScanningBulkCreateRepoCustomPatternsResponse
+        > {
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningBulkCreateRepoCustomPatternsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    patterns,
+                    options,
+                )
         }
 
         /**
-         * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories,
-         * the token can use the `public_repo` scope instead. Fine-grained access tokens require the
-         * `administration:write` repository permission.
+         * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and
+         * personal access tokens (classic) need the `repo` scope to use this endpoint. If this
+         * endpoint is only used with public repositories, the token can use the `public_repo` scope
+         * instead. Fine-grained access tokens require the `administration:write` repository
+         * permission.
          */
         suspend fun bulkDeleteRepoCustomPatterns(
             owner: String,
             repo: String,
             patterns: List<SecretScanningCustomPatternToDelete>,
-            postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsPostDeleteActionEnum? = null,
-            options: RequestOptions? = null
+            postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsPostDeleteActionEnum? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningBulkDeleteRepoCustomPatternsWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                patterns,
-                postDeleteAction,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningBulkDeleteRepoCustomPatternsWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    patterns,
+                    postDeleteAction,
+                    options,
+                )
         }
 
         /**
-         * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens
-         * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories,
-         * the token can use the `public_repo` scope instead. Fine-grained access tokens require the
-         * `administration:write` repository permission.
+         * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is
+         * only used with public repositories, the token can use the `public_repo` scope instead.
+         * Fine-grained access tokens require the `administration:write` repository permission.
          */
         suspend fun updateRepoCustomPattern(
             owner: String,
@@ -1216,63 +1286,66 @@ class SecretScanningNamespace(private val clientConfig: ClientConfig) {
             endDelimiter: String? = null,
             mustMatch: List<String>? = null,
             mustNotMatch: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningCustomPattern> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningUpdateRepoCustomPatternWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                patternId,
-                customPatternVersion,
-                pattern,
-                startDelimiter,
-                endDelimiter,
-                mustMatch,
-                mustNotMatch,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningUpdateRepoCustomPatternWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    patternId,
+                    customPatternVersion,
+                    pattern,
+                    startDelimiter,
+                    endDelimiter,
+                    mustMatch,
+                    mustNotMatch,
+                    options,
+                )
         }
 
         /**
-         * Creates a bypass for a previously push protected secret. The authenticated user must be the original author
-         * of the committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-         * this endpoint.
+         * Creates a bypass for a previously push protected secret. The authenticated user must be
+         * the original author of the committed secret. OAuth app tokens and personal access tokens
+         * (classic) need the `repo` scope to use this endpoint.
          */
         suspend fun createPushProtectionBypass(
             owner: String,
             repo: String,
             reason: SecretScanningPushProtectionBypassReason,
             placeholderId: SecretScanningPushProtectionBypassPlaceholderId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningPushProtectionBypass> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningCreatePushProtectionBypassWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                reason,
-                placeholderId,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningCreatePushProtectionBypassWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    reason,
+                    placeholderId,
+                    options,
+                )
         }
 
         /**
-         * Lists the latest default incremental and backfill scans by type for a repository. > !NOTE] > This endpoint
-         * requires \[GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or
-         * `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the
-         * token can use the `public_repo` scope instead.
+         * Lists the latest default incremental and backfill scans by type for a repository. >
+         * !NOTE] > This endpoint requires \[GitHub Advanced Security. OAuth app tokens and personal
+         * access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
+         * If this endpoint is only used with public repositories, the token can use the
+         * `public_repo` scope instead.
          */
         suspend fun getScanHistory(
             owner: String,
             repo: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SecretScanningScanHistory> {
-            return dev.octri.showcase.github.methods.SecretScanning.secretScanningGetScanHistoryWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                options
-            )
+            return dev.octri.showcase.github.methods.SecretScanning
+                .secretScanningGetScanHistoryWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    options,
+                )
         }
-
     }
 }

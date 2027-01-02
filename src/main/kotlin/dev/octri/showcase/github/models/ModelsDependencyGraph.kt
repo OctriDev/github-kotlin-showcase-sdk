@@ -20,38 +20,38 @@ import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
 data class Dependency(
-    /**
-     * Package-url (PURL) of dependency. See github.com for more details.
-     */
+    /** Package-url (PURL) of dependency. See github.com for more details. */
     @JsonProperty("package_url") val packageUrl: String? = null,
     /**
-     * User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
+     * User-defined metadata to store domain-specific information limited to 8 keys with scalar
+     * values.
      */
     val metadata: Metadata? = null,
     /**
-     * A notation of whether a dependency is requested directly by this manifest or is a dependency of another
-     * dependency.
+     * A notation of whether a dependency is requested directly by this manifest or is a dependency
+     * of another dependency.
      */
     val relationship: DependencyRelationshipEnum? = null,
     /**
-     * A notation of whether the dependency is required for the primary build artifact (runtime) or is only used for
-     * development. Future versions of this specification may allow for more granular scopes.
+     * A notation of whether the dependency is required for the primary build artifact (runtime) or
+     * is only used for development. Future versions of this specification may allow for more
+     * granular scopes.
      */
     val scope: DependencyScopeEnum? = null,
-    /**
-     * Array of package-url (PURLs) of direct child dependencies.
-     */
-    val dependencies: List<String>? = null
+    /** Array of package-url (PURLs) of direct child dependencies. */
+    val dependencies: List<String>? = null,
 ) : SdkResource()
 
 /**
- * A notation of whether a dependency is requested directly by this manifest or is a dependency of another dependency.
+ * A notation of whether a dependency is requested directly by this manifest or is a dependency of
+ * another dependency.
  */
-class DependencyRelationshipEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependencyRelationshipEnum && value == other.value
+class DependencyRelationshipEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependencyRelationshipEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,19 +60,21 @@ class DependencyRelationshipEnum private constructor(
         @JvmField val INDIRECT = DependencyRelationshipEnum("indirect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependencyRelationshipEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependencyRelationshipEnum(value)
     }
 }
 
 /**
- * A notation of whether the dependency is required for the primary build artifact (runtime) or is only used for
- * development. Future versions of this specification may allow for more granular scopes.
+ * A notation of whether the dependency is required for the primary build artifact (runtime) or is
+ * only used for development. Future versions of this specification may allow for more granular
+ * scopes.
  */
-class DependencyScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DependencyScopeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DependencyScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -81,7 +83,8 @@ class DependencyScopeEnum private constructor(
         @JvmField val DEVELOPMENT = DependencyScopeEnum("development")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependencyScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependencyScopeEnum(value)
     }
 }
 
@@ -89,7 +92,7 @@ data class DependencyGraphDiffItemVulnerabilitiesItem(
     val severity: String,
     @JsonProperty("advisory_ghsa_id") val advisoryGhsaId: String,
     @JsonProperty("advisory_summary") val advisorySummary: String,
-    @JsonProperty("advisory_url") val advisoryUrl: String
+    @JsonProperty("advisory_url") val advisoryUrl: String,
 ) : SdkResource()
 
 data class DependencyGraphDiffItem(
@@ -103,17 +106,19 @@ data class DependencyGraphDiffItem(
     @get:JsonInclude @JsonProperty("source_repository_url") val sourceRepositoryUrl: String?,
     val vulnerabilities: List<DependencyGraphDiffItemVulnerabilitiesItem>,
     /**
-     * Where the dependency is utilized. `development` means that the dependency is only utilized in the development
-     * environment. `runtime` means that the dependency is utilized at runtime and in the development environment.
+     * Where the dependency is utilized. `development` means that the dependency is only utilized in
+     * the development environment. `runtime` means that the dependency is utilized at runtime and
+     * in the development environment.
      */
-    val scope: DependencyGraphDiffItemScopeEnum
+    val scope: DependencyGraphDiffItemScopeEnum,
 ) : SdkResource()
 
-class DependencyGraphDiffItemChangeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependencyGraphDiffItemChangeTypeEnum && value == other.value
+class DependencyGraphDiffItemChangeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependencyGraphDiffItemChangeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -122,19 +127,22 @@ class DependencyGraphDiffItemChangeTypeEnum private constructor(
         @JvmField val REMOVED = DependencyGraphDiffItemChangeTypeEnum("removed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependencyGraphDiffItemChangeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependencyGraphDiffItemChangeTypeEnum(value)
     }
 }
 
 /**
- * Where the dependency is utilized. `development` means that the dependency is only utilized in the development
- * environment. `runtime` means that the dependency is utilized at runtime and in the development environment.
+ * Where the dependency is utilized. `development` means that the dependency is only utilized in the
+ * development environment. `runtime` means that the dependency is utilized at runtime and in the
+ * development environment.
  */
-class DependencyGraphDiffItemScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependencyGraphDiffItemScopeEnum && value == other.value
+class DependencyGraphDiffItemScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependencyGraphDiffItemScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -144,152 +152,111 @@ class DependencyGraphDiffItemScopeEnum private constructor(
         @JvmField val DEVELOPMENT = DependencyGraphDiffItemScopeEnum("development")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependencyGraphDiffItemScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependencyGraphDiffItemScopeEnum(value)
     }
 }
 
 typealias DependencyGraphDiff = List<DependencyGraphDiffItem>
 
 data class DependencyGraphSpdxSbomSbomCreationInfo(
-    /**
-     * The date and time the SPDX document was created.
-     */
+    /** The date and time the SPDX document was created. */
     val created: String,
-    /**
-     * The tools that were used to generate the SPDX document.
-     */
-    val creators: List<String>
+    /** The tools that were used to generate the SPDX document. */
+    val creators: List<String>,
 ) : SdkResource()
 
 data class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem(
-    /**
-     * The category of reference to an external resource this reference refers to.
-     */
+    /** The category of reference to an external resource this reference refers to. */
     val referenceCategory: String,
-    /**
-     * A locator for the particular external resource this reference refers to.
-     */
+    /** A locator for the particular external resource this reference refers to. */
     val referenceLocator: String,
-    /**
-     * The category of reference to an external resource this reference refers to.
-     */
-    val referenceType: String
+    /** The category of reference to an external resource this reference refers to. */
+    val referenceType: String,
 ) : SdkResource()
 
 data class DependencyGraphSpdxSbomSbomPackagesItem(
-    /**
-     * A unique SPDX identifier for the package.
-     */
+    /** A unique SPDX identifier for the package. */
     @JsonProperty("SPDXID") val spdxid: String? = null,
-    /**
-     * The name of the package.
-     */
+    /** The name of the package. */
     val name: String? = null,
     /**
-     * The version of the package. If the package does not have an exact version specified, a version range is given.
+     * The version of the package. If the package does not have an exact version specified, a
+     * version range is given.
      */
     val versionInfo: String? = null,
     /**
-     * The location where the package can be downloaded, or NOASSERTION if this has not been determined.
+     * The location where the package can be downloaded, or NOASSERTION if this has not been
+     * determined.
      */
     val downloadLocation: String? = null,
     /**
-     * Whether the package's file content has been subjected to analysis during the creation of the SPDX document.
+     * Whether the package's file content has been subjected to analysis during the creation of the
+     * SPDX document.
      */
     val filesAnalyzed: Boolean? = null,
-    /**
-     * The license of the package as determined while creating the SPDX document.
-     */
+    /** The license of the package as determined while creating the SPDX document. */
     val licenseConcluded: String? = null,
     /**
-     * The license of the package as declared by its author, or NOASSERTION if this information was not available when
-     * the SPDX document was created.
+     * The license of the package as declared by its author, or NOASSERTION if this information was
+     * not available when the SPDX document was created.
      */
     val licenseDeclared: String? = null,
-    /**
-     * The distribution source of this package, or NOASSERTION if this was not determined.
-     */
+    /** The distribution source of this package, or NOASSERTION if this was not determined. */
     val supplier: String? = null,
     /**
      * The copyright holders of the package, and any dates present with those notices, if available.
      */
     val copyrightText: String? = null,
-    val externalRefs: List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>? = null
+    val externalRefs: List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>? = null,
 ) : SdkResource()
 
 data class DependencyGraphSpdxSbomSbomRelationshipsItem(
-    /**
-     * The type of relationship between the two SPDX elements.
-     */
+    /** The type of relationship between the two SPDX elements. */
     val relationshipType: String? = null,
-    /**
-     * The SPDX identifier of the package that is the source of the relationship.
-     */
+    /** The SPDX identifier of the package that is the source of the relationship. */
     val spdxElementId: String? = null,
-    /**
-     * The SPDX identifier of the package that is the target of the relationship.
-     */
-    val relatedSpdxElement: String? = null
+    /** The SPDX identifier of the package that is the target of the relationship. */
+    val relatedSpdxElement: String? = null,
 ) : SdkResource()
 
 data class DependencyGraphSpdxSbomSbom(
-    /**
-     * The SPDX identifier for the SPDX document.
-     */
+    /** The SPDX identifier for the SPDX document. */
     @JsonProperty("SPDXID") val spdxid: String,
-    /**
-     * The version of the SPDX specification that this document conforms to.
-     */
+    /** The version of the SPDX specification that this document conforms to. */
     val spdxVersion: String,
     val creationInfo: DependencyGraphSpdxSbomSbomCreationInfo,
-    /**
-     * The name of the SPDX document.
-     */
+    /** The name of the SPDX document. */
     val name: String,
-    /**
-     * The license under which the SPDX document is licensed.
-     */
+    /** The license under which the SPDX document is licensed. */
     val dataLicense: String,
-    /**
-     * The namespace for the SPDX document.
-     */
+    /** The namespace for the SPDX document. */
     val documentNamespace: String,
     val packages: List<DependencyGraphSpdxSbomSbomPackagesItem>,
-    /**
-     * An optional comment about the SPDX document.
-     */
+    /** An optional comment about the SPDX document. */
     val comment: String? = null,
-    val relationships: List<DependencyGraphSpdxSbomSbomRelationshipsItem>? = null
+    val relationships: List<DependencyGraphSpdxSbomSbomRelationshipsItem>? = null,
 ) : SdkResource()
 
-/**
- * A schema for the SPDX JSON format returned by the Dependency Graph.
- */
-data class DependencyGraphSpdxSbom(
-    val sbom: DependencyGraphSpdxSbomSbom
-) : SdkResource()
+/** A schema for the SPDX JSON format returned by the Dependency Graph. */
+data class DependencyGraphSpdxSbom(val sbom: DependencyGraphSpdxSbomSbom) : SdkResource()
 
 data class ManifestFile(
-    /**
-     * The path of the manifest file relative to the root of the Git repository.
-     */
+    /** The path of the manifest file relative to the root of the Git repository. */
     @JsonProperty("source_location") val sourceLocation: String? = null
 ) : SdkResource()
 
 data class Manifest(
-    /**
-     * The name of the manifest.
-     */
+    /** The name of the manifest. */
     val name: String,
     val file: ManifestFile? = null,
     /**
-     * User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
+     * User-defined metadata to store domain-specific information limited to 8 keys with scalar
+     * values.
      */
     val metadata: Metadata? = null,
-    /**
-     * A collection of resolved package dependencies.
-     */
-    val resolved: Map<String, Dependency>? = null
+    /** A collection of resolved package dependencies. */
+    val resolved: Map<String, Dependency>? = null,
 ) : SdkResource()
 
 typealias Metadata = Map<String, MetadataValue?>
@@ -305,100 +272,90 @@ sealed interface MetadataValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, MetadataValue::class.java, "no MetadataValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MetadataValue::class.java,
+                        "no MetadataValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : MetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : MetadataValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : MetadataValue
 
     companion object {
         fun of(value: String): MetadataValue = StringValue(value)
+
         fun of(value: Double): MetadataValue = DoubleValue(value)
+
         fun of(value: Boolean): MetadataValue = BooleanValue(value)
     }
 }
 
 data class SnapshotJob(
-    /**
-     * The external ID of the job.
-     */
+    /** The external ID of the job. */
     val id: String,
     /**
-     * Correlator provides a key that is used to group snapshots submitted over time. Only the "latest" submitted
-     * snapshot for a given combination of `job.correlator` and `detector.name` will be considered when calculating a
-     * repository's current dependencies. Correlator should be as unique as it takes to distinguish all detection runs
-     * for a given "wave" of CI workflow you run. If you're using GitHub Actions, a good default value for this could be
-     * the environment variables…
+     * Correlator provides a key that is used to group snapshots submitted over time. Only the
+     * "latest" submitted snapshot for a given combination of `job.correlator` and `detector.name`
+     * will be considered when calculating a repository's current dependencies. Correlator should be
+     * as unique as it takes to distinguish all detection runs for a given "wave" of CI workflow you
+     * run. If you're using GitHub Actions, a good default value for this could be the environment
+     * variables…
      */
     val correlator: String,
-    /**
-     * The url for the job.
-     */
-    @JsonProperty("html_url") val htmlUrl: String? = null
+    /** The url for the job. */
+    @JsonProperty("html_url") val htmlUrl: String? = null,
 ) : SdkResource()
 
-/**
- * A description of the detector used.
- */
+/** A description of the detector used. */
 data class SnapshotDetector(
-    /**
-     * The name of the detector used.
-     */
+    /** The name of the detector used. */
     val name: String,
-    /**
-     * The version of the detector used.
-     */
+    /** The version of the detector used. */
     val version: String,
-    /**
-     * The url of the detector used.
-     */
-    val url: String
+    /** The url of the detector used. */
+    val url: String,
 ) : SdkResource()
 
-/**
- * Create a new snapshot of a repository's dependencies.
- */
+/** Create a new snapshot of a repository's dependencies. */
 data class Snapshot(
-    /**
-     * The version of the repository snapshot submission.
-     */
+    /** The version of the repository snapshot submission. */
     val version: Long,
     val job: SnapshotJob,
-    /**
-     * The commit SHA associated with this dependency snapshot. Maximum length: 64 characters.
-     */
+    /** The commit SHA associated with this dependency snapshot. Maximum length: 64 characters. */
     val sha: String,
-    /**
-     * The repository branch that triggered this snapshot.
-     */
+    /** The repository branch that triggered this snapshot. */
     val ref: String,
-    /**
-     * A description of the detector used.
-     */
+    /** A description of the detector used. */
     val detector: SnapshotDetector,
-    /**
-     * The time at which the snapshot was scanned.
-     */
+    /** The time at which the snapshot was scanned. */
     val scanned: OffsetDateTime,
     /**
-     * User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
+     * User-defined metadata to store domain-specific information limited to 8 keys with scalar
+     * values.
      */
     val metadata: Metadata? = null,
     /**
-     * A collection of package manifests, which are a collection of related dependencies declared in a file or
-     * representing a logical group of dependencies.
+     * A collection of package manifests, which are a collection of related dependencies declared in
+     * a file or representing a logical group of dependencies.
      */
-    val manifests: Map<String, Manifest>? = null
+    val manifests: Map<String, Manifest>? = null,
 ) : SdkResource()

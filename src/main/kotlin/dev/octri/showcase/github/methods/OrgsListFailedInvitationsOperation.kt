@@ -16,64 +16,70 @@ import kotlinx.coroutines.flow.Flow
 
 internal object OrgsListFailedInvitationsOperation {
     /**
-     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-     * failed and the reason for the failure.
+     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at
+     * which the invitation failed and the reason for the failure.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun orgsListFailedInvitations(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<OrganizationInvitation> {
-        return orgsListFailedInvitationsWithRawResponse(clientConfig, org, perPage, page, options).data
+        return orgsListFailedInvitationsWithRawResponse(clientConfig, org, perPage, page, options)
+            .data
     }
 
     /**
-     * [orgsListFailedInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [orgsListFailedInvitations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun orgsListFailedInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<OrganizationInvitation>> {
         return SdkClient.request<List<OrganizationInvitation>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/failed_invitations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "orgsListFailedInvitations",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-     * failed and the reason for the failure.
+     * The return hash contains `failed_at` and `failed_reason` fields which represent the time at
+     * which the invitation failed and the reason for the failure.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun orgsListFailedInvitationsPaginated(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> =
         sdkItems(orgsListFailedInvitationsPages(clientConfig, org, perPage, page, options))
 
@@ -83,12 +89,13 @@ internal object OrgsListFailedInvitationsOperation {
         org: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = orgsListFailedInvitations(clientConfig, org, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<OrganizationInvitation>, OrganizationInvitation>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = orgsListFailedInvitations(clientConfig, org, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

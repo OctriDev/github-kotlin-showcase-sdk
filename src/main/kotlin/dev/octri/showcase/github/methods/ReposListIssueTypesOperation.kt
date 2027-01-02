@@ -12,30 +12,32 @@ import dev.octri.showcase.github.models.IssueType
 
 internal object ReposListIssueTypesOperation {
     /**
-     * Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata"
-     * repository permission (read).
+     * Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. Fine-grained access
+     * tokens require the "Metadata" repository permission (read).
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun reposListIssueTypes(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueType?> {
         return reposListIssueTypesWithRawResponse(clientConfig, owner, repo, options).data
     }
 
-    /** [reposListIssueTypes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListIssueTypes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposListIssueTypesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueType?>> {
         return SdkClient.request<List<IssueType?>>(
             SdkClient.RequestSpec(
@@ -45,7 +47,7 @@ internal object ReposListIssueTypesOperation {
                 config = clientConfig,
                 operationId = "reposListIssueTypes",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }

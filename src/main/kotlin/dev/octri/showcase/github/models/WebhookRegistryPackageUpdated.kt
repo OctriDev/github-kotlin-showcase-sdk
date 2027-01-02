@@ -28,7 +28,7 @@ data class WebhookRegistryPackageUpdatedRegistryPackageOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String,
     val type: String,
     val url: String,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
@@ -50,7 +50,7 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String,
     val type: String,
     val url: String,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem(
@@ -64,7 +64,7 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFile
     val sha256: String? = null,
     val size: Long? = null,
     val state: String? = null,
-    @JsonProperty("updated_at") val updatedAt: String? = null
+    @JsonProperty("updated_at") val updatedAt: String? = null,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
@@ -90,7 +90,7 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuth
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String,
     val type: String,
     val url: String,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
@@ -104,7 +104,7 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
     @JsonProperty("published_at") val publishedAt: String,
     @JsonProperty("tag_name") val tagName: String,
     @JsonProperty("target_commitish") val targetCommitish: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
@@ -119,7 +119,8 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
     val metadata: List<Map<String, Any>>,
     val name: String,
     @JsonProperty("package_files")
-    val packageFiles: List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>,
+    val packageFiles:
+        List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>,
     @JsonProperty("package_url") val packageUrl: String,
     val summary: String,
     @JsonProperty("target_commitish") val targetCommitish: String,
@@ -127,13 +128,15 @@ data class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
     @JsonProperty("updated_at") val updatedAt: String,
     val version: String,
     @JsonProperty("docker_metadata")
-    val dockerMetadata: List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>? = null,
+    val dockerMetadata:
+        List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>? =
+        null,
     val draft: Boolean? = null,
     val manifest: String? = null,
     val prerelease: Boolean? = null,
     val release: WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease? = null,
     @JsonProperty("rubygems_metadata") val rubygemsMetadata: List<WebhookRubygemsMetadata>? = null,
-    @JsonProperty("tag_name") val tagName: String? = null
+    @JsonProperty("tag_name") val tagName: String? = null,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdatedRegistryPackage(
@@ -146,46 +149,50 @@ data class WebhookRegistryPackageUpdatedRegistryPackage(
     val namespace: String,
     val owner: WebhookRegistryPackageUpdatedRegistryPackageOwner,
     @JsonProperty("package_type") val packageType: String,
-    @JsonProperty("package_version") val packageVersion: WebhookRegistryPackageUpdatedRegistryPackagePackageVersion,
+    @JsonProperty("package_version")
+    val packageVersion: WebhookRegistryPackageUpdatedRegistryPackagePackageVersion,
     @get:JsonInclude val registry: Map<String, Any>?,
-    @JsonProperty("updated_at") val updatedAt: String
+    @JsonProperty("updated_at") val updatedAt: String,
 ) : SdkResource()
 
 data class WebhookRegistryPackageUpdated(
     val action: WebhookRegistryPackageUpdatedActionEnum,
-    @JsonProperty("registry_package") val registryPackage: WebhookRegistryPackageUpdatedRegistryPackage,
-    /**
-     * A GitHub user.
-     */
+    @JsonProperty("registry_package")
+    val registryPackage: WebhookRegistryPackageUpdatedRegistryPackage,
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
-    val repository: RepositoryWebhooks? = null
+    val repository: RepositoryWebhooks? = null,
 ) : SdkResource()
 
-class WebhookRegistryPackageUpdatedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookRegistryPackageUpdatedActionEnum && value == other.value
+class WebhookRegistryPackageUpdatedActionEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookRegistryPackageUpdatedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,6 +200,7 @@ class WebhookRegistryPackageUpdatedActionEnum private constructor(
         @JvmField val UPDATED = WebhookRegistryPackageUpdatedActionEnum("updated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookRegistryPackageUpdatedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookRegistryPackageUpdatedActionEnum(value)
     }
 }

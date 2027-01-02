@@ -11,20 +11,27 @@ import dev.octri.showcase.github.models.Feed
 
 internal object ActivityMethodsActivityGetFeedsOperation {
     /**
-     * Lists the feeds available to the authenticated user. The response provides a URL for each feed. You can then get
-     * a specific feed by sending a request to one of the feed URLs. * **Timeline**: The GitHub global public timeline *
-     * **User**: The public timeline for any user, using `uri_template`. For more information, see "Hypermedia." *
-     * **Current user public**: The public timeline for the authenticated user * **Current user**: The private timeline
-     * for the authenticated user *…
+     * Lists the feeds available to the authenticated user. The response provides a URL for each
+     * feed. You can then get a specific feed by sending a request to one of the feed URLs. *
+     * **Timeline**: The GitHub global public timeline * **User**: The public timeline for any user,
+     * using `uri_template`. For more information, see "Hypermedia." * **Current user public**: The
+     * public timeline for the authenticated user * **Current user**: The private timeline for the
+     * authenticated user *…
      */
-    suspend fun activityGetFeeds(clientConfig: ClientConfig, options: RequestOptions? = null): Feed {
+    suspend fun activityGetFeeds(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Feed {
         return activityGetFeedsWithRawResponse(clientConfig, options).data
     }
 
-    /** [activityGetFeeds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [activityGetFeeds], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun activityGetFeedsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Feed> {
         return SdkClient.request<Feed>(
             SdkClient.RequestSpec(
@@ -32,7 +39,7 @@ internal object ActivityMethodsActivityGetFeedsOperation {
                 "/feeds",
                 config = clientConfig,
                 operationId = "activityGetFeeds",
-                options = options
+                options = options,
             )
         )
     }

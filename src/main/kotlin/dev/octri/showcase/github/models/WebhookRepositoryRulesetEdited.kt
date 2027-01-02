@@ -8,13 +8,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-data class WebhookRepositoryRulesetEditedChangesName(
-    val from: String? = null
-) : SdkResource()
+data class WebhookRepositoryRulesetEditedChangesName(val from: String? = null) : SdkResource()
 
-data class WebhookRepositoryRulesetEditedChangesEnforcement(
-    val from: String? = null
-) : SdkResource()
+data class WebhookRepositoryRulesetEditedChangesEnforcement(val from: String? = null) :
+    SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
     val from: String? = null
@@ -34,24 +31,24 @@ data class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExcl
 
 data class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges(
     @JsonProperty("condition_type")
-    val conditionType: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType? = null,
+    val conditionType:
+        WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType? =
+        null,
     val target: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget? = null,
     val include: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude? = null,
-    val exclude: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude? = null
+    val exclude: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
-    /**
-     * Parameters for a repository ruleset ref name condition
-     */
+    /** Parameters for a repository ruleset ref name condition */
     val condition: RepositoryRulesetConditions? = null,
-    val changes: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges? = null
+    val changes: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesConditions(
     val added: List<RepositoryRulesetConditions>? = null,
     val deleted: List<RepositoryRulesetConditions>? = null,
-    val updated: List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>? = null
+    val updated: List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
@@ -67,73 +64,71 @@ data class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges(
-    val configuration: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration? = null,
+    val configuration: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration? =
+        null,
     @JsonProperty("rule_type")
     val ruleType: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType? = null,
-    val pattern: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern? = null
+    val pattern: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesRulesUpdatedItem(
-    /**
-     * A repository rule.
-     */
+    /** A repository rule. */
     val rule: RepositoryRule? = null,
-    val changes: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges? = null
+    val changes: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChangesRules(
     val added: List<RepositoryRule>? = null,
     val deleted: List<RepositoryRule>? = null,
-    val updated: List<WebhookRepositoryRulesetEditedChangesRulesUpdatedItem>? = null
+    val updated: List<WebhookRepositoryRulesetEditedChangesRulesUpdatedItem>? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEditedChanges(
     val name: WebhookRepositoryRulesetEditedChangesName? = null,
     val enforcement: WebhookRepositoryRulesetEditedChangesEnforcement? = null,
     val conditions: WebhookRepositoryRulesetEditedChangesConditions? = null,
-    val rules: WebhookRepositoryRulesetEditedChangesRules? = null
+    val rules: WebhookRepositoryRulesetEditedChangesRules? = null,
 ) : SdkResource()
 
 data class WebhookRepositoryRulesetEdited(
     val action: WebhookRepositoryRulesetEditedActionEnum,
-    /**
-     * A set of rules to apply when specified conditions are met.
-     */
+    /** A set of rules to apply when specified conditions are met. */
     @JsonProperty("repository_ruleset") val repositoryRuleset: RepositoryRuleset,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks? = null,
-    val changes: WebhookRepositoryRulesetEditedChanges? = null
+    val changes: WebhookRepositoryRulesetEditedChanges? = null,
 ) : SdkResource()
 
-class WebhookRepositoryRulesetEditedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookRepositoryRulesetEditedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookRepositoryRulesetEditedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,6 +136,7 @@ class WebhookRepositoryRulesetEditedActionEnum private constructor(
         @JvmField val EDITED = WebhookRepositoryRulesetEditedActionEnum("edited")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookRepositoryRulesetEditedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookRepositoryRulesetEditedActionEnum(value)
     }
 }

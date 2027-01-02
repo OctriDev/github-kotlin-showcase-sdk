@@ -9,51 +9,71 @@ import com.fasterxml.jackson.annotation.JsonValue
 /**
  * Specify which types of repository this security configuration should be applied to by default.
  */
-class CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum && value == other.value
+        other is CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("all")
-        @JvmField val NONE = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("none")
         @JvmField
-        val PRIVATE_AND_INTERNAL = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("private_and_internal")
-        @JvmField val PUBLIC = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("public")
+        val ALL = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("all")
+        @JvmField
+        val NONE = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("none")
+        @JvmField
+        val PRIVATE_AND_INTERNAL =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum(
+                "private_and_internal"
+            )
+        @JvmField
+        val PUBLIC =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum("public")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum(value)
+        fun fromValue(value: String) =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseDefaultForNewReposEnum(value)
     }
 }
 
-/**
- * Specifies which types of repository this security configuration is applied to by default.
- */
-class CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Specifies which types of repository this security configuration is applied to by default. */
+class CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ALL = CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("all")
-        @JvmField val NONE = CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("none")
         @JvmField
-        val PRIVATE_AND_INTERNAL = CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("private_and_internal")
+        val ALL =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("all")
         @JvmField
-        val PUBLIC = CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("public")
+        val NONE =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum("none")
+        @JvmField
+        val PRIVATE_AND_INTERNAL =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum(
+                "private_and_internal"
+            )
+        @JvmField
+        val PUBLIC =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum(
+                "public"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum(value)
+        fun fromValue(value: String) =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewReposEnum(value)
     }
 }

@@ -15,35 +15,31 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrgsDeleteAttestationsBulkBodyWithSubjectDigests(
-    /**
-     * List of subject digests associated with the artifact attestations to delete.
-     */
+    /** List of subject digests associated with the artifact attestations to delete. */
     @JsonProperty("subject_digests") val subjectDigests: List<String>
 ) : SdkResource(), OrgsDeleteAttestationsBulkBody
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OrgsDeleteAttestationsBulkBodyWithAttestationIds(
-    /**
-     * List of unique IDs associated with the artifact attestations to delete.
-     */
+    /** List of unique IDs associated with the artifact attestations to delete. */
     @JsonProperty("attestation_ids") val attestationIds: List<Long>
 ) : SdkResource(), OrgsDeleteAttestationsBulkBody
 
-/**
- * The request body must include either `subject_digests` or `attestation_ids`, but not both.
- */
+/** The request body must include either `subject_digests` or `attestation_ids`, but not both. */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = OrgsDeleteAttestationsBulkBodyWithSubjectDigests::class),
-    JsonSubTypes.Type(value = OrgsDeleteAttestationsBulkBodyWithAttestationIds::class)
+    JsonSubTypes.Type(value = OrgsDeleteAttestationsBulkBodyWithAttestationIds::class),
 )
 sealed interface OrgsDeleteAttestationsBulkBody
 
 data class OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
     val message: String? = null,
-    @JsonProperty("documentation_url") val documentationUrl: String? = null
+    @JsonProperty("documentation_url") val documentationUrl: String? = null,
 ) : SdkResource(), dev.octri.showcase.github.ErrorBody
 
 @JsonDeserialize(using = OrgsUpdateUnprocessableEntityError.Deserializer::class)
@@ -56,27 +52,31 @@ sealed interface OrgsUpdateUnprocessableEntityError : dev.octri.showcase.github.
         ): OrgsUpdateUnprocessableEntityError {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out OrgsUpdateUnprocessableEntityError>> = listOf(
-                ValidationError::class.java,
-                ValidationErrorSimple::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out OrgsUpdateUnprocessableEntityError>> =
+                listOf(
+                    ValidationError::class.java,
+                    ValidationErrorSimple::class.java,
+                )
+            dev.octri.showcase.github.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    OrgsUpdateUnprocessableEntityError::class.java,
-                    "no OrgsUpdateUnprocessableEntityError branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        OrgsUpdateUnprocessableEntityError::class.java,
+                        "no OrgsUpdateUnprocessableEntityError branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-/**
- * Validation Error Simple
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Validation Error Simple */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ValidationErrorSimple(
     val message: String,
     @JsonProperty("documentation_url") val documentationUrl: String,
-    val errors: List<String>? = null
+    val errors: List<String>? = null,
 ) : SdkResource(), OrgsUpdateUnprocessableEntityError, dev.octri.showcase.github.ErrorBody

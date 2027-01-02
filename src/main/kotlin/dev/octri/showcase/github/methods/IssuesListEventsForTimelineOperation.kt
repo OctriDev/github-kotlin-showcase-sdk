@@ -16,22 +16,20 @@ import kotlinx.coroutines.flow.Flow
 
 internal object IssuesListEventsForTimelineOperation {
     /**
-     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-     * `per_page` to paginate the results.
+     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event
+     * types, and `page` and `per_page` to paginate the results.
      *
      * List all timeline events for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param exclude A comma-separated list of timeline event names to exclude from
-     *   the response.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param exclude A comma-separated list of timeline event names to exclude from the response.
      */
     suspend fun issuesListEventsForTimeline(
         clientConfig: ClientConfig,
@@ -41,23 +39,24 @@ internal object IssuesListEventsForTimelineOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TimelineIssueEvents> {
         return issuesListEventsForTimelineWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            exclude,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListEventsForTimeline], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListEventsForTimeline], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListEventsForTimelineWithRawResponse(
         clientConfig: ClientConfig,
@@ -67,7 +66,7 @@ internal object IssuesListEventsForTimelineOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TimelineIssueEvents>> {
         return SdkClient.request<List<TimelineIssueEvents>>(
             SdkClient.RequestSpec(
@@ -76,39 +75,39 @@ internal object IssuesListEventsForTimelineOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/issues" +
                     "/${SdkClient.encodePathSegment(issueNumber, name = "issue_number")}/timeline",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "exclude" to SdkClient.queryValue(exclude)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "exclude" to SdkClient.queryValue(exclude),
+                    ),
                 operationId = "issuesListEventsForTimeline",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "410" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "410" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-     * `per_page` to paginate the results.
+     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event
+     * types, and `page` and `per_page` to paginate the results.
      *
      * List all timeline events for an issue.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param issueNumber The number that identifies the issue.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param exclude A comma-separated list of timeline event names to exclude from
-     *   the response.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param exclude A comma-separated list of timeline event names to exclude from the response.
      */
     fun issuesListEventsForTimelinePaginated(
         clientConfig: ClientConfig,
@@ -118,10 +117,19 @@ internal object IssuesListEventsForTimelineOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TimelineIssueEvents> =
         sdkItems(
-            issuesListEventsForTimelinePages(clientConfig, owner, repo, issueNumber, perPage, page, exclude, options)
+            issuesListEventsForTimelinePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
         )
 
     /** The pages of [issuesListEventsForTimelinePaginated], each with the answer it came in. */
@@ -133,21 +141,23 @@ internal object IssuesListEventsForTimelineOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<TimelineIssueEvents>, TimelineIssueEvents>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListEventsForTimeline(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            count,
-            exclude,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<TimelineIssueEvents>, TimelineIssueEvents>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListEventsForTimeline(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    perPage,
+                    count,
+                    exclude,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

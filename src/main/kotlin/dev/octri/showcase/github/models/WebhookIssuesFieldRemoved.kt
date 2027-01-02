@@ -8,141 +8,115 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * The issue field whose value was cleared from the issue.
- */
+/** The issue field whose value was cleared from the issue. */
 data class WebhookIssuesFieldRemovedIssueField(
-    /**
-     * The unique identifier of the issue field.
-     */
+    /** The unique identifier of the issue field. */
     val id: Long,
-    /**
-     * The name of the issue field.
-     */
+    /** The name of the issue field. */
     val name: String,
-    /**
-     * The data type of the issue field.
-     */
-    @JsonProperty("field_type") val fieldType: WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum
+    /** The data type of the issue field. */
+    @JsonProperty("field_type") val fieldType: WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum,
 ) : SdkResource()
 
-/**
- * The data type of the issue field.
- */
-class WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the issue field. */
+class WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val TEXT = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("text")
         @JvmField val DATE = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("date")
-        @JvmField val SINGLE_SELECT = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("single_select")
-        @JvmField val MULTI_SELECT = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("multi_select")
+        @JvmField
+        val SINGLE_SELECT = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("single_select")
+        @JvmField
+        val MULTI_SELECT = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("multi_select")
         @JvmField val NUMBER = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum("number")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesFieldRemovedIssueFieldFieldTypeEnum(value)
     }
 }
 
-/**
- * The selected option details. Present for single_select field types.
- */
+/** The selected option details. Present for single_select field types. */
 data class WebhookIssuesFieldRemovedIssueFieldValueOption(
     val id: Long? = null,
     val name: String? = null,
     val color: String? = null,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
 data class WebhookIssuesFieldRemovedIssueFieldValueOptionsItem(
     val id: Long? = null,
     val name: String? = null,
     val color: String? = null,
-    val description: String? = null
+    val description: String? = null,
 ) : SdkResource()
 
-/**
- * The value that was cleared from the issue field.
- */
+/** The value that was cleared from the issue field. */
 data class WebhookIssuesFieldRemovedIssueFieldValue(
-    /**
-     * The unique identifier of the issue field value.
-     */
+    /** The unique identifier of the issue field value. */
     val id: Long,
-    /**
-     * The value of the field. Present for text, date, and number field types.
-     */
+    /** The value of the field. Present for text, date, and number field types. */
     val value: WebhookIssuesFieldRemovedIssueFieldValueValue? = null,
-    /**
-     * The identifier of the selected option. Present for single_select field types.
-     */
+    /** The identifier of the selected option. Present for single_select field types. */
     @JsonProperty("value_id") val valueId: Long? = null,
-    /**
-     * The selected option details. Present for single_select field types.
-     */
+    /** The selected option details. Present for single_select field types. */
     val option: WebhookIssuesFieldRemovedIssueFieldValueOption? = null,
-    /**
-     * The identifiers of the selected options. Present for multi_select field types.
-     */
+    /** The identifiers of the selected options. Present for multi_select field types. */
     @JsonProperty("value_ids") val valueIds: List<Long>? = null,
-    /**
-     * The selected option details. Present for multi_select field types.
-     */
-    val options: List<WebhookIssuesFieldRemovedIssueFieldValueOptionsItem>? = null
+    /** The selected option details. Present for multi_select field types. */
+    val options: List<WebhookIssuesFieldRemovedIssueFieldValueOptionsItem>? = null,
 ) : SdkResource()
 
 data class WebhookIssuesFieldRemoved(
     val action: WebhookIssuesFieldRemovedActionEnum,
-    /**
-     * The issue itself.
-     */
+    /** The issue itself. */
     val issue: WebhooksIssue,
-    /**
-     * The issue field whose value was cleared from the issue.
-     */
+    /** The issue field whose value was cleared from the issue. */
     @JsonProperty("issue_field") val issueField: WebhookIssuesFieldRemovedIssueField,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val sender: SimpleUser,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
+    /** The value that was cleared from the issue field. */
+    @JsonProperty("issue_field_value")
+    val issueFieldValue: WebhookIssuesFieldRemovedIssueFieldValue? = null,
     /**
-     * The value that was cleared from the issue field.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
-    @JsonProperty("issue_field_value") val issueFieldValue: WebhookIssuesFieldRemovedIssueFieldValue? = null,
-    /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
-     */
-    val organization: OrganizationSimpleWebhooks? = null
+    val organization: OrganizationSimpleWebhooks? = null,
 ) : SdkResource()
 
-class WebhookIssuesFieldRemovedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookIssuesFieldRemovedActionEnum && value == other.value
+class WebhookIssuesFieldRemovedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookIssuesFieldRemovedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,6 +124,7 @@ class WebhookIssuesFieldRemovedActionEnum private constructor(
         @JvmField val FIELD_REMOVED = WebhookIssuesFieldRemovedActionEnum("field_removed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookIssuesFieldRemovedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookIssuesFieldRemovedActionEnum(value)
     }
 }

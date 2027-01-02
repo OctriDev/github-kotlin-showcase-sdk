@@ -16,26 +16,29 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ReposListPublicOperation {
     /**
-     * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-     * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-     * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+     * Lists all public repositories in the order that they were created. Note: - For GitHub
+     * Enterprise Server, this endpoint will only list repositories available to all users on the
+     * enterprise. - Pagination is powered exclusively by the `since` parameter. Use the Link header
+     * to get the URL for the next page of repositories.
      *
-     * @param since A repository ID. Only return repositories with an ID greater than
-     *   this ID.
+     * @param since A repository ID. Only return repositories with an ID greater than this ID.
      */
     suspend fun reposListPublic(
         clientConfig: ClientConfig,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<MinimalRepository> {
         return reposListPublicWithRawResponse(clientConfig, since, options).data
     }
 
-    /** [reposListPublic], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposListPublic], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposListPublicWithRawResponse(
         clientConfig: ClientConfig,
         since: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<MinimalRepository>> {
         return SdkClient.request<List<MinimalRepository>>(
             SdkClient.RequestSpec(
@@ -45,35 +48,35 @@ internal object ReposListPublicOperation {
                 query = mapOf("since" to SdkClient.queryValue(since)),
                 operationId = "reposListPublic",
                 options = options,
-                errors = mapOf("422" to ValidationError::class.java)
+                errors = mapOf("422" to ValidationError::class.java),
             )
         )
     }
 
     /**
-     * Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
-     * endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
-     * exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
+     * Lists all public repositories in the order that they were created. Note: - For GitHub
+     * Enterprise Server, this endpoint will only list repositories available to all users on the
+     * enterprise. - Pagination is powered exclusively by the `since` parameter. Use the Link header
+     * to get the URL for the next page of repositories.
      *
-     * @param since A repository ID. Only return repositories with an ID greater than
-     *   this ID.
+     * @param since A repository ID. Only return repositories with an ID greater than this ID.
      */
     fun reposListPublicPaginated(
         clientConfig: ClientConfig,
         since: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<MinimalRepository> =
-        sdkItems(reposListPublicPages(clientConfig, since, options))
+        options: RequestOptions? = null,
+    ): Flow<MinimalRepository> = sdkItems(reposListPublicPages(clientConfig, since, options))
 
     /** The pages of [reposListPublicPaginated], each with the answer it came in. */
     fun reposListPublicPages(
         clientConfig: ClientConfig,
         since: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> = sdkPages(since) { position ->
-        val found = reposListPublic(clientConfig, position, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next = found.last().id
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<MinimalRepository>, MinimalRepository>> =
+        sdkPages(since) { position ->
+            val found = reposListPublic(clientConfig, position, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next = found.last().id
+            Triple(found, found, next)
+        }
 }

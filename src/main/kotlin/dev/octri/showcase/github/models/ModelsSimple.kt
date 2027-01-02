@@ -9,42 +9,37 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A suite of checks performed on the code of a given code change
- */
+/** A suite of checks performed on the code of a given code change */
 data class SimpleCheckSuite(
     val after: String? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     val app: Integration? = null,
     val before: String? = null,
     val conclusion: SimpleCheckSuiteConclusionEnum? = null,
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
     @JsonProperty("head_branch") val headBranch: String? = null,
-    /**
-     * The SHA of the head commit that is being checked.
-     */
+    /** The SHA of the head commit that is being checked. */
     @JsonProperty("head_sha") val headSha: String? = null,
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
     @JsonProperty("pull_requests") val pullRequests: List<PullRequestMinimal>? = null,
-    /**
-     * Minimal Repository
-     */
+    /** Minimal Repository */
     val repository: MinimalRepository? = null,
     val status: SimpleCheckSuiteStatusEnum? = null,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class SimpleCheckSuiteConclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SimpleCheckSuiteConclusionEnum && value == other.value
+class SimpleCheckSuiteConclusionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SimpleCheckSuiteConclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,15 +55,17 @@ class SimpleCheckSuiteConclusionEnum private constructor(
         @JvmField val STARTUP_FAILURE = SimpleCheckSuiteConclusionEnum("startup_failure")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SimpleCheckSuiteConclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SimpleCheckSuiteConclusionEnum(value)
     }
 }
 
-class SimpleCheckSuiteStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SimpleCheckSuiteStatusEnum && value == other.value
+class SimpleCheckSuiteStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SimpleCheckSuiteStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,21 +77,19 @@ class SimpleCheckSuiteStatusEnum private constructor(
         @JvmField val WAITING = SimpleCheckSuiteStatusEnum("waiting")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SimpleCheckSuiteStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SimpleCheckSuiteStatusEnum(value)
     }
 }
 
 /**
- * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured for
- * and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+ * The GitHub App installation. Webhook payloads contain the `installation` property when the event
+ * is configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub
+ * Apps."
  */
 data class SimpleInstallation(
-    /**
-     * The ID of the installation.
-     */
+    /** The ID of the installation. */
     val id: Long,
-    /**
-     * The global node ID of the installation.
-     */
-    @JsonProperty("node_id") val nodeId: String
+    /** The global node ID of the installation. */
+    @JsonProperty("node_id") val nodeId: String,
 ) : SdkResource()

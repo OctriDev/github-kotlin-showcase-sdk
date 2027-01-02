@@ -9,18 +9,17 @@ import dev.octri.showcase.github.SdkResource
 
 data class WebhookGithubAppAuthorizationRevoked(
     val action: WebhookGithubAppAuthorizationRevokedActionEnum,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser
+    /** A GitHub user. */
+    val sender: SimpleUser,
 ) : SdkResource()
 
-class WebhookGithubAppAuthorizationRevokedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookGithubAppAuthorizationRevokedActionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookGithubAppAuthorizationRevokedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,6 +27,7 @@ class WebhookGithubAppAuthorizationRevokedActionEnum private constructor(
         @JvmField val REVOKED = WebhookGithubAppAuthorizationRevokedActionEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookGithubAppAuthorizationRevokedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookGithubAppAuthorizationRevokedActionEnum(value)
     }
 }

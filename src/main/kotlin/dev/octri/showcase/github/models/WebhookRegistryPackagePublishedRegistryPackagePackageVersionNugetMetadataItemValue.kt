@@ -15,30 +15,44 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.github.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValueObject(
     val url: String? = null,
     val branch: String? = null,
     val commit: String? = null,
-    val type: String? = null
-) : SdkResource(), WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+    val type: String? = null,
+) :
+    SdkResource(),
+    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
 
 @JsonDeserialize(
-    using = WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue.Deserializer::class
+    using =
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+            .Deserializer::class
 )
 sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue>() {
+    class Deserializer :
+        JsonDeserializer<
+            WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
         ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue>> =
+            val objectTypes:
+                List<
+                    Class<
+                        out WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+                    >
+                > =
                 listOf(
-                WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValueObject::class.java
-            )
+                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValueObject::class
+                        .java
+                )
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -47,32 +61,52 @@ sealed interface WebhookRegistryPackagePublishedRegistryPackagePackageVersionNug
                 }
             }
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue::class.java,
-                    "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue::class
+                            .java,
+                        "no WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue
 
     companion object {
-        fun of(value: Boolean): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
+        fun of(
+            value: Boolean
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
             BooleanValue(value)
-        fun of(value: String): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
+
+        fun of(
+            value: String
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
             StringValue(value)
-        fun of(value: Long): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
+
+        fun of(
+            value: Long
+        ): WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue =
             LongValue(value)
     }
 }

@@ -17,123 +17,143 @@ import kotlinx.coroutines.flow.Flow
 
 internal object AppsListInstallationsForAuthenticatedUserOperation {
     /**
-     * Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-     * `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
-     * where they are a collaborator, and repositories that they can access through an organization membership. You can
-     * find the permissions for the installation under the `permissions` key.
+     * Lists installations of your GitHub App that the authenticated user has explicit permission
+     * (`:read`, `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. You can find the permissions for the
+     * installation under the `permissions` key.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListInstallationsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Apps.AppsListInstallationsForAuthenticatedUserResponse {
-        return appsListInstallationsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return appsListInstallationsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListInstallationsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [appsListInstallationsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun appsListInstallationsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Apps.AppsListInstallationsForAuthenticatedUserResponse> {
         return SdkClient.request<Apps.AppsListInstallationsForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/installations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListInstallationsForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-     * `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
-     * where they are a collaborator, and repositories that they can access through an organization membership. You can
-     * find the permissions for the installation under the `permissions` key.
+     * Lists installations of your GitHub App that the authenticated user has explicit permission
+     * (`:read`, `:write`, or `:admin`) to access. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. You can find the permissions for the
+     * installation under the `permissions` key.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListInstallationsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Installation> =
-        sdkItems(appsListInstallationsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            appsListInstallationsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [appsListInstallationsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListInstallationsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun appsListInstallationsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Apps.AppsListInstallationsForAuthenticatedUserResponse, Installation>> =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListInstallationsForAuthenticatedUser(clientConfig, perPage, count, options)
-        val found = answer.installations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                appsListInstallationsForAuthenticatedUser(clientConfig, perPage, count, options)
+            val found = answer.installations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsListInstallationReposForAuthenticatedUserOperation {
     /**
-     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-     * for an installation. The authenticated user has explicit permission to access repositories they own, repositories
-     * where they are a collaborator, and repositories that they can access through an organization membership. The
-     * access the user has to each repository is included in the hash under the `permissions` key.
+     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access for an installation. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. The access the user has to each
+     * repository is included in the hash under the `permissions` key.
      *
      * @param installationId The unique identifier of the installation.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListInstallationReposForAuthenticatedUser(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Apps.AppsListInstallationReposForAuthenticatedUserResponse {
         return appsListInstallationReposForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListInstallationReposForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [appsListInstallationReposForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun appsListInstallationReposForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Apps.AppsListInstallationReposForAuthenticatedUserResponse> {
         return SdkClient.request<Apps.AppsListInstallationReposForAuthenticatedUserResponse>(
             SdkClient.RequestSpec(
@@ -142,64 +162,85 @@ internal object AppsListInstallationReposForAuthenticatedUserOperation {
                     "/${SdkClient.encodePathSegment(installationId, name = "installation_id")}" +
                     "/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListInstallationReposForAuthenticatedUser",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-     * for an installation. The authenticated user has explicit permission to access repositories they own, repositories
-     * where they are a collaborator, and repositories that they can access through an organization membership. The
-     * access the user has to each repository is included in the hash under the `permissions` key.
+     * List repositories that the authenticated user has explicit permission (`:read`, `:write`, or
+     * `:admin`) to access for an installation. The authenticated user has explicit permission to
+     * access repositories they own, repositories where they are a collaborator, and repositories
+     * that they can access through an organization membership. The access the user has to each
+     * repository is included in the hash under the `permissions` key.
      *
      * @param installationId The unique identifier of the installation.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListInstallationReposForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Apps.AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem> =
         sdkItems(
-            appsListInstallationReposForAuthenticatedUserPages(clientConfig, installationId, perPage, page, options)
+            appsListInstallationReposForAuthenticatedUserPages(
+                clientConfig,
+                installationId,
+                perPage,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [appsListInstallationReposForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListInstallationReposForAuthenticatedUserPaginated], each with the answer
+     * it came in.
+     */
     fun appsListInstallationReposForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         installationId: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Apps.AppsListInstallationReposForAuthenticatedUserResponse, Apps.AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Apps.AppsListInstallationReposForAuthenticatedUserResponse,
+            Apps.AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListInstallationReposForAuthenticatedUser(
-            clientConfig,
-            installationId,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                appsListInstallationReposForAuthenticatedUser(
+                    clientConfig,
+                    installationId,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsAddRepoToInstallationForAuthenticatedUserOperation {
     /**
-     * Add a single repository to an installation. The authenticated user must have admin access to the repository.
+     * Add a single repository to an installation. The authenticated user must have admin access to
+     * the repository.
      *
      * @param installationId The unique identifier of the installation.
      * @param repositoryId The unique identifier of the repository.
@@ -208,25 +249,26 @@ internal object AppsAddRepoToInstallationForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsAddRepoToInstallationForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsAddRepoToInstallationForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [appsAddRepoToInstallationForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun appsAddRepoToInstallationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -239,7 +281,7 @@ internal object AppsAddRepoToInstallationForAuthenticatedUserOperation {
                 operationId = "appsAddRepoToInstallationForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -247,9 +289,9 @@ internal object AppsAddRepoToInstallationForAuthenticatedUserOperation {
 
 internal object AppsRemoveRepoFromInstallationForAuthenticatedUserOperation {
     /**
-     * Remove a single repository from an installation. The authenticated user must have admin access to the repository.
-     * The installation must have the `repository_selection` of `selected`. To use a PAT (classic) with this endpoint,
-     * the `repo` scope is required
+     * Remove a single repository from an installation. The authenticated user must have admin
+     * access to the repository. The installation must have the `repository_selection` of
+     * `selected`. To use a PAT (classic) with this endpoint, the `repo` scope is required
      *
      * @param installationId The unique identifier of the installation.
      * @param repositoryId The unique identifier of the repository.
@@ -258,25 +300,26 @@ internal object AppsRemoveRepoFromInstallationForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return appsRemoveRepoFromInstallationForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            installationId,
-            repositoryId,
-            options
-        ).data
+                clientConfig,
+                installationId,
+                repositoryId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsRemoveRepoFromInstallationForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [appsRemoveRepoFromInstallationForAuthenticatedUser], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun appsRemoveRepoFromInstallationForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         installationId: Long,
         repositoryId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -289,7 +332,7 @@ internal object AppsRemoveRepoFromInstallationForAuthenticatedUserOperation {
                 operationId = "appsRemoveRepoFromInstallationForAuthenticatedUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -299,39 +342,49 @@ internal object AppsListSubscriptionsForAuthenticatedUserOperation {
     /**
      * Lists the active subscriptions for the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListSubscriptionsForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserMarketplacePurchase> {
-        return appsListSubscriptionsForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return appsListSubscriptionsForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListSubscriptionsForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [appsListSubscriptionsForAuthenticatedUser], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun appsListSubscriptionsForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserMarketplacePurchase>> {
         return SdkClient.request<List<UserMarketplacePurchase>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/marketplace_purchases",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListSubscriptionsForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -339,76 +392,88 @@ internal object AppsListSubscriptionsForAuthenticatedUserOperation {
     /**
      * Lists the active subscriptions for the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListSubscriptionsForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserMarketplacePurchase> =
-        sdkItems(appsListSubscriptionsForAuthenticatedUserPages(clientConfig, perPage, page, options))
+        sdkItems(
+            appsListSubscriptionsForAuthenticatedUserPages(clientConfig, perPage, page, options)
+        )
 
-    /** The pages of [appsListSubscriptionsForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListSubscriptionsForAuthenticatedUserPaginated], each with the answer it
+     * came in.
+     */
     fun appsListSubscriptionsForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListSubscriptionsForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                appsListSubscriptionsForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object AppsListSubscriptionsForAuthenticatedUserStubbedOperation {
     /**
      * Lists the active subscriptions for the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListSubscriptionsForAuthenticatedUserStubbed(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<UserMarketplacePurchase> {
         return appsListSubscriptionsForAuthenticatedUserStubbedWithRawResponse(
-            clientConfig,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListSubscriptionsForAuthenticatedUserStubbed], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [appsListSubscriptionsForAuthenticatedUserStubbed], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     suspend fun appsListSubscriptionsForAuthenticatedUserStubbedWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<UserMarketplacePurchase>> {
         return SdkClient.request<List<UserMarketplacePurchase>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/marketplace_purchases/stubbed",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListSubscriptionsForAuthenticatedUserStubbed",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java),
             )
         )
     }
@@ -416,30 +481,47 @@ internal object AppsListSubscriptionsForAuthenticatedUserStubbedOperation {
     /**
      * Lists the active subscriptions for the authenticated user.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListSubscriptionsForAuthenticatedUserStubbedPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<UserMarketplacePurchase> =
-        sdkItems(appsListSubscriptionsForAuthenticatedUserStubbedPages(clientConfig, perPage, page, options))
+        sdkItems(
+            appsListSubscriptionsForAuthenticatedUserStubbedPages(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [appsListSubscriptionsForAuthenticatedUserStubbedPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListSubscriptionsForAuthenticatedUserStubbedPaginated], each with the
+     * answer it came in.
+     */
     fun appsListSubscriptionsForAuthenticatedUserStubbedPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = appsListSubscriptionsForAuthenticatedUserStubbed(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<UserMarketplacePurchase>, UserMarketplacePurchase>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                appsListSubscriptionsForAuthenticatedUserStubbed(
+                    clientConfig,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

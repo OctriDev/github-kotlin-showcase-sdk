@@ -31,31 +31,34 @@ data class WebhookReleasePrereleasedReleaseAssetsItemUploader(
     @JsonProperty("starred_url") val starredUrl: String? = null,
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BOT = WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum("Bot")
         @JvmField val USER = WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum("User")
-        @JvmField val ORGANIZATION = WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum("Organization")
+        @JvmField
+        val ORGANIZATION =
+            WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            WebhookReleasePrereleasedReleaseAssetsItemUploaderTypeEnum(value)
     }
 }
 
-/**
- * Data related to a release.
- */
+/** Data related to a release. */
 data class WebhookReleasePrereleasedReleaseAssetsItem(
     @JsonProperty("browser_download_url") val browserDownloadUrl: String,
     @JsonProperty("content_type") val contentType: String,
@@ -63,31 +66,26 @@ data class WebhookReleasePrereleasedReleaseAssetsItem(
     @JsonProperty("download_count") val downloadCount: Long,
     val id: Long,
     @get:JsonInclude val label: String?,
-    /**
-     * The file name of the asset.
-     */
+    /** The file name of the asset. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     val size: Long,
     @get:JsonInclude val digest: String?,
-    /**
-     * State of the release asset.
-     */
+    /** State of the release asset. */
     val state: WebhookReleasePrereleasedReleaseAssetsItemStateEnum,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     val url: String,
-    val uploader: WebhookReleasePrereleasedReleaseAssetsItemUploader? = null
+    val uploader: WebhookReleasePrereleasedReleaseAssetsItemUploader? = null,
 ) : SdkResource()
 
-/**
- * State of the release asset.
- */
-class WebhookReleasePrereleasedReleaseAssetsItemStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of the release asset. */
+class WebhookReleasePrereleasedReleaseAssetsItemStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookReleasePrereleasedReleaseAssetsItemStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -95,7 +93,8 @@ class WebhookReleasePrereleasedReleaseAssetsItemStateEnum private constructor(
         @JvmField val UPLOADED = WebhookReleasePrereleasedReleaseAssetsItemStateEnum("uploaded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookReleasePrereleasedReleaseAssetsItemStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookReleasePrereleasedReleaseAssetsItemStateEnum(value)
     }
 }
 
@@ -121,15 +120,16 @@ data class WebhookReleasePrereleasedReleaseAuthor(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookReleasePrereleasedReleaseAuthorTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookReleasePrereleasedReleaseAuthorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebhookReleasePrereleasedReleaseAuthorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookReleasePrereleasedReleaseAuthorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -139,7 +139,8 @@ class WebhookReleasePrereleasedReleaseAuthorTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookReleasePrereleasedReleaseAuthorTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookReleasePrereleasedReleaseAuthorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookReleasePrereleasedReleaseAuthorTypeEnum(value)
     }
 }
 
@@ -153,90 +154,77 @@ data class WebhookReleasePrereleasedReleaseReactions(
     val laugh: Long,
     val rocket: Long,
     @JsonProperty("total_count") val totalCount: Long,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * The release object.
- */
+/** The release object. */
 data class WebhookReleasePrereleasedRelease(
     val assets: List<WebhookReleasePrereleasedReleaseAssetsItem?>,
     @JsonProperty("assets_url") val assetsUrl: String,
     @get:JsonInclude val author: WebhookReleasePrereleasedReleaseAuthor?,
     @get:JsonInclude val body: String?,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
-    /**
-     * Whether the release is a draft or published
-     */
+    /** Whether the release is a draft or published */
     val draft: Boolean,
     @JsonProperty("html_url") val htmlUrl: String,
     val id: Long,
-    /**
-     * Whether or not the release is immutable.
-     */
+    /** Whether or not the release is immutable. */
     val immutable: Boolean,
     @get:JsonInclude val name: String?,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether the release is identified as a prerelease or a full release.
-     */
+    /** Whether the release is identified as a prerelease or a full release. */
     val prerelease: Boolean,
     @get:JsonInclude @JsonProperty("published_at") val publishedAt: OffsetDateTime?,
-    /**
-     * The name of the tag.
-     */
+    /** The name of the tag. */
     @JsonProperty("tag_name") val tagName: String,
     @get:JsonInclude @JsonProperty("tarball_url") val tarballUrl: String?,
-    /**
-     * Specifies the commitish value that determines where the Git tag is created from.
-     */
+    /** Specifies the commitish value that determines where the Git tag is created from. */
     @JsonProperty("target_commitish") val targetCommitish: String,
     @JsonProperty("upload_url") val uploadUrl: String,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
     val url: String,
     @get:JsonInclude @JsonProperty("zipball_url") val zipballUrl: String?,
     @JsonProperty("discussion_url") val discussionUrl: String? = null,
-    val reactions: WebhookReleasePrereleasedReleaseReactions? = null
+    val reactions: WebhookReleasePrereleasedReleaseReactions? = null,
 ) : SdkResource()
 
 data class WebhookReleasePrereleased(
     val action: WebhookReleasePrereleasedActionEnum,
-    /**
-     * The release object.
-     */
+    /** The release object. */
     val release: WebhookReleasePrereleasedRelease,
     /**
-     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when the
-     * event occurs from activity in a repository.
+     * The repository on GitHub where the event occurred. Webhook payloads contain the `repository`
+     * property when the event occurs from activity in a repository.
      */
     val repository: RepositoryWebhooks,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()
 
-class WebhookReleasePrereleasedActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookReleasePrereleasedActionEnum && value == other.value
+class WebhookReleasePrereleasedActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookReleasePrereleasedActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -244,6 +232,7 @@ class WebhookReleasePrereleasedActionEnum private constructor(
         @JvmField val PRERELEASED = WebhookReleasePrereleasedActionEnum("prereleased")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookReleasePrereleasedActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookReleasePrereleasedActionEnum(value)
     }
 }

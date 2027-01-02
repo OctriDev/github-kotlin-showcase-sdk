@@ -10,33 +10,24 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Details of a deployment branch or tag policy.
- */
+/** Details of a deployment branch or tag policy. */
 data class DeploymentBranchPolicy(
-    /**
-     * The unique identifier of the branch or tag policy.
-     */
+    /** The unique identifier of the branch or tag policy. */
     val id: Long? = null,
     @JsonProperty("node_id") val nodeId: String? = null,
-    /**
-     * The name pattern that branches or tags must match in order to deploy to the environment.
-     */
+    /** The name pattern that branches or tags must match in order to deploy to the environment. */
     val name: String? = null,
-    /**
-     * Whether this rule targets a branch or tag.
-     */
-    val type: DeploymentBranchPolicyTypeEnum? = null
+    /** Whether this rule targets a branch or tag. */
+    val type: DeploymentBranchPolicyTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Whether this rule targets a branch or tag.
- */
-class DeploymentBranchPolicyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeploymentBranchPolicyTypeEnum && value == other.value
+/** Whether this rule targets a branch or tag. */
+class DeploymentBranchPolicyTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeploymentBranchPolicyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,42 +36,41 @@ class DeploymentBranchPolicyTypeEnum private constructor(
         @JvmField val TAG = DeploymentBranchPolicyTypeEnum("tag")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeploymentBranchPolicyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeploymentBranchPolicyTypeEnum(value)
     }
 }
 
 data class DeploymentBranchPolicyNamePattern(
     /**
-     * The name pattern that branches must match in order to deploy to the environment. Wildcard characters will not
-     * match `/`. For example, to match branches that begin with `release/` and contain an additional single slash, use
-     * `release/ * / *`. For more information about pattern matching syntax, see the Ruby File.fnmatch documentation.
+     * The name pattern that branches must match in order to deploy to the environment. Wildcard
+     * characters will not match `/`. For example, to match branches that begin with `release/` and
+     * contain an additional single slash, use `release/ * / *`. For more information about pattern
+     * matching syntax, see the Ruby File.fnmatch documentation.
      */
     val name: String
 ) : SdkResource()
 
 data class DeploymentBranchPolicyNamePatternWithType(
     /**
-     * The name pattern that branches or tags must match in order to deploy to the environment. Wildcard characters will
-     * not match `/`. For example, to match branches that begin with `release/` and contain an additional single slash,
-     * use `release/ * / *`. For more information about pattern matching syntax, see the Ruby File.fnmatch
-     * documentation.
+     * The name pattern that branches or tags must match in order to deploy to the environment.
+     * Wildcard characters will not match `/`. For example, to match branches that begin with
+     * `release/` and contain an additional single slash, use `release/ * / *`. For more information
+     * about pattern matching syntax, see the Ruby File.fnmatch documentation.
      */
     val name: String,
-    /**
-     * Whether this rule targets a branch or tag
-     */
-    val type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null
+    /** Whether this rule targets a branch or tag */
+    val type: DeploymentBranchPolicyNamePatternWithTypeTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Whether this rule targets a branch or tag
- */
-class DeploymentBranchPolicyNamePatternWithTypeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether this rule targets a branch or tag */
+class DeploymentBranchPolicyNamePatternWithTypeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DeploymentBranchPolicyNamePatternWithTypeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,105 +79,81 @@ class DeploymentBranchPolicyNamePatternWithTypeTypeEnum private constructor(
         @JvmField val TAG = DeploymentBranchPolicyNamePatternWithTypeTypeEnum("tag")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeploymentBranchPolicyNamePatternWithTypeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeploymentBranchPolicyNamePatternWithTypeTypeEnum(value)
     }
 }
 
 /**
- * The type of deployment branch policy for this environment. To allow all branches to deploy, set to `null`.
+ * The type of deployment branch policy for this environment. To allow all branches to deploy, set
+ * to `null`.
  */
 data class DeploymentBranchPolicySettings(
     /**
-     * Whether only branches with branch protection rules can deploy to this environment. If `protected_branches` is
-     * `true`, `custom_branch_policies` must be `false`; if `protected_branches` is `false`, `custom_branch_policies`
-     * must be `true`.
+     * Whether only branches with branch protection rules can deploy to this environment. If
+     * `protected_branches` is `true`, `custom_branch_policies` must be `false`; if
+     * `protected_branches` is `false`, `custom_branch_policies` must be `true`.
      */
     @JsonProperty("protected_branches") val protectedBranches: Boolean,
     /**
-     * Whether only branches that match the specified name patterns can deploy to this environment. If
-     * `custom_branch_policies` is `true`, `protected_branches` must be `false`; if `custom_branch_policies` is `false`,
-     * `protected_branches` must be `true`.
+     * Whether only branches that match the specified name patterns can deploy to this environment.
+     * If `custom_branch_policies` is `true`, `protected_branches` must be `false`; if
+     * `custom_branch_policies` is `false`, `protected_branches` must be `true`.
      */
-    @JsonProperty("custom_branch_policies") val customBranchPolicies: Boolean
+    @JsonProperty("custom_branch_policies") val customBranchPolicies: Boolean,
 ) : SdkResource()
 
-/**
- * Deployment protection rule
- */
+/** Deployment protection rule */
 data class DeploymentProtectionRule(
-    /**
-     * The unique identifier for the deployment protection rule.
-     */
+    /** The unique identifier for the deployment protection rule. */
     val id: Long,
-    /**
-     * The node ID for the deployment protection rule.
-     */
+    /** The node ID for the deployment protection rule. */
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * Whether the deployment protection rule is enabled for the environment.
-     */
+    /** Whether the deployment protection rule is enabled for the environment. */
     val enabled: Boolean,
-    /**
-     * A GitHub App that is providing a custom deployment protection rule.
-     */
-    val app: CustomDeploymentRuleApp
+    /** A GitHub App that is providing a custom deployment protection rule. */
+    val app: CustomDeploymentRuleApp,
 ) : SdkResource()
 
-/**
- * The status of a deployment.
- */
+/** The status of a deployment. */
 data class DeploymentStatus(
     val url: String,
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The state of the status.
-     */
+    /** The state of the status. */
     val state: DeploymentStatusStateEnum,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val creator: NullableSimpleUser?,
-    /**
-     * A short description of the status.
-     */
+    /** A short description of the status. */
     val description: String,
-    /**
-     * Closing down notice: the URL to associate with this status.
-     */
+    /** Closing down notice: the URL to associate with this status. */
     @JsonProperty("target_url") val targetUrl: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @JsonProperty("deployment_url") val deploymentUrl: String,
     @JsonProperty("repository_url") val repositoryUrl: String,
-    /**
-     * The environment of the deployment that the status is for.
-     */
+    /** The environment of the deployment that the status is for. */
     val environment: String? = null,
-    /**
-     * The URL for accessing your environment.
-     */
+    /** The URL for accessing your environment. */
     @JsonProperty("environment_url") val environmentUrl: String? = null,
-    /**
-     * The URL to associate with this status.
-     */
+    /** The URL to associate with this status. */
     @JsonProperty("log_url") val logUrl: String? = null,
     /**
-     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
-     * granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
-     * are first class actors within GitHub.
+     * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
+     * and user accounts and granted access to specific repositories. They come with granular
+     * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
-    @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null
+    @JsonProperty("performed_via_github_app")
+    val performedViaGithubApp: NullableIntegration? = null,
 ) : SdkResource()
 
-/**
- * The state of the status.
- */
-class DeploymentStatusStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeploymentStatusStateEnum && value == other.value
+/** The state of the status. */
+class DeploymentStatusStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeploymentStatusStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,6 +167,7 @@ class DeploymentStatusStateEnum private constructor(
         @JvmField val IN_PROGRESS = DeploymentStatusStateEnum("in_progress")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeploymentStatusStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeploymentStatusStateEnum(value)
     }
 }

@@ -18,31 +18,38 @@ internal object UsersListSshSigningKeysForUserOperation {
      * Lists the SSH signing keys for a user. This operation is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListSshSigningKeysForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SshSigningKey> {
-        return usersListSshSigningKeysForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListSshSigningKeysForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListSshSigningKeysForUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersListSshSigningKeysForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListSshSigningKeysForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SshSigningKey>> {
         return SdkClient.request<List<SshSigningKey>>(
             SdkClient.RequestSpec(
@@ -50,9 +57,13 @@ internal object UsersListSshSigningKeysForUserOperation {
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}" +
                     "/ssh_signing_keys",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListSshSigningKeysForUser",
-                options = options
+                options = options,
             )
         )
     }
@@ -61,19 +72,21 @@ internal object UsersListSshSigningKeysForUserOperation {
      * Lists the SSH signing keys for a user. This operation is accessible by anyone.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListSshSigningKeysForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SshSigningKey> =
-        sdkItems(usersListSshSigningKeysForUserPages(clientConfig, username, perPage, page, options))
+        sdkItems(
+            usersListSshSigningKeysForUserPages(clientConfig, username, perPage, page, options)
+        )
 
     /** The pages of [usersListSshSigningKeysForUserPaginated], each with the answer it came in. */
     fun usersListSshSigningKeysForUserPages(
@@ -81,12 +94,14 @@ internal object UsersListSshSigningKeysForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SshSigningKey>, SshSigningKey>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListSshSigningKeysForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SshSigningKey>, SshSigningKey>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                usersListSshSigningKeysForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

@@ -12,37 +12,29 @@ import java.time.OffsetDateTime
 
 typealias AlertAutoDismissedAt = OffsetDateTime
 
-/**
- * Details for the vulnerable dependency.
- */
+/** Details for the vulnerable dependency. */
 data class DependabotAlertDependency(
-    /**
-     * Details for the vulnerable package.
-     */
+    /** Details for the vulnerable package. */
     @JsonProperty("package") val `package`: DependabotAlertPackage? = null,
-    /**
-     * The full path to the dependency manifest file, relative to the root of the repository.
-     */
+    /** The full path to the dependency manifest file, relative to the root of the repository. */
     @JsonProperty("manifest_path") val manifestPath: String? = null,
-    /**
-     * The execution scope of the vulnerable dependency.
-     */
+    /** The execution scope of the vulnerable dependency. */
     val scope: DependabotAlertDependencyScopeEnum? = null,
     /**
-     * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out support for dependency
-     * relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
+     * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out
+     * support for dependency relationship across ecosystems. This value will be "unknown" for all
+     * dependencies in unsupported ecosystems.
      */
-    val relationship: DependabotAlertDependencyRelationshipEnum? = null
+    val relationship: DependabotAlertDependencyRelationshipEnum? = null,
 ) : SdkResource()
 
-/**
- * The execution scope of the vulnerable dependency.
- */
-class DependabotAlertDependencyScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependabotAlertDependencyScopeEnum && value == other.value
+/** The execution scope of the vulnerable dependency. */
+class DependabotAlertDependencyScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependabotAlertDependencyScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,20 +43,23 @@ class DependabotAlertDependencyScopeEnum private constructor(
         @JvmField val RUNTIME = DependabotAlertDependencyScopeEnum("runtime")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertDependencyScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertDependencyScopeEnum(value)
     }
 }
 
 /**
- * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out support for dependency
- * relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
+ * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out
+ * support for dependency relationship across ecosystems. This value will be "unknown" for all
+ * dependencies in unsupported ecosystems.
  */
-class DependabotAlertDependencyRelationshipEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DependabotAlertDependencyRelationshipEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertDependencyRelationshipEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,93 +70,63 @@ class DependabotAlertDependencyRelationshipEnum private constructor(
         @JvmField val INCONCLUSIVE = DependabotAlertDependencyRelationshipEnum("inconclusive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertDependencyRelationshipEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertDependencyRelationshipEnum(value)
     }
 }
 
-/**
- * A Dependabot alert.
- */
+/** A Dependabot alert. */
 data class DependabotAlert(
-    /**
-     * The security alert number.
-     */
+    /** The security alert number. */
     val number: AlertNumber,
-    /**
-     * The state of the Dependabot alert.
-     */
+    /** The state of the Dependabot alert. */
     val state: DependabotAlertStateEnum,
-    /**
-     * Details for the vulnerable dependency.
-     */
+    /** Details for the vulnerable dependency. */
     val dependency: DependabotAlertDependency,
-    /**
-     * Details for the GitHub Security Advisory.
-     */
+    /** Details for the GitHub Security Advisory. */
     @JsonProperty("security_advisory") val securityAdvisory: DependabotAlertSecurityAdvisory,
-    /**
-     * Details pertaining to one vulnerable version range for the advisory.
-     */
-    @JsonProperty("security_vulnerability") val securityVulnerability: DependabotAlertSecurityVulnerability,
-    /**
-     * The REST API URL of the alert resource.
-     */
+    /** Details pertaining to one vulnerable version range for the advisory. */
+    @JsonProperty("security_vulnerability")
+    val securityVulnerability: DependabotAlertSecurityVulnerability,
+    /** The REST API URL of the alert resource. */
     val url: AlertUrl,
-    /**
-     * The GitHub URL of the alert resource.
-     */
+    /** The GitHub URL of the alert resource. */
     @JsonProperty("html_url") val htmlUrl: AlertHtmlUrl,
-    /**
-     * The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("created_at") val createdAt: AlertCreatedAt,
-    /**
-     * The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("updated_at") val updatedAt: AlertUpdatedAt,
-    /**
-     * The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @get:JsonInclude @JsonProperty("dismissed_at") val dismissedAt: AlertDismissedAt?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude @JsonProperty("dismissed_by") val dismissedBy: NullableSimpleUser?,
-    /**
-     * The reason that the alert was dismissed.
-     */
-    @get:JsonInclude @JsonProperty("dismissed_reason") val dismissedReason: DependabotAlertDismissedReasonEnum?,
-    /**
-     * An optional comment associated with the alert's dismissal.
-     */
+    /** The reason that the alert was dismissed. */
+    @get:JsonInclude
+    @JsonProperty("dismissed_reason")
+    val dismissedReason: DependabotAlertDismissedReasonEnum?,
+    /** An optional comment associated with the alert's dismissal. */
     @get:JsonInclude @JsonProperty("dismissed_comment") val dismissedComment: String?,
     /**
      * The time that the alert was no longer detected and was considered fixed in ISO 8601 format:
      * `YYYY-MM-DDTHH:MM:SSZ`.
      */
     @get:JsonInclude @JsonProperty("fixed_at") val fixedAt: AlertFixedAt?,
-    /**
-     * The time that the alert was auto-dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the alert was auto-dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("auto_dismissed_at") val autoDismissedAt: AlertAutoDismissedAt? = null,
-    /**
-     * Information about an active dismissal request for this Dependabot alert.
-     */
-    @JsonProperty("dismissal_request") val dismissalRequest: DependabotAlertDismissalRequestSimple? = null,
-    /**
-     * The users assigned to this alert.
-     */
-    val assignees: List<SimpleUser>? = null
+    /** Information about an active dismissal request for this Dependabot alert. */
+    @JsonProperty("dismissal_request")
+    val dismissalRequest: DependabotAlertDismissalRequestSimple? = null,
+    /** The users assigned to this alert. */
+    val assignees: List<SimpleUser>? = null,
 ) : SdkResource()
 
-/**
- * The state of the Dependabot alert.
- */
-class DependabotAlertStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependabotAlertStateEnum && value == other.value
+/** The state of the Dependabot alert. */
+class DependabotAlertStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependabotAlertStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,18 +137,18 @@ class DependabotAlertStateEnum private constructor(
         @JvmField val OPEN = DependabotAlertStateEnum("open")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertStateEnum(value)
     }
 }
 
-/**
- * The reason that the alert was dismissed.
- */
-class DependabotAlertDismissedReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DependabotAlertDismissedReasonEnum && value == other.value
+/** The reason that the alert was dismissed. */
+class DependabotAlertDismissedReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DependabotAlertDismissedReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -195,59 +160,41 @@ class DependabotAlertDismissedReasonEnum private constructor(
         @JvmField val TOLERABLE_RISK = DependabotAlertDismissedReasonEnum("tolerable_risk")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertDismissedReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertDismissedReasonEnum(value)
     }
 }
 
-/**
- * The user who requested the dismissal.
- */
+/** The user who requested the dismissal. */
 data class DependabotAlertDismissalRequestSimpleRequester(
-    /**
-     * The unique identifier of the user.
-     */
+    /** The unique identifier of the user. */
     val id: Long? = null,
-    /**
-     * The login name of the user.
-     */
-    val login: String? = null
+    /** The login name of the user. */
+    val login: String? = null,
 ) : SdkResource()
 
-/**
- * Information about an active dismissal request for this Dependabot alert.
- */
+/** Information about an active dismissal request for this Dependabot alert. */
 data class DependabotAlertDismissalRequestSimple(
-    /**
-     * The unique identifier of the dismissal request.
-     */
+    /** The unique identifier of the dismissal request. */
     val id: Long? = null,
-    /**
-     * The current status of the dismissal request.
-     */
+    /** The current status of the dismissal request. */
     val status: DependabotAlertDismissalRequestSimpleStatusEnum? = null,
-    /**
-     * The user who requested the dismissal.
-     */
+    /** The user who requested the dismissal. */
     val requester: DependabotAlertDismissalRequestSimpleRequester? = null,
-    /**
-     * The date and time when the dismissal request was created.
-     */
+    /** The date and time when the dismissal request was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The API URL to get more information about this dismissal request.
-     */
-    val url: String? = null
+    /** The API URL to get more information about this dismissal request. */
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The current status of the dismissal request.
- */
-class DependabotAlertDismissalRequestSimpleStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The current status of the dismissal request. */
+class DependabotAlertDismissalRequestSimpleStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertDismissalRequestSimpleStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -258,75 +205,51 @@ class DependabotAlertDismissalRequestSimpleStatusEnum private constructor(
         @JvmField val CANCELLED = DependabotAlertDismissalRequestSimpleStatusEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertDismissalRequestSimpleStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertDismissalRequestSimpleStatusEnum(value)
     }
 }
 
-/**
- * Details for the vulnerable package.
- */
+/** Details for the vulnerable package. */
 data class DependabotAlertPackage(
-    /**
-     * The package's language or package management ecosystem.
-     */
+    /** The package's language or package management ecosystem. */
     val ecosystem: String,
-    /**
-     * The unique package name within its ecosystem.
-     */
-    val name: String
+    /** The unique package name within its ecosystem. */
+    val name: String,
 ) : SdkResource()
 
-/**
- * Details for the advisory pertaining to the Common Vulnerability Scoring System.
- */
+/** Details for the advisory pertaining to the Common Vulnerability Scoring System. */
 data class DependabotAlertSecurityAdvisoryCvss(
-    /**
-     * The overall CVSS score of the advisory.
-     */
+    /** The overall CVSS score of the advisory. */
     val score: Double,
-    /**
-     * The full CVSS vector string for the advisory.
-     */
-    @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?
+    /** The full CVSS vector string for the advisory. */
+    @get:JsonInclude @JsonProperty("vector_string") val vectorString: String?,
 ) : SdkResource()
 
-/**
- * A CWE weakness assigned to the advisory.
- */
+/** A CWE weakness assigned to the advisory. */
 data class DependabotAlertSecurityAdvisoryCwesItem(
-    /**
-     * The unique CWE ID.
-     */
+    /** The unique CWE ID. */
     @JsonProperty("cwe_id") val cweId: String,
-    /**
-     * The short, plain text name of the CWE.
-     */
-    val name: String
+    /** The short, plain text name of the CWE. */
+    val name: String,
 ) : SdkResource()
 
-/**
- * An advisory identifier.
- */
+/** An advisory identifier. */
 data class DependabotAlertSecurityAdvisoryIdentifiersItem(
-    /**
-     * The type of advisory identifier.
-     */
+    /** The type of advisory identifier. */
     val type: DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum,
-    /**
-     * The value of the advisory identifer.
-     */
-    val value: String
+    /** The value of the advisory identifer. */
+    val value: String,
 ) : SdkResource()
 
-/**
- * The type of advisory identifier.
- */
-class DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of advisory identifier. */
+class DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -335,96 +258,60 @@ class DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum private constructor
         @JvmField val GHSA = DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum("GHSA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertSecurityAdvisoryIdentifiersItemTypeEnum(value)
     }
 }
 
-/**
- * A link to additional advisory information.
- */
+/** A link to additional advisory information. */
 data class DependabotAlertSecurityAdvisoryReferencesItem(
-    /**
-     * The URL of the reference.
-     */
+    /** The URL of the reference. */
     val url: String
 ) : SdkResource()
 
-/**
- * Details for the GitHub Security Advisory.
- */
+/** Details for the GitHub Security Advisory. */
 data class DependabotAlertSecurityAdvisory(
-    /**
-     * The unique GitHub Security Advisory ID assigned to the advisory.
-     */
+    /** The unique GitHub Security Advisory ID assigned to the advisory. */
     @JsonProperty("ghsa_id") val ghsaId: String,
-    /**
-     * The unique CVE ID assigned to the advisory.
-     */
+    /** The unique CVE ID assigned to the advisory. */
     @get:JsonInclude @JsonProperty("cve_id") val cveId: String?,
-    /**
-     * A short, plain text summary of the advisory.
-     */
+    /** A short, plain text summary of the advisory. */
     val summary: String,
-    /**
-     * A long-form Markdown-supported description of the advisory.
-     */
+    /** A long-form Markdown-supported description of the advisory. */
     val description: String,
-    /**
-     * Vulnerable version range information for the advisory.
-     */
+    /** Vulnerable version range information for the advisory. */
     val vulnerabilities: List<DependabotAlertSecurityVulnerability>,
-    /**
-     * The severity of the advisory.
-     */
+    /** The severity of the advisory. */
     val severity: DependabotAlertSecurityAdvisorySeverityEnum,
-    /**
-     * Details for the advisory pertaining to the Common Vulnerability Scoring System.
-     */
+    /** Details for the advisory pertaining to the Common Vulnerability Scoring System. */
     val cvss: DependabotAlertSecurityAdvisoryCvss,
-    /**
-     * Details for the advisory pertaining to Common Weakness Enumeration.
-     */
+    /** Details for the advisory pertaining to Common Weakness Enumeration. */
     val cwes: List<DependabotAlertSecurityAdvisoryCwesItem>,
-    /**
-     * Values that identify this advisory among security information sources.
-     */
+    /** Values that identify this advisory among security information sources. */
     val identifiers: List<DependabotAlertSecurityAdvisoryIdentifiersItem>,
-    /**
-     * Links to additional advisory information.
-     */
+    /** Links to additional advisory information. */
     val references: List<DependabotAlertSecurityAdvisoryReferencesItem>,
-    /**
-     * The time that the advisory was published in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the advisory was published in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("published_at") val publishedAt: OffsetDateTime,
-    /**
-     * The time that the advisory was last modified in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the advisory was last modified in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The time that the advisory was withdrawn in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
-     */
+    /** The time that the advisory was withdrawn in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
     @get:JsonInclude @JsonProperty("withdrawn_at") val withdrawnAt: OffsetDateTime?,
-    /**
-     * The classification of the advisory.
-     */
+    /** The classification of the advisory. */
     val classification: DependabotAlertSecurityAdvisoryClassificationEnum? = null,
     @JsonProperty("cvss_severities") val cvssSeverities: CvssSeverities? = null,
-    /**
-     * The EPSS scores as calculated by the Exploit Prediction Scoring System.
-     */
-    val epss: SecurityAdvisoryEpss? = null
+    /** The EPSS scores as calculated by the Exploit Prediction Scoring System. */
+    val epss: SecurityAdvisoryEpss? = null,
 ) : SdkResource()
 
-/**
- * The severity of the advisory.
- */
-class DependabotAlertSecurityAdvisorySeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The severity of the advisory. */
+class DependabotAlertSecurityAdvisorySeverityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertSecurityAdvisorySeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -435,19 +322,19 @@ class DependabotAlertSecurityAdvisorySeverityEnum private constructor(
         @JvmField val CRITICAL = DependabotAlertSecurityAdvisorySeverityEnum("critical")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertSecurityAdvisorySeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertSecurityAdvisorySeverityEnum(value)
     }
 }
 
-/**
- * The classification of the advisory.
- */
-class DependabotAlertSecurityAdvisoryClassificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The classification of the advisory. */
+class DependabotAlertSecurityAdvisoryClassificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertSecurityAdvisoryClassificationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -456,53 +343,39 @@ class DependabotAlertSecurityAdvisoryClassificationEnum private constructor(
         @JvmField val MALWARE = DependabotAlertSecurityAdvisoryClassificationEnum("malware")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertSecurityAdvisoryClassificationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertSecurityAdvisoryClassificationEnum(value)
     }
 }
 
-/**
- * Details pertaining to the package version that patches this vulnerability.
- */
+/** Details pertaining to the package version that patches this vulnerability. */
 data class DependabotAlertSecurityVulnerabilityFirstPatchedVersion(
-    /**
-     * The package version that patches this vulnerability.
-     */
+    /** The package version that patches this vulnerability. */
     val identifier: String
 ) : SdkResource()
 
-/**
- * Details pertaining to one vulnerable version range for the advisory.
- */
+/** Details pertaining to one vulnerable version range for the advisory. */
 data class DependabotAlertSecurityVulnerability(
-    /**
-     * Details for the vulnerable package.
-     */
+    /** Details for the vulnerable package. */
     @JsonProperty("package") val `package`: DependabotAlertPackage,
-    /**
-     * The severity of the vulnerability.
-     */
+    /** The severity of the vulnerability. */
     val severity: DependabotAlertSecurityVulnerabilitySeverityEnum,
-    /**
-     * Conditions that identify vulnerable versions of this vulnerability's package.
-     */
+    /** Conditions that identify vulnerable versions of this vulnerability's package. */
     @JsonProperty("vulnerable_version_range") val vulnerableVersionRange: String,
-    /**
-     * Details pertaining to the package version that patches this vulnerability.
-     */
+    /** Details pertaining to the package version that patches this vulnerability. */
     @get:JsonInclude
     @JsonProperty("first_patched_version")
-    val firstPatchedVersion: DependabotAlertSecurityVulnerabilityFirstPatchedVersion?
+    val firstPatchedVersion: DependabotAlertSecurityVulnerabilityFirstPatchedVersion?,
 ) : SdkResource()
 
-/**
- * The severity of the vulnerability.
- */
-class DependabotAlertSecurityVulnerabilitySeverityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The severity of the vulnerability. */
+class DependabotAlertSecurityVulnerabilitySeverityEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertSecurityVulnerabilitySeverityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -513,88 +386,83 @@ class DependabotAlertSecurityVulnerabilitySeverityEnum private constructor(
         @JvmField val CRITICAL = DependabotAlertSecurityVulnerabilitySeverityEnum("critical")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertSecurityVulnerabilitySeverityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertSecurityVulnerabilitySeverityEnum(value)
     }
 }
 
-/**
- * Details for the vulnerable dependency.
- */
+/** Details for the vulnerable dependency. */
 data class DependabotAlertWithdrawnWebhookDependency(
-    /**
-     * Details for the vulnerable package.
-     */
+    /** Details for the vulnerable package. */
     @JsonProperty("package") val `package`: DependabotAlertPackage,
-    /**
-     * The full path to the dependency manifest file, relative to the root of the repository.
-     */
+    /** The full path to the dependency manifest file, relative to the root of the repository. */
     @get:JsonInclude @JsonProperty("manifest_path") val manifestPath: String?,
-    /**
-     * The execution scope of the vulnerable dependency.
-     */
+    /** The execution scope of the vulnerable dependency. */
     @get:JsonInclude val scope: DependabotAlertWithdrawnWebhookDependencyScopeEnum?,
     /**
-     * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out support for dependency
-     * relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
+     * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out
+     * support for dependency relationship across ecosystems. This value will be "unknown" for all
+     * dependencies in unsupported ecosystems.
      */
-    val relationship: DependabotAlertWithdrawnWebhookDependencyRelationshipEnum? = null
+    val relationship: DependabotAlertWithdrawnWebhookDependencyRelationshipEnum? = null,
 ) : SdkResource()
 
-/**
- * The execution scope of the vulnerable dependency.
- */
-class DependabotAlertWithdrawnWebhookDependencyScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The execution scope of the vulnerable dependency. */
+class DependabotAlertWithdrawnWebhookDependencyScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertWithdrawnWebhookDependencyScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DEVELOPMENT = DependabotAlertWithdrawnWebhookDependencyScopeEnum("development")
+        @JvmField
+        val DEVELOPMENT = DependabotAlertWithdrawnWebhookDependencyScopeEnum("development")
         @JvmField val RUNTIME = DependabotAlertWithdrawnWebhookDependencyScopeEnum("runtime")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertWithdrawnWebhookDependencyScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DependabotAlertWithdrawnWebhookDependencyScopeEnum(value)
     }
 }
 
 /**
- * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out support for dependency
- * relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
+ * The vulnerable dependency's relationship to your project. > \[!NOTE\] > We are rolling out
+ * support for dependency relationship across ecosystems. This value will be "unknown" for all
+ * dependencies in unsupported ecosystems.
  */
-class DependabotAlertWithdrawnWebhookDependencyRelationshipEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DependabotAlertWithdrawnWebhookDependencyRelationshipEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DependabotAlertWithdrawnWebhookDependencyRelationshipEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val UNKNOWN = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("unknown")
         @JvmField val DIRECT = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("direct")
-        @JvmField val TRANSITIVE = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("transitive")
-        @JvmField val INCONCLUSIVE = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("inconclusive")
+        @JvmField
+        val TRANSITIVE = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("transitive")
+        @JvmField
+        val INCONCLUSIVE = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum("inconclusive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DependabotAlertWithdrawnWebhookDependencyRelationshipEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DependabotAlertWithdrawnWebhookDependencyRelationshipEnum(value)
     }
 }
 
-/**
- * Identifiers of the advisory that produced the withdrawn alert.
- */
+/** Identifiers of the advisory that produced the withdrawn alert. */
 data class DependabotAlertWithdrawnWebhookSecurityAdvisory(
-    /**
-     * The unique GitHub identifier assigned to the advisory.
-     */
+    /** The unique GitHub identifier assigned to the advisory. */
     @JsonProperty("ghsa_id") val ghsaId: String,
-    /**
-     * The CVE identifier assigned to the advisory, if any.
-     */
-    @get:JsonInclude @JsonProperty("cve_id") val cveId: String?
+    /** The CVE identifier assigned to the advisory, if any. */
+    @get:JsonInclude @JsonProperty("cve_id") val cveId: String?,
 ) : SdkResource()

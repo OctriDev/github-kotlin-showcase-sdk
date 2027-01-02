@@ -14,12 +14,10 @@ data class OrgHookConfig(
     val url: String? = null,
     @JsonProperty("insecure_ssl") val insecureSsl: String? = null,
     @JsonProperty("content_type") val contentType: String? = null,
-    val secret: String? = null
+    val secret: String? = null,
 ) : SdkResource()
 
-/**
- * Org Hook
- */
+/** Org Hook */
 data class OrgHook(
     val id: Long,
     val url: String,
@@ -31,58 +29,49 @@ data class OrgHook(
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     val type: String,
-    @JsonProperty("deliveries_url") val deliveriesUrl: String? = null
+    @JsonProperty("deliveries_url") val deliveriesUrl: String? = null,
 ) : SdkResource()
 
 data class OrgMembershipPermissions(
     @JsonProperty("can_create_repository") val canCreateRepository: Boolean
 ) : SdkResource()
 
-/**
- * Org Membership
- */
+/** Org Membership */
 data class OrgMembership(
     val url: String,
     /**
-     * The state of the member in the organization. The `pending` state indicates the user has not yet accepted an
-     * invitation.
+     * The state of the member in the organization. The `pending` state indicates the user has not
+     * yet accepted an invitation.
      */
     val state: OrgMembershipStateEnum,
-    /**
-     * The user's membership type in the organization.
-     */
+    /** The user's membership type in the organization. */
     val role: OrgMembershipRoleEnum,
     @JsonProperty("organization_url") val organizationUrl: String,
-    /**
-     * A GitHub organization.
-     */
+    /** A GitHub organization. */
     val organization: OrganizationSimple,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     @get:JsonInclude val user: NullableSimpleUser?,
-    /**
-     * Whether the user has direct membership in the organization.
-     */
+    /** Whether the user has direct membership in the organization. */
     @JsonProperty("direct_membership") val directMembership: Boolean? = null,
     /**
-     * The slugs of the enterprise teams providing the user with indirect membership in the organization. A limit of 100
-     * enterprise team slugs is returned.
+     * The slugs of the enterprise teams providing the user with indirect membership in the
+     * organization. A limit of 100 enterprise team slugs is returned.
      */
     @JsonProperty("enterprise_teams_providing_indirect_membership")
     val enterpriseTeamsProvidingIndirectMembership: List<String>? = null,
-    val permissions: OrgMembershipPermissions? = null
+    val permissions: OrgMembershipPermissions? = null,
 ) : SdkResource()
 
 /**
- * The state of the member in the organization. The `pending` state indicates the user has not yet accepted an
- * invitation.
+ * The state of the member in the organization. The `pending` state indicates the user has not yet
+ * accepted an invitation.
  */
-class OrgMembershipStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgMembershipStateEnum && value == other.value
+class OrgMembershipStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgMembershipStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,18 +80,18 @@ class OrgMembershipStateEnum private constructor(
         @JvmField val PENDING = OrgMembershipStateEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgMembershipStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgMembershipStateEnum(value)
     }
 }
 
-/**
- * The user's membership type in the organization.
- */
-class OrgMembershipRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrgMembershipRoleEnum && value == other.value
+/** The user's membership type in the organization. */
+class OrgMembershipRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrgMembershipRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,19 +101,16 @@ class OrgMembershipRoleEnum private constructor(
         @JvmField val BILLING_MANAGER = OrgMembershipRoleEnum("billing_manager")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrgMembershipRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrgMembershipRoleEnum(value)
     }
 }
 
-/**
- * List of custom property values for a repository
- */
+/** List of custom property values for a repository */
 data class OrgRepoCustomPropertyValues(
     @JsonProperty("repository_id") val repositoryId: Long,
     @JsonProperty("repository_name") val repositoryName: String,
     @JsonProperty("repository_full_name") val repositoryFullName: String,
-    /**
-     * List of custom property names and associated values
-     */
-    val properties: List<CustomPropertyValue>
+    /** List of custom property names and associated values */
+    val properties: List<CustomPropertyValue>,
 ) : SdkResource()

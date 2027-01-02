@@ -28,14 +28,13 @@ internal object IssuesListAssigneesOperation {
     /**
      * Lists the available assignees for issues in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListAssignees(
         clientConfig: ClientConfig,
@@ -43,19 +42,23 @@ internal object IssuesListAssigneesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return issuesListAssigneesWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return issuesListAssigneesWithRawResponse(clientConfig, owner, repo, perPage, page, options)
+            .data
     }
 
-    /** [issuesListAssignees], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListAssignees], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesListAssigneesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
@@ -63,10 +66,14 @@ internal object IssuesListAssigneesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/assignees",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListAssignees",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -74,14 +81,13 @@ internal object IssuesListAssigneesOperation {
     /**
      * Lists the available assignees for issues in a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListAssigneesPaginated(
         clientConfig: ClientConfig,
@@ -89,7 +95,7 @@ internal object IssuesListAssigneesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(issuesListAssigneesPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -100,50 +106,58 @@ internal object IssuesListAssigneesOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListAssignees(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = issuesListAssignees(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesCheckUserCanBeAssignedOperation {
     /**
-     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the
-     * repository and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
+     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to
+     * identify the repository and `assignee` to identify the user; a 204 response has no body when
+     * assignment is allowed.
      *
-     * Checks if a user has permission to be assigned to an issue in this repository. If the `assignee` can be assigned
-     * to issues in the repository, a `204` header with no content is returned. Otherwise a `404` status code is
-     * returned.
+     * Checks if a user has permission to be assigned to an issue in this repository. If the
+     * `assignee` can be assigned to issues in the repository, a `204` header with no content is
+     * returned. Otherwise a `404` status code is returned.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun issuesCheckUserCanBeAssigned(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return issuesCheckUserCanBeAssignedWithRawResponse(clientConfig, owner, repo, assignee, options).data
+        return issuesCheckUserCanBeAssignedWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                assignee,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesCheckUserCanBeAssigned], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesCheckUserCanBeAssigned], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesCheckUserCanBeAssignedWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -155,7 +169,7 @@ internal object IssuesCheckUserCanBeAssignedOperation {
                 operationId = "issuesCheckUserCanBeAssigned",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -163,19 +177,18 @@ internal object IssuesCheckUserCanBeAssignedOperation {
 
 internal object IssuesListLabelsForRepoOperation {
     /**
-     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-     * paginate the results.
+     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use
+     * `page` and `per_page` to paginate the results.
      *
      * Lists all labels for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListLabelsForRepo(
         clientConfig: ClientConfig,
@@ -183,13 +196,22 @@ internal object IssuesListLabelsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
-        return issuesListLabelsForRepoWithRawResponse(clientConfig, owner, repo, perPage, page, options).data
+        return issuesListLabelsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListLabelsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [issuesListLabelsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListLabelsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -197,7 +219,7 @@ internal object IssuesListLabelsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -205,28 +227,31 @@ internal object IssuesListLabelsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/labels",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListLabelsForRepo",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-     * paginate the results.
+     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use
+     * `page` and `per_page` to paginate the results.
      *
      * Lists all labels for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListLabelsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -234,7 +259,7 @@ internal object IssuesListLabelsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
         sdkItems(issuesListLabelsForRepoPages(clientConfig, owner, repo, perPage, page, options))
 
@@ -245,33 +270,30 @@ internal object IssuesListLabelsForRepoOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Label>, Label>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListLabelsForRepo(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Label>, Label>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = issuesListLabelsForRepo(clientConfig, owner, repo, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesCreateLabelOperation {
     /**
-     * Creates a label for the specified repository with the given name and color. The name and color parameters are
-     * required. The color must be a valid hexadecimal color code.
+     * Creates a label for the specified repository with the given name and color. The name and
+     * color parameters are required. The color must be a valid hexadecimal color code.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param name The name of the label. Emoji can be added to label names, using
-     *   either native emoji or colon-style markup. For example, typing `:strawberry:`
-     *   will render the emoji !:strawberry:. For a full list of available emoji and
-     *   codes, see "Emoji cheat sheet."
-     * @param color The hexadecimal color code for the label, without the leading
-     *   `#`.
-     * @param description A short description of the label. Must be 100 characters or
-     *   fewer.
+     * @param name The name of the label. Emoji can be added to label names, using either native
+     *   emoji or colon-style markup. For example, typing `:strawberry:` will render the emoji
+     *   !:strawberry:. For a full list of available emoji and codes, see "Emoji cheat sheet."
+     * @param color The hexadecimal color code for the label, without the leading `#`.
+     * @param description A short description of the label. Must be 100 characters or fewer.
      */
     suspend fun issuesCreateLabel(
         clientConfig: ClientConfig,
@@ -280,12 +302,24 @@ internal object IssuesCreateLabelOperation {
         name: String,
         color: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label {
-        return issuesCreateLabelWithRawResponse(clientConfig, owner, repo, name, color, description, options).data
+        return issuesCreateLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                color,
+                description,
+                options,
+            )
+            .data
     }
 
-    /** [issuesCreateLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesCreateLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesCreateLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -293,7 +327,7 @@ internal object IssuesCreateLabelOperation {
         name: String,
         color: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> {
         return SdkClient.request<Label>(
             SdkClient.RequestSpec(
@@ -301,14 +335,16 @@ internal object IssuesCreateLabelOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/labels",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "color" to SdkClient.omitIfNull(color),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "color" to SdkClient.omitIfNull(color),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "issuesCreateLabel",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -316,33 +352,35 @@ internal object IssuesCreateLabelOperation {
 
 internal object IssuesGetLabelOperation {
     /**
-     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
-     * specify the label.
+     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the
+     * repository and `name` to specify the label.
      *
      * Gets a label using the given name.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun issuesGetLabel(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label {
         return issuesGetLabelWithRawResponse(clientConfig, owner, repo, name, options).data
     }
 
-    /** [issuesGetLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGetLabel], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun issuesGetLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> {
         return SdkClient.request<Label>(
             SdkClient.RequestSpec(
@@ -353,7 +391,7 @@ internal object IssuesGetLabelOperation {
                 config = clientConfig,
                 operationId = "issuesGetLabel",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -361,26 +399,22 @@ internal object IssuesGetLabelOperation {
 
 internal object IssuesUpdateLabelOperation {
     /**
-     * Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
-     * optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the label.
+     * Updates a label in a repository using its current name. Supply any fields you want to change;
+     * all body fields are optional, and `description` can contain at most 100 characters. Set
+     * `archived` to archive or unarchive the label.
      *
      * Updates a label using the given label name.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param newName The new name of the label. Emoji can be added to label names,
-     *   using either native emoji or colon-style markup. For example, typing
-     *   `:strawberry:` will render the emoji !:strawberry:. For a full list of
-     *   available emoji and codes, see "Emoji cheat sheet."
-     * @param color The hexadecimal color code for the label, without the leading
-     *   `#`.
-     * @param description A short description of the label. Must be 100 characters or
-     *   fewer.
-     * @param archived Whether to archive or unarchive the label. Archived labels
-     *   cannot be added to issues or pull requests. For more information, see
-     *   "Archiving labels."
+     * @param newName The new name of the label. Emoji can be added to label names, using either
+     *   native emoji or colon-style markup. For example, typing `:strawberry:` will render the
+     *   emoji !:strawberry:. For a full list of available emoji and codes, see "Emoji cheat sheet."
+     * @param color The hexadecimal color code for the label, without the leading `#`.
+     * @param description A short description of the label. Must be 100 characters or fewer.
+     * @param archived Whether to archive or unarchive the label. Archived labels cannot be added to
+     *   issues or pull requests. For more information, see "Archiving labels."
      */
     suspend fun issuesUpdateLabel(
         clientConfig: ClientConfig,
@@ -391,22 +425,26 @@ internal object IssuesUpdateLabelOperation {
         color: String? = null,
         description: String? = null,
         archived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label {
         return issuesUpdateLabelWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            newName,
-            color,
-            description,
-            archived,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                name,
+                newName,
+                color,
+                description,
+                archived,
+                options,
+            )
+            .data
     }
 
-    /** [issuesUpdateLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUpdateLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesUpdateLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -416,7 +454,7 @@ internal object IssuesUpdateLabelOperation {
         color: String? = null,
         description: String? = null,
         archived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> {
         return SdkClient.request<Label>(
             SdkClient.RequestSpec(
@@ -425,14 +463,15 @@ internal object IssuesUpdateLabelOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/labels" +
                     "/${SdkClient.encodePathSegment(name, name = "name")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "new_name" to SdkClient.omitIfNull(newName),
-                    "color" to SdkClient.omitIfNull(color),
-                    "description" to SdkClient.omitIfNull(description),
-                    "archived" to SdkClient.omitIfNull(archived)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "new_name" to SdkClient.omitIfNull(newName),
+                        "color" to SdkClient.omitIfNull(color),
+                        "description" to SdkClient.omitIfNull(description),
+                        "archived" to SdkClient.omitIfNull(archived),
+                    ),
                 operationId = "issuesUpdateLabel",
-                options = options
+                options = options,
             )
         )
     }
@@ -440,33 +479,35 @@ internal object IssuesUpdateLabelOperation {
 
 internal object IssuesDeleteLabelOperation {
     /**
-     * Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
-     * the label to remove with `name`.
+     * Deletes a label from a repository using its name. Identify the repository with `owner` and
+     * `repo`, and specify the label to remove with `name`.
      *
      * Deletes a label using the given label name.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      */
     suspend fun issuesDeleteLabel(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return issuesDeleteLabelWithRawResponse(clientConfig, owner, repo, name, options).data
     }
 
-    /** [issuesDeleteLabel], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesDeleteLabel], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesDeleteLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -477,7 +518,7 @@ internal object IssuesDeleteLabelOperation {
                 config = clientConfig,
                 operationId = "issuesDeleteLabel",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -485,22 +526,21 @@ internal object IssuesDeleteLabelOperation {
 
 internal object IssuesListMilestonesOperation {
     /**
-     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-     * and `per_page` to paginate the results.
+     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and
+     * `direction`; use `page` and `per_page` to paginate the results.
      *
      * Lists milestones for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state The state of the milestone. Either `open`, `closed`, or `all`.
      * @param sort What to sort results by. Either `due_on` or `completeness`.
      * @param direction The direction of the sort. Either `asc` or `desc`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListMilestones(
         clientConfig: ClientConfig,
@@ -511,22 +551,26 @@ internal object IssuesListMilestonesOperation {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Milestone> {
         return issuesListMilestonesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            sort,
-            direction,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [issuesListMilestones], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesListMilestones], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesListMilestonesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -536,7 +580,7 @@ internal object IssuesListMilestonesOperation {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Milestone>> {
         return SdkClient.request<List<Milestone>>(
             SdkClient.RequestSpec(
@@ -544,37 +588,37 @@ internal object IssuesListMilestonesOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/milestones",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListMilestones",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-     * and `per_page` to paginate the results.
+     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and
+     * `direction`; use `page` and `per_page` to paginate the results.
      *
      * Lists milestones for a repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param state The state of the milestone. Either `open`, `closed`, or `all`.
      * @param sort What to sort results by. Either `due_on` or `completeness`.
      * @param direction The direction of the sort. Either `asc` or `desc`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListMilestonesPaginated(
         clientConfig: ClientConfig,
@@ -585,9 +629,21 @@ internal object IssuesListMilestonesOperation {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Milestone> =
-        sdkItems(issuesListMilestonesPages(clientConfig, owner, repo, state, sort, direction, perPage, page, options))
+        sdkItems(
+            issuesListMilestonesPages(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListMilestonesPaginated], each with the answer it came in. */
     fun issuesListMilestonesPages(
@@ -599,27 +655,39 @@ internal object IssuesListMilestonesOperation {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Milestone>, Milestone>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListMilestones(clientConfig, owner, repo, state, sort, direction, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Milestone>, Milestone>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListMilestones(
+                    clientConfig,
+                    owner,
+                    repo,
+                    state,
+                    sort,
+                    direction,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object IssuesCreateMilestoneOperation {
     /**
-     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and
-     * `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
+     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`,
+     * `description`, and `due_on` date. A 201 response returns the created milestone with its
+     * generated identifier and milestone details.
      *
      * Creates a milestone.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param title The title of the milestone.
      * @param state The state of the milestone. Either `open` or `closed`.
      * @param description A description of the milestone.
@@ -634,21 +702,25 @@ internal object IssuesCreateMilestoneOperation {
         state: IssuesCreateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone {
         return issuesCreateMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            title,
-            state,
-            description,
-            dueOn,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                title,
+                state,
+                description,
+                dueOn,
+                options,
+            )
+            .data
     }
 
-    /** [issuesCreateMilestone], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesCreateMilestone], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesCreateMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -657,7 +729,7 @@ internal object IssuesCreateMilestoneOperation {
         state: IssuesCreateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> {
         if (dueOn != null) {
             Validation.validateDateTime("due_on", dueOn)
@@ -669,15 +741,17 @@ internal object IssuesCreateMilestoneOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/milestones",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "state" to SdkClient.omitIfNull(state),
-                    "description" to SdkClient.omitIfNull(description),
-                    "due_on" to SdkClient.omitIfNull(dueOn)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "state" to SdkClient.omitIfNull(state),
+                        "description" to SdkClient.omitIfNull(description),
+                        "due_on" to SdkClient.omitIfNull(dueOn),
+                    ),
                 operationId = "issuesCreateMilestone",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -687,10 +761,9 @@ internal object IssuesGetMilestoneOperation {
     /**
      * Gets a milestone using the given milestone number.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param milestoneNumber The number that identifies the milestone.
      */
     suspend fun issuesGetMilestone(
@@ -698,18 +771,28 @@ internal object IssuesGetMilestoneOperation {
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone {
-        return issuesGetMilestoneWithRawResponse(clientConfig, owner, repo, milestoneNumber, options).data
+        return issuesGetMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                options,
+            )
+            .data
     }
 
-    /** [issuesGetMilestone], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesGetMilestone], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun issuesGetMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> {
         return SdkClient.request<Milestone>(
             SdkClient.RequestSpec(
@@ -720,7 +803,7 @@ internal object IssuesGetMilestoneOperation {
                 config = clientConfig,
                 operationId = "issuesGetMilestone",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -728,13 +811,12 @@ internal object IssuesGetMilestoneOperation {
 
 internal object IssuesUpdateMilestoneOperation {
     /**
-     * Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the milestone
-     * properties you want to change; `state` can be `open` or `closed`.
+     * Updates an existing milestone in a repository. Identify it with `milestone_number` and
+     * provide only the milestone properties you want to change; `state` can be `open` or `closed`.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param milestoneNumber The number that identifies the milestone.
      * @param title The title of the milestone.
      * @param state The state of the milestone. Either `open` or `closed`.
@@ -751,22 +833,26 @@ internal object IssuesUpdateMilestoneOperation {
         state: IssuesUpdateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone {
         return issuesUpdateMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            title,
-            state,
-            description,
-            dueOn,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                title,
+                state,
+                description,
+                dueOn,
+                options,
+            )
+            .data
     }
 
-    /** [issuesUpdateMilestone], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesUpdateMilestone], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesUpdateMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -776,7 +862,7 @@ internal object IssuesUpdateMilestoneOperation {
         state: IssuesUpdateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> {
         if (dueOn != null) {
             Validation.validateDateTime("due_on", dueOn)
@@ -789,14 +875,15 @@ internal object IssuesUpdateMilestoneOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/milestones" +
                     "/${SdkClient.encodePathSegment(milestoneNumber, name = "milestone_number")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "state" to SdkClient.omitIfNull(state),
-                    "description" to SdkClient.omitIfNull(description),
-                    "due_on" to SdkClient.omitIfNull(dueOn)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "state" to SdkClient.omitIfNull(state),
+                        "description" to SdkClient.omitIfNull(description),
+                        "due_on" to SdkClient.omitIfNull(dueOn),
+                    ),
                 operationId = "issuesUpdateMilestone",
-                options = options
+                options = options,
             )
         )
     }
@@ -806,10 +893,9 @@ internal object IssuesDeleteMilestoneOperation {
     /**
      * Deletes a milestone using the given milestone number.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param milestoneNumber The number that identifies the milestone.
      */
     suspend fun issuesDeleteMilestone(
@@ -817,18 +903,28 @@ internal object IssuesDeleteMilestoneOperation {
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return issuesDeleteMilestoneWithRawResponse(clientConfig, owner, repo, milestoneNumber, options).data
+        return issuesDeleteMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                options,
+            )
+            .data
     }
 
-    /** [issuesDeleteMilestone], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [issuesDeleteMilestone], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun issuesDeleteMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -840,7 +936,7 @@ internal object IssuesDeleteMilestoneOperation {
                 operationId = "issuesDeleteMilestone",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -850,15 +946,14 @@ internal object IssuesListLabelsForMilestoneOperation {
     /**
      * Lists labels for issues in a milestone.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param milestoneNumber The number that identifies the milestone.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun issuesListLabelsForMilestone(
         clientConfig: ClientConfig,
@@ -867,22 +962,23 @@ internal object IssuesListLabelsForMilestoneOperation {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> {
         return issuesListLabelsForMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [issuesListLabelsForMilestone], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [issuesListLabelsForMilestone], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun issuesListLabelsForMilestoneWithRawResponse(
         clientConfig: ClientConfig,
@@ -891,7 +987,7 @@ internal object IssuesListLabelsForMilestoneOperation {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> {
         return SdkClient.request<List<Label>>(
             SdkClient.RequestSpec(
@@ -901,9 +997,13 @@ internal object IssuesListLabelsForMilestoneOperation {
                     "/${SdkClient.encodePathSegment(milestoneNumber, name = "milestone_number")}" +
                     "/labels",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "issuesListLabelsForMilestone",
-                options = options
+                options = options,
             )
         )
     }
@@ -911,15 +1011,14 @@ internal object IssuesListLabelsForMilestoneOperation {
     /**
      * Lists labels for issues in a milestone.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param milestoneNumber The number that identifies the milestone.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun issuesListLabelsForMilestonePaginated(
         clientConfig: ClientConfig,
@@ -928,9 +1027,19 @@ internal object IssuesListLabelsForMilestoneOperation {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
-        sdkItems(issuesListLabelsForMilestonePages(clientConfig, owner, repo, milestoneNumber, perPage, page, options))
+        sdkItems(
+            issuesListLabelsForMilestonePages(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [issuesListLabelsForMilestonePaginated], each with the answer it came in. */
     fun issuesListLabelsForMilestonePages(
@@ -940,12 +1049,22 @@ internal object IssuesListLabelsForMilestoneOperation {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Label>, Label>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = issuesListLabelsForMilestone(clientConfig, owner, repo, milestoneNumber, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Label>, Label>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                issuesListLabelsForMilestone(
+                    clientConfig,
+                    owner,
+                    repo,
+                    milestoneNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

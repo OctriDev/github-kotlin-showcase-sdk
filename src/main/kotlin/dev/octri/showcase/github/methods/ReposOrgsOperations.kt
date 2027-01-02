@@ -32,13 +32,13 @@ internal object ReposGetOrgRulesetsOperation {
      * Get all the repository rulesets for an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param targets A comma-separated list of rule targets to filter by. If
-     *   provided, only rulesets that apply to the specified targets will be returned.
-     *   For example, `branch,tag,push`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param targets A comma-separated list of rule targets to filter by. If provided, only
+     *   rulesets that apply to the specified targets will be returned. For example,
+     *   `branch,tag,push`.
      */
     suspend fun reposGetOrgRulesets(
         clientConfig: ClientConfig,
@@ -46,33 +46,45 @@ internal object ReposGetOrgRulesetsOperation {
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RepositoryRuleset> {
-        return reposGetOrgRulesetsWithRawResponse(clientConfig, org, perPage, page, targets, options).data
+        return reposGetOrgRulesetsWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                targets,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetOrgRulesets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetOrgRulesets], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetOrgRulesetsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RepositoryRuleset>> {
         return SdkClient.request<List<RepositoryRuleset>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/rulesets",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "targets" to SdkClient.queryValue(targets)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "targets" to SdkClient.queryValue(targets),
+                    ),
                 operationId = "reposGetOrgRulesets",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -81,13 +93,13 @@ internal object ReposGetOrgRulesetsOperation {
      * Get all the repository rulesets for an organization.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param targets A comma-separated list of rule targets to filter by. If
-     *   provided, only rulesets that apply to the specified targets will be returned.
-     *   For example, `branch,tag,push`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param targets A comma-separated list of rule targets to filter by. If provided, only
+     *   rulesets that apply to the specified targets will be returned. For example,
+     *   `branch,tag,push`.
      */
     fun reposGetOrgRulesetsPaginated(
         clientConfig: ClientConfig,
@@ -95,7 +107,7 @@ internal object ReposGetOrgRulesetsOperation {
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RepositoryRuleset> =
         sdkItems(reposGetOrgRulesetsPages(clientConfig, org, perPage, page, targets, options))
 
@@ -106,37 +118,38 @@ internal object ReposGetOrgRulesetsOperation {
         perPage: Long? = null,
         page: Long? = null,
         targets: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetOrgRulesets(clientConfig, org, perPage, count, targets, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RepositoryRuleset>, RepositoryRuleset>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = reposGetOrgRulesets(clientConfig, org, perPage, count, targets, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposCreateOrgRulesetOperation {
     /**
-     * Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
-     * configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them;
-     * this enforcement level is available only with GitHub Enterprise.
+     * Creates a repository ruleset for an organization. Set the required `name` and `enforcement`,
+     * and optionally configure the target, bypass actors, conditions, and rules. Use `evaluate` to
+     * test rules before enforcing them; this enforcement level is available only with GitHub
+     * Enterprise.
      *
      * Create a repository ruleset for an organization.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param name The name of the ruleset.
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
      * @param target The target of the ruleset
      * @param bypassActors The actors that can bypass the rules in this ruleset
-     * @param conditions Conditions for an organization ruleset. The branch and tag
-     *   rulesets conditions object should contain both `repository_name` and
-     *   `ref_name` properties, or both `repository_id` and `ref_name` properties, or
-     *   both `repository_property` and `ref_name` properties. The push rulesets
-     *   conditions object does not require the `ref_name` property. For repository
-     *   policy rulesets, the conditions object should only contain the
+     * @param conditions Conditions for an organization ruleset. The branch and tag rulesets
+     *   conditions object should contain both `repository_name` and `ref_name` properties, or both
+     *   `repository_id` and `ref_name` properties, or both `repository_property` and `ref_name`
+     *   properties. The push rulesets conditions object does not require the `ref_name` property.
+     *   For repository policy rulesets, the conditions object should only contain the
      *   `repository_name`, the `repository_id`, or the…
      * @param rules An array of rules within the ruleset.
      */
@@ -149,22 +162,26 @@ internal object ReposCreateOrgRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return reposCreateOrgRulesetWithRawResponse(
-            clientConfig,
-            org,
-            name,
-            enforcement,
-            target,
-            bypassActors,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                org,
+                name,
+                enforcement,
+                target,
+                bypassActors,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
-    /** [reposCreateOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposCreateOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposCreateOrgRulesetWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -174,28 +191,30 @@ internal object ReposCreateOrgRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/rulesets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "enforcement" to enforcement,
-                    "target" to SdkClient.omitIfNull(target),
-                    "bypass_actors" to SdkClient.omitIfNull(bypassActors),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "enforcement" to enforcement,
+                        "target" to SdkClient.omitIfNull(target),
+                        "bypass_actors" to SdkClient.omitIfNull(bypassActors),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "reposCreateOrgRuleset",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -203,32 +222,33 @@ internal object ReposCreateOrgRulesetOperation {
 
 internal object ReposGetOrgRuleSuitesOperation {
     /**
-     * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-     * repositories in your organization."
+     * Lists suites of rule evaluations at the organization level. For more information, see
+     * "Managing rulesets for repositories in your organization."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally
-     *   prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to
-     *   tags. Omit the prefix to search across all refs. When specified, only rule
-     *   evaluations triggered for this ref will be returned.
-     * @param repositoryName The name of the repository to filter on.
-     * @param timePeriod The time period to filter by. For example, `day` will filter
-     *   for rule suites that occurred in the past 24 hours, and `week` will filter for
-     *   rule suites that occurred in the past 7 days (168 hours).
-     * @param actorName The handle for the GitHub user account to filter on. When
-     *   specified, only rule evaluations triggered by this actor will be returned.
-     * @param ruleSuiteResult The rule suite results to filter on. When specified,
-     *   only suites with this result will be returned.
-     * @param evaluateStatus The evaluate status to filter on. When specified, only
-     *   rule suites resulting from rulesets with the specified evaluate status will be
-     *   returned. - `all` - all rule suites will be returned. - `active` - only rule
-     *   suites resulting from rulesets in active (non-evaluate) mode will be returned.
-     *   - `evaluate` - only rule suites resulting from rulesets in evaluate mode will
+     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally prefix with
+     *   `refs/heads/` to limit to branches or `refs/tags/` to limit to tags. Omit the prefix to
+     *   search across all refs. When specified, only rule evaluations triggered for this ref will
      *   be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param repositoryName The name of the repository to filter on.
+     * @param timePeriod The time period to filter by. For example, `day` will filter for rule
+     *   suites that occurred in the past 24 hours, and `week` will filter for rule suites that
+     *   occurred in the past 7 days (168 hours).
+     * @param actorName The handle for the GitHub user account to filter on. When specified, only
+     *   rule evaluations triggered by this actor will be returned.
+     * @param ruleSuiteResult The rule suite results to filter on. When specified, only suites with
+     *   this result will be returned.
+     * @param evaluateStatus The evaluate status to filter on. When specified, only rule suites
+     *   resulting from rulesets with the specified evaluate status will be returned. - `all` - all
+     *   rule suites will be returned. - `active` - only rule suites resulting from rulesets in
+     *   active (non-evaluate) mode will be returned.
+     *     - `evaluate` - only rule suites resulting from rulesets in evaluate mode will be
+     *       returned.
+     *
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun reposGetOrgRuleSuites(
         clientConfig: ClientConfig,
@@ -241,24 +261,28 @@ internal object ReposGetOrgRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuites {
         return reposGetOrgRuleSuitesWithRawResponse(
-            clientConfig,
-            org,
-            ref,
-            repositoryName,
-            timePeriod,
-            actorName,
-            ruleSuiteResult,
-            evaluateStatus,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                org,
+                ref,
+                repositoryName,
+                timePeriod,
+                actorName,
+                ruleSuiteResult,
+                evaluateStatus,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetOrgRuleSuites], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetOrgRuleSuites], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetOrgRuleSuitesWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -270,57 +294,59 @@ internal object ReposGetOrgRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RuleSuites> {
         return SdkClient.request<RuleSuites>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/rulesets/rule-suites",
                 config = clientConfig,
-                query = mapOf(
-                    "ref" to SdkClient.queryValue(ref),
-                    "repository_name" to SdkClient.queryValue(repositoryName),
-                    "time_period" to SdkClient.queryValue(timePeriod),
-                    "actor_name" to SdkClient.queryValue(actorName),
-                    "rule_suite_result" to SdkClient.queryValue(ruleSuiteResult),
-                    "evaluate_status" to SdkClient.queryValue(evaluateStatus),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "ref" to SdkClient.queryValue(ref),
+                        "repository_name" to SdkClient.queryValue(repositoryName),
+                        "time_period" to SdkClient.queryValue(timePeriod),
+                        "actor_name" to SdkClient.queryValue(actorName),
+                        "rule_suite_result" to SdkClient.queryValue(ruleSuiteResult),
+                        "evaluate_status" to SdkClient.queryValue(evaluateStatus),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "reposGetOrgRuleSuites",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-     * repositories in your organization."
+     * Lists suites of rule evaluations at the organization level. For more information, see
+     * "Managing rulesets for repositories in your organization."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally
-     *   prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to
-     *   tags. Omit the prefix to search across all refs. When specified, only rule
-     *   evaluations triggered for this ref will be returned.
-     * @param repositoryName The name of the repository to filter on.
-     * @param timePeriod The time period to filter by. For example, `day` will filter
-     *   for rule suites that occurred in the past 24 hours, and `week` will filter for
-     *   rule suites that occurred in the past 7 days (168 hours).
-     * @param actorName The handle for the GitHub user account to filter on. When
-     *   specified, only rule evaluations triggered by this actor will be returned.
-     * @param ruleSuiteResult The rule suite results to filter on. When specified,
-     *   only suites with this result will be returned.
-     * @param evaluateStatus The evaluate status to filter on. When specified, only
-     *   rule suites resulting from rulesets with the specified evaluate status will be
-     *   returned. - `all` - all rule suites will be returned. - `active` - only rule
-     *   suites resulting from rulesets in active (non-evaluate) mode will be returned.
-     *   - `evaluate` - only rule suites resulting from rulesets in evaluate mode will
+     * @param ref The name of the ref. Cannot contain wildcard characters. Optionally prefix with
+     *   `refs/heads/` to limit to branches or `refs/tags/` to limit to tags. Omit the prefix to
+     *   search across all refs. When specified, only rule evaluations triggered for this ref will
      *   be returned.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param repositoryName The name of the repository to filter on.
+     * @param timePeriod The time period to filter by. For example, `day` will filter for rule
+     *   suites that occurred in the past 24 hours, and `week` will filter for rule suites that
+     *   occurred in the past 7 days (168 hours).
+     * @param actorName The handle for the GitHub user account to filter on. When specified, only
+     *   rule evaluations triggered by this actor will be returned.
+     * @param ruleSuiteResult The rule suite results to filter on. When specified, only suites with
+     *   this result will be returned.
+     * @param evaluateStatus The evaluate status to filter on. When specified, only rule suites
+     *   resulting from rulesets with the specified evaluate status will be returned. - `all` - all
+     *   rule suites will be returned. - `active` - only rule suites resulting from rulesets in
+     *   active (non-evaluate) mode will be returned.
+     *     - `evaluate` - only rule suites resulting from rulesets in evaluate mode will be
+     *       returned.
+     *
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun reposGetOrgRuleSuitesPaginated(
         clientConfig: ClientConfig,
@@ -333,7 +359,7 @@ internal object ReposGetOrgRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RuleSuitesItem> =
         sdkItems(
             reposGetOrgRuleSuitesPages(
@@ -347,7 +373,7 @@ internal object ReposGetOrgRuleSuitesOperation {
                 evaluateStatus,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
@@ -363,58 +389,69 @@ internal object ReposGetOrgRuleSuitesOperation {
         evaluateStatus: ReposGetOrgRuleSuitesEvaluateStatus? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = reposGetOrgRuleSuites(
-            clientConfig,
-            org,
-            ref,
-            repositoryName,
-            timePeriod,
-            actorName,
-            ruleSuiteResult,
-            evaluateStatus,
-            perPage,
-            count,
-            options
-        )
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<RuleSuites, RuleSuitesItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                reposGetOrgRuleSuites(
+                    clientConfig,
+                    org,
+                    ref,
+                    repositoryName,
+                    timePeriod,
+                    actorName,
+                    ruleSuiteResult,
+                    evaluateStatus,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object ReposGetOrgRuleSuiteOperation {
     /**
-     * Gets information about a suite of rule evaluations from within an organization. For more information, see
-     * "Managing rulesets for repositories in your organization."
+     * Gets information about a suite of rule evaluations from within an organization. For more
+     * information, see "Managing rulesets for repositories in your organization."
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param ruleSuiteId The unique identifier of the rule suite result. To get this
-     *   ID, you can use GET /repos/{owner}/{repo}/rulesets/rule-suites for
-     *   repositories and GET /orgs/{org}/rulesets/rule-suites for organizations.
-     * @param includeMetadata When set to `true`, the response will include
-     *   additional metadata for pull request and required status check rule
-     *   evaluation. Results are capped at 50 entries.
+     * @param ruleSuiteId The unique identifier of the rule suite result. To get this ID, you can
+     *   use GET /repos/{owner}/{repo}/rulesets/rule-suites for repositories and GET
+     *   /orgs/{org}/rulesets/rule-suites for organizations.
+     * @param includeMetadata When set to `true`, the response will include additional metadata for
+     *   pull request and required status check rule evaluation. Results are capped at 50 entries.
      */
     suspend fun reposGetOrgRuleSuite(
         clientConfig: ClientConfig,
         org: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RuleSuite {
-        return reposGetOrgRuleSuiteWithRawResponse(clientConfig, org, ruleSuiteId, includeMetadata, options).data
+        return reposGetOrgRuleSuiteWithRawResponse(
+                clientConfig,
+                org,
+                ruleSuiteId,
+                includeMetadata,
+                options,
+            )
+            .data
     }
 
-    /** [reposGetOrgRuleSuite], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetOrgRuleSuite], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposGetOrgRuleSuiteWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         ruleSuiteId: Long,
         includeMetadata: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RuleSuite> {
         return SdkClient.request<RuleSuite>(
             SdkClient.RequestSpec(
@@ -425,7 +462,7 @@ internal object ReposGetOrgRuleSuiteOperation {
                 query = mapOf("include_metadata" to SdkClient.queryValue(includeMetadata)),
                 operationId = "reposGetOrgRuleSuite",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -433,8 +470,9 @@ internal object ReposGetOrgRuleSuiteOperation {
 
 internal object ReposGetOrgRulesetOperation {
     /**
-     * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
-     * `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
+     * Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive
+     * information, the `bypass_actors` property is only returned if the user making the API request
+     * has write access to the ruleset.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param rulesetId The ID of the ruleset.
@@ -443,17 +481,20 @@ internal object ReposGetOrgRulesetOperation {
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return reposGetOrgRulesetWithRawResponse(clientConfig, org, rulesetId, options).data
     }
 
-    /** [reposGetOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposGetOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun reposGetOrgRulesetWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
@@ -463,7 +504,7 @@ internal object ReposGetOrgRulesetOperation {
                 config = clientConfig,
                 operationId = "reposGetOrgRuleset",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -471,9 +512,10 @@ internal object ReposGetOrgRulesetOperation {
 
 internal object ReposUpdateOrgRulesetOperation {
     /**
-     * Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including `target`
-     * and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and matching
-     * behavior. A 200 response returns the updated ruleset.
+     * Replaces an organization repository ruleset. Supply the ruleset properties you want to
+     * change, including `target` and `enforcement` where applicable; `bypass_actors`, `conditions`,
+     * and `rules` configure access and matching behavior. A 200 response returns the updated
+     * ruleset.
      *
      * Update a ruleset for an organization.
      *
@@ -481,16 +523,15 @@ internal object ReposUpdateOrgRulesetOperation {
      * @param rulesetId The ID of the ruleset.
      * @param name The name of the ruleset.
      * @param target The target of the ruleset
-     * @param enforcement The enforcement level of the ruleset. `evaluate` allows
-     *   admins to test rules before enforcing them. Admins can view insights on the
-     *   Rule Insights page (`evaluate` is only available with GitHub Enterprise).
+     * @param enforcement The enforcement level of the ruleset. `evaluate` allows admins to test
+     *   rules before enforcing them. Admins can view insights on the Rule Insights page (`evaluate`
+     *   is only available with GitHub Enterprise).
      * @param bypassActors The actors that can bypass the rules in this ruleset
-     * @param conditions Conditions for an organization ruleset. The branch and tag
-     *   rulesets conditions object should contain both `repository_name` and
-     *   `ref_name` properties, or both `repository_id` and `ref_name` properties, or
-     *   both `repository_property` and `ref_name` properties. The push rulesets
-     *   conditions object does not require the `ref_name` property. For repository
-     *   policy rulesets, the conditions object should only contain the
+     * @param conditions Conditions for an organization ruleset. The branch and tag rulesets
+     *   conditions object should contain both `repository_name` and `ref_name` properties, or both
+     *   `repository_id` and `ref_name` properties, or both `repository_property` and `ref_name`
+     *   properties. The push rulesets conditions object does not require the `ref_name` property.
+     *   For repository policy rulesets, the conditions object should only contain the
      *   `repository_name`, the `repository_id`, or the…
      * @param rules An array of rules within the ruleset.
      */
@@ -504,23 +545,27 @@ internal object ReposUpdateOrgRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RepositoryRuleset {
         return reposUpdateOrgRulesetWithRawResponse(
-            clientConfig,
-            org,
-            rulesetId,
-            name,
-            target,
-            enforcement,
-            bypassActors,
-            conditions,
-            rules,
-            options
-        ).data
+                clientConfig,
+                org,
+                rulesetId,
+                name,
+                target,
+                enforcement,
+                bypassActors,
+                conditions,
+                rules,
+                options,
+            )
+            .data
     }
 
-    /** [reposUpdateOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposUpdateOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposUpdateOrgRulesetWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -531,7 +576,7 @@ internal object ReposUpdateOrgRulesetOperation {
         bypassActors: List<RepositoryRulesetBypassActor>? = null,
         conditions: OrgRulesetConditions? = null,
         rules: List<OrgRules>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RepositoryRuleset> {
         return SdkClient.request<RepositoryRuleset>(
             SdkClient.RequestSpec(
@@ -539,21 +584,23 @@ internal object ReposUpdateOrgRulesetOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/rulesets" +
                     "/${SdkClient.encodePathSegment(rulesetId, name = "ruleset_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "target" to SdkClient.omitIfNull(target),
-                    "enforcement" to SdkClient.omitIfNull(enforcement),
-                    "bypass_actors" to SdkClient.omitIfNull(bypassActors),
-                    "conditions" to SdkClient.omitIfNull(conditions),
-                    "rules" to SdkClient.omitIfNull(rules)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "target" to SdkClient.omitIfNull(target),
+                        "enforcement" to SdkClient.omitIfNull(enforcement),
+                        "bypass_actors" to SdkClient.omitIfNull(bypassActors),
+                        "conditions" to SdkClient.omitIfNull(conditions),
+                        "rules" to SdkClient.omitIfNull(rules),
+                    ),
                 operationId = "reposUpdateOrgRuleset",
                 options = options,
-                errors = mapOf(
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "500" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -561,8 +608,9 @@ internal object ReposUpdateOrgRulesetOperation {
 
 internal object ReposDeleteOrgRulesetOperation {
     /**
-     * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
-     * organization ruleset to remove. A 204 response confirms deletion and has no response body.
+     * Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to
+     * identify the organization ruleset to remove. A 204 response confirms deletion and has no
+     * response body.
      *
      * Delete a ruleset for an organization.
      *
@@ -573,17 +621,20 @@ internal object ReposDeleteOrgRulesetOperation {
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return reposDeleteOrgRulesetWithRawResponse(clientConfig, org, rulesetId, options).data
     }
 
-    /** [reposDeleteOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposDeleteOrgRuleset], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun reposDeleteOrgRulesetWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         rulesetId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -594,7 +645,7 @@ internal object ReposDeleteOrgRulesetOperation {
                 operationId = "reposDeleteOrgRuleset",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }

@@ -6,95 +6,116 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Provider namespace
- */
-class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Provider namespace */
+class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val GITHUB = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum("github")
+        @JvmField
+        val GITHUB =
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum("github")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemProviderEnum(value)
     }
 }
 
-/**
- * Type of artifact. Available Values: `pull`, `branch`.
- */
-class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of artifact. Available Values: `pull`, `branch`. */
+class AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PULL = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum("pull")
-        @JvmField val BRANCH = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum("branch")
+        @JvmField
+        val PULL = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum("pull")
+        @JvmField
+        val BRANCH =
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum("branch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemTypeEnum(value)
     }
 }
 
-/**
- * Type of the task creator
- */
-class AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of the task creator */
+class AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val USER = AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum("user")
-        @JvmField val ORGANIZATION = AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum("organization")
+        @JvmField
+        val USER = AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum("user")
+        @JvmField
+        val ORGANIZATION =
+            AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum(value)
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksResponseTasksItemCreatorTypeEnum(value)
     }
 }
 
-/**
- * Current state of the task, derived from its most recent session
- */
-class AgentAutomationsListAutomationTasksResponseTasksItemStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current state of the task, derived from its most recent session */
+class AgentAutomationsListAutomationTasksResponseTasksItemStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is AgentAutomationsListAutomationTasksResponseTasksItemStateEnum && value == other.value
+        other is AgentAutomationsListAutomationTasksResponseTasksItemStateEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val QUEUED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("queued")
-        @JvmField val IN_PROGRESS = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("in_progress")
-        @JvmField val COMPLETED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("completed")
-        @JvmField val FAILED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("failed")
+        @JvmField
+        val QUEUED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("queued")
+        @JvmField
+        val IN_PROGRESS =
+            AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("in_progress")
+        @JvmField
+        val COMPLETED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("completed")
+        @JvmField
+        val FAILED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("failed")
         @JvmField val IDLE = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("idle")
         @JvmField
-        val WAITING_FOR_USER = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("waiting_for_user")
-        @JvmField val TIMED_OUT = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("timed_out")
-        @JvmField val CANCELLED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("cancelled")
+        val WAITING_FOR_USER =
+            AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("waiting_for_user")
+        @JvmField
+        val TIMED_OUT = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("timed_out")
+        @JvmField
+        val CANCELLED = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum("cancelled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentAutomationsListAutomationTasksResponseTasksItemStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            AgentAutomationsListAutomationTasksResponseTasksItemStateEnum(value)
     }
 }

@@ -21,14 +21,15 @@ import kotlinx.coroutines.flow.Flow
 
 internal object MigrationsListForOrgOperation {
     /**
-     * Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
-     * (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
+     * Lists the most recent migrations, including both exports (which can be started through the
+     * REST API) and imports (which cannot be started using the REST API). A list of `repositories`
+     * is only returned for export migrations.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param exclude Exclude attributes from the API response to improve performance
      */
     suspend fun migrationsListForOrg(
@@ -37,45 +38,58 @@ internal object MigrationsListForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Migration> {
-        return migrationsListForOrgWithRawResponse(clientConfig, org, perPage, page, exclude, options).data
+        return migrationsListForOrgWithRawResponse(
+                clientConfig,
+                org,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
+            .data
     }
 
-    /** [migrationsListForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [migrationsListForOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun migrationsListForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Migration>> {
         return SdkClient.request<List<Migration>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/migrations",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "exclude" to SdkClient.queryValue(exclude)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "exclude" to SdkClient.queryValue(exclude),
+                    ),
                 operationId = "migrationsListForOrg",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
-     * (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
+     * Lists the most recent migrations, including both exports (which can be started through the
+     * REST API) and imports (which cannot be started using the REST API). A list of `repositories`
+     * is only returned for export migrations.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      * @param exclude Exclude attributes from the API response to improve performance
      */
     fun migrationsListForOrgPaginated(
@@ -84,7 +98,7 @@ internal object MigrationsListForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Migration> =
         sdkItems(migrationsListForOrgPages(clientConfig, org, perPage, page, exclude, options))
 
@@ -95,44 +109,44 @@ internal object MigrationsListForOrgOperation {
         perPage: Long? = null,
         page: Long? = null,
         exclude: List<MigrationsListForOrgExclude>? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Migration>, Migration>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = migrationsListForOrg(clientConfig, org, perPage, count, exclude, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Migration>, Migration>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = migrationsListForOrg(clientConfig, org, perPage, count, exclude, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object MigrationsStartForOrgOperation {
     /**
-     * Starts an organization migration to generate a migration archive. Supply `repositories` to select the
-     * repositories to include; the other boolean options default to false when omitted. Set `org_metadata_only` to true
-     * and provide an empty `repositories` list to include only organization metadata; a 201 response returns the
-     * migration record.
+     * Starts an organization migration to generate a migration archive. Supply `repositories` to
+     * select the repositories to include; the other boolean options default to false when omitted.
+     * Set `org_metadata_only` to true and provide an empty `repositories` list to include only
+     * organization metadata; a 201 response returns the migration record.
      *
      * Initiates the generation of a migration archive.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param repositories A list of arrays indicating which repositories should be
-     *   migrated.
-     * @param lockRepositories Indicates whether repositories should be locked (to
-     *   prevent manipulation) while migrating data.
-     * @param excludeMetadata Indicates whether metadata should be excluded and only
-     *   git source should be included for the migration.
-     * @param excludeGitData Indicates whether the repository git data should be
-     *   excluded from the migration.
-     * @param excludeAttachments Indicates whether attachments should be excluded
-     *   from the migration (to reduce migration archive file size).
-     * @param excludeReleases Indicates whether releases should be excluded from the
-     *   migration (to reduce migration archive file size).
-     * @param excludeOwnerProjects Indicates whether projects owned by the
-     *   organization or users should be excluded. from the migration.
-     * @param orgMetadataOnly Indicates whether this should only include organization
-     *   metadata (repositories array should be empty and will ignore other flags).
-     * @param exclude Exclude related items from being returned in the response in
-     *   order to improve performance of the request.
+     * @param repositories A list of arrays indicating which repositories should be migrated.
+     * @param lockRepositories Indicates whether repositories should be locked (to prevent
+     *   manipulation) while migrating data.
+     * @param excludeMetadata Indicates whether metadata should be excluded and only git source
+     *   should be included for the migration.
+     * @param excludeGitData Indicates whether the repository git data should be excluded from the
+     *   migration.
+     * @param excludeAttachments Indicates whether attachments should be excluded from the migration
+     *   (to reduce migration archive file size).
+     * @param excludeReleases Indicates whether releases should be excluded from the migration (to
+     *   reduce migration archive file size).
+     * @param excludeOwnerProjects Indicates whether projects owned by the organization or users
+     *   should be excluded. from the migration.
+     * @param orgMetadataOnly Indicates whether this should only include organization metadata
+     *   (repositories array should be empty and will ignore other flags).
+     * @param exclude Exclude related items from being returned in the response in order to improve
+     *   performance of the request.
      */
     suspend fun migrationsStartForOrg(
         clientConfig: ClientConfig,
@@ -146,25 +160,29 @@ internal object MigrationsStartForOrgOperation {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForOrgExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration {
         return migrationsStartForOrgWithRawResponse(
-            clientConfig,
-            org,
-            repositories,
-            lockRepositories,
-            excludeMetadata,
-            excludeGitData,
-            excludeAttachments,
-            excludeReleases,
-            excludeOwnerProjects,
-            orgMetadataOnly,
-            exclude,
-            options
-        ).data
+                clientConfig,
+                org,
+                repositories,
+                lockRepositories,
+                excludeMetadata,
+                excludeGitData,
+                excludeAttachments,
+                excludeReleases,
+                excludeOwnerProjects,
+                orgMetadataOnly,
+                exclude,
+                options,
+            )
+            .data
     }
 
-    /** [migrationsStartForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [migrationsStartForOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun migrationsStartForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -177,27 +195,29 @@ internal object MigrationsStartForOrgOperation {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForOrgExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> {
         return SdkClient.request<Migration>(
             SdkClient.RequestSpec(
                 "POST",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/migrations",
                 config = clientConfig,
-                body = SdkClient.bodyMap("repositories" to repositories, "lock_repositories" to
-                        SdkClient.omitIfNull(lockRepositories),
+                body =
+                    SdkClient.bodyMap(
+                        "repositories" to repositories,
+                        "lock_repositories" to SdkClient.omitIfNull(lockRepositories),
                         "exclude_metadata" to SdkClient.omitIfNull(excludeMetadata),
                         "exclude_git_data" to SdkClient.omitIfNull(excludeGitData),
-                        "exclude_attachments" to
-                        SdkClient.omitIfNull(excludeAttachments),
+                        "exclude_attachments" to SdkClient.omitIfNull(excludeAttachments),
                         "exclude_releases" to SdkClient.omitIfNull(excludeReleases),
-                        "exclude_owner_projects" to
-                        SdkClient.omitIfNull(excludeOwnerProjects),
+                        "exclude_owner_projects" to SdkClient.omitIfNull(excludeOwnerProjects),
                         "org_metadata_only" to SdkClient.omitIfNull(orgMetadataOnly),
-                        "exclude" to SdkClient.omitIfNull(exclude)),
+                        "exclude" to SdkClient.omitIfNull(exclude),
+                    ),
                 operationId = "migrationsStartForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -205,9 +225,10 @@ internal object MigrationsStartForOrgOperation {
 
 internal object MigrationsGetStatusForOrgOperation {
     /**
-     * Fetches the status of a migration. The `state` of a migration can be one of the following values: * `pending`,
-     * which means the migration hasn't started yet. * `exporting`, which means the migration is in progress. *
-     * `exported`, which means the migration finished successfully. * `failed`, which means the migration failed.
+     * Fetches the status of a migration. The `state` of a migration can be one of the following
+     * values: * `pending`, which means the migration hasn't started yet. * `exporting`, which means
+     * the migration is in progress. * `exported`, which means the migration finished
+     * successfully. * `failed`, which means the migration failed.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param migrationId The unique identifier of the migration.
@@ -218,20 +239,28 @@ internal object MigrationsGetStatusForOrgOperation {
         org: String,
         migrationId: Long,
         exclude: List<MigrationsGetStatusForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration {
-        return migrationsGetStatusForOrgWithRawResponse(clientConfig, org, migrationId, exclude, options).data
+        return migrationsGetStatusForOrgWithRawResponse(
+                clientConfig,
+                org,
+                migrationId,
+                exclude,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsGetStatusForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [migrationsGetStatusForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun migrationsGetStatusForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         migrationId: Long,
         exclude: List<MigrationsGetStatusForOrgExclude>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> {
         return SdkClient.request<Migration>(
             SdkClient.RequestSpec(
@@ -242,7 +271,7 @@ internal object MigrationsGetStatusForOrgOperation {
                 query = mapOf("exclude" to SdkClient.queryValue(exclude)),
                 operationId = "migrationsGetStatusForOrg",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
@@ -250,102 +279,117 @@ internal object MigrationsGetStatusForOrgOperation {
 
 internal object MigrationsListForAuthenticatedUserOperation {
     /**
-     * Lists migrations started by the authenticated user, including their state and repository details when available.
-     * Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
+     * Lists migrations started by the authenticated user, including their state and repository
+     * details when available. Use `page` and `per_page` to paginate the results; `per_page`
+     * defaults to 30 and is capped at 100.
      *
      * Lists all migrations a user has started.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun migrationsListForAuthenticatedUser(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Migration> {
-        return migrationsListForAuthenticatedUserWithRawResponse(clientConfig, perPage, page, options).data
+        return migrationsListForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsListForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [migrationsListForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun migrationsListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Migration>> {
         return SdkClient.request<List<Migration>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/user/migrations",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "migrationsListForAuthenticatedUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists migrations started by the authenticated user, including their state and repository details when available.
-     * Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
+     * Lists migrations started by the authenticated user, including their state and repository
+     * details when available. Use `page` and `per_page` to paginate the results; `per_page`
+     * defaults to 30 and is capped at 100.
      *
      * Lists all migrations a user has started.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun migrationsListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Migration> =
         sdkItems(migrationsListForAuthenticatedUserPages(clientConfig, perPage, page, options))
 
-    /** The pages of [migrationsListForAuthenticatedUserPaginated], each with the answer it came in. */
+    /**
+     * The pages of [migrationsListForAuthenticatedUserPaginated], each with the answer it came in.
+     */
     fun migrationsListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Migration>, Migration>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = migrationsListForAuthenticatedUser(clientConfig, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Migration>, Migration>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = migrationsListForAuthenticatedUser(clientConfig, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }
 
 internal object MigrationsStartForAuthenticatedUserOperation {
     /**
-     * Starts a migration for the authenticated user using the specified repositories. Set `org_metadata_only` to true
-     * to include only organization metadata; in this mode, `repositories` must be empty and other flags are ignored. A
-     * 201 response returns the created migration record.
+     * Starts a migration for the authenticated user using the specified repositories. Set
+     * `org_metadata_only` to true to include only organization metadata; in this mode,
+     * `repositories` must be empty and other flags are ignored. A 201 response returns the created
+     * migration record.
      *
      * Initiates the generation of a user migration archive.
      *
-     * @param lockRepositories Lock the repositories being migrated at the start of
-     *   the migration
-     * @param excludeMetadata Indicates whether metadata should be excluded and only
-     *   git source should be included for the migration.
-     * @param excludeGitData Indicates whether the repository git data should be
-     *   excluded from the migration.
+     * @param lockRepositories Lock the repositories being migrated at the start of the migration
+     * @param excludeMetadata Indicates whether metadata should be excluded and only git source
+     *   should be included for the migration.
+     * @param excludeGitData Indicates whether the repository git data should be excluded from the
+     *   migration.
      * @param excludeAttachments Do not include attachments in the migration
      * @param excludeReleases Do not include releases in the migration
-     * @param excludeOwnerProjects Indicates whether projects owned by the
-     *   organization or users should be excluded.
-     * @param orgMetadataOnly Indicates whether this should only include organization
-     *   metadata (repositories array should be empty and will ignore other flags).
+     * @param excludeOwnerProjects Indicates whether projects owned by the organization or users
+     *   should be excluded.
+     * @param orgMetadataOnly Indicates whether this should only include organization metadata
+     *   (repositories array should be empty and will ignore other flags).
      * @param exclude Exclude attributes from the API response to improve performance
      */
     suspend fun migrationsStartForAuthenticatedUser(
@@ -359,26 +403,27 @@ internal object MigrationsStartForAuthenticatedUserOperation {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForAuthenticatedUserExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration {
         return migrationsStartForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            repositories,
-            lockRepositories,
-            excludeMetadata,
-            excludeGitData,
-            excludeAttachments,
-            excludeReleases,
-            excludeOwnerProjects,
-            orgMetadataOnly,
-            exclude,
-            options
-        ).data
+                clientConfig,
+                repositories,
+                lockRepositories,
+                excludeMetadata,
+                excludeGitData,
+                excludeAttachments,
+                excludeReleases,
+                excludeOwnerProjects,
+                orgMetadataOnly,
+                exclude,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsStartForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [migrationsStartForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun migrationsStartForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -391,31 +436,33 @@ internal object MigrationsStartForAuthenticatedUserOperation {
         excludeOwnerProjects: Boolean? = null,
         orgMetadataOnly: Boolean? = null,
         exclude: List<MigrationsStartForAuthenticatedUserExcludeItemEnum>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> {
         return SdkClient.request<Migration>(
             SdkClient.RequestSpec(
                 "POST",
                 "/user/migrations",
                 config = clientConfig,
-                body = SdkClient.bodyMap("repositories" to repositories, "lock_repositories" to
-                        SdkClient.omitIfNull(lockRepositories),
+                body =
+                    SdkClient.bodyMap(
+                        "repositories" to repositories,
+                        "lock_repositories" to SdkClient.omitIfNull(lockRepositories),
                         "exclude_metadata" to SdkClient.omitIfNull(excludeMetadata),
                         "exclude_git_data" to SdkClient.omitIfNull(excludeGitData),
-                        "exclude_attachments" to
-                        SdkClient.omitIfNull(excludeAttachments),
+                        "exclude_attachments" to SdkClient.omitIfNull(excludeAttachments),
                         "exclude_releases" to SdkClient.omitIfNull(excludeReleases),
-                        "exclude_owner_projects" to
-                        SdkClient.omitIfNull(excludeOwnerProjects),
+                        "exclude_owner_projects" to SdkClient.omitIfNull(excludeOwnerProjects),
                         "org_metadata_only" to SdkClient.omitIfNull(orgMetadataOnly),
-                        "exclude" to SdkClient.omitIfNull(exclude)),
+                        "exclude" to SdkClient.omitIfNull(exclude),
+                    ),
                 operationId = "migrationsStartForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -423,14 +470,16 @@ internal object MigrationsStartForAuthenticatedUserOperation {
 
 internal object MigrationsGetStatusForAuthenticatedUserOperation {
     /**
-     * Retrieves the status and details of a user migration. Use `migration_id` to identify the migration, and check
-     * `state` to see whether it is pending, exporting, exported, or failed. Once the migration is exported, download
-     * its archive using the user migration archive endpoint.
+     * Retrieves the status and details of a user migration. Use `migration_id` to identify the
+     * migration, and check `state` to see whether it is pending, exporting, exported, or failed.
+     * Once the migration is exported, download its archive using the user migration archive
+     * endpoint.
      *
-     * Fetches a single user migration. The response includes the `state` of the migration, which can be one of the
-     * following values: * `pending` - the migration hasn't started yet. * `exporting` - the migration is in progress. *
-     * `exported` - the migration finished successfully. * `failed` - the migration failed. Once the migration has been
-     * `exported` you can download the migration archive.
+     * Fetches a single user migration. The response includes the `state` of the migration, which
+     * can be one of the following values: * `pending` - the migration hasn't started yet. *
+     * `exporting` - the migration is in progress. * `exported` - the migration finished
+     * successfully. * `failed` - the migration failed. Once the migration has been `exported` you
+     * can download the migration archive.
      *
      * @param migrationId The unique identifier of the migration.
      */
@@ -438,20 +487,26 @@ internal object MigrationsGetStatusForAuthenticatedUserOperation {
         clientConfig: ClientConfig,
         migrationId: Long,
         exclude: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Migration {
-        return migrationsGetStatusForAuthenticatedUserWithRawResponse(clientConfig, migrationId, exclude, options).data
+        return migrationsGetStatusForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                migrationId,
+                exclude,
+                options,
+            )
+            .data
     }
 
     /**
-     * [migrationsGetStatusForAuthenticatedUser], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [migrationsGetStatusForAuthenticatedUser], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun migrationsGetStatusForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
         migrationId: Long,
         exclude: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Migration> {
         return SdkClient.request<Migration>(
             SdkClient.RequestSpec(
@@ -462,11 +517,12 @@ internal object MigrationsGetStatusForAuthenticatedUserOperation {
                 query = mapOf("exclude" to SdkClient.queryValue(exclude)),
                 operationId = "migrationsGetStatusForAuthenticatedUser",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

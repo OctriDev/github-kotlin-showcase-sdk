@@ -16,17 +16,16 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActivityMethodsActivityListPublicEventsForRepoNetworkOperation {
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun activityListPublicEventsForRepoNetwork(
         clientConfig: ClientConfig,
@@ -34,21 +33,22 @@ internal object ActivityMethodsActivityListPublicEventsForRepoNetworkOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Event> {
         return activityListPublicEventsForRepoNetworkWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [activityListPublicEventsForRepoNetwork], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [activityListPublicEventsForRepoNetwork], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun activityListPublicEventsForRepoNetworkWithRawResponse(
         clientConfig: ClientConfig,
@@ -56,7 +56,7 @@ internal object ActivityMethodsActivityListPublicEventsForRepoNetworkOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Event>> {
         return SdkClient.request<List<Event>>(
             SdkClient.RequestSpec(
@@ -64,30 +64,34 @@ internal object ActivityMethodsActivityListPublicEventsForRepoNetworkOperation {
                 "/networks/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/events",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "activityListPublicEventsForRepoNetwork",
                 options = options,
-                errors = mapOf(
-                    "301" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "301" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
-     * be anywhere from 30s to 6h.
+     * > \[!NOTE\] > This API is not built to serve real-time use cases. Depending on the time of
+     * > day, event latency can be anywhere from 30s to 6h.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun activityListPublicEventsForRepoNetworkPaginated(
         clientConfig: ClientConfig,
@@ -95,23 +99,44 @@ internal object ActivityMethodsActivityListPublicEventsForRepoNetworkOperation {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Event> =
-        sdkItems(activityListPublicEventsForRepoNetworkPages(clientConfig, owner, repo, perPage, page, options))
+        sdkItems(
+            activityListPublicEventsForRepoNetworkPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [activityListPublicEventsForRepoNetworkPaginated], each with the answer it came in. */
+    /**
+     * The pages of [activityListPublicEventsForRepoNetworkPaginated], each with the answer it came
+     * in.
+     */
     fun activityListPublicEventsForRepoNetworkPages(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Event>, Event>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = activityListPublicEventsForRepoNetwork(clientConfig, owner, repo, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Event>, Event>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found =
+                activityListPublicEventsForRepoNetwork(
+                    clientConfig,
+                    owner,
+                    repo,
+                    perPage,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

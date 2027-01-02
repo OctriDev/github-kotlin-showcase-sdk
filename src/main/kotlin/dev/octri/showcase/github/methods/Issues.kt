@@ -89,37 +89,32 @@ import kotlinx.coroutines.flow.Flow
 
 object Issues {
     data class IssuesCreateIssueFieldValuesItem(
-        /**
-         * The ID of the issue field to set
-         */
+        /** The ID of the issue field to set */
         @JsonProperty("field_id") val fieldId: Long,
         /**
-         * The value to set for the field. For multi-select fields, provide an array of option names.
+         * The value to set for the field. For multi-select fields, provide an array of option
+         * names.
          */
-        val value: IssuesCreateBodyIssueFieldValuesItemValue
+        val value: IssuesCreateBodyIssueFieldValuesItemValue,
     ) : SdkResource()
 
     data class IssuesUpdateIssueFieldValuesItem(
-        /**
-         * The ID of the issue field to set
-         */
+        /** The ID of the issue field to set */
         @JsonProperty("field_id") val fieldId: Long,
         /**
-         * The value to set for the field. For multi-select fields, provide an array of option names.
+         * The value to set for the field. For multi-select fields, provide an array of option
+         * names.
          */
         val value: IssuesUpdateBodyIssueFieldValuesItemValue,
-        /**
-         * Optional reasoning for setting this field value.
-         */
+        /** Optional reasoning for setting this field value. */
         val rationale: String? = null,
         /**
-         * If `true`, the change is stored as a pending suggestion for human review rather than applied directly.
+         * If `true`, the change is stored as a pending suggestion for human review rather than
+         * applied directly.
          */
         val suggest: Boolean? = null,
-        /**
-         * The confidence level for this field value choice.
-         */
-        val confidence: IssuesUpdateIssueFieldValuesItemConfidenceEnum? = null
+        /** The confidence level for this field value choice. */
+        val confidence: IssuesUpdateIssueFieldValuesItemConfidenceEnum? = null,
     ) : SdkResource()
 
     data class IssuePullRequest(
@@ -127,7 +122,7 @@ object Issues {
         @get:JsonInclude @JsonProperty("html_url") val htmlUrl: String?,
         @get:JsonInclude @JsonProperty("patch_url") val patchUrl: String?,
         @get:JsonInclude val url: String?,
-        @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null
+        @JsonProperty("merged_at") val mergedAt: OffsetDateTime? = null,
     ) : SdkResource()
 
     data class IssuesUpdateResponseSuggestionsTypeItem(
@@ -137,7 +132,7 @@ object Issues {
         val confidence: IssuesUpdateResponseSuggestionsTypeItemConfidenceEnum? = null,
         val ignored: Boolean? = null,
         @JsonProperty("ignored_reason")
-        val ignoredReason: IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum? = null
+        val ignoredReason: IssuesUpdateResponseSuggestionsTypeItemIgnoredReasonEnum? = null,
     ) : SdkResource()
 
     data class IssuesUpdateResponseSuggestionsIssueFieldValuesItem(
@@ -148,7 +143,8 @@ object Issues {
         val confidence: IssuesUpdateResponseSuggestionsIssueFieldValuesItemConfidenceEnum? = null,
         val ignored: Boolean? = null,
         @JsonProperty("ignored_reason")
-        val ignoredReason: IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum? = null
+        val ignoredReason: IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReasonEnum? =
+            null,
     ) : SdkResource()
 
     data class IssuesUpdateResponseSuggestionsLabelsItem(
@@ -158,7 +154,7 @@ object Issues {
         val confidence: IssuesUpdateResponseSuggestionsLabelsItemConfidenceEnum? = null,
         val ignored: Boolean? = null,
         @JsonProperty("ignored_reason")
-        val ignoredReason: IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum? = null
+        val ignoredReason: IssuesUpdateResponseSuggestionsLabelsItemIgnoredReasonEnum? = null,
     ) : SdkResource()
 
     data class IssuesUpdateResponseSuggestionsAssigneesItem(
@@ -168,7 +164,7 @@ object Issues {
         val confidence: IssuesUpdateResponseSuggestionsAssigneesItemConfidenceEnum? = null,
         val ignored: Boolean? = null,
         @JsonProperty("ignored_reason")
-        val ignoredReason: IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum? = null
+        val ignoredReason: IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReasonEnum? = null,
     ) : SdkResource()
 
     data class IssuesUpdateResponseSuggestionsStateItem(
@@ -180,13 +176,14 @@ object Issues {
         val confidence: IssuesUpdateResponseSuggestionsStateItemConfidenceEnum? = null,
         val ignored: Boolean? = null,
         @JsonProperty("ignored_reason")
-        val ignoredReason: IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum? = null
+        val ignoredReason: IssuesUpdateResponseSuggestionsStateItemIgnoredReasonEnum? = null,
     ) : SdkResource()
 
     /**
-     * Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`, `assignees`, `state`) the
-     * request touched. Omitted for fields not in the request or with no pending or ignored suggestions. Items tagged
-     * `ignored` are echoes of the current request's inputs that were not persisted as pending suggestions.
+     * Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`,
+     * `assignees`, `state`) the request touched. Omitted for fields not in the request or with no
+     * pending or ignored suggestions. Items tagged `ignored` are echoes of the current request's
+     * inputs that were not persisted as pending suggestions.
      */
     data class IssuesUpdateResponseSuggestions(
         val type: List<IssuesUpdateResponseSuggestionsTypeItem>? = null,
@@ -194,146 +191,121 @@ object Issues {
         val issueFieldValues: List<IssuesUpdateResponseSuggestionsIssueFieldValuesItem>? = null,
         val labels: List<IssuesUpdateResponseSuggestionsLabelsItem>? = null,
         val assignees: List<IssuesUpdateResponseSuggestionsAssigneesItem>? = null,
-        val state: List<IssuesUpdateResponseSuggestionsStateItem>? = null
+        val state: List<IssuesUpdateResponseSuggestionsStateItem>? = null,
     ) : SdkResource()
 
     class IssuesUpdateResponse(
         val id: Long,
         @JsonProperty("node_id") val nodeId: String,
-        /**
-         * URL for the issue
-         */
+        /** URL for the issue */
         val url: String,
         @JsonProperty("repository_url") val repositoryUrl: String,
         @JsonProperty("labels_url") val labelsUrl: String,
         @JsonProperty("comments_url") val commentsUrl: String,
         @JsonProperty("events_url") val eventsUrl: String,
         @JsonProperty("html_url") val htmlUrl: String,
-        /**
-         * Number uniquely identifying the issue within its repository
-         */
+        /** Number uniquely identifying the issue within its repository */
         val number: Long,
-        /**
-         * State of the issue; either 'open' or 'closed'
-         */
+        /** State of the issue; either 'open' or 'closed' */
         val state: String,
-        /**
-         * Title of the issue
-         */
+        /** Title of the issue */
         val title: String,
-        /**
-         * A GitHub user.
-         */
+        /** A GitHub user. */
         @get:JsonInclude val user: NullableSimpleUser?,
         /**
-         * Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue;
-         * send an empty array to clear all labels from the issue; note that the labels are silently dropped for users
-         * without push access to the repository
+         * Labels to associate with this issue; pass one or more label names to replace the set of
+         * labels on this issue; send an empty array to clear all labels from the issue; note that
+         * the labels are silently dropped for users without push access to the repository
          */
         val labels: List<IssueLabelsItem>,
-        /**
-         * A GitHub user.
-         */
+        /** A GitHub user. */
         @get:JsonInclude val assignee: NullableSimpleUser?,
-        /**
-         * A collection of related issues and pull requests.
-         */
+        /** A collection of related issues and pull requests. */
         @get:JsonInclude val milestone: NullableMilestone?,
         val locked: Boolean,
         val comments: Long,
         @get:JsonInclude @JsonProperty("closed_at") val closedAt: OffsetDateTime?,
         @JsonProperty("created_at") val createdAt: OffsetDateTime,
         @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-        /**
-         * The reason for the current state
-         */
+        /** The reason for the current state */
         @JsonProperty("state_reason") val stateReason: IssueStateReasonEnum? = null,
-        /**
-         * Contents of the issue
-         */
+        /** Contents of the issue */
         val body: String? = null,
         val assignees: List<SimpleUser>? = null,
         @JsonProperty("active_lock_reason") val activeLockReason: String? = null,
         @JsonProperty("pull_request") val pullRequest: IssuePullRequest? = null,
         val draft: Boolean? = null,
-        /**
-         * A GitHub user.
-         */
+        /** A GitHub user. */
         @JsonProperty("closed_by") val closedBy: NullableSimpleUser? = null,
         @JsonProperty("body_html") val bodyHtml: String? = null,
         @JsonProperty("body_text") val bodyText: String? = null,
         @JsonProperty("timeline_url") val timelineUrl: String? = null,
         /**
-         * The type assigned to the issue. This is only present for issues in repositories where issue types are
-         * supported.
+         * The type assigned to the issue. This is only present for issues in repositories where
+         * issue types are supported.
          */
         val type: IssueType? = null,
-        /**
-         * A repository on GitHub.
-         */
+        /** A repository on GitHub. */
         val repository: Repository? = null,
         /**
-         * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
-         * and granted access to specific repositories. They come with granular permissions and built-in webhooks.
-         * GitHub apps are first class actors within GitHub.
+         * GitHub apps are a new way to extend GitHub. They can be installed directly on
+         * organizations and user accounts and granted access to specific repositories. They come
+         * with granular permissions and built-in webhooks. GitHub apps are first class actors
+         * within GitHub.
          */
-        @JsonProperty("performed_via_github_app") val performedViaGithubApp: NullableIntegration? = null,
-        /**
-         * How the author is associated with the repository.
-         */
+        @JsonProperty("performed_via_github_app")
+        val performedViaGithubApp: NullableIntegration? = null,
+        /** How the author is associated with the repository. */
         @JsonProperty("author_association") val authorAssociation: AuthorAssociation? = null,
         val reactions: ReactionRollup? = null,
         @JsonProperty("sub_issues_summary") val subIssuesSummary: SubIssuesSummary? = null,
-        /**
-         * URL to get the parent issue of this issue, if it is a sub-issue
-         */
+        /** URL to get the parent issue of this issue, if it is a sub-issue */
         @JsonProperty("parent_issue_url") val parentIssueUrl: String? = null,
-        /**
-         * Comments provide a way for people to collaborate on an issue.
-         */
+        /** Comments provide a way for people to collaborate on an issue. */
         @JsonProperty("pinned_comment") val pinnedComment: NullableIssueComment? = null,
-        @JsonProperty("issue_dependencies_summary") val issueDependenciesSummary: IssueDependenciesSummary? = null,
+        @JsonProperty("issue_dependencies_summary")
+        val issueDependenciesSummary: IssueDependenciesSummary? = null,
         @JsonProperty("issue_field_values") val issueFieldValues: List<IssueFieldValue>? = null,
         /**
-         * Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`, `assignees`, `state`)
-         * the request touched. Omitted for fields not in the request or with no pending or ignored suggestions. Items
-         * tagged `ignored` are echoes of the current request's inputs that were not persisted as pending suggestions.
+         * Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`,
+         * `assignees`, `state`) the request touched. Omitted for fields not in the request or with
+         * no pending or ignored suggestions. Items tagged `ignored` are echoes of the current
+         * request's inputs that were not persisted as pending suggestions.
          */
-        val suggestions: IssuesUpdateResponseSuggestions? = null
+        val suggestions: IssuesUpdateResponseSuggestions? = null,
     ) : SdkResource()
 
     data class IssuesAddIssueFieldValuesIssueFieldValuesItem(
-        /**
-         * The ID of the issue field to set
-         */
+        /** The ID of the issue field to set */
         @JsonProperty("field_id") val fieldId: Long,
         /**
-         * The value to set for the field. The type depends on the field's data type: - For text fields: provide a
-         * string value - For single_select fields: provide the option name as a string (must match an existing option) -
-         * For number fields: provide a numeric value - For multi_select fields: provide an array of option names (must
-         * match existing options) - For date fields: provide an ISO 8601 date string
+         * The value to set for the field. The type depends on the field's data type: - For text
+         * fields: provide a string value - For single_select fields: provide the option name as a
+         * string (must match an existing option) - For number fields: provide a numeric value - For
+         * multi_select fields: provide an array of option names (must match existing options) - For
+         * date fields: provide an ISO 8601 date string
          */
-        val value: IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue
+        val value: IssuesAddIssueFieldValuesBodyIssueFieldValuesItemValue,
     ) : SdkResource()
 
     data class IssuesSetIssueFieldValuesIssueFieldValuesItem(
-        /**
-         * The ID of the issue field to set
-         */
+        /** The ID of the issue field to set */
         @JsonProperty("field_id") val fieldId: Long,
         /**
-         * The value to set for the field. The type depends on the field's data type: - For text fields: provide a
-         * string value - For single_select fields: provide the option name as a string (must match an existing option) -
-         * For number fields: provide a numeric value - For date fields: provide an ISO 8601 date string
+         * The value to set for the field. The type depends on the field's data type: - For text
+         * fields: provide a string value - For single_select fields: provide the option name as a
+         * string (must match an existing option) - For number fields: provide a numeric value - For
+         * date fields: provide an ISO 8601 date string
          */
-        val value: IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue
+        val value: IssuesSetIssueFieldValuesBodyIssueFieldValuesItemValue,
     ) : SdkResource()
 
     /**
-     * Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-     * and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-     * `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-     * and use the pull requests endpoint to retrieve a pull request ID.
+     * Lists issues assigned to the authenticated user across repositories the user can access,
+     * including owned, member, and organization repositories. Use `filter`, `state`, and `labels`
+     * to narrow the results, and use `page` and `per_page` to paginate the results. Responses can
+     * include pull requests; identify them by the `pull_request` key, and use the pull requests
+     * endpoint to retrieve a pull request ID.
      */
     suspend fun issuesList(
         clientConfig: ClientConfig,
@@ -349,7 +321,7 @@ object Issues {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
         dev.octri.showcase.github.methods.IssuesListOperation.issuesList(
             clientConfig,
@@ -369,10 +341,11 @@ object Issues {
         )
 
     /**
-     * Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-     * and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-     * `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-     * and use the pull requests endpoint to retrieve a pull request ID.
+     * Lists issues assigned to the authenticated user across repositories the user can access,
+     * including owned, member, and organization repositories. Use `filter`, `state`, and `labels`
+     * to narrow the results, and use `page` and `per_page` to paginate the results. Responses can
+     * include pull requests; identify them by the `pull_request` key, and use the pull requests
+     * endpoint to retrieve a pull request ID.
      */
     suspend fun issuesListWithRawResponse(
         clientConfig: ClientConfig,
@@ -388,7 +361,7 @@ object Issues {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
         dev.octri.showcase.github.methods.IssuesListOperation.issuesListWithRawResponse(
             clientConfig,
@@ -408,10 +381,11 @@ object Issues {
         )
 
     /**
-     * Iterates through all pages: Lists issues assigned to the authenticated user across repositories the user can
-     * access, including owned, member, and organization repositories. Use `filter`, `state`, and `labels` to narrow the
-     * results, and use `page` and `per_page` to paginate the results. Responses can include pull requests; identify
-     * them by the `pull_request` key, and use the pull requests endpoint to retrieve a pull request ID.
+     * Iterates through all pages: Lists issues assigned to the authenticated user across
+     * repositories the user can access, including owned, member, and organization repositories. Use
+     * `filter`, `state`, and `labels` to narrow the results, and use `page` and `per_page` to
+     * paginate the results. Responses can include pull requests; identify them by the
+     * `pull_request` key, and use the pull requests endpoint to retrieve a pull request ID.
      */
     fun issuesListPaginated(
         clientConfig: ClientConfig,
@@ -427,7 +401,7 @@ object Issues {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         dev.octri.showcase.github.methods.IssuesListOperation.issuesListPaginated(
             clientConfig,
@@ -447,10 +421,11 @@ object Issues {
         )
 
     /**
-     * Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-     * and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-     * `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-     * and use the pull requests endpoint to retrieve a pull request ID.
+     * Lists issues assigned to the authenticated user across repositories the user can access,
+     * including owned, member, and organization repositories. Use `filter`, `state`, and `labels`
+     * to narrow the results, and use `page` and `per_page` to paginate the results. Responses can
+     * include pull requests; identify them by the `pull_request` key, and use the pull requests
+     * endpoint to retrieve a pull request ID.
      */
     fun issuesListPages(
         clientConfig: ClientConfig,
@@ -466,7 +441,7 @@ object Issues {
         pulls: Boolean? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
         dev.octri.showcase.github.methods.IssuesListOperation.issuesListPages(
             clientConfig,
@@ -487,22 +462,22 @@ object Issues {
 
     /**
      * List issues in an organization assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForOrg(
         clientConfig: ClientConfig,
@@ -516,7 +491,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
         dev.octri.showcase.github.methods.IssuesListForOrgOperation.issuesListForOrg(
             clientConfig,
@@ -535,22 +510,22 @@ object Issues {
 
     /**
      * List issues in an organization assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -564,7 +539,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
         dev.octri.showcase.github.methods.IssuesListForOrgOperation.issuesListForOrgWithRawResponse(
             clientConfig,
@@ -582,23 +557,24 @@ object Issues {
         )
 
     /**
-     * Iterates through all pages: List issues in an organization assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * Iterates through all pages: List issues in an organization assigned to the authenticated
+     * user.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForOrgPaginated(
         clientConfig: ClientConfig,
@@ -612,7 +588,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         dev.octri.showcase.github.methods.IssuesListForOrgOperation.issuesListForOrgPaginated(
             clientConfig,
@@ -631,22 +607,22 @@ object Issues {
 
     /**
      * List issues in an organization assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForOrgPages(
         clientConfig: ClientConfig,
@@ -660,7 +636,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
         dev.octri.showcase.github.methods.IssuesListForOrgOperation.issuesListForOrgPages(
             clientConfig,
@@ -678,9 +654,9 @@ object Issues {
         )
 
     /**
-     * Lists the [available
-     * assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/) for issues
-     * in a repository.
+     * Lists the
+     * [available assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/)
+     * for issues in a repository.
      */
     suspend fun issuesListAssignees(
         clientConfig: ClientConfig,
@@ -688,7 +664,7 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> =
         dev.octri.showcase.github.methods.IssuesListAssigneesOperation.issuesListAssignees(
             clientConfig,
@@ -700,9 +676,9 @@ object Issues {
         )
 
     /**
-     * Lists the [available
-     * assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/) for issues
-     * in a repository.
+     * Lists the
+     * [available assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/)
+     * for issues in a repository.
      */
     suspend fun issuesListAssigneesWithRawResponse(
         clientConfig: ClientConfig,
@@ -710,21 +686,22 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> =
-        dev.octri.showcase.github.methods.IssuesListAssigneesOperation.issuesListAssigneesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListAssigneesOperation
+            .issuesListAssigneesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the [available
-     * assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/) for issues
-     * in a repository.
+     * Iterates through all pages: Lists the
+     * [available assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/)
+     * for issues in a repository.
      */
     fun issuesListAssigneesPaginated(
         clientConfig: ClientConfig,
@@ -732,7 +709,7 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         dev.octri.showcase.github.methods.IssuesListAssigneesOperation.issuesListAssigneesPaginated(
             clientConfig,
@@ -744,9 +721,9 @@ object Issues {
         )
 
     /**
-     * Lists the [available
-     * assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/) for issues
-     * in a repository.
+     * Lists the
+     * [available assignees](https://docs.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/)
+     * for issues in a repository.
      */
     fun issuesListAssigneesPages(
         clientConfig: ClientConfig,
@@ -754,7 +731,7 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
         dev.octri.showcase.github.methods.IssuesListAssigneesOperation.issuesListAssigneesPages(
             clientConfig,
@@ -766,61 +743,65 @@ object Issues {
         )
 
     /**
-     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the
-     * repository and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
+     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to
+     * identify the repository and `assignee` to identify the user; a 204 response has no body when
+     * assignment is allowed.
      */
     suspend fun issuesCheckUserCanBeAssigned(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedOperation.issuesCheckUserCanBeAssigned(
-            clientConfig,
-            owner,
-            repo,
-            assignee,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedOperation
+            .issuesCheckUserCanBeAssigned(
+                clientConfig,
+                owner,
+                repo,
+                assignee,
+                options,
+            )
 
     /**
-     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the
-     * repository and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
+     * Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to
+     * identify the repository and `assignee` to identify the user; a 204 response has no body when
+     * assignment is allowed.
      */
     suspend fun issuesCheckUserCanBeAssignedWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedOperation.issuesCheckUserCanBeAssignedWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            assignee,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedOperation
+            .issuesCheckUserCanBeAssignedWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                assignee,
+                options,
+            )
 
     /**
      * List issues in a repository. Only open issues will be listed.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForRepo(
         clientConfig: ClientConfig,
@@ -839,7 +820,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
         dev.octri.showcase.github.methods.IssuesListForRepoOperation.issuesListForRepo(
             clientConfig,
@@ -863,22 +844,22 @@ object Issues {
 
     /**
      * List issues in a repository. Only open issues will be listed.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -897,46 +878,47 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListForRepoOperation.issuesListForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestone,
-            state,
-            assignee,
-            type,
-            creator,
-            mentioned,
-            issueFieldValues,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListForRepoOperation
+            .issuesListForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestone,
+                state,
+                assignee,
+                type,
+                creator,
+                mentioned,
+                issueFieldValues,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * Iterates through all pages: List issues in a repository. Only open issues will be listed.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForRepoPaginated(
         clientConfig: ClientConfig,
@@ -955,7 +937,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         dev.octri.showcase.github.methods.IssuesListForRepoOperation.issuesListForRepoPaginated(
             clientConfig,
@@ -979,22 +961,22 @@ object Issues {
 
     /**
      * List issues in a repository. Only open issues will be listed.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForRepoPages(
         clientConfig: ClientConfig,
@@ -1013,7 +995,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
         dev.octri.showcase.github.methods.IssuesListForRepoOperation.issuesListForRepoPages(
             clientConfig,
@@ -1036,9 +1018,10 @@ object Issues {
         )
 
     /**
-     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
-     * issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content
-     * too quickly may result in secondary rate limiting.
+     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels,
+     * assignees, milestone, issue type, parent issue, or issue field values. Creating an issue
+     * triggers notifications, and creating content too quickly may result in secondary rate
+     * limiting.
      */
     suspend fun issuesCreate(
         clientConfig: ClientConfig,
@@ -1053,7 +1036,7 @@ object Issues {
         issueFieldValues: List<IssuesCreateIssueFieldValuesItem>? = null,
         type: String? = null,
         parentIssueId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesCreateOperation.issuesCreate(
             clientConfig,
@@ -1072,9 +1055,10 @@ object Issues {
         )
 
     /**
-     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
-     * issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content
-     * too quickly may result in secondary rate limiting.
+     * Creates an issue in a repository. Provide a `title`; you can also include a body, labels,
+     * assignees, milestone, issue type, parent issue, or issue field values. Creating an issue
+     * triggers notifications, and creating content too quickly may result in secondary rate
+     * limiting.
      */
     suspend fun issuesCreateWithRawResponse(
         clientConfig: ClientConfig,
@@ -1089,7 +1073,7 @@ object Issues {
         issueFieldValues: List<IssuesCreateIssueFieldValuesItem>? = null,
         type: String? = null,
         parentIssueId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
         dev.octri.showcase.github.methods.IssuesCreateOperation.issuesCreateWithRawResponse(
             clientConfig,
@@ -1108,19 +1092,19 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-     * issue, but not every issue is a pull request.
-     * By default, issue comments are ordered by ascending ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to list comments on issues and pull requests for a repository. Every
+     * pull request is an issue, but not every issue is a pull request. By default, issue comments
+     * are ordered by ascending ID. This endpoint supports the following custom media types. For
+     * more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListCommentsForRepo(
         clientConfig: ClientConfig,
@@ -1131,34 +1115,35 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueComment> =
-        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation.issuesListCommentsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation
+            .issuesListCommentsForRepo(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-     * issue, but not every issue is a pull request.
-     * By default, issue comments are ordered by ascending ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to list comments on issues and pull requests for a repository. Every
+     * pull request is an issue, but not every issue is a pull request. By default, issue comments
+     * are ordered by ascending ID. This endpoint supports the following custom media types. For
+     * more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListCommentsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -1169,34 +1154,35 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueComment>> =
-        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation.issuesListCommentsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation
+            .issuesListCommentsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: You can use the REST API to list comments on issues and pull requests for a
-     * repository. Every pull request is an issue, but not every issue is a pull request.
-     * By default, issue comments are ordered by ascending ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * Iterates through all pages: You can use the REST API to list comments on issues and pull
+     * requests for a repository. Every pull request is an issue, but not every issue is a pull
+     * request. By default, issue comments are ordered by ascending ID. This endpoint supports the
+     * following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListCommentsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -1207,34 +1193,35 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueComment> =
-        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation.issuesListCommentsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation
+            .issuesListCommentsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-     * issue, but not every issue is a pull request.
-     * By default, issue comments are ordered by ascending ID.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to list comments on issues and pull requests for a repository. Every
+     * pull request is an issue, but not every issue is a pull request. By default, issue comments
+     * are ordered by ascending ID. This endpoint supports the following custom media types. For
+     * more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListCommentsForRepoPages(
         clientConfig: ClientConfig,
@@ -1245,40 +1232,41 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueComment>, IssueComment>> =
-        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation.issuesListCommentsForRepoPages(
-            clientConfig,
-            owner,
-            repo,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListCommentsForRepoOperation
+            .issuesListCommentsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to get comments on issues and pull requests. Every pull request is
+     * an issue, but not every issue is a pull request. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesGetComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment =
         dev.octri.showcase.github.methods.IssuesGetCommentOperation.issuesGetComment(
             clientConfig,
@@ -1289,25 +1277,25 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to get comments on issues and pull requests. Every pull request is
+     * an issue, but not every issue is a pull request. This endpoint supports the following custom
+     * media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesGetCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> =
         dev.octri.showcase.github.methods.IssuesGetCommentOperation.issuesGetCommentWithRawResponse(
             clientConfig,
@@ -1318,18 +1306,18 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to update comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesUpdateComment(
         clientConfig: ClientConfig,
@@ -1337,7 +1325,7 @@ object Issues {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment =
         dev.octri.showcase.github.methods.IssuesUpdateCommentOperation.issuesUpdateComment(
             clientConfig,
@@ -1349,18 +1337,18 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * You can use the REST API to update comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request. This endpoint supports the following
+     * custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesUpdateCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -1368,27 +1356,28 @@ object Issues {
         repo: String,
         commentId: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> =
-        dev.octri.showcase.github.methods.IssuesUpdateCommentOperation.issuesUpdateCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesUpdateCommentOperation
+            .issuesUpdateCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                body,
+                options,
+            )
 
     /**
-     * You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
+     * You can use the REST API to delete comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request.
      */
     suspend fun issuesDeleteComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesDeleteCommentOperation.issuesDeleteComment(
             clientConfig,
@@ -1399,34 +1388,36 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
-     * every issue is a pull request.
+     * You can use the REST API to delete comments on issues and pull requests. Every pull request
+     * is an issue, but not every issue is a pull request.
      */
     suspend fun issuesDeleteCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesDeleteCommentOperation.issuesDeleteCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDeleteCommentOperation
+            .issuesDeleteCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
 
     /**
-     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment
-     * to pin. The response includes the comment and details about who pinned it and when.
+     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
+     * identify the comment to pin. The response includes the comment and details about who pinned
+     * it and when.
      */
     suspend fun issuesPinComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment =
         dev.octri.showcase.github.methods.IssuesPinCommentOperation.issuesPinComment(
             clientConfig,
@@ -1437,15 +1428,16 @@ object Issues {
         )
 
     /**
-     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment
-     * to pin. The response includes the comment and details about who pinned it and when.
+     * Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
+     * identify the comment to pin. The response includes the comment and details about who pinned
+     * it and when.
      */
     suspend fun issuesPinCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> =
         dev.octri.showcase.github.methods.IssuesPinCommentOperation.issuesPinCommentWithRawResponse(
             clientConfig,
@@ -1456,15 +1448,15 @@ object Issues {
         )
 
     /**
-     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
-     * identify the comment whose pin you want to remove.
+     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and
+     * `comment_id` to identify the comment whose pin you want to remove.
      */
     suspend fun issuesUnpinComment(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesUnpinCommentOperation.issuesUnpinComment(
             clientConfig,
@@ -1475,27 +1467,28 @@ object Issues {
         )
 
     /**
-     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
-     * identify the comment whose pin you want to remove.
+     * Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and
+     * `comment_id` to identify the comment whose pin you want to remove.
      */
     suspend fun issuesUnpinCommentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         commentId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesUnpinCommentOperation.issuesUnpinCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesUnpinCommentOperation
+            .issuesUnpinCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                options,
+            )
 
     /**
-     * Lists issue events for a repository, including event details and associated issue information. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists issue events for a repository, including event details and associated issue
+     * information. Use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListEventsForRepo(
         clientConfig: ClientConfig,
@@ -1503,7 +1496,7 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueEvent> =
         dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation.issuesListEventsForRepo(
             clientConfig,
@@ -1515,8 +1508,8 @@ object Issues {
         )
 
     /**
-     * Lists issue events for a repository, including event details and associated issue information. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists issue events for a repository, including event details and associated issue
+     * information. Use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListEventsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -1524,20 +1517,21 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueEvent>> =
-        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation.issuesListEventsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation
+            .issuesListEventsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists issue events for a repository, including event details and associated issue
-     * information. Use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists issue events for a repository, including event details and
+     * associated issue information. Use `page` and `per_page` to paginate the results.
      */
     fun issuesListEventsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -1545,20 +1539,21 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueEvent> =
-        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation.issuesListEventsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation
+            .issuesListEventsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists issue events for a repository, including event details and associated issue information. Use `page` and
-     * `per_page` to paginate the results.
+     * Lists issue events for a repository, including event details and associated issue
+     * information. Use `page` and `per_page` to paginate the results.
      */
     fun issuesListEventsForRepoPages(
         clientConfig: ClientConfig,
@@ -1566,27 +1561,28 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueEvent>, IssueEvent>> =
-        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation.issuesListEventsForRepoPages(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForRepoOperation
+            .issuesListEventsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
-     * `owner` and `repo` to identify the repository.
+     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to
+     * select the event and `owner` and `repo` to identify the repository.
      */
     suspend fun issuesGetEvent(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         eventId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueEvent =
         dev.octri.showcase.github.methods.IssuesGetEventOperation.issuesGetEvent(
             clientConfig,
@@ -1597,15 +1593,15 @@ object Issues {
         )
 
     /**
-     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
-     * `owner` and `repo` to identify the repository.
+     * Retrieves a single issue event from a repository by its event identifier. Use `event_id` to
+     * select the event and `owner` and `repo` to identify the repository.
      */
     suspend fun issuesGetEventWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         eventId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueEvent> =
         dev.octri.showcase.github.methods.IssuesGetEventOperation.issuesGetEventWithRawResponse(
             clientConfig,
@@ -1616,16 +1612,17 @@ object Issues {
         )
 
     /**
-     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify the
-     * repository and issue; the response may also represent a pull request. Transferred issues return a 301 redirect,
-     * while deleted issues return 404 or 410 depending on the authenticated user's read access.
+     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and
+     * `issue_number` to identify the repository and issue; the response may also represent a pull
+     * request. Transferred issues return a 301 redirect, while deleted issues return 404 or 410
+     * depending on the authenticated user's read access.
      */
     suspend fun issuesGet(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesGetOperation.issuesGet(
             clientConfig,
@@ -1636,16 +1633,17 @@ object Issues {
         )
 
     /**
-     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify the
-     * repository and issue; the response may also represent a pull request. Transferred issues return a 301 redirect,
-     * while deleted issues return 404 or 410 depending on the authenticated user's read access.
+     * Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and
+     * `issue_number` to identify the repository and issue; the response may also represent a pull
+     * request. Transferred issues return a 301 redirect, while deleted issues return 404 or 410
+     * depending on the authenticated user's read access.
      */
     suspend fun issuesGetWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
         dev.octri.showcase.github.methods.IssuesGetOperation.issuesGetWithRawResponse(
             clientConfig,
@@ -1656,10 +1654,11 @@ object Issues {
         )
 
     /**
-     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
-     * properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id`
-     * applies only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but
-     * milestone, label, type, and field-value changes require push access.
+     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an
+     * issue. Supply only the properties you want to change; `state_reason` applies only when you
+     * change `state`, and `duplicate_issue_id` applies only when `state_reason` is `duplicate`.
+     * Users with push access or the Triage role can edit issues, but milestone, label, type, and
+     * field-value changes require push access.
      */
     suspend fun issuesUpdate(
         clientConfig: ClientConfig,
@@ -1677,7 +1676,7 @@ object Issues {
         assignees: List<IssuesUpdateRequestAssigneesItem>? = null,
         issueFieldValues: List<IssuesUpdateIssueFieldValuesItem>? = null,
         type: IssuesUpdateRequestType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssuesUpdateResponse =
         dev.octri.showcase.github.methods.IssuesUpdateOperation.issuesUpdate(
             clientConfig,
@@ -1699,10 +1698,11 @@ object Issues {
         )
 
     /**
-     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
-     * properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id`
-     * applies only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but
-     * milestone, label, type, and field-value changes require push access.
+     * Updates the title, body, state, assignees, labels, milestone, type, or field values of an
+     * issue. Supply only the properties you want to change; `state_reason` applies only when you
+     * change `state`, and `duplicate_issue_id` applies only when `state_reason` is `duplicate`.
+     * Users with push access or the Triage role can edit issues, but milestone, label, type, and
+     * field-value changes require push access.
      */
     suspend fun issuesUpdateWithRawResponse(
         clientConfig: ClientConfig,
@@ -1720,7 +1720,7 @@ object Issues {
         assignees: List<IssuesUpdateRequestAssigneesItem>? = null,
         issueFieldValues: List<IssuesUpdateIssueFieldValuesItem>? = null,
         type: IssuesUpdateRequestType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssuesUpdateResponse> =
         dev.octri.showcase.github.methods.IssuesUpdateOperation.issuesUpdateWithRawResponse(
             clientConfig,
@@ -1741,16 +1741,14 @@ object Issues {
             options,
         )
 
-    /**
-     * Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
-     */
+    /** Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced. */
     suspend fun issuesAddAssignees(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         assignees: List<IssuesAddAssigneesRequestAssigneesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesAddAssigneesOperation.issuesAddAssignees(
             clientConfig,
@@ -1761,29 +1759,29 @@ object Issues {
             options,
         )
 
-    /**
-     * Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
-     */
+    /** Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced. */
     suspend fun issuesAddAssigneesWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
         assignees: List<IssuesAddAssigneesRequestAssigneesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesAddAssigneesOperation.issuesAddAssigneesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            assignees,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddAssigneesOperation
+            .issuesAddAssigneesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignees,
+                options,
+            )
 
     /**
-     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
-     * users without push access cannot remove assignees, and those changes are silently ignored.
+     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the
+     * usernames to remove; users without push access cannot remove assignees, and those changes are
+     * silently ignored.
      */
     suspend fun issuesRemoveAssignees(
         clientConfig: ClientConfig,
@@ -1791,7 +1789,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         assignees: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesRemoveAssigneesOperation.issuesRemoveAssignees(
             clientConfig,
@@ -1803,8 +1801,9 @@ object Issues {
         )
 
     /**
-     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
-     * users without push access cannot remove assignees, and those changes are silently ignored.
+     * Removes specified assignees from an issue in a repository. Use `assignees` to identify the
+     * usernames to remove; users without push access cannot remove assignees, and those changes are
+     * silently ignored.
      */
     suspend fun issuesRemoveAssigneesWithRawResponse(
         clientConfig: ClientConfig,
@@ -1812,20 +1811,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         assignees: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesRemoveAssigneesOperation.issuesRemoveAssigneesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            assignees,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveAssigneesOperation
+            .issuesRemoveAssigneesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignees,
+                options,
+            )
 
     /**
-     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user
-     * and the repository and issue parameters to specify where you want to assign them.
+     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to
+     * identify the user and the repository and issue parameters to specify where you want to assign
+     * them.
      */
     suspend fun issuesCheckUserCanBeAssignedToIssue(
         clientConfig: ClientConfig,
@@ -1833,20 +1834,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedToIssueOperation.issuesCheckUserCanBeAssignedToIssue(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            assignee,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedToIssueOperation
+            .issuesCheckUserCanBeAssignedToIssue(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignee,
+                options,
+            )
 
     /**
-     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user
-     * and the repository and issue parameters to specify where you want to assign them.
+     * Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to
+     * identify the user and the repository and issue parameters to specify where you want to assign
+     * them.
      */
     suspend fun issuesCheckUserCanBeAssignedToIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -1854,21 +1857,23 @@ object Issues {
         repo: String,
         issueNumber: Long,
         assignee: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedToIssueOperation.issuesCheckUserCanBeAssignedToIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            assignee,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCheckUserCanBeAssignedToIssueOperation
+            .issuesCheckUserCanBeAssignedToIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                assignee,
+                options,
+            )
 
     /**
-     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
-     * filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
-     * plain text, or rendered HTML according to the requested media type.
+     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID.
+     * Use `since` to filter by update time and `page` with `per_page` to paginate results; the
+     * response can include raw Markdown, plain text, or rendered HTML according to the requested
+     * media type.
      */
     suspend fun issuesListComments(
         clientConfig: ClientConfig,
@@ -1878,7 +1883,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueComment> =
         dev.octri.showcase.github.methods.IssuesListCommentsOperation.issuesListComments(
             clientConfig,
@@ -1892,9 +1897,10 @@ object Issues {
         )
 
     /**
-     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
-     * filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
-     * plain text, or rendered HTML according to the requested media type.
+     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID.
+     * Use `since` to filter by update time and `page` with `per_page` to paginate results; the
+     * response can include raw Markdown, plain text, or rendered HTML according to the requested
+     * media type.
      */
     suspend fun issuesListCommentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1904,23 +1910,25 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueComment>> =
-        dev.octri.showcase.github.methods.IssuesListCommentsOperation.issuesListCommentsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListCommentsOperation
+            .issuesListCommentsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists comments on an issue or pull request in a repository, ordered by ascending
-     * comment ID. Use `since` to filter by update time and `page` with `per_page` to paginate results; the response can
-     * include raw Markdown, plain text, or rendered HTML according to the requested media type.
+     * Iterates through all pages: Lists comments on an issue or pull request in a repository,
+     * ordered by ascending comment ID. Use `since` to filter by update time and `page` with
+     * `per_page` to paginate results; the response can include raw Markdown, plain text, or
+     * rendered HTML according to the requested media type.
      */
     fun issuesListCommentsPaginated(
         clientConfig: ClientConfig,
@@ -1930,7 +1938,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueComment> =
         dev.octri.showcase.github.methods.IssuesListCommentsOperation.issuesListCommentsPaginated(
             clientConfig,
@@ -1944,9 +1952,10 @@ object Issues {
         )
 
     /**
-     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
-     * filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
-     * plain text, or rendered HTML according to the requested media type.
+     * Lists comments on an issue or pull request in a repository, ordered by ascending comment ID.
+     * Use `since` to filter by update time and `page` with `per_page` to paginate results; the
+     * response can include raw Markdown, plain text, or rendered HTML according to the requested
+     * media type.
      */
     fun issuesListCommentsPages(
         clientConfig: ClientConfig,
@@ -1956,7 +1965,7 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueComment>, IssueComment>> =
         dev.octri.showcase.github.methods.IssuesListCommentsOperation.issuesListCommentsPages(
             clientConfig,
@@ -1970,9 +1979,10 @@ object Issues {
         )
 
     /**
-     * Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating a
-     * comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The
-     * response can include raw Markdown, plain text, or rendered HTML according to the requested media type.
+     * Creates a comment on an issue or pull request in a repository. Provide the comment contents
+     * in `body`; creating a comment triggers notifications, and creating content too quickly may
+     * result in secondary rate limiting. The response can include raw Markdown, plain text, or
+     * rendered HTML according to the requested media type.
      */
     suspend fun issuesCreateComment(
         clientConfig: ClientConfig,
@@ -1980,7 +1990,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueComment =
         dev.octri.showcase.github.methods.IssuesCreateCommentOperation.issuesCreateComment(
             clientConfig,
@@ -1992,9 +2002,10 @@ object Issues {
         )
 
     /**
-     * Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating a
-     * comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The
-     * response can include raw Markdown, plain text, or rendered HTML according to the requested media type.
+     * Creates a comment on an issue or pull request in a repository. Provide the comment contents
+     * in `body`; creating a comment triggers notifications, and creating content too quickly may
+     * result in secondary rate limiting. The response can include raw Markdown, plain text, or
+     * rendered HTML according to the requested media type.
      */
     suspend fun issuesCreateCommentWithRawResponse(
         clientConfig: ClientConfig,
@@ -2002,20 +2013,21 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueComment> =
-        dev.octri.showcase.github.methods.IssuesCreateCommentOperation.issuesCreateCommentWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            body,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCreateCommentOperation
+            .issuesCreateCommentWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                body,
+                options,
+            )
 
     /**
-     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
-     * returned issues include their issue details.
+     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     suspend fun issuesListDependenciesBlockedBy(
         clientConfig: ClientConfig,
@@ -2024,21 +2036,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation.issuesListDependenciesBlockedBy(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation
+            .issuesListDependenciesBlockedBy(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
-     * returned issues include their issue details.
+     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     suspend fun issuesListDependenciesBlockedByWithRawResponse(
         clientConfig: ClientConfig,
@@ -2047,21 +2060,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation.issuesListDependenciesBlockedByWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation
+            .issuesListDependenciesBlockedByWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the issues that block a specified issue in a repository. Use `page` and
-     * `per_page` to paginate the results; returned issues include their issue details.
+     * Iterates through all pages: Lists the issues that block a specified issue in a repository.
+     * Use `page` and `per_page` to paginate the results; returned issues include their issue
+     * details.
      */
     fun issuesListDependenciesBlockedByPaginated(
         clientConfig: ClientConfig,
@@ -2070,21 +2085,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation.issuesListDependenciesBlockedByPaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation
+            .issuesListDependenciesBlockedByPaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the results;
-     * returned issues include their issue details.
+     * Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     fun issuesListDependenciesBlockedByPages(
         clientConfig: ClientConfig,
@@ -2093,21 +2109,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation.issuesListDependenciesBlockedByPages(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockedByOperation
+            .issuesListDependenciesBlockedByPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide the blocking issue's
-     * ID in `issue_id`; creating content too quickly may result in secondary rate limiting.
+     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide
+     * the blocking issue's ID in `issue_id`; creating content too quickly may result in secondary
+     * rate limiting.
      */
     suspend fun issuesAddBlockedByDependency(
         clientConfig: ClientConfig,
@@ -2115,20 +2133,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
-        dev.octri.showcase.github.methods.IssuesAddBlockedByDependencyOperation.issuesAddBlockedByDependency(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddBlockedByDependencyOperation
+            .issuesAddBlockedByDependency(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide the blocking issue's
-     * ID in `issue_id`; creating content too quickly may result in secondary rate limiting.
+     * Adds a “blocked by” dependency between an issue and another issue in a repository. Provide
+     * the blocking issue's ID in `issue_id`; creating content too quickly may result in secondary
+     * rate limiting.
      */
     suspend fun issuesAddBlockedByDependencyWithRawResponse(
         clientConfig: ClientConfig,
@@ -2136,20 +2156,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesAddBlockedByDependencyOperation.issuesAddBlockedByDependencyWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddBlockedByDependencyOperation
+            .issuesAddBlockedByDependencyWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked with `issue_number`
-     * and the blocking issue with `issue_id`; removing content too quickly may result in secondary rate limiting.
+     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked
+     * with `issue_number` and the blocking issue with `issue_id`; removing content too quickly may
+     * result in secondary rate limiting.
      */
     suspend fun issuesRemoveDependencyBlockedBy(
         clientConfig: ClientConfig,
@@ -2157,20 +2179,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
-        dev.octri.showcase.github.methods.IssuesRemoveDependencyBlockedByOperation.issuesRemoveDependencyBlockedBy(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveDependencyBlockedByOperation
+            .issuesRemoveDependencyBlockedBy(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked with `issue_number`
-     * and the blocking issue with `issue_id`; removing content too quickly may result in secondary rate limiting.
+     * Removes a blocking dependency from an issue in a repository. Specify the issue being blocked
+     * with `issue_number` and the blocking issue with `issue_id`; removing content too quickly may
+     * result in secondary rate limiting.
      */
     suspend fun issuesRemoveDependencyBlockedByWithRawResponse(
         clientConfig: ClientConfig,
@@ -2178,20 +2202,21 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesRemoveDependencyBlockedByOperation.issuesRemoveDependencyBlockedByWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveDependencyBlockedByOperation
+            .issuesRemoveDependencyBlockedByWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
-     * results; returned issues include their issue details.
+     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     suspend fun issuesListDependenciesBlocking(
         clientConfig: ClientConfig,
@@ -2200,21 +2225,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation.issuesListDependenciesBlocking(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation
+            .issuesListDependenciesBlocking(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
-     * results; returned issues include their issue details.
+     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     suspend fun issuesListDependenciesBlockingWithRawResponse(
         clientConfig: ClientConfig,
@@ -2223,21 +2249,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation.issuesListDependenciesBlockingWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation
+            .issuesListDependenciesBlockingWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the issues that a specified issue blocks in a repository. Use `page` and
-     * `per_page` to paginate the results; returned issues include their issue details.
+     * Iterates through all pages: Lists the issues that a specified issue blocks in a repository.
+     * Use `page` and `per_page` to paginate the results; returned issues include their issue
+     * details.
      */
     fun issuesListDependenciesBlockingPaginated(
         clientConfig: ClientConfig,
@@ -2246,21 +2274,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation.issuesListDependenciesBlockingPaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation
+            .issuesListDependenciesBlockingPaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
-     * results; returned issues include their issue details.
+     * Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to
+     * paginate the results; returned issues include their issue details.
      */
     fun issuesListDependenciesBlockingPages(
         clientConfig: ClientConfig,
@@ -2269,21 +2298,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
-        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation.issuesListDependenciesBlockingPages(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListDependenciesBlockingOperation
+            .issuesListDependenciesBlockingPages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListEvents(
         clientConfig: ClientConfig,
@@ -2292,7 +2322,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueEventForIssue> =
         dev.octri.showcase.github.methods.IssuesListEventsOperation.issuesListEvents(
             clientConfig,
@@ -2305,8 +2335,8 @@ object Issues {
         )
 
     /**
-     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListEventsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2315,7 +2345,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueEventForIssue>> =
         dev.octri.showcase.github.methods.IssuesListEventsOperation.issuesListEventsWithRawResponse(
             clientConfig,
@@ -2328,8 +2358,9 @@ object Issues {
         )
 
     /**
-     * Iterates through all pages: Lists events recorded for an issue in a repository. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
+     * Iterates through all pages: Lists events recorded for an issue in a repository. Use `owner`,
+     * `repo`, and `issue_number` to identify the issue, and paginate the results with `page` and
+     * `per_page`.
      */
     fun issuesListEventsPaginated(
         clientConfig: ClientConfig,
@@ -2338,7 +2369,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueEventForIssue> =
         dev.octri.showcase.github.methods.IssuesListEventsOperation.issuesListEventsPaginated(
             clientConfig,
@@ -2351,8 +2382,8 @@ object Issues {
         )
 
     /**
-     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     fun issuesListEventsPages(
         clientConfig: ClientConfig,
@@ -2361,7 +2392,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueEventForIssue>, IssueEventForIssue>> =
         dev.octri.showcase.github.methods.IssuesListEventsOperation.issuesListEventsPages(
             clientConfig,
@@ -2374,8 +2405,8 @@ object Issues {
         )
 
     /**
-     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the issue, and paginate the results with `page` and `per_page`.
+     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListIssueFieldValuesForIssue(
         clientConfig: ClientConfig,
@@ -2384,21 +2415,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> =
-        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation.issuesListIssueFieldValuesForIssue(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation
+            .issuesListIssueFieldValuesForIssue(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the issue, and paginate the results with `page` and `per_page`.
+     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListIssueFieldValuesForIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -2407,21 +2439,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> =
-        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation.issuesListIssueFieldValuesForIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation
+            .issuesListIssueFieldValuesForIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
+     * Iterates through all pages: Lists the field values assigned to an issue in a repository. Use
+     * `owner`, `repo`, and `issue_number` to identify the issue, and paginate the results with
+     * `page` and `per_page`.
      */
     fun issuesListIssueFieldValuesForIssuePaginated(
         clientConfig: ClientConfig,
@@ -2430,21 +2464,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueFieldValue> =
-        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation.issuesListIssueFieldValuesForIssuePaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation
+            .issuesListIssueFieldValuesForIssuePaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the issue, and paginate the results with `page` and `per_page`.
+     * Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
      */
     fun issuesListIssueFieldValuesForIssuePages(
         clientConfig: ClientConfig,
@@ -2453,36 +2488,37 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueFieldValue>, IssueFieldValue>> =
-        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation.issuesListIssueFieldValuesForIssuePages(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListIssueFieldValuesForIssueOperation
+            .issuesListIssueFieldValuesForIssuePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Add custom field values to an issue. You can set values for organization-level issue fields that have been
-     * defined for the repository's organization.
-     * Adding an empty array will clear all existing field values for the issue.
-     * This endpoint supports the following field data types:
+     * Add custom field values to an issue. You can set values for organization-level issue fields
+     * that have been defined for the repository's organization. Adding an empty array will clear
+     * all existing field values for the issue. This endpoint supports the following field data
+     * types:
      * - **`text`**: String values for text fields
-     * - **`single_select`**: Option names for single-select fields (must match an existing option name)
+     * - **`single_select`**: Option names for single-select fields (must match an existing option
+     *   name)
      * - **`number`**: Numeric values for number fields
-     * - **`date`**: ISO 8601 date strings for date fields
-     * Only users with push access to the repository can add issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * - **`date`**: ISO 8601 date strings for date fields Only users with push access to the
+     *   repository can add issue field values. If you don't have the proper permissions, you'll
+     *   receive a `403 Forbidden` response. This endpoint triggers
+     *   [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     *   Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     *   more information, see "[Rate limits for the
+     *   API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     *   and "[Best practices for using the REST
+     *   API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun issuesAddIssueFieldValues(
         clientConfig: ClientConfig,
@@ -2490,35 +2526,36 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<IssuesAddIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> =
-        dev.octri.showcase.github.methods.IssuesAddIssueFieldValuesOperation.issuesAddIssueFieldValues(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddIssueFieldValuesOperation
+            .issuesAddIssueFieldValues(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
 
     /**
-     * Add custom field values to an issue. You can set values for organization-level issue fields that have been
-     * defined for the repository's organization.
-     * Adding an empty array will clear all existing field values for the issue.
-     * This endpoint supports the following field data types:
+     * Add custom field values to an issue. You can set values for organization-level issue fields
+     * that have been defined for the repository's organization. Adding an empty array will clear
+     * all existing field values for the issue. This endpoint supports the following field data
+     * types:
      * - **`text`**: String values for text fields
-     * - **`single_select`**: Option names for single-select fields (must match an existing option name)
+     * - **`single_select`**: Option names for single-select fields (must match an existing option
+     *   name)
      * - **`number`**: Numeric values for number fields
-     * - **`date`**: ISO 8601 date strings for date fields
-     * Only users with push access to the repository can add issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * - **`date`**: ISO 8601 date strings for date fields Only users with push access to the
+     *   repository can add issue field values. If you don't have the proper permissions, you'll
+     *   receive a `403 Forbidden` response. This endpoint triggers
+     *   [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     *   Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     *   more information, see "[Rate limits for the
+     *   API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     *   and "[Best practices for using the REST
+     *   API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun issuesAddIssueFieldValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -2526,36 +2563,37 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<IssuesAddIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> =
-        dev.octri.showcase.github.methods.IssuesAddIssueFieldValuesOperation.issuesAddIssueFieldValuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddIssueFieldValuesOperation
+            .issuesAddIssueFieldValuesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
 
     /**
-     * Set custom field values for an issue, replacing any existing values. You can set values for organization-level
-     * issue fields that have been defined for the repository's organization.
+     * Set custom field values for an issue, replacing any existing values. You can set values for
+     * organization-level issue fields that have been defined for the repository's organization.
      * This endpoint supports the following field data types:
      * - **`text`**: String values for text fields
-     * - **`single_select`**: Option names for single-select fields (must match an existing option name)
+     * - **`single_select`**: Option names for single-select fields (must match an existing option
+     *   name)
      * - **`number`**: Numeric values for number fields
-     * - **`date`**: ISO 8601 date strings for date fields
-     * This operation will replace all existing field values with the provided ones. If you want to add field values
-     * without replacing existing ones, use the `POST` endpoint instead.
-     * Only users with push access to the repository can set issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * - **`date`**: ISO 8601 date strings for date fields This operation will replace all existing
+     *   field values with the provided ones. If you want to add field values without replacing
+     *   existing ones, use the `POST` endpoint instead. Only users with push access to the
+     *   repository can set issue field values. If you don't have the proper permissions, you'll
+     *   receive a `403 Forbidden` response. This endpoint triggers
+     *   [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     *   Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     *   more information, see "[Rate limits for the
+     *   API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     *   and "[Best practices for using the REST
+     *   API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun issuesSetIssueFieldValues(
         clientConfig: ClientConfig,
@@ -2563,36 +2601,37 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<IssuesSetIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueFieldValue> =
-        dev.octri.showcase.github.methods.IssuesSetIssueFieldValuesOperation.issuesSetIssueFieldValues(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesSetIssueFieldValuesOperation
+            .issuesSetIssueFieldValues(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
 
     /**
-     * Set custom field values for an issue, replacing any existing values. You can set values for organization-level
-     * issue fields that have been defined for the repository's organization.
+     * Set custom field values for an issue, replacing any existing values. You can set values for
+     * organization-level issue fields that have been defined for the repository's organization.
      * This endpoint supports the following field data types:
      * - **`text`**: String values for text fields
-     * - **`single_select`**: Option names for single-select fields (must match an existing option name)
+     * - **`single_select`**: Option names for single-select fields (must match an existing option
+     *   name)
      * - **`number`**: Numeric values for number fields
-     * - **`date`**: ISO 8601 date strings for date fields
-     * This operation will replace all existing field values with the provided ones. If you want to add field values
-     * without replacing existing ones, use the `POST` endpoint instead.
-     * Only users with push access to the repository can set issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * This endpoint triggers
-     * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
-     * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
-     * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
+     * - **`date`**: ISO 8601 date strings for date fields This operation will replace all existing
+     *   field values with the provided ones. If you want to add field values without replacing
+     *   existing ones, use the `POST` endpoint instead. Only users with push access to the
+     *   repository can set issue field values. If you don't have the proper permissions, you'll
+     *   receive a `403 Forbidden` response. This endpoint triggers
+     *   [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
+     *   Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     *   more information, see "[Rate limits for the
+     *   API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
+     *   and "[Best practices for using the REST
+     *   API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
      */
     suspend fun issuesSetIssueFieldValuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -2600,26 +2639,26 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldValues: List<IssuesSetIssueFieldValuesIssueFieldValuesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueFieldValue>> =
-        dev.octri.showcase.github.methods.IssuesSetIssueFieldValuesOperation.issuesSetIssueFieldValuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldValues,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesSetIssueFieldValuesOperation
+            .issuesSetIssueFieldValuesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldValues,
+                options,
+            )
 
     /**
-     * Remove a specific custom field value from an issue.
-     * Only users with push access to the repository can delete issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * If the specified field does not have a value set on the issue, this operation will return a `404` error.
-     * This endpoint triggers
+     * Remove a specific custom field value from an issue. Only users with push access to the
+     * repository can delete issue field values. If you don't have the proper permissions, you'll
+     * receive a `403 Forbidden` response. If the specified field does not have a value set on the
+     * issue, this operation will return a `404` error. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -2630,26 +2669,26 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.github.methods.IssuesDeleteIssueFieldValueOperation.issuesDeleteIssueFieldValue(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDeleteIssueFieldValueOperation
+            .issuesDeleteIssueFieldValue(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldId,
+                options,
+            )
 
     /**
-     * Remove a specific custom field value from an issue.
-     * Only users with push access to the repository can delete issue field values. If you don't have the proper
-     * permissions, you'll receive a `403 Forbidden` response.
-     * If the specified field does not have a value set on the issue, this operation will return a `404` error.
-     * This endpoint triggers
+     * Remove a specific custom field value from an issue. Only users with push access to the
+     * repository can delete issue field values. If you don't have the proper permissions, you'll
+     * receive a `403 Forbidden` response. If the specified field does not have a value set on the
+     * issue, this operation will return a `404` error. This endpoint triggers
      * [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications).
-     * Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-     * "[Rate limits for the
+     * Creating content too quickly using this endpoint may result in secondary rate limiting. For
+     * more information, see "[Rate limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
      * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
@@ -2660,20 +2699,21 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueFieldId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesDeleteIssueFieldValueOperation.issuesDeleteIssueFieldValueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueFieldId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDeleteIssueFieldValueOperation
+            .issuesDeleteIssueFieldValueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueFieldId,
+                options,
+            )
 
     /**
-     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListLabelsOnIssue(
         clientConfig: ClientConfig,
@@ -2682,7 +2722,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
         dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation.issuesListLabelsOnIssue(
             clientConfig,
@@ -2695,8 +2735,8 @@ object Issues {
         )
 
     /**
-     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     suspend fun issuesListLabelsOnIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -2705,21 +2745,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation.issuesListLabelsOnIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation
+            .issuesListLabelsOnIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and paginate the results with `page` and `per_page`.
+     * Iterates through all pages: Lists the labels applied to an issue in a repository. Use
+     * `owner`, `repo`, and `issue_number` to identify the issue, and paginate the results with
+     * `page` and `per_page`.
      */
     fun issuesListLabelsOnIssuePaginated(
         clientConfig: ClientConfig,
@@ -2728,21 +2770,22 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
-        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation.issuesListLabelsOnIssuePaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation
+            .issuesListLabelsOnIssuePaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-     * issue, and paginate the results with `page` and `per_page`.
+     * Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number`
+     * to identify the issue, and paginate the results with `page` and `per_page`.
      */
     fun issuesListLabelsOnIssuePages(
         clientConfig: ClientConfig,
@@ -2751,22 +2794,24 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Label>, Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation.issuesListLabelsOnIssuePages(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsOnIssueOperation
+            .issuesListLabelsOnIssuePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Adds labels to an issue without removing its existing labels. Supply label names directly or use an object
-     * payload with a `labels` array; label objects can include `rationale`, `suggest`, and `confidence`. A suggested
-     * label is stored for human review rather than applied directly.
+     * Adds labels to an issue without removing its existing labels. Supply label names directly or
+     * use an object payload with a `labels` array; label objects can include `rationale`,
+     * `suggest`, and `confidence`. A suggested label is stored for human review rather than applied
+     * directly.
      */
     suspend fun issuesAddLabels(
         clientConfig: ClientConfig,
@@ -2774,7 +2819,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: IssuesAddLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
         dev.octri.showcase.github.methods.IssuesAddLabelsOperation.issuesAddLabels(
             clientConfig,
@@ -2786,9 +2831,10 @@ object Issues {
         )
 
     /**
-     * Adds labels to an issue without removing its existing labels. Supply label names directly or use an object
-     * payload with a `labels` array; label objects can include `rationale`, `suggest`, and `confidence`. A suggested
-     * label is stored for human review rather than applied directly.
+     * Adds labels to an issue without removing its existing labels. Supply label names directly or
+     * use an object payload with a `labels` array; label objects can include `rationale`,
+     * `suggest`, and `confidence`. A suggested label is stored for human review rather than applied
+     * directly.
      */
     suspend fun issuesAddLabelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2796,7 +2842,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: IssuesAddLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
         dev.octri.showcase.github.methods.IssuesAddLabelsOperation.issuesAddLabelsWithRawResponse(
             clientConfig,
@@ -2808,8 +2854,9 @@ object Issues {
         )
 
     /**
-     * Replaces all labels on an issue with the labels in your request. Supply the label names in a `labels` array or as
-     * a direct array; unlike adding labels, this operation removes labels that are not included in the request.
+     * Replaces all labels on an issue with the labels in your request. Supply the label names in a
+     * `labels` array or as a direct array; unlike adding labels, this operation removes labels that
+     * are not included in the request.
      */
     suspend fun issuesSetLabels(
         clientConfig: ClientConfig,
@@ -2817,7 +2864,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: IssuesSetLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
         dev.octri.showcase.github.methods.IssuesSetLabelsOperation.issuesSetLabels(
             clientConfig,
@@ -2829,8 +2876,9 @@ object Issues {
         )
 
     /**
-     * Replaces all labels on an issue with the labels in your request. Supply the label names in a `labels` array or as
-     * a direct array; unlike adding labels, this operation removes labels that are not included in the request.
+     * Replaces all labels on an issue with the labels in your request. Supply the label names in a
+     * `labels` array or as a direct array; unlike adding labels, this operation removes labels that
+     * are not included in the request.
      */
     suspend fun issuesSetLabelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -2838,7 +2886,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         body: IssuesSetLabelsBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
         dev.octri.showcase.github.methods.IssuesSetLabelsOperation.issuesSetLabelsWithRawResponse(
             clientConfig,
@@ -2850,15 +2898,15 @@ object Issues {
         )
 
     /**
-     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue
-     * whose labels you want to clear.
+     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue whose labels you want to clear.
      */
     suspend fun issuesRemoveAllLabels(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesRemoveAllLabelsOperation.issuesRemoveAllLabels(
             clientConfig,
@@ -2869,27 +2917,28 @@ object Issues {
         )
 
     /**
-     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue
-     * whose labels you want to clear.
+     * Removes all labels from an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue whose labels you want to clear.
      */
     suspend fun issuesRemoveAllLabelsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesRemoveAllLabelsOperation.issuesRemoveAllLabelsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveAllLabelsOperation
+            .issuesRemoveAllLabelsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                options,
+            )
 
     /**
-     * Removes a specified label from an issue and returns the labels that remain. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and `name` to select the label to remove.
+     * Removes a specified label from an issue and returns the labels that remain. Use `owner`,
+     * `repo`, and `issue_number` to identify the issue, and `name` to select the label to remove.
      */
     suspend fun issuesRemoveLabel(
         clientConfig: ClientConfig,
@@ -2897,7 +2946,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
         dev.octri.showcase.github.methods.IssuesRemoveLabelOperation.issuesRemoveLabel(
             clientConfig,
@@ -2909,8 +2958,8 @@ object Issues {
         )
 
     /**
-     * Removes a specified label from an issue and returns the labels that remain. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, and `name` to select the label to remove.
+     * Removes a specified label from an issue and returns the labels that remain. Use `owner`,
+     * `repo`, and `issue_number` to identify the issue, and `name` to select the label to remove.
      */
     suspend fun issuesRemoveLabelWithRawResponse(
         clientConfig: ClientConfig,
@@ -2918,21 +2967,23 @@ object Issues {
         repo: String,
         issueNumber: Long,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
-        dev.octri.showcase.github.methods.IssuesRemoveLabelOperation.issuesRemoveLabelWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            name,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveLabelOperation
+            .issuesRemoveLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                name,
+                options,
+            )
 
     /**
-     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
-     * identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
-     * conversations; if you omit the request body, send a `Content-Length` header with a value of zero.
+     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the conversation, and set `lock_reason` to explain the lock. Users
+     * with push access can lock conversations; if you omit the request body, send a
+     * `Content-Length` header with a value of zero.
      */
     suspend fun issuesLock(
         clientConfig: ClientConfig,
@@ -2940,7 +2991,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         lockReason: IssuesLockLockReasonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesLockOperation.issuesLock(
             clientConfig,
@@ -2952,9 +3003,10 @@ object Issues {
         )
 
     /**
-     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
-     * identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
-     * conversations; if you omit the request body, send a `Content-Length` header with a value of zero.
+     * Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the conversation, and set `lock_reason` to explain the lock. Users
+     * with push access can lock conversations; if you omit the request body, send a
+     * `Content-Length` header with a value of zero.
      */
     suspend fun issuesLockWithRawResponse(
         clientConfig: ClientConfig,
@@ -2962,7 +3014,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         lockReason: IssuesLockLockReasonEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.IssuesLockOperation.issuesLockWithRawResponse(
             clientConfig,
@@ -2973,15 +3025,13 @@ object Issues {
             options,
         )
 
-    /**
-     * Users with push access can unlock an issue's conversation.
-     */
+    /** Users with push access can unlock an issue's conversation. */
     suspend fun issuesUnlock(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesUnlockOperation.issuesUnlock(
             clientConfig,
@@ -2991,15 +3041,13 @@ object Issues {
             options,
         )
 
-    /**
-     * Users with push access can unlock an issue's conversation.
-     */
+    /** Users with push access can unlock an issue's conversation. */
     suspend fun issuesUnlockWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.github.methods.IssuesUnlockOperation.issuesUnlockWithRawResponse(
             clientConfig,
@@ -3010,15 +3058,16 @@ object Issues {
         )
 
     /**
-     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
+     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the sub-issue; the selected media type controls which
+     * representation of the parent's Markdown body is included.
      */
     suspend fun issuesGetParent(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesGetParentOperation.issuesGetParent(
             clientConfig,
@@ -3029,15 +3078,16 @@ object Issues {
         )
 
     /**
-     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
-     * the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
+     * Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to identify the sub-issue; the selected media type controls which
+     * representation of the parent's Markdown body is included.
      */
     suspend fun issuesGetParentWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         issueNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
         dev.octri.showcase.github.methods.IssuesGetParentOperation.issuesGetParentWithRawResponse(
             clientConfig,
@@ -3048,8 +3098,8 @@ object Issues {
         )
 
     /**
-     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-     * then use `page` and `per_page` to paginate the results.
+     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue, then use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListRelatesTo(
         clientConfig: ClientConfig,
@@ -3058,7 +3108,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
         dev.octri.showcase.github.methods.IssuesListRelatesToOperation.issuesListRelatesTo(
             clientConfig,
@@ -3071,8 +3121,8 @@ object Issues {
         )
 
     /**
-     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-     * then use `page` and `per_page` to paginate the results.
+     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue, then use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListRelatesToWithRawResponse(
         clientConfig: ClientConfig,
@@ -3081,21 +3131,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListRelatesToOperation.issuesListRelatesToWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListRelatesToOperation
+            .issuesListRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists issues related to an issue in a repository. Use `owner`, `repo`, and
-     * `issue_number` to identify the issue, then use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists issues related to an issue in a repository. Use `owner`,
+     * `repo`, and `issue_number` to identify the issue, then use `page` and `per_page` to paginate
+     * the results.
      */
     fun issuesListRelatesToPaginated(
         clientConfig: ClientConfig,
@@ -3104,7 +3156,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         dev.octri.showcase.github.methods.IssuesListRelatesToOperation.issuesListRelatesToPaginated(
             clientConfig,
@@ -3117,8 +3169,8 @@ object Issues {
         )
 
     /**
-     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-     * then use `page` and `per_page` to paginate the results.
+     * Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to
+     * identify the issue, then use `page` and `per_page` to paginate the results.
      */
     fun issuesListRelatesToPages(
         clientConfig: ClientConfig,
@@ -3127,7 +3179,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
         dev.octri.showcase.github.methods.IssuesListRelatesToOperation.issuesListRelatesToPages(
             clientConfig,
@@ -3140,9 +3192,10 @@ object Issues {
         )
 
     /**
-     * Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with
-     * `owner`, `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating
-     * content too quickly with this operation may result in secondary rate limiting.
+     * Adds a relationship marking one issue as related to another issue in a repository. Identify
+     * the issue with `owner`, `repo`, and `issue_number`, and provide the related issue's
+     * `issue_id` in the request body. Creating content too quickly with this operation may result
+     * in secondary rate limiting.
      */
     suspend fun issuesAddRelatesTo(
         clientConfig: ClientConfig,
@@ -3150,7 +3203,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesAddRelatesToOperation.issuesAddRelatesTo(
             clientConfig,
@@ -3162,9 +3215,10 @@ object Issues {
         )
 
     /**
-     * Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with
-     * `owner`, `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating
-     * content too quickly with this operation may result in secondary rate limiting.
+     * Adds a relationship marking one issue as related to another issue in a repository. Identify
+     * the issue with `owner`, `repo`, and `issue_number`, and provide the related issue's
+     * `issue_id` in the request body. Creating content too quickly with this operation may result
+     * in secondary rate limiting.
      */
     suspend fun issuesAddRelatesToWithRawResponse(
         clientConfig: ClientConfig,
@@ -3172,20 +3226,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesAddRelatesToOperation.issuesAddRelatesToWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddRelatesToOperation
+            .issuesAddRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`,
-     * and `issue_id` to identify the issue pair whose relationship you want to remove.
+     * Removes the related-issue relationship between two issues in a repository. Use `owner`,
+     * `repo`, `issue_number`, and `issue_id` to identify the issue pair whose relationship you want
+     * to remove.
      */
     suspend fun issuesRemoveRelatesTo(
         clientConfig: ClientConfig,
@@ -3193,7 +3249,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesRemoveRelatesToOperation.issuesRemoveRelatesTo(
             clientConfig,
@@ -3205,8 +3261,9 @@ object Issues {
         )
 
     /**
-     * Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`,
-     * and `issue_id` to identify the issue pair whose relationship you want to remove.
+     * Removes the related-issue relationship between two issues in a repository. Use `owner`,
+     * `repo`, `issue_number`, and `issue_id` to identify the issue pair whose relationship you want
+     * to remove.
      */
     suspend fun issuesRemoveRelatesToWithRawResponse(
         clientConfig: ClientConfig,
@@ -3214,34 +3271,35 @@ object Issues {
         repo: String,
         issueNumber: Long,
         issueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesRemoveRelatesToOperation.issuesRemoveRelatesToWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            issueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveRelatesToOperation
+            .issuesRemoveRelatesToWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                issueId,
+                options,
+            )
 
     /**
-     * You can use the REST API to remove a sub-issue from an issue.
-     * Removing content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "[Rate limits for the
+     * You can use the REST API to remove a sub-issue from an issue. Removing content too quickly
+     * using this endpoint may result in secondary rate limiting. For more information, see "[Rate
+     * limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass a specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass a specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesRemoveSubIssue(
         clientConfig: ClientConfig,
@@ -3249,7 +3307,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         subIssueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesRemoveSubIssueOperation.issuesRemoveSubIssue(
             clientConfig,
@@ -3261,22 +3319,22 @@ object Issues {
         )
 
     /**
-     * You can use the REST API to remove a sub-issue from an issue.
-     * Removing content too quickly using this endpoint may result in secondary rate limiting.
-     * For more information, see "[Rate limits for the
+     * You can use the REST API to remove a sub-issue from an issue. Removing content too quickly
+     * using this endpoint may result in secondary rate limiting. For more information, see "[Rate
+     * limits for the
      * API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"
      * and "[Best practices for using the REST
-     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."
-     * This endpoint supports the following custom media types. For more information, see "[Media
+     * API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This
+     * endpoint supports the following custom media types. For more information, see "[Media
      * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass a specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass a specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesRemoveSubIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -3284,20 +3342,21 @@ object Issues {
         repo: String,
         issueNumber: Long,
         subIssueId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesRemoveSubIssueOperation.issuesRemoveSubIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            subIssueId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesRemoveSubIssueOperation
+            .issuesRemoveSubIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                subIssueId,
+                options,
+            )
 
     /**
-     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
-     * parent issue, and `page` and `per_page` to paginate the results.
+     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to select the parent issue, and `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListSubIssues(
         clientConfig: ClientConfig,
@@ -3306,7 +3365,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
         dev.octri.showcase.github.methods.IssuesListSubIssuesOperation.issuesListSubIssues(
             clientConfig,
@@ -3319,8 +3378,8 @@ object Issues {
         )
 
     /**
-     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
-     * parent issue, and `page` and `per_page` to paginate the results.
+     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to select the parent issue, and `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListSubIssuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -3329,21 +3388,23 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListSubIssuesOperation.issuesListSubIssuesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListSubIssuesOperation
+            .issuesListSubIssuesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and
-     * `issue_number` to select the parent issue, and `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists the sub-issues attached to an issue in a repository. Use
+     * `owner`, `repo`, and `issue_number` to select the parent issue, and `page` and `per_page` to
+     * paginate the results.
      */
     fun issuesListSubIssuesPaginated(
         clientConfig: ClientConfig,
@@ -3352,7 +3413,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
         dev.octri.showcase.github.methods.IssuesListSubIssuesOperation.issuesListSubIssuesPaginated(
             clientConfig,
@@ -3365,8 +3426,8 @@ object Issues {
         )
 
     /**
-     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
-     * parent issue, and `page` and `per_page` to paginate the results.
+     * Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and
+     * `issue_number` to select the parent issue, and `page` and `per_page` to paginate the results.
      */
     fun issuesListSubIssuesPages(
         clientConfig: ClientConfig,
@@ -3375,7 +3436,7 @@ object Issues {
         issueNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
         dev.octri.showcase.github.methods.IssuesListSubIssuesOperation.issuesListSubIssuesPages(
             clientConfig,
@@ -3388,9 +3449,10 @@ object Issues {
         )
 
     /**
-     * Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`;
-     * it must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current
-     * parent when true. A 201 response returns the added sub-issue.
+     * Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the
+     * sub-issue's `sub_issue_id`; it must belong to the same repository owner as the parent, and
+     * `replace_parent` transfers it from its current parent when true. A 201 response returns the
+     * added sub-issue.
      */
     suspend fun issuesAddSubIssue(
         clientConfig: ClientConfig,
@@ -3399,7 +3461,7 @@ object Issues {
         issueNumber: Long,
         subIssueId: Long,
         replaceParent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
         dev.octri.showcase.github.methods.IssuesAddSubIssueOperation.issuesAddSubIssue(
             clientConfig,
@@ -3412,9 +3474,10 @@ object Issues {
         )
 
     /**
-     * Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`;
-     * it must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current
-     * parent when true. A 201 response returns the added sub-issue.
+     * Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the
+     * sub-issue's `sub_issue_id`; it must belong to the same repository owner as the parent, and
+     * `replace_parent` transfers it from its current parent when true. A 201 response returns the
+     * added sub-issue.
      */
     suspend fun issuesAddSubIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -3423,20 +3486,22 @@ object Issues {
         issueNumber: Long,
         subIssueId: Long,
         replaceParent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesAddSubIssueOperation.issuesAddSubIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            subIssueId,
-            replaceParent,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesAddSubIssueOperation
+            .issuesAddSubIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                subIssueId,
+                replaceParent,
+                options,
+            )
 
     /**
-     * You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
+     * You can use the REST API to reprioritize a sub-issue to a different position in the parent
+     * list.
      */
     suspend fun issuesReprioritizeSubIssue(
         clientConfig: ClientConfig,
@@ -3446,21 +3511,23 @@ object Issues {
         subIssueId: Long,
         afterId: Long? = null,
         beforeId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Issue =
-        dev.octri.showcase.github.methods.IssuesReprioritizeSubIssueOperation.issuesReprioritizeSubIssue(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            subIssueId,
-            afterId,
-            beforeId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesReprioritizeSubIssueOperation
+            .issuesReprioritizeSubIssue(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                subIssueId,
+                afterId,
+                beforeId,
+                options,
+            )
 
     /**
-     * You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
+     * You can use the REST API to reprioritize a sub-issue to a different position in the parent
+     * list.
      */
     suspend fun issuesReprioritizeSubIssueWithRawResponse(
         clientConfig: ClientConfig,
@@ -3470,28 +3537,28 @@ object Issues {
         subIssueId: Long,
         afterId: Long? = null,
         beforeId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Issue> =
-        dev.octri.showcase.github.methods.IssuesReprioritizeSubIssueOperation.issuesReprioritizeSubIssueWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            subIssueId,
-            afterId,
-            beforeId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesReprioritizeSubIssueOperation
+            .issuesReprioritizeSubIssueWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                subIssueId,
+                afterId,
+                beforeId,
+                options,
+            )
 
     /**
-     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-     * assignees, or closed state that a maintainer can approve or dismiss.
-     * By default only pending suggestions are returned. Use `state=all` to return suggestions in every state, or
-     * `state=<state>` to filter to a single state. Use `action=<action>` to return only suggestions for a specific
-     * change.
-     * This endpoint is only available while the issue suggestions feature is enabled for the repository, and only
-     * supports issues, not pull requests.
-     * Requires triage access to the repository.
+     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's
+     * type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss. By
+     * default only pending suggestions are returned. Use `state=all` to return suggestions in every
+     * state, or `state=<state>` to filter to a single state. Use `action=<action>` to return only
+     * suggestions for a specific change. This endpoint is only available while the issue
+     * suggestions feature is enabled for the repository, and only supports issues, not pull
+     * requests. Requires triage access to the repository.
      */
     suspend fun issuesListSuggestions(
         clientConfig: ClientConfig,
@@ -3502,7 +3569,7 @@ object Issues {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<IssueSuggestion> =
         dev.octri.showcase.github.methods.IssuesListSuggestionsOperation.issuesListSuggestions(
             clientConfig,
@@ -3517,14 +3584,13 @@ object Issues {
         )
 
     /**
-     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-     * assignees, or closed state that a maintainer can approve or dismiss.
-     * By default only pending suggestions are returned. Use `state=all` to return suggestions in every state, or
-     * `state=<state>` to filter to a single state. Use `action=<action>` to return only suggestions for a specific
-     * change.
-     * This endpoint is only available while the issue suggestions feature is enabled for the repository, and only
-     * supports issues, not pull requests.
-     * Requires triage access to the repository.
+     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's
+     * type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss. By
+     * default only pending suggestions are returned. Use `state=all` to return suggestions in every
+     * state, or `state=<state>` to filter to a single state. Use `action=<action>` to return only
+     * suggestions for a specific change. This endpoint is only available while the issue
+     * suggestions feature is enabled for the repository, and only supports issues, not pull
+     * requests. Requires triage access to the repository.
      */
     suspend fun issuesListSuggestionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -3535,29 +3601,29 @@ object Issues {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<IssueSuggestion>> =
-        dev.octri.showcase.github.methods.IssuesListSuggestionsOperation.issuesListSuggestionsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            state,
-            action,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListSuggestionsOperation
+            .issuesListSuggestionsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                state,
+                action,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists the suggestions on an issue. A suggestion is an agent-proposed change to an
-     * issue's type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss.
-     * By default only pending suggestions are returned. Use `state=all` to return suggestions in every state, or
-     * `state=<state>` to filter to a single state. Use `action=<action>` to return only suggestions for a specific
-     * change.
-     * This endpoint is only available while the issue suggestions feature is enabled for the repository, and only
-     * supports issues, not pull requests.
-     * Requires triage access to the repository.
+     * Iterates through all pages: Lists the suggestions on an issue. A suggestion is an
+     * agent-proposed change to an issue's type, labels, fields, assignees, or closed state that a
+     * maintainer can approve or dismiss. By default only pending suggestions are returned. Use
+     * `state=all` to return suggestions in every state, or `state=<state>` to filter to a single
+     * state. Use `action=<action>` to return only suggestions for a specific change. This endpoint
+     * is only available while the issue suggestions feature is enabled for the repository, and only
+     * supports issues, not pull requests. Requires triage access to the repository.
      */
     fun issuesListSuggestionsPaginated(
         clientConfig: ClientConfig,
@@ -3568,29 +3634,29 @@ object Issues {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<IssueSuggestion> =
-        dev.octri.showcase.github.methods.IssuesListSuggestionsOperation.issuesListSuggestionsPaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            state,
-            action,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListSuggestionsOperation
+            .issuesListSuggestionsPaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                state,
+                action,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-     * assignees, or closed state that a maintainer can approve or dismiss.
-     * By default only pending suggestions are returned. Use `state=all` to return suggestions in every state, or
-     * `state=<state>` to filter to a single state. Use `action=<action>` to return only suggestions for a specific
-     * change.
-     * This endpoint is only available while the issue suggestions feature is enabled for the repository, and only
-     * supports issues, not pull requests.
-     * Requires triage access to the repository.
+     * Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's
+     * type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss. By
+     * default only pending suggestions are returned. Use `state=all` to return suggestions in every
+     * state, or `state=<state>` to filter to a single state. Use `action=<action>` to return only
+     * suggestions for a specific change. This endpoint is only available while the issue
+     * suggestions feature is enabled for the repository, and only supports issues, not pull
+     * requests. Requires triage access to the repository.
      */
     fun issuesListSuggestionsPages(
         clientConfig: ClientConfig,
@@ -3601,7 +3667,7 @@ object Issues {
         action: IssuesListSuggestionsAction? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<IssueSuggestion>, IssueSuggestion>> =
         dev.octri.showcase.github.methods.IssuesListSuggestionsOperation.issuesListSuggestionsPages(
             clientConfig,
@@ -3616,13 +3682,13 @@ object Issues {
         )
 
     /**
-     * Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline
-     * event), transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same
-     * change.
-     * Requires triage access to the repository. Approving a suggestion also requires permission to perform the change
-     * it applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this only
-     * affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the triage role. This
-     * endpoint only supports issues, not pull requests.
+     * Approves a pending suggestion on an issue. Applies the proposed change (creating the
+     * corresponding timeline event), transitions the suggestion to `approved`, and dismisses any
+     * competing pending suggestions for the same change. Requires triage access to the repository.
+     * Approving a suggestion also requires permission to perform the change it applies (for
+     * example, setting the issue type, adding a label or assignee, or closing the issue); this only
+     * affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the
+     * triage role. This endpoint only supports issues, not pull requests.
      */
     suspend fun issuesApproveSuggestion(
         clientConfig: ClientConfig,
@@ -3630,7 +3696,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueSuggestion =
         dev.octri.showcase.github.methods.IssuesApproveSuggestionOperation.issuesApproveSuggestion(
             clientConfig,
@@ -3642,13 +3708,13 @@ object Issues {
         )
 
     /**
-     * Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline
-     * event), transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same
-     * change.
-     * Requires triage access to the repository. Approving a suggestion also requires permission to perform the change
-     * it applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this only
-     * affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the triage role. This
-     * endpoint only supports issues, not pull requests.
+     * Approves a pending suggestion on an issue. Applies the proposed change (creating the
+     * corresponding timeline event), transitions the suggestion to `approved`, and dismisses any
+     * competing pending suggestions for the same change. Requires triage access to the repository.
+     * Approving a suggestion also requires permission to perform the change it applies (for
+     * example, setting the issue type, adding a label or assignee, or closing the issue); this only
+     * affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the
+     * triage role. This endpoint only supports issues, not pull requests.
      */
     suspend fun issuesApproveSuggestionWithRawResponse(
         clientConfig: ClientConfig,
@@ -3656,21 +3722,22 @@ object Issues {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueSuggestion> =
-        dev.octri.showcase.github.methods.IssuesApproveSuggestionOperation.issuesApproveSuggestionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            suggestionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesApproveSuggestionOperation
+            .issuesApproveSuggestionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                suggestionId,
+                options,
+            )
 
     /**
-     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any change
-     * or creating a timeline event.
-     * Requires triage access to the repository. This endpoint only supports issues, not pull requests.
+     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without
+     * applying any change or creating a timeline event. Requires triage access to the repository.
+     * This endpoint only supports issues, not pull requests.
      */
     suspend fun issuesDismissSuggestion(
         clientConfig: ClientConfig,
@@ -3678,7 +3745,7 @@ object Issues {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IssueSuggestion =
         dev.octri.showcase.github.methods.IssuesDismissSuggestionOperation.issuesDismissSuggestion(
             clientConfig,
@@ -3690,9 +3757,9 @@ object Issues {
         )
 
     /**
-     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any change
-     * or creating a timeline event.
-     * Requires triage access to the repository. This endpoint only supports issues, not pull requests.
+     * Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without
+     * applying any change or creating a timeline event. Requires triage access to the repository.
+     * This endpoint only supports issues, not pull requests.
      */
     suspend fun issuesDismissSuggestionWithRawResponse(
         clientConfig: ClientConfig,
@@ -3700,20 +3767,21 @@ object Issues {
         repo: String,
         issueNumber: Long,
         suggestionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<IssueSuggestion> =
-        dev.octri.showcase.github.methods.IssuesDismissSuggestionOperation.issuesDismissSuggestionWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            suggestionId,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDismissSuggestionOperation
+            .issuesDismissSuggestionWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                suggestionId,
+                options,
+            )
 
     /**
-     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-     * `per_page` to paginate the results.
+     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event
+     * types, and `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListEventsForTimeline(
         clientConfig: ClientConfig,
@@ -3723,22 +3791,23 @@ object Issues {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<TimelineIssueEvents> =
-        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation.issuesListEventsForTimeline(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation
+            .issuesListEventsForTimeline(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-     * `per_page` to paginate the results.
+     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event
+     * types, and `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListEventsForTimelineWithRawResponse(
         clientConfig: ClientConfig,
@@ -3748,22 +3817,23 @@ object Issues {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<TimelineIssueEvents>> =
-        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation.issuesListEventsForTimelineWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation
+            .issuesListEventsForTimelineWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists timeline events recorded for a repository issue. Use `exclude` to omit selected
-     * event types, and `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists timeline events recorded for a repository issue. Use
+     * `exclude` to omit selected event types, and `page` and `per_page` to paginate the results.
      */
     fun issuesListEventsForTimelinePaginated(
         clientConfig: ClientConfig,
@@ -3773,22 +3843,23 @@ object Issues {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<TimelineIssueEvents> =
-        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation.issuesListEventsForTimelinePaginated(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation
+            .issuesListEventsForTimelinePaginated(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-     * `per_page` to paginate the results.
+     * Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event
+     * types, and `page` and `per_page` to paginate the results.
      */
     fun issuesListEventsForTimelinePages(
         clientConfig: ClientConfig,
@@ -3798,22 +3869,23 @@ object Issues {
         perPage: Long? = null,
         page: Long? = null,
         exclude: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<TimelineIssueEvents>, TimelineIssueEvents>> =
-        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation.issuesListEventsForTimelinePages(
-            clientConfig,
-            owner,
-            repo,
-            issueNumber,
-            perPage,
-            page,
-            exclude,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListEventsForTimelineOperation
+            .issuesListEventsForTimelinePages(
+                clientConfig,
+                owner,
+                repo,
+                issueNumber,
+                perPage,
+                page,
+                exclude,
+                options,
+            )
 
     /**
-     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-     * paginate the results.
+     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use
+     * `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListLabelsForRepo(
         clientConfig: ClientConfig,
@@ -3821,7 +3893,7 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
         dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation.issuesListLabelsForRepo(
             clientConfig,
@@ -3833,8 +3905,8 @@ object Issues {
         )
 
     /**
-     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-     * paginate the results.
+     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use
+     * `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListLabelsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -3842,20 +3914,21 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation.issuesListLabelsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation
+            .issuesListLabelsForRepoWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists labels in a repository. Use `owner` and `repo` to identify the repository, and
-     * use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists labels in a repository. Use `owner` and `repo` to identify
+     * the repository, and use `page` and `per_page` to paginate the results.
      */
     fun issuesListLabelsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -3863,20 +3936,21 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation.issuesListLabelsForRepoPaginated(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation
+            .issuesListLabelsForRepoPaginated(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-     * paginate the results.
+     * Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use
+     * `page` and `per_page` to paginate the results.
      */
     fun issuesListLabelsForRepoPages(
         clientConfig: ClientConfig,
@@ -3884,20 +3958,22 @@ object Issues {
         repo: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Label>, Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation.issuesListLabelsForRepoPages(
-            clientConfig,
-            owner,
-            repo,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForRepoOperation
+            .issuesListLabelsForRepoPages(
+                clientConfig,
+                owner,
+                repo,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Creates a label for the specified repository with the given name and color. The name and color parameters are
-     * required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
+     * Creates a label for the specified repository with the given name and color. The name and
+     * color parameters are required. The color must be a valid
+     * [hexadecimal color code](http://www.color-hex.com/).
      */
     suspend fun issuesCreateLabel(
         clientConfig: ClientConfig,
@@ -3906,7 +3982,7 @@ object Issues {
         name: String,
         color: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label =
         dev.octri.showcase.github.methods.IssuesCreateLabelOperation.issuesCreateLabel(
             clientConfig,
@@ -3919,8 +3995,9 @@ object Issues {
         )
 
     /**
-     * Creates a label for the specified repository with the given name and color. The name and color parameters are
-     * required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
+     * Creates a label for the specified repository with the given name and color. The name and
+     * color parameters are required. The color must be a valid
+     * [hexadecimal color code](http://www.color-hex.com/).
      */
     suspend fun issuesCreateLabelWithRawResponse(
         clientConfig: ClientConfig,
@@ -3929,28 +4006,29 @@ object Issues {
         name: String,
         color: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> =
-        dev.octri.showcase.github.methods.IssuesCreateLabelOperation.issuesCreateLabelWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            color,
-            description,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCreateLabelOperation
+            .issuesCreateLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                color,
+                description,
+                options,
+            )
 
     /**
-     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
-     * specify the label.
+     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the
+     * repository and `name` to specify the label.
      */
     suspend fun issuesGetLabel(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label =
         dev.octri.showcase.github.methods.IssuesGetLabelOperation.issuesGetLabel(
             clientConfig,
@@ -3961,15 +4039,15 @@ object Issues {
         )
 
     /**
-     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
-     * specify the label.
+     * Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the
+     * repository and `name` to specify the label.
      */
     suspend fun issuesGetLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> =
         dev.octri.showcase.github.methods.IssuesGetLabelOperation.issuesGetLabelWithRawResponse(
             clientConfig,
@@ -3980,8 +4058,9 @@ object Issues {
         )
 
     /**
-     * Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
-     * optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the label.
+     * Updates a label in a repository using its current name. Supply any fields you want to change;
+     * all body fields are optional, and `description` can contain at most 100 characters. Set
+     * `archived` to archive or unarchive the label.
      */
     suspend fun issuesUpdateLabel(
         clientConfig: ClientConfig,
@@ -3992,7 +4071,7 @@ object Issues {
         color: String? = null,
         description: String? = null,
         archived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Label =
         dev.octri.showcase.github.methods.IssuesUpdateLabelOperation.issuesUpdateLabel(
             clientConfig,
@@ -4007,8 +4086,9 @@ object Issues {
         )
 
     /**
-     * Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
-     * optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the label.
+     * Updates a label in a repository using its current name. Supply any fields you want to change;
+     * all body fields are optional, and `description` can contain at most 100 characters. Set
+     * `archived` to archive or unarchive the label.
      */
     suspend fun issuesUpdateLabelWithRawResponse(
         clientConfig: ClientConfig,
@@ -4019,30 +4099,31 @@ object Issues {
         color: String? = null,
         description: String? = null,
         archived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Label> =
-        dev.octri.showcase.github.methods.IssuesUpdateLabelOperation.issuesUpdateLabelWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            newName,
-            color,
-            description,
-            archived,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesUpdateLabelOperation
+            .issuesUpdateLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                newName,
+                color,
+                description,
+                archived,
+                options,
+            )
 
     /**
-     * Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
-     * the label to remove with `name`.
+     * Deletes a label from a repository using its name. Identify the repository with `owner` and
+     * `repo`, and specify the label to remove with `name`.
      */
     suspend fun issuesDeleteLabel(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesDeleteLabelOperation.issuesDeleteLabel(
             clientConfig,
@@ -4053,27 +4134,28 @@ object Issues {
         )
 
     /**
-     * Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
-     * the label to remove with `name`.
+     * Deletes a label from a repository using its name. Identify the repository with `owner` and
+     * `repo`, and specify the label to remove with `name`.
      */
     suspend fun issuesDeleteLabelWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesDeleteLabelOperation.issuesDeleteLabelWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            name,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDeleteLabelOperation
+            .issuesDeleteLabelWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                name,
+                options,
+            )
 
     /**
-     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-     * and `per_page` to paginate the results.
+     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and
+     * `direction`; use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListMilestones(
         clientConfig: ClientConfig,
@@ -4084,7 +4166,7 @@ object Issues {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Milestone> =
         dev.octri.showcase.github.methods.IssuesListMilestonesOperation.issuesListMilestones(
             clientConfig,
@@ -4099,8 +4181,8 @@ object Issues {
         )
 
     /**
-     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-     * and `per_page` to paginate the results.
+     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and
+     * `direction`; use `page` and `per_page` to paginate the results.
      */
     suspend fun issuesListMilestonesWithRawResponse(
         clientConfig: ClientConfig,
@@ -4111,23 +4193,24 @@ object Issues {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Milestone>> =
-        dev.octri.showcase.github.methods.IssuesListMilestonesOperation.issuesListMilestonesWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListMilestonesOperation
+            .issuesListMilestonesWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Lists milestones for a repository. Filter by `state` and control ordering with `sort`
-     * and `direction`; use `page` and `per_page` to paginate the results.
+     * Iterates through all pages: Lists milestones for a repository. Filter by `state` and control
+     * ordering with `sort` and `direction`; use `page` and `per_page` to paginate the results.
      */
     fun issuesListMilestonesPaginated(
         clientConfig: ClientConfig,
@@ -4138,23 +4221,24 @@ object Issues {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Milestone> =
-        dev.octri.showcase.github.methods.IssuesListMilestonesOperation.issuesListMilestonesPaginated(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            sort,
-            direction,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListMilestonesOperation
+            .issuesListMilestonesPaginated(
+                clientConfig,
+                owner,
+                repo,
+                state,
+                sort,
+                direction,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-     * and `per_page` to paginate the results.
+     * Lists milestones for a repository. Filter by `state` and control ordering with `sort` and
+     * `direction`; use `page` and `per_page` to paginate the results.
      */
     fun issuesListMilestonesPages(
         clientConfig: ClientConfig,
@@ -4165,7 +4249,7 @@ object Issues {
         direction: IssuesListMilestonesDirection? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Milestone>, Milestone>> =
         dev.octri.showcase.github.methods.IssuesListMilestonesOperation.issuesListMilestonesPages(
             clientConfig,
@@ -4180,8 +4264,9 @@ object Issues {
         )
 
     /**
-     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and
-     * `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
+     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`,
+     * `description`, and `due_on` date. A 201 response returns the created milestone with its
+     * generated identifier and milestone details.
      */
     suspend fun issuesCreateMilestone(
         clientConfig: ClientConfig,
@@ -4191,7 +4276,7 @@ object Issues {
         state: IssuesCreateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone =
         dev.octri.showcase.github.methods.IssuesCreateMilestoneOperation.issuesCreateMilestone(
             clientConfig,
@@ -4205,8 +4290,9 @@ object Issues {
         )
 
     /**
-     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and
-     * `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
+     * Creates a milestone in a repository. Provide a `title` and optionally set its `state`,
+     * `description`, and `due_on` date. A 201 response returns the created milestone with its
+     * generated identifier and milestone details.
      */
     suspend fun issuesCreateMilestoneWithRawResponse(
         clientConfig: ClientConfig,
@@ -4216,28 +4302,27 @@ object Issues {
         state: IssuesCreateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> =
-        dev.octri.showcase.github.methods.IssuesCreateMilestoneOperation.issuesCreateMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            title,
-            state,
-            description,
-            dueOn,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesCreateMilestoneOperation
+            .issuesCreateMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                title,
+                state,
+                description,
+                dueOn,
+                options,
+            )
 
-    /**
-     * Gets a milestone using the given milestone number.
-     */
+    /** Gets a milestone using the given milestone number. */
     suspend fun issuesGetMilestone(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone =
         dev.octri.showcase.github.methods.IssuesGetMilestoneOperation.issuesGetMilestone(
             clientConfig,
@@ -4247,27 +4332,26 @@ object Issues {
             options,
         )
 
-    /**
-     * Gets a milestone using the given milestone number.
-     */
+    /** Gets a milestone using the given milestone number. */
     suspend fun issuesGetMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> =
-        dev.octri.showcase.github.methods.IssuesGetMilestoneOperation.issuesGetMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesGetMilestoneOperation
+            .issuesGetMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                options,
+            )
 
     /**
-     * Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the milestone
-     * properties you want to change; `state` can be `open` or `closed`.
+     * Updates an existing milestone in a repository. Identify it with `milestone_number` and
+     * provide only the milestone properties you want to change; `state` can be `open` or `closed`.
      */
     suspend fun issuesUpdateMilestone(
         clientConfig: ClientConfig,
@@ -4278,7 +4362,7 @@ object Issues {
         state: IssuesUpdateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Milestone =
         dev.octri.showcase.github.methods.IssuesUpdateMilestoneOperation.issuesUpdateMilestone(
             clientConfig,
@@ -4293,8 +4377,8 @@ object Issues {
         )
 
     /**
-     * Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the milestone
-     * properties you want to change; `state` can be `open` or `closed`.
+     * Updates an existing milestone in a repository. Identify it with `milestone_number` and
+     * provide only the milestone properties you want to change; `state` can be `open` or `closed`.
      */
     suspend fun issuesUpdateMilestoneWithRawResponse(
         clientConfig: ClientConfig,
@@ -4305,29 +4389,28 @@ object Issues {
         state: IssuesUpdateMilestoneStateEnum? = null,
         description: String? = null,
         dueOn: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Milestone> =
-        dev.octri.showcase.github.methods.IssuesUpdateMilestoneOperation.issuesUpdateMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            title,
-            state,
-            description,
-            dueOn,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesUpdateMilestoneOperation
+            .issuesUpdateMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                title,
+                state,
+                description,
+                dueOn,
+                options,
+            )
 
-    /**
-     * Deletes a milestone using the given milestone number.
-     */
+    /** Deletes a milestone using the given milestone number. */
     suspend fun issuesDeleteMilestone(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.github.methods.IssuesDeleteMilestoneOperation.issuesDeleteMilestone(
             clientConfig,
@@ -4337,27 +4420,24 @@ object Issues {
             options,
         )
 
-    /**
-     * Deletes a milestone using the given milestone number.
-     */
+    /** Deletes a milestone using the given milestone number. */
     suspend fun issuesDeleteMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         milestoneNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.github.methods.IssuesDeleteMilestoneOperation.issuesDeleteMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesDeleteMilestoneOperation
+            .issuesDeleteMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                options,
+            )
 
-    /**
-     * Lists labels for issues in a milestone.
-     */
+    /** Lists labels for issues in a milestone. */
     suspend fun issuesListLabelsForMilestone(
         clientConfig: ClientConfig,
         owner: String,
@@ -4365,21 +4445,20 @@ object Issues {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Label> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation.issuesListLabelsForMilestone(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation
+            .issuesListLabelsForMilestone(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists labels for issues in a milestone.
-     */
+    /** Lists labels for issues in a milestone. */
     suspend fun issuesListLabelsForMilestoneWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -4387,21 +4466,20 @@ object Issues {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation.issuesListLabelsForMilestoneWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation
+            .issuesListLabelsForMilestoneWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Iterates through all pages: Lists labels for issues in a milestone.
-     */
+    /** Iterates through all pages: Lists labels for issues in a milestone. */
     fun issuesListLabelsForMilestonePaginated(
         clientConfig: ClientConfig,
         owner: String,
@@ -4409,21 +4487,20 @@ object Issues {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Label> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation.issuesListLabelsForMilestonePaginated(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation
+            .issuesListLabelsForMilestonePaginated(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
 
-    /**
-     * Lists labels for issues in a milestone.
-     */
+    /** Lists labels for issues in a milestone. */
     fun issuesListLabelsForMilestonePages(
         clientConfig: ClientConfig,
         owner: String,
@@ -4431,36 +4508,37 @@ object Issues {
         milestoneNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Label>, Label>> =
-        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation.issuesListLabelsForMilestonePages(
-            clientConfig,
-            owner,
-            repo,
-            milestoneNumber,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListLabelsForMilestoneOperation
+            .issuesListLabelsForMilestonePages(
+                clientConfig,
+                owner,
+                repo,
+                milestoneNumber,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * List issues across owned and member repositories assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForAuthenticatedUser(
         clientConfig: ClientConfig,
@@ -4472,39 +4550,40 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Issue> =
-        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation.issuesListForAuthenticatedUser(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation
+            .issuesListForAuthenticatedUser(
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * List issues across owned and member repositories assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     suspend fun issuesListForAuthenticatedUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -4516,39 +4595,41 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Issue>> =
-        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation.issuesListForAuthenticatedUserWithRawResponse(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation
+            .issuesListForAuthenticatedUserWithRawResponse(
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
-     * Iterates through all pages: List issues across owned and member repositories assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * Iterates through all pages: List issues across owned and member repositories assigned to the
+     * authenticated user.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForAuthenticatedUserPaginated(
         clientConfig: ClientConfig,
@@ -4560,39 +4641,40 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Issue> =
-        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation.issuesListForAuthenticatedUserPaginated(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation
+            .issuesListForAuthenticatedUserPaginated(
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 
     /**
      * List issues across owned and member repositories assigned to the authenticated user.
-     * > [!NOTE]
-     * > GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this
-     * reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull
-     * requests by the `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints
-     * will be an _issue id_. To find out the pull request id, use the "[List pull
-     * requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint.
-     * This endpoint supports the following custom media types. For more information, see "[Media
-     * types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is
-     *   the default if you do not pass any specific media type.
-     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response
-     *   will include `body_text`.
-     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-     *   `body_html`.
-     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include
-     *   `body`, `body_text`, and `body_html`.
+     * > [!NOTE] GitHub's REST API considers every pull request an issue, but not every issue is a
+     * > pull request. For this reason, "Issues" endpoints may return both issues and pull requests
+     * > in the response. You can identify pull requests by the `pull_request` key. Be aware that
+     * > the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find
+     * > out the pull request id, use the "[List pull
+     * > requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This
+     * > endpoint supports the following custom media types. For more information, see "[Media
+     * > types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
+     * - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+     *   `body`. This is the default if you do not pass any specific media type.
+     * - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown
+     *   body. Response will include `body_text`.
+     * - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+     *   Response will include `body_html`.
+     * - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations.
+     *   Response will include `body`, `body_text`, and `body_html`.
      */
     fun issuesListForAuthenticatedUserPages(
         clientConfig: ClientConfig,
@@ -4604,18 +4686,19 @@ object Issues {
         since: OffsetDateTime? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Issue>, Issue>> =
-        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation.issuesListForAuthenticatedUserPages(
-            clientConfig,
-            filter,
-            state,
-            labels,
-            sort,
-            direction,
-            since,
-            perPage,
-            page,
-            options,
-        )
+        dev.octri.showcase.github.methods.IssuesListForAuthenticatedUserOperation
+            .issuesListForAuthenticatedUserPages(
+                clientConfig,
+                filter,
+                state,
+                labels,
+                sort,
+                direction,
+                since,
+                perPage,
+                page,
+                options,
+            )
 }

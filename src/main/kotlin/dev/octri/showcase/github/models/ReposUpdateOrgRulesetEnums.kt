@@ -6,14 +6,13 @@ package dev.octri.showcase.github.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The target of the ruleset
- */
-class ReposUpdateOrgRulesetTargetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateOrgRulesetTargetEnum && value == other.value
+/** The target of the ruleset */
+class ReposUpdateOrgRulesetTargetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateOrgRulesetTargetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,6 +23,7 @@ class ReposUpdateOrgRulesetTargetEnum private constructor(
         @JvmField val REPOSITORY = ReposUpdateOrgRulesetTargetEnum("repository")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateOrgRulesetTargetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateOrgRulesetTargetEnum(value)
     }
 }

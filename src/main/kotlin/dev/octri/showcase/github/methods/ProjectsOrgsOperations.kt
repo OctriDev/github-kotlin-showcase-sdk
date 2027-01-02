@@ -29,14 +29,13 @@ internal object ProjectsListForOrgOperation {
      *
      * @param org The organization name. The name is not case sensitive.
      * @param q Limit results to projects of the specified type.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      */
     suspend fun projectsListForOrg(
         clientConfig: ClientConfig,
@@ -45,12 +44,24 @@ internal object ProjectsListForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2> {
-        return projectsListForOrgWithRawResponse(clientConfig, org, q, before, after, perPage, options).data
+        return projectsListForOrgWithRawResponse(
+                clientConfig,
+                org,
+                q,
+                before,
+                after,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [projectsListForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsListForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsListForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -58,22 +69,23 @@ internal object ProjectsListForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2>> {
         return SdkClient.request<List<ProjectsV2>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/projectsV2",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "projectsListForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -81,8 +93,9 @@ internal object ProjectsListForOrgOperation {
 
 internal object ProjectsGetForOrgOperation {
     /**
-     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
-     * organization and project. The response includes project details such as its title, owner, visibility, and state.
+     * Retrieves a specific project owned by an organization. Use `org` and `project_number` to
+     * identify the organization and project. The response includes project details such as its
+     * title, owner, visibility, and state.
      *
      * Get a specific organization-owned project.
      *
@@ -93,17 +106,20 @@ internal object ProjectsGetForOrgOperation {
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2 {
         return projectsGetForOrgWithRawResponse(clientConfig, projectNumber, org, options).data
     }
 
-    /** [projectsGetForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetForOrg], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsGetForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2> {
         return SdkClient.request<ProjectsV2>(
             SdkClient.RequestSpec(
@@ -113,7 +129,7 @@ internal object ProjectsGetForOrgOperation {
                 config = clientConfig,
                 operationId = "projectsGetForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -134,14 +150,22 @@ internal object ProjectsCreateDraftItemForOrgOperation {
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
-        return projectsCreateDraftItemForOrgWithRawResponse(clientConfig, org, projectNumber, title, body, options).data
+        return projectsCreateDraftItemForOrgWithRawResponse(
+                clientConfig,
+                org,
+                projectNumber,
+                title,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsCreateDraftItemForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [projectsCreateDraftItemForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsCreateDraftItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -149,7 +173,7 @@ internal object ProjectsCreateDraftItemForOrgOperation {
         projectNumber: Long,
         title: String,
         body: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> {
         return SdkClient.request<ProjectsV2ItemSimple>(
             SdkClient.RequestSpec(
@@ -160,7 +184,7 @@ internal object ProjectsCreateDraftItemForOrgOperation {
                 body = SdkClient.bodyMap("title" to title, "body" to SdkClient.omitIfNull(body)),
                 operationId = "projectsCreateDraftItemForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -172,14 +196,13 @@ internal object ProjectsListFieldsForOrgOperation {
      *
      * @param projectNumber The project's number.
      * @param org The organization name. The name is not case sensitive.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun projectsListFieldsForOrg(
         clientConfig: ClientConfig,
@@ -188,21 +211,23 @@ internal object ProjectsListFieldsForOrgOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2Field> {
         return projectsListFieldsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            perPage,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                org,
+                perPage,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListFieldsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsListFieldsForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListFieldsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -211,7 +236,7 @@ internal object ProjectsListFieldsForOrgOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2Field>> {
         return SdkClient.request<List<ProjectsV2Field>>(
             SdkClient.RequestSpec(
@@ -219,14 +244,15 @@ internal object ProjectsListFieldsForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/fields",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "projectsListFieldsForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -234,9 +260,9 @@ internal object ProjectsListFieldsForOrgOperation {
 
 internal object ProjectsAddFieldForOrgOperation {
     /**
-     * Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-     * such as an issue field reference or a named field with its data type. A single-select field configuration
-     * includes its available options.
+     * Creates a field in an organization-owned project. Supply a request body matching a supported
+     * field configuration, such as an issue field reference or a named field with its data type. A
+     * single-select field configuration includes its available options.
      *
      * Add a field to an organization-owned project.
      *
@@ -248,18 +274,28 @@ internal object ProjectsAddFieldForOrgOperation {
         projectNumber: Long,
         org: String,
         body: ProjectsAddFieldForOrgBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
-        return projectsAddFieldForOrgWithRawResponse(clientConfig, projectNumber, org, body, options).data
+        return projectsAddFieldForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [projectsAddFieldForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsAddFieldForOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsAddFieldForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         body: ProjectsAddFieldForOrgBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> {
         return SdkClient.request<ProjectsV2Field>(
             SdkClient.RequestSpec(
@@ -270,11 +306,12 @@ internal object ProjectsAddFieldForOrgOperation {
                 body = body,
                 operationId = "projectsAddFieldForOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -293,18 +330,28 @@ internal object ProjectsGetFieldForOrgOperation {
         projectNumber: Long,
         fieldId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2Field {
-        return projectsGetFieldForOrgWithRawResponse(clientConfig, projectNumber, fieldId, org, options).data
+        return projectsGetFieldForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                fieldId,
+                org,
+                options,
+            )
+            .data
     }
 
-    /** [projectsGetFieldForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetFieldForOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsGetFieldForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         fieldId: Long,
         org: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2Field> {
         return SdkClient.request<ProjectsV2Field>(
             SdkClient.RequestSpec(
@@ -315,7 +362,7 @@ internal object ProjectsGetFieldForOrgOperation {
                 config = clientConfig,
                 operationId = "projectsGetFieldForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -323,23 +370,22 @@ internal object ProjectsGetFieldForOrgOperation {
 
 internal object ProjectsListItemsForOrgOperation {
     /**
-     * List all items for a specific organization-owned project accessible by the authenticated user.
+     * List all items for a specific organization-owned project accessible by the authenticated
+     * user.
      *
      * @param projectNumber The project's number.
      * @param org The organization name. The name is not case sensitive.
-     * @param q Search query to filter items, see Filtering projects for more
-     *   information.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param q Search query to filter items, see Filtering projects for more information.
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: `fields[]=123&fields[]=456&fields[]=789` or
+     *   `fields=123,456,789`
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      */
     suspend fun projectsListItemsForOrg(
         clientConfig: ClientConfig,
@@ -350,23 +396,25 @@ internal object ProjectsListItemsForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return projectsListItemsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            q,
-            fields,
-            before,
-            after,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                org,
+                q,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListItemsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsListItemsForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListItemsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -377,7 +425,7 @@ internal object ProjectsListItemsForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> {
         return SdkClient.request<List<ProjectsV2ItemWithContent>>(
             SdkClient.RequestSpec(
@@ -385,16 +433,17 @@ internal object ProjectsListItemsForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "q" to SdkClient.queryValue(q),
-                    "fields" to SdkClient.queryValue(fields),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "q" to SdkClient.queryValue(q),
+                        "fields" to SdkClient.queryValue(fields),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "projectsListItemsForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -406,10 +455,8 @@ internal object ProjectsAddItemForOrgOperation {
      *
      * @param org The organization name. The name is not case sensitive.
      * @param projectNumber The project's number.
-     * @param type The type of item to add to the project. Must be either Issue or
-     *   PullRequest.
-     * @param id The unique identifier of the issue or pull request to add to the
-     *   project.
+     * @param type The type of item to add to the project. Must be either Issue or PullRequest.
+     * @param id The unique identifier of the issue or pull request to add to the project.
      * @param owner The repository owner login.
      * @param repo The repository name.
      * @param number The issue or pull request number.
@@ -423,22 +470,26 @@ internal object ProjectsAddItemForOrgOperation {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemSimple {
         return projectsAddItemForOrgWithRawResponse(
-            clientConfig,
-            org,
-            projectNumber,
-            type,
-            id,
-            owner,
-            repo,
-            number,
-            options
-        ).data
+                clientConfig,
+                org,
+                projectNumber,
+                type,
+                id,
+                owner,
+                repo,
+                number,
+                options,
+            )
+            .data
     }
 
-    /** [projectsAddItemForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsAddItemForOrg], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun projectsAddItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
@@ -448,7 +499,7 @@ internal object ProjectsAddItemForOrgOperation {
         owner: String? = null,
         repo: String? = null,
         number: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemSimple> {
         return SdkClient.request<ProjectsV2ItemSimple>(
             SdkClient.RequestSpec(
@@ -456,16 +507,17 @@ internal object ProjectsAddItemForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/items",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "type" to type,
-                    "id" to SdkClient.omitIfNull(id),
-                    "owner" to SdkClient.omitIfNull(owner),
-                    "repo" to SdkClient.omitIfNull(repo),
-                    "number" to SdkClient.omitIfNull(number)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "type" to type,
+                        "id" to SdkClient.omitIfNull(id),
+                        "owner" to SdkClient.omitIfNull(owner),
+                        "repo" to SdkClient.omitIfNull(repo),
+                        "number" to SdkClient.omitIfNull(number),
+                    ),
                 operationId = "projectsAddItemForOrg",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -478,9 +530,9 @@ internal object ProjectsGetOrgItemOperation {
      * @param projectNumber The project's number.
      * @param org The organization name. The name is not case sensitive.
      * @param itemId The unique identifier of the project item.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   fields\[\]=123&fields\[\]=456&fields\[\]=789 or fields=123,456,789
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: fields\[\]=123&fields\[\]=456&fields\[\]=789 or
+     *   fields=123,456,789
      */
     suspend fun projectsGetOrgItem(
         clientConfig: ClientConfig,
@@ -488,19 +540,30 @@ internal object ProjectsGetOrgItemOperation {
         org: String,
         itemId: Long,
         fields: ProjectsGetOrgItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
-        return projectsGetOrgItemWithRawResponse(clientConfig, projectNumber, org, itemId, fields, options).data
+        return projectsGetOrgItemWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                fields,
+                options,
+            )
+            .data
     }
 
-    /** [projectsGetOrgItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [projectsGetOrgItem], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun projectsGetOrgItemWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
         fields: ProjectsGetOrgItemFields? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> {
         return SdkClient.request<ProjectsV2ItemWithContent>(
             SdkClient.RequestSpec(
@@ -512,7 +575,7 @@ internal object ProjectsGetOrgItemOperation {
                 query = mapOf("fields" to SdkClient.queryValue(fields)),
                 operationId = "projectsGetOrgItem",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -533,13 +596,22 @@ internal object ProjectsUpdateItemForOrgOperation {
         org: String,
         itemId: Long,
         fields: List<Projects.ProjectsUpdateItemForOrgFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2ItemWithContent {
-        return projectsUpdateItemForOrgWithRawResponse(clientConfig, projectNumber, org, itemId, fields, options).data
+        return projectsUpdateItemForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                fields,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsUpdateItemForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsUpdateItemForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsUpdateItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -547,7 +619,7 @@ internal object ProjectsUpdateItemForOrgOperation {
         org: String,
         itemId: Long,
         fields: List<Projects.ProjectsUpdateItemForOrgFieldsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2ItemWithContent> {
         return SdkClient.request<ProjectsV2ItemWithContent>(
             SdkClient.RequestSpec(
@@ -559,12 +631,13 @@ internal object ProjectsUpdateItemForOrgOperation {
                 body = SdkClient.bodyMap("fields" to fields),
                 operationId = "projectsUpdateItemForOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -583,20 +656,28 @@ internal object ProjectsDeleteItemForOrgOperation {
         projectNumber: Long,
         org: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return projectsDeleteItemForOrgWithRawResponse(clientConfig, projectNumber, org, itemId, options).data
+        return projectsDeleteItemForOrgWithRawResponse(
+                clientConfig,
+                projectNumber,
+                org,
+                itemId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsDeleteItemForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsDeleteItemForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsDeleteItemForOrgWithRawResponse(
         clientConfig: ClientConfig,
         projectNumber: Long,
         org: String,
         itemId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -608,7 +689,7 @@ internal object ProjectsDeleteItemForOrgOperation {
                 operationId = "projectsDeleteItemForOrg",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -616,30 +697,27 @@ internal object ProjectsDeleteItemForOrgOperation {
 
 internal object ProjectsCreateViewForOrgOperation {
     /**
-     * Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-     * displayed and filtered.
+     * Create a new view in an organization-owned project. Views allow you to customize how items in
+     * a project are displayed and filtered.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param projectNumber The project's number.
      * @param name The name of the view.
      * @param layout The layout of the view.
-     * @param filter The filter query for the view. See Filtering projects for more
-     *   information.
-     * @param visibleFields `visible_fields` is not applicable to `roadmap` layout
-     *   views. For `table` and `board` layouts, this represents the field IDs that
-     *   should be visible in the view. If not provided, the default visible fields
-     *   will be used.
-     * @param sortBy Sorting configuration for the view. Each element is a
-     *   two-element array of `[field_id, direction]` where `direction` is `"asc"` or
-     *   `"desc"`. Supports multiple sort criteria applied in order.
-     * @param groupBy The field IDs to group items by (horizontal grouping). Supports
-     *   a single field. The field must support grouping; fields such as `Title`,
-     *   `Reviewers`, `Linked pull requests`, `Sub-issues progress`, `Tracked by`, and
-     *   `Tracks` cannot be grouped on.
-     * @param verticalGroupBy The field IDs to use as columns in `board` layout
-     *   (vertical grouping). Supports a single field. The field must support grouping;
-     *   fields such as `Title`, `Reviewers`, `Linked pull requests`, `Sub-issues
-     *   progress`, `Tracked by`, and `Tracks` cannot be grouped on.
+     * @param filter The filter query for the view. See Filtering projects for more information.
+     * @param visibleFields `visible_fields` is not applicable to `roadmap` layout views. For
+     *   `table` and `board` layouts, this represents the field IDs that should be visible in the
+     *   view. If not provided, the default visible fields will be used.
+     * @param sortBy Sorting configuration for the view. Each element is a two-element array of
+     *   `[field_id, direction]` where `direction` is `"asc"` or `"desc"`. Supports multiple sort
+     *   criteria applied in order.
+     * @param groupBy The field IDs to group items by (horizontal grouping). Supports a single
+     *   field. The field must support grouping; fields such as `Title`, `Reviewers`, `Linked pull
+     *   requests`, `Sub-issues progress`, `Tracked by`, and `Tracks` cannot be grouped on.
+     * @param verticalGroupBy The field IDs to use as columns in `board` layout (vertical grouping).
+     *   Supports a single field. The field must support grouping; fields such as `Title`,
+     *   `Reviewers`, `Linked pull requests`, `Sub-issues progress`, `Tracked by`, and `Tracks`
+     *   cannot be grouped on.
      */
     suspend fun projectsCreateViewForOrg(
         clientConfig: ClientConfig,
@@ -652,25 +730,27 @@ internal object ProjectsCreateViewForOrgOperation {
         sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectsV2View {
         return projectsCreateViewForOrgWithRawResponse(
-            clientConfig,
-            org,
-            projectNumber,
-            name,
-            layout,
-            filter,
-            visibleFields,
-            sortBy,
-            groupBy,
-            verticalGroupBy,
-            options
-        ).data
+                clientConfig,
+                org,
+                projectNumber,
+                name,
+                layout,
+                filter,
+                visibleFields,
+                sortBy,
+                groupBy,
+                verticalGroupBy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsCreateViewForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [projectsCreateViewForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsCreateViewForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -683,14 +763,18 @@ internal object ProjectsCreateViewForOrgOperation {
         sortBy: List<List<ProjectsCreateViewForOrgBodySortByItemItem>>? = null,
         groupBy: List<Long>? = null,
         verticalGroupBy: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectsV2View> {
         if (groupBy != null) {
             Validation.validateItems("group_by", groupBy, Validation.LengthOpts(max = 1))
         }
 
         if (verticalGroupBy != null) {
-            Validation.validateItems("vertical_group_by", verticalGroupBy, Validation.LengthOpts(max = 1))
+            Validation.validateItems(
+                "vertical_group_by",
+                verticalGroupBy,
+                Validation.LengthOpts(max = 1),
+            )
         }
 
         return SdkClient.request<ProjectsV2View>(
@@ -699,24 +783,26 @@ internal object ProjectsCreateViewForOrgOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/projectsV2" +
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/views",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "layout" to layout,
-                    "filter" to SdkClient.omitIfNull(filter),
-                    "visible_fields" to SdkClient.omitIfNull(visibleFields),
-                    "sort_by" to SdkClient.omitIfNull(sortBy),
-                    "group_by" to SdkClient.omitIfNull(groupBy),
-                    "vertical_group_by" to SdkClient.omitIfNull(verticalGroupBy)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "layout" to layout,
+                        "filter" to SdkClient.omitIfNull(filter),
+                        "visible_fields" to SdkClient.omitIfNull(visibleFields),
+                        "sort_by" to SdkClient.omitIfNull(sortBy),
+                        "group_by" to SdkClient.omitIfNull(groupBy),
+                        "vertical_group_by" to SdkClient.omitIfNull(verticalGroupBy),
+                    ),
                 operationId = "projectsCreateViewForOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to ValidationError::class.java,
-                    "503" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                        "503" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -729,17 +815,16 @@ internal object ProjectsListViewItemsForOrgOperation {
      * @param projectNumber The project's number.
      * @param org The organization name. The name is not case sensitive.
      * @param viewNumber The number that identifies the project view.
-     * @param fields Limit results to specific fields, by their IDs. If not
-     *   specified, the title field will be returned. Example:
-     *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param fields Limit results to specific fields, by their IDs. If not specified, the title
+     *   field will be returned. Example: `fields[]=123&fields[]=456&fields[]=789` or
+     *   `fields=123,456,789`
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
      */
     suspend fun projectsListViewItemsForOrg(
         clientConfig: ClientConfig,
@@ -750,24 +835,25 @@ internal object ProjectsListViewItemsForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<ProjectsV2ItemWithContent> {
         return projectsListViewItemsForOrgWithRawResponse(
-            clientConfig,
-            projectNumber,
-            org,
-            viewNumber,
-            fields,
-            before,
-            after,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                projectNumber,
+                org,
+                viewNumber,
+                fields,
+                before,
+                after,
+                perPage,
+                options,
+            )
+            .data
     }
 
     /**
-     * [projectsListViewItemsForOrg], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [projectsListViewItemsForOrg], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun projectsListViewItemsForOrgWithRawResponse(
         clientConfig: ClientConfig,
@@ -778,7 +864,7 @@ internal object ProjectsListViewItemsForOrgOperation {
         before: String? = null,
         after: String? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<ProjectsV2ItemWithContent>> {
         return SdkClient.request<List<ProjectsV2ItemWithContent>>(
             SdkClient.RequestSpec(
@@ -787,19 +873,21 @@ internal object ProjectsListViewItemsForOrgOperation {
                     "/${SdkClient.encodePathSegment(projectNumber, name = "project_number")}/views" +
                     "/${SdkClient.encodePathSegment(viewNumber, name = "view_number")}/items",
                 config = clientConfig,
-                query = mapOf(
-                    "fields" to SdkClient.queryValue(fields),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after),
-                    "per_page" to SdkClient.queryValue(perPage)
-                ),
+                query =
+                    mapOf(
+                        "fields" to SdkClient.queryValue(fields),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "projectsListViewItemsForOrg",
                 options = options,
-                errors = mapOf(
-                    "401" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                    ),
             )
         )
     }

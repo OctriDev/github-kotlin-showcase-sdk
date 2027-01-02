@@ -29,39 +29,35 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ActionsListWorkflowRunsForRepoOperation {
     /**
-     * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository. This endpoint will return up to 1,000 results for each search when using the following
-     * parameters: `actor`, `branch`,…
+     * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
+     * will return up to 1,000 results for each search when using the following parameters: `actor`,
+     * `branch`,…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param actor Returns someone's workflow runs. Use the login for the user who
-     *   created the `push` associated with the check suite or workflow run.
-     * @param branch Returns workflow runs associated with a branch. Use the name of
-     *   the branch of the `push`.
-     * @param event Returns workflow run triggered by the event you specify. For
-     *   example, `push`, `pull_request` or `issue`. For more information, see "Events
-     *   that trigger workflows."
-     * @param status Returns workflow runs with the check run `status` or
-     *   `conclusion` that you specify. For example, a conclusion can be `success` or a
-     *   status can be `in_progress`. Only GitHub Actions can set a status of
-     *   `waiting`, `pending`, or `requested`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param created Returns workflow runs created within the given date-time range.
-     *   For more information on the syntax, see "Understanding the search syntax."
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
-     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you
-     *   specify.
-     * @param headSha Only returns workflow runs that are associated with the
-     *   specified `head_sha`.
+     * @param actor Returns someone's workflow runs. Use the login for the user who created the
+     *   `push` associated with the check suite or workflow run.
+     * @param branch Returns workflow runs associated with a branch. Use the name of the branch of
+     *   the `push`.
+     * @param event Returns workflow run triggered by the event you specify. For example, `push`,
+     *   `pull_request` or `issue`. For more information, see "Events that trigger workflows."
+     * @param status Returns workflow runs with the check run `status` or `conclusion` that you
+     *   specify. For example, a conclusion can be `success` or a status can be `in_progress`. Only
+     *   GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param created Returns workflow runs created within the given date-time range. For more
+     *   information on the syntax, see "Understanding the search syntax."
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
+     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you specify.
+     * @param headSha Only returns workflow runs that are associated with the specified `head_sha`.
      */
     suspend fun actionsListWorkflowRunsForRepo(
         clientConfig: ClientConfig,
@@ -77,29 +73,30 @@ internal object ActionsListWorkflowRunsForRepoOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListWorkflowRunsForRepoResponse {
         return actionsListWorkflowRunsForRepoWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            actor,
-            branch,
-            event,
-            status,
-            perPage,
-            page,
-            created,
-            excludePullRequests,
-            checkSuiteId,
-            headSha,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                actor,
+                branch,
+                event,
+                status,
+                perPage,
+                page,
+                created,
+                excludePullRequests,
+                checkSuiteId,
+                headSha,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListWorkflowRunsForRepo], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListWorkflowRunsForRepo], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListWorkflowRunsForRepoWithRawResponse(
         clientConfig: ClientConfig,
@@ -115,7 +112,7 @@ internal object ActionsListWorkflowRunsForRepoOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListWorkflowRunsForRepoResponse> {
         if (created != null) {
             Validation.validateDateTime("created", created)
@@ -127,58 +124,55 @@ internal object ActionsListWorkflowRunsForRepoOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runs",
                 config = clientConfig,
-                query = mapOf(
-                    "actor" to SdkClient.queryValue(actor),
-                    "branch" to SdkClient.queryValue(branch),
-                    "event" to SdkClient.queryValue(event),
-                    "status" to SdkClient.queryValue(status),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "created" to
-                            SdkClient.queryValue(created, format = "date-time"), "exclude_pull_requests" to
-                            SdkClient.queryValue(excludePullRequests),
-                            "check_suite_id" to SdkClient.queryValue(checkSuiteId),
-                            "head_sha" to SdkClient.queryValue(headSha)),
+                query =
+                    mapOf(
+                        "actor" to SdkClient.queryValue(actor),
+                        "branch" to SdkClient.queryValue(branch),
+                        "event" to SdkClient.queryValue(event),
+                        "status" to SdkClient.queryValue(status),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "created" to SdkClient.queryValue(created, format = "date-time"),
+                        "exclude_pull_requests" to SdkClient.queryValue(excludePullRequests),
+                        "check_suite_id" to SdkClient.queryValue(checkSuiteId),
+                        "head_sha" to SdkClient.queryValue(headSha),
+                    ),
                 operationId = "actionsListWorkflowRunsForRepo",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository. This endpoint will return up to 1,000 results for each search when using the following
-     * parameters: `actor`, `branch`,…
+     * Lists all workflow runs for a repository. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
+     * will return up to 1,000 results for each search when using the following parameters: `actor`,
+     * `branch`,…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param actor Returns someone's workflow runs. Use the login for the user who
-     *   created the `push` associated with the check suite or workflow run.
-     * @param branch Returns workflow runs associated with a branch. Use the name of
-     *   the branch of the `push`.
-     * @param event Returns workflow run triggered by the event you specify. For
-     *   example, `push`, `pull_request` or `issue`. For more information, see "Events
-     *   that trigger workflows."
-     * @param status Returns workflow runs with the check run `status` or
-     *   `conclusion` that you specify. For example, a conclusion can be `success` or a
-     *   status can be `in_progress`. Only GitHub Actions can set a status of
-     *   `waiting`, `pending`, or `requested`.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param created Returns workflow runs created within the given date-time range.
-     *   For more information on the syntax, see "Understanding the search syntax."
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
-     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you
-     *   specify.
-     * @param headSha Only returns workflow runs that are associated with the
-     *   specified `head_sha`.
+     * @param actor Returns someone's workflow runs. Use the login for the user who created the
+     *   `push` associated with the check suite or workflow run.
+     * @param branch Returns workflow runs associated with a branch. Use the name of the branch of
+     *   the `push`.
+     * @param event Returns workflow run triggered by the event you specify. For example, `push`,
+     *   `pull_request` or `issue`. For more information, see "Events that trigger workflows."
+     * @param status Returns workflow runs with the check run `status` or `conclusion` that you
+     *   specify. For example, a conclusion can be `success` or a status can be `in_progress`. Only
+     *   GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param created Returns workflow runs created within the given date-time range. For more
+     *   information on the syntax, see "Understanding the search syntax."
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
+     * @param checkSuiteId Returns workflow runs with the `check_suite_id` that you specify.
+     * @param headSha Only returns workflow runs that are associated with the specified `head_sha`.
      */
     fun actionsListWorkflowRunsForRepoPaginated(
         clientConfig: ClientConfig,
@@ -194,7 +188,7 @@ internal object ActionsListWorkflowRunsForRepoOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WorkflowRun> =
         sdkItems(
             actionsListWorkflowRunsForRepoPages(
@@ -211,7 +205,7 @@ internal object ActionsListWorkflowRunsForRepoOperation {
                 excludePullRequests,
                 checkSuiteId,
                 headSha,
-                options
+                options,
             )
         )
 
@@ -230,44 +224,46 @@ internal object ActionsListWorkflowRunsForRepoOperation {
         excludePullRequests: Boolean? = null,
         checkSuiteId: Long? = null,
         headSha: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListWorkflowRunsForRepoResponse, WorkflowRun>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListWorkflowRunsForRepo(
-            clientConfig,
-            owner,
-            repo,
-            actor,
-            branch,
-            event,
-            status,
-            perPage,
-            count,
-            created,
-            excludePullRequests,
-            checkSuiteId,
-            headSha,
-            options
-        )
-        val found = answer.workflowRuns.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListWorkflowRunsForRepoResponse, WorkflowRun>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListWorkflowRunsForRepo(
+                    clientConfig,
+                    owner,
+                    repo,
+                    actor,
+                    branch,
+                    event,
+                    status,
+                    perPage,
+                    count,
+                    created,
+                    excludePullRequests,
+                    checkSuiteId,
+                    headSha,
+                    options,
+                )
+            val found = answer.workflowRuns.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetWorkflowRunOperation {
     /**
-     * Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app tokens
-     * and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
      */
     suspend fun actionsGetWorkflowRun(
         clientConfig: ClientConfig,
@@ -275,19 +271,30 @@ internal object ActionsGetWorkflowRunOperation {
         repo: String,
         runId: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowRun {
-        return actionsGetWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, excludePullRequests, options).data
+        return actionsGetWorkflowRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                excludePullRequests,
+                options,
+            )
+            .data
     }
 
-    /** [actionsGetWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [actionsGetWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun actionsGetWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkflowRun> {
         return SdkClient.request<WorkflowRun>(
             SdkClient.RequestSpec(
@@ -296,10 +303,9 @@ internal object ActionsGetWorkflowRunOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runs" +
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}",
                 config = clientConfig,
-                query = mapOf("exclude_pull_requests" to
-                        SdkClient.queryValue(excludePullRequests)),
+                query = mapOf("exclude_pull_requests" to SdkClient.queryValue(excludePullRequests)),
                 operationId = "actionsGetWorkflowRun",
-                options = options
+                options = options,
             )
         )
     }
@@ -307,14 +313,13 @@ internal object ActionsGetWorkflowRunOperation {
 
 internal object ActionsDeleteWorkflowRunOperation {
     /**
-     * Deletes a specific workflow run. Anyone with write access to the repository can use this endpoint. If the
-     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-     * endpoint.
+     * Deletes a specific workflow run. Anyone with write access to the repository can use this
+     * endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
+     * need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsDeleteWorkflowRun(
@@ -322,20 +327,22 @@ internal object ActionsDeleteWorkflowRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsDeleteWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options)
+            .data
     }
 
     /**
-     * [actionsDeleteWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsDeleteWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -346,7 +353,7 @@ internal object ActionsDeleteWorkflowRunOperation {
                 config = clientConfig,
                 operationId = "actionsDeleteWorkflowRun",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -354,13 +361,13 @@ internal object ActionsDeleteWorkflowRunOperation {
 
 internal object ActionsGetReviewsForRunOperation {
     /**
-     * Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Anyone with read access to the repository can use this endpoint. OAuth app tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+     * repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsGetReviewsForRun(
@@ -368,20 +375,22 @@ internal object ActionsGetReviewsForRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<EnvironmentApprovals> {
-        return actionsGetReviewsForRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsGetReviewsForRunWithRawResponse(clientConfig, owner, repo, runId, options)
+            .data
     }
 
     /**
-     * [actionsGetReviewsForRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsGetReviewsForRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetReviewsForRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<EnvironmentApprovals>> {
         return SdkClient.request<List<EnvironmentApprovals>>(
             SdkClient.RequestSpec(
@@ -391,7 +400,7 @@ internal object ActionsGetReviewsForRunOperation {
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/approvals",
                 config = clientConfig,
                 operationId = "actionsGetReviewsForRun",
-                options = options
+                options = options,
             )
         )
     }
@@ -399,14 +408,13 @@ internal object ActionsGetReviewsForRunOperation {
 
 internal object ActionsApproveWorkflowRunOperation {
     /**
-     * Approves a workflow run for a pull request from a public fork of a first time contributor. For more information,
-     * see "Approving workflow runs from public forks." OAuth tokens and personal access tokens (classic) need the
-     * `repo` scope to use this endpoint.
+     * Approves a workflow run for a pull request from a public fork of a first time contributor.
+     * For more information, see "Approving workflow runs from public forks." OAuth tokens and
+     * personal access tokens (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsApproveWorkflowRun(
@@ -414,20 +422,22 @@ internal object ActionsApproveWorkflowRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
-        return actionsApproveWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsApproveWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options)
+            .data
     }
 
     /**
-     * [actionsApproveWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsApproveWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsApproveWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -438,7 +448,7 @@ internal object ActionsApproveWorkflowRunOperation {
                 config = clientConfig,
                 operationId = "actionsApproveWorkflowRun",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -446,20 +456,20 @@ internal object ActionsApproveWorkflowRunOperation {
 
 internal object ActionsListWorkflowRunArtifactsOperation {
     /**
-     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param name The name field of an artifact. When specified, only artifacts with
-     *   this name will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param name The name field of an artifact. When specified, only artifacts with this name will
+     *   be returned.
      * @param direction The direction to sort the results by.
      */
     suspend fun actionsListWorkflowRunArtifacts(
@@ -471,24 +481,25 @@ internal object ActionsListWorkflowRunArtifactsOperation {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListWorkflowRunArtifactsResponse {
         return actionsListWorkflowRunArtifactsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            perPage,
-            page,
-            name,
-            direction,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                perPage,
+                page,
+                name,
+                direction,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListWorkflowRunArtifacts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListWorkflowRunArtifacts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListWorkflowRunArtifactsWithRawResponse(
         clientConfig: ClientConfig,
@@ -499,7 +510,7 @@ internal object ActionsListWorkflowRunArtifactsOperation {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListWorkflowRunArtifactsResponse> {
         return SdkClient.request<Actions.ActionsListWorkflowRunArtifactsResponse>(
             SdkClient.RequestSpec(
@@ -508,33 +519,34 @@ internal object ActionsListWorkflowRunArtifactsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runs" +
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/artifacts",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page),
-                    "name" to SdkClient.queryValue(name),
-                    "direction" to SdkClient.queryValue(direction)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                        "name" to SdkClient.queryValue(name),
+                        "direction" to SdkClient.queryValue(direction),
+                    ),
                 operationId = "actionsListWorkflowRunArtifacts",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists artifacts for a workflow run. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
-     * @param name The name field of an artifact. When specified, only artifacts with
-     *   this name will be returned.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
+     * @param name The name field of an artifact. When specified, only artifacts with this name will
+     *   be returned.
      * @param direction The direction to sort the results by.
      */
     fun actionsListWorkflowRunArtifactsPaginated(
@@ -546,7 +558,7 @@ internal object ActionsListWorkflowRunArtifactsOperation {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Artifact> =
         sdkItems(
             actionsListWorkflowRunArtifactsPages(
@@ -558,7 +570,7 @@ internal object ActionsListWorkflowRunArtifactsOperation {
                 page,
                 name,
                 direction,
-                options
+                options,
             )
         )
 
@@ -572,40 +584,42 @@ internal object ActionsListWorkflowRunArtifactsOperation {
         page: Long? = null,
         name: String? = null,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListWorkflowRunArtifactsResponse, Artifact>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListWorkflowRunArtifacts(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            perPage,
-            count,
-            name,
-            direction,
-            options
-        )
-        val found = answer.artifacts.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListWorkflowRunArtifactsResponse, Artifact>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListWorkflowRunArtifacts(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    perPage,
+                    count,
+                    name,
+                    direction,
+                    options,
+                )
+            val found = answer.artifacts.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsGetWorkflowRunAttemptOperation {
     /**
-     * Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Gets a specific workflow run attempt. Anyone with read access to the repository can use this
+     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+     * this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      * @param attemptNumber The attempt number of the workflow run.
-     * @param excludePullRequests If `true` pull requests are omitted from the
-     *   response (empty array).
+     * @param excludePullRequests If `true` pull requests are omitted from the response (empty
+     *   array).
      */
     suspend fun actionsGetWorkflowRunAttempt(
         clientConfig: ClientConfig,
@@ -614,22 +628,23 @@ internal object ActionsGetWorkflowRunAttemptOperation {
         runId: Long,
         attemptNumber: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WorkflowRun {
         return actionsGetWorkflowRunAttemptWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            attemptNumber,
-            excludePullRequests,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                attemptNumber,
+                excludePullRequests,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetWorkflowRunAttempt], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetWorkflowRunAttempt], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsGetWorkflowRunAttemptWithRawResponse(
         clientConfig: ClientConfig,
@@ -638,7 +653,7 @@ internal object ActionsGetWorkflowRunAttemptOperation {
         runId: Long,
         attemptNumber: Long,
         excludePullRequests: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WorkflowRun> {
         return SdkClient.request<WorkflowRun>(
             SdkClient.RequestSpec(
@@ -648,10 +663,9 @@ internal object ActionsGetWorkflowRunAttemptOperation {
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/attempts" +
                     "/${SdkClient.encodePathSegment(attemptNumber, name = "attempt_number")}",
                 config = clientConfig,
-                query = mapOf("exclude_pull_requests" to
-                        SdkClient.queryValue(excludePullRequests)),
+                query = mapOf("exclude_pull_requests" to SdkClient.queryValue(excludePullRequests)),
                 operationId = "actionsGetWorkflowRunAttempt",
-                options = options
+                options = options,
             )
         )
     }
@@ -659,21 +673,20 @@ internal object ActionsGetWorkflowRunAttemptOperation {
 
 internal object ActionsListJobsForWorkflowRunAttemptOperation {
     /**
-     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      * @param attemptNumber The attempt number of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListJobsForWorkflowRunAttempt(
         clientConfig: ClientConfig,
@@ -683,23 +696,24 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListJobsForWorkflowRunAttemptResponse {
         return actionsListJobsForWorkflowRunAttemptWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            attemptNumber,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                attemptNumber,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListJobsForWorkflowRunAttempt], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsListJobsForWorkflowRunAttempt], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsListJobsForWorkflowRunAttemptWithRawResponse(
         clientConfig: ClientConfig,
@@ -709,7 +723,7 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListJobsForWorkflowRunAttemptResponse> {
         return SdkClient.request<Actions.ActionsListJobsForWorkflowRunAttemptResponse>(
             SdkClient.RequestSpec(
@@ -719,30 +733,33 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/attempts" +
                     "/${SdkClient.encodePathSegment(attemptNumber, name = "attempt_number")}/jobs",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListJobsForWorkflowRunAttempt",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java)
+                errors = mapOf("404" to BasicError::class.java),
             )
         )
     }
 
     /**
-     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
-     * information about using parameters, see Parameters. Anyone with read access to the repository can use this
-     * endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a
-     * private repository.
+     * Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of
+     * results. For more information about using parameters, see Parameters. Anyone with read access
+     * to the repository can use this endpoint. OAuth app tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      * @param attemptNumber The attempt number of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListJobsForWorkflowRunAttemptPaginated(
         clientConfig: ClientConfig,
@@ -752,7 +769,7 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Job> =
         sdkItems(
             actionsListJobsForWorkflowRunAttemptPages(
@@ -763,11 +780,14 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
                 attemptNumber,
                 perPage,
                 page,
-                options
+                options,
             )
         )
 
-    /** The pages of [actionsListJobsForWorkflowRunAttemptPaginated], each with the answer it came in. */
+    /**
+     * The pages of [actionsListJobsForWorkflowRunAttemptPaginated], each with the answer it came
+     * in.
+     */
     fun actionsListJobsForWorkflowRunAttemptPages(
         clientConfig: ClientConfig,
         owner: String,
@@ -776,37 +796,39 @@ internal object ActionsListJobsForWorkflowRunAttemptOperation {
         attemptNumber: Long,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListJobsForWorkflowRunAttemptResponse, Job>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListJobsForWorkflowRunAttempt(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            attemptNumber,
-            perPage,
-            count,
-            options
-        )
-        val found = answer.jobs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListJobsForWorkflowRunAttemptResponse, Job>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListJobsForWorkflowRunAttempt(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    attemptNumber,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.jobs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsDownloadWorkflowRunAttemptLogsOperation {
     /**
-     * Gets a redirect URL to download an archive of log files for a specific workflow run attempt. This link expires
-     * after 1 minute. Look for `Location:` in the response header to find the URL for the download. Anyone with read
-     * access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
-     * tokens (classic) need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive of log files for a specific workflow run attempt.
+     * This link expires after 1 minute. Look for `Location:` in the response header to find the URL
+     * for the download. Anyone with read access to the repository can use this endpoint. If the
+     * repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      * @param attemptNumber The attempt number of the workflow run.
      */
@@ -816,21 +838,22 @@ internal object ActionsDownloadWorkflowRunAttemptLogsOperation {
         repo: String,
         runId: Long,
         attemptNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return actionsDownloadWorkflowRunAttemptLogsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            attemptNumber,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                attemptNumber,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDownloadWorkflowRunAttemptLogs], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [actionsDownloadWorkflowRunAttemptLogs], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsDownloadWorkflowRunAttemptLogsWithRawResponse(
         clientConfig: ClientConfig,
@@ -838,7 +861,7 @@ internal object ActionsDownloadWorkflowRunAttemptLogsOperation {
         repo: String,
         runId: Long,
         attemptNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -850,7 +873,7 @@ internal object ActionsDownloadWorkflowRunAttemptLogsOperation {
                 config = clientConfig,
                 operationId = "actionsDownloadWorkflowRunAttemptLogs",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -858,13 +881,12 @@ internal object ActionsDownloadWorkflowRunAttemptLogsOperation {
 
 internal object ActionsCancelWorkflowRunOperation {
     /**
-     * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsCancelWorkflowRun(
@@ -872,20 +894,22 @@ internal object ActionsCancelWorkflowRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
-        return actionsCancelWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsCancelWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options)
+            .data
     }
 
     /**
-     * [actionsCancelWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [actionsCancelWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsCancelWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -896,7 +920,7 @@ internal object ActionsCancelWorkflowRunOperation {
                 config = clientConfig,
                 operationId = "actionsCancelWorkflowRun",
                 options = options,
-                errors = mapOf("409" to BasicError::class.java)
+                errors = mapOf("409" to BasicError::class.java),
             )
         )
     }
@@ -904,24 +928,23 @@ internal object ActionsCancelWorkflowRunOperation {
 
 internal object ActionsListConcurrencyGroupsForWorkflowRunOperation {
     /**
-     * Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is derived from the
-     * run's configuration, so a group is included even when the run no longer has any items currently holding or
-     * waiting in it. In that case the `group_members` array will be empty. `total_count` reflects the number of groups
-     * the run participates in by configuration, not the number with active items. This differs from `GET…
+     * Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is
+     * derived from the run's configuration, so a group is included even when the run no longer has
+     * any items currently holding or waiting in it. In that case the `group_members` array will be
+     * empty. `total_count` reflects the number of groups the run participates in by configuration,
+     * not the number with active items. This differs from `GET…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
+     * @param perPage The number of results per page (max 100). For more information, see "Using
      *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun actionsListConcurrencyGroupsForWorkflowRun(
         clientConfig: ClientConfig,
@@ -931,23 +954,24 @@ internal object ActionsListConcurrencyGroupsForWorkflowRunOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConcurrencyGroupRunList {
         return actionsListConcurrencyGroupsForWorkflowRunWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            perPage,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                perPage,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListConcurrencyGroupsForWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [actionsListConcurrencyGroupsForWorkflowRun], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun actionsListConcurrencyGroupsForWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -957,7 +981,7 @@ internal object ActionsListConcurrencyGroupsForWorkflowRunOperation {
         perPage: Long? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConcurrencyGroupRunList> {
         return SdkClient.request<ConcurrencyGroupRunList>(
             SdkClient.RequestSpec(
@@ -966,14 +990,16 @@ internal object ActionsListConcurrencyGroupsForWorkflowRunOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runs" +
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/concurrency_groups",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "actionsListConcurrencyGroupsForWorkflowRun",
                 options = options,
-                errors = mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java)
+                errors =
+                    mapOf("404" to BasicError::class.java, "422" to ValidationError::class.java),
             )
         )
     }
@@ -981,21 +1007,22 @@ internal object ActionsListConcurrencyGroupsForWorkflowRunOperation {
 
 internal object ActionsReviewCustomGatesForRunOperation {
     /**
-     * Submits an approval or rejection for a custom deployment protection rule on a workflow run. Use this endpoint
-     * when your GitHub App owns the rule; to review a deployment waiting on a person or team, use POST
-     * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments instead. OAuth app tokens and personal access
-     * tokens (classic) need the `repo` scope for private repositories.
+     * Submits an approval or rejection for a custom deployment protection rule on a workflow run.
+     * Use this endpoint when your GitHub App owns the rule; to review a deployment waiting on a
+     * person or team, use POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments
+     * instead. OAuth app tokens and personal access tokens (classic) need the `repo` scope for
+     * private repositories.
      *
-     * Approve or reject custom deployment protection rules provided by a GitHub App for a workflow run. For more
-     * information, see "Using environments for deployment." > \[!NOTE\] > GitHub Apps can only review their own custom
-     * deployment protection rules. To approve or reject pending deployments that are waiting for review from a specific
-     * person or team, see `POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`. OAuth app tokens and
+     * Approve or reject custom deployment protection rules provided by a GitHub App for a workflow
+     * run. For more information, see "Using environments for deployment." > \[!NOTE\] > GitHub Apps
+     * can only review their own custom deployment protection rules. To approve or reject pending
+     * deployments that are waiting for review from a specific person or team, see `POST
+     * /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`. OAuth app tokens and
      * personal access tokens (classic)…
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsReviewCustomGatesForRun(
@@ -1004,14 +1031,22 @@ internal object ActionsReviewCustomGatesForRunOperation {
         repo: String,
         runId: Long,
         body: ActionsReviewCustomGatesForRunBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsReviewCustomGatesForRunWithRawResponse(clientConfig, owner, repo, runId, body, options).data
+        return actionsReviewCustomGatesForRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsReviewCustomGatesForRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsReviewCustomGatesForRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsReviewCustomGatesForRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -1019,7 +1054,7 @@ internal object ActionsReviewCustomGatesForRunOperation {
         repo: String,
         runId: Long,
         body: ActionsReviewCustomGatesForRunBody,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1032,7 +1067,7 @@ internal object ActionsReviewCustomGatesForRunOperation {
                 body = body,
                 operationId = "actionsReviewCustomGatesForRun",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1040,15 +1075,15 @@ internal object ActionsReviewCustomGatesForRunOperation {
 
 internal object ActionsForceCancelWorkflowRunOperation {
     /**
-     * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to continue, such
-     * as an `always()` condition on a job. You should only use this endpoint to cancel a workflow run when the workflow
-     * run is not responding to `POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow
+     * execution to continue, such as an `always()` condition on a job. You should only use this
+     * endpoint to cancel a workflow run when the workflow run is not responding to `POST
+     * /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal access tokens
+     * (classic) need the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsForceCancelWorkflowRun(
@@ -1056,21 +1091,28 @@ internal object ActionsForceCancelWorkflowRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyObject {
-        return actionsForceCancelWorkflowRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsForceCancelWorkflowRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsForceCancelWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsForceCancelWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsForceCancelWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyObject> {
         return SdkClient.request<EmptyObject>(
             SdkClient.RequestSpec(
@@ -1081,7 +1123,7 @@ internal object ActionsForceCancelWorkflowRunOperation {
                 config = clientConfig,
                 operationId = "actionsForceCancelWorkflowRun",
                 options = options,
-                errors = mapOf("409" to BasicError::class.java)
+                errors = mapOf("409" to BasicError::class.java),
             )
         )
     }
@@ -1089,22 +1131,22 @@ internal object ActionsForceCancelWorkflowRunOperation {
 
 internal object ActionsListJobsForWorkflowRunOperation {
     /**
-     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
-     * using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more
+     * information about using parameters, see Parameters. Anyone with read access to the repository
+     * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param filter Filters jobs by their `completed_at` timestamp. `latest` returns
-     *   jobs from the most recent execution of the workflow run. `all` returns all
-     *   jobs for a workflow run, including from old executions of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param filter Filters jobs by their `completed_at` timestamp. `latest` returns jobs from the
+     *   most recent execution of the workflow run. `all` returns all jobs for a workflow run,
+     *   including from old executions of the workflow run.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun actionsListJobsForWorkflowRun(
         clientConfig: ClientConfig,
@@ -1114,23 +1156,24 @@ internal object ActionsListJobsForWorkflowRunOperation {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Actions.ActionsListJobsForWorkflowRunResponse {
         return actionsListJobsForWorkflowRunWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            runId,
-            filter,
-            perPage,
-            page,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                filter,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsListJobsForWorkflowRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsListJobsForWorkflowRun], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsListJobsForWorkflowRunWithRawResponse(
         clientConfig: ClientConfig,
@@ -1140,7 +1183,7 @@ internal object ActionsListJobsForWorkflowRunOperation {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Actions.ActionsListJobsForWorkflowRunResponse> {
         return SdkClient.request<Actions.ActionsListJobsForWorkflowRunResponse>(
             SdkClient.RequestSpec(
@@ -1149,34 +1192,35 @@ internal object ActionsListJobsForWorkflowRunOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/actions/runs" +
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/jobs",
                 config = clientConfig,
-                query = mapOf(
-                    "filter" to SdkClient.queryValue(filter),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "filter" to SdkClient.queryValue(filter),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "actionsListJobsForWorkflowRun",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
-     * using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
-     * tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+     * Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more
+     * information about using parameters, see Parameters. Anyone with read access to the repository
+     * can use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+     * scope to use this endpoint with a private repository.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
-     * @param filter Filters jobs by their `completed_at` timestamp. `latest` returns
-     *   jobs from the most recent execution of the workflow run. `all` returns all
-     *   jobs for a workflow run, including from old executions of the workflow run.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param filter Filters jobs by their `completed_at` timestamp. `latest` returns jobs from the
+     *   most recent execution of the workflow run. `all` returns all jobs for a workflow run,
+     *   including from old executions of the workflow run.
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun actionsListJobsForWorkflowRunPaginated(
         clientConfig: ClientConfig,
@@ -1186,9 +1230,20 @@ internal object ActionsListJobsForWorkflowRunOperation {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Job> =
-        sdkItems(actionsListJobsForWorkflowRunPages(clientConfig, owner, repo, runId, filter, perPage, page, options))
+        sdkItems(
+            actionsListJobsForWorkflowRunPages(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                filter,
+                perPage,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [actionsListJobsForWorkflowRunPaginated], each with the answer it came in. */
     fun actionsListJobsForWorkflowRunPages(
@@ -1199,28 +1254,39 @@ internal object ActionsListJobsForWorkflowRunOperation {
         filter: ActionsListJobsForWorkflowRunFilter? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Actions.ActionsListJobsForWorkflowRunResponse, Job>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = actionsListJobsForWorkflowRun(clientConfig, owner, repo, runId, filter, perPage, count, options)
-        val found = answer.jobs.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Actions.ActionsListJobsForWorkflowRunResponse, Job>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                actionsListJobsForWorkflowRun(
+                    clientConfig,
+                    owner,
+                    repo,
+                    runId,
+                    filter,
+                    perPage,
+                    count,
+                    options,
+                )
+            val found = answer.jobs.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object ActionsDownloadWorkflowRunLogsOperation {
     /**
-     * Gets a redirect URL to download an archive of log files for a workflow run. This link expires after 1 minute.
-     * Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
-     * repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint.
+     * Gets a redirect URL to download an archive of log files for a workflow run. This link expires
+     * after 1 minute. Look for `Location:` in the response header to find the URL for the download.
+     * Anyone with read access to the repository can use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsDownloadWorkflowRunLogs(
@@ -1228,21 +1294,28 @@ internal object ActionsDownloadWorkflowRunLogsOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
-        return actionsDownloadWorkflowRunLogsWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsDownloadWorkflowRunLogsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDownloadWorkflowRunLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDownloadWorkflowRunLogs], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDownloadWorkflowRunLogsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -1253,7 +1326,7 @@ internal object ActionsDownloadWorkflowRunLogsOperation {
                 config = clientConfig,
                 operationId = "actionsDownloadWorkflowRunLogs",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -1261,13 +1334,12 @@ internal object ActionsDownloadWorkflowRunLogsOperation {
 
 internal object ActionsDeleteWorkflowRunLogsOperation {
     /**
-     * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-     * use this endpoint.
+     * Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need
+     * the `repo` scope to use this endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsDeleteWorkflowRunLogs(
@@ -1275,21 +1347,28 @@ internal object ActionsDeleteWorkflowRunLogsOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return actionsDeleteWorkflowRunLogsWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsDeleteWorkflowRunLogsWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsDeleteWorkflowRunLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsDeleteWorkflowRunLogs], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun actionsDeleteWorkflowRunLogsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -1301,7 +1380,7 @@ internal object ActionsDeleteWorkflowRunLogsOperation {
                 operationId = "actionsDeleteWorkflowRunLogs",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "500" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "500" to BasicError::class.java),
             )
         )
     }
@@ -1309,14 +1388,14 @@ internal object ActionsDeleteWorkflowRunLogsOperation {
 
 internal object ActionsGetPendingDeploymentsForRunOperation {
     /**
-     * Get all deployment environments for a workflow run that are waiting for protection rules to pass. Anyone with
-     * read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
-     * access tokens (classic) need the `repo` scope to use this endpoint.
+     * Get all deployment environments for a workflow run that are waiting for protection rules to
+     * pass. Anyone with read access to the repository can use this endpoint. If the repository is
+     * private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+     * endpoint.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param runId The unique identifier of the workflow run.
      */
     suspend fun actionsGetPendingDeploymentsForRun(
@@ -1324,21 +1403,28 @@ internal object ActionsGetPendingDeploymentsForRunOperation {
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<PendingDeployment> {
-        return actionsGetPendingDeploymentsForRunWithRawResponse(clientConfig, owner, repo, runId, options).data
+        return actionsGetPendingDeploymentsForRunWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                runId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [actionsGetPendingDeploymentsForRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [actionsGetPendingDeploymentsForRun], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun actionsGetPendingDeploymentsForRunWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         runId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<PendingDeployment>> {
         return SdkClient.request<List<PendingDeployment>>(
             SdkClient.RequestSpec(
@@ -1348,7 +1434,7 @@ internal object ActionsGetPendingDeploymentsForRunOperation {
                     "/${SdkClient.encodePathSegment(runId, name = "run_id")}/pending_deployments",
                 config = clientConfig,
                 operationId = "actionsGetPendingDeploymentsForRun",
-                options = options
+                options = options,
             )
         )
     }

@@ -25,22 +25,20 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object SecretScanningListOrgCustomPatternsOperation {
     /**
-     * Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
-     * scope to use this endpoint.
+     * Lists secret scanning custom patterns for an organization. Personal access tokens (classic)
+     * need the `read:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
-     * @param state Filter custom patterns by state. When absent, returns patterns in
-     *   all states.
-     * @param pushProtection Filter custom patterns by whether push protection is
-     *   enabled. When absent, returns patterns regardless of push protection status.
+     * @param state Filter custom patterns by state. When absent, returns patterns in all states.
+     * @param pushProtection Filter custom patterns by whether push protection is enabled. When
+     *   absent, returns patterns regardless of push protection status.
      * @param sort The property to sort the results by.
      * @param direction The direction to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun secretScanningListOrgCustomPatterns(
         clientConfig: ClientConfig,
@@ -51,24 +49,25 @@ internal object SecretScanningListOrgCustomPatternsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningCustomPattern> {
         return secretScanningListOrgCustomPatternsWithRawResponse(
-            clientConfig,
-            org,
-            state,
-            pushProtection,
-            sort,
-            direction,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                org,
+                state,
+                pushProtection,
+                sort,
+                direction,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningListOrgCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [secretScanningListOrgCustomPatterns], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningListOrgCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
@@ -79,7 +78,7 @@ internal object SecretScanningListOrgCustomPatternsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SecretScanningCustomPattern>> {
         return SdkClient.request<List<SecretScanningCustomPattern>>(
             SdkClient.RequestSpec(
@@ -87,17 +86,18 @@ internal object SecretScanningListOrgCustomPatternsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/secret-scanning" +
                     "/custom-patterns",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "push_protection" to SdkClient.queryValue(pushProtection),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "push_protection" to SdkClient.queryValue(pushProtection),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "secretScanningListOrgCustomPatterns",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -105,8 +105,8 @@ internal object SecretScanningListOrgCustomPatternsOperation {
 
 internal object SecretScanningBulkCreateOrgCustomPatternsOperation {
     /**
-     * Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Bulk creates secret scanning custom patterns for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patterns The list of custom patterns to create (maximum 100).
@@ -115,20 +115,26 @@ internal object SecretScanningBulkCreateOrgCustomPatternsOperation {
         clientConfig: ClientConfig,
         org: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanning.SecretScanningBulkCreateOrgCustomPatternsResponse {
-        return secretScanningBulkCreateOrgCustomPatternsWithRawResponse(clientConfig, org, patterns, options).data
+        return secretScanningBulkCreateOrgCustomPatternsWithRawResponse(
+                clientConfig,
+                org,
+                patterns,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningBulkCreateOrgCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [secretScanningBulkCreateOrgCustomPatterns], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun secretScanningBulkCreateOrgCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanning.SecretScanningBulkCreateOrgCustomPatternsResponse> {
         Validation.validateItems("patterns", patterns, Validation.LengthOpts(max = 100))
 
@@ -141,12 +147,15 @@ internal object SecretScanningBulkCreateOrgCustomPatternsOperation {
                 body = SdkClient.bodyMap("patterns" to patterns),
                 operationId = "secretScanningBulkCreateOrgCustomPatterns",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to
+                            SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError::class
+                                .java,
+                    ),
             )
         )
     }
@@ -154,42 +163,42 @@ internal object SecretScanningBulkCreateOrgCustomPatternsOperation {
 
 internal object SecretScanningBulkDeleteOrgCustomPatternsOperation {
     /**
-     * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Bulk deletes secret scanning custom patterns for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patterns The list of custom patterns to delete.
-     * @param postDeleteAction What to do with alerts associated with the deleted
-     *   patterns. `delete_alerts` permanently removes the alerts. `resolve_alerts`
-     *   resolves the alerts as "pattern deleted". Defaults to `delete_alerts` when not
-     *   specified.
+     * @param postDeleteAction What to do with alerts associated with the deleted patterns.
+     *   `delete_alerts` permanently removes the alerts. `resolve_alerts` resolves the alerts as
+     *   "pattern deleted". Defaults to `delete_alerts` when not specified.
      */
     suspend fun secretScanningBulkDeleteOrgCustomPatterns(
         clientConfig: ClientConfig,
         org: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteOrgCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return secretScanningBulkDeleteOrgCustomPatternsWithRawResponse(
-            clientConfig,
-            org,
-            patterns,
-            postDeleteAction,
-            options
-        ).data
+                clientConfig,
+                org,
+                patterns,
+                postDeleteAction,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningBulkDeleteOrgCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [secretScanningBulkDeleteOrgCustomPatterns], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun secretScanningBulkDeleteOrgCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
         org: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteOrgCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("patterns", patterns, Validation.LengthOpts(max = 500))
 
@@ -199,17 +208,21 @@ internal object SecretScanningBulkDeleteOrgCustomPatternsOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/secret-scanning" +
                     "/custom-patterns",
                 config = clientConfig,
-                body = SdkClient.bodyMap("patterns" to patterns, "post_delete_action" to
-                        SdkClient.omitIfNull(postDeleteAction)),
+                body =
+                    SdkClient.bodyMap(
+                        "patterns" to patterns,
+                        "post_delete_action" to SdkClient.omitIfNull(postDeleteAction),
+                    ),
                 operationId = "secretScanningBulkDeleteOrgCustomPatterns",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "412" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "412" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -217,17 +230,16 @@ internal object SecretScanningBulkDeleteOrgCustomPatternsOperation {
 
 internal object SecretScanningUpdateOrgCustomPatternOperation {
     /**
-     * Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the
-     * `write:org` scope to use this endpoint.
+     * Updates a secret scanning custom pattern for an organization. Personal access tokens
+     * (classic) need the `write:org` scope to use this endpoint.
      *
      * @param org The organization name. The name is not case sensitive.
      * @param patternId The ID of the custom pattern.
-     * @param customPatternVersion The version of the entity. This is used to confirm
-     *   you're updating the current version of the entity and mitigate unintentionally
-     *   overriding someone else's update.
+     * @param customPatternVersion The version of the entity. This is used to confirm you're
+     *   updating the current version of the entity and mitigate unintentionally overriding someone
+     *   else's update.
      * @param pattern The updated regular expression of the custom pattern.
-     * @param startDelimiter The updated start delimiter regex for the custom
-     *   pattern.
+     * @param startDelimiter The updated start delimiter regex for the custom pattern.
      * @param endDelimiter The updated end delimiter regex for the custom pattern.
      * @param mustMatch Updated list of regexes that the secret must match.
      * @param mustNotMatch Updated list of regexes that the secret must not match.
@@ -242,25 +254,26 @@ internal object SecretScanningUpdateOrgCustomPatternOperation {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningCustomPattern {
         return secretScanningUpdateOrgCustomPatternWithRawResponse(
-            clientConfig,
-            org,
-            patternId,
-            customPatternVersion,
-            pattern,
-            startDelimiter,
-            endDelimiter,
-            mustMatch,
-            mustNotMatch,
-            options
-        ).data
+                clientConfig,
+                org,
+                patternId,
+                customPatternVersion,
+                pattern,
+                startDelimiter,
+                endDelimiter,
+                mustMatch,
+                mustNotMatch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningUpdateOrgCustomPattern], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [secretScanningUpdateOrgCustomPattern], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningUpdateOrgCustomPatternWithRawResponse(
         clientConfig: ClientConfig,
@@ -272,7 +285,7 @@ internal object SecretScanningUpdateOrgCustomPatternOperation {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningCustomPattern> {
         return SdkClient.request<SecretScanningCustomPattern>(
             SdkClient.RequestSpec(
@@ -280,23 +293,25 @@ internal object SecretScanningUpdateOrgCustomPatternOperation {
                 "/orgs/${SdkClient.encodePathSegment(org, name = "org")}/secret-scanning" +
                     "/custom-patterns/${SdkClient.encodePathSegment(patternId, name = "pattern_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "custom_pattern_version" to customPatternVersion,
-                    "pattern" to SdkClient.omitIfNull(pattern),
-                    "start_delimiter" to SdkClient.omitIfNull(startDelimiter),
-                    "end_delimiter" to SdkClient.omitIfNull(endDelimiter),
-                    "must_match" to SdkClient.omitIfNull(mustMatch),
-                    "must_not_match" to SdkClient.omitIfNull(mustNotMatch)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "custom_pattern_version" to customPatternVersion,
+                        "pattern" to SdkClient.omitIfNull(pattern),
+                        "start_delimiter" to SdkClient.omitIfNull(startDelimiter),
+                        "end_delimiter" to SdkClient.omitIfNull(endDelimiter),
+                        "must_match" to SdkClient.omitIfNull(mustMatch),
+                        "must_not_match" to SdkClient.omitIfNull(mustNotMatch),
+                    ),
                 operationId = "secretScanningUpdateOrgCustomPattern",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "412" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "412" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
@@ -304,27 +319,24 @@ internal object SecretScanningUpdateOrgCustomPatternOperation {
 
 internal object SecretScanningListRepoCustomPatternsOperation {
     /**
-     * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-     * use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-     * permission.
+     * Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access
+     * tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used
+     * with public repositories, the token can use the `public_repo` scope instead. Fine-grained
+     * access tokens require the `administration:write` repository permission.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param state Filter custom patterns by state. When absent, returns patterns in
-     *   all states.
-     * @param pushProtection Filter custom patterns by whether push protection is
-     *   enabled. When absent, returns patterns regardless of push protection status.
+     * @param state Filter custom patterns by state. When absent, returns patterns in all states.
+     * @param pushProtection Filter custom patterns by whether push protection is enabled. When
+     *   absent, returns patterns regardless of push protection status.
      * @param sort The property to sort the results by.
      * @param direction The direction to sort the results by.
-     * @param before A cursor, as given in the Link header. If specified, the query
-     *   only searches for results before this cursor. For more information, see "Using
-     *   pagination in the REST API."
-     * @param after A cursor, as given in the Link header. If specified, the query
-     *   only searches for results after this cursor. For more information, see "Using
-     *   pagination in the REST API."
+     * @param before A cursor, as given in the Link header. If specified, the query only searches
+     *   for results before this cursor. For more information, see "Using pagination in the REST
+     *   API."
+     * @param after A cursor, as given in the Link header. If specified, the query only searches for
+     *   results after this cursor. For more information, see "Using pagination in the REST API."
      */
     suspend fun secretScanningListRepoCustomPatterns(
         clientConfig: ClientConfig,
@@ -336,25 +348,26 @@ internal object SecretScanningListRepoCustomPatternsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SecretScanningCustomPattern> {
         return secretScanningListRepoCustomPatternsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            state,
-            pushProtection,
-            sort,
-            direction,
-            before,
-            after,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                state,
+                pushProtection,
+                sort,
+                direction,
+                before,
+                after,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningListRepoCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [secretScanningListRepoCustomPatterns], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningListRepoCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
@@ -366,7 +379,7 @@ internal object SecretScanningListRepoCustomPatternsOperation {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = null,
         before: String? = null,
         after: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SecretScanningCustomPattern>> {
         return SdkClient.request<List<SecretScanningCustomPattern>>(
             SdkClient.RequestSpec(
@@ -375,17 +388,18 @@ internal object SecretScanningListRepoCustomPatternsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning" +
                     "/custom-patterns",
                 config = clientConfig,
-                query = mapOf(
-                    "state" to SdkClient.queryValue(state),
-                    "push_protection" to SdkClient.queryValue(pushProtection),
-                    "sort" to SdkClient.queryValue(sort),
-                    "direction" to SdkClient.queryValue(direction),
-                    "before" to SdkClient.queryValue(before),
-                    "after" to SdkClient.queryValue(after)
-                ),
+                query =
+                    mapOf(
+                        "state" to SdkClient.queryValue(state),
+                        "push_protection" to SdkClient.queryValue(pushProtection),
+                        "sort" to SdkClient.queryValue(sort),
+                        "direction" to SdkClient.queryValue(direction),
+                        "before" to SdkClient.queryValue(before),
+                        "after" to SdkClient.queryValue(after),
+                    ),
                 operationId = "secretScanningListRepoCustomPatterns",
                 options = options,
-                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java)
+                errors = mapOf("403" to BasicError::class.java, "404" to BasicError::class.java),
             )
         )
     }
@@ -393,15 +407,14 @@ internal object SecretScanningListRepoCustomPatternsOperation {
 
 internal object SecretScanningBulkCreateRepoCustomPatternsOperation {
     /**
-     * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the
-     * token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
-     * repository permission.
+     * Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param patterns The list of custom patterns to create (maximum 100).
      */
     suspend fun secretScanningBulkCreateRepoCustomPatterns(
@@ -409,27 +422,28 @@ internal object SecretScanningBulkCreateRepoCustomPatternsOperation {
         owner: String,
         repo: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanning.SecretScanningBulkCreateRepoCustomPatternsResponse {
         return secretScanningBulkCreateRepoCustomPatternsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            patterns,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                patterns,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningBulkCreateRepoCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [secretScanningBulkCreateRepoCustomPatterns], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun secretScanningBulkCreateRepoCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         patterns: List<SecretScanningCustomPatternToCreate>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanning.SecretScanningBulkCreateRepoCustomPatternsResponse> {
         Validation.validateItems("patterns", patterns, Validation.LengthOpts(max = 100))
 
@@ -443,12 +457,15 @@ internal object SecretScanningBulkCreateRepoCustomPatternsOperation {
                 body = SdkClient.bodyMap("patterns" to patterns),
                 operationId = "secretScanningBulkCreateRepoCustomPatterns",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "422" to SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "422" to
+                            SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError::class
+                                .java,
+                    ),
             )
         )
     }
@@ -456,20 +473,18 @@ internal object SecretScanningBulkCreateRepoCustomPatternsOperation {
 
 internal object SecretScanningBulkDeleteRepoCustomPatternsOperation {
     /**
-     * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
-     * (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the
-     * token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
-     * repository permission.
+     * Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param patterns The list of custom patterns to delete.
-     * @param postDeleteAction What to do with alerts associated with the deleted
-     *   patterns. `delete_alerts` permanently removes the alerts. `resolve_alerts`
-     *   resolves the alerts as "pattern deleted". Defaults to `delete_alerts` when not
-     *   specified.
+     * @param postDeleteAction What to do with alerts associated with the deleted patterns.
+     *   `delete_alerts` permanently removes the alerts. `resolve_alerts` resolves the alerts as
+     *   "pattern deleted". Defaults to `delete_alerts` when not specified.
      */
     suspend fun secretScanningBulkDeleteRepoCustomPatterns(
         clientConfig: ClientConfig,
@@ -477,21 +492,22 @@ internal object SecretScanningBulkDeleteRepoCustomPatternsOperation {
         repo: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return secretScanningBulkDeleteRepoCustomPatternsWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            patterns,
-            postDeleteAction,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                patterns,
+                postDeleteAction,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningBulkDeleteRepoCustomPatterns], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [secretScanningBulkDeleteRepoCustomPatterns], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     suspend fun secretScanningBulkDeleteRepoCustomPatternsWithRawResponse(
         clientConfig: ClientConfig,
@@ -499,7 +515,7 @@ internal object SecretScanningBulkDeleteRepoCustomPatternsOperation {
         repo: String,
         patterns: List<SecretScanningCustomPatternToDelete>,
         postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsPostDeleteActionEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validateItems("patterns", patterns, Validation.LengthOpts(max = 500))
 
@@ -510,17 +526,21 @@ internal object SecretScanningBulkDeleteRepoCustomPatternsOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning" +
                     "/custom-patterns",
                 config = clientConfig,
-                body = SdkClient.bodyMap("patterns" to patterns, "post_delete_action" to
-                        SdkClient.omitIfNull(postDeleteAction)),
+                body =
+                    SdkClient.bodyMap(
+                        "patterns" to patterns,
+                        "post_delete_action" to SdkClient.omitIfNull(postDeleteAction),
+                    ),
                 operationId = "secretScanningBulkDeleteRepoCustomPatterns",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "412" to BasicError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "412" to BasicError::class.java,
+                    ),
             )
         )
     }
@@ -528,22 +548,20 @@ internal object SecretScanningBulkDeleteRepoCustomPatternsOperation {
 
 internal object SecretScanningUpdateRepoCustomPatternOperation {
     /**
-     * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens (classic)
-     * need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-     * use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-     * permission.
+     * Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal
+     * access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only
+     * used with public repositories, the token can use the `public_repo` scope instead.
+     * Fine-grained access tokens require the `administration:write` repository permission.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param patternId The ID of the custom pattern.
-     * @param customPatternVersion The version of the entity. This is used to confirm
-     *   you're updating the current version of the entity and mitigate unintentionally
-     *   overriding someone else's update.
+     * @param customPatternVersion The version of the entity. This is used to confirm you're
+     *   updating the current version of the entity and mitigate unintentionally overriding someone
+     *   else's update.
      * @param pattern The updated regular expression of the custom pattern.
-     * @param startDelimiter The updated start delimiter regex for the custom
-     *   pattern.
+     * @param startDelimiter The updated start delimiter regex for the custom pattern.
      * @param endDelimiter The updated end delimiter regex for the custom pattern.
      * @param mustMatch Updated list of regexes that the secret must match.
      * @param mustNotMatch Updated list of regexes that the secret must not match.
@@ -559,26 +577,27 @@ internal object SecretScanningUpdateRepoCustomPatternOperation {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SecretScanningCustomPattern {
         return secretScanningUpdateRepoCustomPatternWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            patternId,
-            customPatternVersion,
-            pattern,
-            startDelimiter,
-            endDelimiter,
-            mustMatch,
-            mustNotMatch,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                patternId,
+                customPatternVersion,
+                pattern,
+                startDelimiter,
+                endDelimiter,
+                mustMatch,
+                mustNotMatch,
+                options,
+            )
+            .data
     }
 
     /**
-     * [secretScanningUpdateRepoCustomPattern], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [secretScanningUpdateRepoCustomPattern], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun secretScanningUpdateRepoCustomPatternWithRawResponse(
         clientConfig: ClientConfig,
@@ -591,7 +610,7 @@ internal object SecretScanningUpdateRepoCustomPatternOperation {
         endDelimiter: String? = null,
         mustMatch: List<String>? = null,
         mustNotMatch: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SecretScanningCustomPattern> {
         return SdkClient.request<SecretScanningCustomPattern>(
             SdkClient.RequestSpec(
@@ -600,23 +619,25 @@ internal object SecretScanningUpdateRepoCustomPatternOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/secret-scanning" +
                     "/custom-patterns/${SdkClient.encodePathSegment(patternId, name = "pattern_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "custom_pattern_version" to customPatternVersion,
-                    "pattern" to SdkClient.omitIfNull(pattern),
-                    "start_delimiter" to SdkClient.omitIfNull(startDelimiter),
-                    "end_delimiter" to SdkClient.omitIfNull(endDelimiter),
-                    "must_match" to SdkClient.omitIfNull(mustMatch),
-                    "must_not_match" to SdkClient.omitIfNull(mustNotMatch)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "custom_pattern_version" to customPatternVersion,
+                        "pattern" to SdkClient.omitIfNull(pattern),
+                        "start_delimiter" to SdkClient.omitIfNull(startDelimiter),
+                        "end_delimiter" to SdkClient.omitIfNull(endDelimiter),
+                        "must_match" to SdkClient.omitIfNull(mustMatch),
+                        "must_not_match" to SdkClient.omitIfNull(mustNotMatch),
+                    ),
                 operationId = "secretScanningUpdateRepoCustomPattern",
                 options = options,
-                errors = mapOf(
-                    "400" to BasicError::class.java,
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "412" to BasicError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BasicError::class.java,
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "412" to BasicError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }

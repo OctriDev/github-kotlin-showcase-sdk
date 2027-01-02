@@ -7,27 +7,31 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The type of repositories to attach the configuration to. `selected` means the configuration will be attached to only
- * the repositories specified by `selected_repository_ids`
+ * The type of repositories to attach the configuration to. `selected` means the configuration will
+ * be attached to only the repositories specified by `selected_repository_ids`
  */
-class CodeSecurityAttachConfigurationScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeSecurityAttachConfigurationScopeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeSecurityAttachConfigurationScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = CodeSecurityAttachConfigurationScopeEnum("all")
         @JvmField
-        val ALL_WITHOUT_CONFIGURATIONS = CodeSecurityAttachConfigurationScopeEnum("all_without_configurations")
+        val ALL_WITHOUT_CONFIGURATIONS =
+            CodeSecurityAttachConfigurationScopeEnum("all_without_configurations")
         @JvmField val PUBLIC = CodeSecurityAttachConfigurationScopeEnum("public")
-        @JvmField val PRIVATE_OR_INTERNAL = CodeSecurityAttachConfigurationScopeEnum("private_or_internal")
+        @JvmField
+        val PRIVATE_OR_INTERNAL = CodeSecurityAttachConfigurationScopeEnum("private_or_internal")
         @JvmField val SELECTED = CodeSecurityAttachConfigurationScopeEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeSecurityAttachConfigurationScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeSecurityAttachConfigurationScopeEnum(value)
     }
 }

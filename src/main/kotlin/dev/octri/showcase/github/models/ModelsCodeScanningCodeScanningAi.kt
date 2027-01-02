@@ -8,24 +8,19 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 
-/**
- * AI Scan enablement for a repository.
- */
+/** AI Scan enablement for a repository. */
 data class CodeScanningAiScanEnablement(
-    /**
-     * Whether AI Scan is enabled for the repository.
-     */
+    /** Whether AI Scan is enabled for the repository. */
     @JsonProperty("pr_scan") val prScan: CodeScanningAiScanEnablementPrScanEnum
 ) : SdkResource()
 
-/**
- * Whether AI Scan is enabled for the repository.
- */
-class CodeScanningAiScanEnablementPrScanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAiScanEnablementPrScanEnum && value == other.value
+/** Whether AI Scan is enabled for the repository. */
+class CodeScanningAiScanEnablementPrScanEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAiScanEnablementPrScanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,29 +29,25 @@ class CodeScanningAiScanEnablementPrScanEnum private constructor(
         @JvmField val DISABLED = CodeScanningAiScanEnablementPrScanEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAiScanEnablementPrScanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAiScanEnablementPrScanEnum(value)
     }
 }
 
-/**
- * AI Scan enablement update for a repository.
- */
+/** AI Scan enablement update for a repository. */
 data class CodeScanningAiScanEnablementUpdate(
-    /**
-     * Whether to enable or disable AI Scan for the repository.
-     */
+    /** Whether to enable or disable AI Scan for the repository. */
     @JsonProperty("pr_scan") val prScan: CodeScanningAiScanEnablementUpdatePrScanEnum? = null
 ) : SdkResource()
 
-/**
- * Whether to enable or disable AI Scan for the repository.
- */
-class CodeScanningAiScanEnablementUpdatePrScanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Whether to enable or disable AI Scan for the repository. */
+class CodeScanningAiScanEnablementUpdatePrScanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningAiScanEnablementUpdatePrScanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -65,33 +56,33 @@ class CodeScanningAiScanEnablementUpdatePrScanEnum private constructor(
         @JvmField val DISABLED = CodeScanningAiScanEnablementUpdatePrScanEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAiScanEnablementUpdatePrScanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAiScanEnablementUpdatePrScanEnum(value)
     }
 }
 
-/**
- * The AI Scan organization setting to apply
- */
+/** The AI Scan organization setting to apply */
 data class CodeScanningAiScanOrgEnablementUpdate(
     /**
-     * Whether AI Scan is enabled for the organization. Organization respects enterprise policy. Disabled organizations
-     * prevent repositories from enabling AI Scan. Enabled organizations enable AI Scan for their repositories, but
-     * individual repositories can opt out.
+     * Whether AI Scan is enabled for the organization. Organization respects enterprise policy.
+     * Disabled organizations prevent repositories from enabling AI Scan. Enabled organizations
+     * enable AI Scan for their repositories, but individual repositories can opt out.
      */
     @JsonProperty("pr_scan") val prScan: CodeScanningAiScanOrgEnablementUpdatePrScanEnum? = null
 ) : SdkResource()
 
 /**
- * Whether AI Scan is enabled for the organization. Organization respects enterprise policy. Disabled organizations
- * prevent repositories from enabling AI Scan. Enabled organizations enable AI Scan for their repositories, but
- * individual repositories can opt out.
+ * Whether AI Scan is enabled for the organization. Organization respects enterprise policy.
+ * Disabled organizations prevent repositories from enabling AI Scan. Enabled organizations enable
+ * AI Scan for their repositories, but individual repositories can opt out.
  */
-class CodeScanningAiScanOrgEnablementUpdatePrScanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CodeScanningAiScanOrgEnablementUpdatePrScanEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CodeScanningAiScanOrgEnablementUpdatePrScanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,32 +91,33 @@ class CodeScanningAiScanOrgEnablementUpdatePrScanEnum private constructor(
         @JvmField val DISABLED = CodeScanningAiScanOrgEnablementUpdatePrScanEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAiScanOrgEnablementUpdatePrScanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAiScanOrgEnablementUpdatePrScanEnum(value)
     }
 }
 
-/**
- * The AI Scan organization setting
- */
+/** The AI Scan organization setting */
 data class CodeScanningAiScanOrgSettings(
     /**
-     * Whether AI Scan on pull requests is enabled for the organization. The organization setting respects enterprise
-     * policy, and repositories inherit it: when disabled, repositories cannot enable AI Scan; when enabled,
-     * repositories can still opt out.
+     * Whether AI Scan on pull requests is enabled for the organization. The organization setting
+     * respects enterprise policy, and repositories inherit it: when disabled, repositories cannot
+     * enable AI Scan; when enabled, repositories can still opt out.
      */
     @JsonProperty("pr_scan") val prScan: CodeScanningAiScanOrgSettingsPrScanEnum
 ) : SdkResource()
 
 /**
- * Whether AI Scan on pull requests is enabled for the organization. The organization setting respects enterprise
- * policy, and repositories inherit it: when disabled, repositories cannot enable AI Scan; when enabled, repositories
- * can still opt out.
+ * Whether AI Scan on pull requests is enabled for the organization. The organization setting
+ * respects enterprise policy, and repositories inherit it: when disabled, repositories cannot
+ * enable AI Scan; when enabled, repositories can still opt out.
  */
-class CodeScanningAiScanOrgSettingsPrScanEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeScanningAiScanOrgSettingsPrScanEnum && value == other.value
+class CodeScanningAiScanOrgSettingsPrScanEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeScanningAiScanOrgSettingsPrScanEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,6 +126,7 @@ class CodeScanningAiScanOrgSettingsPrScanEnum private constructor(
         @JvmField val DISABLED = CodeScanningAiScanOrgSettingsPrScanEnum("disabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeScanningAiScanOrgSettingsPrScanEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeScanningAiScanOrgSettingsPrScanEnum(value)
     }
 }

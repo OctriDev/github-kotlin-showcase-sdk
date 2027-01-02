@@ -5,10 +5,8 @@ package dev.octri.showcase.github.models
 
 import dev.octri.showcase.github.SdkResource
 
-/**
- * Pull Request Review Request
- */
+/** Pull Request Review Request */
 data class PullRequestReviewRequest(
     val users: List<SimpleUser>,
-    val teams: List<Team>
+    val teams: List<Team>,
 ) : SdkResource()

@@ -17,39 +17,49 @@ internal object AppsListReposAccessibleToInstallationOperation {
     /**
      * List repositories that an app installation can access.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun appsListReposAccessibleToInstallation(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Apps.AppsListReposAccessibleToInstallationResponse {
-        return appsListReposAccessibleToInstallationWithRawResponse(clientConfig, perPage, page, options).data
+        return appsListReposAccessibleToInstallationWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [appsListReposAccessibleToInstallation], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [appsListReposAccessibleToInstallation], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun appsListReposAccessibleToInstallationWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Apps.AppsListReposAccessibleToInstallationResponse> {
         return SdkClient.request<Apps.AppsListReposAccessibleToInstallationResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/installation/repositories",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "appsListReposAccessibleToInstallation",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }
@@ -57,54 +67,67 @@ internal object AppsListReposAccessibleToInstallationOperation {
     /**
      * List repositories that an app installation can access.
      *
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun appsListReposAccessibleToInstallationPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Apps.AppsListReposAccessibleToInstallationResponseRepositoriesItem> =
         sdkItems(appsListReposAccessibleToInstallationPages(clientConfig, perPage, page, options))
 
-    /** The pages of [appsListReposAccessibleToInstallationPaginated], each with the answer it came in. */
+    /**
+     * The pages of [appsListReposAccessibleToInstallationPaginated], each with the answer it came
+     * in.
+     */
     fun appsListReposAccessibleToInstallationPages(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Apps.AppsListReposAccessibleToInstallationResponse, Apps.AppsListReposAccessibleToInstallationResponseRepositoriesItem>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            Apps.AppsListReposAccessibleToInstallationResponse,
+            Apps.AppsListReposAccessibleToInstallationResponseRepositoriesItem,
+        >
+    > =
         sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = appsListReposAccessibleToInstallation(clientConfig, perPage, count, options)
-        val found = answer.repositories.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1)
-        Triple(answer, found, next)
-    }
+            val count = position ?: 1L
+            val answer =
+                appsListReposAccessibleToInstallation(clientConfig, perPage, count, options)
+            val found = answer.repositories.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1)
+            Triple(answer, found, next)
+        }
 }
 
 internal object AppsRevokeInstallationAccessTokenOperation {
     /**
-     * Revokes the installation token you're using to authenticate as an installation and access this endpoint. Once an
-     * installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the
-     * revoked installation token must have a new installation token to work. You can create a new token using the
-     * "Create an installation access token for an app" endpoint.
+     * Revokes the installation token you're using to authenticate as an installation and access
+     * this endpoint. Once an installation token is revoked, the token is invalidated and cannot be
+     * used. Other endpoints that require the revoked installation token must have a new
+     * installation token to work. You can create a new token using the "Create an installation
+     * access token for an app" endpoint.
      */
-    suspend fun appsRevokeInstallationAccessToken(clientConfig: ClientConfig, options: RequestOptions? = null): Unit {
+    suspend fun appsRevokeInstallationAccessToken(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): Unit {
         return appsRevokeInstallationAccessTokenWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [appsRevokeInstallationAccessToken], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [appsRevokeInstallationAccessToken], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun appsRevokeInstallationAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -113,7 +136,7 @@ internal object AppsRevokeInstallationAccessTokenOperation {
                 config = clientConfig,
                 operationId = "appsRevokeInstallationAccessToken",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }

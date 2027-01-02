@@ -7,14 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` -
- * default to the pull request's body. - `BLANK` - default to a blank commit message.
+ * The default value for a merge commit message. - `PR_TITLE` - default to the pull request's
+ * title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit
+ * message.
  */
-class ReposUpdateMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateMergeCommitMessageEnum && value == other.value
+class ReposUpdateMergeCommitMessageEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,20 +26,22 @@ class ReposUpdateMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = ReposUpdateMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * Required when using `merge_commit_message`. The default value for a merge commit title. - `PR_TITLE` - default to the
- * pull request's title. - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123
- * from branch-name).
+ * Required when using `merge_commit_message`. The default value for a merge commit title. -
+ * `PR_TITLE` - default to the pull request's title. - `MERGE_MESSAGE` - default to the classic
+ * title for a merge message (e.g., Merge pull request #123 from branch-name).
  */
-class ReposUpdateMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateMergeCommitTitleEnum && value == other.value
+class ReposUpdateMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,90 +50,116 @@ class ReposUpdateMergeCommitTitleEnum private constructor(
         @JvmField val MERGE_MESSAGE = ReposUpdateMergeCommitTitleEnum("MERGE_MESSAGE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateMergeCommitTitleEnum(value)
     }
 }
 
 /**
- * The policy that controls who can create pull requests for this repository: `all` or `collaborators_only`.
+ * The policy that controls who can create pull requests for this repository: `all` or
+ * `collaborators_only`.
  */
-class ReposUpdatePullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReposUpdatePullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReposUpdatePullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = ReposUpdatePullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = ReposUpdatePullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY = ReposUpdatePullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdatePullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdatePullRequestCreationPolicyEnum(value)
     }
 }
 
-/**
- * The bypass mode for the reviewer
- */
-class ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The bypass mode for the reviewer */
+class ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum &&
+        other is
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ALWAYS = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("ALWAYS")
+        val ALWAYS =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                "ALWAYS"
+            )
         @JvmField
-        val EXEMPT = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum("EXEMPT")
+        val EXEMPT =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                "EXEMPT"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(value)
+        fun fromValue(value: String) =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemModeEnum(
+                value
+            )
     }
 }
 
-/**
- * The type of the bypass reviewer
- */
-class ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the bypass reviewer */
+class ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
+        other is
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TEAM = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("TEAM")
+        val TEAM =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "TEAM"
+            )
         @JvmField
-        val ROLE = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum("ROLE")
+        val ROLE =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                "ROLE"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(value)
+        fun fromValue(value: String) =
+            ReposUpdateSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerTypeEnum(
+                value
+            )
     }
 }
 
 /**
- * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
- * `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+ * The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's
+ * body. - `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a
+ * blank commit message.
  */
-class ReposUpdateSquashMergeCommitMessageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateSquashMergeCommitMessageEnum && value == other.value
+class ReposUpdateSquashMergeCommitMessageEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateSquashMergeCommitMessageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -139,40 +169,43 @@ class ReposUpdateSquashMergeCommitMessageEnum private constructor(
         @JvmField val BLANK = ReposUpdateSquashMergeCommitMessageEnum("BLANK")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateSquashMergeCommitMessageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateSquashMergeCommitMessageEnum(value)
     }
 }
 
 /**
- * Required when using `squash_merge_commit_message`. The default value for a squash merge commit title: - `PR_TITLE` -
- * default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or
- * the pull request's title (when more than one commit).
+ * Required when using `squash_merge_commit_message`. The default value for a squash merge commit
+ * title: - `PR_TITLE` - default to the pull request's title. - `COMMIT_OR_PR_TITLE` - default to
+ * the commit's title (if only one commit) or the pull request's title (when more than one commit).
  */
-class ReposUpdateSquashMergeCommitTitleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateSquashMergeCommitTitleEnum && value == other.value
+class ReposUpdateSquashMergeCommitTitleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateSquashMergeCommitTitleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PR_TITLE = ReposUpdateSquashMergeCommitTitleEnum("PR_TITLE")
-        @JvmField val COMMIT_OR_PR_TITLE = ReposUpdateSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
+        @JvmField
+        val COMMIT_OR_PR_TITLE = ReposUpdateSquashMergeCommitTitleEnum("COMMIT_OR_PR_TITLE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateSquashMergeCommitTitleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateSquashMergeCommitTitleEnum(value)
     }
 }
 
-/**
- * The visibility of the repository.
- */
-class ReposUpdateVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReposUpdateVisibilityEnum && value == other.value
+/** The visibility of the repository. */
+class ReposUpdateVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReposUpdateVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -181,6 +214,7 @@ class ReposUpdateVisibilityEnum private constructor(
         @JvmField val PRIVATE = ReposUpdateVisibilityEnum("private")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReposUpdateVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReposUpdateVisibilityEnum(value)
     }
 }

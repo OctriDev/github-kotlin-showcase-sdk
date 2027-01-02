@@ -21,18 +21,14 @@ import java.time.OffsetDateTime
 data class AuthorizationApp(
     @JsonProperty("client_id") val clientId: String,
     val name: String,
-    val url: String
+    val url: String,
 ) : SdkResource()
 
-/**
- * The authorization for an OAuth app, GitHub App, or a Personal Access Token.
- */
+/** The authorization for an OAuth app, GitHub App, or a Personal Access Token. */
 data class Authorization(
     val id: Long,
     val url: String,
-    /**
-     * A list of scopes that this authorization is in.
-     */
+    /** A list of scopes that this authorization is in. */
     @get:JsonInclude val scopes: List<String>?,
     val token: String,
     @get:JsonInclude @JsonProperty("token_last_eight") val tokenLastEight: String?,
@@ -44,72 +40,58 @@ data class Authorization(
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     @get:JsonInclude val fingerprint: String?,
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: OffsetDateTime?,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val user: NullableSimpleUser? = null,
-    val installation: NullableScopedInstallation? = null
+    val installation: NullableScopedInstallation? = null,
 ) : SdkResource()
 
-/**
- * An enterprise on GitHub.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An enterprise on GitHub. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Enterprise(
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the enterprise
-     */
+    /** Unique identifier of the enterprise */
     val id: Long,
     @JsonProperty("node_id") val nodeId: String,
-    /**
-     * The name of the enterprise.
-     */
+    /** The name of the enterprise. */
     val name: String,
-    /**
-     * The slug url identifier for the enterprise.
-     */
+    /** The slug url identifier for the enterprise. */
     val slug: String,
     @get:JsonInclude @JsonProperty("created_at") val createdAt: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
     @JsonProperty("avatar_url") val avatarUrl: String,
-    /**
-     * A short description of the enterprise.
-     */
+    /** A short description of the enterprise. */
     val description: String? = null,
-    /**
-     * The enterprise's website URL.
-     */
-    @JsonProperty("website_url") val websiteUrl: String? = null
-) : SdkResource(),
-IntegrationInstallationRequestAccount,
-NullableIntegrationOwner,
-IntegrationOwner,
-InstallationAccount
+    /** The enterprise's website URL. */
+    @JsonProperty("website_url") val websiteUrl: String? = null,
+) :
+    SdkResource(),
+    IntegrationInstallationRequestAccount,
+    NullableIntegrationOwner,
+    IntegrationOwner,
+    InstallationAccount
 
-/**
- * Authentication token for a GitHub App installed on a user or org.
- */
+/** Authentication token for a GitHub App installed on a user or org. */
 data class InstallationToken(
     val token: String,
     @JsonProperty("expires_at") val expiresAt: String,
-    /**
-     * The permissions granted to the fine-grained access token.
-     */
+    /** The permissions granted to the fine-grained access token. */
     val permissions: AppPermissions? = null,
-    @JsonProperty("repository_selection") val repositorySelection: InstallationTokenRepositorySelectionEnum? = null,
+    @JsonProperty("repository_selection")
+    val repositorySelection: InstallationTokenRepositorySelectionEnum? = null,
     val repositories: List<Repository>? = null,
     @JsonProperty("single_file") val singleFile: String? = null,
     @JsonProperty("has_multiple_single_files") val hasMultipleSingleFiles: Boolean? = null,
-    @JsonProperty("single_file_paths") val singleFilePaths: List<String>? = null
+    @JsonProperty("single_file_paths") val singleFilePaths: List<String>? = null,
 ) : SdkResource()
 
-class InstallationTokenRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class InstallationTokenRepositorySelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is InstallationTokenRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -118,25 +100,20 @@ class InstallationTokenRepositorySelectionEnum private constructor(
         @JvmField val SELECTED = InstallationTokenRepositorySelectionEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstallationTokenRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstallationTokenRepositorySelectionEnum(value)
     }
 }
 
-/**
- * Request to install an integration on a target
- */
+/** Request to install an integration on a target */
 data class IntegrationInstallationRequest(
-    /**
-     * Unique identifier of the request installation.
-     */
+    /** Unique identifier of the request installation. */
     val id: Long,
     val account: IntegrationInstallationRequestAccount,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val requester: SimpleUser,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    @JsonProperty("node_id") val nodeId: String? = null
+    @JsonProperty("node_id") val nodeId: String? = null,
 ) : SdkResource()
 
 @JsonDeserialize(using = IntegrationInstallationRequestAccount.Deserializer::class)
@@ -149,51 +126,62 @@ sealed interface IntegrationInstallationRequestAccount {
         ): IntegrationInstallationRequestAccount {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = IntegrationInstallationRequestAccountOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out IntegrationInstallationRequestAccount>> = listOf(
-                SimpleUser::class.java,
-                Enterprise::class.java
-            )
-            dev.octri.showcase.github.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                IntegrationInstallationRequestAccountOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out IntegrationInstallationRequestAccount>> =
+                listOf(
+                    SimpleUser::class.java,
+                    Enterprise::class.java,
+                )
+            dev.octri.showcase.github
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    IntegrationInstallationRequestAccount::class.java,
-                    "no IntegrationInstallationRequestAccount branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        IntegrationInstallationRequestAccount::class.java,
+                        "no IntegrationInstallationRequestAccount branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val IntegrationInstallationRequestAccountOwnedTypes: List<Pair<List<String>, Class<out IntegrationInstallationRequestAccount>>> =
+internal val IntegrationInstallationRequestAccountOwnedTypes:
+    List<Pair<List<String>, Class<out IntegrationInstallationRequestAccount>>> =
     listOf(
-    listOf(
-        "email",
-        "login",
-        "gravatar_id",
-        "url",
-        "followers_url",
-        "following_url",
-        "gists_url",
-        "starred_url",
-        "subscriptions_url",
-        "organizations_url",
-        "repos_url",
-        "events_url",
-        "received_events_url",
-        "type",
-        "site_admin",
-        "starred_at",
-        "user_view_type"
-    ) to SimpleUser::class.java,
-    listOf("description", "website_url", "slug", "created_at", "updated_at") to Enterprise::class.java,
-)
+        listOf(
+            "email",
+            "login",
+            "gravatar_id",
+            "url",
+            "followers_url",
+            "following_url",
+            "gists_url",
+            "starred_url",
+            "subscriptions_url",
+            "organizations_url",
+            "repos_url",
+            "events_url",
+            "received_events_url",
+            "type",
+            "site_admin",
+            "starred_at",
+            "user_view_type",
+        ) to SimpleUser::class.java,
+        listOf("description", "website_url", "slug", "created_at", "updated_at") to
+            Enterprise::class.java,
+    )
 
 data class MarketplaceAccount(
     val url: String,
@@ -202,12 +190,10 @@ data class MarketplaceAccount(
     val login: String,
     @JsonProperty("node_id") val nodeId: String? = null,
     val email: String? = null,
-    @JsonProperty("organization_billing_email") val organizationBillingEmail: String? = null
+    @JsonProperty("organization_billing_email") val organizationBillingEmail: String? = null,
 ) : SdkResource()
 
-/**
- * Marketplace Listing Plan
- */
+/** Marketplace Listing Plan */
 data class MarketplaceListingPlan(
     val url: String,
     @JsonProperty("accounts_url") val accountsUrl: String,
@@ -221,14 +207,15 @@ data class MarketplaceListingPlan(
     @JsonProperty("has_free_trial") val hasFreeTrial: Boolean,
     @get:JsonInclude @JsonProperty("unit_name") val unitName: String?,
     val state: String,
-    val bullets: List<String>
+    val bullets: List<String>,
 ) : SdkResource()
 
-class MarketplaceListingPlanPriceModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MarketplaceListingPlanPriceModelEnum && value == other.value
+class MarketplaceListingPlanPriceModelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MarketplaceListingPlanPriceModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -238,7 +225,8 @@ class MarketplaceListingPlanPriceModelEnum private constructor(
         @JvmField val PER_UNIT = MarketplaceListingPlanPriceModelEnum("PER_UNIT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MarketplaceListingPlanPriceModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MarketplaceListingPlanPriceModelEnum(value)
     }
 }
 
@@ -250,10 +238,8 @@ data class MarketplacePurchaseMarketplacePurchase(
     @JsonProperty("on_free_trial") val onFreeTrial: Boolean? = null,
     @JsonProperty("free_trial_ends_on") val freeTrialEndsOn: String? = null,
     @JsonProperty("updated_at") val updatedAt: String? = null,
-    /**
-     * Marketplace Listing Plan
-     */
-    val plan: MarketplaceListingPlan? = null
+    /** Marketplace Listing Plan */
+    val plan: MarketplaceListingPlan? = null,
 ) : SdkResource()
 
 data class MarketplacePurchaseMarketplacePendingChange(
@@ -261,55 +247,46 @@ data class MarketplacePurchaseMarketplacePendingChange(
     @JsonProperty("effective_date") val effectiveDate: String? = null,
     @JsonProperty("unit_count") val unitCount: Long? = null,
     val id: Long? = null,
-    /**
-     * Marketplace Listing Plan
-     */
-    val plan: MarketplaceListingPlan? = null
+    /** Marketplace Listing Plan */
+    val plan: MarketplaceListingPlan? = null,
 ) : SdkResource()
 
-/**
- * Marketplace Purchase
- */
+/** Marketplace Purchase */
 data class MarketplacePurchase(
     val url: String,
     val type: String,
     val id: Long,
     val login: String,
-    @JsonProperty("marketplace_purchase") val marketplacePurchase: MarketplacePurchaseMarketplacePurchase,
+    @JsonProperty("marketplace_purchase")
+    val marketplacePurchase: MarketplacePurchaseMarketplacePurchase,
     @JsonProperty("organization_billing_email") val organizationBillingEmail: String? = null,
     val email: String? = null,
     @JsonProperty("marketplace_pending_change")
-    val marketplacePendingChange: MarketplacePurchaseMarketplacePendingChange? = null
+    val marketplacePendingChange: MarketplacePurchaseMarketplacePendingChange? = null,
 ) : SdkResource()
 
 data class NullableScopedInstallation(
-    /**
-     * The permissions granted to the fine-grained access token.
-     */
+    /** The permissions granted to the fine-grained access token. */
     val permissions: AppPermissions,
-    /**
-     * Describe whether all repositories have been selected or there's a selection involved
-     */
-    @JsonProperty("repository_selection") val repositorySelection: NullableScopedInstallationRepositorySelectionEnum,
+    /** Describe whether all repositories have been selected or there's a selection involved */
+    @JsonProperty("repository_selection")
+    val repositorySelection: NullableScopedInstallationRepositorySelectionEnum,
     @get:JsonInclude @JsonProperty("single_file_name") val singleFileName: String?,
     @JsonProperty("repositories_url") val repositoriesUrl: String,
-    /**
-     * A GitHub user.
-     */
+    /** A GitHub user. */
     val account: SimpleUser,
     @JsonProperty("has_multiple_single_files") val hasMultipleSingleFiles: Boolean? = null,
-    @JsonProperty("single_file_paths") val singleFilePaths: List<String>? = null
+    @JsonProperty("single_file_paths") val singleFilePaths: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Describe whether all repositories have been selected or there's a selection involved
- */
-class NullableScopedInstallationRepositorySelectionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Describe whether all repositories have been selected or there's a selection involved */
+class NullableScopedInstallationRepositorySelectionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NullableScopedInstallationRepositorySelectionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -318,13 +295,12 @@ class NullableScopedInstallationRepositorySelectionEnum private constructor(
         @JvmField val SELECTED = NullableScopedInstallationRepositorySelectionEnum("selected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NullableScopedInstallationRepositorySelectionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NullableScopedInstallationRepositorySelectionEnum(value)
     }
 }
 
-/**
- * User Marketplace Purchase
- */
+/** User Marketplace Purchase */
 data class UserMarketplacePurchase(
     @JsonProperty("billing_cycle") val billingCycle: String,
     @get:JsonInclude @JsonProperty("next_billing_date") val nextBillingDate: OffsetDateTime?,
@@ -333,8 +309,6 @@ data class UserMarketplacePurchase(
     @get:JsonInclude @JsonProperty("free_trial_ends_on") val freeTrialEndsOn: OffsetDateTime?,
     @get:JsonInclude @JsonProperty("updated_at") val updatedAt: OffsetDateTime?,
     val account: MarketplaceAccount,
-    /**
-     * Marketplace Listing Plan
-     */
-    val plan: MarketplaceListingPlan
+    /** Marketplace Listing Plan */
+    val plan: MarketplaceListingPlan,
 ) : SdkResource()

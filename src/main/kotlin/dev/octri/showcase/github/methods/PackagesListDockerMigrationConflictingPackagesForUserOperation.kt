@@ -12,32 +12,33 @@ import dev.octri.showcase.github.models.Package
 
 internal object PackagesListDockerMigrationConflictingPackagesForUserOperation {
     /**
-     * Lists all packages that are in a specific user's namespace, that the requesting user has access to, and that
-     * encountered a conflict during Docker migration. OAuth app tokens and personal access tokens (classic) need the
-     * `read:packages` scope to use this endpoint.
+     * Lists all packages that are in a specific user's namespace, that the requesting user has
+     * access to, and that encountered a conflict during Docker migration. OAuth app tokens and
+     * personal access tokens (classic) need the `read:packages` scope to use this endpoint.
      *
      * @param username The handle for the GitHub user account.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForUser(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Package> {
         return packagesListDockerMigrationConflictingPackagesForUserWithRawResponse(
-            clientConfig,
-            username,
-            options
-        ).data
+                clientConfig,
+                username,
+                options,
+            )
+            .data
     }
 
     /**
-     * [packagesListDockerMigrationConflictingPackagesForUser], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [packagesListDockerMigrationConflictingPackagesForUser], returning the [SdkResponse]
+     * envelope: status code, headers, request ID and latency.
      */
     suspend fun packagesListDockerMigrationConflictingPackagesForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Package>> {
         return SdkClient.request<List<Package>>(
             SdkClient.RequestSpec(
@@ -47,7 +48,7 @@ internal object PackagesListDockerMigrationConflictingPackagesForUserOperation {
                 config = clientConfig,
                 operationId = "packagesListDockerMigrationConflictingPackagesForUser",
                 options = options,
-                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java)
+                errors = mapOf("401" to BasicError::class.java, "403" to BasicError::class.java),
             )
         )
     }

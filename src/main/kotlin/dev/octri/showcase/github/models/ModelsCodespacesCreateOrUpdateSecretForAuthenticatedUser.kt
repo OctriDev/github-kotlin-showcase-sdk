@@ -15,11 +15,16 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
 @JsonDeserialize(
-    using = CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.Deserializer::class
+    using =
+        CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+            .Deserializer::class
 )
 sealed interface CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem {
     /** Chooses the branch this payload is shaped like. */
-    class Deserializer : JsonDeserializer<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>() {
+    class Deserializer :
+        JsonDeserializer<
+            CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+        >() {
         override fun deserialize(
             parser: JsonParser,
             context: DeserializationContext,
@@ -27,26 +32,40 @@ sealed interface CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedR
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem::class.java,
-                    "no CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem branch accepts this payload")
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem::class
+                            .java,
+                        "no CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class LongValue(@get:JsonValue val value: Long) : CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class LongValue(@get:JsonValue val value: Long) :
+        CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
 
     companion object {
-        fun of(value: Long): CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem =
+        fun of(
+            value: Long
+        ): CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem =
             LongValue(value)
-        fun of(value: String): CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem =
+
+        fun of(
+            value: String
+        ): CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem =
             StringValue(value)
     }
 }

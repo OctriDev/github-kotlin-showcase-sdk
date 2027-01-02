@@ -10,151 +10,104 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.github.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookPushCommitsItemAuthor(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookPushCommitsItemCommitter(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookPushCommitsItem(
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val author: WebhookPushCommitsItemAuthor,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val committer: WebhookPushCommitsItemCommitter,
-    /**
-     * Whether this commit is distinct from any that have been pushed before.
-     */
+    /** Whether this commit is distinct from any that have been pushed before. */
     val distinct: Boolean,
     val id: String,
-    /**
-     * The commit message.
-     */
+    /** The commit message. */
     val message: String,
-    /**
-     * The ISO 8601 timestamp of the commit.
-     */
+    /** The ISO 8601 timestamp of the commit. */
     val timestamp: OffsetDateTime,
     @JsonProperty("tree_id") val treeId: String,
-    /**
-     * URL that points to the commit API resource.
-     */
+    /** URL that points to the commit API resource. */
     val url: String,
     /**
-     * An array of files added in the commit. A maximum of 3000 changed files will be reported per commit.
+     * An array of files added in the commit. A maximum of 3000 changed files will be reported per
+     * commit.
      */
     val added: List<String>? = null,
     /**
-     * An array of files modified by the commit. A maximum of 3000 changed files will be reported per commit.
+     * An array of files modified by the commit. A maximum of 3000 changed files will be reported
+     * per commit.
      */
     val modified: List<String>? = null,
     /**
-     * An array of files removed in the commit. A maximum of 3000 changed files will be reported per commit.
+     * An array of files removed in the commit. A maximum of 3000 changed files will be reported per
+     * commit.
      */
-    val removed: List<String>? = null
+    val removed: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookPushHeadCommitAuthor(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookPushHeadCommitCommitter(
     @get:JsonInclude val email: String?,
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookPushHeadCommit(
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val author: WebhookPushHeadCommitAuthor,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val committer: WebhookPushHeadCommitCommitter,
-    /**
-     * Whether this commit is distinct from any that have been pushed before.
-     */
+    /** Whether this commit is distinct from any that have been pushed before. */
     val distinct: Boolean,
     val id: String,
-    /**
-     * The commit message.
-     */
+    /** The commit message. */
     val message: String,
-    /**
-     * The ISO 8601 timestamp of the commit.
-     */
+    /** The ISO 8601 timestamp of the commit. */
     val timestamp: OffsetDateTime,
     @JsonProperty("tree_id") val treeId: String,
-    /**
-     * URL that points to the commit API resource.
-     */
+    /** URL that points to the commit API resource. */
     val url: String,
-    /**
-     * An array of files added in the commit.
-     */
+    /** An array of files added in the commit. */
     val added: List<String>? = null,
-    /**
-     * An array of files modified by the commit.
-     */
+    /** An array of files modified by the commit. */
     val modified: List<String>? = null,
-    /**
-     * An array of files removed in the commit.
-     */
-    val removed: List<String>? = null
+    /** An array of files removed in the commit. */
+    val removed: List<String>? = null,
 ) : SdkResource()
 
-/**
- * Metaproperties for Git author/committer information.
- */
+/** Metaproperties for Git author/committer information. */
 data class WebhookPushPusher(
-    /**
-     * The git author's name.
-     */
+    /** The git author's name. */
     val name: String,
     val date: OffsetDateTime? = null,
     val email: String? = null,
-    val username: String? = null
+    val username: String? = null,
 ) : SdkResource()
 
 data class WebhookPushRepositoryLicense(
@@ -162,7 +115,7 @@ data class WebhookPushRepositoryLicense(
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("spdx_id") val spdxId: String,
-    @get:JsonInclude val url: String?
+    @get:JsonInclude val url: String?,
 ) : SdkResource()
 
 data class WebhookPushRepositoryOwner(
@@ -187,14 +140,15 @@ data class WebhookPushRepositoryOwner(
     @JsonProperty("subscriptions_url") val subscriptionsUrl: String? = null,
     val type: WebhookPushRepositoryOwnerTypeEnum? = null,
     val url: String? = null,
-    @JsonProperty("user_view_type") val userViewType: String? = null
+    @JsonProperty("user_view_type") val userViewType: String? = null,
 ) : SdkResource()
 
-class WebhookPushRepositoryOwnerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookPushRepositoryOwnerTypeEnum && value == other.value
+class WebhookPushRepositoryOwnerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPushRepositoryOwnerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -204,7 +158,8 @@ class WebhookPushRepositoryOwnerTypeEnum private constructor(
         @JvmField val ORGANIZATION = WebhookPushRepositoryOwnerTypeEnum("Organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPushRepositoryOwnerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPushRepositoryOwnerTypeEnum(value)
     }
 }
 
@@ -213,17 +168,13 @@ data class WebhookPushRepositoryPermissions(
     val pull: Boolean,
     val push: Boolean,
     val maintain: Boolean? = null,
-    val triage: Boolean? = null
+    val triage: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A git repository
- */
+/** A git repository */
 class WebhookPushRepository(
     @JsonProperty("archive_url") val archiveUrl: String,
-    /**
-     * Whether the repository is archived.
-     */
+    /** Whether the repository is archived. */
     val archived: Boolean,
     @JsonProperty("assignees_url") val assigneesUrl: String,
     @JsonProperty("blobs_url") val blobsUrl: String,
@@ -236,9 +187,7 @@ class WebhookPushRepository(
     @JsonProperty("contents_url") val contentsUrl: String,
     @JsonProperty("contributors_url") val contributorsUrl: String,
     @JsonProperty("created_at") val createdAt: WebhookPushRepositoryCreatedAt,
-    /**
-     * The default branch of the repository.
-     */
+    /** The default branch of the repository. */
     @JsonProperty("default_branch") val defaultBranch: String,
     @JsonProperty("deployments_url") val deploymentsUrl: String,
     @get:JsonInclude val description: String?,
@@ -253,33 +202,21 @@ class WebhookPushRepository(
     @JsonProperty("git_refs_url") val gitRefsUrl: String,
     @JsonProperty("git_tags_url") val gitTagsUrl: String,
     @JsonProperty("git_url") val gitUrl: String,
-    /**
-     * Whether downloads are enabled.
-     */
+    /** Whether downloads are enabled. */
     @JsonProperty("has_downloads") val hasDownloads: Boolean,
-    /**
-     * Whether issues are enabled.
-     */
+    /** Whether issues are enabled. */
     @JsonProperty("has_issues") val hasIssues: Boolean,
     @JsonProperty("has_pages") val hasPages: Boolean,
-    /**
-     * Whether projects are enabled.
-     */
+    /** Whether projects are enabled. */
     @JsonProperty("has_projects") val hasProjects: Boolean,
-    /**
-     * Whether the wiki is enabled.
-     */
+    /** Whether the wiki is enabled. */
     @JsonProperty("has_wiki") val hasWiki: Boolean,
-    /**
-     * Whether discussions are enabled.
-     */
+    /** Whether discussions are enabled. */
     @JsonProperty("has_discussions") val hasDiscussions: Boolean,
     @get:JsonInclude val homepage: String?,
     @JsonProperty("hooks_url") val hooksUrl: String,
     @JsonProperty("html_url") val htmlUrl: String,
-    /**
-     * Unique identifier of the repository
-     */
+    /** Unique identifier of the repository */
     val id: Long,
     @JsonProperty("issue_comment_url") val issueCommentUrl: String,
     @JsonProperty("issue_events_url") val issueEventsUrl: String,
@@ -292,18 +229,14 @@ class WebhookPushRepository(
     @JsonProperty("merges_url") val mergesUrl: String,
     @JsonProperty("milestones_url") val milestonesUrl: String,
     @get:JsonInclude @JsonProperty("mirror_url") val mirrorUrl: String?,
-    /**
-     * The name of the repository.
-     */
+    /** The name of the repository. */
     val name: String,
     @JsonProperty("node_id") val nodeId: String,
     @JsonProperty("notifications_url") val notificationsUrl: String,
     @JsonProperty("open_issues") val openIssues: Long,
     @JsonProperty("open_issues_count") val openIssuesCount: Long,
     @get:JsonInclude val owner: WebhookPushRepositoryOwner?,
-    /**
-     * Whether the repository is private or public.
-     */
+    /** Whether the repository is private or public. */
     val private: Boolean,
     @JsonProperty("pulls_url") val pullsUrl: String,
     @get:JsonInclude @JsonProperty("pushed_at") val pushedAt: WebhookPushRepositoryPushedAt?,
@@ -325,47 +258,29 @@ class WebhookPushRepository(
     val visibility: WebhookPushRepositoryVisibilityEnum,
     val watchers: Long,
     @JsonProperty("watchers_count") val watchersCount: Long,
-    /**
-     * Whether to allow auto-merge for pull requests.
-     */
+    /** Whether to allow auto-merge for pull requests. */
     @JsonProperty("allow_auto_merge") val allowAutoMerge: Boolean? = null,
-    /**
-     * Whether to allow private forks
-     */
+    /** Whether to allow private forks */
     @JsonProperty("allow_forking") val allowForking: Boolean? = null,
-    /**
-     * Whether to allow merge commits for pull requests.
-     */
+    /** Whether to allow merge commits for pull requests. */
     @JsonProperty("allow_merge_commit") val allowMergeCommit: Boolean? = null,
-    /**
-     * Whether to allow rebase merges for pull requests.
-     */
+    /** Whether to allow rebase merges for pull requests. */
     @JsonProperty("allow_rebase_merge") val allowRebaseMerge: Boolean? = null,
-    /**
-     * Whether to allow squash merges for pull requests.
-     */
+    /** Whether to allow squash merges for pull requests. */
     @JsonProperty("allow_squash_merge") val allowSquashMerge: Boolean? = null,
     @JsonProperty("allow_update_branch") val allowUpdateBranch: Boolean? = null,
     /**
-     * The custom properties that were defined for the repository. The keys are the custom property names, and the
-     * values are the corresponding custom property values.
+     * The custom properties that were defined for the repository. The keys are the custom property
+     * names, and the values are the corresponding custom property values.
      */
     @JsonProperty("custom_properties") val customProperties: Map<String, Any>? = null,
-    /**
-     * Whether to delete head branches when pull requests are merged
-     */
+    /** Whether to delete head branches when pull requests are merged */
     @JsonProperty("delete_branch_on_merge") val deleteBranchOnMerge: Boolean? = null,
-    /**
-     * Returns whether or not this repository is disabled.
-     */
+    /** Returns whether or not this repository is disabled. */
     val disabled: Boolean? = null,
-    /**
-     * Whether pull requests are enabled.
-     */
+    /** Whether pull requests are enabled. */
     @JsonProperty("has_pull_requests") val hasPullRequests: Boolean? = null,
-    /**
-     * The policy controlling who can create pull requests: all or collaborators_only.
-     */
+    /** The policy controlling who can create pull requests: all or collaborators_only. */
     @JsonProperty("pull_request_creation_policy")
     val pullRequestCreationPolicy: WebhookPushRepositoryPullRequestCreationPolicyEnum? = null,
     @JsonProperty("is_template") val isTemplate: Boolean? = null,
@@ -375,17 +290,16 @@ class WebhookPushRepository(
     val public: Boolean? = null,
     @JsonProperty("role_name") val roleName: String? = null,
     val stargazers: Long? = null,
-    /**
-     * Whether to require contributors to sign off on web-based commits
-     */
-    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null
+    /** Whether to require contributors to sign off on web-based commits */
+    @JsonProperty("web_commit_signoff_required") val webCommitSignoffRequired: Boolean? = null,
 ) : SdkResource()
 
-class WebhookPushRepositoryVisibilityEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WebhookPushRepositoryVisibilityEnum && value == other.value
+class WebhookPushRepositoryVisibilityEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WebhookPushRepositoryVisibilityEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -395,96 +309,85 @@ class WebhookPushRepositoryVisibilityEnum private constructor(
         @JvmField val INTERNAL = WebhookPushRepositoryVisibilityEnum("internal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPushRepositoryVisibilityEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPushRepositoryVisibilityEnum(value)
     }
 }
 
-/**
- * The policy controlling who can create pull requests: all or collaborators_only.
- */
-class WebhookPushRepositoryPullRequestCreationPolicyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy controlling who can create pull requests: all or collaborators_only. */
+class WebhookPushRepositoryPullRequestCreationPolicyEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebhookPushRepositoryPullRequestCreationPolicyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALL = WebhookPushRepositoryPullRequestCreationPolicyEnum("all")
-        @JvmField val COLLABORATORS_ONLY = WebhookPushRepositoryPullRequestCreationPolicyEnum("collaborators_only")
+        @JvmField
+        val COLLABORATORS_ONLY =
+            WebhookPushRepositoryPullRequestCreationPolicyEnum("collaborators_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebhookPushRepositoryPullRequestCreationPolicyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebhookPushRepositoryPullRequestCreationPolicyEnum(value)
     }
 }
 
 data class WebhookPush(
-    /**
-     * The SHA of the most recent commit on `ref` after the push.
-     */
+    /** The SHA of the most recent commit on `ref` after the push. */
     val after: String,
     @get:JsonInclude @JsonProperty("base_ref") val baseRef: WebhooksNullableString?,
-    /**
-     * The SHA of the most recent commit on `ref` before the push.
-     */
+    /** The SHA of the most recent commit on `ref` before the push. */
     val before: String,
     /**
-     * An array of commit objects describing the pushed commits. (Pushed commits are all commits that are included in
-     * the `compare` between the `before` commit and the `after` commit.) The array includes a maximum of 2048 commits.
-     * If necessary, you can use the Commits API to fetch additional commits.
+     * An array of commit objects describing the pushed commits. (Pushed commits are all commits
+     * that are included in the `compare` between the `before` commit and the `after` commit.) The
+     * array includes a maximum of 2048 commits. If necessary, you can use the Commits API to fetch
+     * additional commits.
      */
     val commits: List<WebhookPushCommitsItem>,
     /**
-     * URL that shows the changes in this `ref` update, from the `before` commit to the `after` commit. For a newly
-     * created `ref` that is directly based on the default branch, this is the comparison between the head of the
-     * default branch and the `after` commit. Otherwise, this shows all commits until the `after` commit.
+     * URL that shows the changes in this `ref` update, from the `before` commit to the `after`
+     * commit. For a newly created `ref` that is directly based on the default branch, this is the
+     * comparison between the head of the default branch and the `after` commit. Otherwise, this
+     * shows all commits until the `after` commit.
      */
     val compare: String,
-    /**
-     * Whether this push created the `ref`.
-     */
+    /** Whether this push created the `ref`. */
     val created: Boolean,
-    /**
-     * Whether this push deleted the `ref`.
-     */
+    /** Whether this push deleted the `ref`. */
     val deleted: Boolean,
-    /**
-     * Whether this push was a force push of the `ref`.
-     */
+    /** Whether this push was a force push of the `ref`. */
     val forced: Boolean,
     @get:JsonInclude @JsonProperty("head_commit") val headCommit: WebhookPushHeadCommit?,
-    /**
-     * Metaproperties for Git author/committer information.
-     */
+    /** Metaproperties for Git author/committer information. */
     val pusher: WebhookPushPusher,
-    /**
-     * The full git ref that was pushed. Example: `refs/heads/main` or `refs/tags/v3.14.1`.
-     */
+    /** The full git ref that was pushed. Example: `refs/heads/main` or `refs/tags/v3.14.1`. */
     val ref: String,
-    /**
-     * A git repository
-     */
+    /** A git repository */
     val repository: WebhookPushRepository,
     /**
-     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
-     * enterprise account or an organization that's part of an enterprise account. For more information, see "About
-     * enterprise accounts."
+     * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook
+     * is configured on an enterprise account or an organization that's part of an enterprise
+     * account. For more information, see "About enterprise accounts."
      */
     val enterprise: EnterpriseWebhooks? = null,
     /**
-     * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
-     * for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+     * The GitHub App installation. Webhook payloads contain the `installation` property when the
+     * event is configured for and sent to a GitHub App. For more information, see "Using webhooks
+     * with GitHub Apps."
      */
     val installation: SimpleInstallation? = null,
     /**
-     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
-     * organization, or when the event occurs from activity in a repository owned by an organization.
+     * A GitHub organization. Webhook payloads contain the `organization` property when the webhook
+     * is configured for an organization, or when the event occurs from activity in a repository
+     * owned by an organization.
      */
     val organization: OrganizationSimpleWebhooks? = null,
-    /**
-     * A GitHub user.
-     */
-    val sender: SimpleUser? = null
+    /** A GitHub user. */
+    val sender: SimpleUser? = null,
 ) : SdkResource()

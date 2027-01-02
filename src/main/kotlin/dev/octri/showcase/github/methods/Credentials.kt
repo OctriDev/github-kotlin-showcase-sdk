@@ -14,30 +14,37 @@ import dev.octri.showcase.github.models.ValidationErrorSimple
 object Credentials {
 
     /**
-     * Submit a list of credentials to be revoked. This endpoint is intended to revoke credentials the caller does not
-     * own and may have found exposed on GitHub.com or elsewhere. It can also be used for credentials associated with an
-     * old user account that you no longer have access to. Credential owners will be notified of the revocation. This
-     * endpoint currently accepts the following credential types: - Personal access tokens (classic) (`ghp_`) -
-     * Fine-grained personal access tokens…
+     * Submit a list of credentials to be revoked. This endpoint is intended to revoke credentials
+     * the caller does not own and may have found exposed on GitHub.com or elsewhere. It can also be
+     * used for credentials associated with an old user account that you no longer have access to.
+     * Credential owners will be notified of the revocation. This endpoint currently accepts the
+     * following credential types: - Personal access tokens (classic) (`ghp_`) - Fine-grained
+     * personal access tokens…
      *
-     * @param credentials A list of credentials to be revoked, up to 1000 per
-     *   request.
+     * @param credentials A list of credentials to be revoked, up to 1000 per request.
      */
     suspend fun credentialsRevoke(
         clientConfig: ClientConfig,
         credentials: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return credentialsRevokeWithRawResponse(clientConfig, credentials, options).data
     }
 
-    /** [credentialsRevoke], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [credentialsRevoke], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun credentialsRevokeWithRawResponse(
         clientConfig: ClientConfig,
         credentials: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
-        Validation.validateItems("credentials", credentials, Validation.LengthOpts(min = 1, max = 1000))
+        Validation.validateItems(
+            "credentials",
+            credentials,
+            Validation.LengthOpts(min = 1, max = 1000),
+        )
 
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -47,9 +54,12 @@ object Credentials {
                 body = SdkClient.bodyMap("credentials" to credentials),
                 operationId = "credentialsRevoke",
                 options = options,
-                errors = mapOf("422" to ValidationErrorSimple::class.java, "500" to BasicError::class.java)
+                errors =
+                    mapOf(
+                        "422" to ValidationErrorSimple::class.java,
+                        "500" to BasicError::class.java,
+                    ),
             )
         )
     }
-
 }

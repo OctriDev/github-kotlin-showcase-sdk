@@ -15,65 +15,79 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersListFollowersForUserOperation {
     /**
-     * Lists the people following the specified user. If the specified user has a private profile, this endpoint returns
-     * an empty list unless the request is authenticated as that user. A request authenticated as the specified user
-     * returns the list even if the token has no OAuth scopes.
+     * Lists the people following the specified user. If the specified user has a private profile,
+     * this endpoint returns an empty list unless the request is authenticated as that user. A
+     * request authenticated as the specified user returns the list even if the token has no OAuth
+     * scopes.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     suspend fun usersListFollowersForUser(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<SimpleUser> {
-        return usersListFollowersForUserWithRawResponse(clientConfig, username, perPage, page, options).data
+        return usersListFollowersForUserWithRawResponse(
+                clientConfig,
+                username,
+                perPage,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersListFollowersForUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [usersListFollowersForUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun usersListFollowersForUserWithRawResponse(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<SimpleUser>> {
         return SdkClient.request<List<SimpleUser>>(
             SdkClient.RequestSpec(
                 "GET",
                 "/users/${SdkClient.encodePathSegment(username, name = "username")}/followers",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "usersListFollowersForUser",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists the people following the specified user. If the specified user has a private profile, this endpoint returns
-     * an empty list unless the request is authenticated as that user. A request authenticated as the specified user
-     * returns the list even if the token has no OAuth scopes.
+     * Lists the people following the specified user. If the specified user has a private profile,
+     * this endpoint returns an empty list unless the request is authenticated as that user. A
+     * request authenticated as the specified user returns the list even if the token has no OAuth
+     * scopes.
      *
      * @param username The handle for the GitHub user account.
-     * @param perPage The number of results per page (max 100). For more information,
-     *   see "Using pagination in the REST API."
-     * @param page The page number of the results to fetch. For more information, see
-     *   "Using pagination in the REST API."
+     * @param perPage The number of results per page (max 100). For more information, see "Using
+     *   pagination in the REST API."
+     * @param page The page number of the results to fetch. For more information, see "Using
+     *   pagination in the REST API."
      */
     fun usersListFollowersForUserPaginated(
         clientConfig: ClientConfig,
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SimpleUser> =
         sdkItems(usersListFollowersForUserPages(clientConfig, username, perPage, page, options))
 
@@ -83,12 +97,13 @@ internal object UsersListFollowersForUserOperation {
         username: String,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val found = usersListFollowersForUser(clientConfig, username, perPage, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = count + 1
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<SimpleUser>, SimpleUser>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val found = usersListFollowersForUser(clientConfig, username, perPage, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = count + 1
+            Triple(found, found, next)
+        }
 }

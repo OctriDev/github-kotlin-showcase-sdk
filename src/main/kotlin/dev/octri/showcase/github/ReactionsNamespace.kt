@@ -17,9 +17,7 @@ import dev.octri.showcase.github.models.ReactionsListForReleaseContent
 import kotlinx.coroutines.flow.Flow
 
 class ReactionsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * List the reactions to a commit comment.
-     */
+    /** List the reactions to a commit comment. */
     suspend fun listForCommitComment(
         owner: String,
         repo: String,
@@ -27,7 +25,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForCommitComment(
             clientConfig,
@@ -37,13 +35,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a commit comment.
-     */
+    /** List the reactions to a commit comment. */
     fun listForCommitCommentPaginated(
         owner: String,
         repo: String,
@@ -51,7 +47,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForCommitCommentPaginated(
             clientConfig,
@@ -61,13 +57,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a commit comment.
-     */
+    /** List the reactions to a commit comment. */
     fun listForCommitCommentPages(
         owner: String,
         repo: String,
@@ -75,7 +69,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForCommitCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForCommitCommentPages(
             clientConfig,
@@ -85,20 +79,20 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a reaction to a commit comment. A response with an HTTP `200` status means that you already added the
-     * reaction type to this commit comment.
+     * Create a reaction to a commit comment. A response with an HTTP `200` status means that you
+     * already added the reaction type to this commit comment.
      */
     suspend fun createForCommitComment(
         owner: String,
         repo: String,
         commentId: Long,
         content: ReactionsCreateForCommitCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return dev.octri.showcase.github.methods.Reactions.reactionsCreateForCommitComment(
             clientConfig,
@@ -106,21 +100,21 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             content,
-            options
+            options,
         )
     }
 
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a \[commit
-     * comment.
+     * > /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a
+     * > reaction to a \[commit comment.
      */
     suspend fun deleteForCommitComment(
         owner: String,
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForCommitComment(
             clientConfig,
@@ -128,13 +122,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             reactionId,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to an issue comment.
-     */
+    /** List the reactions to an issue comment. */
     suspend fun listForIssueComment(
         owner: String,
         repo: String,
@@ -142,7 +134,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssueComment(
             clientConfig,
@@ -152,13 +144,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to an issue comment.
-     */
+    /** List the reactions to an issue comment. */
     fun listForIssueCommentPaginated(
         owner: String,
         repo: String,
@@ -166,7 +156,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssueCommentPaginated(
             clientConfig,
@@ -176,13 +166,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to an issue comment.
-     */
+    /** List the reactions to an issue comment. */
     fun listForIssueCommentPages(
         owner: String,
         repo: String,
@@ -190,7 +178,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssueCommentPages(
             clientConfig,
@@ -200,20 +188,20 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a reaction to an issue comment. A response with an HTTP `200` status means that you already added the
-     * reaction type to this issue comment.
+     * Create a reaction to an issue comment. A response with an HTTP `200` status means that you
+     * already added the reaction type to this issue comment.
      */
     suspend fun createForIssueComment(
         owner: String,
         repo: String,
         commentId: Long,
         content: ReactionsCreateForIssueCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return dev.octri.showcase.github.methods.Reactions.reactionsCreateForIssueComment(
             clientConfig,
@@ -221,21 +209,21 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             content,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an \[issue
-     * comment.
+     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+     * > delete /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`.
+     * > Delete a reaction to an \[issue comment.
      */
     suspend fun deleteForIssueComment(
         owner: String,
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForIssueComment(
             clientConfig,
@@ -243,13 +231,14 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             reactionId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      *
      * List the reactions to an issue.
      */
@@ -260,7 +249,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssue(
             clientConfig,
@@ -270,13 +259,14 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      *
      * List the reactions to an issue.
      */
@@ -287,7 +277,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssuePaginated(
             clientConfig,
@@ -297,13 +287,14 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it
-     * to list all reactions; use `page` and `per_page` to paginate the results.
+     * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+     * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate the
+     * results.
      *
      * List the reactions to an issue.
      */
@@ -314,7 +305,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForIssueContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForIssuePages(
             clientConfig,
@@ -324,20 +315,20 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a reaction to an issue. A response with an HTTP `200` status means that you already added the reaction
-     * type to this issue.
+     * Create a reaction to an issue. A response with an HTTP `200` status means that you already
+     * added the reaction type to this issue.
      */
     suspend fun createForIssue(
         owner: String,
         repo: String,
         issueNumber: Long,
         content: ReactionsCreateForIssueContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return dev.octri.showcase.github.methods.Reactions.reactionsCreateForIssue(
             clientConfig,
@@ -345,20 +336,21 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             issueNumber,
             content,
-            options
+            options,
         )
     }
 
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an \[issue.
+     * > /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a
+     * > reaction to an \[issue.
      */
     suspend fun deleteForIssue(
         owner: String,
         repo: String,
         issueNumber: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForIssue(
             clientConfig,
@@ -366,13 +358,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             issueNumber,
             reactionId,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a pull request review comment.
-     */
+    /** List the reactions to a pull request review comment. */
     suspend fun listForPullRequestReviewComment(
         owner: String,
         repo: String,
@@ -380,7 +370,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForPullRequestReviewComment(
             clientConfig,
@@ -390,13 +380,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a pull request review comment.
-     */
+    /** List the reactions to a pull request review comment. */
     fun listForPullRequestReviewCommentPaginated(
         owner: String,
         repo: String,
@@ -404,23 +392,22 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> {
-        return dev.octri.showcase.github.methods.Reactions.reactionsListForPullRequestReviewCommentPaginated(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Reactions
+            .reactionsListForPullRequestReviewCommentPaginated(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
     }
 
-    /**
-     * List the reactions to a pull request review comment.
-     */
+    /** List the reactions to a pull request review comment. */
     fun listForPullRequestReviewCommentPages(
         owner: String,
         repo: String,
@@ -428,52 +415,54 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForPullRequestReviewCommentContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> {
-        return dev.octri.showcase.github.methods.Reactions.reactionsListForPullRequestReviewCommentPages(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            perPage,
-            page,
-            options
-        )
+        return dev.octri.showcase.github.methods.Reactions
+            .reactionsListForPullRequestReviewCommentPages(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                perPage,
+                page,
+                options,
+            )
     }
 
     /**
-     * Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
-     * added the reaction type to this pull request review comment.
+     * Create a reaction to a pull request review comment. A response with an HTTP `200` status
+     * means that you already added the reaction type to this pull request review comment.
      */
     suspend fun createForPullRequestReviewComment(
         owner: String,
         repo: String,
         commentId: Long,
         content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
-        return dev.octri.showcase.github.methods.Reactions.reactionsCreateForPullRequestReviewComment(
-            clientConfig,
-            owner,
-            repo,
-            commentId,
-            content,
-            options
-        )
+        return dev.octri.showcase.github.methods.Reactions
+            .reactionsCreateForPullRequestReviewComment(
+                clientConfig,
+                owner,
+                repo,
+                commentId,
+                content,
+                options,
+            )
     }
 
     /**
      * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-     * /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a \[pull
-     * request review comment.
+     * > /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a
+     * > reaction to a \[pull request review comment.
      */
     suspend fun deleteForPullRequestComment(
         owner: String,
         repo: String,
         commentId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForPullRequestComment(
             clientConfig,
@@ -481,13 +470,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             commentId,
             reactionId,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a release.
-     */
+    /** List the reactions to a release. */
     suspend fun listForRelease(
         owner: String,
         repo: String,
@@ -495,7 +482,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForRelease(
             clientConfig,
@@ -505,13 +492,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a release.
-     */
+    /** List the reactions to a release. */
     fun listForReleasePaginated(
         owner: String,
         repo: String,
@@ -519,7 +504,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Reaction> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForReleasePaginated(
             clientConfig,
@@ -529,13 +514,11 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
-    /**
-     * List the reactions to a release.
-     */
+    /** List the reactions to a release. */
     fun listForReleasePages(
         owner: String,
         repo: String,
@@ -543,7 +526,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
         content: ReactionsListForReleaseContent? = null,
         perPage: Long? = null,
         page: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Reaction>, Reaction>> {
         return dev.octri.showcase.github.methods.Reactions.reactionsListForReleasePages(
             clientConfig,
@@ -553,20 +536,20 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content,
             perPage,
             page,
-            options
+            options,
         )
     }
 
     /**
-     * Create a reaction to a release. A response with a `Status: 200 OK` means that you already added the reaction type
-     * to this release.
+     * Create a reaction to a release. A response with a `Status: 200 OK` means that you already
+     * added the reaction type to this release.
      */
     suspend fun createForRelease(
         owner: String,
         repo: String,
         releaseId: Long,
         content: ReactionsCreateForReleaseContentEnum,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Reaction {
         return dev.octri.showcase.github.methods.Reactions.reactionsCreateForRelease(
             clientConfig,
@@ -574,20 +557,21 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             releaseId,
             content,
-            options
+            options,
         )
     }
 
     /**
-     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-     * /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a \[release.
+     * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+     * > delete /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a
+     * > reaction to a \[release.
      */
     suspend fun deleteForRelease(
         owner: String,
         repo: String,
         releaseId: Long,
         reactionId: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForRelease(
             clientConfig,
@@ -595,18 +579,22 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             repo,
             releaseId,
             reactionId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ReactionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ReactionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * List the reactions to a commit comment.
-         */
+        /** List the reactions to a commit comment. */
         suspend fun listForCommitComment(
             owner: String,
             repo: String,
@@ -614,66 +602,67 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content: ReactionsListForCommitCommentContent? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Reaction>> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsListForCommitCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsListForCommitCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create a reaction to a commit comment. A response with an HTTP `200` status means that you already added the
-         * reaction type to this commit comment.
+         * Create a reaction to a commit comment. A response with an HTTP `200` status means that
+         * you already added the reaction type to this commit comment.
          */
         suspend fun createForCommitComment(
             owner: String,
             repo: String,
             commentId: Long,
             content: ReactionsCreateForCommitCommentContentEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Reaction> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsCreateForCommitCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsCreateForCommitCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    options,
+                )
         }
 
         /**
          * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-         * /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a \[commit
-         * comment.
+         * > /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a
+         * > reaction to a \[commit comment.
          */
         suspend fun deleteForCommitComment(
             owner: String,
             repo: String,
             commentId: Long,
             reactionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForCommitCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                reactionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsDeleteForCommitCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    reactionId,
+                    options,
+                )
         }
 
-        /**
-         * List the reactions to an issue comment.
-         */
+        /** List the reactions to an issue comment. */
         suspend fun listForIssueComment(
             owner: String,
             repo: String,
@@ -681,66 +670,71 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content: ReactionsListForIssueCommentContent? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Reaction>> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsListForIssueCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsListForIssueCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create a reaction to an issue comment. A response with an HTTP `200` status means that you already added the
-         * reaction type to this issue comment.
+         * Create a reaction to an issue comment. A response with an HTTP `200` status means that
+         * you already added the reaction type to this issue comment.
          */
         suspend fun createForIssueComment(
             owner: String,
             repo: String,
             commentId: Long,
             content: ReactionsCreateForIssueCommentContentEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Reaction> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsCreateForIssueCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsCreateForIssueCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    options,
+                )
         }
 
         /**
-         * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-         * /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an
-         * \[issue comment.
+         * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+         * > delete
+         * > /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`.
+         * > Delete a reaction to an \[issue comment.
          */
         suspend fun deleteForIssueComment(
             owner: String,
             repo: String,
             commentId: Long,
             reactionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForIssueCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                reactionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsDeleteForIssueCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    reactionId,
+                    options,
+                )
         }
 
         /**
-         * Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or
-         * omit it to list all reactions; use `page` and `per_page` to paginate the results.
+         * Lists reactions to an issue in a repository. Use `content` to filter the results to one
+         * reaction type, or omit it to list all reactions; use `page` and `per_page` to paginate
+         * the results.
          *
          * List the reactions to an issue.
          */
@@ -751,7 +745,7 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content: ReactionsListForIssueContent? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Reaction>> {
             return dev.octri.showcase.github.methods.Reactions.reactionsListForIssueWithRawResponse(
                 clientConfig,
@@ -761,55 +755,56 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
                 content,
                 perPage,
                 page,
-                options
+                options,
             )
         }
 
         /**
-         * Create a reaction to an issue. A response with an HTTP `200` status means that you already added the reaction
-         * type to this issue.
+         * Create a reaction to an issue. A response with an HTTP `200` status means that you
+         * already added the reaction type to this issue.
          */
         suspend fun createForIssue(
             owner: String,
             repo: String,
             issueNumber: Long,
             content: ReactionsCreateForIssueContentEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Reaction> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsCreateForIssueWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                issueNumber,
-                content,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsCreateForIssueWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    content,
+                    options,
+                )
         }
 
         /**
          * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-         * /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an \[issue.
+         * > /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a
+         * > reaction to an \[issue.
          */
         suspend fun deleteForIssue(
             owner: String,
             repo: String,
             issueNumber: Long,
             reactionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForIssueWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                issueNumber,
-                reactionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsDeleteForIssueWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    issueNumber,
+                    reactionId,
+                    options,
+                )
         }
 
-        /**
-         * List the reactions to a pull request review comment.
-         */
+        /** List the reactions to a pull request review comment. */
         suspend fun listForPullRequestReviewComment(
             owner: String,
             repo: String,
@@ -817,66 +812,67 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content: ReactionsListForPullRequestReviewCommentContent? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Reaction>> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsListForPullRequestReviewCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsListForPullRequestReviewCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you
-         * already added the reaction type to this pull request review comment.
+         * Create a reaction to a pull request review comment. A response with an HTTP `200` status
+         * means that you already added the reaction type to this pull request review comment.
          */
         suspend fun createForPullRequestReviewComment(
             owner: String,
             repo: String,
             commentId: Long,
             content: ReactionsCreateForPullRequestReviewCommentContentEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Reaction> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsCreateForPullRequestReviewCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                content,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsCreateForPullRequestReviewCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    content,
+                    options,
+                )
         }
 
         /**
          * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-         * /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a
-         * \[pull request review comment.
+         * > /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete
+         * > a reaction to a \[pull request review comment.
          */
         suspend fun deleteForPullRequestComment(
             owner: String,
             repo: String,
             commentId: Long,
             reactionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForPullRequestCommentWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                commentId,
-                reactionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsDeleteForPullRequestCommentWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    commentId,
+                    reactionId,
+                    options,
+                )
         }
 
-        /**
-         * List the reactions to a release.
-         */
+        /** List the reactions to a release. */
         suspend fun listForRelease(
             owner: String,
             repo: String,
@@ -884,61 +880,64 @@ class ReactionsNamespace(private val clientConfig: ClientConfig) {
             content: ReactionsListForReleaseContent? = null,
             perPage: Long? = null,
             page: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Reaction>> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsListForReleaseWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                releaseId,
-                content,
-                perPage,
-                page,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsListForReleaseWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    releaseId,
+                    content,
+                    perPage,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Create a reaction to a release. A response with a `Status: 200 OK` means that you already added the reaction
-         * type to this release.
+         * Create a reaction to a release. A response with a `Status: 200 OK` means that you already
+         * added the reaction type to this release.
          */
         suspend fun createForRelease(
             owner: String,
             repo: String,
             releaseId: Long,
             content: ReactionsCreateForReleaseContentEnum,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Reaction> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsCreateForReleaseWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                releaseId,
-                content,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsCreateForReleaseWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    releaseId,
+                    content,
+                    options,
+                )
         }
 
         /**
-         * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-         * /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a \[release.
+         * > !NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+         * > delete /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`.
+         * > Delete a reaction to a \[release.
          */
         suspend fun deleteForRelease(
             owner: String,
             repo: String,
             releaseId: Long,
             reactionId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.github.methods.Reactions.reactionsDeleteForReleaseWithRawResponse(
-                clientConfig,
-                owner,
-                repo,
-                releaseId,
-                reactionId,
-                options
-            )
+            return dev.octri.showcase.github.methods.Reactions
+                .reactionsDeleteForReleaseWithRawResponse(
+                    clientConfig,
+                    owner,
+                    repo,
+                    releaseId,
+                    reactionId,
+                    options,
+                )
         }
-
     }
 }

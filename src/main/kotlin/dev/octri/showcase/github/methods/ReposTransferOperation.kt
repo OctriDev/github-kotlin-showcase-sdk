@@ -11,20 +11,18 @@ import dev.octri.showcase.github.models.MinimalRepository
 
 internal object ReposTransferOperation {
     /**
-     * A transfer request will need to be accepted by the new owner when transferring a personal repository to another
-     * user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more
-     * details on the requirements to transfer personal and organization-owned repositories, see about repository
-     * transfers.
+     * A transfer request will need to be accepted by the new owner when transferring a personal
+     * repository to another user. The response will contain the original `owner`, and the transfer
+     * will continue asynchronously. For more details on the requirements to transfer personal and
+     * organization-owned repositories, see about repository transfers.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
-     * @param newOwner The username or organization name the repository will be
-     *   transferred to.
+     * @param newOwner The username or organization name the repository will be transferred to.
      * @param newName The new name to be given to the repository.
-     * @param teamIds ID of the team or teams to add to the repository. Teams can
-     *   only be added to organization-owned repositories.
+     * @param teamIds ID of the team or teams to add to the repository. Teams can only be added to
+     *   organization-owned repositories.
      */
     suspend fun reposTransfer(
         clientConfig: ClientConfig,
@@ -33,12 +31,24 @@ internal object ReposTransferOperation {
         newOwner: String,
         newName: String? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MinimalRepository {
-        return reposTransferWithRawResponse(clientConfig, owner, repo, newOwner, newName, teamIds, options).data
+        return reposTransferWithRawResponse(
+                clientConfig,
+                owner,
+                repo,
+                newOwner,
+                newName,
+                teamIds,
+                options,
+            )
+            .data
     }
 
-    /** [reposTransfer], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [reposTransfer], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun reposTransferWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -46,7 +56,7 @@ internal object ReposTransferOperation {
         newOwner: String,
         newName: String? = null,
         teamIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MinimalRepository> {
         return SdkClient.request<MinimalRepository>(
             SdkClient.RequestSpec(
@@ -54,13 +64,14 @@ internal object ReposTransferOperation {
                 "/repos/${SdkClient.encodePathSegment(owner, name = "owner")}" +
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/transfer",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "new_owner" to newOwner,
-                    "new_name" to SdkClient.omitIfNull(newName),
-                    "team_ids" to SdkClient.omitIfNull(teamIds)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "new_owner" to newOwner,
+                        "new_name" to SdkClient.omitIfNull(newName),
+                        "team_ids" to SdkClient.omitIfNull(teamIds),
+                    ),
                 operationId = "reposTransfer",
-                options = options
+                options = options,
             )
         )
     }

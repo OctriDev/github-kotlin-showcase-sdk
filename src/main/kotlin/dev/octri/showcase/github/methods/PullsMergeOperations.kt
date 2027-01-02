@@ -16,13 +16,13 @@ import dev.octri.showcase.github.models.ValidationError
 
 internal object PullsCheckIfMergedOperation {
     /**
-     * Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
-     * or not the pull request has been merged; the response body is empty.
+     * Checks if a pull request has been merged into the base branch. The HTTP status of the
+     * response indicates whether or not the pull request has been merged; the response body is
+     * empty.
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      */
     suspend fun pullsCheckIfMerged(
@@ -30,18 +30,22 @@ internal object PullsCheckIfMergedOperation {
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return pullsCheckIfMergedWithRawResponse(clientConfig, owner, repo, pullNumber, options).data
+        return pullsCheckIfMergedWithRawResponse(clientConfig, owner, repo, pullNumber, options)
+            .data
     }
 
-    /** [pullsCheckIfMerged], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsCheckIfMerged], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun pullsCheckIfMergedWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
         repo: String,
         pullNumber: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -52,7 +56,7 @@ internal object PullsCheckIfMergedOperation {
                 config = clientConfig,
                 operationId = "pullsCheckIfMerged",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
@@ -60,15 +64,15 @@ internal object PullsCheckIfMergedOperation {
 
 internal object PullsMergeOperation {
     /**
-     * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does not support stacked pull
-     * requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
-     * notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-     * information, see "Rate limits for the API" and "Best practices for using the REST API."
+     * > !NOTE] > We recommend using the \[asynchronous merge API instead. This endpoint does not
+     * > support stacked pull requests or merging with a merge queue. Merges a pull request into the
+     * > base branch. This endpoint triggers notifications. Creating content too quickly using this
+     * > endpoint may result in secondary rate limiting. For more information, see "Rate limits for
+     * > the API" and "Best practices for using the REST API."
      *
-     * @param owner The account owner of the repository. The name is not case
+     * @param owner The account owner of the repository. The name is not case sensitive.
+     * @param repo The name of the repository without the `.git` extension. The name is not case
      *   sensitive.
-     * @param repo The name of the repository without the `.git` extension. The name
-     *   is not case sensitive.
      * @param pullNumber The number that identifies the pull request.
      * @param commitTitle Title for the automatic commit message.
      * @param commitMessage Extra detail to append to automatic commit message.
@@ -84,22 +88,26 @@ internal object PullsMergeOperation {
         commitMessage: String? = null,
         sha: String? = null,
         mergeMethod: PullsMergeMergeMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PullRequestMergeResult {
         return pullsMergeWithRawResponse(
-            clientConfig,
-            owner,
-            repo,
-            pullNumber,
-            commitTitle,
-            commitMessage,
-            sha,
-            mergeMethod,
-            options
-        ).data
+                clientConfig,
+                owner,
+                repo,
+                pullNumber,
+                commitTitle,
+                commitMessage,
+                sha,
+                mergeMethod,
+                options,
+            )
+            .data
     }
 
-    /** [pullsMerge], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [pullsMerge], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun pullsMergeWithRawResponse(
         clientConfig: ClientConfig,
         owner: String,
@@ -109,7 +117,7 @@ internal object PullsMergeOperation {
         commitMessage: String? = null,
         sha: String? = null,
         mergeMethod: PullsMergeMergeMethodEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PullRequestMergeResult> {
         return SdkClient.request<PullRequestMergeResult>(
             SdkClient.RequestSpec(
@@ -118,21 +126,23 @@ internal object PullsMergeOperation {
                     "/${SdkClient.encodePathSegment(repo, name = "repo")}/pulls" +
                     "/${SdkClient.encodePathSegment(pullNumber, name = "pull_number")}/merge",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "commit_title" to SdkClient.omitIfNull(commitTitle),
-                    "commit_message" to SdkClient.omitIfNull(commitMessage),
-                    "sha" to SdkClient.omitIfNull(sha),
-                    "merge_method" to SdkClient.omitIfNull(mergeMethod)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "commit_title" to SdkClient.omitIfNull(commitTitle),
+                        "commit_message" to SdkClient.omitIfNull(commitMessage),
+                        "sha" to SdkClient.omitIfNull(sha),
+                        "merge_method" to SdkClient.omitIfNull(mergeMethod),
+                    ),
                 operationId = "pullsMerge",
                 options = options,
-                errors = mapOf(
-                    "403" to BasicError::class.java,
-                    "404" to BasicError::class.java,
-                    "405" to PullsMergeStatus405Error::class.java,
-                    "409" to PullsMergeConflictError::class.java,
-                    "422" to ValidationError::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to BasicError::class.java,
+                        "404" to BasicError::class.java,
+                        "405" to PullsMergeStatus405Error::class.java,
+                        "409" to PullsMergeConflictError::class.java,
+                        "422" to ValidationError::class.java,
+                    ),
             )
         )
     }
